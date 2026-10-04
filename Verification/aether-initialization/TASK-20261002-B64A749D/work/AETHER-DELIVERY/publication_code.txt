@@ -1,0 +1,127 @@
+
+def publish(manifest_path, binding, request_path):
+    """Replace only exact granted corpus PDFs after admitted current all-page review.
+
+    Each replacement is atomic; the multi-file operation is explicitly journaled,
+    not falsely described as one atomic publication. An exact request can resume.
+    """
+    from validate_delivery import freshness, safe_relative
+    m, scope = load_manifest(manifest_path, binding)
+    request_path = local_path(request_path, regular=True)
+    if not request_path.is_relative_to(scope) or request_path.stat().st_size > 250000:
+        raise DeliveryError('publication_request_scope_or_size')
+    request = json.loads(request_path.read_text())
+    if set(request) != {'schema_version', 'manifest', 'record', 'family_snapshot', 'family_path', 'family_sha256', 'destinations'} or request['schema_version'] != 1:
+        raise DeliveryError('publication_request_schema')
+    if check_reference(request['manifest']) != Path(manifest_path):
+        raise DeliveryError('publication_manifest')
+    current = freshness(manifest_path, binding, checkpoint='final_delivery')
+    if current['status'] != 'current' or {k: current['record'][k] for k in ('path', 'sha256')} != request['record']:
+        raise DeliveryError('publication_requires_current_reviewed_edition')
+    record_path = check_reference(request['record']); record = json.loads(record_path.read_text())
+    family_snapshot = check_reference(request['family_snapshot'])
+    if not family_snapshot.is_relative_to(scope):
+        raise DeliveryError('family_snapshot_scope')
+    family = json.loads(family_snapshot.read_text())
+    family_path = local_path(ROOT / safe_relative(request['family_path']), regular=True)
+    if request['family_path'] != 'Research/manuscript-family.json' or sha(family_snapshot) != request['family_sha256']:
+        raise DeliveryError('family_expected_version')
+    task = json.loads((ROOT / binding['task_path']).read_text())
+    grants = task['orchestration']['assignments'][binding['assignment']]['fit']['writes']
+    if request['family_path'] not in grants:
+        raise DeliveryError('exact_family_write_grant_required')
+    byid = {d['id']: d for d in record['documents']}
+    family_byid = {d['document_id']: d for d in family['documents']}
+    if len(request['destinations']) != len(byid) or {r['document_id'] for r in request['destinations']} != set(byid):
+        raise DeliveryError('publication_coverage')
+    prepared = []
+    for row in request['destinations']:
+        if set(row) != {'document_id', 'path', 'expected_sha256', 'original_pdf', 'candidate_sha256'}:
+            raise DeliveryError('publication_destination_schema')
+        doc = byid[row['document_id']]; original = family_byid[row['document_id']]
+        if row['path'] != original['pdf_path'] or row['path'] not in grants or row['original_pdf'] != original['original_pdf']:
+            raise DeliveryError('exact_pdf_write_grant_or_original_required')
+        recovery = check_reference(row['original_pdf'])
+        if not recovery.is_relative_to(ROOT / 'Verification/aether-initialization/research-records/original-pdfs'):
+            raise DeliveryError('original_recovery_scope')
+        candidate = check_reference(doc['outputs'][0])
+        if sha(candidate) != row['candidate_sha256'] or not candidate.read_bytes().startswith(b'%PDF-'):
+            raise DeliveryError('publication_candidate_hash')
+        target = local_path(ROOT / safe_relative(row['path']), regular=True)
+        if target.suffix != '.pdf' or not target.is_relative_to(ROOT / 'aether-flow-ontology'):
+            raise DeliveryError('publication_target')
+        prepared.append((row, candidate, target, doc, original))
+    delivery = local_path(ROOT / m['delivery_root'])
+    transaction = delivery / 'publications' / sha(request_path)
+    transaction.mkdir(parents=True, exist_ok=True)
+    journal_path = transaction / 'journal.json'
+    journal = (json.loads(journal_path.read_text()) if journal_path.exists() else
+               {'schema_version': 1, 'state': 'prepared', 'request': reference(request_path), 'owner': binding,
+                'record': request['record'], 'steps': [], 'family': None, 'sequence': 0})
+    if journal['request']['sha256'] != sha(request_path) or journal['owner'] != binding:
+        raise DeliveryError('publication_resume_identity')
+    def checkpoint():
+        journal['sequence'] += 1
+        write_json(transaction / ('journal-%04d.json' % journal['sequence']), journal)
+        atomic_json(journal_path, journal)
+    try:
+        completed = {r['path']: r for r in journal['steps']}
+        expected_family = journal['family']['sha256'] if journal['family'] else request['family_sha256']
+        if sha(family_path) != expected_family:
+            raise DeliveryError('family_changed_before_publication')
+        for row, candidate, target, doc, original in prepared:
+            existing = completed.get(row['path'])
+            expected = row['candidate_sha256'] if existing and existing['state'] == 'published' else row['expected_sha256']
+            if sha(target) != expected:
+                # A crash between atomic replacement and its journal update is
+                # reconciled only against the exact request and retained backup.
+                if not existing or existing['state'] != 'prepared' or sha(target) != row['candidate_sha256']:
+                    raise DeliveryError('publication_target_changed:' + row['path'])
+                check_reference(existing['backup']); existing['state'] = 'published'; checkpoint()
+        for row, candidate, target, doc, original in prepared:
+            step = completed.get(row['path'])
+            if step and step['state'] == 'published':
+                continue
+            admitted_scope(binding)
+            inspect_current(manifest_path, binding, record, 'final_delivery')
+            if step is None:
+                backup = transaction / (row['document_id'] + '-previous.pdf')
+                bounded_copy(target, backup, int(m['limits']['staging_output_bytes']), row['expected_sha256'], deadline=time.monotonic()+30, cancel=None)
+                step = {'path': row['path'], 'state': 'prepared', 'expected_sha256': row['expected_sha256'],
+                        'candidate_sha256': row['candidate_sha256'], 'backup': reference(backup)}
+                journal['steps'].append(step); completed[row['path']] = step; checkpoint()
+            else:
+                check_reference(step['backup'])
+            staged = transaction / (row['document_id'] + '-' + uuid.uuid4().hex + '.pdf')
+            bounded_copy(candidate, staged, int(m['limits']['staging_output_bytes']), row['candidate_sha256'], deadline=time.monotonic()+30, cancel=None)
+            if sha(target) != row['expected_sha256']:
+                raise DeliveryError('publication_target_changed_before_replace')
+            os.replace(staged, target)
+            if sha(target) != row['candidate_sha256']:
+                raise DeliveryError('publication_posthash')
+            step['state'] = 'published'; checkpoint()
+        for row, candidate, target, doc, original in prepared:
+            original['current_delivery'] = {'manifest': request['manifest'], 'record': request['record'],
+                                            'document_id': doc['id'],
+                                            'pdf': {k: doc['outputs'][0][k] for k in ('path', 'sha256')}}
+            original['build_status'] = 'current_compatible_build'
+            original['visual_status'] = 'every_page_reviewed_current'
+            original['task_status'] = 'linked_target_local_execution'
+        if journal['family'] is None:
+            admitted_scope(binding); inspect_current(manifest_path, binding, record, 'final_delivery')
+            if sha(family_path) != request['family_sha256']:
+                raise DeliveryError('family_changed_before_replace')
+            staged = transaction / 'family-next.json'; write_json(staged, family)
+            journal['family_pending'] = reference(staged); checkpoint()
+            os.replace(staged, family_path)
+            journal['family'] = reference(family_path); journal.pop('family_pending', None); checkpoint()
+        journal['state'] = 'published'; checkpoint()
+        pointer = delivery / 'current.json'
+        pointer_value = json.loads(pointer.read_text()); pointer_value['publication'] = reference(journal_path)
+        atomic_json(pointer, pointer_value)
+        return {'status': 'published', 'journal': reference(journal_path), 'family': journal['family'], 'record': request['record']}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        journal['state'] = 'partial_or_blocked'; journal['failure'] = str(exc); checkpoint()
+        return {'status': 'partial_or_blocked', 'code': str(exc), 'journal': reference(journal_path),
+                'recovery': 'Preserve backups and exact request. Reconcile changed paths; resume only this identical request under a current exact grant. No automatic rollback.'}
+

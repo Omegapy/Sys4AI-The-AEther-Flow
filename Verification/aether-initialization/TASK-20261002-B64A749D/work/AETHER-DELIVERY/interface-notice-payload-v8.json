@@ -1,0 +1,45 @@
+{
+  "operation_id": "delivery-interface-v8",
+  "thread_id": "delivery-interface",
+  "reply_to": null,
+  "supersedes": "AETHER-DELIVERY.delivery-interface-v7",
+  "subtask": "DELIVERY-ADAPTER",
+  "type": "change-notice",
+  "title": "Bounded durable delivery evidence repaired",
+  "body": "Each run now persists exact diagnostics/telemetry before the next invocation, and each complete document persists before aggregate construction. Compact summaries preserve source/PDF/page interfaces; immutable leaves remain readable after edition relocation. Failure records reference durable context/documents/runs instead of repeating an oversized aggregate. Metadata-only regression passed within unchanged evidence/owner limits. Old nine-document outputs remain historical because their missing numerical telemetry cannot be reconstructed; the original corpus worker owns the acknowledged necessary qualifying rerun.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Inspect the exact result and current adapter versions. Accept this bounded handoff or return a concrete defect; stop exchange at acceptance.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "8a2640d708104e74aa7c067a05ad1fbd5084f1df69fcc14d21126cd9232b7688"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "e0b535077a61c8fa0e9d3ae82add6251d4cbdaf1a27a9dbe32b950e0b1733dcd"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v8.json",
+      "sha256": "b74e894254f1188ed42659dc97c1e783f72d9303959e8e351198deaa1df94afe"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/persistence-check-v8.json",
+      "sha256": "7dec9a969ef06df17f97c50f73982d7b41612e59eea8c94fe804ef397d98eb00"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/recoverability-v8.json",
+      "sha256": "96c89e2883cf431d5b41f96cab9b8d3b2d7828a15df1cb4fe2f503102f299cce"
+    }
+  ],
+  "limitations": [
+    "No corpus/runtime/fixture rerun in this correction; old lost measurements were not fabricated."
+  ],
+  "material": false
+}

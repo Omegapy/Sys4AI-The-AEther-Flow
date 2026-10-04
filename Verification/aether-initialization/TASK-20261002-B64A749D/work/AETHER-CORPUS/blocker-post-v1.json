@@ -1,0 +1,37 @@
+{
+  "operation_id": "recorder_import_failure1",
+  "thread_id": "corpus_delivery",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "CORPUS-DELIVERY",
+  "type": "blocker",
+  "title": "Isolated recorder launcher cannot import source_records",
+  "body": "Isolated recorder Python launch (-I -S -B) cannot import adjacent source_records from run_confined.py line 25. The tool wrapper stops before pdfLaTeX executes.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Return the exact launcher defect to the original delivery-adapter worker, then rebind current implementation before corpus retry. Stop exchange after correction or a diagnosed blocker.",
+  "urgency": "blocker",
+  "targets": [
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "816f2439bfafe3e445760ecf659f33500956d9b5b1bbd5fb349f6575576da802"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/attempts/corpus-v1-103d2ff33e5842348db50170f055fcf8/failure.json",
+      "sha256": "70018d80bf9f8d23451a0ae200608696efa58dabcb3461a7e2f7dadb6419d10f"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/result-v1.json",
+      "sha256": "1829dc6fcfd015a895ec6a86de108cef1389c6812e66e4fd2b99f8e09f533977"
+    }
+  ],
+  "limitations": [
+    "No TeX engine, Biber, PDF or visual-review success occurred."
+  ],
+  "material": true
+}

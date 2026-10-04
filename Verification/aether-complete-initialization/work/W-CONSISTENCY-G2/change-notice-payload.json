@@ -1,0 +1,46 @@
+{
+  "operation_id": "consistency_repair_complete",
+  "thread_id": "candidate_consistency",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "S-CONSISTENCY-G2",
+  "type": "change-notice",
+  "title": "Candidate consistency uses full-closure diagnostic",
+  "body": "The frozen proposal validator now requests the complete selected inference diagnostic and requires complete=true, status=ok and trusted=true. Exact 541-record candidate: 800 premises/proofs, zero conflicts; full proof API still returns output_limit. Seven focused checks pass. Only validator helper context changed; it is absent from guarded adapters and certified worker file pins. Manager must refresh current proposal validation/review and affected context consumers.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MGR-COMPLETE-INIT-G2"
+  ],
+  "requested_response": "Inspect exact patch and evidence, revalidate the saved candidate through its owner, and disposition this version at acceptance; stop when the repair is accepted or a concrete defect is identified.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_proposal_validation.py",
+      "sha256": "f274ad13af122cd36f84ea9ac73fdb76f0d932fa0356d603014159b98f79d72e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checks.log",
+      "sha256": "a2eeb4acfad2be6f840d7b5fe848de91479ead6919c06c87adf5eaf15a969ff4"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/runtime-summary.json",
+      "sha256": "611469222208663e4d65cd4429c2c0e68e9c71fb9099c093ff2ded6ec453f487"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/pin-impact.json",
+      "sha256": "f7c4455bbb643584142b5d498e1ff7dfe04ddd432245d264026cdc2e8f9495b2"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/repair.patch",
+      "sha256": "7ccd8ba6c948adaced08a4c1ea537c50a0c92726575cd2fb2bb7faf636958dc1"
+    }
+  ],
+  "limitations": [
+    "Diagnostic evidence omits proof arrays; no full proof delivery claim.",
+    "Worker did not mutate root proposal, canonical ontology, profiles, runtime or guard bindings."
+  ],
+  "material": true
+}

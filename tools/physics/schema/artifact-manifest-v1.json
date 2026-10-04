@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Physics artifact manifest version 1",
+  "description": "Build-input structure only. The delivery owner must enforce source and native admission, actual qualified limits, dependencies and all-page review; no copied Mathematics runtime qualification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "delivery_id",
+    "version",
+    "owner",
+    "research_roots",
+    "documents",
+    "excluded",
+    "delivery_root",
+    "limits"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "delivery_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_path",
+        "assignment",
+        "actor",
+        "execution",
+        "generation"
+      ],
+      "properties": {
+        "task_path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.\\-/]+$"
+        },
+        "assignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "research_roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.\\-/]+$"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "audience",
+          "owner",
+          "source_version",
+          "problem_refs",
+          "result_refs",
+          "entrypoint",
+          "fragments",
+          "dependencies",
+          "expected_pdf",
+          "argument_status",
+          "scientific_review_refs",
+          "editorial_review_refs",
+          "bibliography"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "kind": {
+            "enum": [
+              "standalone",
+              "assembled",
+              "independent_fragment",
+              "draft",
+              "review_note",
+              "incomplete_note",
+              "counterexample"
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "problem_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entrypoint": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-/]+$"
+          },
+          "fragments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.\\-/]+$"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "logical_path",
+                "sha256",
+                "role",
+                "non_secret"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.\\-/]+$"
+                },
+                "logical_path": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.\\-/]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "role": {
+                  "enum": [
+                    "source",
+                    "fragment",
+                    "macro",
+                    "class",
+                    "bibliography",
+                    "figure",
+                    "code",
+                    "data"
+                  ]
+                },
+                "non_secret": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "expected_pdf": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-/]+$"
+          },
+          "argument_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editorial_review_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bibliography": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "backend",
+                  "style",
+                  "databases",
+                  "generated"
+                ],
+                "properties": {
+                  "style": {
+                    "const": "apa"
+                  },
+                  "databases": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "backend": {
+                    "const": "biber"
+                  },
+                  "generated": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "path",
+                        "source"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "$ref": "#/$defs/source_span"
+                        }
+                      }
+                    },
+                    "minItems": 0
+                  }
+                }
+              }
+            ]
+          },
+          "scientific_review_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "non_secret",
+          "classification",
+          "reason",
+          "assertion_free_review"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-/]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "non_secret": {
+            "const": true
+          },
+          "classification": {
+            "enum": [
+              "infrastructure",
+              "vendor",
+              "generated_temporary"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assertion_free_review": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "delivery_root": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.\\-/]+$"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_passes",
+        "total_seconds",
+        "observed_rss_bytes",
+        "staging_output_bytes",
+        "bibliography_passes"
+      ],
+      "properties": {
+        "engine_passes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "observed_rss_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "staging_output_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bibliography_passes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Requested bounds only; a selected actual tool profile must qualify and cap them."
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "source_span": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "start_line",
+        "end_line",
+        "span_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span_sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    }
+  }
+}

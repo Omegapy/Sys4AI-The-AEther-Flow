@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root/aether_manager_g2/qualification",
+  "grant": {
+    "path": "Verification/aether-initialization/qualification-manager/learning/MEMOP-20261003-aether-intent-limit-grant.json",
+    "sha256": "3a08d6f24ed28e2a7558b7a59495443c565fe611683d079b191ccae9c008cb71"
+  },
+  "operation_id": "MEMOP-20261003-aether-intent-limit",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261003-CC74019A.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"This installed Task owner at the observed one-million-byte Task/intent limit during a long-running coordinated execution.\"\n  ],\n  \"claim\": {\n    \"level\": \"observed_failure\",\n    \"summary\": \"A result registration failed without mutation at revision 244 because its transaction evidence exceeded the fixed intent bound while the Task stored 994930 bytes.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-10-03T04:46:20.713410+00:00\",\n  \"id\": \"MEM-20261003-CC74019A\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"This is a preserved observed failure, not proof of a generic recovery or compaction mechanism.\",\n    \"The exact safe continuation depended on separate current parent Task authority; it does not authorize replacement Tasks or arbitrary work migration.\",\n    \"The child Task remains revision 244, open/active, without canonical final response or completion.\"\n  ],\n  \"modified\": \"2026-10-03T04:46:20.713410+00:00\",\n  \"origin\": {\n    \"execution_id\": \"EXEC-AETHER-QUALIFICATION-20261002\",\n    \"generation\": 1,\n    \"role\": {\n      \"agents_path\": \"Roles/task-manager/AGENTS.md\",\n      \"agents_sha256\": \"e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027\",\n      \"name\": \"task-manager\",\n      \"role_path\": \"Roles/task-manager/ROLE.md\",\n      \"role_sha256\": \"b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d\"\n    },\n    \"task_id\": \"TASK-20261002-B64A749D\",\n    \"task_path\": \"Tasks/Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D/task.json\"\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root/aether_manager_g2/qualification\",\n    \"actor_kind\": \"manager\",\n    \"approved_at\": \"2026-10-03T04:46:20.713410+00:00\",\n    \"operation_id\": \"MEMOP-20261003-aether-intent-limit\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"verification\",\n      \"locator\": \"document\",\n      \"path\": \"Verification/aether-initialization/qualification-manager/learning/intent-failure-verification.json\",\n      \"sha256\": \"787358f9f7cf7ce81be953bd1e150a8df453b90a4e5da1c7da4ce817958f046e\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"Preserve canonical history when a bounded Task intent cannot fit\",\n  \"type\": \"lesson\"\n}\n---\n## Observation\n\nThe actual `QUAL-E0245` `artifact.register` attempt returned `ORCH_INTENT_LIMIT`, `mutated: false` and `recovery_required: false`. The intact Task at revision 244 stored 994,930 bytes against a fixed 1,000,000-byte Task/intent limit. The remaining 5,070 bytes did not establish that the larger transaction intent could fit.\n\n## Evidence\n\nThe verification receipt binds the exact failed helper output, the explicitly transcribed request metadata and the current size/hash inspection. It preserves the failed operation rather than claiming registration or child completion.\n\n## Lesson and applicability\n\nWhen this owner reports an intent-capacity failure, inspect and preserve the actual operation, current canonical hash, byte count and recovery status before deciding a continuation. Keep large result content in its governed evidence files and distinguish Task size from transaction-intent size. Do not retry unchanged, truncate history, raise provider limits or declare completion to make the event fit.\n\n## Limitations\n\nNo generic capacity-recovery implementation was proven. The child remained held with no outstanding ordinary worker or owned app service. The separately authorized parent Task later handled only the bounded app repair/session; that does not complete or rewrite the child Task.\n\n## Improvement disposition\n\nContextual recall only, with a bounded future investigation proposal. The Task-system owner can assess transaction growth and a supported same-Task capacity strategy under separately scoped implementation authority. Preserve all canonical history, identities, limits and pending-result truth. This note neither creates that work nor grants provider changes.\n\n## Validation and follow-up\n\nThe observed failure was nonmutating and the exact Task hash remained unchanged. Future comparable work should inspect current owner contracts and measured intent growth before selecting a supported route; no speculative suite or failure replay was run for this checkpoint.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261003-CC74019A.md",
+        "reviewed_record_sha256": "75de124d8706113f5abe19ed954350df161c6858e658ea706f725445e1b5b094"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-20261003-aether-intent-limit",
+    "reason": "Preserve an evidence-backed operational lesson at the accepted app completion and observed Task capacity checkpoint."
+  },
+  "payload_sha256": "793a49a439dc91c4e2b7acb347a102d6f05a52d9b1bb9beb8149e7fdbd1f182f",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-20261003-aether-intent-limit.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-20261003-aether-intent-limit",
+    "reason": "Preserve an evidence-backed operational lesson at the accepted app completion and observed Task capacity checkpoint.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261003-CC74019A.md",
+        "sha256": "75de124d8706113f5abe19ed954350df161c6858e658ea706f725445e1b5b094",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}

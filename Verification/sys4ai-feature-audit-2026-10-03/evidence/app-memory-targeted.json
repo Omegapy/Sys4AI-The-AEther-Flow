@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "operation": "memory",
+  "project_id": "sys4ai-the-aether-flow",
+  "observed_at": "2026-10-03T20:08:14.144177+00:00",
+  "issues": [
+    "memory_coverage_limited"
+  ],
+  "status": "partial",
+  "items": [
+    {
+      "id": "MEM-20261003-9B2F8E41",
+      "type": "memory",
+      "owner": "memory",
+      "title": "Canonical temporary paths repaired the isolated Work reader",
+      "excerpt": "Canonical temporary paths repaired the isolated Work reader\n## Observation\n\nThe isolated Work owner failed with `PermissionError: unreviewed_code` while the direct Task reader succeeded. Its reviewed mirror used `/var/folders/...`, but the imported native helper resolved to `/private/var/folders/...`. The accepted app-owned correction changes only `Path(folder)` to `Path(folder).resolve()` before constructing the trusted file map.\n\n## Evidence\n\nThe verification receipt binds the current adapter, exact source diff, parent result, actual reader observations, cleanup and parent acceptance inspection. The preceding diagnostic is retained at `Verification/aether-initialization/qualification-manag\u2026",
+      "status": "active",
+      "claim": "Canonicalizing the app-owned temporary mirror before forming reviewed-code paths repaired the observed macOS Work reader failure while retaining the existing owner isolation.",
+      "verified_current": true,
+      "source": {
+        "source_id": "85ffaf58047030e53c8578d3da5bb71482eec991",
+        "owner": "memory",
+        "title": "Canonical temporary paths repaired the isolated Work reader",
+        "observed_at": "2026-10-03T20:08:14.878325+00:00",
+        "path": "MEMORY/MEM-20261003-9B2F8E41.md",
+        "sha256": "c879e52613bafeb5a826d15356414a2eb219608716d9ad7c988856505571ce55",
+        "status": "ready"
+      }
+    }
+  ],
+  "coverage": "Bounded lexical results from the memory owner's permitted corpus.",
+  "guidance": "Saved findings are historical evidence; inspect applicability and current sources before acting."
+}

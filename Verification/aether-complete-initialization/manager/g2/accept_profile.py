@@ -1,0 +1,16 @@
+from collab_ops import *
+result_path='Verification/aether-complete-initialization/work/W-PROFILE-G2/result.json';result=json.loads((ROOT/result_path).read_text());assert ref(result_path)['sha256']=='e282fdf308974453a942c53f264b745bcf52a37b85eefa8ba4343e8221040c49'
+changes=[]
+for item in result['changed_files']:
+ actual=ref(item['path']);assert actual['sha256']==item['after_sha256'];changes.append(actual)
+checks=[x['evidence'] for x in result['checks'] if x.get('result')=='passed'];[ (ROOT/x['path']).read_text() for x in checks]
+inspection=save(OUT/'profile-inspection.json',{'result':ref(result_path),'changed_live':changes,'checks':checks,'review':'Directly inspected full diff: manager-specific exact task field, existing native validator + validate_manager_binding with explicit v1 restriction; Director shape preserved, authorization remains both before and within publication lock; scoped eight authority and three actual guard tests match final helper bytes.','scope':'No root profile configuration was executed by worker; manager integration follows separately.'})
+event('assignment.observe',dict(assignment_id='W-PROFILE-G2',receipt={'tool':'collaboration.list_agents','result':{'agents':[{'agent_name':ACTOR+'/profile_authority','agent_status':'completed'}]}},changes=[ref(result_path)]),'Observed profile worker actually completed and inspected exact final patch/checks.')
+a=register('PROFILE-G2-RESULT',result_path,'W-PROFILE-G2');st=state()['orchestration']['subtasks']['S-PROFILE-G2']
+event('result.record',dict(result_id='RESULT-PROFILE-G2',assignment_id='W-PROFILE-G2',acceptance_id=None,baseline=st['digest'],round=st['round'],artifact_ids=['PROFILE-G2-RESULT'],changes=changes,checks=checks,limitations=result['limitations']),'Recorded current generic profile-admission implementation and actual focused checks.')
+r=board('POL-PROFILE-G2','list',extra=('--unread',));save(OUT/'profile-final-manager-checkpoint.json',r)
+board('POL-PROFILE-G2','delivery',{'operation_id':'profile-observed2','mid':'W-PROFILE-G2.profile_guard_checks_passed','state':'notified','recipient':'MGR-COMPLETE-INIT-G2','evidence':'Observed the actual native follow-up with exact immutable notice path and hash after all three guarded checks passed.','native_receipt':None,'receipt_version':2})
+board('POL-PROFILE-G2','acknowledge',{'operation_id':'profile-read2','mid':'W-PROFILE-G2.profile_guard_checks_passed','state':'acknowledged','evidence':'Read exact follow-up and actual tests-guards-certified.txt: three tests, no skips, passing.'})
+snap=board('POL-PROFILE-G2','snapshot',{'operation_id':'profile-final-snapshot','selected_ids':['W-PROFILE-G2.profile_authority_ready','W-PROFILE-G2.profile_guard_checks_passed']});save(OUT/'profile-snapshot-result.json',snap)
+event('subtask.verify',dict(subtask_id='S-PROFILE-G2',baseline=st['digest'],round=st['round'],result_id='RESULT-PROFILE-G2',acceptance_id=None,artifacts=['PROFILE-G2-RESULT'],criteria=[{'criterion':c,'evidence':result['criteria'][i]['evidence']} for i,c in enumerate(st['baseline']['criteria'])],inspection=[inspection,ref(OUT/'profile-snapshot-result.json')]),'Verified bounded manager profile-admission repair against all four criteria and exact patch/runtime checks.')
+print(json.dumps(state()['orchestration']['verifications'][-1],indent=2))

@@ -1,0 +1,157 @@
+{
+  "actual_measurement": {
+    "actual_index_compact_sha256": "ef7f6e70615f42c5b0b8ce89325d3b39be852e5996496e2777330def8fda6533",
+    "bound_bytes": 2000000,
+    "compact_bytes": 1724379,
+    "complete_value_equality": true,
+    "corpus_records": 193,
+    "elapsed_seconds": 5.877338749996852,
+    "float_bitwise_roundtrip": true,
+    "original_helper_sha256": "2a4df63c4c67922b1fa30ba251cfe800519ab5fe68546efef9d4a3260136f4fd",
+    "pretty_bytes": 2279986,
+    "project_records": 541,
+    "root_context_unchanged": true,
+    "root_index_absent": true,
+    "vector_components": 74112
+  },
+  "assignment_id": "W-SEMANTIC-SIZE-G2",
+  "changed_files": [
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_semantic.py",
+      "sha256": "1ca23f73750442e5a853c013d8c251de93b83997590e7d5c97e7d2cccd588d44"
+    },
+    {
+      "path": ".agents/skills/ontology/tests/test_semantic_index.py",
+      "sha256": "61887f47e2e9f593c89ca2cba832b13d169b2d6a1fba5f5abb71e3aecf6bfe5c"
+    }
+  ],
+  "changed_functions": [
+    "build_index"
+  ],
+  "checks": {
+    "complete_current_approved_corpus": true,
+    "every_actual_float_hex_preserved": true,
+    "python_ast": "passed",
+    "root_index_at_finalization": {
+      "exists": true,
+      "explanation": "Manager confirmed its explicit build-semantic-index after worker source freeze created the root index; worker checkpoint absence remains valid historical evidence.",
+      "manager_receipt": {
+        "path": "Verification/aether-complete-initialization/manager/g2/ontology-semantic-index-compact.json",
+        "sha256": "ffe61ba1428e9aa7258e9ae75ac5dba92f1c4d3e73009e79e4257871f56f2f69"
+      },
+      "sha256": "c0e0ffd7e5f5384db6825fd96913cf752e23612ae877870a1ccb387497c389dc"
+    },
+    "semantic_index_tests": {
+      "command": ".venv/bin/python -B -m unittest discover -s .agents/skills/ontology/tests -p test_semantic_index.py -v",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/focused-tests.log",
+        "sha256": "ec5e471fee28b8217743e36c2481e122666317996a7c0259046dfe0286a22d74"
+      },
+      "failed": 0,
+      "passed": 7
+    },
+    "whole_value_equality": true,
+    "worker_root_index_write_performed": false
+  },
+  "collaboration": {
+    "four_checkpoints": {
+      "candidate": {
+        "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/checkpoint-candidate.json",
+        "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+      },
+      "final": {
+        "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/checkpoint-final.json",
+        "sha256": "19debe3258f0d1763f22c284ebd6161d4790eb0888552b3770c4f4a44de3be3b"
+      },
+      "shared_interface": "Observed actual empty unread list before serialization mutation.",
+      "start": "Observed actual empty unread list before edits."
+    },
+    "material_notice": {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/collaboration/messages/compact_index1.json",
+      "sha256": "7f3be798d17bd22981be5307fc076b23057f1d7f8358572e8b637b1d4ff98707"
+    },
+    "notification_return": "empty; sender receipt retains uncertain state"
+  },
+  "current_reader": {
+    "all_values_exact": true,
+    "approved_rows_exact": true,
+    "bytes": 1724379,
+    "components": 74112,
+    "current_reader_accepted": true,
+    "helper_sha256": "1ca23f73750442e5a853c013d8c251de93b83997590e7d5c97e7d2cccd588d44",
+    "production_build_performed": false,
+    "records": 193,
+    "root_context_unchanged": true,
+    "root_index_remained_absent": true,
+    "scope": "Actual production corpus, saved real offline embeddings, current installed reader; only index path redirected to assigned evidence.",
+    "sha256": "c0e0ffd7e5f5384db6825fd96913cf752e23612ae877870a1ccb387497c389dc",
+    "status": "passed"
+  },
+  "evidence": [
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/measurement.json",
+      "sha256": "dcc27be938e83a0e23ac623681408e817687eebb1193dc9ab75f9dcdf548b251"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/current-reader-verification.json",
+      "sha256": "e9acc9fd284ec8471c7fc56db9484ab05768f2494f9abded471e8a89b88f7c69"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/pin-impact.json",
+      "sha256": "15dcf5c86fcdef7dfac9f9f472ac0ffccf03be31d23c1bbd786ab3d24a35cd52"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/ontology_semantic.diff",
+      "sha256": "f591534276bd5f3bc0ee50d57dc7da0e33039f389b7961f41ed6f2d22c6e31f8"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/test_semantic_index.diff",
+      "sha256": "3e0023743a008f43ea601149ae1eaf2e3ba3c55bb371f8ea89409a8ae333324d"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/measure_index.py",
+      "sha256": "999cacefc283d5b0ab0024c2ea748f617c3592b24b6bc6e0e741bf7db8bf4f94"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/verify_current_payload.py",
+      "sha256": "dc37d812b4e0457df9460482401f9bc6d360d12d9dd95e41637e9a1e88113d51"
+    }
+  ],
+  "existing_loader_and_all_other_functions_unchanged": true,
+  "limits": [
+    "Production build was subsequently performed by manager and is linked as separately owned evidence. Root retrieval and acceptance remain manager-owned.",
+    "Actual saved embeddings were read using the production model. The index reader check redirected only the absent index path to worker evidence, not a root publication.",
+    "Future corpus growth can exceed the unchanged limit and must remain an explicit embedding_limit failure."
+  ],
+  "manager_next": {
+    "bounds_unchanged": [
+      2000,
+      8000,
+      16000000,
+      2000000
+    ],
+    "byte_headroom": 275621,
+    "command": ".venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root \"$PWD\" build-semantic-index",
+    "expected_current_matrix_bytes": 1724379,
+    "reopen": "Run advanced-health or ontology_semantic.health, then selected semantic-search and exact-ID precedence; refresh affected full-helper contexts after final publications/configuration changes."
+  },
+  "outcome": "Lossless compact schema-1 JSON removes serialization whitespace so the complete approved corpus fits the unchanged 2 MB owner boundary.",
+  "pin_impact": {
+    "adapter_digest_still_exact": true,
+    "changed_helper": {
+      "path": ".agents/skills/ontology/scripts/ontology_semantic.py",
+      "sha256": "1ca23f73750442e5a853c013d8c251de93b83997590e7d5c97e7d2cccd588d44"
+    },
+    "current_guard_adapters_sha256": "15ed385b2891e0ade6b6a127b98c275c16e5ca6d08563957bf9986a1a6d1bbfc",
+    "full_ontology_context_affected": true,
+    "guard_adapter_manifest_affected": false,
+    "qualified_guard_adapters_sha256": "15ed385b2891e0ade6b6a127b98c275c16e5ca6d08563957bf9986a1a6d1bbfc",
+    "required_refresh": "Exact full-helper contexts are stale: regenerate affected ontology projections/indexes or revalidate pending proposals/frozen-input packets. Standards worker certification and actual guard adapter/engine qualification remain unchanged by this patch. No pin is rewritten.",
+    "standards_worker_manifest_affected": false
+  },
+  "protected": "No Task, ontology graph, config, runtime/model or root index writes. No limits relaxed, records omitted, vectors rounded, new dependencies, schema migration, or Git mutation.",
+  "schema_version": 1,
+  "status": "bounded_fix_verified_source_frozen",
+  "stopping_condition": "Reached: scoped source frozen, complete-corpus measurement, focused checks, compatibility and exact pin impacts supplied.",
+  "subtask_id": "S-SEMANTIC-SIZE-G2"
+}

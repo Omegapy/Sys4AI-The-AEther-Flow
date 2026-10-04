@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "queries": [
+    {
+      "mode": "text",
+      "expected_note_present": true,
+      "result": {
+        "path": "Verification/aether-complete-initialization/manager/g3/final-memory-text-query.json",
+        "sha256": "3d1cdb2d3ef8eadafb5f4165ab929513ab5a9628207c6e801fc0da35c6382376"
+      },
+      "returned": 1
+    },
+    {
+      "mode": "vector",
+      "expected_note_present": true,
+      "result": {
+        "path": "Verification/aether-complete-initialization/manager/g3/final-memory-vector-query.json",
+        "sha256": "bb132f773798da3b4de6ffb4f03bee81d6951f8cdb93169085c1fab4a1310edc"
+      },
+      "returned": 20
+    },
+    {
+      "mode": "hybrid",
+      "expected_note_present": true,
+      "result": {
+        "path": "Verification/aether-complete-initialization/manager/g3/final-memory-hybrid-query.json",
+        "sha256": "3fcffbfc02b11074bb5d3e23b945149ea6adf4872f7cbb2692aecfec4b98c138"
+      },
+      "returned": 20
+    }
+  ],
+  "configured_default_all_corpus_hybrid": {
+    "path": "Verification/aether-complete-initialization/manager/g3/final-memory-default-all-query.json",
+    "sha256": "f50173a8385b6379ef36c34c89d4a7205065a56c53f35b59cf9cd22448f905f2"
+  },
+  "saved_notes_auto_lexical_by_contract": {
+    "path": "Verification/aether-complete-initialization/manager/g3/final-memory-default-query.json",
+    "sha256": "f8658e96873d6d7db70224fa186b80fee93aefa2af669b356d2bb9d20d06e921"
+  },
+  "lexical_exact": {
+    "path": "Verification/aether-complete-initialization/manager/g3/final-memory-lexical-query.json",
+    "sha256": "12a931a937568ab263cb29eb80939591a710589ce7fedd93c4bba95a2337df63"
+  },
+  "note": {
+    "path": "MEMORY/MEM-20261004-CEB8E324.md",
+    "sha256": "e41d41bf3ac46770689caa9adae2b03dbca998639ab7fe64fc1ef258655ac2b6"
+  },
+  "separate_read_preservation": {
+    "queries": "Configured all-corpus hybrid, saved-note lexical and exact full note",
+    "file_count": 245,
+    "bytes_and_mtimes_preserved": true,
+    "before": {
+      "path": "Verification/aether-complete-initialization/manager/g3/final-memory-read-preservation-before.json",
+      "sha256": "3f1f25a3c64a82244434aeedd372d56865b7346ae3b055bdb0f8fdf03a40ff7e"
+    },
+    "after_snapshot_sha256": "17e9a5f4bd1d99153391f8ad43bcb8ee6c9ad686c72da4fb7bf83c5aa0160ca5"
+  },
+  "meaning": "Actual enabled current text/vector/hybrid and configured all-corpus hybrid default. Saved-note selection deliberately stays lexical before truncation; it does not claim semantic ranking. Conceptual vector/hybrid queries use actual local embeddings."
+}

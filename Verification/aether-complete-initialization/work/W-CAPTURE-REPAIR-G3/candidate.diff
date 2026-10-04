@@ -1,0 +1,61 @@
+--- .agents/skills/memory/scripts/memory_capture.py
++++ candidate/.agents/skills/memory/scripts/memory_capture.py
+@@ -138,4 +138,4 @@
+ 
+ ONTOLOGY_GUARDED_ACTIONS = ['set_capture', 'capture']
+ set_capture = _ontology_guard_adapter(set_capture, 'memory', 'root', ['memory.yaml'])
+-capture = _ontology_guard_adapter(capture, 'memory', 'root', ['memory.yaml'])
++capture = _ontology_guard_adapter(capture, 'memory', 'root', ['MEMORY'])
+--- .agents/skills/agent-task/scripts/task_state.py
++++ candidate/.agents/skills/agent-task/scripts/task_state.py
+@@ -1595,7 +1595,7 @@
+ 
+ # Read-only optional Curator bridge. Only the exact reviewed adapter buffers may
+ # execute; customized project Python is reported unavailable and never imported.
+-CURATOR_AWARENESS_PINS = {'curator_policy': '6abbb157522ae151e60b3fc82704b6d9eb968c212cca27879dcd093985db568b', 'curator_classification': '00fbfcd59e69e510781e35da03c5207ae8b929956c3b40b7643405a3a0d5c858', 'curator_confinement': '56ccebc71ff1308a808701823317e49465ba1c4f2772d1f486e1a80093b50b42', 'curator_events': '15a74065e77baac8aa67f6f2c5c422d603756eec48a3815adebfd91f59ffa3e2', 'curator_queue': '731914209668fd45a7fa068da97a10eaac039793e7991ec016fd1feecd672aaf', 'curator_workspace': '12beabf09bebb1385eaba4a84034f3c4e1e7f52e147e3d74cb2f0dafd9437362', 'curator_awareness': '7e44001a0f549fb364cf19204d8150a2407a4d193ab3af73eb80fd2fc8eb1178'}
++CURATOR_AWARENESS_PINS = {'curator_policy': '6abbb157522ae151e60b3fc82704b6d9eb968c212cca27879dcd093985db568b', 'curator_classification': '00fbfcd59e69e510781e35da03c5207ae8b929956c3b40b7643405a3a0d5c858', 'curator_confinement': '6fe4c3161d9ed43aa8b4fea89559b272780c157e3922c84f5ff7f25c1e82f872', 'curator_events': '15a74065e77baac8aa67f6f2c5c422d603756eec48a3815adebfd91f59ffa3e2', 'curator_queue': '731914209668fd45a7fa068da97a10eaac039793e7991ec016fd1feecd672aaf', 'curator_workspace': '12beabf09bebb1385eaba4a84034f3c4e1e7f52e147e3d74cb2f0dafd9437362', 'curator_awareness': '7e44001a0f549fb364cf19204d8150a2407a4d193ab3af73eb80fd2fc8eb1178'}
+ 
+ 
+ def curator_awareness(project_root, affected_paths, *, required=False):
+--- .agents/skills/collaborate/scripts/collaboration_task.py
++++ candidate/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -11,7 +11,7 @@
+ _TASK_MODULES = {}
+ _TASK_LOCK = Lock()
+ # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
+-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'a0771eb2b011aa6656c3de49b9898b8057b274ecee16d36cc4c197f27c5bff3d', '.agents/skills/agent-task/scripts/orchestration_state.py': '6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
++OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '3a8e780ceab49fd4ef322c06ba04104e7992e418f06120dc4fc6eab831200b62', '.agents/skills/agent-task/scripts/orchestration_state.py': '6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+ 
+ 
+--- .agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ candidate/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -55,7 +55,7 @@
+         ".agents/skills/memory/scripts/basic_memory_adapter.py": "6020b9e0619450da051febdc7f5ea6328cbd97647cb3ad38292c9e7e6fa699db",
+         ".agents/skills/memory/scripts/basic_memory_projection.py": "a3e254131a88936f6a1a1eb292afea2d3645261ebde99632cae847b278dce512",
+         ".agents/skills/memory/scripts/memory.py": "06b26f0c7c48e0d73a9c7b1d1c7520bb72db832166cd9116508a2fe06b1d3d2f",
+-        ".agents/skills/memory/scripts/memory_capture.py": "0d3340dc4657205698416b870d1315d752aa641367d9b70ffc10e479a2967c70",
++        ".agents/skills/memory/scripts/memory_capture.py": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7",
+         ".agents/skills/memory/scripts/memory_core.py": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f",
+         ".agents/skills/memory/scripts/memory_evidence.py": "28f30641a83a640e669611a932293501293246936b27d5098645fe28a854ae3b",
+         ".agents/skills/memory/scripts/memory_maintenance.py": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073",
+@@ -109,7 +109,7 @@
+         ".agents/skills/agent-task/assets/TASK.md.template": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+         ".agents/skills/agent-task/assets/Task-Response.md.template": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+         ".agents/skills/agent-task/scripts/orchestration_state.py": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809",
+-        ".agents/skills/agent-task/scripts/task_state.py": "a0771eb2b011aa6656c3de49b9898b8057b274ecee16d36cc4c197f27c5bff3d",
++        ".agents/skills/agent-task/scripts/task_state.py": "3a8e780ceab49fd4ef322c06ba04104e7992e418f06120dc4fc6eab831200b62",
+         ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
+         ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+       }
+--- .agents/skills/collaborate/scripts/collaboration_install.py
++++ candidate/.agents/skills/collaborate/scripts/collaboration_install.py
+@@ -9,7 +9,7 @@
+ OWNER_MARKER = '<!-- sys4ai:collaboration-owner-gates-v1 -->'
+ PACKAGE = '.agents/skills/collaborate'
+ # Fixed reviewed provider declaration, independent of selected-project code.
+-PROFILES_SHA256 = 'f6b7d0ab58b5537cff4d4de3643e79dca95166adb418471b430ab54015609860'
++PROFILES_SHA256 = '9183b6a1cdd765380ee2a9ae01ee0b591fc1f1788f9b6e30615200a07bc3c764'
+ REQUIRED_FILES = (
+     'SKILL.md', 'README.md',
+     'references/collaboration-contract.md', 'references/commands.md',

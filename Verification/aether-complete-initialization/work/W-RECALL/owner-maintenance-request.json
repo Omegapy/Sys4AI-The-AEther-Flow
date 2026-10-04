@@ -1,0 +1,47 @@
+{
+  "owner": "confirmed current Task manager with fresh exact maintenance grant",
+  "status": "pending_successor_generation",
+  "prerequisites": [
+    "Current selected backend/model runtime ready under Basic Memory owner contracts.",
+    "Core .venv (Python 3.12 + pinned PyMuPDF) must invoke reindex, because build_normalized runs in the caller; the backend helper starts its own separate worker.",
+    "Finalize corpus/configuration and producer source changes before obtaining the concrete reindex payload."
+  ],
+  "commands": [
+    [
+      ".venv/bin/python",
+      "-B",
+      ".agents/skills/memory/scripts/memory.py",
+      "--project-root",
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+      "reindex-payload"
+    ],
+    [
+      ".venv/bin/python",
+      "-B",
+      ".agents/skills/memory/scripts/memory.py",
+      "--project-root",
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+      "reindex",
+      "--grant-file",
+      "CURRENT_EXACT_GRANT",
+      "--actor",
+      "CURRENT_NATIVE_MANAGER",
+      "--expected-payload-sha256",
+      "FRESH_REVIEWED_PAYLOAD_DIGEST"
+    ]
+  ],
+  "grant_paths": [
+    ".sys4ai/memory/projection",
+    ".sys4ai/memory/index",
+    ".sys4ai/memory/normalized",
+    ".sys4ai/memory/backend-config",
+    ".sys4ai/memory/maintenance"
+  ],
+  "normalization_contract": "Schema-1 products retain their existing outer shape; PDF document gains current project/root, producer hashes and extractor_version. A completed reindex journal must contain the exact product bytes/hash, source path/hash and current config digest. No manual receipt fabrication or query-side rebuild.",
+  "remaining_validation": [
+    "Actual owner_read memory lexical query must return a result attributed to Research/Problems/source-boundary-audit/source-boundary-audit.pdf with page locator after maintenance.",
+    "Observe unchanged canonical/source/product hashes across reads.",
+    "Recheck fresh actual app launch/session under successor integration scope.",
+    "Review stale historical note evidence; current exact note body is available, but MEM-20261003-9B2F8E41 has verified_current false after helper edit."
+  ]
+}

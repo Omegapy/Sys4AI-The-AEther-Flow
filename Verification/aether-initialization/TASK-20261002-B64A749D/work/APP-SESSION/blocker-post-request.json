@@ -1,0 +1,41 @@
+{
+  "operation_id": "work_owner_unavailable_v1",
+  "thread_id": "app_session_work_owner",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "APP-SESSION",
+  "type": "blocker",
+  "title": "Actual Work route cannot read the Task owner",
+  "body": "The single supported launcher opened Home. Actual Work returned partial: task Coverage unavailable, owner_unavailable; TRD and plan records were visible, but the qualification Task was omitted. Stopped on this required-route defect. The owned reading session was revoked and its exact service stopped; no runtime receipt or listener remains.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Route the observed Task-reader defect to the original preparation owner. Stop this runtime assignment after evidence and cleanup; do not treat remaining reader routes as observed.",
+  "urgency": "blocker",
+  "targets": [
+    {
+      "path": ".agents/skills/ontology/scripts/project_app.py",
+      "sha256": "316e5276874e0729e0775664c63b5d63801e31dd168d9deaf677b986807bf04d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/APP-SESSION/observations.json",
+      "sha256": "caad27f6134622a5384d8c44b01eb01d300bad9543a7e99af76aac16697835d0"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/APP-SESSION/cleanup.json",
+      "sha256": "a5d5de87cd6ae74e8c42960d486bf8c195077a0077ceaf142328bb5e4c8abf0c"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/APP-SESSION/work-owner-unavailable.png",
+      "sha256": "d76f7e61385fbddd398565aad3899fe413e144b29d9dcb2228ee6d0d58a97a3a"
+    }
+  ],
+  "limitations": [
+    "Observation only; root cause not diagnosed."
+  ],
+  "material": true
+}

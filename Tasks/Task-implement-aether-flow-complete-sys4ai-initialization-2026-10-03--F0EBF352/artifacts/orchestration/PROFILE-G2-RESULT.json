@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "assignment_id": "W-PROFILE-G2",
+  "subtask_id": "S-PROFILE-G2",
+  "task_id": "TASK-20261003-F0EBF352",
+  "execution": "EXEC-AETHER-COMPLETE-20261003",
+  "generation": 2,
+  "baseline": "68af08d9322c90f4095b41c1909e93e9ad938c0eb78ed84f2d4b9b40c1d40798",
+  "producer": "/root/aether_complete_manager_g2/profile_authority",
+  "status": "implemented_and_focused_checks_passed",
+  "outcome": "Profile configuration accepts a current schema-1 Task manager through the existing exact manager/native owner checks, while retaining legacy Director authority, overlap rejection, guarded dispatch, locking, exact configuration intent, replay and partial receipt recovery.",
+  "changed_files": [
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_profiles.py",
+      "before_sha256": "770c9604f2e8ea8ce16a3953858ae1e2019049a318dda5ea481857a524aa7ea8",
+      "after_sha256": "ac208672f4a9ae996fb92f505e5827db5303a5cfe2b3d0d2494935b3a4626d2b"
+    },
+    {
+      "path": ".agents/skills/ontology/tests/test_advanced_profiles.py",
+      "before_sha256": "53f32dbdb7c2b741d69bcef710d55b4b5aad47d8d728727f8b94e9b8374fe81a",
+      "after_sha256": "359ab991b8f24c756fd81da935396adb82745dc92299590dd33ddd6a2b8780bf"
+    },
+    {
+      "path": ".agents/skills/ontology/tests/test_guard_profiles.py",
+      "before_sha256": "12c8c83c41cac126e5a62ea5b6078542fcbc9248b779bc17495a24eb38818a2b",
+      "after_sha256": "b70791e1d1e5f8e138271beed2fb6d61b7220096d8af05d9412161038a74e3f9"
+    },
+    {
+      "path": ".agents/skills/ontology/references/standards.md",
+      "before_sha256": "1c610842375aa7c65722c24d6fd6ea404b4ca77073c2ed28cb5c1dc25525fd30",
+      "after_sha256": "79ccfcd80116417ca286cc29943ed4eefae99db378f8d1242259b8fb0378a9fd"
+    },
+    {
+      "path": ".agents/skills/ontology/references/commands.md",
+      "before_sha256": "15b26f867a1445b50ec600d995db98dd7fbcf3321cb952ca7a6f99466fde64ef",
+      "after_sha256": "9f2ef6f8f46fad37132eec0257df23da009bf01bbf0dd55a5f6f1f25650d7d33"
+    }
+  ],
+  "diff": {
+    "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/changes.diff",
+    "sha256": "9a1e6f5c91f68e8c586be477a72012d1078dd5d78e31ed037ffa2f46d0d16e23"
+  },
+  "checks": [
+    {
+      "name": "baseline existing profile authority checks",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest discover -s .agents/skills/ontology/tests -p test_advanced_profiles.py -v",
+      "result": "4 existing tests passed before edits; observed tool output"
+    },
+    {
+      "name": "regression reproduction before helper repair",
+      "result": "new current-manager case failed because authority.task was rejected as unsupported; existing four Director tests continued to pass",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/regression-before.txt",
+        "sha256": "a68e7dffeef63be5b062808275adffb9c0c9272b10fe11576bbfa1e0fd3cc8e6"
+      }
+    },
+    {
+      "name": "focused authority and recovery tests",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest discover -s .agents/skills/ontology/tests -p test_advanced_profiles.py -v",
+      "exit_code": 0,
+      "tests": 8,
+      "skipped": 0,
+      "result": "passed",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/tests-advanced.txt",
+        "sha256": "c2d524171cd363f9258402863345656703a1c0981eb8ee73fbac8ed38dde89d9"
+      }
+    },
+    {
+      "name": "initial guard test dependency observation",
+      "result": "three tests skipped before project standards runtime certification existed; this is not counted as verification",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/tests-guards.txt",
+        "sha256": "16a05dc27707efae2aef74ae75320317b3ea56969a261af7b7f4998abaf99c03"
+      }
+    },
+    {
+      "name": "focused actual guarded profile dispatch",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest discover -s .agents/skills/ontology/tests -p test_guard_profiles.py -v",
+      "exit_code": 0,
+      "tests": 3,
+      "skipped": 0,
+      "result": "passed",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/tests-guards-certified.txt",
+        "sha256": "3a3dfe2022f0bca1ff08041aa075fa1bd66291a0fecc9248dc4db25bdf3edb98"
+      },
+      "selected_runtime_certification": {
+        "path": ".venv-ontology-standards/certification.json",
+        "sha256": "8d998785bb1c555c4e0ee71f25668df0153a3cf33abe32b1cdeb8f88ffd7f4e0"
+      }
+    },
+    {
+      "name": "syntax and exact final edit checks",
+      "result": "AST parsing passed for all three edited Python files; all five live file hashes equal post-hashes.json; final unified diff inspected",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/pre-hashes.json",
+          "sha256": "8d0196e7bbbc813e82bea7bc8f23acbc83afa13665355ed48b1ed619f30293be"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/post-hashes.json",
+          "sha256": "3ab3d44b9e5f7cc137e0adb0e9570ac630adc551adfdb23fae7ad65bc4718ef1"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/changes.diff",
+          "sha256": "9a1e6f5c91f68e8c586be477a72012d1078dd5d78e31ed037ffa2f46d0d16e23"
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "Current exact manager grant with current native observation, Task/root/revision/execution/generation/write scope is accepted through the existing owner.",
+      "status": "focused behavior verified",
+      "evidence": "The real installed Task validator and validate_manager_binding are exercised by disposable manager fixtures; guarded fixture dispatch calls the actual certified standards backend. Native observations in tests are explicitly synthetic. Production root configuration remains manager work."
+    },
+    {
+      "criterion": "Stale generation, wrong actor, stale revision, insufficient scope, absent native observation and Director overlap remain rejected.",
+      "status": "passed",
+      "evidence": "Focused tests reject changed generation, wrong exact Task digest, Task/execution/assignment identifiers, wrong running actor, absent roster observation, expired observation, wrong project, missing configuration write scope and overlapping Director."
+    },
+    {
+      "criterion": "Existing exact configuration, lock, current guard adapter, pre/post recovery and receipt semantics remain intact; affected focused tests pass.",
+      "status": "passed",
+      "evidence": "Eight authority/recovery and three actual guard tests pass. Positive enable/replay/receipt recovery preserves Task bytes; stale guard adapter and missing backend fail without changing config; enabled guards prevent standards disablement. Authorize remains before and within the unchanged publication lock."
+    },
+    {
+      "criterion": "Only exact needed helper/tests/contract guidance changes occur, with inspectable pre/post hashes and no canonical configuration or runtime writes.",
+      "status": "passed within worker scope",
+      "evidence": "Only the five explicitly granted code/test/reference files and this worker evidence directory were written. Disposable test fixtures exercise configuration in temporary projects; this worker did not run root configure/setup or mutate real canonical configuration/runtime/Task/knowledge/corpus."
+    }
+  ],
+  "collaboration": {
+    "policy": {
+      "path": "Tasks/Task-implement-aether-flow-complete-sys4ai-initialization-2026-10-03--F0EBF352/artifacts/orchestration/POL-PROFILE-G2.json",
+      "sha256": "fde9eb9614f3063cef7bcccdf7303dfae26578e058352296090b06badc032c86"
+    },
+    "checkpoints": [
+      {
+        "phase": "start",
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "returned": 0
+      },
+      {
+        "phase": "before shared interface use",
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "returned": 0
+      },
+      {
+        "phase": "before candidate submission",
+        "checkpoint": "bc73125e12fd267cf72cead18d90bb5b36bdb3daf95e0b89cf654e47096cd184",
+        "returned": 1,
+        "observation": "Own material notice plus manager actual-notification and reading receipts; no peer objection."
+      },
+      {
+        "phase": "before final handoff",
+        "evidence": {
+          "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/final-collaboration-checkpoint.json",
+          "sha256": "dfec66ccd5f908332bf5a7be52b327af8122da614cc2a305822c8820143cbeea"
+        },
+        "observation": "Two own notices visible, no additional participant message and no omitted visible coverage."
+      }
+    ],
+    "material_notice": {
+      "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/collaboration/messages/profile_authority_ready.json",
+      "sha256": "478685f1df8beb2278ea7126c16ce0a605ba4ee04f605a2c60aae07bd6382ea3"
+    },
+    "followup": {
+      "path": "Verification/aether-complete-initialization/work/W-PROFILE-G2/collaboration/messages/profile_guard_checks_passed.json",
+      "sha256": "1fdd2db0ba8824f3105056775e96d69dbf9107e446a46a78ce9582e73adbd010"
+    },
+    "transport": "Actual send_message calls returned no payload; uncertain sender receipts retained. The manager separately recorded observation and acknowledgement of the initial material notice. Formal disposition remains manager-owned."
+  },
+  "pin_and_certification_effects": [
+    "ontology_profiles.py is a guarded setup adapter. Existing guard manifests/bootstrap bound to its prior hash need the supported guard repair/setup owner after exact final bytes are frozen.",
+    "ontology_core snapshots all ontology*.py helpers. Requests, validation, compiled products, wiki and semantic indexes carrying the old full helper context must be rechecked/refreshed through their owners. A request prepared before this edit cannot be silently reused.",
+    "Standards fingerprint WORKER_FILES excludes ontology_profiles.py, so this edit alone does not alter the standards worker certification fingerprint. The final guarded tests used the new project-local certificate supplied by the manager.",
+    "Package installation inventories or external owner profiles that pin changed full-package bytes require separate owner review; this worker did not rewrite any pin, inventory, setup receipt or certification.",
+    "Schema-1 profile manager authority explicitly supports orchestration version 1 only. Protected-native orchestration version 2 remains rejected until separately implemented under its existing owner protocol."
+  ],
+  "limitations": [
+    "No production root profile configure operation was executed by this worker; actual manager roster/lease use is the next integration check.",
+    "Disposable tests label native receipts synthetic and make no native execution independence claim.",
+    "No broad suite, corpus rebuild, PDF review, root runtime provisioning, canonical knowledge publication or Git operation was performed."
+  ],
+  "stopping_condition": "Exact helper/tests/references repair and all 11 focused checks delivered; stopped before root profile configuration/setup."
+}

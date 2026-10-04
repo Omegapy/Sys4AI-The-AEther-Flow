@@ -1,0 +1,158 @@
+test_current_manager_enable_replay_and_partial_receipt_recovery (test_advanced_profiles.ManagerProfileConfiguration.test_current_manager_enable_replay_and_partial_receipt_recovery) ... ERROR
+test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) ... 
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='generation') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='sha256') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='task_id') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='execution_id') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='assignment_id') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='actor') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='native observation') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='expired') ... FAIL
+  test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='project') ... FAIL
+test_manager_without_configuration_scope_is_rejected (test_advanced_profiles.ManagerProfileConfiguration.test_manager_without_configuration_scope_is_rejected) ... FAIL
+test_protected_native_task_cannot_use_schema_one_profile_grant (test_advanced_profiles.ManagerProfileConfiguration.test_protected_native_task_cannot_use_schema_one_profile_grant) ... FAIL
+test_incomplete_enabled_guard_fails_closed (test_advanced_profiles.ProfileConfiguration.test_incomplete_enabled_guard_fails_closed) ... ok
+test_partial_receipt_recovery (test_advanced_profiles.ProfileConfiguration.test_partial_receipt_recovery) ... ok
+test_selected_enable_and_replay (test_advanced_profiles.ProfileConfiguration.test_selected_enable_and_replay) ... ok
+test_wrong_or_expired_authority_preserves_config (test_advanced_profiles.ProfileConfiguration.test_wrong_or_expired_authority_preserves_config) ... ok
+
+======================================================================
+ERROR: test_current_manager_enable_replay_and_partial_receipt_recovery (test_advanced_profiles.ManagerProfileConfiguration.test_current_manager_enable_replay_and_partial_receipt_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 88, in test_current_manager_enable_replay_and_partial_receipt_recovery
+    result = configure_profile(self.root, 'standards', True, self.expected, self.authority)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_profiles.py", line 172, in configure_profile
+    exact(authority,('schema_version','operation_id','operation','project_id','profile','enabled','expected_config_sha256',
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_core.py", line 45, in exact
+    require(set(required) <= set(value) <= set(required) | set(optional), "unsupported_fields", "Missing required fields or unsupported profile fields: " + ", ".join(sorted((set(required)-set(value)) | (set(value)-set(required)-set(optional)))), path=path)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_core.py", line 40, in require
+    raise OntologyError(code, message, **location)
+ontology_core.OntologyError: Missing required fields or unsupported profile fields: task
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='generation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'manager_unconfirmed'
+- unsupported_fields
++ manager_unconfirmed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'task_changed'
+- unsupported_fields
++ task_changed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='task_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'manager_unconfirmed'
+- unsupported_fields
++ manager_unconfirmed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='execution_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'manager_unconfirmed'
+- unsupported_fields
++ manager_unconfirmed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='assignment_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'manager_unconfirmed'
+- unsupported_fields
++ manager_unconfirmed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='actor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'manager_unconfirmed'
+- unsupported_fields
++ manager_unconfirmed
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='native observation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'publisher_not_running'
+- unsupported_fields
++ publisher_not_running
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='expired')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'grant_expired'
+- unsupported_fields
++ grant_expired
+
+
+======================================================================
+FAIL: test_invalid_manager_bindings_and_director_overlap_preserve_config (test_advanced_profiles.ManagerProfileConfiguration.test_invalid_manager_bindings_and_director_overlap_preserve_config) (label='project')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 128, in test_invalid_manager_bindings_and_director_overlap_preserve_config
+    self.assertEqual(error.exception.code, code)
+AssertionError: 'unsupported_fields' != 'grant_project'
+- unsupported_fields
++ grant_project
+
+
+======================================================================
+FAIL: test_manager_without_configuration_scope_is_rejected (test_advanced_profiles.ManagerProfileConfiguration.test_manager_without_configuration_scope_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 139, in test_manager_without_configuration_scope_is_rejected
+    self.assertEqual(error.exception.code, 'manager_scope')
+AssertionError: 'unsupported_fields' != 'manager_scope'
+- unsupported_fields
++ manager_scope
+
+
+======================================================================
+FAIL: test_protected_native_task_cannot_use_schema_one_profile_grant (test_advanced_profiles.ManagerProfileConfiguration.test_protected_native_task_cannot_use_schema_one_profile_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_advanced_profiles.py", line 148, in test_protected_native_task_cannot_use_schema_one_profile_grant
+    self.assertEqual(error.exception.code, 'grant_version')
+AssertionError: 'unsupported_fields' != 'grant_version'
+- unsupported_fields
++ grant_version
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.545s
+
+FAILED (failures=11, errors=1)

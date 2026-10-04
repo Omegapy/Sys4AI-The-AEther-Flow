@@ -1,0 +1,3109 @@
+{
+  "schema_version": 1,
+  "assessment": "All implementation/runtime outcomes supported; acceptance becomes complete only with successful final-preservation.json and final-acceptance-manifest.json.",
+  "source_plan": {
+    "path": "Implementation_Plans/Plan_aether-flow-complete-sys4ai-initialization_2026-10-04_7B06B457/plan.json",
+    "sha256": "562926d6289978d0dd42969bf192682892a5e1648695282899ef24e0024bac86"
+  },
+  "counts": {
+    "requirements": 33,
+    "criteria": 97,
+    "phases": 9,
+    "steps": 31
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Keep requirements approval separate from execution authority",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "User execution authority, the confirmed generation-3 manager and exact operation grants remain distinct from requirements approval and the draft source plan. Earlier completed records retain their identities and states.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-001-AC-01",
+          "criterion": "This capture creates only the new managed TRD and its generated index, apart from required bounded session observations; its approval records document completion only.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "User execution authority, the confirmed generation-3 manager and exact operation grants remain distinct from requirements approval and the draft source plan. Earlier completed records retain their identities and states.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/execution-authority.json",
+              "sha256": "7c40499a1592dece5c628f0ee495570036528b8fb8496f89322802b99320bd73"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-001-AC-02",
+          "criterion": "Any later execution uses separately activated owners and exact operation-specific grants; the earlier approved TRD and completed plan/Task retain their identities and states.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "User execution authority, the confirmed generation-3 manager and exact operation grants remain distinct from requirements approval and the draft source plan. Earlier completed records retain their identities and states.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/execution-authority.json",
+              "sha256": "7c40499a1592dece5c628f0ee495570036528b8fb8496f89322802b99320bd73"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Plan approval does not authorize implementation or mutate TRD/Task state."
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Define readiness for every applicable feature area",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "All 18 audit areas identify their owner and distinguish installation, enablement, content, runtime, publication and historical evidence. Current health explicitly requires every selected optional profile.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-002-AC-01",
+          "criterion": "Every audit area has a stated target, current evidence or limitation, applicable requirement links and an owning component; depot-only responsibilities and excluded services are explicitly distinguished.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 18 audit areas identify their owner and distinguish installation, enablement, content, runtime, publication and historical evidence. Current health explicitly requires every selected optional profile.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-002-AC-02",
+          "criterion": "All six findings and every selected optional profile are required for the new target; default aggregate health cannot omit them or equate static setup with runtime success.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 18 audit areas identify their owner and distinguish installation, enablement, content, runtime, publication and historical evidence. Current health explicitly requires every selected optional profile.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not claim readiness by omitting required selected profiles/products."
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Preserve the existing project and scientific meaning",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The scientific graph and deliveries retain their meaning and exact source bytes. Binding normalization preserves every citation on its canonical entity. The final 845-path and 121-artifact preservation audit is the terminal acceptance gate.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-003-AC-01",
+          "criterion": "Changes are attributable to these requirements and preserve unrelated pre-existing modifications and untracked work, the three license files, locked core ontology meanings and project identity.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The scientific graph and deliveries retain their meaning and exact source bytes. Binding normalization preserves every citation on its canonical entity. The final 845-path and 121-artifact preservation audit is the terminal acceptance gate.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/baseline.json",
+              "sha256": "b2c5bdd22b5406a48102fce0bcb74c70ffc3024242285597f3c040febe4126c7"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-003-AC-02",
+          "criterion": "Knowledge content continues to distinguish the physical source ontology, the adopted GR benchmark and Sys4AI ontology software; no operational feature or inference result is presented as a physical derivation.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The scientific graph and deliveries retain their meaning and exact source bytes. Binding normalization preserves every citation on its canonical entity. The final 845-path and 121-artifact preservation audit is the terminal acceptance gate.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/baseline.json",
+              "sha256": "b2c5bdd22b5406a48102fce0bcb74c70ffc3024242285597f3c040febe4126c7"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not rewrite scientific claims, locked core semantics, licensing or unrelated pre-existing work."
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Restore coherent collaboration installation bindings",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The reviewed pin repair and supported installation renewal reconcile both collaboration integrity layers. Current enabled/ready health, Task validity and retained capacity behavior are supported by separate evidence.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-004-AC-01",
+          "criterion": "The installed adapter, complete owner profile, all owner-file pins and both integrity layers agree with reviewed current bytes and have attributable maintenance/adoption provenance.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The reviewed pin repair and supported installation renewal reconcile both collaboration integrity layers. Current enabled/ready health, Task validity and retained capacity behavior are supported by separate evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-collaboration-validation.json",
+              "sha256": "16f864828fa57632f95d8c8d9bb98e01e77ffe34e63689123d4a98620f50b210"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-task-validation.json",
+              "sha256": "d231d73d85db1ca24040a46012d7ff817fd3626a4681f2df009380e9aa9f660e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-004-AC-02",
+          "criterion": "The installed collaboration health check exits successfully with enabled and ready true; neither suppression of the gate nor blind restoration of old owner files qualifies.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The reviewed pin repair and supported installation renewal reconcile both collaboration integrity layers. Current enabled/ready health, Task validity and retained capacity behavior are supported by separate evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-collaboration-validation.json",
+              "sha256": "16f864828fa57632f95d8c8d9bb98e01e77ffe34e63689123d4a98620f50b210"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-task-validation.json",
+              "sha256": "d231d73d85db1ca24040a46012d7ff817fd3626a4681f2df009380e9aa9f660e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-004-AC-03",
+          "criterion": "Current Task/artifact validation and the reviewed capacity behavior remain valid after the repair.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The reviewed pin repair and supported installation renewal reconcile both collaboration integrity layers. Current enabled/ready health, Task validity and retained capacity behavior are supported by separate evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-collaboration-validation.json",
+              "sha256": "16f864828fa57632f95d8c8d9bb98e01e77ffe34e63689123d4a98620f50b210"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-task-validation.json",
+              "sha256": "d231d73d85db1ca24040a46012d7ff817fd3626a4681f2df009380e9aa9f660e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not suppress integrity gates or blindly restore old owner bytes."
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Establish current governed collaboration use",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Current workers used exact registered policies, native identities, inherited settings and four participant checkpoints. Notification, reading and owner disposition remain distinct. All seven subtasks have attributable current producers; no scientific pilot was manufactured.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-005-AC-01",
+          "criterion": "Current work retains the required start/resume, shared-interface, candidate-revision and final-handoff checkpoints when applicable; message posting, notification observation, reading and owner disposition have distinct evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current workers used exact registered policies, native identities, inherited settings and four participant checkpoints. Notification, reading and owner disposition remain distinct. All seven subtasks have attributable current producers; no scientific pilot was manufactured.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/repair-material-assessments.json",
+              "sha256": "863a2c8aed82151caecbb473afe643f25602593825e8140527d2b0d84bf75325"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-assessed-snapshot.json",
+              "sha256": "758bcf3bc45320d07994cc67c43a0dc66f8c07771f5adc5a8693b6ba612dfb53"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-assessed-snapshot.json",
+              "sha256": "2aa419663a8444b95cacf215ff684cc7f1c5412aa932efe7720a2019b18b6d3c"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-005-AC-02",
+          "criterion": "An actual permitted exchange and current selected snapshot are inspectable without impersonating historical agents, creating an unnecessary scientific pilot or replacing native receipts with file-record counts.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current workers used exact registered policies, native identities, inherited settings and four participant checkpoints. Notification, reading and owner disposition remain distinct. All seven subtasks have attributable current producers; no scientific pilot was manufactured.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/repair-material-assessments.json",
+              "sha256": "863a2c8aed82151caecbb473afe643f25602593825e8140527d2b0d84bf75325"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-assessed-snapshot.json",
+              "sha256": "758bcf3bc45320d07994cc67c43a0dc66f8c07771f5adc5a8693b6ba612dfb53"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-assessed-snapshot.json",
+              "sha256": "2aa419663a8444b95cacf215ff684cc7f1c5412aa932efe7720a2019b18b6d3c"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-005-AC-03",
+          "criterion": "Required logical teams, independent candidate/review boundaries, exact inherited settings and the sole canonical writer remain intact.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current workers used exact registered policies, native identities, inherited settings and four participant checkpoints. Notification, reading and owner disposition remain distinct. All seven subtasks have attributable current producers; no scientific pilot was manufactured.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/repair-material-assessments.json",
+              "sha256": "863a2c8aed82151caecbb473afe643f25602593825e8140527d2b0d84bf75325"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-assessed-snapshot.json",
+              "sha256": "758bcf3bc45320d07994cc67c43a0dc66f8c07771f5adc5a8693b6ba612dfb53"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-assessed-snapshot.json",
+              "sha256": "2aa419663a8444b95cacf215ff684cc7f1c5412aa932efe7720a2019b18b6d3c"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not impersonate historical agents or create redundant scientific pilots."
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Make matching saved lessons discoverable",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The original regression demonstrates saved-note discovery beyond 15 document hits at the owner selection boundary. Current isolated reads and Chrome open the exact active repair note with its complete body and evidence.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-006-AC-01",
+          "criterion": "A focused regression with a matching active note beyond fifteen document hits makes that note reachable in Lessons through supported selection or bounded continuation.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original regression demonstrates saved-note discovery beyond 15 document hits at the owner selection boundary. Current isolated reads and Chrome open the exact active repair note with its complete body and evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-006-AC-02",
+          "criterion": "The existing precise-query path still opens the exact current note with its body, lifecycle, applicability and evidence; corpus permissions and result bounds remain enforced.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original regression demonstrates saved-note discovery beyond 15 document hits at the owner selection boundary. Current isolated reads and Chrome open the exact active repair note with its complete body and evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-006-AC-03",
+          "criterion": "The repair reaches the owner-query selection boundary and does not rely solely on filtering or slicing an already truncated client result.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original regression demonstrates saved-note discovery beyond 15 document hits at the owner selection boundary. Current isolated reads and Chrome open the exact active repair note with its complete body and evidence.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not widen corpus permissions or hide upstream truncation with a client-only slice."
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Provide usable source extraction in the reader's actual runtime",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The current isolated child owner extracts attributable permitted TeX and research-audit PDF text with exact closure checks and -I -S -B. Eleven checks over five actual calls preserved 185 files in bytes and timestamps. Extraction limits remain explicit.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-007-AC-01",
+          "criterion": "A permitted representative TeX source and the retained research-audit PDF yield attributable text matches through the actual app owner runtime using declared available extraction dependencies.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current isolated child owner extracts attributable permitted TeX and research-audit PDF text with exact closure checks and -I -S -B. Eleven checks over five actual calls preserved 185 files in bytes and timestamps. Extraction limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-007-AC-02",
+          "criterion": "Literal TeX extraction limits, unsupported content, truncation and inaccessible sources remain explicit; successful saved-note discovery is not described as failed solely because another corpus source has a limitation.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current isolated child owner extracts attributable permitted TeX and research-audit PDF text with exact closure checks and -I -S -B. Eleven checks over five actual calls preserved 185 files in bytes and timestamps. Extraction limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-007-AC-03",
+          "criterion": "Extraction preserves source bytes and allowlists and makes no claim of mathematical understanding, visual PDF review or app-wide PDF-body indexing.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current isolated child owner extracts attributable permitted TeX and research-audit PDF text with exact closure checks and -I -S -B. Eleven checks over five actual calls preserved 185 files in bytes and timestamps. Extraction limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not enable arbitrary site-packages, network access or writes in the isolated reader."
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Represent the complete manuscript family",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "All nine manuscript identities, scientific roles and PDF companions are represented, with 16 dependency and eight overlap edges. Current source validators, the installed reader and Chrome navigation confirm the selected content.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-008-AC-01",
+          "criterion": "All nine manuscript identities, scientific roles, current source locations and TeX/PDF companions are discoverable; supported shared dependencies and overlap links agree with the family inventory.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All nine manuscript identities, scientific roles and PDF companions are represented, with 16 dependency and eight overlap edges. Current source validators, the installed reader and Chrome navigation confirm the selected content.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-008-AC-02",
+          "criterion": "Each project assertion has exact permitted source provenance and appropriate status; making a file readable does not count as modeling its meaning.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All nine manuscript identities, scientific roles and PDF companions are represented, with 16 dependency and eight overlap edges. Current source validators, the installed reader and Chrome navigation confirm the selected content.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "Populate the central physics concepts, assumptions and outcomes",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Twenty-three central concepts retain source support for unresolved assumptions, the separate GR benchmark, reconstruction targets, research modes and four outcome categories. Both inspected traversals preserve scoped outcomes; no new physics is asserted.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-009-AC-01",
+          "criterion": "Coverage includes the stated source manifold and unresolved source-order notion, missing source dynamics/metric/clock rules, the separately adopted GR benchmark, reconstruction targets, fixed-assumption versus open-construction modes, and the four documented outcome categories.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Twenty-three central concepts retain source support for unresolved assumptions, the separate GR benchmark, reconstruction targets, research modes and four outcome categories. Both inspected traversals preserve scoped outcomes; no new physics is asserted.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-009-AC-02",
+          "criterion": "Relevant manuscript statements and the retained source-boundary result have exact locators, assumption/dependency links and truthful status; unresolved work and scoped negative outcomes retain their limits.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Twenty-three central concepts retain source support for unresolved assumptions, the separate GR benchmark, reconstruction targets, research modes and four outcome categories. Both inspected traversals preserve scoped outcomes; no new physics is asserted.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-009-AC-03",
+          "criterion": "A representative traversal links a manuscript, an assumption or target, and its supported outcome or gap without repurposing shared Curator/system terms or inventing scientific claims.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Twenty-three central concepts retain source support for unresolved assumptions, the separate GR benchmark, reconstruction targets, research modes and four outcome categories. Both inspected traversals preserve scoped outcomes; no new physics is asserted.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "Describe the project's operating processes",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Six process descriptions retain 35 exact source selectors. The research process has eight ordered steps; five others truthfully remain unordered. Actual reader and Chrome observations preserve ownership, review, delivery and pending-work boundaries.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-010-AC-01",
+          "criterion": "Research descriptions identify question/source/mode boundaries, current Task ownership, review gates and outcome handoff; delivery descriptions identify build, all-page review and promotion boundaries.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Six process descriptions retain 35 exact source selectors. The research process has eight ordered steps; five others truthfully remain unordered. Actual reader and Chrome observations preserve ownership, review, delivery and pending-work boundaries.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-010-AC-02",
+          "criterion": "Knowledge and session-maintenance descriptions identify the existing memory, ontology and Curator owners, exact review/publication boundaries and pending-work treatment without enabling a new workflow.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Six process descriptions retain 35 exact source selectors. The research process has eight ordered steps; five others truthfully remain unordered. Actual reader and Chrome observations preserve ownership, review, delivery and pending-work boundaries.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "Populate Explorer starting points and Processes",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The actual Explorer and Chrome reach 12 starting entries, Terms, details, relationships, sources, Map and six processes. Source-preserving normalization reduces references from 1,123 to 1,003 under the unchanged 1,024 limit, leaving 21.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-011-AC-01",
+          "criterion": "Overview offers working starting entries for project purpose, manuscript family, source/GR distinction and research use; Processes displays the selected descriptions from REQ-010.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual Explorer and Chrome reach 12 starting entries, Terms, details, relationships, sources, Map and six processes. Source-preserving normalization reduces references from 1,123 to 1,003 under the unchanged 1,024 limit, leaving 21.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-011-AC-02",
+          "criterion": "Terms, entry details, supported relationships and Map navigation reach the selected current records and source locators; configuration matches the child project identity.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual Explorer and Chrome reach 12 starting entries, Terms, details, relationships, sources, Map and six processes. Source-preserving normalization reduces references from 1,123 to 1,003 under the unchanged 1,024 limit, leaving 21.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/knowledge-adoption-final-manager-inspection.json",
+              "sha256": "a40f8cb965949ca40265168d4388b8a9280a63c7b675556cea5893e841ae3619"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Deliver a current compiled ontology and generated wiki",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The final compiled graph and generated wiki pass explicitly required health. Separate generated manuscript and relationship pages, their exact sources and all wiki links were directly checked.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-012-AC-01",
+          "criterion": "Health explicitly requiring compile and build-wiki passes against the final selected sources; the generated wiki exists with current input and generation bindings.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final compiled graph and generated wiki pass explicitly required health. Separate generated manuscript and relationship pages, their exact sources and all wiki links were directly checked.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/build-wiki.json",
+              "sha256": "03604bc8839e3808d9539ef7f5d7c90f0c8f57f83183886a6afabdcd78e7cfc2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/wiki-memory-walk.json",
+              "sha256": "9e7e2187da15efc54a755aad68b03500141d8482c6f93526842795fec20c6779"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-012-AC-02",
+          "criterion": "A representative manuscript/concept page and its relationships lead to their current supporting sources; the separate live Explorer is not used as evidence that the wiki exists.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final compiled graph and generated wiki pass explicitly required health. Separate generated manuscript and relationship pages, their exact sources and all wiki links were directly checked.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/build-wiki.json",
+              "sha256": "03604bc8839e3808d9539ef7f5d7c90f0c8f57f83183886a6afabdcd78e7cfc2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/wiki-memory-walk.json",
+              "sha256": "9e7e2187da15efc54a755aad68b03500141d8482c6f93526842795fec20c6779"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "Deliver current ontology-to-memory associations",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The final memory-link product passes explicitly required health. Both an active historical capacity successor and the current repair lesson can be followed to exact canonical notes and evidence. Thirty associations preserve ambiguity and exclusion labels; four inactive predecessors are excluded.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-013-AC-01",
+          "criterion": "Health explicitly requiring link-memory passes, and at least one applicable existing active operational lesson can be followed from a supported ontology association to its current canonical note and evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final memory-link product passes explicitly required health. Both an active historical capacity successor and the current repair lesson can be followed to exact canonical notes and evidence. Thirty associations preserve ambiguity and exclusion labels; four inactive predecessors are excluded.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/link-memory.json",
+              "sha256": "f405729480cfa19f3ed088378f16440722657444ee5b1ab39ee5c6562b948b6e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/wiki-memory-walk.json",
+              "sha256": "9e7e2187da15efc54a755aad68b03500141d8482c6f93526842795fec20c6779"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-013-AC-02",
+          "criterion": "Ambiguous and unmatched associations remain labeled; no arbitrary relation, fabricated physics lesson or change to memory-record schema is used to populate the product.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final memory-link product passes explicitly required health. Both an active historical capacity successor and the current repair lesson can be followed to exact canonical notes and evidence. Thirty associations preserve ambiguity and exclusion labels; four inactive predecessors are excluded.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/link-memory.json",
+              "sha256": "f405729480cfa19f3ed088378f16440722657444ee5b1ab39ee5c6562b948b6e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/wiki-memory-walk.json",
+              "sha256": "9e7e2187da15efc54a755aad68b03500141d8482c6f93526842795fec20c6779"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-013-AC-03",
+          "criterion": "Changed, added, excluded, stale or superseded records invalidate affected association readiness and are handled through an explicit owner rebuild.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final memory-link product passes explicitly required health. Both an active historical capacity successor and the current repair lesson can be followed to exact canonical notes and evidence. Thirty associations preserve ambiguity and exclusion labels; four inactive predecessors are excluded.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/link-memory.json",
+              "sha256": "f405729480cfa19f3ed088378f16440722657444ee5b1ab39ee5c6562b948b6e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/wiki-memory-walk.json",
+              "sha256": "9e7e2187da15efc54a755aad68b03500141d8482c6f93526842795fec20c6779"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not fabricate associations or change memory record schema."
+      ]
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "Run the child project independently of the depot environment",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The actual launcher and isolated reader select the child Python 3.12.13 arm64 environment. Separate memory, standards and semantic environments retain exact pins. Host prerequisites are documented; no copied environment or other-platform qualification is claimed.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-014-AC-01",
+          "criterion": "Core required helpers and the real project launcher run using the child project's selected environment without loading the depot's virtual environment or importing another project's installed packages.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual launcher and isolated reader select the child Python 3.12.13 arm64 environment. Separate memory, standards and semantic environments retain exact pins. Host prerequisites are documented; no copied environment or other-platform qualification is claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-014-AC-02",
+          "criterion": "The separate memory, ontology-standards and ontology-semantic environments satisfy their installed contracts; existing host Python/OS and external document-tool prerequisites are explicitly identified.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual launcher and isolated reader select the child Python 3.12.13 arm64 environment. Separate memory, standards and semantic environments retain exact pins. Host prerequisites are documented; no copied environment or other-platform qualification is claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-014-AC-03",
+          "criterion": "Missing or incompatible runtime prerequisites produce a specific non-ready result; no environment is copied or moved from another project.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual launcher and isolated reader select the child Python 3.12.13 arm64 environment. Separate memory, standards and semantic environments retain exact pins. Host prerequisites are documented; no copied environment or other-platform qualification is claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-isolated-readers.json",
+              "sha256": "17913d51eb0f68ecef9bba4eabcaac6af3774c391d1ad98777745cf48b6fa795"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not copy another project environment or promise unsupported platforms."
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "title": "Make runtime setup reproducible and bounded",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Exact runtime, dependency and model manifests retain reproducible setup routes. The prior bounded repeat setup preserved 51 canonical/configuration files. Normal reads perform no install, download or rebuild, and the current query observation preserved 245 files.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-015-AC-01",
+          "criterion": "Declared dependency locks, interpreter/platform requirements, model revisions/hashes and environment boundaries reproduce the selected runtime from a clean environment on the supported host.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Exact runtime, dependency and model manifests retain reproducible setup routes. The prior bounded repeat setup preserved 51 canonical/configuration files. Normal reads perform no install, download or rebuild, and the current query observation preserved 245 files.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/core-repeat-setup.json",
+              "sha256": "09d8adcc8ad22b260acd0048d307aa812091c937be8e28a532190b9c0abf696a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-015-AC-02",
+          "criterion": "A bounded repeat setup preserves canonical data and configuration, and records the actual installed versions and necessary external prerequisites; existing suitable tools are reused within their contracts.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Exact runtime, dependency and model manifests retain reproducible setup routes. The prior bounded repeat setup preserved 51 canonical/configuration files. Normal reads perform no install, download or rebuild, and the current query observation preserved 245 files.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/core-repeat-setup.json",
+              "sha256": "09d8adcc8ad22b260acd0048d307aa812091c937be8e28a532190b9c0abf696a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-015-AC-03",
+          "criterion": "Normal reads install no dependency, download no model and start no unrequested service; authorized setup and recovery remain distinct from ordinary use.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Exact runtime, dependency and model manifests retain reproducible setup routes. The prior bounded repeat setup preserved 51 canonical/configuration files. Normal reads perform no install, download or rebuild, and the current query observation preserved 245 files.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/core-repeat-setup.json",
+              "sha256": "09d8adcc8ad22b260acd0048d307aa812091c937be8e28a532190b9c0abf696a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Reads must not install, download or start unrequested services."
+      ]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "title": "Qualify and enable the supported local memory backend",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The pinned Basic Memory backend and model passed all 14 mandatory pilot gates and actual root qualification before enablement. Current operational health, index and queries pass. Canonical notes remain in MEMORY; vendor writer/cloud exclusions and actual confinement limits remain explicit.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-016-AC-01",
+          "criterion": "Exact dependency/model bytes, current project configuration, projection, immutable read-only index and compatibility/certification records agree; persistent backend and semantic settings are enabled.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The pinned Basic Memory backend and model passed all 14 mandatory pilot gates and actual root qualification before enablement. Current operational health, index and queries pass. Canonical notes remain in MEMORY; vendor writer/cloud exclusions and actual confinement limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-pilot-procedure-adaptation.json",
+              "sha256": "e088a7f42cfe0891a76cb51ea85ec2835167ceb48a3770c611242b0c3d8976d4"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-016-AC-02",
+          "criterion": "All mandatory actual pilot gates pass in the selected root/runtime; enabling flags, deterministic fixtures or a certificate for another root do not substitute for that qualification.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The pinned Basic Memory backend and model passed all 14 mandatory pilot gates and actual root qualification before enablement. Current operational health, index and queries pass. Canonical notes remain in MEMORY; vendor writer/cloud exclusions and actual confinement limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-pilot-procedure-adaptation.json",
+              "sha256": "e088a7f42cfe0891a76cb51ea85ec2835167ceb48a3770c611242b0c3d8976d4"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-016-AC-03",
+          "criterion": "Canonical notes remain in MEMORY; vendor write/config/cloud interfaces are unavailable through the integration, and query network/filesystem restrictions are reported at their actual enforcement level.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The pinned Basic Memory backend and model passed all 14 mandatory pilot gates and actual root qualification before enablement. Current operational health, index and queries pass. Canonical notes remain in MEMORY; vendor writer/cloud exclusions and actual confinement limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-pilot-procedure-adaptation.json",
+              "sha256": "e088a7f42cfe0891a76cb51ea85ec2835167ceb48a3770c611242b0c3d8976d4"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Vendor writers and cloud interfaces must remain inaccessible through the integration."
+      ]
+    },
+    {
+      "requirement_id": "REQ-017",
+      "title": "Demonstrate useful memory text, vector and hybrid retrieval",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Actual final text, vector, hybrid and configured-default all-corpus queries return permitted sources, alongside lexical and complete-note access. The query observation preserved 245 files. Negative, frozen-context and interruption tests retain their original provenance and limits.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-017-AC-01",
+          "criterion": "Representative enabled-root queries exercise each supported mode and return currently permitted canonical sources with identity, lifecycle, source hashes and limitations; a conceptual query exercises actual local embeddings.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Actual final text, vector, hybrid and configured-default all-corpus queries return permitted sources, alongside lexical and complete-note access. The query observation preserved 245 files. Negative, frozen-context and interruption tests retain their original provenance and limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-017-AC-02",
+          "criterion": "Operational backend health and the final enabled-root query pass after any configuration/reindex change.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Actual final text, vector, hybrid and configured-default all-corpus queries return permitted sources, alongside lexical and complete-note access. The query observation preserved 245 files. Negative, frozen-context and interruption tests retain their original provenance and limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-017-AC-03",
+          "criterion": "Unavailable, stale, uncertified or failed semantic state produces an explicit limitation and usable canonical/exact/lexical behavior; frozen Task queries retain their exact packet boundary.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Actual final text, vector, hybrid and configured-default all-corpus queries return permitted sources, alongside lexical and complete-note access. The query observation preserved 245 files. Negative, frozen-context and interruption tests retain their original provenance and limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-modes-summary.json",
+              "sha256": "7e0e70dda3f856c2dd795bf940293be437b8bcf89540b1dcd7ad333867689c5a"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-018",
+      "title": "Preserve capture and current memory projections",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The repaired guarded capture completed three honest historical supersessions and a distinct verified repair lesson. Original bodies, claims, origins and evidence are preserved. Final reindex completed separately. Archive validation retains expected historical diagnostics while current active operational health passes.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-018-AC-01",
+          "criterion": "The existing automatic-capture preference and compatible completion route remain intact, with no duplicate saver, synthetic lesson or transcript capture introduced for initialization.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The repaired guarded capture completed three honest historical supersessions and a distinct verified repair lesson. Original bodies, claims, origins and evidence are preserved. Final reindex completed separately. Archive validation retains expected historical diagnostics while current active operational health passes.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/completion-checkpoint.json",
+              "sha256": "13b886cf5a2bae4a5cdda6afb6057b7d5d92f84cc638b753904c910ab517a229"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/final-completion-disposition.json",
+              "sha256": "b42cf1d3674a40cbd3e0e18a4b7586373d94943e3089545e4ec73a705554a824"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-archive-validation.json",
+              "sha256": "bcb536177bdd2242d433b743088831300067c28fd488d7acfa64e7244e950888"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-018-AC-02",
+          "criterion": "Permitted corpus changes, producer/configuration changes and lifecycle changes are reflected in an explicitly authorized reindex and current projection/index/certificate bindings.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The repaired guarded capture completed three honest historical supersessions and a distinct verified repair lesson. Original bodies, claims, origins and evidence are preserved. Final reindex completed separately. Archive validation retains expected historical diagnostics while current active operational health passes.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/completion-checkpoint.json",
+              "sha256": "13b886cf5a2bae4a5cdda6afb6057b7d5d92f84cc638b753904c910ab517a229"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/final-completion-disposition.json",
+              "sha256": "b42cf1d3674a40cbd3e0e18a4b7586373d94943e3089545e4ec73a705554a824"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-archive-validation.json",
+              "sha256": "bcb536177bdd2242d433b743088831300067c28fd488d7acfa64e7244e950888"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-018-AC-03",
+          "criterion": "Canonical publication, derived reindex and recovery retain separate exact receipts and existing owner grants; durable configuration and pending journals are preserved.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The repaired guarded capture completed three honest historical supersessions and a distinct verified repair lesson. Original bodies, claims, origins and evidence are preserved. Final reindex completed separately. Archive validation retains expected historical diagnostics while current active operational health passes.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/completion-checkpoint.json",
+              "sha256": "13b886cf5a2bae4a5cdda6afb6057b7d5d92f84cc638b753904c910ab517a229"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/final-completion-disposition.json",
+              "sha256": "b42cf1d3674a40cbd3e0e18a4b7586373d94943e3089545e4ec73a705554a824"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-reindex-summary.json",
+              "sha256": "590b7fa554b5b45e94867e2a225b06ad562ff22364f87512b419d0fe354e4f22"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-memory-archive-validation.json",
+              "sha256": "bcb536177bdd2242d433b743088831300067c28fd488d7acfa64e7244e950888"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not create synthetic lessons or treat durable journals as disposable caches."
+      ]
+    },
+    {
+      "requirement_id": "REQ-019",
+      "title": "Qualify the ontology standards runtime",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The actual host certification covers the ten required cases, with current worker, interpreter and package pins after interchange recertification. Explicit operational standards health passes under unchanged resource and confinement limits.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-019-AC-01",
+          "criterion": "Actual selected interpreter, worker and package bytes match certification covering required file/network denial, parser behavior, time/memory/cancellation termination, bounded output, malformed IPC and worker failure.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual host certification covers the ten required cases, with current worker, interpreter and package pins after interchange recertification. Explicit operational standards health passes under unchanged resource and confinement limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-019-AC-02",
+          "criterion": "Operational standards health passes; unsupported confinement or changed certified inputs remain non-ready until the supported qualification or recertification completes.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual host certification covers the ten required cases, with current worker, interpreter and package pins after interchange recertification. Explicit operational standards health passes under unchanged resource and confinement limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-019-AC-03",
+          "criterion": "The separate runtime retains the installed finite resource ceilings and source confinement; a healthy core ontology does not substitute for standards-runtime readiness.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The actual host certification covers the ten required cases, with current worker, interpreter and package pins after interchange recertification. Explicit operational standards health passes under unchanged resource and confinement limits.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-020",
+      "title": "Make standards queries, validation and interchange operational",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The current confined query and complete SHACL validation pass. A selected three-record export and 72-quad re-import preserve manifest and semantic hashes as unapproved draft data. Three derived identity conflicts remain explicit. Original rejection tests and output limits are retained.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-020-AC-01",
+          "criterion": "A representative source-backed SPARQL query and complete SHACL validation run through the actual confined backend, with selected graph scope, current input context and truthful completeness.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current confined query and complete SHACL validation pass. A selected three-record export and 72-quad re-import preserve manifest and semantic hashes as unapproved draft data. Three derived identity conflicts remain explicit. Original rejection tests and output limits are retained.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-query.json",
+              "sha256": "bf2215996f20750949994056426669b563e3e32c062f757a845e06fd9d486360"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-shacl.json",
+              "sha256": "71819c38f7e64ba66474d0a843ff6a12c4a0848ff6cb25212c1056877131ab14"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-interchange-summary.json",
+              "sha256": "e5beac79d9f800561bad8befc810b424fe1ce0386dd0716bdf98216bfbe2b669"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/interchange-adoption-final-manager-inspection.json",
+              "sha256": "560cd6396dd08048aa16758c7f224b9450b5718b8fac5f6beb17f367426a0f87"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-020-AC-02",
+          "criterion": "A bounded export retains its provenance manifest, and re-import of a permitted supported selection yields attributed draft proposal data without automatic canonical publication or unreported semantic loss.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current confined query and complete SHACL validation pass. A selected three-record export and 72-quad re-import preserve manifest and semantic hashes as unapproved draft data. Three derived identity conflicts remain explicit. Original rejection tests and output limits are retained.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-query.json",
+              "sha256": "bf2215996f20750949994056426669b563e3e32c062f757a845e06fd9d486360"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-shacl.json",
+              "sha256": "71819c38f7e64ba66474d0a843ff6a12c4a0848ff6cb25212c1056877131ab14"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-interchange-summary.json",
+              "sha256": "e5beac79d9f800561bad8befc810b424fe1ce0386dd0716bdf98216bfbe2b669"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/interchange-adoption-final-manager-inspection.json",
+              "sha256": "560cd6396dd08048aa16758c7f224b9450b5718b8fac5f6beb17f367426a0f87"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-020-AC-03",
+          "criterion": "Updates, federation, unselected retrieval and executable extensions remain rejected; violations, unsupported forms, resource limits and processing failures remain distinct from success.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current confined query and complete SHACL validation pass. A selected three-record export and 72-quad re-import preserve manifest and semantic hashes as unapproved draft data. Three derived identity conflicts remain explicit. Original rejection tests and output limits are retained.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-query.json",
+              "sha256": "bf2215996f20750949994056426669b563e3e32c062f757a845e06fd9d486360"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-root-shacl.json",
+              "sha256": "71819c38f7e64ba66474d0a843ff6a12c4a0848ff6cb25212c1056877131ab14"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/standards-interchange-summary.json",
+              "sha256": "e5beac79d9f800561bad8befc810b424fe1ce0386dd0716bdf98216bfbe2b669"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/interchange-adoption-final-manager-inspection.json",
+              "sha256": "560cd6396dd08048aa16758c7f224b9450b5718b8fac5f6beb17f367426a0f87"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-021",
+      "title": "Make finite inference operational and attributable",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The current complete closure diagnostic is trusted within its finite profile; it is not full proof delivery. A separate bounded goal has an inspectable exact-premise proof. Retained oracle and negative checks distinguish failure states and confer neither publication authority nor physical proof.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-021-AC-01",
+          "criterion": "Operational inference qualification checks the selected closure with truthful completeness and the required supported-positive comparison against the pinned oracle.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current complete closure diagnostic is trusted within its finite profile; it is not full proof delivery. A separate bounded goal has an inspectable exact-premise proof. Retained oracle and negative checks distinguish failure states and confer neither publication authority nor physical proof.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-diagnostic.json",
+              "sha256": "451e409a57fece100e5e1bc6902d318953d6f764276a0e260ea0381fe1071f05"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-bounded-proof.json",
+              "sha256": "9cee2b96a11735566b8d9c647e8c0ac9599ee98b171cc58fba4291ff18370134"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/consistency-adoption-final-manager-inspection.json",
+              "sha256": "28627553ec8ec33217199acfe022d652f608b676c3885eaea9bb963b7e99676d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-021-AC-02",
+          "criterion": "A bounded goal produces an inspectable proof tied to exact premises, rule IDs and sources; full-closure counts/digests are not described as full proof delivery.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current complete closure diagnostic is trusted within its finite profile; it is not full proof delivery. A separate bounded goal has an inspectable exact-premise proof. Retained oracle and negative checks distinguish failure states and confer neither publication authority nor physical proof.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-diagnostic.json",
+              "sha256": "451e409a57fece100e5e1bc6902d318953d6f764276a0e260ea0381fe1071f05"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-bounded-proof.json",
+              "sha256": "9cee2b96a11735566b8d9c647e8c0ac9599ee98b171cc58fba4291ff18370134"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/consistency-adoption-final-manager-inspection.json",
+              "sha256": "28627553ec8ec33217199acfe022d652f608b676c3885eaea9bb963b7e99676d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-021-AC-03",
+          "criterion": "Unproven, contradicted, inconsistent and incomplete results remain distinguishable; unsupported axioms, stale premises and exceeded limits do not produce trusted complete conclusions.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current complete closure diagnostic is trusted within its finite profile; it is not full proof delivery. A separate bounded goal has an inspectable exact-premise proof. Retained oracle and negative checks distinguish failure states and confer neither publication authority nor physical proof.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-diagnostic.json",
+              "sha256": "451e409a57fece100e5e1bc6902d318953d6f764276a0e260ea0381fe1071f05"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-bounded-proof.json",
+              "sha256": "9cee2b96a11735566b8d9c647e8c0ac9599ee98b171cc58fba4291ff18370134"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/consistency-adoption-final-manager-inspection.json",
+              "sha256": "28627553ec8ec33217199acfe022d652f608b676c3885eaea9bb963b7e99676d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-021-AC-04",
+          "criterion": "Inference changes neither canonical assertions nor action authority and supplies no source-to-GR scientific proof.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current complete closure diagnostic is trusted within its finite profile; it is not full proof delivery. A separate bounded goal has an inspectable exact-premise proof. Retained oracle and negative checks distinguish failure states and confer neither publication authority nor physical proof.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-diagnostic.json",
+              "sha256": "451e409a57fece100e5e1bc6902d318953d6f764276a0e260ea0381fe1071f05"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/inference-root-bounded-proof.json",
+              "sha256": "9cee2b96a11735566b8d9c647e8c0ac9599ee98b171cc58fba4291ff18370134"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/consistency-adoption-final-manager-inspection.json",
+              "sha256": "28627553ec8ec33217199acfe022d652f608b676c3885eaea9bb963b7e99676d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Inference does not supply physical proof, canonical approval or action authority."
+      ]
+    },
+    {
+      "requirement_id": "REQ-022",
+      "title": "Make ontology semantic retrieval operational",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The final pinned semantic index was rebuilt, and a conceptual query used actual local embeddings. Stable IDs and exact vocabulary resolved first without embeddings. Retained old-format, stale, malformed and oversize tests keep their original fixture limits; similarity confers no authority.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-022-AC-01",
+          "criterion": "The selected independent environment, model revision/hashes, index and approved source definitions are current; operational health exercises actual local embedding/retrieval.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final pinned semantic index was rebuilt, and a conceptual query used actual local embeddings. Stable IDs and exact vocabulary resolved first without embeddings. Retained old-format, stale, malformed and oversize tests keep their original fixture limits; similarity confers no authority.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/build-semantic-index.json",
+              "sha256": "9b4ef75be6ac92e00134356c63cb725fa27854821080b7c935ad92d09d0c0ded"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-conceptual.json",
+              "sha256": "1d4d73b86a8e84e1c4d8f075b23c7601c8246ead6fe36cc3f108930730c2c13f"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-stable-id.json",
+              "sha256": "f08e29c56d6f47c7379b4cf4e144c84a3e50d5e727fdb0f8fd3f579275f52096"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-exact-vocabulary.json",
+              "sha256": "549ed4f7d20f07abcc2424740fdc8ca2f845732bcdb4db872a80bc0d958c9339"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-manager-inspection.json",
+              "sha256": "d65466b3bab6f4182db40e278b10164c5776bbf9df4235c54a0d9127fdbf665c"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-022-AC-02",
+          "criterion": "A conceptual query yields source-backed similarity suggestions while stable IDs and exact vocabulary retain priority and scientific/status distinctions.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final pinned semantic index was rebuilt, and a conceptual query used actual local embeddings. Stable IDs and exact vocabulary resolved first without embeddings. Retained old-format, stale, malformed and oversize tests keep their original fixture limits; similarity confers no authority.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/build-semantic-index.json",
+              "sha256": "9b4ef75be6ac92e00134356c63cb725fa27854821080b7c935ad92d09d0c0ded"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-conceptual.json",
+              "sha256": "1d4d73b86a8e84e1c4d8f075b23c7601c8246ead6fe36cc3f108930730c2c13f"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-stable-id.json",
+              "sha256": "f08e29c56d6f47c7379b4cf4e144c84a3e50d5e727fdb0f8fd3f579275f52096"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-exact-vocabulary.json",
+              "sha256": "549ed4f7d20f07abcc2424740fdc8ca2f845732bcdb4db872a80bc0d958c9339"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-manager-inspection.json",
+              "sha256": "d65466b3bab6f4182db40e278b10164c5776bbf9df4235c54a0d9127fdbf665c"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-022-AC-03",
+          "criterion": "Changed source, configuration, model or index inputs produce a stale/unavailable result pending explicit rebuild; similarity does not approve a proposal or override frozen inputs.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The final pinned semantic index was rebuilt, and a conceptual query used actual local embeddings. Stable IDs and exact vocabulary resolved first without embeddings. Retained old-format, stale, malformed and oversize tests keep their original fixture limits; similarity confers no authority.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/build-semantic-index.json",
+              "sha256": "9b4ef75be6ac92e00134356c63cb725fa27854821080b7c935ad92d09d0c0ded"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-conceptual.json",
+              "sha256": "1d4d73b86a8e84e1c4d8f075b23c7601c8246ead6fe36cc3f108930730c2c13f"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-stable-id.json",
+              "sha256": "f08e29c56d6f47c7379b4cf4e144c84a3e50d5e727fdb0f8fd3f579275f52096"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/semantic-exact-vocabulary.json",
+              "sha256": "549ed4f7d20f07abcc2424740fdc8ca2f845732bcdb4db872a80bc0d958c9339"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/semantic-adoption-final-manager-inspection.json",
+              "sha256": "d65466b3bab6f4182db40e278b10164c5776bbf9df4235c54a0d9127fdbf665c"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": []
+    },
+    {
+      "requirement_id": "REQ-023",
+      "title": "Enable compatible action guards with actual dispatch evidence",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-023-AC-01",
+          "criterion": "The complete current installed adapter inventory and all mandatory actual-backend family cases satisfy the exact coverage contract, including positive dispatch, rejection, changed-context and supported recovery evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json",
+              "sha256": "c0e4078cd8d41145eaceb519a1145bacbe1bb40b48881eff2d71b6cade6cd091"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-023-AC-02",
+          "criterion": "Enablement has current native destination-local setup authority, immutable bindings and a completion receipt; synthetic fixture receipts remain labeled and do not supply real-root authority.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json",
+              "sha256": "c0e4078cd8d41145eaceb519a1145bacbe1bb40b48881eff2d71b6cade6cd091"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-023-AC-03",
+          "criterion": "A genuine authorized owner operation from this initialization work retains separate semantic conformance, owner permission, actual result and reopened-effect evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json",
+              "sha256": "c0e4078cd8d41145eaceb519a1145bacbe1bb40b48881eff2d71b6cade6cd091"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-023-AC-04",
+          "criterion": "Missing/stale evidence, unknown actions, backend failure, violations and limits fail closed; repair preserves the selected guard and supported exact recovery rather than bypassing it.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json",
+              "sha256": "c0e4078cd8d41145eaceb519a1145bacbe1bb40b48881eff2d71b6cade6cd091"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-023-AC-05",
+          "criterion": "Reported coverage is restricted to supported public helper routes; direct shell/editor/native-host and third-party writes are not claimed to be intercepted.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Guard coverage retains 48 family cases: 12 affected cases were rerun and 36 unchanged cases retain exact original attribution. Actual guarded capture and publications separately prove dispatch, owner permission, results and reopened effects. Health alone is not dispatch; direct filesystem/native writes are outside interception.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json",
+              "sha256": "c0e4078cd8d41145eaceb519a1145bacbe1bb40b48881eff2d71b6cade6cd091"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not disable guards on failure or claim interception of direct filesystem/native tools."
+      ]
+    },
+    {
+      "requirement_id": "REQ-024",
+      "title": "Preserve trusted knowledge publication under enabled profiles",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The current guide proposal completed exact validation, review, grant, guarded publication and reopening; stale prior review was rejected. The later core binding normalization used exact preview, review and a current owner grant. Imported/generated drafts remain separate from canonical publication.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-024-AC-01",
+          "criterion": "A required project-content update or its applicable current evidence demonstrates exact source/target validation, attributable review, current owner grant, guarded publication and reopened canonical/receipt state.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current guide proposal completed exact validation, review, grant, guarded publication and reopening; stale prior review was rejected. The later core binding normalization used exact preview, review and a current owner grant. Imported/generated drafts remain separate from canonical publication.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/owner-preview-change-disposition.json",
+              "sha256": "aad9af4f7e8a23e130cdc2c0269553a99050a0612bcdae2ceb9f7e2c0737c738"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-024-AC-02",
+          "criterion": "Draft/imported/generated suggestions remain separate from approved content; source changes invalidate affected review and publication eligibility.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current guide proposal completed exact validation, review, grant, guarded publication and reopening; stale prior review was rejected. The later core binding normalization used exact preview, review and a current owner grant. Imported/generated drafts remain separate from canonical publication.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/owner-preview-change-disposition.json",
+              "sha256": "aad9af4f7e8a23e130cdc2c0269553a99050a0612bcdae2ceb9f7e2c0737c738"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-024-AC-03",
+          "criterion": "No browser authoring route, direct backend writer, blanket grant or rewritten historical receipt substitutes for the trusted owner workflow.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The current guide proposal completed exact validation, review, grant, guarded publication and reopening; stale prior review was rejected. The later core binding normalization used exact preview, review and a current owner grant. Imported/generated drafts remain separate from canonical publication.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/owner-preview-change-disposition.json",
+              "sha256": "aad9af4f7e8a23e130cdc2c0269553a99050a0612bcdae2ceb9f7e2c0737c738"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not revive browser authoring or use blanket publication grants."
+      ]
+    },
+    {
+      "requirement_id": "REQ-025",
+      "title": "Complete a genuinely needed Curator maintenance operation",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "A genuine needed Curator wiki operation completed in 0.88 seconds, with 546 outputs reopened and its exact delivery consumed. The standing controller selection is unchanged. No fake Task or gratuitous maintenance operation was introduced.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-025-AC-01",
+          "criterion": "The selected need, eligible operation, existing owner and exact authority are identified, and the operation produces an attributable completed owner receipt with directly inspected effects.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "A genuine needed Curator wiki operation completed in 0.88 seconds, with 546 outputs reopened and its exact delivery consumed. The standing controller selection is unchanged. No fake Task or gratuitous maintenance operation was introduced.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-need.json",
+              "sha256": "7f813707fc0f507651ea0feff614f48aa4eccc9583045c0c10e6b37b0ded3f2d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-completed.json",
+              "sha256": "ca564bf1a950c1ebd0952df2829eee5fc8c9a8c6bba8328abf333fd070e3fa01"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-025-AC-02",
+          "criterion": "The operation preserves scientific/canonical ownership and the configured session budget; observation, queued input, dispatch or a simulated receipt alone does not qualify.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "A genuine needed Curator wiki operation completed in 0.88 seconds, with 546 outputs reopened and its exact delivery consumed. The standing controller selection is unchanged. No fake Task or gratuitous maintenance operation was introduced.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-need.json",
+              "sha256": "7f813707fc0f507651ea0feff614f48aa4eccc9583045c0c10e6b37b0ded3f2d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-completed.json",
+              "sha256": "ca564bf1a950c1ebd0952df2829eee5fc8c9a8c6bba8328abf333fd070e3fa01"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-025-AC-03",
+          "criterion": "Missing authority/runtime or a need larger than the bounded session budget leaves the obligation pending for its appropriate authorized execution; no fake Task, reopened completed Task or gratuitous edit is used to manufacture success.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "A genuine needed Curator wiki operation completed in 0.88 seconds, with 546 outputs reopened and its exact delivery consumed. The standing controller selection is unchanged. No fake Task or gratuitous maintenance operation was introduced.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-need.json",
+              "sha256": "7f813707fc0f507651ea0feff614f48aa4eccc9583045c0c10e6b37b0ded3f2d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-completed.json",
+              "sha256": "ca564bf1a950c1ebd0952df2829eee5fc8c9a8c6bba8328abf333fd070e3fa01"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not fabricate Tasks/receipts or perform gratuitous maintenance edits."
+      ]
+    },
+    {
+      "requirement_id": "REQ-026",
+      "title": "Reconcile Curator pending work without background execution",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Only the exact completed wiki delivery was consumed. Twelve earlier broad pending items and the later bounded catch-up observation remain attributable. Session mode is enabled; the standing controller, background scheduler, hooks and external notifications remain inactive.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-026-AC-01",
+          "criterion": "Exact deliveries are consumed only after corresponding completed owner outcomes; ineligible, unrelated, duplicate or unresolved items retain attributable dispositions without claiming the entire queue is complete.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Only the exact completed wiki delivery was consumed. Twelve earlier broad pending items and the later bounded catch-up observation remain attributable. Session mode is enabled; the standing controller, background scheduler, hooks and external notifications remain inactive.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/curator-awareness-disposition.json",
+              "sha256": "76d10bb617bf9b1a558e1a1c9f420ac4a1addc198c4c8163a91ffe791ed4bd4d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-026-AC-02",
+          "criterion": "Standing scheduler, autonomous background writes, service/hook installation and external notifications remain off; session observations and operation completion remain distinguishable.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Only the exact completed wiki delivery was consumed. Twelve earlier broad pending items and the later bounded catch-up observation remain attributable. Session mode is enabled; the standing controller, background scheduler, hooks and external notifications remain inactive.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/curator-awareness-disposition.json",
+              "sha256": "76d10bb617bf9b1a558e1a1c9f420ac4a1addc198c4c8163a91ffe791ed4bd4d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-026-AC-03",
+          "criterion": "Original work and pending obligations survive budget exhaustion or unavailable owners.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Only the exact completed wiki delivery was consumed. Twelve earlier broad pending items and the later bounded catch-up observation remain attributable. Session mode is enabled; the standing controller, background scheduler, hooks and external notifications remain inactive.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json",
+              "sha256": "691ebd56fd550345ef69575fb5673f2ea7740365522bd859ce8ae279de1c593e"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/curator-awareness-disposition.json",
+              "sha256": "76d10bb617bf9b1a558e1a1c9f420ac4a1addc198c4c8163a91ffe791ed4bd4d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Keep unattended scheduler, hooks, autonomous writes and external notifications off."
+      ]
+    },
+    {
+      "requirement_id": "REQ-027",
+      "title": "Reconcile mutable operational status with canonical state",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Mutable prior closeout, build, research and status guides now reflect completed qualification while retaining historical context and earlier limits. The runtime guide distinguishes archive diagnostics from current active health. New readiness belongs to the current result and is not backdated.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-027-AC-01",
+          "criterion": "Verification/aether-initialization/RESULT.md agrees with the canonical completed plan/Task, and affected build/recovery and research-record guides no longer present completed batches/native work as pending.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Mutable prior closeout, build, research and status guides now reflect completed qualification while retaining historical context and earlier limits. The runtime guide distinguishes archive diagnostics from current active health. New readiness belongs to the current result and is not backdated.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-027-AC-02",
+          "criterion": "Historical checkpoint statements retained for provenance are explicitly dated or labeled; immutable evidence, canonical history and known earlier verification limits remain intact.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Mutable prior closeout, build, research and status guides now reflect completed qualification while retaining historical context and earlier limits. The runtime guide distinguishes archive diagnostics from current active health. New readiness belongs to the current result and is not backdated.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-027-AC-03",
+          "criterion": "New optional-feature readiness claims are made only after their own qualification and cannot be backdated into the earlier completed scope.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Mutable prior closeout, build, research and status guides now reflect completed qualification while retaining historical context and earlier limits. The runtime guide distinguishes archive diagnostics from current active health. New readiness belongs to the current result and is not backdated.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/recall-adoption-final-manager-inspection.json",
+              "sha256": "28524b40be87c2202e6443d992893fd868800b5b13d66da185f78c8be71a0ec1"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guidance-published-summary.json",
+              "sha256": "6ecbb73aa15e7b1abb1816d957bf13f0cadf5801b7ad64a92059a567dd965212"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not rewrite immutable historical evidence or backdate newly qualified features."
+      ]
+    },
+    {
+      "requirement_id": "REQ-028",
+      "title": "Refresh dependent sources and products after final edits",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Home guidance, canonical source bindings and memory lifecycle are reconciled. The final wiki, links, semantic index and explicit core/advanced/memory health pass. Binding normalization did not change memory-index inputs; its previous actual reindex was reused only after current health verification.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-028-AC-01",
+          "criterion": "Edited source guidance receives the appropriate Home review, ontology source rebinding and memory evidence/lifecycle treatment; old approvals or historical note evidence are not silently rewritten.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Home guidance, canonical source bindings and memory lifecycle are reconciled. The final wiki, links, semantic index and explicit core/advanced/memory health pass. Binding normalization did not change memory-index inputs; its previous actual reindex was reused only after current health verification.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-028-AC-02",
+          "criterion": "Required compile/wiki/link products, both semantic indexes/projections, affected runtime certifications and guard bindings are current after the last material change, with exact owner receipts or explicit unresolved failures.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Home guidance, canonical source bindings and memory lifecycle are reconciled. The final wiki, links, semantic index and explicit core/advanced/memory health pass. Binding normalization did not change memory-index inputs; its previous actual reindex was reused only after current health verification.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-028-AC-03",
+          "criterion": "Previously valid unchanged evidence is reused only when all applicable input/output/context bindings still match.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Home guidance, canonical source bindings and memory lifecycle are reconciled. The final wiki, links, semantic index and explicit core/advanced/memory health pass. Binding normalization did not change memory-index inputs; its previous actual reindex was reused only after current health verification.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/home-current-source-adoption.json",
+              "sha256": "7fee1eef673cbd60c31f53550139d28e2070f8faccd05a559ff91ae9eceeef33"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/binding-normalization/published-summary.json",
+              "sha256": "84a2bd2d15ed875f0e303e479420b557300b5a3e48d2cd5a1c73e61fe75376d5"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not silently refresh historical evidence or reuse stale certification."
+      ]
+    },
+    {
+      "requirement_id": "REQ-029",
+      "title": "Verify the integrated project reader on the local runtime",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "The original launcher-created Chrome session passed Home, Work, Knowledge, Processes, Lessons, search and source access, plus exact-byte controls for all nine PDF routes. Session revocation and authenticated owned-service cleanup were observed. PDF pixels were blocked by browser security and are not claimed.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-029-AC-01",
+          "criterion": "One integrated session opens the correct child identity and exercises current Home, Work, curated Knowledge/Processes, repaired Lessons and representative unified search/source access.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original launcher-created Chrome session passed Home, Work, Knowledge, Processes, Lessons, search and source access, plus exact-byte controls for all nine PDF routes. Session revocation and authenticated owned-service cleanup were observed. PDF pixels were blocked by browser security and are not claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-029-AC-02",
+          "criterion": "The nine manuscript delivery routes retain valid exact-byte access and current source/PDF companions, using current retained checks where their bindings are unchanged; browser PDF rendering is claimed only when actually observed.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original launcher-created Chrome session passed Home, Work, Knowledge, Processes, Lessons, search and source access, plus exact-byte controls for all nine PDF routes. Session revocation and authenticated owned-service cleanup were observed. PDF pixels were blocked by browser security and are not claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-029-AC-03",
+          "criterion": "Closing the reading session revokes that session, and stopping the execution-owned service removes its listener/private receipt without affecting unrelated services.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "The original launcher-created Chrome session passed Home, Work, Knowledge, Processes, Lessons, search and source access, plus exact-byte controls for all nine PDF routes. Session revocation and authenticated owned-service cleanup were observed. PDF pixels were blocked by browser security and are not claimed.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/launcher-opened.json",
+              "sha256": "273c104b1a63e6b7bd604ee49e3b4ea1c969368f62b9807e675e4fd07066048a"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not claim unobserved browser PDF rendering or stop unrelated services."
+      ]
+    },
+    {
+      "requirement_id": "REQ-030",
+      "title": "Retain scientific delivery integrity and all-page review rules",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Current family and research validators pass for unchanged sources, outputs and dependencies. Historical reviews of 113 manuscript pages and three audit pages remain attributed as such. No PDF changed, so a new all-page review was not triggered. Earlier collaboration/history limits remain explicit.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-030-AC-01",
+          "criterion": "Current family/research validators and exact dependency/source/output bindings remain valid for unchanged deliveries; reused historical visual observations are labeled as such.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current family and research validators pass for unchanged sources, outputs and dependencies. Historical reviews of 113 manuscript pages and three audit pages remain attributed as such. No PDF changed, so a new all-page review was not triggered. Earlier collaboration/history limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/baseline.json",
+              "sha256": "b2c5bdd22b5406a48102fce0bcb74c70ffc3024242285597f3c040febe4126c7"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-030-AC-02",
+          "criterion": "Any necessary delivered PDF change follows the existing staged build, compatible bibliography/toolchain, exact promotion and visual inspection of every delivered page; sampled inspection does not establish full review.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current family and research validators pass for unchanged sources, outputs and dependencies. Historical reviews of 113 manuscript pages and three audit pages remain attributed as such. No PDF changed, so a new all-page review was not triggered. Earlier collaboration/history limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/baseline.json",
+              "sha256": "b2c5bdd22b5406a48102fce0bcb74c70ffc3024242285597f3c040febe4126c7"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-030-AC-03",
+          "criterion": "Earlier disclosed collaboration-checkpoint and auxiliary-history limitations remain visible and are not retroactively repaired by new evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Current family and research validators pass for unchanged sources, outputs and dependencies. Historical reviews of 113 manuscript pages and three audit pages remain attributed as such. No PDF changed, so a new all-page review was not triggered. Earlier collaboration/history limits remain explicit.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-retained-validators-summary.json",
+              "sha256": "2dc035d6165128ea19a1874232ffa20031eb752998b315ae4038cda3d2dcd4ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/baseline.json",
+              "sha256": "b2c5bdd22b5406a48102fce0bcb74c70ffc3024242285597f3c040febe4126c7"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not replace all-page visual review with samples for changed delivered PDFs."
+      ]
+    },
+    {
+      "requirement_id": "REQ-031",
+      "title": "Limit verification to necessary evidence",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Verification retains all mandatory pilot, certification and guard gates and focuses new checks on affected behavior. Current adopters preserve unchanged tests at their original provenance. No unrelated suite, speculative campaign or new scientific pilot was added.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-031-AC-01",
+          "criterion": "Verification maps each requirement to focused owner checks, actual required operations or still-current retained evidence; Lessons has its specific result-boundary regression and collaboration checks both integrity layers.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Verification retains all mandatory pilot, certification and guard gates and focuses new checks on affected behavior. Current adopters preserve unchanged tests at their original provenance. No unrelated suite, speculative campaign or new scientific pilot was added.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-031-AC-02",
+          "criterion": "Mandatory memory pilot, standards host certification and guard coverage are completed or shown current; minimal testing does not waive them.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Verification retains all mandatory pilot, certification and guard gates and focuses new checks on affected behavior. Current adopters preserve unchanged tests at their original provenance. No unrelated suite, speculative campaign or new scientific pilot was added.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-031-AC-03",
+          "criterion": "No superseded broad campaign, redundant scientific pilot, speculative fixture or unrelated suite is added; affected checks repeat only after relevant changes, failures or unresolved concerns.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Verification retains all mandatory pilot, certification and guard gates and focuses new checks on affected behavior. Current adopters preserve unchanged tests at their original provenance. No unrelated suite, speculative campaign or new scientific pilot was added.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/capture-repair-manager-inspection.json",
+              "sha256": "307053897fc205377fe719fc40cfcd7d38757d5e1da30bd0e01ecea5cb573a85"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+              "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json",
+              "sha256": "41cf4ee28d83d3297f49885b7e3431df02b996b30cc2f57482a44f481d404b3d"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not reinstate broad superseded testing or waive mandatory qualification."
+      ]
+    },
+    {
+      "requirement_id": "REQ-032",
+      "title": "Retain exact setup provenance and recoverable owner operations",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "Original setup history is preserved. Scoped atomic guard repair, metadata renewal and runtime packaging retain exact provenance. Rejections occurred before mutation; the interrupted generation-2 capture was recovered as its exact operation without blindly replaying it or rewriting history.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-032-AC-01",
+          "criterion": "Existing base setup receipt/history and project adaptations remain attributable; selected maintenance, package/profile configuration, runtime provisioning and generated-product changes retain exact current pre/post provenance through their owners.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Original setup history is preserved. Scoped atomic guard repair, metadata renewal and runtime packaging retain exact provenance. Rejections occurred before mutation; the interrupted generation-2 capture was recovered as its exact operation without blindly replaying it or rewriting history.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/app-build-publication.json",
+              "sha256": "baa47542c2aab079ab32a403f723efff43a35599efecdac46e70977d72ed72f6"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/recovery-checkpoint.json",
+              "sha256": "89cf33b2d0456d3e9acdc40dbca00634c9de266b6e1b687222a1e0a6b394d13b"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-032-AC-02",
+          "criterion": "Interrupted operations distinguish committed canonical state from pending products/indexes/receipts and use exact supported recovery without replaying unrelated Task or publication operations.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Original setup history is preserved. Scoped atomic guard repair, metadata renewal and runtime packaging retain exact provenance. Rejections occurred before mutation; the interrupted generation-2 capture was recovered as its exact operation without blindly replaying it or rewriting history.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/app-build-publication.json",
+              "sha256": "baa47542c2aab079ab32a403f723efff43a35599efecdac46e70977d72ed72f6"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/recovery-checkpoint.json",
+              "sha256": "89cf33b2d0456d3e9acdc40dbca00634c9de266b6e1b687222a1e0a6b394d13b"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-032-AC-03",
+          "criterion": "Unknown or conflicting bytes are preserved and reported; recovery does not silently replace the project with Template files or remove the entire .sys4ai state tree.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "Original setup history is preserved. Scoped atomic guard repair, metadata renewal and runtime packaging retain exact provenance. Rejections occurred before mutation; the interrupted generation-2 capture was recovered as its exact operation without blindly replaying it or rewriting history.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+              "sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/collaboration-renewal-result.json",
+              "sha256": "240e077ae48bf4eae3307cfa1d409f2230661bb9f2bb46b04b563418f4297a0b"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/app-build-publication.json",
+              "sha256": "baa47542c2aab079ab32a403f723efff43a35599efecdac46e70977d72ed72f6"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+              "sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g2/recovery-checkpoint.json",
+              "sha256": "89cf33b2d0456d3e9acdc40dbca00634c9de266b6e1b687222a1e0a6b394d13b"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not replace customized packages wholesale or delete the entire .sys4ai tree."
+      ]
+    },
+    {
+      "requirement_id": "REQ-033",
+      "title": "Deliver an evidence-backed complete-initialization assessment",
+      "disposition": "supported_pending_terminal_preservation_gate",
+      "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+      "criteria": [
+        {
+          "criterion_id": "REQ-033-AC-01",
+          "criterion": "Every requirement and all 18 audit areas have a disposition, with installation, enablement, content, runtime, publication and historical-evidence dimensions kept separate and linked to current evidence.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-033-AC-02",
+          "criterion": "Core health explicitly requires compile, build-wiki and link-memory; operational advanced health explicitly requires standards, inference, semantic and guards; enabled memory operational health and the integrated reader journey pass on final inputs.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-033-AC-03",
+          "criterion": "Guard-validator health is not substituted for dispatch, inference diagnostics are not substituted for proof delivery, and static installation or prior native IDs are not substituted for live operation.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-033-AC-04",
+          "criterion": "Completion is claimed only when every selected required outcome passes. Any unavailable or incomplete selected feature remains an explicit blocker; excluded/depot-only behavior and unobserved platform/browser behavior remain clearly bounded.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        },
+        {
+          "criterion_id": "REQ-033-AC-05",
+          "criterion": "The handoff supplies reproducible local operating/recovery guidance and exact final evidence without changing the earlier completed records or implying Git publication, deployment or a scientific breakthrough.",
+          "disposition": "supported_at_applicable_scope",
+          "assessment": "All 33 requirements, 97 criteria, 31 steps and 18 audit areas map to exact evidence. Selected operational health and the actual reader journey pass, with preservation as the terminal gate. Task, native goal, plan and TRD remain distinct. Claims are limited to the supported local host.",
+          "evidence": [
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/health.json",
+              "sha256": "f7f6a8b6afb2014300eef09c0e05b3471a177854816ec18b005ee96641c1dec2"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/advanced-health.json",
+              "sha256": "e84c9d1a07985060a1156a1ad9f5be66624bfaf7df0baa66b834a5d3a21c0ef9"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/post-normalization/memory-health.json",
+              "sha256": "c7ed32674bab5c8bc11ad3b967d411fcc99dc42373fcd2dc217b2efd6eeda7ed"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/browser-acceptance.json",
+              "sha256": "84f503a33197f7ea5fcd1d45db53018aa235f59f9ef0d4310ccaaac66b0ee71d"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/owned-service-cleanup.json",
+              "sha256": "52f8dbf70d619aebb7226ab5f298137628e8af7d52ec1eb81c8f62ced53c6a5c"
+            },
+            {
+              "path": "Verification/aether-complete-initialization/manager/g3/final-current-subtasks.json",
+              "sha256": "65d5ec9fd063b9ff538172e06d65d6073ed4f94ee72929cdec5cc74ea830de91"
+            }
+          ]
+        }
+      ],
+      "negative_requirements": [
+        "Do not claim complete initialization while a selected required outcome is incomplete."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "task_id": "TASK-001",
+      "title": "Freeze authority, current inputs and preservation baseline",
+      "phase_id": "PHASE-001",
+      "requirements": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Exact scope, source status, operation owners and permitted writes are recorded; no source or old Task/plan is silently transitioned.",
+        "Dirty working-tree and protected-path preimages are reviewable; each of 18 areas has its selected target and initial disposition.",
+        "Collaboration repair is an explicit prerequisite before shared execution; absence of authorized repair scope halts that path."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Renew the reviewed local collaboration installation",
+      "phase_id": "PHASE-001",
+      "requirements": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Both integrity layers match the complete reviewed package/owner profile; all five current owner pins and capacity semantics remain valid.",
+        "Normal collaboration health is enabled/ready without an inventory override; original setup and completed Task evidence are preserved.",
+        "Renewal records actual reviewed bytes and authority, never a fabricated success receipt or checksum-only bypass."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Establish the governed execution and collaboration record",
+      "phase_id": "PHASE-001",
+      "requirements": [
+        "REQ-001",
+        "REQ-005",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Actual current manager/native receipts, exact inherited settings, sole writer and granted namespaces are recorded.",
+        "One permitted actual exchange distinguishes posting, observed notification, acknowledged reading and owner disposition.",
+        "All applicable participant checkpoints and independent candidate/review barriers are retained throughout later work."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Declare reproducible runtime inputs",
+      "phase_id": "PHASE-002",
+      "requirements": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Tracked manifests identify all selected dependency/model locks, host prerequisites, owned environments and installation boundaries.",
+        "No copied virtual environment, unpinned replacement profile or cross-platform qualification claim is introduced."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Prepare and verify the child core environment",
+      "phase_id": "PHASE-002",
+      "requirements": [
+        "REQ-007",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Required standard-library helpers run in the child .venv and declared extraction packages are available in their authorized normalization context.",
+        "The launcher selects child Python 3.12; no depot virtual-environment package supplies a hidden dependency.",
+        "A bounded repeat setup preserves canonical content and reports a stable usable environment."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "Repair saved-note selection at the memory owner boundary",
+      "phase_id": "PHASE-002",
+      "requirements": [
+        "REQ-006",
+        "REQ-029",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "A matching eligible saved note beyond fifteen document hits is discoverable and opens with current full note/evidence.",
+        "Selection is bound through note revalidation; corpus permissions, mixed search and display bounds remain intact.",
+        "Actual edited memory helpers satisfy the reader compatibility manifest without broadening arbitrary code execution."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "Make isolated source recall consume verified extraction",
+      "phase_id": "PHASE-002",
+      "requirements": [
+        "REQ-007",
+        "REQ-014",
+        "REQ-015",
+        "REQ-018",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Actual isolated owner queries retrieve attributable text from a permitted TeX source and retained research-audit PDF.",
+        "Missing/stale/tampered normalization, changed source or revoked permission is rejected or explicitly unavailable; reads perform no product rebuild.",
+        "Extraction caveats remain distinct from saved-note discovery; isolation retains -I -S, no writes/network and no arbitrary site-packages."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "Prepare the complete manuscript-family knowledge increment",
+      "phase_id": "PHASE-003",
+      "requirements": [
+        "REQ-003",
+        "REQ-008"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "All nine manuscripts are represented with exact source locators and justified family/dependency relationships.",
+        "Source content and PDFs are unchanged; readability alone is not counted as semantic modeling."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-009",
+      "title": "Prepare central assumptions and outcome semantics",
+      "phase_id": "PHASE-003",
+      "requirements": [
+        "REQ-003",
+        "REQ-009",
+        "REQ-021"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Required central concepts and four outcome categories have exact support, status and dependency links.",
+        "A representative manuscript-to-assumption/target-to-outcome traversal is meaningful without claiming source-to-GR recovery."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-010",
+      "title": "Prepare research, delivery and maintenance navigation",
+      "phase_id": "PHASE-003",
+      "requirements": [
+        "REQ-010",
+        "REQ-011"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Overview selections cover purpose, family, source/benchmark distinction and research use.",
+        "Processes expose real owner/review/delivery/maintenance boundaries and resolve to supported current entries."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-011",
+      "title": "Publish the reviewed project knowledge and initial compile",
+      "phase_id": "PHASE-003",
+      "requirements": [
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-024",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "All family/domain/process entries and presentation references validate with current source/identity bindings.",
+        "Exact preview, grant, publication receipt and reopened canonical/compile state agree; no draft is silently promoted."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-012",
+      "title": "Correct mutable closeout and operating guidance",
+      "phase_id": "PHASE-004",
+      "requirements": [
+        "REQ-015",
+        "REQ-027",
+        "REQ-030"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Readers see the completed earlier Task/plan and verified delivery status, with no false claim that optional qualification has already passed.",
+        "Immutable receipts, scientific claims, source bindings and historical gaps remain intact."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-013",
+      "title": "Select one eligible Curator maintenance need",
+      "phase_id": "PHASE-004",
+      "requirements": [
+        "REQ-025",
+        "REQ-026"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "A real in-scope operation with current admitted owner and exact delivery/request bindings is selected.",
+        "The work fits the current session budget; larger or unauthorized obligations remain pending with attributable disposition."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-014",
+      "title": "Complete and reconcile the selected Curator operation",
+      "phase_id": "PHASE-004",
+      "requirements": [
+        "REQ-025",
+        "REQ-026",
+        "REQ-028",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "One real bounded operation completes with attributable owner evidence and preserved scientific/canonical content.",
+        "Exact completed delivery is consumed; remaining work is explicitly pending/dispositioned.",
+        "Scheduler, background writes, services/hooks and external notifications stay off."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-015",
+      "title": "Reconcile source bindings before optional runtime qualification",
+      "phase_id": "PHASE-004",
+      "requirements": [
+        "REQ-018",
+        "REQ-027",
+        "REQ-028",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Changed operational sources have appropriate reviewed current bindings and truthful memory lifecycle dispositions.",
+        "Historical observations remain attributable; duplicate or no-durable-lesson outcomes add no synthetic note."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-016",
+      "title": "Provision and qualify the pinned memory backend",
+      "phase_id": "PHASE-005",
+      "requirements": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Actual mandatory pilot gates pass for the selected root, model, adapter and runtime; fixture results stay separately labeled.",
+        "Read-only query/database/network controls and canonical-note ownership satisfy the installed contract."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-017",
+      "title": "Enable memory and rebuild current retrieval products",
+      "phase_id": "PHASE-005",
+      "requirements": [
+        "REQ-016",
+        "REQ-018",
+        "REQ-028",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Backend and semantic flags are enabled with current complete corpus/producer/configuration/product bindings.",
+        "Automatic capture preference and canonical history are preserved; interrupted maintenance uses exact recovery."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-018",
+      "title": "Verify all supported memory retrieval modes",
+      "phase_id": "PHASE-005",
+      "requirements": [
+        "REQ-017",
+        "REQ-018",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Each adapter mode returns permitted current evidence and a conceptual query exercises local embeddings.",
+        "Operational health passes and unavailable/stale semantics retains explicit limitation plus usable exact/lexical fallback.",
+        "Capture/learning compatibility and frozen-input boundaries remain valid without synthetic knowledge."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-019",
+      "title": "Provision and certify ontology standards",
+      "phase_id": "PHASE-006",
+      "requirements": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-019",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "All installed mandatory host certification cases pass for actual interpreter, packages and worker.",
+        "Profile is enabled and operational health is ready without weakened confinement/resource rules."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-020",
+      "title": "Qualify local RDF queries, validation and interchange",
+      "phase_id": "PHASE-006",
+      "requirements": [
+        "REQ-020",
+        "REQ-024",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Query and SHACL results are complete, source-current and within the selected local graph scope.",
+        "Export/import preserves supported semantics and provenance without automatic publication or undeclared loss.",
+        "Updates/federation/executable extensions and malformed/unsupported requests remain rejected."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-021",
+      "title": "Qualify finite inference and a bounded proof",
+      "phase_id": "PHASE-006",
+      "requirements": [
+        "REQ-003",
+        "REQ-021",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Closure status/counts/digests and completeness are truthful; required finite-positive oracle comparison passes.",
+        "The selected proof is inspectable with rule/premise/source provenance; unproven/contradicted/inconsistent/limited states stay distinct.",
+        "No operational inference is promoted to a scientific derivation or permission."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-022",
+      "title": "Build the current ontology wiki",
+      "phase_id": "PHASE-007",
+      "requirements": [
+        "REQ-012",
+        "REQ-028"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Required compile/wiki health passes against exact final inputs available at this phase.",
+        "A representative generated manuscript/concept page and relationship link reach current source locators."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-023",
+      "title": "Build current memory associations",
+      "phase_id": "PHASE-007",
+      "requirements": [
+        "REQ-013",
+        "REQ-018",
+        "REQ-028"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Required link-memory health passes with current memory config/readers/inventory and ontology snapshot.",
+        "An applicable active operational lesson is reachable with note/source provenance; no physics lesson or relation is invented."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-024",
+      "title": "Provision ontology semantics and build its index",
+      "phase_id": "PHASE-007",
+      "requirements": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-022",
+        "REQ-028"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Environment/model/index/source bindings are current and actual local semantic retrieval passes.",
+        "Similarity suggestions retain exact-ID/vocabulary priority, source status and limits; stale inputs require explicit rebuild."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-025",
+      "title": "Freeze helper versions and qualify guard coverage",
+      "phase_id": "PHASE-008",
+      "requirements": [
+        "REQ-023",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Complete inventory and all mandatory backend family cases match the installed guard/owner code.",
+        "Reopened positive effects, blocked continuations and recovery/context-change evidence are attributable; fixture native identities remain synthetic."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-026",
+      "title": "Enable guards through exact current authority",
+      "phase_id": "PHASE-008",
+      "requirements": [
+        "REQ-023",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "The selected guard is enabled with exact current adapter/engine/backend/configuration bindings and real owner authority.",
+        "Operational guard-validator health passes; incomplete application preserves exact recovery and never silently disables the guard."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-027",
+      "title": "Publish final operational status through guarded owners",
+      "phase_id": "PHASE-008",
+      "requirements": [
+        "REQ-024",
+        "REQ-027",
+        "REQ-028",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "A real required knowledge update records semantic conformance, owner authorization, helper result and reopened canonical effects separately.",
+        "Final guidance reports measured optional readiness and historical limits; reviewed ontology statements remain source-backed and scientifically bounded.",
+        "Changed source/target bytes reject stale review/permission inputs without rewriting history."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-028",
+      "title": "Converge final source and derived-product freshness",
+      "phase_id": "PHASE-008",
+      "requirements": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-022",
+        "REQ-023",
+        "REQ-028",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Every selected dependent product is current against the same final sources/configuration/producer versions.",
+        "Unchanged valid evidence is reused; historical note/source evidence and durable journals are preserved.",
+        "Required health shows no hidden pending maintenance or disabled selected component."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-029",
+      "title": "Run one integrated reader acceptance session",
+      "phase_id": "PHASE-009",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011",
+        "REQ-014",
+        "REQ-029",
+        "REQ-031"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "Correct child Home/Work/Knowledge/Processes/Lessons/unified search and selected source access work on the local runtime.",
+        "All nine manuscript delivery routes have current byte/companion evidence; observed PDF rendering and unobserved blob-tab behavior are distinguished.",
+        "Session revocation and owned listener/receipt cleanup succeed without affecting unrelated services."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-030",
+      "title": "Verify preservation and existing scientific delivery",
+      "phase_id": "PHASE-009",
+      "requirements": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "The earlier completed records, registered artifacts, role references, manuscript family and retained research outcome retain current valid evidence.",
+        "Every authorized edit is attributed; unrelated changes, locked modules, scientific sources, licensing and known historical limits are preserved.",
+        "Any changed delivered PDF has the required exact build and every-page visual review; unchanged evidence is labeled historical reuse."
+      ],
+      "boundary": null
+    },
+    {
+      "task_id": "TASK-031",
+      "title": "Complete criterion-level readiness and final handoff",
+      "phase_id": "PHASE-009",
+      "requirements": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033"
+      ],
+      "implementation_disposition": "Required implementation outcomes are covered by the linked requirement evidence; the source managed-plan status is unchanged.",
+      "criteria": [
+        "All 33 requirements and 97 original criteria have current evidence or an explicit unmet status; selected incomplete outcomes block a complete claim.",
+        "Required compile/wiki/link and operational standards/inference/semantic/guard/backend checks pass on the final versions, with dispatch/proof distinctions retained.",
+        "Final preservation observations occur strictly after all current implementation evidence and cover every protected path.",
+        "The handoff states actual scope, reproducible operation/recovery, exclusions and unobserved behavior without changing the earlier completed baseline or implying publication."
+      ],
+      "boundary": "The managed-plan observation write mentioned in TASK-031 is not exercised because the installed explicit-only plan workflow was not invoked. Final read-only project observations are recorded in this verification and canonical Task; the source plan remains draft, revision 1."
+    }
+  ],
+  "terminal_gate": "Verification/aether-complete-initialization/final-preservation.json",
+  "limits": [
+    "Current active memory health passes; blanket archive validation retains expected historical origin and source diagnostics.",
+    "Graph source references are 1003 of 1024, with 21 remaining. Future growth requires supported bounded selection or a separately reviewed reader change.",
+    "Current browser PDF pixels are unobserved because CUA blocks blob access. Exact-byte access and unchanged historical all-page review are separate evidence.",
+    "The advanced-v 2 full-dataset normalization preview reached output_limit before mutation; the supported core binding route passed. Full-dataset interchange is not claimed.",
+    "Mandatory fixture evidence retains explicit fixture native identities; actual root authority comes only from current manager grants.",
+    "No Git commit/push, deployment, new physics, other-platform qualification or standing background service is claimed."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "runner_sha256": "47fef856b2a4fa7c6f98882822084ee5893bead2b4ae6eb28b5222bf6baa83b3",
+  "boundary_context_sha256": "6ab264d235f134d310804d842bc80b67706121241a03bc9bd17d069f6b2570aa",
+  "predecessor_qualification": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/recorder-qualification-v4.json",
+    "sha256": "935bb491324e4a8d8145aa82917b9719571ef5b1c1f9c95dbe7a1373443d6748"
+  },
+  "predecessor_runner": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/run-confined-before-scratch-v7.py",
+    "sha256": "a10698287bb16b87bca7807661f6f61257a76da4652dcc966ebbdc2b9a36defb"
+  },
+  "actual_changed_boundary": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/biber-real-input-v7.json",
+    "sha256": "38463a57ee33322bac803b047de1beff99f5fa033e4d2273562c0b45c3a2814e"
+  },
+  "scratch_guard_check": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/scratch-guard-check-v7.json",
+    "sha256": "89e77ca44c307b098de141a8a70a74d18934390f0ebbdf1a127d479aa69c6ee8"
+  },
+  "comparison_script": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/scratch_qualification_v7.py",
+    "sha256": "cc1c31f85b5889e9a2c3a2d41754730ae9d0a471dfeb275014cc6516a13d728d"
+  },
+  "unchanged_non_biber_code": {
+    "rss_bytes": "9857e4982b3849499e0089ff265e556b91622c0eca5e45d6386be7919c488cbd",
+    "verify_tool_pin": "53c708562a0b5cce76c8808ad07086c76a84ab72b16264d1ed416ab589569ed1",
+    "verify_biber_cache": "86db15959977660481b448ab65cee1263775dd76357dcea9771e2c5177549a5b",
+    "boundary_context": "67e3535cb317b118cca4fff70c9f29bc9f8d84063eaf8e2b6601f38011544f44",
+    "Session.__init__": "42965dee78f77e5db24285e43f8787bbe1b3e62c3ef51b6bfc79cbb33ac0c99f",
+    "Session.run": "91065cbf09869839d669c87bb49701423ff1bcee4b84f710cb6e36959c52c036",
+    "recorder_launch": "318adeb19ff4e5cf7c56f54b151b37881541f2db952c737afbae2918adbb3785"
+  },
+  "comparison_scope": "Exact Session class projection for tool != biber: only Biber branches, scratch variables initialized to None/zero, their algebraically zero accounting terms and the new scratch diagnostic field are removed. All remaining statements match the previous runner AST; RSS, pinning, recorder and cache validators match exactly. Historical denial/timeout/recorder runs remain bound to prior code.",
+  "scratch_enforcement": {
+    "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/biber-real-input-v7/biber-scratch",
+    "reserved_bytes": 16777216,
+    "entry_limit": 128,
+    "peak_sampled_bytes": 6147,
+    "peak_sampled_entries": 3,
+    "cleanup": "removed_after_terminal_reap",
+    "retained_plus_peak_bytes": 230491,
+    "enforcement": "Kernel per-file RLIMIT_FSIZE; aggregate byte and entry sampling at the supervisor poll interval, with explicit stop/reap on observed excess. Aggregate sampling is not a filesystem quota."
+  },
+  "runtime_context": "No selected binaries, trusted package/map/cache files, common runtime read roots, timeout/RSS or production limits changed. Only the dedicated current job-local Biber scratch write grant and its accounting/cleanup were added.",
+  "limits": "Aggregate scratch size and entry limits are sampled with stop/reap on observed excess; per-file RLIMIT_FSIZE is a kernel limit. This is not claimed to be a hard filesystem quota. No scientific document was compiled in this correction."
+}

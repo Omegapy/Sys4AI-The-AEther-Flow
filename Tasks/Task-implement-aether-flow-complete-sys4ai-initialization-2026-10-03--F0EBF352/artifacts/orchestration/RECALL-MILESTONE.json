@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "assignment": "W-RECALL",
+  "subtask": "S-RECALL",
+  "task": "TASK-20261003-F0EBF352",
+  "execution": "EXEC-AETHER-COMPLETE-20261003",
+  "generation": 1,
+  "status": "milestone_ready_pending_owner_maintenance",
+  "terminal": false,
+  "outcome": "Implemented scoped core runtime and reader repairs; returning at manager-requested recovery boundary before root reindex and full integration.",
+  "role_hashes": {
+    "Roles/project-sub-agent/AGENTS.md": "8805e75917354bc6b0c5a034f340bd95d10b446b4d71fb4cfad90b1589c404d1",
+    "Roles/project-sub-agent/ROLE.md": "6ee3620b8d3f1eba006d11aca44f1f2f672263cf247711031d1c78806d066547",
+    "SOUL.md": "3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2"
+  },
+  "settings": "Exact native full-history inheritance; no model or reasoning overrides.",
+  "changes": [
+    {
+      "path": ".agents/skills/memory/scripts/memory.py",
+      "sha256": "06b26f0c7c48e0d73a9c7b1d1c7520bb72db832166cd9116508a2fe06b1d3d2f"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_normalization.py",
+      "sha256": "aae37076e2e2fe73ad1d46a929de760e6a76f8c5414e90c0439efc868b25ee13"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_search.py",
+      "sha256": "a4310cbb591321ca2033744de8132acebc88426bacdb3298f8e3eed75b96dbb1"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_normalize_pdf.py",
+      "sha256": "b3ca9bee7dfb9fdfc9817ba35931d1d36b06536169935c7528180ed6d8ee648b"
+    },
+    {
+      "path": ".agents/skills/ontology/tests/test_project_app_readers.py",
+      "sha256": "fbce22f99c9f64b62b436e63053f06debfae143f765289a065c24ba3bb1f3ebf"
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/project_app_knowledge.py",
+      "sha256": "c6240ab9dd2c1f4c314abf1b4c5692fccc39247eac900ae4608565d5e611590e"
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/project_app_work.py",
+      "sha256": "cba13f8c2c747e5380706d89578a91afbb6e2fcf1811084e3ee6e59feb5663b8"
+    },
+    {
+      "path": ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+      "sha256": "0b78ad7632fced3cdae0c3b2242f590fcd2001406c61f640d0390848645bef0b"
+    },
+    {
+      "path": "tools/runtime/requirements-core.txt",
+      "sha256": "6f8fb2b58650880803ad816392e644962d9c2605f85a99d0f46b66a6d1c8abd0"
+    },
+    {
+      "path": "tools/runtime/runtime-inputs.json",
+      "sha256": "a5a7a03fa11fd9514b0fdc32f09bfbfa11d6dd2859e1d56021901412165a94aa"
+    },
+    {
+      "path": "tools/runtime/setup-core.sh",
+      "sha256": "d637520713c9b480bac032dc918e98387465001a1420dc40d9e82c652097c493"
+    },
+    {
+      "path": "docs/sys4ai-runtime.md",
+      "sha256": "6ef598c9641c142b14a5e77437c7f1684681b1ac24311de4501181b86dfe316a"
+    }
+  ],
+  "runtime": ".venv created locally from /opt/homebrew/bin/python3.12; Python 3.12.13 arm64; PyMuPDF 1.28.2. No optional environment provisioning performed.",
+  "checks": [
+    {
+      "name": "Project app readers",
+      "tests": 8,
+      "result": "pass",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+        "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+      }
+    },
+    {
+      "name": "Normalization",
+      "tests": 4,
+      "result": "pass",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-RECALL/normalization-test.txt",
+        "sha256": "aa4b22e51a2d0027156e86edbc5be23bdc35dd093cd96c6bd786ed3a0c379989"
+      }
+    },
+    {
+      "name": "Existing retrieval",
+      "tests": 6,
+      "result": "pass",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-RECALL/retrieval-test.txt",
+        "sha256": "6df35c4a8ff889d8ee90c607ecc737ae5aebffe9d35820e997e256bb1c2ec07a"
+      }
+    },
+    {
+      "name": "Actual current-root isolated owner TeX and Lessons full-note reading",
+      "result": "pass",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+        "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+      }
+    },
+    {
+      "name": "Protected baseline",
+      "result": "845 unchanged",
+      "evidence": {
+        "path": "Verification/aether-complete-initialization/work/W-RECALL/protected-check.json",
+        "sha256": "31dc7b9d3ada2ce3d03b2ff3432d4f0be8b021cef3a66b93609bfb607d0dc32b"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "number": 1,
+      "criterion": "Tracked manifests identify all selected dependency/model locks, host prerequisites, owned environments and installation boundaries.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/changed-files.json",
+          "sha256": "250b3a1fa98902f391213ccd98dc8f644f9f803c33be34a580062df59b34ba33"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-runtime.json",
+          "sha256": "81c5aa529637f12c666c4bc360e6554153834e7718ddf847fc963bdfc2ce0499"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "criterion": "No copied virtual environment, unpinned replacement profile or cross-platform qualification claim is introduced.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/changed-files.json",
+          "sha256": "250b3a1fa98902f391213ccd98dc8f644f9f803c33be34a580062df59b34ba33"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-runtime.json",
+          "sha256": "81c5aa529637f12c666c4bc360e6554153834e7718ddf847fc963bdfc2ce0499"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "criterion": "Required standard-library helpers run in the child .venv and declared extraction packages are available in their authorized normalization context.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-runtime.json",
+          "sha256": "81c5aa529637f12c666c4bc360e6554153834e7718ddf847fc963bdfc2ce0499"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-memory-validation.json",
+          "sha256": "4ab578919c356cc69e7fce35e272163440336f3aaa6f548a7b2403fb1f208e7d"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-ontology-validation.json",
+          "sha256": "4ad438394bb4f5dc357e11d91472288c024cd40b689fc07c4e76ad8143c04a27"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "criterion": "The launcher selects child Python 3.12; no depot virtual-environment package supplies a hidden dependency.",
+      "status": "selection_verified_launch_pending",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/launcher-selection.json",
+          "sha256": "fe5b47f859ac46d7f1805bea3b7b66cd29058809dc9309b2e7caf4be1f9d1b35"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-runtime.json",
+          "sha256": "81c5aa529637f12c666c4bc360e6554153834e7718ddf847fc963bdfc2ce0499"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "criterion": "A bounded repeat setup preserves canonical content and reports a stable usable environment.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/core-repeat.txt",
+          "sha256": "fe01dfd33a4a09402de8f2daa4845eb4b853c7395bac6c5faead8213c6ab6898"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/protected-check.json",
+          "sha256": "31dc7b9d3ada2ce3d03b2ff3432d4f0be8b021cef3a66b93609bfb607d0dc32b"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "criterion": "A matching eligible saved note beyond fifteen document hits is discoverable and opens with current full note/evidence.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "criterion": "Selection is bound through note revalidation; corpus permissions, mixed search and display bounds remain intact.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+          "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "criterion": "Actual edited memory helpers satisfy the reader compatibility manifest without broadening arbitrary code execution.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+          "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/changed-files.json",
+          "sha256": "250b3a1fa98902f391213ccd98dc8f644f9f803c33be34a580062df59b34ba33"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "criterion": "Actual isolated owner queries retrieve attributable text from a permitted TeX source and retained research-audit PDF.",
+      "status": "partial_current_root_pdf_pending",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+          "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/owner-maintenance-request.json",
+          "sha256": "c27065ccbdd2cfa8731e0c9563b29bf39a9b16f409b96a38ec4ca138283cb2fb"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "criterion": "Missing/stale/tampered normalization, changed source or revoked permission is rejected or explicitly unavailable; reads perform no product rebuild.",
+      "status": "focused_runtime_fixture_passed_root_followup_pending",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/owner-maintenance-request.json",
+          "sha256": "c27065ccbdd2cfa8731e0c9563b29bf39a9b16f409b96a38ec4ca138283cb2fb"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "criterion": "Extraction caveats remain distinct from saved-note discovery; isolation retains -I -S, no writes/network and no arbitrary site-packages.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+          "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/scoped.diff",
+          "sha256": "0caad21617414939402ca1a226315e5229fa3c5de9200041b785da3689f1d2d5"
+        }
+      ]
+    }
+  ],
+  "selected_snapshot_refs": [
+    {
+      "path": "Verification/aether-complete-initialization/manager/collaboration/snapshots/recall-recovery-snapshot1.json",
+      "sha256": "282ce718c8ba92dd65145f9faccf99d66ec5b61fb3b4a54d17e91a989b8e45a5"
+    }
+  ],
+  "collaboration_checkpoints": [
+    {
+      "path": "Verification/aether-complete-initialization/work/W-RECALL/start-checkpoint.json",
+      "sha256": "7ac5282b4250c680f16dbf5cd4f4b7b9ccb8d6ad509375c22e15df5af757a922"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-RECALL/shared-interface-checkpoint.json",
+      "sha256": "ea66b3dc95c256ce6eabd06f3d159de05667d3c079122efbfe37fa1d9fdb1f85"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-RECALL/candidate-checkpoint.json",
+      "sha256": "1e1813dfa6a47a7a3f591ccf790ef09963ef45b360a199296bca92ad89cb941b"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-RECALL/final-checkpoint.json",
+      "sha256": "1e1813dfa6a47a7a3f591ccf790ef09963ef45b360a199296bca92ad89cb941b"
+    }
+  ],
+  "limitations": [
+    "Current-root PDF normalized retrieval awaits supported owner reindex; synthetic completed receipt used only in disposable test fixture.",
+    "Real launcher interpreter-selection prefix was exercised; complete app launch/browser session remains successor manager integration work.",
+    "MEMORY/MEM-20261003-9B2F8E41.md remains active historical evidence with verified_current false and evidence_changed info for project_app_work.py; no canonical note lifecycle changed.",
+    "Core PyMuPDF emitted existing SWIG deprecation warnings; all selected checks passed.",
+    "Consumer receipt provenance is cooperative filesystem evidence, not OS authentication; normalization receipt lookup is bounded to 200 records and 2 MB per receipt.",
+    "Text extraction does not establish visual review, mathematical understanding, scientific acceptance or global PDF indexing."
+  ],
+  "owner_request": {
+    "path": "Verification/aether-complete-initialization/work/W-RECALL/owner-maintenance-request.json",
+    "sha256": "c27065ccbdd2cfa8731e0c9563b29bf39a9b16f409b96a38ec4ca138283cb2fb"
+  },
+  "note_evidence": {
+    "path": "Verification/aether-complete-initialization/work/W-RECALL/active-note-evidence.json",
+    "sha256": "5d55695833719dcab7288f7cbe053405ada928a2be6e7c7c0d5a75f9aaa03780"
+  },
+  "reviewed_diff": {
+    "path": "Verification/aether-complete-initialization/work/W-RECALL/scoped.diff",
+    "sha256": "0caad21617414939402ca1a226315e5229fa3c5de9200041b785da3689f1d2d5"
+  },
+  "memory_proposals": [
+    {
+      "finding": "Saved-note eligibility must be selected before corpus ranking/result truncation and retained during source reopening. Isolated PDF reads can use exact current producer/source-bound normalized products from completed owner maintenance without site-package imports.",
+      "scope": "Operational reader implementation and focused checks only; current-root PDF runtime qualification remains pending.",
+      "evidence": [
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/readers-test.txt",
+          "sha256": "85b3acdbad8a9aa9b465ef1624696f1a2739203f6f9e81b1e2d27ff4be1d231c"
+        },
+        {
+          "path": "Verification/aether-complete-initialization/work/W-RECALL/root-owner-read.json",
+          "sha256": "a079c0c068be67ae91aa605b5461e0de52a714d2299f9cf92f1980e4facce7a4"
+        }
+      ]
+    }
+  ],
+  "stop_reason": "Manager requested safe code/core-runtime milestone before supported manager-scope recovery; all worker edits and processes completed, dependent owner maintenance remains explicit."
+}

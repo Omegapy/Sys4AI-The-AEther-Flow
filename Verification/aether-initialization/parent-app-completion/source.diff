@@ -1,0 +1,11 @@
+--- .agents/skills/ontology/scripts/project_app_work.py (before)
++++ .agents/skills/ontology/scripts/project_app_work.py (current)
+@@ -109,7 +109,7 @@
+     else:
+         raise AppError("owner_unavailable")
+     with tempfile.TemporaryDirectory(prefix="sys4ai-app-owner-") as folder:
+-        mirror = Path(folder)
++        mirror = Path(folder).resolve()
+         for path, body in bodies.items():
+             destination = mirror / path
+             destination.parent.mkdir(parents=True, exist_ok=True)

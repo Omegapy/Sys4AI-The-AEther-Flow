@@ -8,7 +8,7 @@ Last revised: 15 September 2026.
 
 Æther-Flow is a physics research proposal and an AI-assisted research case study. Its scientific goal is to determine whether General Relativity (GR) can be derived from a precisely specified development of the ontology, or whether a proposed route can be ruled out under explicit assumptions. A justified negative result is an acceptable research outcome.
 
-The project is intended to use **Sys4AI**, an agentic AI framework, to coordinate research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI would organize the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.
+The project has an installed **Sys4AI** governance foundation for coordinating research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI organizes the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.
 
 ## The source idea and its present status
 
@@ -68,14 +68,24 @@ The technical papers also qualify the video's geometric shorthand. An observer c
   </a>
 </p>
 
+## Research operations
+
+Read [the project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the required scientific and engineering duties. The exact physics-writing specialization is installed and verified. See [current workflow status and capabilities](docs/physics-status-and-capabilities.md) for build and verification evidence. Installed governance does not establish current PDFs or a completed scientific evaluation.
+
 ## File map
 
-Only files and folders at the repository root are shown here. The ontology folder's README maps its contents.
+Selected files and folders at the repository root are shown here. The ontology folder's README maps its contents.
 
 ```text
 Sys4AI-The-AEther-Flow/
 ├── .gitignore               # Git exclusions for local and generated files
 ├── README.md                # Purpose, research status, outcomes, and reading guide
+├── SPECS.md                 # Project duties and technical specifications
+├── Policies/                # Physics research and publication requirements
+├── docs/                    # Operational workflow
+├── Roles/                   # Current paired role definitions and generated catalog
+├── TRDs/                    # Managed requirements
+├── Implementation_Plans/    # Managed implementation plans
 ├── LICENSE                  # Repository licensing notice
 ├── LICENSE-CODE             # License terms for code
 ├── LICENSE-DOCS             # License terms for documentation

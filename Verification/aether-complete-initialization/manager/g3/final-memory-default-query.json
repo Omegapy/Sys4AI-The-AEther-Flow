@@ -1,0 +1,266 @@
+{
+  "status": "ok",
+  "mode": "lexical",
+  "mutated": false,
+  "project_id": "sys4ai-the-aether-flow",
+  "results": [
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-CEB8E324.md",
+      "sha256": "e41d41bf3ac46770689caa9adae2b03dbca998639ab7fe64fc1ef258655ac2b6",
+      "source_identity": "MEM-20261004-CEB8E324",
+      "locator": "MEMORY/MEM-20261004-CEB8E324.md",
+      "heading": "Declare complete canonical targets across nested guarded capture",
+      "excerpt": "Declare complete canonical targets across nested guarded capture\n## Observation\n\nAn automatic capture committed its new canonical note, then the outer wrapper rejected its own write as guard_stale before the final receipt. The wrapper declared only memory.yaml as mutable even though capture publishes in MEMORY. The inner transaction already had the correct canonical targets. Exact memory-only recovery completed the original operation without rewriting or duplicating the note.\n\n## Evidence\n\nThe focused isolated check reproduced the original post-commit failure. The repaired nested capture completed both guard receipts and its journal; an exact retry preserved bytes and mtimes. Configuration, …",
+      "score": 207,
+      "limitations": [
+        "This finding covers the installed memory capture/publication wrappers and inspected owner contracts; direct shell/editor writes are outside guard interception.",
+        "Guard conformance, exact native owner permission, committed canonical state and completed receipt remain separate checks.",
+        "Fixture identities are synthetic; actual generation3 root supersession captures and atomic repair receipts supply separate production evidence.",
+        "One repaired behavior and current root operations do not establish general future reliability or a physical result."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-CEB8E324",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "verification",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/repair-verification.json",
+          "sha256": "380feb47382a20667c6dbf2211d2b8c6b1a62aed11956cf9fffad86d40254110"
+        }
+      ],
+      "claim": {
+        "level": "verified_outcome",
+        "summary": "The memory capture wrapper now declares MEMORY as its mutable target; actual nested captures complete without mistaking their own canonical writes for unrelated stale context, while source/configuration/actor checks remain enforced."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "supported",
+        "current_applicability": "current",
+        "durable": true,
+        "verified_current": true,
+        "verifications": [
+          {
+            "historical_support": "supported",
+            "current_applicability": "current",
+            "durable": true,
+            "applicability": "current",
+            "observed_at": "2026-10-04T05:48:29.800688+00:00",
+            "companion": null,
+            "artifacts": [
+              {
+                "path": ".agents/skills/memory/scripts/memory_capture.py",
+                "expected_sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7",
+                "current_sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/00-memory_capture.py",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/focused-result.json",
+                "expected_sha256": "3ffa41f9a83733567ea334716b6e19a1ddc9efb20f96d1cd597b08ccbc9b39e4",
+                "current_sha256": "3ffa41f9a83733567ea334716b6e19a1ddc9efb20f96d1cd597b08ccbc9b39e4",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/01-focused-result.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+                "expected_sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3",
+                "current_sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/02-guard-repair-reopened.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+                "expected_sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc",
+                "current_sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/03-historical-dispositions-complete.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-1.json",
+                "expected_sha256": "5b4a0a58f3754ca903b9e354ee8e096a13b7f491d4c02a77d3ee51c35633da89",
+                "current_sha256": "5b4a0a58f3754ca903b9e354ee8e096a13b7f491d4c02a77d3ee51c35633da89",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/04-result-1.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-2.json",
+                "expected_sha256": "74155c63e5d2e55742fa27f8e435894483e56cf5ecee7959adeb3397312af916",
+                "current_sha256": "74155c63e5d2e55742fa27f8e435894483e56cf5ecee7959adeb3397312af916",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/05-result-2.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-3.json",
+                "expected_sha256": "339f3b286e91e7e580808f0a0b670637982dc2aca990a7e4ecebb83f4f06c1aa",
+                "current_sha256": "339f3b286e91e7e580808f0a0b670637982dc2aca990a7e4ecebb83f4f06c1aa",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/06-result-3.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g2/learning/capture-partial-observation.json",
+                "expected_sha256": "58c0bbb180b433ea645a39b7e1c01bba016df24f45e31f8a2b30ee3ab80aefd4",
+                "current_sha256": "58c0bbb180b433ea645a39b7e1c01bba016df24f45e31f8a2b30ee3ab80aefd4",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/07-capture-partial-observation.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g2/learning/recovery-result.json",
+                "expected_sha256": "d481a02824fca973482bfc262599f0e8d608033a74845a0d93be8c5381d5fa1d",
+                "current_sha256": "d481a02824fca973482bfc262599f0e8d608033a74845a0d93be8c5381d5fa1d",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/08-recovery-result.json",
+                "retained": true
+              }
+            ],
+            "diagnostics": [],
+            "receipt_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-verification.json",
+            "receipt_sha256": "380feb47382a20667c6dbf2211d2b8c6b1a62aed11956cf9fffad86d40254110"
+          }
+        ],
+        "diagnostics": []
+      },
+      "verified_current": true,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-CEB8E324.md",
+          "sha256": "e41d41bf3ac46770689caa9adae2b03dbca998639ab7fe64fc1ef258655ac2b6",
+          "locator": "MEMORY/MEM-20261004-CEB8E324.md"
+        }
+      ]
+    },
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-2B40D1B5.md",
+      "sha256": "a8b46a03a129d07c47cb8b20cfdb4da73d40937f3d70efd8142109e5dc6a64c3",
+      "source_identity": "MEM-20261004-2B40D1B5",
+      "locator": "MEMORY/MEM-20261004-2B40D1B5.md",
+      "heading": "Historical context: Honor bounded output contracts without hiding lost content",
+      "excerpt": "…ation, new execution or later benefit is made here.\n\n## Retained earlier account\n\n## Observation\n\nA complete 541-record ontology candidate failed when a consistency consumer requested full proof arrays beyond the existing output limit. The existing diagnostic evaluated the same complete selected closure: 800 premises/proofs, zero conflicts, with explicit counts and digests. Separately, the 193-definition semantic index serialized to 2,279,986 bytes with formatting whitespace and 1,724,379 bytes as compact JSON; all 74,112 vector components preserved exact float values. Full RDF export could fit while its re-import exceeded separate source or response bounds.\n\n## Evidence\n\nThe verification re…",
+      "score": 14,
+      "limitations": [
+        "Historical context only. The predecessor retains its original exact claim, body, source receipts and execution attribution. Current use needs current owner/source review; this successor performs no re-verification.",
+        "These checks establish the stated three local bounded owner-output corrections, not whole-plan/browser completion, final product freshness, general scalability, a full proof array, or physical derivation.",
+        "Current full project helper contexts require explicit dependent refresh after later source/configuration changes.",
+        "Imported selected RDF remains unapproved draft data with all declared projection/namespace diagnostics retained."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-2B40D1B5",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/history/MEM-20261004-B012C9E7-before.md",
+          "sha256": "c7a0e594d253feb2361b69848844f27a5c709f735c6cfe9ab287103efc716a62"
+        },
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g2/learning/verification.json",
+          "sha256": "4dcb000438eabf9b75acf46318b13916a7b6ebb781c0147db10ad28d2d870f93"
+        }
+      ],
+      "claim": {
+        "level": "historical_context",
+        "summary": "Preserved earlier project observation and reusable context; current verification is not claimed after the recorded source or execution changes."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "context_only",
+        "current_applicability": "not_claimed",
+        "durable": false,
+        "verified_current": false,
+        "verifications": [],
+        "diagnostics": []
+      },
+      "verified_current": false,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-2B40D1B5.md",
+          "sha256": "a8b46a03a129d07c47cb8b20cfdb4da73d40937f3d70efd8142109e5dc6a64c3",
+          "locator": "MEMORY/MEM-20261004-2B40D1B5.md"
+        }
+      ]
+    },
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-EEA71AC2.md",
+      "sha256": "396db2e9125afe3abc32e25565093e9d9ace7a2ac0f27012a9999dff6d010225",
+      "source_identity": "MEM-20261004-EEA71AC2",
+      "locator": "MEMORY/MEM-20261004-EEA71AC2.md",
+      "heading": "Historical context: Canonical temporary paths repaired the isolated Work reader",
+      "excerpt": "Historical context: Canonical temporary paths repaired the isolated Work reader\n## Historical disposition\n\nThis record preserves the earlier observation in MEM-20261003-9B2F8E41 as context. The exact predecessor bytes and original receipts are cited. Its original verified claim is retained in the superseded predecessor; no claim of current verification, new execution or later benefit is made here.\n\n## Retained earlier account\n\n## Observation\n\nThe isolated Work owner failed with `PermissionError: unreviewed_code` while the direct Task reader succeeded. Its reviewed mirror used `/var/folders/...`, but the imported native helper resolved to `/private/var/folders/...`. The accepted app-owned cor…",
+      "score": 12,
+      "limitations": [
+        "Historical context only. The predecessor retains its original exact claim, body, source receipts and execution attribution. Current use needs current owner/source review; this successor performs no re-verification.",
+        "One accepted local repair and session establish these conditions only.",
+        "Publication origin is the child manager checkpoint; the repair and successful reader session belong to the parent Task and its app-completion worker.",
+        "No scientific promotion, cross-project adoption or general platform guarantee follows.",
+        "The blob PDF tab could not be bound or closed under browser URL policy; PDF page rendering was not inspected in this session."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-EEA71AC2",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/history/MEM-20261003-9B2F8E41-before.md",
+          "sha256": "c879e52613bafeb5a826d15356414a2eb219608716d9ad7c988856505571ce55"
+        },
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-initialization/qualification-manager/learning/mirror-verification.json",
+          "sha256": "feda537cb05b0534c278061120ea74e96a565117642d833aff8b843dce76b7fc"
+        }
+      ],
+      "claim": {
+        "level": "historical_context",
+        "summary": "Preserved earlier project observation and reusable context; current verification is not claimed after the recorded source or execution changes."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "context_only",
+        "current_applicability": "not_claimed",
+        "durable": false,
+        "verified_current": false,
+        "verifications": [],
+        "diagnostics": []
+      },
+      "verified_current": false,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-EEA71AC2.md",
+          "sha256": "396db2e9125afe3abc32e25565093e9d9ace7a2ac0f27012a9999dff6d010225",
+          "locator": "MEMORY/MEM-20261004-EEA71AC2.md"
+        }
+      ]
+    }
+  ],
+  "limitations": [],
+  "historical": false,
+  "selection": "saved-notes"
+}

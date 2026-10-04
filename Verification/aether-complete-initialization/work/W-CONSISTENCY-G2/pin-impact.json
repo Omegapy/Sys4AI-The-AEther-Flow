@@ -1,0 +1,65 @@
+{
+  "declared_action_families": [
+    "memory",
+    "ontology",
+    "plan",
+    "role",
+    "setup",
+    "task",
+    "template",
+    "trd"
+  ],
+  "guard_binding_status": "disabled; no active adapter/bootstrap pins exist",
+  "helper_context_changes": {
+    "ontology_proposal_validation.py": {
+      "after": "f274ad13af122cd36f84ea9ac73fdb76f0d932fa0356d603014159b98f79d72e",
+      "before": "ba12ad682a9e11ded50893633bc11969587a9e34cff0d68cddfc62819ace65b1"
+    }
+  },
+  "implications": [
+    "Saved proposal validation/review must be rerun because snapshot includes every ontology*.py helper. Prior validation remains historical.",
+    "Frozen ontology packets from previous helper snapshots require rebinding before current use.",
+    "Generated projections or semantic indexes using the full project context must be checked/refreshed by their owner before current readiness is claimed.",
+    "The changed validator is not a guarded dispatch adapter or certified standards worker file; this edit alone does not invalidate that adapter manifest or standards certification.",
+    "Guard profiles are disabled in current root configuration; this inspection does not establish enabled or observed guard dispatch."
+  ],
+  "profiles": {
+    "guards": {
+      "diagnostics": [],
+      "status": "disabled"
+    },
+    "inference": {
+      "diagnostics": [],
+      "status": "ready"
+    },
+    "semantic": {
+      "diagnostics": [],
+      "status": "unavailable"
+    },
+    "standards": {
+      "diagnostics": [],
+      "status": "ready"
+    },
+    "workbench": {
+      "diagnostics": [],
+      "status": "retired"
+    }
+  },
+  "proposal_validator_in_adapters": false,
+  "proposal_validator_in_certified_worker_files": false,
+  "resolved_resource_bounds": {
+    "derived_triples": 100000,
+    "guard_seconds": 5,
+    "input_bytes": 8388608,
+    "input_triples": 50000,
+    "output_bytes": 1048576,
+    "proof_nodes": 10000,
+    "query_depth": 64,
+    "query_seconds": 10,
+    "reasoning_seconds": 30,
+    "result_rows": 500,
+    "rss_bytes": 536870912,
+    "rule_rounds": 128,
+    "workers": 2
+  }
+}

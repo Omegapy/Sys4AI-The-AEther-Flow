@@ -1,0 +1,273 @@
+--- before/.agents/skills/ontology/scripts/ontology_standards.py
++++ .agents/skills/ontology/scripts/ontology_standards.py
+@@ -51,18 +51,53 @@
+     return profile_health(root,'standards')
+ 
+ 
++def _select_export(payload,project,record_ids):
++    require(isinstance(record_ids,list) and bool(record_ids) and
++            all(isinstance(x,str) and x for x in record_ids) and len(set(record_ids))==len(record_ids),
++            'invalid_record_selection','Select a nonempty array of unique exact record IDs.')
++    require(not payload['context']['preview'],'invalid_record_selection','Record selection requires current canonical inputs, not preview overrides.')
++    require(not any(d['severity']=='error' for d in project.diagnostics),
++            'invalid_canonical','Record selection requires valid canonical records.')
++    available={r['@id']:r for r in payload['records']}
++    sources={canonical_bytes({k:s[k] for k in ('path','sha256','locator')}):s for s in payload['sources']}
++    require(set(record_ids)<=set(available),'unselected_record','Selected record ID is not in the current canonical project.')
++    records=[available[identifier] for identifier in sorted(record_ids)]
++    require(all(r.get('lifecycle')=='approved' and r.get('fact_kind')=='asserted' and r.get('sources') and
++                all(sources.get(canonical_bytes(s),{}).get('status')=='current' for s in r['sources']) for r in records),
++            'unapproved_record','Selected records must be approved asserted records with current sources.')
++    excluded=sorted(set(available)-set(record_ids))
++    extension_ids=sorted(s['id'] for e in payload['extensions'] for field in ('axioms','annotations','negative_assertions') for s in e[field])
++    selection={'schema_version':1,'record_ids':sorted(record_ids),'selected_records':len(records),
++        'excluded_records':{'count':len(excluded),'sha256':sha256(canonical_bytes(excluded))},
++        'excluded_extensions':{'count':len(extension_ids),'sha256':sha256(canonical_bytes(extension_ids))},
++        'record_sources':{r['@id']:r['sources'] for r in records},
++        'scope':'Complete selected asserted records and their source provenance; no implicit endpoint, extension or inference expansion.'}
++    keys={canonical_bytes(s) for r in records for s in r['sources']}
++    payload['records']=records; payload['sources']=[sources[k] for k in sorted(keys)]; payload['extensions']=[]
++    payload['record_selection']=selection
++    context=payload['context']; context.pop('snapshot_sha256',None)
++    context['export_selection']=selection; context['snapshot_sha256']=sha256(canonical_bytes(context))
++
++
+ def call(root,operation,*,overrides=None,limits=None,cancel=None,expected_snapshot=None,**options):
+     from ontology_worker import run_worker
+     from ontology_profiles import health as profile_health
+     try:
+         cfg,payload,project=_prepare(root,overrides)
++        supplied_shapes=options.pop('shapes',None)
++        require(not set(options)&(set(payload)|{'record_selection'}),'invalid_options','Caller options cannot replace prepared project records, sources or context.')
++        record_ids=options.pop('record_ids',None)
++        if record_ids is not None:
++            require(operation=='export','invalid_record_selection','Record selection is supported only for export.')
++            require(options.get('selected_graph') in {None,'asserted','urn:sys4ai:ontology:graph:'+project.project_id+':asserted'} and not options.get('include_inferred',False),
++                    'invalid_record_selection','Record selection exports asserted semantics with optional JSON-LD provenance, without inference.')
++            _select_export(payload,project,record_ids)
+         readiness=profile_health(root,'standards')
+         require(readiness['status']=='ready','backend_unavailable','Standards profile is not ready: '+readiness['status'])
+         if expected_snapshot is not None:
+             require(payload['context']['snapshot_sha256']==expected_snapshot,'stale_input','Approved input snapshot changed; the old result cannot be reused.')
+         if operation=='infer': require(cfg['profiles'].get('inference',{}).get('enabled',False),'profile_disabled','Inference profile is disabled.')
+         bound=resolve_limits(cfg['limits'],limits)
+-        supplied_shapes=options.pop('shapes',None)
+         payload.update(options)
+         if supplied_shapes is not None:
+             require(isinstance(supplied_shapes,(str,list)),'invalid_shapes','Shapes must be selected Turtle text or a list of texts.')
+@@ -76,7 +111,9 @@
+             result.update(status='violation',conforms=False); result.setdefault('diagnostics',[]).extend(core_errors)
+         # Reopen exact inputs after execution; preview bytes remain frozen and are
+         # never mistaken for canonical state. Queries do not refresh any store.
+-        now=_prepare(root,overrides)[1]['context']['snapshot_sha256']
++        _,current,current_project=_prepare(root,overrides)
++        if record_ids is not None: _select_export(current,current_project,record_ids)
++        now=current['context']['snapshot_sha256']
+         if now!=payload['context']['snapshot_sha256']:
+             return {'status':'stale_input','complete':False,'trusted':False,'context':payload['context'],
+                 'diagnostics':[{'code':'stale_input','message':'Selected inputs changed during the worker operation.'}]}
+@@ -94,13 +131,16 @@
+ def infer(root,goals=None,premise_ids=None,**kwargs): return call(root,'infer',goals=goals or [],premise_ids=premise_ids,**kwargs)
+ def infer_diagnostic(root,goals=None,premise_ids=None,**kwargs):
+     return call(root,'infer',goals=goals or [],premise_ids=premise_ids,result_mode='diagnostic',**kwargs)
+-def export(root,format,selected_graph=None,**kwargs): return call(root,'export',format=format,selected_graph=selected_graph,**kwargs)
++def export(root,format,selected_graph=None,record_ids=None,**kwargs): return call(root,'export',format=format,selected_graph=selected_graph,record_ids=record_ids,**kwargs)
+ def stage_import(root,data,format,manifest=None,**kwargs): return call(root,'parse',data=data,format=format,manifest=manifest,**kwargs)
+ 
+ 
+ def freshness(root,result):
+     try:
+-        context=_prepare(root)[1]['context']
++        _,payload,project=_prepare(root)
++        selection=result.get('context',{}).get('export_selection')
++        if selection is not None: _select_export(payload,project,selection.get('record_ids'))
++        context=payload['context']
+         current=context['snapshot_sha256']==result.get('context',{}).get('snapshot_sha256')
+         return {'status':'current' if current else 'stale_input','complete':current,'context':context}
+     except OntologyError as exc: return {'status':exc.code,'complete':False,'diagnostics':[exc.as_dict()]}
+--- before/.agents/skills/ontology/scripts/ontology_backend.py
++++ .agents/skills/ontology/scripts/ontology_backend.py
+@@ -80,7 +80,7 @@
+             if mode=='diagnostic': result=_diagnostic(result,payload)
+         elif operation=='export':
+             from ontology_interchange import export
+-            result=export(ds,names,payload['format'],payload.get('selected_graph'))
++            result=export(ds,names,payload['format'],payload.get('selected_graph'),payload.get('record_selection'))
+         elif operation=='oracle':
+             from rdflib import Graph
+             graph=Graph()
+--- before/.agents/skills/ontology/scripts/ontology_interchange.py
++++ .agents/skills/ontology/scripts/ontology_interchange.py
+@@ -43,7 +43,7 @@
+     return ds
+ 
+ 
+-def export(dataset, names, format, selected_graph=None):
++def export(dataset, names, format, selected_graph=None, record_selection=None):
+     from rdflib import URIRef
+     from ontology_rdf import quad_rows
+     require(format in FORMATS,'unsupported_format','Unsupported export format.')
+@@ -67,6 +67,9 @@
+         'content_sha256':sha256(content.encode()),'semantic_sha256':sha256(canonical_bytes(quad_rows(dataset if graph_id is None else _single(source,graph_id)))),
+         'provenance':'PROV-O triples remain in their original graph; other graph classes are explicitly excluded from a selected-graph export.',
+         'approval':False}
++    if record_selection is not None:
++        manifest['record_selection']=record_selection
++        manifest['excluded_graphs']=sorted(iri for iri in names.values() if graph_id is not None and iri!=graph_id)
+     return {'status':'ok','complete':True,'content':content,'manifest':manifest}
+ 
+ 
+@@ -88,6 +91,11 @@
+     if manifest: require(manifest.get('semantic_sha256')==semantic,'semantic_mismatch','Interchange does not preserve selected dataset semantics.')
+     from ontology_advanced import OWL
+     unsupported=sorted({r[1] for r in rows if r[1].startswith(OWL) and r[1].rsplit('#',1)[-1] not in {'equivalentClass','equivalentProperty','sameAs','differentFrom','inverseOf','disjointWith','propertyDisjointWith','sourceIndividual','assertionProperty','targetIndividual','targetValue'}})
+-    return {'status':'staged','complete':True,'proposal_kind':'rdf-import','approved':False,'quads':rows,
++    result={'status':'staged','complete':True,'proposal_kind':'rdf-import','approved':False,'quads':rows,
+         'content_sha256':sha256(data.encode()),'semantic_sha256':semantic,'unsupported_constructs':unsupported,
+         'diagnostics':[{'code':'unsupported_semantics','message':x} for x in unsupported]}
++    if manifest and 'record_selection' in manifest:
++        result['export_selection']={'record_selection':manifest['record_selection'],
++            'excluded_graphs':manifest.get('excluded_graphs',[]),'authority':False,
++            'manifest_sha256':sha256(canonical_bytes(manifest))}
++    return result
+--- before/.agents/skills/ontology/scripts/ontology_advanced_cli.py
++++ .agents/skills/ontology/scripts/ontology_advanced_cli.py
+@@ -42,6 +42,7 @@
+     export.add_argument("--serialization", choices=("json-ld", "turtle", "xml"), required=True)
+     export.add_argument("--graph"); export.add_argument("--output", required=True)
+     export.add_argument("--expected-output-sha256")
++    export.add_argument("--record-id", action="append", help="Select an exact approved current asserted record; repeat for each record.")
+     imp = commands.add_parser("import-rdf")
+     imp.add_argument("input"); imp.add_argument("--serialization", choices=("json-ld", "turtle", "xml"), required=True)
+     imp.add_argument("--manifest"); imp.add_argument("--reason", required=True)
+@@ -109,7 +110,7 @@
+                                             manifest=_json(root, args.manifest) if args.manifest else None)
+             if not staged.get("complete"): return staged
+             return stage_rdf_import(root, staged, {"path": args.input, "sha256": sha256(data), "locator": "line:1"}, args.reason)
+-        result = standards.export(root, args.serialization, selected_graph=args.graph)
++        result = standards.export(root, args.serialization, selected_graph=args.graph, record_ids=args.record_id)
+         if not result.get("complete"): return result
+         require(args.output.startswith((".sys4ai/ontology/exports/", "exports/")), "export_scope", "Use an explicitly selected export directory, never canonical ontology paths.")
+         target = safe_path(root, args.output, must_exist=False)
+--- before/.agents/skills/ontology/tests/test_advanced_standards.py
++++ .agents/skills/ontology/tests/test_advanced_standards.py
+@@ -174,5 +174,68 @@
+         result=export(self.root,'json-ld');self.ok(result)
+         restored=stage_import(self.root,result['content'],'json-ld',result['manifest']);self.ok(restored,'staged');self.assertFalse(restored['unsupported_constructs'])
+ 
++    def test_23_selected_records_preserve_semantics_and_provenance(self):
++        from ontology_rdf import PROV,ADV
++        records=[record('manuscript'),record('target'),record('selected-link',kind='relation',type_name='Relationship',
++            subject=project_id('manuscript'),predicate=core_id('broader'),object=project_id('target'))]
++        add_records(self.root,records+[record('excluded')])
++        ids=[r['@id'] for r in records]
++        protected={p:sha256(self.root/p) for p in ('ontology.yaml','ONTOLOGY/modules/project/project.jsonld')}
++        for format in ('json-ld','turtle','xml'):
++            result=export(self.root,format,selected_graph=None if format=='json-ld' else 'asserted',record_ids=ids);self.ok(result)
++            selected=result['manifest']['record_selection']
++            self.assertEqual(selected['record_ids'],sorted(ids));self.assertGreater(selected['excluded_records']['count'],0)
++            self.assertEqual(selected['record_sources'],{r['@id']:r['sources'] for r in records})
++            self.assertEqual(result['context']['export_selection'],selected)
++            restored=stage_import(self.root,result['content'],format,result['manifest']);self.ok(restored,'staged')
++            self.assertFalse(restored['approved'])
++            self.assertFalse([c for c in restored['namespace_conflicts'] if c['graph'].endswith(':asserted')])
++            self.assertEqual(restored['semantic_sha256'],result['manifest']['semantic_sha256'])
++            self.assertEqual(restored['export_selection']['record_selection'],selected)
++            self.assertTrue(any(q[:3]==[project_id('manuscript'),core_id('broader'),project_id('target')] for q in restored['quads']))
++            self.assertFalse(any(q[0]==project_id('excluded') for q in restored['quads']))
++            if format=='json-ld':
++                self.assertTrue(any(q[0]==ids[0] and q[1]==PROV+'wasDerivedFrom' for q in restored['quads']))
++                self.assertTrue(any(q[1]==ADV+'locator' and q[2]=={'value':records[0]['sources'][0]['locator']} for q in restored['quads']))
++            else: self.assertEqual(len(result['manifest']['excluded_graphs']),3)
++            self.assertEqual(freshness(self.root,result)['status'],'current')
++        self.assertEqual(protected,{p:sha256(self.root/p) for p in protected})
++        full=export(self.root,'json-ld');self.ok(full);self.assertNotIn('record_selection',full['manifest'])
++        self.assertNotIn('export_selection',full['context'])
++        self.assertIn(project_id('excluded'),full['content'])
++        (self.root/'SPECS.md').write_text('Changed source\n')
++        self.assertNotEqual(freshness(self.root,result)['status'],'current')
++
++    def test_24_record_selection_rejects_unapproved_and_payload_replacement(self):
++        add_records(self.root,[record('selected'),record('draft',lifecycle='draft'),record('external',fact_kind='external')])
++        valid=[project_id('selected')]
++        for ids in ([],valid+valid,'not-an-array',[None],[[]]):
++            self.assertEqual(export(self.root,'json-ld',record_ids=ids)['status'],'invalid_record_selection')
++        self.assertEqual(export(self.root,'json-ld',record_ids=[project_id('absent')])['status'],'unselected_record')
++        for name in ('draft','external'):
++            self.assertEqual(export(self.root,'json-ld',record_ids=[project_id(name)])['status'],'unapproved_record')
++        for options in ({'include_inferred':True},{'selected_graph':'derived'}):
++            self.assertEqual(export(self.root,'json-ld',record_ids=valid,**options)['status'],'invalid_record_selection')
++        for key,value in (('records',[]),('sources',[]),('context',{}),('extensions',[]),('inference_enabled',True),('record_selection',{})):
++            self.assertEqual(export(self.root,'json-ld',record_ids=valid,**{key:value})['status'],'invalid_options')
++        rel='ONTOLOGY/modules/project/project.jsonld'
++        self.assertEqual(export(self.root,'json-ld',record_ids=valid,overrides={rel:(self.root/rel).read_bytes()})['status'],'invalid_record_selection')
++        (self.root/'SPECS.md').write_text('Changed source\n')
++        self.assertEqual(export(self.root,'json-ld',record_ids=valid)['status'],'unapproved_record')
++
++    def test_25_cli_record_selection_retains_bound_manifest(self):
++        import argparse
++        from ontology_advanced_cli import register,dispatch
++        add_records(self.root,[record('one'),record('two')])
++        parser=argparse.ArgumentParser();register(parser.add_subparsers(dest='command'))
++        args=parser.parse_args(['export-rdf','--serialization','json-ld','--output','exports/selected.jsonld',
++            '--record-id',project_id('one'),'--record-id',project_id('two')])
++        result=dispatch(self.root,args);self.assertEqual(result['status'],'exported')
++        manifest=read_json(self.root/result['manifest'])
++        self.assertEqual(manifest['record_selection']['record_ids'],[project_id('one'),project_id('two')])
++        self.assertEqual(manifest['context']['export_selection'],manifest['record_selection'])
++        restored=stage_import(self.root,(self.root/result['output']).read_text(),'json-ld',manifest)
++        self.ok(restored,'staged');self.assertFalse(restored['approved'])
++
+ 
+ if __name__=='__main__': unittest.main()
+--- before/.agents/skills/ontology/references/standards.md
++++ .agents/skills/ontology/references/standards.md
+@@ -14,6 +14,7 @@
+ export(root, "json-ld")
+ export(root, "json-ld", include_inferred=True)
+ export(root, "turtle", selected_graph="asserted")
++export(root, "json-ld", record_ids=[exact_approved_record_id])
+ stage_import(root, text, "turtle", manifest=context_manifest)
+ freshness(root, previous_result)
+ ```
+@@ -56,6 +57,21 @@
+ runs complete trusted inference and includes its PROV-O proof links. Disabled
+ inference or an incomplete/conflicting closure fails that selection explicitly.
+ 
++Optional `record_ids` selects a nonempty array of unique exact canonical IDs.
++Every selected record must be approved, asserted and supported by current sources.
++Unknown IDs, invalid canonical records, draft/deprecated/external records, preview
++overrides and caller replacement of prepared records, sources or context fail.
++The existing RDF mapper retains every selected record field, relation triple and
++source reference. Selection does not expand to related endpoints, extensions or
++inference; select each needed record explicitly. Use JSON-LD without a graph
++selection to retain asserted semantics and their derived PROV-O graph together.
++Turtle/XML require `selected_graph="asserted"`; their manifest retains the exact
++per-record source references and names the excluded graph classes. Context and
++manifest bind the selected IDs plus counts and digests of excluded records and
++extension statements. Staged import retains this attributed selection metadata
++with `authority: false` and remains unapproved. Omitting `record_ids` preserves
++the full-export behavior. Selection changes no execution or output limits.
++
+ Explicit setup uses
+ `ontology_profiles.setup_profile(root, "standards", provision=True)` to install
+ the complete wheel-hash lock in the independent environment and execute host
+--- before/.agents/skills/ontology/references/commands.md
++++ .agents/skills/ontology/references/commands.md
+@@ -158,6 +158,16 @@
+ must already belong to the project's permitted source allowlist. Unsupported
+ or lossy constructs remain staged with diagnostics; parsing never publishes.
+ 
++For a bounded export, repeat `export-rdf --record-id EXACT_ID` for each selected
++canonical record. The list must be nonempty and unique; every ID must be an
++approved asserted record with current sources. Relation semantics and complete
++record metadata are preserved without implicitly adding endpoint records or
++extensions. JSON-LD without `--graph` retains selected PROV-O source triples;
++Turtle/XML require `--graph asserted` and retain exact source references in the
++manifest. The bound context/manifest reports selected IDs and excluded scope.
++Imports preserve that attributed selection as unapproved draft data. Existing
++full-export defaults, destination rules and resource limits remain unchanged.
++
+ `sparql --query-file selected-query.rq` reads exact selected query text.
+ `--limits-file limits.json` supplies lower execution limits for dataset,
+ SPARQL, SHACL and inference. Queries reject updates, federation and unselected

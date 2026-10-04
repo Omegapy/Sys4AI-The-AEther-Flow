@@ -1,0 +1,89 @@
+
+SUMMARY_FIELDS = ('id', 'kind', 'audience', 'owner', 'source_version', 'expected_pdf',
+                  'argument_status', 'scientific_review_refs', 'editorial_review_refs',
+                  'sources', 'page_count', 'page_previews', 'bounds_observed')
+LEAF_BYTES_MAX = 250000
+
+
+def relocate_references(value, old, new):
+    if isinstance(value, dict):
+        if isinstance(value.get('path'), str) and (value['path'] == old or value['path'].startswith(old + '/')):
+            value['path'] = new + value['path'][len(old):]
+        for child in value.values():
+            relocate_references(child, old, new)
+    elif isinstance(value, list):
+        for child in value:
+            relocate_references(child, old, new)
+
+
+def document_summary(document, detail):
+    result = {key: document[key] for key in SUMMARY_FIELDS}
+    result['outputs'] = [document['outputs'][0]]
+    result['detail'] = detail
+    return result
+
+
+def read_leaf(ref, *, run=False):
+    path = local_path(check_reference(ref), regular=True)
+    if path.stat().st_size > LEAF_BYTES_MAX:
+        raise DeliveryError('bounded_leaf_size')
+    value = json.loads(path.read_text())
+    old = str(safe_relative(value.pop('stored_job_root')))
+    new = str((path.parent.parent if run else path.parent).relative_to(ROOT))
+    relocate_references(value, old, new)
+    return value
+
+
+def document_detail(summary):
+    if 'detail' not in summary:
+        return summary  # Historical full records remain readable by their own gates.
+    value = read_leaf(summary['detail'])
+    expected = document_summary(value, summary['detail'])
+    if any(summary.get(key) != expected[key] for key in expected):
+        raise DeliveryError('document_summary_changed')
+    for key in ('reused_from', 'prior_owner_admission', 'prior_page_review'):
+        if key in summary:
+            value[key] = summary[key]
+    return value
+
+
+def inspect_run_records(document, runner_sha256, limits):
+    if not document.get('runs'):
+        raise DeliveryError('run_measurements_missing')
+    for row in document['runs']:
+        if 'record' not in row:
+            raise DeliveryError('durable_run_receipt_required')
+        run = read_leaf(row['record'], run=True)
+        if run.get('status') != 'passed' or run.get('exit_code') != 0 or run.get('terminal_reaped_with_wait4') is not True:
+            raise DeliveryError('run_not_passed_and_reaped')
+        if run.get('source_runner_sha256') != runner_sha256:
+            raise DeliveryError('run_runner_changed')
+        for key in ('elapsed_seconds', 'peak_rss_bytes', 'staging_and_diagnostics_bytes'):
+            if key not in run or row.get(key) != run[key]:
+                raise DeliveryError('run_measurement_changed')
+        if run['elapsed_seconds'] > limits['total_seconds'] or run['peak_rss_bytes'] > limits['observed_rss_bytes'] or run['staging_and_diagnostics_bytes'] > limits['staging_output_bytes']:
+            raise DeliveryError('recorded_resource_excess')
+        check_reference(run['stdout']); check_reference(run['stderr'])
+
+
+def load_delivery_record(path):
+    path = local_path(path, regular=True)
+    if path.stat().st_size > LEAF_BYTES_MAX:
+        raise DeliveryError('bounded_delivery_record')
+    value = json.loads(path.read_text())
+    if value.get('context') and value.get('state') == 'failed':
+        context_path = local_path(check_reference(value['context']), regular=True)
+        if context_path.parent != path.parent or context_path.stat().st_size > LEAF_BYTES_MAX:
+            raise DeliveryError('failure_context_scope')
+        base = json.loads(context_path.read_text())
+        documents = []
+        for item in value['document_records']:
+            detail_path = local_path(check_reference(item['detail']), regular=True)
+            if not detail_path.is_relative_to(path.parent / 'documents'):
+                raise DeliveryError('failure_document_scope')
+            document = read_leaf(item['detail'])
+            if document['id'] != item['id']:
+                raise DeliveryError('failure_document_identity')
+            documents.append(document_summary(document, item['detail']))
+        value = {**base, **value, 'documents': documents}
+    return value

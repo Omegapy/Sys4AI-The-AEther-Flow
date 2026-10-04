@@ -1,0 +1,498 @@
+--- SPECS.md (before)
++++ SPECS.md (after)
+@@ -1,40 +1,96 @@
+-# Project specifications (template)
+-
+-Keep this file as `SPECS.md` in each project's root. Specialize it for the real
+-product's runtime, dependencies and file exclusions as those choices are made.
+-Keep technical specifications here and link to them from `README.md` and
+-`AGENTS.md`. The existing implementation contracts retain their own detailed
+-requirements and procedures.
++# Æther-Flow project specifications
++
++This project is `sys4ai-the-aether-flow`, as recorded in [project.json](project.json).
++It prepares accountable physics research into the question stated in the
++[README](README.md). Initialization is intended to establish operating capability; it does
++not establish a source-to-General-Relativity derivation or scientific result.
++
++## Required project duties
++
++Every reasoning role must read and apply the [physics research policy](Policies/physics-research.md)
++and [publication policy](Policies/physics-publication.md) before assigned work.
++This includes the Director, Task manager, general workers, solvers, reviewers,
++seniors, computational/editorial/build participants and Curator roles. Apply
++doctoral-level physics responsibilities appropriate to the assignment: explicit
++objects, assumptions, conventions, units and dimensions where relevant,
++supported deductions, boundary and approximation conditions, limiting checks
++and claims calibrated to evidence. These are performance duties, not claims
++of earned credentials. Deterministic tools have no academic persona.
++
++The Director, manager and relevant implementation roles also apply systems and
++software engineering: preserve owners and interfaces, track dependencies and
++versions, verify compatibility and reproducibility, bound resources, identify
++change impact, retain recovery evidence and report untested behavior. The
++installed [Task](.agents/skills/task/SKILL.md), [Agent Task](.agents/skills/agent-task/SKILL.md)
++and [role](.agents/skills/manage-subagent-roles/SKILL.md) owners retain their
++native identity, sole-writer, category, independence and generation gates.
++Reading this specification grants no new authority or standing assignment.
++
++Use [the workflow](docs/physics-workflow.md) to prepare exact question, source,
++research-mode, target and handoff boundaries. Preserve the physical source
++ontology, separately adopted GR benchmark and Sys4AI ontology software as three
++distinct concepts. No operational configuration may silently add physical laws.
++
++## Delivery and verification boundaries
++
++Scientific authoring requires the complete regular communication parent followed
++by the exact physics-writing specialization described in the publication policy.
++That specialization's required bytes remain unavailable at this governance
++handoff. Its expected digest is an input gate, not a substitute implementation.
++Operational documentation may use the installed regular communication skill.
++
++Preserve the canonical comprehensive TeX/PDF pair and eight standalone pairs in
++`aether-flow-ontology/`, including established biblatex/Biber/APA conventions.
++A future qualified build must resolve the authoritative bibliography, verify
++compatible dependencies, retain exact source/output provenance and pass visual
++inspection of every delivered page before promotion. No build compatibility or
++current-PDF claim follows from these instructions. Separately requested
++standalone LaTeX work uses Codex's built-in editor and compiler by default;
++that route and an exported multi-file corpus build have different evidence.
++
++[PLAN-20261002-D5C7F0CB](Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
++requires only essential checks and reuse of unchanged evidence. It retains
++thorough all-page PDF review, one small integrated native source-boundary audit
++and one app session; it excludes the old 52-scenario campaign, redundant pilots,
++speculative fixtures and broad suites. Report actual coverage and gaps without
++claiming the superseded TRD testing obligations passed.
++
++## Foundation contracts
++
++The following installed foundation specifications describe supported ownership
++and setup behavior. Current receipts establish actual installation; configuration,
++authorization, dependency readiness and runtime behavior require their own evidence.
++The authority-bearing `SOUL.md`, `AGENTS.md` and `ROLE.md` and destination memory
++and ontology bindings remain unchanged by this specialization. New authority
++changes require the affected owner's supported review and rebinding route.
+ 
+ ## Python environment
+ 
+-Use a project-local Python 3 virtual environment at `.venv/` for Python-based
+-skills and project tools. Install their dependencies into that environment.
++Use a project-local Python 3 virtual environment at `.venv/` when Python-based
++project tools require one. Dependency installation needs its own authorization.
+ The bundled governance and project-setup helpers use the Python standard library.
+ Use Python 3.12 for the depot's documented checks.
+ 
+-This Template checkout may have a `.venv` for local checks. It is ignored and
+-is never a starter asset. A copied project's environment is prepared separately
+-at its final path when the product needs one. Do not copy or move an installed
+-environment from another project.
+-
+-After creating a real project's environment, activate it with
++No target-local `.venv` was present at this governance handoff. Depot-hosted
++standard-library setup and static checks use the existing depot Python 3.12
++environment with the target root explicitly selected. This does not provision
++a project runtime. Never copy or move another project's installed environment.
++
++After authorized creation of this project's environment, activate it with
+ `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1`
+ in Windows PowerShell. Check `python --version`; leave it with `deactivate`.
+ 
+ ## Skill and runtime dependencies
+ 
+-| Dependency | Use in a project created from this starter |
++| Dependency | Use in this project |
+ | --- | --- |
+ | Python standard library | The bundled Task, role-catalog, implementation-plan, To-TRD and project-setup helpers require no third-party Python packages. |
+-| `PyMuPDF` | Required PDF-work library from the depot specification. The `pdf-pymupdf` skill uses it for PDF inspection, text and image extraction, and page rendering through `pymupdf` or `fitz`. That skill is not one of this template's embedded packages. |
+-
+-The project root currently has no `requirements.txt` or `pyproject.toml`. When
+-specializing a real project, declare `PyMuPDF` and any other third-party skill
+-dependencies in a tracked `requirements.txt` or the product's dependency
+-manifest. Keep version constraints in that manifest and update this table when
+-a skill adds a dependency. A template's development environment does not
+-provision any future copy; verify its own dependencies before using a skill.
++| `PyMuPDF` | PDF inspection, text and image extraction, and page rendering through `pymupdf` or `fitz` when that library is selected. The `pdf-pymupdf` skill is not one of this project's embedded starter packages; verify actual availability before use. |
++
++Declare selected third-party dependencies in the project's tracked dependency
++manifest before authorized provisioning. Verify the actual selected runtime
++before using a skill. Template or depot availability does not establish target
++dependency readiness; this governance work installs no package or environment.
+ 
+ ## Governance setup
+ 
+@@ -60,11 +116,10 @@
+ 
+ ## Git exclusions
+ 
+-Keep the existing root [.gitignore](./.gitignore) as a starter asset and track it
+-when the real project's repository is configured. It excludes virtual
+-environments, generated caches, local secrets and Task runtime files. Preserve those protections when specializing the project.
+-Review inherited path-specific rules, including `/Projects/*`, against the real
+-product's layout rather than replacing its exclusions with depot defaults.
++Preserve the existing project-owned [.gitignore](./.gitignore) and independent
++repository state. Initialization does not authorize Git mutations or replacement
++with depot exclusions. Any later necessary exclusion change needs its exact
++project-local scope and review.
+ 
+ ## Task and role storage
+ 
+--- README.md (before)
++++ README.md (after)
+@@ -8,7 +8,7 @@
+ 
+ Æther-Flow is a physics research proposal and an AI-assisted research case study. Its scientific goal is to determine whether General Relativity (GR) can be derived from a precisely specified development of the ontology, or whether a proposed route can be ruled out under explicit assumptions. A justified negative result is an acceptable research outcome.
+ 
+-The project is intended to use **Sys4AI**, an agentic AI framework, to coordinate research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI would organize the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.
++The project has an installed **Sys4AI** governance foundation for coordinating research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI organizes the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.
+ 
+ ## The source idea and its present status
+ 
+@@ -68,14 +68,24 @@
+   </a>
+ </p>
+ 
++## Research operations
++
++Read [the project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the required scientific and engineering duties. The exact physics-writing specialization remains unavailable, and full research/build qualification is incomplete. Installed governance does not establish current PDFs or a completed scientific evaluation.
++
+ ## File map
+ 
+-Only files and folders at the repository root are shown here. The ontology folder's README maps its contents.
++Selected files and folders at the repository root are shown here. The ontology folder's README maps its contents.
+ 
+ ```text
+ Sys4AI-The-AEther-Flow/
+ ├── .gitignore               # Git exclusions for local and generated files
+ ├── README.md                # Purpose, research status, outcomes, and reading guide
++├── SPECS.md                 # Project duties and technical specifications
++├── Policies/                # Physics research and publication requirements
++├── docs/                    # Operational workflow
++├── Roles/                   # Current paired role definitions and generated catalog
++├── TRDs/                    # Managed requirements
++├── Implementation_Plans/    # Managed implementation plans
+ ├── LICENSE                  # Repository licensing notice
+ ├── LICENSE-CODE             # License terms for code
+ ├── LICENSE-DOCS             # License terms for documentation
+--- Policies/physics-research.md (before)
++++ Policies/physics-research.md (after)
+@@ -0,0 +1,151 @@
++# Physics research policy
++
++## Purpose and authority
++
++This policy implements the common duties required by [SPECS.md](../SPECS.md)
++for `sys4ai-the-aether-flow`. It adapts operational ideas from Mathematics under
++the approved initialization plan; it imports no learned history, qualification
++receipt, Task/native identity, write grant or scientific premise. The installed
++owners retain their formats and authority. A role, source, plan, board post or
++successful check cannot authorize installation, external publication or new work.
++
++Every reasoning participant applies the common doctoral-level physics duties
++and reads this policy and the [publication policy](physics-publication.md).
++Define objects, domains, dimensions, units, sign/index conventions and relevant
++matter, observer and measurement conditions. Identify assumptions, boundaries,
++regularity, approximation and limiting regimes. Check deductions and source
++applicability; distinguish physical interpretation, mathematical consequence,
++numerical observation and proof. Use only conventions material to the question.
++
++The Director, manager and relevant implementation roles retain systems/software
++engineering duties for ownership, interfaces, provenance, reproducibility,
++resource bounds and recovery. They distinguish installed, configured, authorized,
++dependency-ready, statically checked, runtime-observed and end-to-end states.
++An academic responsibility label supplies no missing expertise, tool or authority.
++
++## Source, target and research mode
++
++The [README's scientific account](../README.md) and original manuscript corpus
++remain the source baseline. Keep three meanings separate:
++
++| Term | Operational treatment |
++| --- | --- |
++| Æther-Flow physical ontology | Preserve the supplied smooth four-dimensional source manifold and unresolved, untyped source-order placeholder. Source dynamics, metric, clocks, matter and identification with target spacetime are not silently supplied. |
++| Adopted GR benchmark | Label its calculations as work within the separately adopted reference model. The manuscripts' exact-closure choice is not evidence of source-to-GR recovery. |
++| Sys4AI ontology software | Store source-backed meanings and relationships through its owner. Graph types, validation and inference do not prove physical claims. |
++
++Each consequential investigation freezes the original question and interpreted
++claim; exact source references; objects, assumptions and admissible models;
++permitted reconstructions; target/subtarget; regime and exact, approximate or
++asymptotic status; permitted methods/sources; audience, outputs, resource bounds
++and stopping criteria. A local causal result, clock rule, solution sector,
++gravitational dynamics and full specified GR recovery have different scopes.
++
++A **fixed-assumption audit** permits only the frozen source assumptions and
++declared methods. An **open construction** may add definitions or laws only in
++its authorized scope. Give each addition an identity, exact source statement,
++purpose, status and dependencies; state the resulting strengthened assumptions
++and altered explanatory scope. An assumption change creates a new affected
++baseline. Neither mode may silently import the target as the proposed derivation.
++
++Review every used metric, connection, volume form, clock rule, action, field
++equation, observer normalization and causal premise as source input, explicit
++postulate, established intermediate result or imported benchmark. Record the
++exact support. Check that premises admit models, or mark existence unresolved.
++Inconsistency, renamed target equations and restated source gaps earn no recovery
++credit. Source initialization itself proposes no new law or reconstruction.
++
++## Outcomes, evidence and continuation
++
++| Outcome | Required scope |
++| --- | --- |
++| Verified derivation | The named target follows from declared assumptions with the relevant checks and nonvacuity support. State the recovery extent and conditions. |
++| Counterexample to entailment | An admissible example satisfies the hypotheses and violates the conclusion. It does not exclude every compatible completion. |
++| Scoped obstruction | A supported argument excludes the specified model/reconstruction class under explicit conditions. It does not exclude every future ontology. |
++| Unresolved search | No verified derivation or valid negative argument was obtained within actual bounds. Search failure is not impossibility. |
++
++Keep these status dimensions independently visible in exact-version records:
++source origin; argument and scientific outcome; scientific review with actual
++independence and checked scope; computation; optional formal checking; editorial
++review; build; visual review; linked canonical Task lifecycle; and external
++distribution. A finite calculation, formal encoding, agent agreement, accepted
++Task, fluent manuscript or compiled PDF cannot promote a scientific claim beyond
++the evidence. Do not claim general AI competence from this one research case.
++Record actual settings, tools, resource observations, human steering and access
++limits for any case-study evaluation.
++
++Keep substantive arguments in editable TeX with current context-sufficient PDFs
++at declared handoffs. Thin research records point to exact statements, labels,
++support, dependencies, producer and owner records; they do not duplicate editable
++scientific claims or canonical Task state. Preserve supported partial results,
++failed routes and reasons, objections and the smallest justified next inquiry.
++A proof-required Task remains incomplete without its proof; a bounded
++investigation may finish with its scientific question open. Continue only for
++a targeted revision, material evidence or a new justified hypothesis.
++
++## Roles, native execution and collaboration
++
++Use the installed [role owner](../.agents/skills/manage-subagent-roles/SKILL.md)
++for a fresh filesystem catalog and both complete role reads before selection,
++creation or assignment. Choose physics, physics/mathematics, physics/philosophy
++or combined expertise for the actual objective; add computational, independent
++verification, synthesis, editorial or build capability only as needed. A role
++definition is reusable; each required logical function retains its distinct
++native instance. Missing tools or privileges are not role-definition gaps.
++
++The [Task](../.agents/skills/task/SKILL.md) and
++[Agent Task](../.agents/skills/agent-task/SKILL.md) contracts govern execution.
++One distinct manager receives sole canonical ownership only after reservation,
++actual native launch receipt, complete applicable reads and confirmed activation.
++Generic work uses one accountable worker; complex work uses at least two
++independent full-problem solvers and a distinct senior; extra-complex work also
++uses one distinct assigned reviewer per solver with all current required passes.
++Accepted multi-solution implementation uses a separate dedicated implementer.
++Queue within actual capacity without reducing the frozen team or changing category
++to bypass a gate. Every participant retains the Director/manager's exact effective
++model and reasoning effort, with inheritance evidence separate from independence.
++
++Bind each assignment to exact role/skill versions, complete baseline, permitted
++reads/writes, outputs, checks, native identity and stop condition. All initial
++solvers receive the same complete frozen question and selected source/memory/
++ontology packet with separate output paths and meaningful distinct perspectives.
++Exclude sibling drafts from initial and queued contexts; protect each assigned
++first review. Reading shared files or telling an agent to ignore contamination
++does not establish independence. Manager acceptance requires direct inspection.
++
++Use the [collaboration owner](../.agents/skills/collaborate/SKILL.md) only after
++its health/common-store checks, registered manager policy and exact input/grant
++bindings. Read permitted discussion at start/resume, shared-interface use,
++candidate revision and final handoff. Bound exchange to a concrete stopping
++condition. Posting, sender notification, recipient-observed notification,
++acknowledged reading and formal owner disposition remain distinct. Report
++scientific conflicts and failed checks against exact affected versions. Seniors
++receive all eligible current candidates and material objections; synthesis must
++resolve differences with attribution and supported omissions, not voting.
++
++Material changes invalidate affected claim support, reviews, synthesis,
++acceptance, manuscript companions, knowledge links and PDFs. Retain history and
++recheck only affected gates. Stop/reconcile current owners before material
++rebinding; queue the exact non-waking message, commit `assignment.inputs`, then
++resume through native follow-up. Unchanged continuation uses `assignment.resume`.
++Pause, cancellation, uncertain launch and replacement retain actual observations,
++reservations, execution generation and current-writer checks. Missing roster
++entries and elapsed time do not prove revoked ownership.
++
++## Knowledge, maintenance and scope
++
++Memory stores local supported findings; ontology stores sourced meanings; Tasks
++own execution; TeX and evidence carry scientific arguments. Preserve exact source
++and status links, locked ontology imports, owner schemas and separate publication
++grants. Children return proposals only in their assigned evidence area. Never
++import Mathematics findings or active execution state as local evidence.
++
++Use the existing memory/learning completion checkpoint under its current grant
++and capture preference. Curator maintenance uses current owners and bounded
++session policy, preserving active work and pending obligations. Maintenance does
++not rewrite scientific claims, assumptions or role authority. Optional semantic,
++formal, cloud and model services remain unselected until authorized. Broad
++manuscript revision, new source laws, dependency/service provisioning and external
++distribution require their own scope. Apply the plan's minimum-testing policy;
++this policy specifies duties and makes no claim that native or scientific
++qualification has already passed.
+--- Policies/physics-publication.md (before)
++++ Policies/physics-publication.md (after)
+@@ -0,0 +1,112 @@
++# Physics publication and delivery policy
++
++This policy sets writing and delivery requirements under the
++[research policy](physics-research.md). Scientific, editorial, build, visual,
++Task, knowledge and external-distribution acceptance are separate.
++
++## Exact writing dependency and edit boundary
++
++Read the complete installed [communication parent](../.agents/skills/communication/SKILL.md)
++before the exact `communication-physics-writing.md` specialization. The required
++SHA-256 is `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`.
++Its planned local destination is
++`.agents/skills/communication-physics-writing/SKILL.md`. The authoritative bytes
++are unavailable at this governance handoff, and that destination is not an
++installed capability. Obtain and verify the original unchanged file through the
++authorized owner route before dependent scientific authoring or full workflow
++acceptance. Record actual parent/extension reads, paths, hashes and provenance
++in the assignment. Do not reconstruct the missing skill from a summary or treat
++this policy as its replacement. Operational documentation uses regular communication.
++
++Select draft, rewrite, light edit, proofread or fill-only mode and retain its
++authorized boundary. Preserve source meaning, assumptions, claim strength,
++notation, citation keys, macros, labels and protected text. Fill-only work leaves
++unmarked text exact; proofreading does not silently repair a proof. Report an
++argument gap to the research owner. Titles, abstracts, captions, examples and
++family-wide terminology must not imply stronger findings than their supported
++statements. Attribution and AI/human contribution statements must be factual.
++
++## Editable research and reader context
++
++Substantive retained scientific exposition, derivations, problem formulations,
++candidate arguments, reviews and papers use editable UTF-8 LaTeX. Supply current
++context-sufficient PDF counterparts at saved research checkpoints, candidate
++submission, review handoff and final delivery. Independently retained fragments
++need an explicit composition or wrapper that supplies their assumptions,
++notation and dependencies. Do not hide substantive research in macros or broad
++exclusions. Operational records retain their owners' formats and link the TeX.
++
++Provide the reader with the question, prerequisites, definitions, assumptions,
++supported outcome or gap, argument and limits. Preserve existing manuscript
++conventions and meaningful symbols; choose structure proportionate to the work.
++The comprehensive canonical TeX/PDF pair and eight standalone pairs keep their
++paths and scientific roles. A compact family/dependency inventory links their
++source versions, notation, shared bibliography, overlap and current delivery.
++Bibliography membership alone does not prove a citation supports the claim.
++
++## Compatible build and current output
++
++Preserve the existing biblatex `backend=biber`, `style=apa` conventions, shared
++preamble and scientific corpus. Restore `shared/references.bib` only from verified
++authoritative bibliography content; never invent entries or substitute BibTeX
++merely to fit a reference implementation. Mathematics is an architectural
++reference, not a transferable tool profile, path, resource qualification or receipt.
++Build compatibility remains unverified until the actual corpus is built with
++its complete dependencies in the selected environment.
++
++Build in dedicated staging from declared inputs. Record exact source, include,
++macro/class, bibliography, figure, tool/package and trusted-configuration versions;
++bounded argument arrays, execution profile, diagnostics, exits, observed resources
++and resulting PDF hashes/page counts. Support staged bibliography generation
++and the required Biber pass before final reference resolution. Reconcile declared
++and observed dependencies. Select and qualify resource/pass/retry bounds for the
++actual corpus and machine; do not copy Mathematics' numerical limits as evidence.
++
++Confine selected source/runtime reads and generated writes, deny network by
++default, disable shell escape, reject path/configuration escapes and control
++subprocess cancellation. Report whether a boundary is cooperative validation or
++observed host enforcement; shell-escape disabling alone is not confinement.
++Use existing suitable runtimes first. Missing tools or unqualified confinement
++block dependent delivery; they do not authorize installation or weaker checks.
++
++A successful build creates a pending-review candidate. Promotion requires an
++admitted current writer and all-page review bound to exact current source,
++dependency, build, PDF and rendered-page versions. Source, bibliography,
++meaningful macro, figure, tool or trusted-configuration changes stale affected
++outputs and passes. Preserve attributable build history and the last good PDF
++as historical when current delivery fails. Never replace it with a partial or
++unreviewed output. Use supported exact-request recovery; retry only a diagnosed
++change within the selected bounds.
++
++Separately requested standalone LaTeX creation/editing in Codex uses its built-in
++source editor and compiler by default. Open and preserve the `.tex` source,
++inspect actual compiler diagnostics and apply its bounded repair procedure.
++That editor requires no terminal TeX installation or plugin. Opening a file is
++not compilation proof, and a standalone editor result does not qualify the
++multi-file exported manuscript pipeline.
++
++## Essential visual review and handoff
++
++Inspect every page of every delivered PDF. Check text and symbols, equations,
++tables, figures/images, captions, cross-references, citation resolution, missing
++glyphs, clipping, overlap and page breaks. No figure or other content may be cut
++off or incorrectly broken. A page count, successful engine exit or sampled pages
++cannot stand in for all-page visual observation. Bind the review to exact output
++and rendered-page versions and record real coverage and defects.
++
++Only necessary layout fixes belong to initialization; preserve scientific meaning.
++After a fix, rebuild affected output and recheck affected pages plus any pages
++whose layout or numbering changed. Reuse unchanged page observations only when
++their exact versions and context still apply. Undefined labels, unresolved
++citations, missing glyphs and material clipping block delivery.
++
++The approved plan limits testing to essential evidence. Use the real nine-document
++batch for compatibility and all-page review, the selected small adapter/confinement
++checks, one integrated native audit and one app session. Do not import the old
++52-scenario campaign, broad suites, seeded editorial fixtures or redundant pilots.
++Hand off complete editable sources/dependencies, current PDFs, exact evidence and
++remaining limits. A readable PDF does not repair an incomplete scientific argument.
++
++External distribution requires separate authority for exact content and destination.
++Internal acceptance, a license file, project registration or PDF delivery grants
++no journal submission, Git publication, external message or release authority.
+--- docs/physics-workflow.md (before)
++++ docs/physics-workflow.md (after)
+@@ -0,0 +1,50 @@
++# Physics research workflow
++
++Begin an authorized research request with `$task`, the original question, source
++version, research mode, target, requested outcome and intended reader. Ordinary
++inspection stays read-only. The [Task owner](../.agents/skills/task/SKILL.md)
++preserves those inputs and the distinction between a proof-required objective
++and a bounded investigation.
++
++1. Read [SPECS.md](../SPECS.md), the [research policy](../Policies/physics-research.md)
++   and [publication policy](../Policies/physics-publication.md). Separate the
++   physical source, adopted GR benchmark and Sys4AI ontology software.
++2. Freeze the question, exact source, assumptions, admissible models, permitted
++   reconstructions, target/subtarget, regime, approximation status, output,
++   methods and resource/stop bounds. State fixed-assumption audit or open
++   construction; enumerate every authorized added premise in the latter.
++3. The Director/activated manager uses a fresh [role catalog](../Roles/INDEX.md)
++   through its owner and verifies role fit, tools and exact skill availability.
++   Record actual native reservation, launch, reads and activation. Preserve
++   category teams, equal settings, independent contexts and current write scope.
++4. Work within those inputs. Label imported target structures and support model
++   existence or leave it unresolved. Record arguments in TeX; retain exact
++   source locators, computation evidence and status without duplicating claims
++   or canonical Task state in a domain register.
++5. Use the scoped [collaboration skill](../.agents/skills/collaborate/SKILL.md)
++   at start/resume, shared interfaces, revision and final handoff. Respect seals
++   and stop bounds. Material changes return through stop/reconciliation, exact
++   input delivery, owner binding and current review before continuation.
++6. When required by the category, reviewers and a senior assess current exact
++   candidates within their required independence. The manager directly checks the integrated
++   result and distinguishes derivation, counterexample to entailment, scoped
++   obstruction and unresolved search at the declared extent.
++7. Deliver current editable TeX and readable PDF counterparts. Build success
++   leaves review pending until every page is visually checked against current
++   versions. Keep scientific, computation, formal, editorial, build, visual,
++   Task and external-distribution statuses distinct.
++8. Return exact evidence, useful partial results, failed routes, objections and
++   a justified continuation if needed. Only the current owner accepts results,
++   publishes scoped memory/ontology proposals or closes the canonical Task.
++
++The exact physics-writing specialization remains a prerequisite for scientific
++authoring. Its required digest and missing status are recorded in the publication
++policy; regular communication alone does not satisfy that gate. This workflow is
++operational guidance, not evidence of completed native qualification, compatible
++builds, reviewed PDFs or a new physics result.
++
++The [original manuscript reading guide](../README.md#reading-the-manuscripts)
++remains the scientific entry point. The
++[approved initialization plan](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
++sets the essential verification scope. Its reduced testing policy preserves the
++all-page visual gate and the complete team requirements for actual future work.

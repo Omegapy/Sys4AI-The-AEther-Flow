@@ -1,0 +1,399 @@
+--- .agents/skills/memory/scripts/memory.py before
++++ .agents/skills/memory/scripts/memory.py after
+@@ -34,6 +34,7 @@
+     search = commands.add_parser("search"); search.add_argument("query")
+     search.add_argument("--historical", action="store_true"); search.add_argument("--limit", type=int)
+     search.add_argument("--mode", choices=("auto", "lexical", "hybrid"), default="auto")
++    search.add_argument("--selection", choices=("all", "saved-notes"), default="all")
+     search.add_argument("--packet-file"); search.add_argument("--packet-sha256")
+     proposal = commands.add_parser("propose")
+     proposal.add_argument("input", help="Project-relative Markdown draft record with JSON-compatible YAML frontmatter (not a JSON wrapper).")
+@@ -82,7 +83,7 @@
+             require(bool(args.packet_file) == bool(args.packet_sha256), "packet_reference", "Frozen packet lookup requires both exact path and reviewed SHA256.")
+             from memory_search import search as find
+             packet = {"path": args.packet_file, "sha256": args.packet_sha256} if args.packet_file else None
+-            result = find(root, args.query, historical=args.historical, packet=packet, limit=args.limit, mode=args.mode)
++            result = find(root, args.query, historical=args.historical, packet=packet, limit=args.limit, mode=args.mode, selection=args.selection)
+         elif args.command == "propose":
+             from memory_publish import propose
+             record = parse_record(safe_read_bytes(root, args.input, max_bytes=250000))
+--- .agents/skills/memory/scripts/memory_normalization.py before
++++ .agents/skills/memory/scripts/memory_normalization.py after
+@@ -54,7 +54,7 @@
+     return selected[0] if selected else path
+ 
+ 
+-def normalize_document(root, path, config=None):
++def normalize_document(root, path, config=None, *, cached_pdf=True):
+     config = config or load_config(root)
+     path = str(path)
+     if not corpus_allowed(path, config):
+@@ -65,6 +65,8 @@
+     if suffix == ".pdf":
+         from memory_normalize_pdf import normalize
+         doc = normalize(data, path, sha)
++        if cached_pdf and doc.get("extraction_status") == "unavailable":
++            doc = read_normalized_pdf(root, path, sha, config)
+     else:
+         try:
+             text = data.decode("utf-8")
+@@ -88,6 +90,65 @@
+     return f"{config['state']['normalized']}/{key}.json"
+ 
+ 
++def pdf_producer(root, config):
++    """Bind derived text to the reviewed owner and its declared extractor."""
++    paths = [".agents/skills/memory/scripts/" + name for name in (
++        "memory_normalization.py", "memory_normalize_pdf.py", "memory_core.py", "memory_paths.py")]
++    paths.append(".agents/skills/memory/requirements-extraction.txt")
++    return {"project_id": config["project"]["id"], "project_root": str(Path(root).resolve()),
++            "files": {path: digest(safe_read_bytes(root, path)) for path in paths}}
++
++
++def read_normalized_pdf(root, path, source_sha256, config):
++    """Read a completed owner product without importing an extraction runtime.
++
++    A product digest alone is insufficient: the exact bytes must occur in a
++    completed reindex receipt. Filesystem provenance is cooperative, not an OS
++    authenticity claim. Missing/stale state never triggers maintenance here.
++    """
++    from memory_paths import require
++    from memory_normalize_pdf import VERSION as pdf_version
++    rel = _cache_path(config, path)
++    try:
++        raw = safe_read_bytes(root, rel)
++        cached = json.loads(raw)
++        doc = cached["document"]
++        require(cached["schema_version"] == 1 and cached["normalization_version"] == VERSION
++                and doc["kind"] == "source" and doc["format"] == "pdf" and doc["path"] == path
++                and doc["sha256"] == source_sha256 and doc["extractor"] == pdf_version
++                and doc["extraction_status"] == "extracted" and doc["producer"] == pdf_producer(root, config),
++                "normalization_stale", "Stored PDF text has stale source or producer bindings.")
++        requirement = safe_read_bytes(root, ".agents/skills/memory/requirements-extraction.txt").decode("utf-8")
++        pin = re.search(r"(?m)^PyMuPDF==([0-9.]+)\s*$", requirement)
++        require(pin is not None and doc.get("extractor_version") == pin.group(1),
++                "normalization_stale", "Stored PDF text has an unqualified extraction dependency.")
++        expected = {"path": rel, "sha256": digest(raw), "source_path": path, "source_sha256": source_sha256}
++        directory = safe_path(root, config["state"]["maintenance"], kind="dir")
++        receipts = sorted(directory.glob("backend-*.json"))
++        require(len(receipts) <= 200, "normalization_unavailable", "Normalization receipt lookup exceeds its bound.")
++        owned = False
++        config_sha = digest(safe_read_bytes(root, "memory.yaml"))
++        for receipt in receipts:
++            value = json.loads(safe_read_bytes(root, receipt.relative_to(root).as_posix(), max_bytes=2_000_000))
++            if (value.get("schema_version") == 1 and value.get("operation") == "reindex"
++                    and value.get("status") == "complete" and value.get("project_id") == config["project"]["id"]
++                    and value.get("payload", {}).get("config_sha256") == config_sha
++                    and expected in value.get("normalization", {}).get("products", [])):
++                owned = True
++                break
++        require(owned, "normalization_unavailable", "Stored PDF text lacks a current completed owner receipt.")
++        require(isinstance(doc["segments"], list) and isinstance(doc["limitations"], list)
++                and all(isinstance(s, dict) and isinstance(s.get("text"), str)
++                        and isinstance(s.get("page"), int) and not isinstance(s["page"], bool) and s["page"] > 0
++                        and s.get("locator") == f"{path}#page={s['page']}" and isinstance(s.get("heading"), str)
++                        for s in doc["segments"])
++                and all(isinstance(x, str) for x in doc["limitations"]),
++                "normalization_invalid", "Stored PDF text has an invalid bounded representation.")
++        return doc
++    except (ValueError, KeyError, TypeError, OSError):
++        raise MemoryError("normalization_unavailable", "Stored PDF extraction is unavailable or invalid; explicit owner maintenance is required.") from None
++
++
+ def cache_diagnostic(root, config, path, source_sha256, extractor=None):
+     """Observe cache freshness without creating or modifying files."""
+     rel = _cache_path(config, path)
+@@ -114,7 +175,7 @@
+     expected = config["state"]["normalized"]
+     if output_dir is not None and str(output_dir) != expected:
+         raise MemoryError("unsafe_maintenance", "Normalization output differs from the declared state path.")
+-    docs, limitations = collect_documents(root, config)
++    docs, limitations = collect_documents(root, config, cached_pdf=False)
+     target = safe_path(root, expected, must_exist=False, kind="dir")
+     target.mkdir(parents=True, exist_ok=True)
+     safe_path(root, expected, kind="dir")
+@@ -122,6 +183,8 @@
+     for doc in docs:
+         if doc["kind"] != "source":
+             continue
++        if doc.get("format") == "pdf" and doc.get("extraction_status") == "extracted":
++            doc["producer"] = pdf_producer(root, config)
+         if digest(safe_read_bytes(root, doc["path"])) != doc["sha256"]:
+             raise MemoryError("source_changed", "Source changed during normalization; retry after inspection.")
+         rel = _cache_path(config, doc["path"])
+--- .agents/skills/memory/scripts/memory_search.py before
++++ .agents/skills/memory/scripts/memory_search.py after
+@@ -7,7 +7,7 @@
+ from memory_normalization import normalize_document, cache_diagnostic, digest
+ 
+ 
+-def collect_documents(root, config=None, historical=False):
++def collect_documents(root, config=None, historical=False, selection="all", cached_pdf=True):
+     """Return current permitted bytes; this function never builds an index."""
+     from memory_core import reject_sensitive
+     config = config or load_config(root)
+@@ -21,10 +21,12 @@
+                "limitations": meta["limitations"], "diagnostics": record["diagnostics"], "evidence": record["evidence"]}
+         reject_sensitive(record["body"])
+         documents.append(doc)
++    if selection == "saved-notes":
++        return documents, limitations
+     for source in iter_corpus(root, config):
+         rel = Path(source).relative_to(Path(root)).as_posix() if Path(source).is_absolute() else str(source)
+         try:
+-            doc = normalize_document(root, rel, config)
++            doc = normalize_document(root, rel, config, cached_pdf=cached_pdf)
+             # Screen the complete source representation before exposing excerpts.
+             reject_sensitive("\n".join(s["text"] for s in doc["segments"]))
+             stale = cache_diagnostic(root, config, rel, doc["sha256"], doc.get("extractor"))
+@@ -103,11 +105,13 @@
+     return list(unique.values())[:limit]
+ 
+ 
+-def search(root, query, config=None, historical=False, packet=None, limit=None, mode="auto"):
++def search(root, query, config=None, historical=False, packet=None, limit=None, mode="auto", selection="all"):
+     if not isinstance(query, str) or not query.strip() or len(query) > 4096:
+         raise MemoryError("invalid_query", "Supply a nonempty query of at most 4096 characters.")
+     if mode not in {"auto", "lexical", "hybrid"}:
+         raise MemoryError("invalid_mode", "Supported modes are auto, lexical and hybrid.")
++    if selection not in {"all", "saved-notes"} or (packet is not None and selection != "all"):
++        raise MemoryError("invalid_selection", "Saved-note selection applies only to current canonical retrieval.")
+     if packet is not None:
+         from memory_packet import search_packet
+         return search_packet(root, packet, query, limit=limit)
+@@ -120,10 +124,10 @@
+     limit = config["retrieval"]["max_results"] if limit is None else limit
+     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 200:
+         raise MemoryError("invalid_limit", "Result limit must be between 1 and 200.")
+-    docs, limitations = collect_documents(root, config, historical=historical)
++    docs, limitations = collect_documents(root, config, historical=historical, selection=selection)
+     ranking = None
+     actual_mode = "lexical"
+-    if mode != "lexical" and not historical:
++    if mode != "lexical" and not historical and selection == "all":
+         if config["backend"]["enabled"] and config["backend"]["semantic_enabled"]:
+             from basic_memory_adapter import query as backend_query
+             response = backend_query(root, query, config, mode="hybrid", limit=limit, packet=None)
+@@ -149,4 +153,4 @@
+     results = rank_documents(docs, query, limit, ranking=ranking)
+     return {"status": "ok" if results else "no_match" if docs else "empty", "mode": actual_mode,
+             "mutated": False, "project_id": config["project"]["id"], "results": results,
+-            "limitations": sorted(set(limitations)), "historical": historical}
++            "limitations": sorted(set(limitations)), "historical": historical, "selection": selection}
+--- .agents/skills/memory/scripts/memory_normalize_pdf.py before
++++ .agents/skills/memory/scripts/memory_normalize_pdf.py after
+@@ -11,6 +11,7 @@
+         base["limitations"] = ["PDF extraction unavailable; install the separately declared extraction dependency through an authorized operation. Read the original PDF directly."]
+         base["extraction_status"] = "unavailable"
+         return base
++    base["extractor_version"] = pymupdf.__version__
+     try:
+         with pymupdf.open(stream=data, filetype="pdf") as doc:
+             base["metadata"] = doc.metadata or {}
+--- .agents/skills/ontology/tests/test_project_app_readers.py before
++++ .agents/skills/ontology/tests/test_project_app_readers.py after
+@@ -13,7 +13,7 @@
+ sys.path.insert(0, str(PACKAGE / "scripts"))
+ from project_app_core import ProjectReader
+ from project_app_sources import AppError, read_bytes
+-from project_app_work import compatibility, detail
++from project_app_work import compatibility, detail, owner_read
+ 
+ 
+ class ProjectAppReaders(unittest.TestCase):
+@@ -158,7 +158,7 @@
+         self.assertEqual(self.reader.read("source", {"source_id": continuation})["issues"], ["source_unavailable"])
+ 
+     def test_real_memory_owner_exact_read_and_corpus_revocation(self):
+-        depot = PACKAGE.parents[1]
++        depot = PACKAGE.parents[2]
+         manifest = json.loads((PACKAGE / "assets/project-app/owner-compatibility.json").read_text())
+         for path, digest in manifest["owners"]["memory"]["files"].items():
+             raw = (depot / path).read_bytes()
+@@ -166,7 +166,9 @@
+             dest = self.root / path
+             dest.parent.mkdir(parents=True, exist_ok=True)
+             dest.write_bytes(raw)
+-        config = json.loads((depot / "MEMORY-depo/starter/memory.yaml").read_text())
++        sys.path.insert(0, str(depot / ".agents/skills/memory/scripts"))
++        from memory_core import default_config
++        config = default_config("sample-project", "Sample project")
+         config["project"] = {"id": "sample-project", "name": "Sample project", "root": "."}
+         self.put("memory.yaml", config)
+         identifier = "MEM-20260929-12345678"
+@@ -180,15 +182,87 @@
+         folder.mkdir()
+         record = folder / (identifier + ".md")
+         record.write_text("---\n" + json.dumps(meta) + "\n---\nA saved fixture finding.\n")
++        (self.root / "docs").mkdir()
++        for index in range(16):
++            (self.root / f"docs/match-{index}.md").write_text("fixture " * 30)
++        mixed = owner_read(self.reader, "memory", "search", "fixture")
++        self.assertEqual(len(mixed["results"]), 15)
++        self.assertTrue(all(row["kind"] == "source" for row in mixed["results"]))
++        selected = self.reader.read("memory", {"query": "fixture"})
++        self.assertEqual(selected["status"], "ready", selected)
++        self.assertEqual(len(selected["items"]), 1, selected)
++        selected_handle = selected["items"][0]["source"]["source_id"]
++        self.assertEqual(self.reader.read("source", {"source_id": selected_handle})["text"], "A saved fixture finding.\n")
+         result = self.reader.read("memory", {"query": identifier})
+         self.assertEqual(len(result.get("items", [])), 1, result)
+         handle = result["items"][0]["source"]["source_id"]
+         opened = self.reader.read("source", {"source_id": handle})
+         self.assertEqual(opened["status"], "ready", opened)
+         self.assertEqual(opened["metadata"]["applicability"], ["This synthetic fixture"])
++        self.assertEqual(opened["metadata"]["state"], "active")
++        self.assertTrue(opened["evidence"]["sources"])
+         record.unlink()
+         self.assertEqual(self.reader.read("source", {"source_id": handle})["status"], "unavailable")
+ 
++    def test_isolated_pdf_requires_current_completed_producer_receipt(self):
++        import pymupdf
++        depot = PACKAGE.parents[2]
++        manifest = json.loads((PACKAGE / "assets/project-app/owner-compatibility.json").read_text())
++        for path, digest in manifest["owners"]["memory"]["files"].items():
++            raw = (depot / path).read_bytes()
++            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
++            target = self.root / path
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes(raw)
++        sys.path.insert(0, str(depot / ".agents/skills/memory/scripts"))
++        from memory_core import default_config
++        from memory_normalization import build_normalized
++        config = default_config("sample-project", "Sample project")
++        self.put("memory.yaml", config)
++        (self.root / "MEMORY").mkdir()
++        (self.root / "research").mkdir()
++        source = self.root / "research/audit.pdf"
++        with pymupdf.open() as document:
++            document.new_page().insert_text((72, 72), "NORMALIZED-PDF-SENTINEL")
++            document.save(source)
++        (self.root / "research/audit.tex").write_text(r"\section{Audit} TEX-SENTINEL")
++        self.assertTrue(owner_read(self.reader, "memory", "search", "TEX-SENTINEL")["results"])
++        self.assertFalse(owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")["results"])
++        products = build_normalized(self.root, config)
++        self.assertFalse(owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")["results"])
++        # Synthetic receipt tests the read contract, not actual owner authority.
++        receipt = {"schema_version": 1, "operation": "reindex", "status": "complete", "project_id": "sample-project",
++                   "payload": {"config_sha256": hashlib.sha256((self.root / "memory.yaml").read_bytes()).hexdigest()},
++                   "normalization": products}
++        receipt_path = config["state"]["maintenance"] + "/backend-fixture.json"
++        self.put(receipt_path, receipt)
++        def files():
++            return {str(p.relative_to(self.root)): (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
++                    for p in self.root.rglob("*") if p.is_file()}
++        before = files()
++        result = owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")
++        self.assertEqual(len(result["results"]), 1, result)
++        self.assertEqual(result["results"][0]["locator"], "research/audit.pdf#page=1")
++        self.assertEqual(before, files())
++        product = next(p for p in products["products"] if p["source_path"] == "research/audit.pdf")
++        cached_path = self.root / product["path"]
++        original = cached_path.read_bytes()
++        cached_path.write_bytes(original.replace(b"NORMALIZED-PDF-SENTINEL", b"TAMPERED-PDF-SENTINEL"))
++        self.assertFalse(owner_read(self.reader, "memory", "search", "TAMPERED-PDF-SENTINEL")["results"])
++        cached_path.write_bytes(original)
++        cached = json.loads(original)
++        cached["document"]["producer"]["project_id"] = "wrong-project"
++        self.put(product["path"], cached)
++        self.assertFalse(owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")["results"])
++        cached_path.write_bytes(original)
++        original_source = source.read_bytes()
++        source.write_bytes(original_source + b"\n")
++        self.assertFalse(owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")["results"])
++        source.write_bytes(original_source)
++        config["corpus"]["exclude"].append("research/audit.pdf")
++        self.put("memory.yaml", config)
++        self.assertFalse(owner_read(self.reader, "memory", "search", "NORMALIZED-PDF-SENTINEL")["results"])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+--- .agents/skills/ontology/scripts/project_app_knowledge.py before
++++ .agents/skills/ontology/scripts/project_app_knowledge.py after
+@@ -39,7 +39,8 @@
+     query = params.get("query", "")
+     if not query:
+         return {"status": "ready", "items": [], "guidance": "Search a topic or decision to find permitted saved findings. This view does not list the entire memory corpus."}
+-    value = owner_read(reader, "memory", "search", query)
++    selection = "all" if params.get("include_documents") else "saved-notes"
++    value = owner_read(reader, "memory", "search", query, selection=selection)
+     items = []
+     for row in value.get("results", [])[:15]:
+         # This view is specifically saved findings. Document hits remain part of
+@@ -50,13 +51,13 @@
+         if not isinstance(path, str):
+             continue
+         title = plain(row.get("heading", row.get("record_id", path)), 180)
+-        ref = reader.reference("memory", path, title, path=path, sha256=row.get("sha256"), status="ready", query=query, kind=row.get("kind"))
++        ref = reader.reference("memory", path, title, path=path, sha256=row.get("sha256"), status="ready", query=query, kind=row.get("kind"), selection=selection)
+         items.append({"id": plain(row.get("record_id", row.get("source_identity", path)), 300), "type": "memory" if row.get("kind") == "memory" else "document",
+                       "owner": "memory", "title": title, "excerpt": plain(row.get("excerpt", ""), 1500),
+                       "status": plain(row.get("state", "current"), 80), "claim": plain(row.get("claim", {}).get("summary", ""), 1500) if isinstance(row.get("claim"), dict) else plain(row.get("claim", ""), 1500),
+                       "verified_current": row.get("verified_current") is True, "source": ref})
+     return {"status": "partial" if value.get("limitations") else "ready", "items": items,
+-            "coverage": "Bounded lexical results from the memory owner's permitted corpus.",
++            "coverage": "Bounded lexical results from eligible saved notes." if selection == "saved-notes" else "Bounded lexical results from the memory owner's permitted corpus.",
+             "guidance": "No matching saved findings in the returned page." if not items else "Saved findings are historical evidence; inspect applicability and current sources before acting.",
+             "issues": ["memory_coverage_limited"] if value.get("limitations") else []}
+ 
+@@ -64,7 +65,7 @@
+ def memory_source(reader, record):
+     if configured(reader, "memory") != "configured":
+         raise AppError("source_unavailable")
+-    result = owner_read(reader, "memory", "search", record["query"])
++    result = owner_read(reader, "memory", "search", record["query"], selection=record.get("selection", "all"))
+     match = next((r for r in result.get("results", []) if r.get("path") == record["path"]), None)
+     if match is None:
+         raise AppError("source_unavailable")
+--- .agents/skills/ontology/scripts/project_app_work.py before
++++ .agents/skills/ontology/scripts/project_app_work.py after
+@@ -81,7 +81,7 @@
+     return row, bodies
+ 
+ 
+-def owner_read(reader, owner, operation, value=None):
++def owner_read(reader, owner, operation, value=None, *, selection="all"):
+     row, bodies = compatibility(reader, owner)
+     if operation not in row["commands"]:
+         raise AppError("owner_operation_unavailable")
+@@ -99,9 +99,9 @@
+         argv = ["status", "--policy", str(reader.root / "curator.yaml")]
+     elif owner == "memory":
+         if operation == "search":
+-            if not isinstance(value, str) or not value.strip() or len(value) > 300:
++            if not isinstance(value, str) or not value.strip() or len(value) > 300 or selection not in ("all", "saved-notes"):
+                 raise AppError("invalid_request")
+-            argv = ["--project-root", str(reader.root), "search", value, "--mode", "lexical", "--limit", "15"]
++            argv = ["--project-root", str(reader.root), "search", value, "--mode", "lexical", "--limit", "15", "--selection", selection]
+         else:
+             if not isinstance(value, str) or not re.fullmatch(r"MEMORY/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md", value):
+                 raise AppError("source_unavailable")
+--- .agents/skills/ontology/assets/project-app/owner-compatibility.json before
++++ .agents/skills/ontology/assets/project-app/owner-compatibility.json after
+@@ -54,20 +54,21 @@
+       "files": {
+         ".agents/skills/memory/scripts/basic_memory_adapter.py": "6020b9e0619450da051febdc7f5ea6328cbd97647cb3ad38292c9e7e6fa699db",
+         ".agents/skills/memory/scripts/basic_memory_projection.py": "a3e254131a88936f6a1a1eb292afea2d3645261ebde99632cae847b278dce512",
+-        ".agents/skills/memory/scripts/memory.py": "7c1acf6889b566d29b5eb1ca2b98407009cb4fc5cd4b320fe3560ceffa4d3125",
++        ".agents/skills/memory/scripts/memory.py": "06b26f0c7c48e0d73a9c7b1d1c7520bb72db832166cd9116508a2fe06b1d3d2f",
+         ".agents/skills/memory/scripts/memory_capture.py": "0d3340dc4657205698416b870d1315d752aa641367d9b70ffc10e479a2967c70",
+         ".agents/skills/memory/scripts/memory_core.py": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f",
+         ".agents/skills/memory/scripts/memory_evidence.py": "28f30641a83a640e669611a932293501293246936b27d5098645fe28a854ae3b",
+         ".agents/skills/memory/scripts/memory_maintenance.py": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073",
+-        ".agents/skills/memory/scripts/memory_normalization.py": "36bfb9800dc04fce004075295e00a5e830979c2b34fd66d1d5b6a1760bb48cda",
++        ".agents/skills/memory/scripts/memory_normalization.py": "aae37076e2e2fe73ad1d46a929de760e6a76f8c5414e90c0439efc868b25ee13",
+         ".agents/skills/memory/scripts/memory_normalize_html.py": "34f82652d31b797f5b07ace50f0043e16766a8710c7ab3774e0cf3ef38b391af",
+-        ".agents/skills/memory/scripts/memory_normalize_pdf.py": "cac3e93c9cb3318ec6466a01e6f719491ac6368156f9be5a2b55c63c009b5a8d",
++        ".agents/skills/memory/scripts/memory_normalize_pdf.py": "b3ca9bee7dfb9fdfc9817ba35931d1d36b06536169935c7528180ed6d8ee648b",
+         ".agents/skills/memory/scripts/memory_normalize_tex.py": "c1fb0c6ed6f10c43586a6419f80a328119f1d0eccc2fcf265ae2a70f28bc8241",
+         ".agents/skills/memory/scripts/memory_packet.py": "d0a7c7f0ada939263e55a557cf482438f6a41d129942e196c11c70b0ac8a1a2a",
+         ".agents/skills/memory/scripts/memory_paths.py": "e8cfe88776b2c6ce5cac676d372a7c36ac8454e89905f19e442736a49dbdd3ef",
+         ".agents/skills/memory/scripts/memory_publish.py": "12df681916ef98e1163b3786fd2cc06692086aff01aead66eb5042434bde0096",
+         ".agents/skills/memory/scripts/memory_recovery.py": "4a288ac8aaa33e1055f0ef878e90726df6d808385781c9f6a7b0e76be8ae2005",
+-        ".agents/skills/memory/scripts/memory_search.py": "3a30af00ded1616e58aea8767eb929c9f6ff9e46722434af11a5f9a9a918f0ca"
++        ".agents/skills/memory/scripts/memory_search.py": "a4310cbb591321ca2033744de8132acebc88426bacdb3298f8e3eed75b96dbb1",
++        ".agents/skills/memory/requirements-extraction.txt": "a4c25fa84972bf3c37bcf1ca0f8c27e525e383ef19040e992bd4ad6f50d74558"
+       }
+     },
+     "plan": {

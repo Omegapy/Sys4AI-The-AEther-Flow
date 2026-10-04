@@ -1,0 +1,104 @@
+--- before/research-manifest-v1.json
++++ Projects/Sys4AI-The-AEther-Flow/tools/physics/schema/research-manifest-v1.json
+@@ -1310,19 +1310,22 @@
+         "build_status": {
+           "type": "string",
+           "enum": [
+-            "not_built_in_initialization"
++            "not_built_in_initialization",
++            "current_compatible_build"
+           ]
+         },
+         "visual_status": {
+           "type": "string",
+           "enum": [
+-            "not_reviewed_in_initialization"
++            "not_reviewed_in_initialization",
++            "every_page_reviewed_current"
+           ]
+         },
+         "task_status": {
+           "type": "string",
+           "enum": [
+-            "no_target_local_execution_link"
++            "no_target_local_execution_link",
++            "linked_target_local_execution"
+           ]
+         },
+         "distribution_status": {
+--- before/validate_research.py
++++ Projects/Sys4AI-The-AEther-Flow/tools/physics/validate_research.py
+@@ -217,7 +217,14 @@
+         for item in [row['entrypoint'], row['original_pdf']] + row['fragments'] + row['dependencies']:
+             reference(item)
+         delivery = row['current_delivery']
++        lifecycle = (row['build_status'], row['visual_status'], row['task_status'])
++        expected_lifecycle = (
++            ('not_built_in_initialization', 'not_reviewed_in_initialization', 'no_target_local_execution_link')
++            if delivery is None else
++            ('current_compatible_build', 'every_page_reviewed_current', 'linked_target_local_execution'))
++        require(lifecycle == expected_lifecycle, 'family_lifecycle_mismatch')
+         if delivery is not None:
++            require(delivery['document_id'] == row['document_id'], 'family_delivery_document_id')
+             record = json.loads(reference(delivery['record']).read_text())
+             observed = freshness(reference(delivery['manifest']), record['owner'], checkpoint='final_delivery')
+             require(observed['status'] == 'current' and
+@@ -229,6 +236,8 @@
+                     'family_delivery_source_binding')
+             require(delivery['pdf'] in [{'path':p['path'],'sha256':p['sha256']} for p in built['outputs']],
+                     'family_delivery_pdf_binding')
++            require(sha(local_path(ROOT / canonical_pdf, regular=True)) == delivery['pdf']['sha256'],
++                    'family_canonical_pdf_binding')
+             reference(delivery['pdf']); current += 1
+     for item in value['shared_dependencies'] + [value['bibliography_evidence'], value['conventions']['shared_preamble']]:
+         reference(item)
+@@ -238,7 +247,9 @@
+     require(sources == actual, 'family_source_coverage')
+     source_locator(value['conventions']['comprehensive_bibliography'])
+     source_locator(value['overlap']['source'])
+-    return {'status':'valid_historical_family_inventory', 'documents':len(seen), 'current_deliveries':current,
++    status = ('valid_current_family_inventory' if current == len(seen) else
++              'valid_mixed_family_inventory' if current else 'valid_historical_family_inventory')
++    return {'status':status, 'documents':len(seen), 'current_deliveries':current,
+             'scientific_limit':'Source and dependency integrity only; no physics or current-build qualification.'}
+ 
+ 
+--- before/manuscript-family.json
++++ Projects/Sys4AI-The-AEther-Flow/Research/manuscript-family.json
+@@ -2,7 +2,7 @@
+   "schema_version": 1,
+   "schema": {
+     "path": "tools/physics/schema/research-manifest-v1.json",
+-    "sha256": "c579c1449387a5baa997a96e5d7626260ef78561502d1735cf6ecab716aaf33c"
++    "sha256": "55bbeeb7cbca83e44994395208f24064bd9924c161d7eaa426e5ecd15d913873"
+   },
+   "family_id": "aether-flow-existing-manuscripts",
+   "version": "initialization-2026-10-02-recovery-v2",
+--- before/test_changed_research_adapter.py
++++ Projects/Sys4AI-The-AEther-Flow/tests/physics/test_changed_research_adapter.py
+@@ -18,6 +18,13 @@
+     def test_actual_family_and_stale_source(self):
+         manifest = 'Research/manuscript-family.json'
+         current = json.loads((ROOT / manifest).read_text())
++        # This isolated case tests historical recovery, without copying live
++        # current-delivery records or inventing a native owner in the fixture.
++        for row in current['documents']:
++            row['current_delivery'] = None
++            row['build_status'] = 'not_built_in_initialization'
++            row['visual_status'] = 'not_reviewed_in_initialization'
++            row['task_status'] = 'no_target_local_execution_link'
+         evidence = ROOT / 'Verification/aether-initialization/research-records'
+         with tempfile.TemporaryDirectory(prefix='stale-source-', dir=evidence) as temporary:
+             fixture = Path(temporary)
+@@ -47,6 +54,11 @@
+                 result = validate_family(manifest)
+                 self.assertEqual(result['documents'], 9)
+                 self.assertEqual(result['current_deliveries'], 0)
++                inconsistent = copy.deepcopy(current)
++                inconsistent['documents'][0]['build_status'] = 'current_compatible_build'
++                path.write_text(json.dumps(inconsistent))
++                with self.assertRaisesRegex(RecordError, '^family_lifecycle_mismatch$'):
++                    validate_family(manifest)
+                 stale = copy.deepcopy(current)
+                 stale['documents'][0]['entrypoint']['sha256'] = '0' * 64
+                 path.write_text(json.dumps(stale))

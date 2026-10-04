@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "objective": "Add only a small exact-request owner helper for the actual schema-reference-only family publication refresh. Preserve unchanged accepted build/validator/runner and all measured/render/review evidence.",
+  "implementation_write_closure": [
+    "tools/physics/refresh_publication.py",
+    "docs/physics-builds-and-recovery.md",
+    "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY"
+  ],
+  "protected_implementation": [
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "8a2640d708104e74aa7c067a05ad1fbd5084f1df69fcc14d21126cd9232b7688"
+    },
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "47fef856b2a4fa7c6f98882822084ee5893bead2b4ae6eb28b5222bf6baa83b3"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "e0b535077a61c8fa0e9d3ae82add6251d4cbdaf1a27a9dbe32b950e0b1733dcd"
+    },
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "dcbcc467719ac69506892c0c53aa949e99f2015e1bea3e81d67763c280c3a616"
+    },
+    {
+      "path": "tools/physics/schema/artifact-manifest-v1.json",
+      "sha256": "564b4b6c467d4acb70b1c2fdbc9edcd64e8d5540864dec4b9b3cd71e631cf401"
+    },
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "4444535d0a2f0f17bf69c917d76b1f5d0cdf4971f91593b6947e5938374aa6c9"
+    }
+  ],
+  "original_family_snapshot": {
+    "path": "Verification/aether-initialization/qualification-manager/corpus-family-published-before-schema.json",
+    "sha256": "49210526bec8147b5901a892a2c7314137e8bdfc90122f9eb18e18b69c451929"
+  },
+  "corrected_family": {
+    "path": "Research/manuscript-family.json",
+    "sha256": "caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3"
+  },
+  "old_schema": {
+    "path": "tools/physics/schema/research-manifest-v1.json",
+    "sha256": "c579c1449387a5baa997a96e5d7626260ef78561502d1735cf6ecab716aaf33c"
+  },
+  "new_schema": {
+    "path": "tools/physics/schema/research-manifest-v1.json",
+    "sha256": "55bbeeb7cbca83e44994395208f24064bd9924c161d7eaa426e5ecd15d913873"
+  },
+  "remainder_identical": true,
+  "parent_actual_stale_outcome": {
+    "path": "Verification/aether-initialization/research-records/actual-family-validation-v5.json",
+    "sha256": "f14dc4bcc85fad0b577a4693f5dbe517f2b2e12c4fa7efce111224e56e0ab1cd"
+  },
+  "accepted_record": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/accepted-record.json",
+    "sha256": "3bc93aacf08e21f8532a75ac44afe82ac18a7c42b1d30af68919db980e76bf90"
+  },
+  "layout_review": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/layout-review-v1.json",
+    "sha256": "5fb53b024bcb12ef0bb48bb2a9f72a0872d9828410a8e5620f08a43218dd009a"
+  },
+  "old_publication": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/publications/b7db0bc6495213655b2ccbdff539396493ab112f6225becdbb37597ca2c5f2a3/journal-0021.json",
+    "sha256": "4cb6a2240a41f88bb438ac9aa510da8669256f7e160bae69bb896344f6aaf1d3"
+  },
+  "pointer": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/current.json",
+    "sha256": "2be51d86d89cf2d1bdba82a3e51bd5336cb93390b1ee9994636ba695ef7cbb19"
+  },
+  "requirements": [
+    "Current admitted original corpus native owner and exact manifest/accepted record/source/runtime/implementation/PDF/review hashes at execution.",
+    "Compare exact old/new family bytes, permitting only the named schema-reference digest change; all other family data and all9canonical PDFs unchanged.",
+    "Verify new schema path/hash and exact parent correction provenance; refuse arbitrary family changes.",
+    "Append a new attributable bounded publication journal and atomically update only the current publication pointer in corpus-owned namespace. Keep old journal/proofs immutable and history linked.",
+    "The helper addition itself must not stale accepted implementation hashes; existing build/runner/delivery-validator bytes remain unchanged.",
+    "One focused metadata/path assertion on this actual closure; no engine, Biber, rendering, app, installation, unchanged suite or regenerated measurements. Original corpus will invoke the admitted helper after accepted implementation/current input gates."
+  ],
+  "state": "prepared_not_dispatched_until_parent_original_records_reconciled"
+}

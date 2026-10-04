@@ -1,0 +1,37 @@
+{
+  "operation_id": "newtx_dependency_failure1",
+  "thread_id": "corpus_delivery",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "CORPUS-DELIVERY",
+  "type": "blocker",
+  "title": "Actual newtx compilation requires missing xstring.sty",
+  "body": "pdfLaTeX launches and reads the staged comprehensive manuscript, then installed newtxtext.sty requires absent xstring.sty. Biber and rendering have not run.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Resolve the actual missing package through the host installation boundary and current tool-profile owner; rebind before production retry. Stop after current dependency readiness or diagnosed blocker.",
+  "urgency": "blocker",
+  "targets": [
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "1606024401b254c70e0c423b3a06f107ea273fb836a891071a570f64170a5d34"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/attempts/corpus-v1-799d3294bb6d410d8c7f9a8e81023bd6/failure.json",
+      "sha256": "b7506ce90940a0e77ac4ccd3fb0d65e3914e4acac3f015be0bc5868ec9a0c199"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/result-v2.json",
+      "sha256": "f82e3c7552f38f616da503c301e906342d76fe7b53a7d81c0502d2d59ef1e8e1"
+    }
+  ],
+  "limitations": [
+    "Zero completed PDFs or visually observed pages; original corpus bytes preserved."
+  ],
+  "material": true
+}

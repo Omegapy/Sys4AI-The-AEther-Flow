@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "level": "actual-vendor-process-interruption",
+  "error": {
+    "code": "pilot_worker_interrupted",
+    "message": "Actual vendor process deliberately terminated after staged database creation.",
+    "details": {
+      "pid": 86005,
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv-memory-pilot/bin/python",
+        "-B",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/memory/scripts/basic_memory_adapter.py",
+        "--build-worker"
+      ],
+      "staged_database": ".sys4ai/memory/maintenance/backend-996bad5f69204ed6a8ea3c6400b4f8e5/index/basic-memory.db",
+      "database_observed": true,
+      "seconds_before_stop": 0.4709618339838926,
+      "returncode": -15,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "process": {
+    "pid": 86005,
+    "command": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv-memory-pilot/bin/python",
+      "-B",
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/memory/scripts/basic_memory_adapter.py",
+      "--build-worker"
+    ],
+    "staged_database": ".sys4ai/memory/maintenance/backend-996bad5f69204ed6a8ea3c6400b4f8e5/index/basic-memory.db",
+    "database_observed": true,
+    "seconds_before_stop": 0.4709618339838926,
+    "returncode": -15,
+    "stdout": "",
+    "stderr": ""
+  },
+  "canonical_preserved": true,
+  "pending": [
+    {
+      "operation_id": "996bad5f69204ed6a8ea3c6400b4f8e5",
+      "status": "failed"
+    }
+  ],
+  "health_while_pending": {
+    "available": false,
+    "mode": "lexical",
+    "limitations": [
+      "maintenance_pending"
+    ],
+    "error": {
+      "code": "maintenance_pending",
+      "message": "Backend rebuild recovery is pending.",
+      "details": {}
+    },
+    "diagnostics": [
+      {
+        "code": "maintenance_pending",
+        "message": "Backend rebuild recovery is pending.",
+        "details": {}
+      }
+    ],
+    "runtime": {
+      "status": "not_exercised"
+    }
+  },
+  "pending_read_preserved": true,
+  "recovery": {
+    "status": "aborted",
+    "operation_id": "996bad5f69204ed6a8ea3c6400b4f8e5",
+    "journal": ".sys4ai/memory/maintenance/backend-996bad5f69204ed6a8ea3c6400b4f8e5.json"
+  },
+  "restored_health": {
+    "available": true,
+    "mode": "prebuilt-profile",
+    "profile": "basic-memory-v0.23.0",
+    "documents": 9,
+    "runtime": {
+      "status": "not_exercised"
+    },
+    "inputs": {
+      "adapter_sha256": "6020b9e0619450da051febdc7f5ea6328cbd97647cb3ad38292c9e7e6fa699db",
+      "backend_config_sha256": "22460dca566a7263708fdb3834d0cb2f6c3e55a9ac619179bb171c2081ade3c0",
+      "certification": "prebuilt-state-only; global compatibility remains a separate pilot decision",
+      "config_sha256": "1817f27715648dbdbe92b470838f9d7461aa58bee6729648d9cc79e187f72618",
+      "database_sha256": "ef9717238e39e082f78d66ec7bd1bd1047cc9069d7e676d0b74dbeccd03a5fe2",
+      "operation_id": "aedf24ffd8eb4fd4b2f5ed313f91d590",
+      "profile_sha256": "c3d33e44260654427bfa32fdc6c346e78cb78e4fb64e0d45830fed0a148bcf17",
+      "project_id": "pilot-alpha",
+      "project_root": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-complete-initialization/manager/g2/pilot-work/fixtures/alpha",
+      "projection_sha256": "6670049a1f3e93253de5317a2e5ed01822fa61d8ae6715594fd1377d9b108f2a",
+      "schema_version": 1
+    },
+    "limitations": [
+      "runtime_not_started_by_health"
+    ]
+  },
+  "restored_hybrid": {
+    "available": true,
+    "mode": "hybrid",
+    "results": [
+      {
+        "path": "docs/experiment.md",
+        "sha256": "16c37f22bdb05d9984f1e243ae84a313e838c3a17fc7f8d02a226faa858182cd",
+        "kind": "source",
+        "source_identity": "docs/experiment.md",
+        "score": 1.2303657292005021,
+        "retrieval_mode": "hybrid"
+      },
+      {
+        "path": "research/context.html",
+        "sha256": "b1641463e1bcf9e703712d5f163e6abf3a6c61aab6ded9df72b4914c314829dc",
+        "kind": "source",
+        "source_identity": "research/context.html",
+        "score": 0.8438287918487786,
+        "retrieval_mode": "hybrid"
+      },
+      {
+        "path": "MEMORY/MEM-20260908-00000003.md",
+        "sha256": "fbf661e49432c1ff7a4553998c7d2c63d9e0499e694f9a63ff4c7b48350e6b63",
+        "kind": "memory",
+        "source_identity": "MEM-20260908-00000003",
+        "score": 0.5570434932429986,
+        "retrieval_mode": "hybrid"
+      }
+    ],
+    "limitations": [
+      "research/context.html: Local static HTML text; scripts, remote resources and interactive content are not evaluated.",
+      "research/physics.tex: Literal source extraction; macros and included files are not expanded or compiled."
+    ],
+    "runtime": {
+      "mode": "hybrid",
+      "ready_vector_chunks": 9,
+      "vector_entities": 9,
+      "vendor_seconds": 0.195568,
+      "max_rss_bytes": 334381056,
+      "effective_controls": {
+        "ensure_frontmatter_on_sync": false,
+        "auto_update": false,
+        "skip_initialization_sync": true,
+        "format_on_save": false,
+        "disable_permalinks": true,
+        "logfire_enabled": false,
+        "logfire_send_to_logfire": false,
+        "cloud_promo_opt_out": true,
+        "reranker_enabled": false,
+        "semantic_embedding_provider": "fastembed",
+        "semantic_embedding_model": "bge-small-en-v1.5",
+        "semantic_embedding_dimensions": 384,
+        "semantic_embedding_threads": 2,
+        "semantic_embedding_parallel": 1,
+        "semantic_search_enabled": true,
+        "database_backend": "sqlite"
+      },
+      "package_version": "0.23.0",
+      "model_revision": "52398278842ec682c6f32300af41344b1c0b0bb2",
+      "subprocess_seconds": 0.814786
+    }
+  },
+  "canonical_preserved_after_recovery": true
+}

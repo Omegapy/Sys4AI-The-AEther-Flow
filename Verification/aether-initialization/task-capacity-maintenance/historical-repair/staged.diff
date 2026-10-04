@@ -1,0 +1,91 @@
+--- original/.agents/skills/agent-task/scripts/task_state.py
++++ staged/.agents/skills/agent-task/scripts/task_state.py
+@@ -1090,7 +1090,11 @@
+                     errors.append(finding("SUPERSEDES_TYPE", "supersedes_response_id must be null or a response ID.", task_id=task_id))
+ 
+     try:
+-        canonical_text = task_json_text(canonical_state(state), folder)
++        # Shape validation also serves retained historical snapshots. Only bytes
++        # exceeding the original bound need selected capacity here; live reads,
++        # writers and intents enforce their policy separately before publication.
++        capacity_folder = folder if len(raw_text.encode("utf-8")) > MAX_JSON_BYTES else None
++        canonical_text = task_json_text(canonical_state(state), capacity_folder)
+         if raw_text != canonical_text:
+             errors.append(finding("CANONICAL_JSON_FORMAT", "task.json does not use canonical key order or formatting.", task_id=task_id))
+     except (KeyError, TypeError):
+--- original/.agents/skills/agent-task/references/task-system-contract.md
++++ staged/.agents/skills/agent-task/references/task-system-contract.md
+@@ -143,6 +143,14 @@
+ closed. Other Tasks and generic JSON, request, lock, response, artifact and
+ bootstrap limits remain unchanged. Intent recovery uses the same bound policy
+ and selected encoding. A 2,000,000-byte overflow remains a resource blocker.
++
++`validate_state_shape(state, folder, raw_text)` remains a pure shape/encoding
++interface for retained historical snapshots within the original 1,000,000-byte
++bound. This grants no live lease or larger historical capacity. Validation above
++that bound requires the selected policy and its admitted ancestry. Explicit live
++`read_task_json`, state writers and intent paths always retain their strict policy
++checks, even for smaller selected states. Historical provenance readers must still
++perform their own exact source/admission and scope checks.
+ 
+ The app's reviewed Task-owner inputs include the exact policy asset and helper.
+ Its existing isolated mirror receives those bytes through the compatibility
+--- original/.agents/skills/agent-task/tests/test_task_capacity_exception.py
++++ staged/.agents/skills/agent-task/tests/test_task_capacity_exception.py
+@@ -109,6 +109,34 @@
+         forged=self.intent();forged['post_state_sha256']='0'*64
+         self.rejected('TASK_CAPACITY_INTENT',owner.transaction_intent_text,forged,self.folder)
+ 
++    def test_actual_historical_admission_shape_does_not_grant_live_capacity(self):
++        raw = (EVIDENCE/'historical-repair/original/historical155.json').read_bytes()
++        self.assertEqual(sha(raw), '7997dac7dcae92055f9cbdd06d68e58333b81da4ddb4528645eaaf519df926d2')
++        self.assertEqual(len(raw), 832557)
++        historical = json.loads(raw)
++        self.assertEqual(historical['revision'], 155)
++        self.assertEqual(owner.validate_state_shape(historical, self.folder, raw.decode()), [])
++        self.rejected('TASK_CAPACITY_ANCESTRY', owner.task_json_text, historical, self.folder)
++        (self.folder/'task.json').write_bytes(raw)
++        self.rejected('TASK_CAPACITY_ANCESTRY', owner.read_task_json, self.folder)
++        intent = self.intent(); intent['planned_state'] = historical; intent['expected_revision'] = 154
++        self.rejected('TASK_CAPACITY_INTENT', owner.transaction_intent_text, intent, self.folder)
++        # The same public validator must retain selected ancestry for larger bytes.
++        oversized = raw.decode() + ' ' * (1000001-len(raw))
++        self.rejected('TASK_CAPACITY_ANCESTRY', owner.validate_state_shape,
++                      historical, self.folder, oversized)
++        current_raw = (EVIDENCE/'historical-repair/original/child255.json').read_bytes()
++        self.assertEqual(sha(current_raw), '31c3805e387fa4a79f588945ba0e71885e7430370f19cda5379e7c6326ce015a')
++        self.assertGreater(len(current_raw), 1000000)
++        current = json.loads(current_raw)
++        self.assertEqual(owner.validate_state_shape(current, self.folder, current_raw.decode()), [])
++        current['orchestration']['writer'] = '/other/writer'
++        mismatched = json.dumps(owner.canonical_state(current), ensure_ascii=False, separators=(',', ':'))+'\n'
++        self.rejected('TASK_CAPACITY_ANCESTRY', owner.validate_state_shape,
++                      current, self.folder, mismatched)
++        self.rejected('ORCH_STATE_LIMIT', owner.validate_state_shape,
++                      current, self.root/'Tasks/unrelated', mismatched)
++
+     def test_ancestry_and_exact_policy_fail_closed(self):
+         changed=copy.deepcopy(self.state);changed['current_summary']+='changed'
+         self.rejected('TASK_CAPACITY_PREIMAGE',owner.task_json_text,changed,self.folder)
+--- original/.agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ staged/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -108,7 +108,7 @@
+         ".agents/skills/agent-task/assets/TASK.md.template": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+         ".agents/skills/agent-task/assets/Task-Response.md.template": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+         ".agents/skills/agent-task/scripts/orchestration_state.py": "d4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8",
+-        ".agents/skills/agent-task/scripts/task_state.py": "7a68b0ac0f6ab90deb3ca996a63818fe7561b1ab58ff613e8dddea46998b3457",
++        ".agents/skills/agent-task/scripts/task_state.py": "a0771eb2b011aa6656c3de49b9898b8057b274ecee16d36cc4c197f27c5bff3d",
+         ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
+         ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+       }
+--- original/.agents/skills/collaborate/scripts/collaboration_task.py
++++ staged/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -11,7 +11,7 @@
+ _TASK_MODULES = {}
+ _TASK_LOCK = Lock()
+ # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
+-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '7a68b0ac0f6ab90deb3ca996a63818fe7561b1ab58ff613e8dddea46998b3457', '.agents/skills/agent-task/scripts/orchestration_state.py': 'd4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
++OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'a0771eb2b011aa6656c3de49b9898b8057b274ecee16d36cc4c197f27c5bff3d', '.agents/skills/agent-task/scripts/orchestration_state.py': 'd4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+ 
+ 

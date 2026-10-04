@@ -1,0 +1,169 @@
+--- docs/sys4ai-runtime.md before
++++ docs/sys4ai-runtime.md after
+@@ -13,22 +13,43 @@
+ | `.venv-ontology-standards` | [standards lock](../.agents/skills/ontology/requirements-standards.txt) and [profile](../.agents/skills/ontology/profiles/standards-v1.json) | Local RDF, SHACL and finite inference |
+ | `.venv-ontology-semantic` | [semantic lock](../.agents/skills/ontology/requirements-semantic.txt) and [profile](../.agents/skills/ontology/profiles/semantic-v1.json) | Independent local ontology embedding runtime |
+ 
+-## Recorded setup checkpoint
+-
+-At the October 3, 2026 recovery checkpoint, core Python 3.12.13 and PyMuPDF
+-1.28.2 were available in `.venv`. The separate Basic Memory environment and
+-eight exact model files were provisioned, and the mandatory isolated compatibility
+-checks passed. The standards environment passed its host certification. These
+-observations are recorded in the [memory provisioning receipt](../Verification/aether-complete-initialization/manager/g2/memory-provision.json),
+-[isolated compatibility assessment](../Verification/aether-complete-initialization/manager/g2/memory-isolated-assessment.json)
+-and [standards setup receipt](../Verification/aether-complete-initialization/manager/g2/standards-setup.json).
+-
+-This checkpoint precedes root-memory qualification and final profile enablement.
+-It does not certify the complete initialization plan, a browser session or any
+-scientific result. `memory.yaml` and `ontology-advanced.yaml` select current
+-behavior; current health and operation receipts must confirm runtime readiness.
+-Installation, compatibility checks, profile selection and observed use are
+-separate evidence.
++## Qualified local operations
++
++Core Python 3.12.13 and PyMuPDF 1.28.2 are installed in `.venv`. The
++[bounded repeat setup](../Verification/aether-complete-initialization/manager/g2/core-repeat-setup.json)
++preserved all 51 selected canonical/configuration files. The separate Basic
++Memory 0.23.0 environment and eight exact model files were provisioned locally.
++All 14 mandatory [isolated compatibility checks](../Verification/aether-complete-initialization/manager/g2/memory-isolated-assessment.json)
++passed, including an actual interrupted vendor process and exact recovery.
++The [root pilot](../Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json)
++then exercised repeat reindex, text/vector/hybrid retrieval, owner rejection,
++disabled fallback and read preservation. The [enablement receipt](../Verification/aether-complete-initialization/manager/g2/memory-enablement.json)
++records enabled local retrieval with hybrid as the default and a successful
++configuration-bound reindex.
++
++Standards, finite inference, ontology semantic retrieval and action guards are
++selected in `ontology-advanced.yaml`. The standards worker passed all ten host
++certification checks; [recertification after the interchange repair](../Verification/aether-complete-initialization/manager/g2/standards-recertified-after-interchange.json)
++binds the affected installed code. An actual [ontology semantic build](../Verification/aether-complete-initialization/manager/g2/ontology-semantic-index-compact.json)
++indexed 193 records using the pinned local model. That build is historical
++operation evidence: later helper, configuration or source changes require a new
++index before current retrieval can pass.
++
++All 48 selected-backend public action-family cases and the context-change and
++recovery checks [passed](../Verification/aether-complete-initialization/manager/g2/guard-qualification-final-summary.json).
++Those tests use synthetic native identities. The separate [guard enablement](../Verification/aether-complete-initialization/manager/g2/guard-enablement-reopened.json)
++used the actual current manager and reopened the committed files. Health checks
++exercise guard validation; they do not establish a guarded production write.
++Curator also completed an actual selected wiki maintenance operation and
++[consumed only its exact obligation](../Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json).
++Other catch-up items remain pending where metadata alone cannot establish source
++validation. Session maintenance creates no unattended AI service.
++
++These receipts establish their named operations and exact input versions.
++Use the checks below for current readiness, and the [complete-initialization
++result](../Verification/aether-complete-initialization/RESULT.md) for final
++guarded publication, product freshness, browser acceptance and Task completion.
++Installation, enablement, observed use and scientific acceptance remain separate.
+ 
+ ## Core setup and launch
+ 
+@@ -109,11 +130,14 @@
+ configuration versions require affected owner refresh before current-readiness
+ claims; retain durable journals and previous accepted products for recovery.
+ 
+-Read current selected runtime state without provisioning:
++Read current selected runtime state without provisioning. Require every selected
++product/profile explicitly so that an absent or disabled component cannot be
++mistaken for a passing neutral starter:
+ 
+ ```sh
+ .venv/bin/python -B .agents/skills/memory/scripts/memory.py --project-root "$PWD" health --scope selected --level operational
+-.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" advanced-health --level operational
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" health --scope selected --require compile --require build-wiki --require link-memory
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" advanced-health --scope selected --level operational --require standards --require inference --require semantic --require guards
+ ```
+ 
+ Operational memory health starts a bounded local query worker; it starts no
+@@ -123,11 +147,60 @@
+ grant for interrupted reindex work. Never delete unresolved journals or treat
+ the entire `.sys4ai` tree as disposable.
+ 
++## Product refresh and bounded knowledge operations
++
++After authorized source, guide, note, helper or configuration changes, first
++settle canonical publication and memory applicability. Recertify the standards
++worker when its certified inputs change. Use the memory owner's exact-grant
++reindex, then explicitly rebuild the selected ontology products:
++
++```sh
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" compile
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" build-wiki
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" build-semantic-index
++```
++
++`build-semantic-index --document PATH` includes only explicitly selected allowed
++documentation. `link-memory --record MEMORY/SELECTED.md --concept EXACT_ID`
++needs the reviewed record/concept selection; preserve that selection when
++refreshing. These are explicit owner writes, not reader-side repairs. Rerun the
++required health checks after the last affected edit. A committed publication
++receipt does not itself make derived products current. A stale, incomplete or
++unavailable result remains visible until its owner resolves the exact cause.
++
++The [bounded RDF interchange](../Verification/aether-complete-initialization/manager/g2/standards-interchange-summary.json)
++exported three selected records as 72 quads with exact source provenance and
++staged them as a durable draft. It published no imported assertion. For a new
++bounded export, repeat `export-rdf --record-id EXACT_ID` for each approved
++record, choose a new authorized output path and retain the generated manifest.
++JSON-LD without `--graph` preserves selected source provenance triples;
++Turtle/XML requires `--graph asserted`, with provenance in the manifest.
++Selection does not silently include endpoint records or extension graphs.
++`import-rdf` requires an already allowed source and its exact manifest.
++Namespace changes, unsupported or lossy data remain diagnostics for explicit
++semantic review. Only the separate proposal validation, review and publication
++workflow can adopt a supported candidate.
++
++Operational inference health computes the complete selected closure through
++`infer_diagnostic`, returning counts and digests. It does not deliver every proof.
++The full inference route retains its proof/provenance output and can report
++`output_limit` for an oversized response. Use exact bounded premise/goal
++selection for a scoped full proof, following [the standards contract](../.agents/skills/ontology/references/standards.md).
++Do not increase limits, remove required premises or infer physical validity from
++a successful graph operation. Semantic similarity is a sourced retrieval aid;
++exact vocabulary and source review retain priority.
++
+ ## Recall and source boundaries
+ 
+ Lessons requests `search --mode lexical --selection saved-notes --limit 15`.
+ Selection occurs before scoring and truncation, and remains attached to the
+ exact-note reopening query. Mixed source search keeps `--selection all`.
++Open a note's full body and evidence before applying it. `verified_current`
++describes current evidence applicability, separately from its supported historical
++claim. The capacity/historical-reader lesson remains current; the mirror-path
++lesson retains its supported history with changed applicability after the reader
++repair. Neither historical notes nor earlier completion receipts are rewritten
++to describe later code.
+ 
+ The app owner runs with `-I -S`, verified helper bytes, bounded execution, denied
+ network and denied writes. It imports no arbitrary site packages. Permitted TeX
+--- docs/physics-status-and-capabilities.md before
++++ docs/physics-status-and-capabilities.md after
+@@ -15,8 +15,11 @@
+ Work shows the recorded Task, requirements and plan states. Project knowledge
+ shows sourced definitions and relationships; Lessons and decisions reads the
+ separate memory owner. Availability or an empty view does not establish that a
+-research result was verified. Search reads permitted text and searches selected
+-PDF titles and paths; it does not index PDF body text.
++research result was verified. Global search reads permitted text and selected
++PDF titles and paths; it does not index every PDF body. The isolated memory
++reader can retrieve permitted TeX and owner-normalized PDF text when the exact
++source, producer and completed maintenance receipt remain current. PDF extraction
++does not replace reading the rendered document.
+ 
+ Selected TeX opens as source text. For a selected PDF, use **Prepare PDF**, then
+ **Open PDF** or **Download PDF**. The app checks the selected file version before
+@@ -32,8 +35,10 @@
+ source-boundary audit and reader session retain the limits recorded in the
+ [initialization result](../Verification/aether-initialization/RESULT.md).
+ The separate complete-initialization Task `TASK-20261003-F0EBF352` tracks
+-current runtime, recall and operational integration work. See the
+-[local runtime guide](sys4ai-runtime.md) for its dated observations.
++runtime, recall and operational integration work. The [local runtime guide](sys4ai-runtime.md)
++records the qualified memory and ontology operations, exact setup and recovery
++routes, and required current-health checks. The [complete-initialization result](../Verification/aether-complete-initialization/RESULT.md)
++owns the final integration, browser and acceptance status for that work.
+ 
+ To request research, follow the [physics workflow](physics-workflow.md): state the
+ question, exact source, assumptions, target and stopping conditions. A

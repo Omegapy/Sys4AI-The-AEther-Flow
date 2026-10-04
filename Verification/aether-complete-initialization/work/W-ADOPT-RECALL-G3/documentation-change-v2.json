@@ -1,0 +1,24 @@
+{
+  "path": "docs/sys4ai-runtime.md",
+  "before_sha256": "2949ccc5d714febdb0baf9a0f8d72ba4e2981b360deec2c3bfaee0cadd4ca5e6",
+  "after_sha256": "7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28",
+  "addition": "\n`memory.py validate` checks retained historical records and may report origin\ndiagnostics after a manager generation changes; evidence for active records and\nthe selected operational health checks below are separate current readiness gates.\n",
+  "anchor": "\nOpen `Launch Project.command`, or explicitly run:\n",
+  "only_exact_sentence_added": true,
+  "source_evidence": [
+    {
+      "path": ".agents/skills/memory/scripts/memory.py",
+      "sha256": "06b26f0c7c48e0d73a9c7b1d1c7520bb72db832166cd9116508a2fe06b1d3d2f"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_core.py",
+      "sha256": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/manager/g3/recall-history-health-clarification.json",
+      "sha256": "674b4a6ead5bd7d6d2bbeeb62dbaf4614ce11123d408e13872c0ae061ab28f35"
+    }
+  ],
+  "source_inspection": "memory.py validate loads records with historical=True and retains all record diagnostics; memory_core.health retains all records for inspection but gates active record diagnostics plus explicitly selected products/backend.",
+  "observed_at": "2026-10-04T05:44:12.711107+00:00"
+}

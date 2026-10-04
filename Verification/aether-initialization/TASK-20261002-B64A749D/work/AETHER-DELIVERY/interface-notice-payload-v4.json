@@ -1,0 +1,41 @@
+{
+  "operation_id": "delivery-interface-v4",
+  "thread_id": "delivery-interface",
+  "reply_to": null,
+  "supersedes": "AETHER-DELIVERY.delivery-interface-v2",
+  "subtask": "DELIVERY-ADAPTER",
+  "type": "change-notice",
+  "title": "Isolated recorder bootstrap corrected",
+  "body": "The first corpus launch exposed an isolated Python import failure before TeX started. The recorder now admits only its exact adjacent source_records helper by path, SHA256 and module origin while retaining -I -S -B. One actual engine-version startup passed. Current qualification binds that affected startup plus exact unchanged prior code/context; old runtime observations retain their original runner attribution. No corpus or fixture paper was compiled by this correction.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Inspect the exact result and current adapter versions. Accept this bounded handoff or return a concrete defect; stop exchange at acceptance.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "a10698287bb16b87bca7807661f6f61257a76da4652dcc966ebbdc2b9a36defb"
+    },
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "1606024401b254c70e0c423b3a06f107ea273fb836a891071a570f64170a5d34"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v4.json",
+      "sha256": "3908781e4eccabe978253f7e9537d76ffa6557b80735ca6c8e8e06adf1608f65"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/recorder-qualification-v4.json",
+      "sha256": "935bb491324e4a8d8145aa82917b9719571ef5b1c1f9c95dbe7a1373443d6748"
+    }
+  ],
+  "limitations": [
+    "The corpus worker must resume the first production batch under the new exact bindings."
+  ],
+  "material": false
+}

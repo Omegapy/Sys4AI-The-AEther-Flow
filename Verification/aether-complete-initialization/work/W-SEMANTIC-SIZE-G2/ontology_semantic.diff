@@ -1,0 +1,25 @@
+--- Verification/aether-complete-initialization/work/W-SEMANTIC-SIZE-G2/ontology_semantic.before.py
++++ .agents/skills/ontology/scripts/ontology_semantic.py
+@@ -210,15 +210,18 @@
+              "companion_sha256": sha256(safe_path(root, "ontology-advanced.yaml")),
+              "documents": selected_docs, "rows": rows, "vectors": vectors, "runtime": runtime,
+              "semantics": "Similarity is a retrieval hint, never equivalence, approval or authority."}
+-    require(len(canonical_bytes(value)) <= 16_000_000, "embedding_limit", "The index exceeds 16 MB.")
++    # Whitespace does not carry index data; compact JSON preserves every float and
++    # source/context field while retaining the existing schema and read boundary.
++    data = (json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
++    require(len(data) <= 16_000_000, "embedding_limit", "The index exceeds 16 MB.")
+     with operation_lock(root, BASE + "/index.lock"):
+         require(load_project(root).context() == before and all(sha256(safe_path(root, path)) == digest for path, digest in selected_docs.items()),
+                 "source_changed", "Inputs changed while embedding; build again from the new reviewed state.")
+         target = safe_path(root, INDEX, must_exist=False)
+         # Keep the same exclusive expected-byte core transaction for bounded indexes.
+-        require(len(canonical_bytes(value)) <= 2_000_000, "embedding_limit", "Narrow this initial matrix to the 2 MB atomic-index bound.")
+-        atomic_write(root, INDEX, canonical_bytes(value), sha256(target) if target.exists() else None)
+-    return {"status": "built", "path": INDEX, "sha256": sha256(canonical_bytes(value)), "records": len(rows),
++        require(len(data) <= 2_000_000, "embedding_limit", "The complete index exceeds the 2 MB atomic-index bound.")
++        atomic_write(root, INDEX, data, sha256(target) if target.exists() else None)
++    return {"status": "built", "path": INDEX, "sha256": sha256(data), "records": len(rows),
+             "runtime": runtime, "elapsed_seconds": time.monotonic() - started, "mutated": True}
+ 
+ 

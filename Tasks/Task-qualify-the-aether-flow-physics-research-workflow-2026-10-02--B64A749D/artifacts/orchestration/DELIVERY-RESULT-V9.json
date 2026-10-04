@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "task": "TASK-20261002-B64A749D",
+  "execution": "EXEC-AETHER-QUALIFICATION-20261002",
+  "generation": 1,
+  "assignment": "AETHER-DELIVERY",
+  "native_id": "/root/aether_manager_g2/qualification/delivery",
+  "baseline_sha256": "4d768771cc5353d562787efd50586b91e145fb0d6474965e20bf2f26d189b4bb",
+  "round": 9,
+  "prior_result": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v8.json",
+    "sha256": "b74e894254f1188ed42659dc97c1e783f72d9303959e8e351198deaa1df94afe"
+  },
+  "outcome": "Narrow exact-request publication refresh helper implemented. The one focused metadata/path check passed; actual renewal remains assigned to the current original corpus owner.",
+  "changed_files": [
+    {
+      "path": "tools/physics/refresh_publication.py",
+      "sha256": "e3cf57d612498f076c95e2118cf355beed8c69d7bc8101d63fc7c37a58f8ae22"
+    },
+    {
+      "path": "docs/physics-builds-and-recovery.md",
+      "sha256": "9664e698d32e38cbf13dcbafe158c4b325c8ff0627e27c4276aed8a087029a94"
+    }
+  ],
+  "protected_implementation_unchanged": [
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "8a2640d708104e74aa7c067a05ad1fbd5084f1df69fcc14d21126cd9232b7688"
+    },
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "47fef856b2a4fa7c6f98882822084ee5893bead2b4ae6eb28b5222bf6baa83b3"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "e0b535077a61c8fa0e9d3ae82add6251d4cbdaf1a27a9dbe32b950e0b1733dcd"
+    },
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "dcbcc467719ac69506892c0c53aa949e99f2015e1bea3e81d67763c280c3a616"
+    },
+    {
+      "path": "tools/physics/schema/artifact-manifest-v1.json",
+      "sha256": "564b4b6c467d4acb70b1c2fdbc9edcd64e8d5540864dec4b9b3cd71e631cf401"
+    },
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "4444535d0a2f0f17bf69c917d76b1f5d0cdf4971f91593b6947e5938374aa6c9"
+    }
+  ],
+  "exact_request": {
+    "path": "Verification/aether-initialization/qualification-manager/publication-refresh-closure-v9.json",
+    "sha256": "3fd11c8e78a13c7cd77db0c68efe437479b2b5e0823909268cf34ad4897a680f"
+  },
+  "correction_provenance": {
+    "path": "Verification/aether-initialization/research-records/result-v5.json",
+    "sha256": "bfbad676a42791036a12d94a5a8b7a0b3e54b830863be1b07ef5dd0fdde144ee"
+  },
+  "focused_check": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/publication-refresh-check-v9.json",
+    "sha256": "36315ef7ac22abb4037aaadb172a7adf5a209adcc2fca61d41262323238905a3"
+  },
+  "collaboration_checkpoints": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v9-start.json",
+      "sha256": "70199543560543a2e42965732cab662700171f56956c86387a2b91e1d98e637c"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v9-shared-interface.json",
+      "sha256": "b5636aec590f68308bd09fc32a97acf0feb83d6821093c45dace9b2f4b46c0b3"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v9-candidate.json",
+      "sha256": "09736cfb69ac9fb748eae3cf48bfd11f3c1bbe02603454ec8fed558ddf09b659"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v9-final-handoff.json",
+      "sha256": "2a61b6a2817b508dd64a400448786bbee9d0ed53dd3ccb25492263ea04c75a5a"
+    }
+  ],
+  "execution_contract": {
+    "required_original_owner": "Current AETHER-CORPUS binding exactly equal to accepted_record.owner, admitted by source_records.",
+    "required_context_inputs": [
+      {
+        "path": "Verification/aether-initialization/qualification-manager/publication-refresh-closure-v9.json",
+        "sha256": "3fd11c8e78a13c7cd77db0c68efe437479b2b5e0823909268cf34ad4897a680f"
+      },
+      {
+        "path": "tools/physics/refresh_publication.py",
+        "sha256": "e3cf57d612498f076c95e2118cf355beed8c69d7bc8101d63fc7c37a58f8ae22"
+      }
+    ],
+    "command": "tools/physics/refresh_publication.py apply --binding-json ORIGINAL_CORPUS_BINDING_JSON",
+    "writes": "One deterministic immutable journal under the original corpus publication directory and only its current pointer; no historical or scientific edits."
+  },
+  "verification_level": "Actual current closure metadata and accepted-delivery freshness checked read-only; unrelated family delta and out-of-scope pointer rejection asserted. No publication mutation was executed.",
+  "active_failing_assertions": [],
+  "remaining_action": "Manager rebinds original corpus owner with the exact helper/request, that owner applies renewal, then original records owner validates current family.",
+  "preservation": "All protected pipeline/profile, accepted record/review, original publication journal/pointer and current family bytes remain unchanged. No engine/renderer/Biber/app/install or measurement regeneration.",
+  "stop_condition_reached": true
+}

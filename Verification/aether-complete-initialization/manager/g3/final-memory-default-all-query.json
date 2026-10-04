@@ -1,0 +1,731 @@
+{
+  "status": "ok",
+  "mode": "hybrid",
+  "mutated": false,
+  "project_id": "sys4ai-the-aether-flow",
+  "results": [
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-CEB8E324.md",
+      "sha256": "e41d41bf3ac46770689caa9adae2b03dbca998639ab7fe64fc1ef258655ac2b6",
+      "source_identity": "MEM-20261004-CEB8E324",
+      "locator": "MEMORY/MEM-20261004-CEB8E324.md",
+      "heading": "Declare complete canonical targets across nested guarded capture",
+      "excerpt": "Declare complete canonical targets across nested guarded capture\n## Observation\n\nAn automatic capture committed its new canonical note, then the outer wrapper rejected its own write as guard_stale before the final receipt. The wrapper declared only memory.yaml as mutable even though capture publishes in MEMORY. The inner transaction already had the correct canonical targets. Exact memory-only recovery completed the original operation without rewriting or duplicating the note.\n\n## Evidence\n\nThe focused isolated check reproduced the original post-commit failure. The repaired nested capture completed both guard receipts and its journal; an exact retry preserved bytes and mtimes. Configuration, …",
+      "score": 1.2610867907933518,
+      "limitations": [
+        "This finding covers the installed memory capture/publication wrappers and inspected owner contracts; direct shell/editor writes are outside guard interception.",
+        "Guard conformance, exact native owner permission, committed canonical state and completed receipt remain separate checks.",
+        "Fixture identities are synthetic; actual generation3 root supersession captures and atomic repair receipts supply separate production evidence.",
+        "One repaired behavior and current root operations do not establish general future reliability or a physical result."
+      ],
+      "diagnostics": [
+        {
+          "code": "invalid_task",
+          "severity": "warning",
+          "details": {
+            "codes": [
+              "ORPHAN_RESPONSE"
+            ]
+          },
+          "message": "Origin is absent, changed, or ineligible; current Task and role sources retain authority."
+        }
+      ],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-CEB8E324",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "verification",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/repair-verification.json",
+          "sha256": "380feb47382a20667c6dbf2211d2b8c6b1a62aed11956cf9fffad86d40254110"
+        }
+      ],
+      "claim": {
+        "level": "verified_outcome",
+        "summary": "The memory capture wrapper now declares MEMORY as its mutable target; actual nested captures complete without mistaking their own canonical writes for unrelated stale context, while source/configuration/actor checks remain enforced."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "supported",
+        "current_applicability": "unverified",
+        "durable": true,
+        "verified_current": false,
+        "verifications": [
+          {
+            "historical_support": "supported",
+            "current_applicability": "current",
+            "durable": true,
+            "applicability": "current",
+            "observed_at": "2026-10-04T05:48:29.800688+00:00",
+            "companion": null,
+            "artifacts": [
+              {
+                "path": ".agents/skills/memory/scripts/memory_capture.py",
+                "expected_sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7",
+                "current_sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/00-memory_capture.py",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/focused-result.json",
+                "expected_sha256": "3ffa41f9a83733567ea334716b6e19a1ddc9efb20f96d1cd597b08ccbc9b39e4",
+                "current_sha256": "3ffa41f9a83733567ea334716b6e19a1ddc9efb20f96d1cd597b08ccbc9b39e4",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/01-focused-result.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-reopened.json",
+                "expected_sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3",
+                "current_sha256": "ac253e132751fa8021a4e350c9ae46408ad53b30fc57131103abc7a4ced317f3",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/02-guard-repair-reopened.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/historical-dispositions-complete.json",
+                "expected_sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc",
+                "current_sha256": "95b76ca0a3539366080282f922557616f79024fb1dffd3b58fee1dd84ee084bc",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/03-historical-dispositions-complete.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-1.json",
+                "expected_sha256": "5b4a0a58f3754ca903b9e354ee8e096a13b7f491d4c02a77d3ee51c35633da89",
+                "current_sha256": "5b4a0a58f3754ca903b9e354ee8e096a13b7f491d4c02a77d3ee51c35633da89",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/04-result-1.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-2.json",
+                "expected_sha256": "74155c63e5d2e55742fa27f8e435894483e56cf5ecee7959adeb3397312af916",
+                "current_sha256": "74155c63e5d2e55742fa27f8e435894483e56cf5ecee7959adeb3397312af916",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/05-result-2.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g3/learning/history/result-3.json",
+                "expected_sha256": "339f3b286e91e7e580808f0a0b670637982dc2aca990a7e4ecebb83f4f06c1aa",
+                "current_sha256": "339f3b286e91e7e580808f0a0b670637982dc2aca990a7e4ecebb83f4f06c1aa",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/06-result-3.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g2/learning/capture-partial-observation.json",
+                "expected_sha256": "58c0bbb180b433ea645a39b7e1c01bba016df24f45e31f8a2b30ee3ab80aefd4",
+                "current_sha256": "58c0bbb180b433ea645a39b7e1c01bba016df24f45e31f8a2b30ee3ab80aefd4",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/07-capture-partial-observation.json",
+                "retained": true
+              },
+              {
+                "path": "Verification/aether-complete-initialization/manager/g2/learning/recovery-result.json",
+                "expected_sha256": "d481a02824fca973482bfc262599f0e8d608033a74845a0d93be8c5381d5fa1d",
+                "current_sha256": "d481a02824fca973482bfc262599f0e8d608033a74845a0d93be8c5381d5fa1d",
+                "historical_support": "supported",
+                "current_applicability": "current",
+                "retained_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-retained/08-recovery-result.json",
+                "retained": true
+              }
+            ],
+            "diagnostics": [],
+            "receipt_path": "Verification/aether-complete-initialization/manager/g3/learning/repair-verification.json",
+            "receipt_sha256": "380feb47382a20667c6dbf2211d2b8c6b1a62aed11956cf9fffad86d40254110"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "invalid_task",
+            "severity": "warning",
+            "details": {
+              "codes": [
+                "ORPHAN_RESPONSE"
+              ]
+            },
+            "message": "Origin is absent, changed, or ineligible; current Task and role sources retain authority."
+          }
+        ]
+      },
+      "verified_current": false,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-CEB8E324.md",
+          "sha256": "e41d41bf3ac46770689caa9adae2b03dbca998639ab7fe64fc1ef258655ac2b6",
+          "locator": "MEMORY/MEM-20261004-CEB8E324.md"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "docs/sys4ai-runtime.md",
+      "sha256": "7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28",
+      "source_identity": "docs/sys4ai-runtime.md",
+      "locator": "docs/sys4ai-runtime.md:16",
+      "heading": "Qualified local operations",
+      "excerpt": "…2.13 and PyMuPDF 1.28.2 are installed in `.venv`. The\n[bounded repeat setup](../Verification/aether-complete-initialization/manager/g2/core-repeat-setup.json)\npreserved all 51 selected canonical/configuration files. The separate Basic\nMemory 0.23.0 environment and eight exact model files were provisioned locally.\nAll 14 mandatory [isolated compatibility checks](../Verification/aether-complete-initialization/manager/g2/memory-isolated-assessment.json)\npassed, including an actual interrupted vendor process and exact recovery.\nThe [root pilot](../Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json)\nthen exercised repeat reindex, text/vector/hybrid retrieval, owner reje…",
+      "score": 0.7130546179769635,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 16,
+      "representations": [
+        {
+          "path": "docs/sys4ai-runtime.md",
+          "sha256": "7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28",
+          "locator": "docs/sys4ai-runtime.md:16"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+      "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex:149",
+      "heading": "Recovery targets and negative conclusions",
+      "excerpt": "\\section{Recovery targets and negative conclusions}\nA recovery task must name its target before its outcome is assessed. A causal structure describes which events can influence others. A metric assigns spacetime intervals; an operational clock rule relates those intervals to measured duration. Gravitational dynamics specifies how geometry responds to matter. Matter coupling and measurement rules determine which quantities an experiment would observe. Progress on one target does not establish the others.\n\nThe task must also identify its domain. A local construction, a special family of solutions, an approximate limiting theory, and exact recovery of a specified GR solution class are different…",
+      "score": 0.7008813119241761,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 149,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+          "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex:149"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_ontology.tex",
+      "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf",
+      "source_identity": "aether-flow-ontology/aether_flow_ontology.tex",
+      "locator": "aether-flow-ontology/aether_flow_ontology.tex:328",
+      "heading": "Recovery targets and negative conclusions",
+      "excerpt": "\\section{Recovery targets and negative conclusions}\nA recovery task must name its target before its outcome is assessed. A causal structure describes which events can influence others. A metric assigns spacetime intervals; an operational clock rule relates those intervals to measured duration. Gravitational dynamics specifies how geometry responds to matter. Matter coupling and measurement rules determine which quantities an experiment would observe. Progress on one target does not establish the others.\n\nThe task must also identify its domain. A local construction, a special family of solutions, an approximate limiting theory, and exact recovery of a specified GR solution class are different…",
+      "score": 0.7008647150844336,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 328,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_ontology.tex",
+          "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf",
+          "locator": "aether-flow-ontology/aether_flow_ontology.tex:328"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+      "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex:202",
+      "heading": "What the flow language adds, and what it does not",
+      "excerpt": "…In particular, a source measure or metric cannot be supplied without acknowledgment to make it look complete.\n\n",
+      "score": 0.6997210540935157,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [
+        "eq:substrateaction"
+      ],
+      "references": [
+        "eq:SA_lambda"
+      ],
+      "bibliography_keys": [],
+      "environments": [
+        "equation"
+      ],
+      "line": 202,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+          "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex:202"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "Research/Problems/source-boundary-audit/source-boundary-audit.pdf",
+      "sha256": "006ee9971855850d1583cb41272ac77bbb83a5356a07d04ab48eddad3e1586d1",
+      "source_identity": "Research/Problems/source-boundary-audit/source-boundary-audit.pdf",
+      "locator": "Research/Problems/source-boundary-audit/source-boundary-audit.pdf#page=3",
+      "heading": "Page 3",
+      "excerpt": "…t or mutually exclusive commitment was\nfound. Original candidates and reviews remain preserved.\nThe canonical contributions are AUDIT-CANDIDATE-A-1 and AUDIT-CANDIDATE-B-1; their mapped reviews\nare AUDIT-REVIEW-A-1 and AUDIT-REVIEW-B-1. The accompanying synthesis-v1.json binds their regis-\ntered artifacts, complete hashes, native attribution and this exact source/PDF delivery. Their independent reviews\nare reused; this senior synthesis is a separate integration for manager inspection. Editorial/build evidence does\nnot promote the scientific outcome. No numerical experiment, formal proof checker, general AI-competence\nclaim, human author approval or external distribution is asserted.\nN is The…",
+      "score": 0.691260834891791,
+      "limitations": [
+        "PDF text order, equations, tables and complex layouts require visual confirmation; extracted text is source evidence, not an accepted finding."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "page": 3,
+      "representations": [
+        {
+          "path": "Research/Problems/source-boundary-audit/source-boundary-audit.pdf",
+          "sha256": "006ee9971855850d1583cb41272ac77bbb83a5356a07d04ab48eddad3e1586d1",
+          "locator": "Research/Problems/source-boundary-audit/source-boundary-audit.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "docs/physics-research-records.md",
+      "sha256": "035b86021986da2068606ee905526f9ddc8e611507c2e1a3b5c9493340d319a9",
+      "source_identity": "docs/physics-research-records.md",
+      "locator": "docs/physics-research-records.md:1",
+      "heading": "Physics research records",
+      "excerpt": "…ate Tasks, grant native leases,\npublish knowledge or certify physics. Scientific statements stay in canonical\nTeX; records contain exact file, line-span and label references.\n\n`research-manifest-v1.json` describes versioned problem records under\n`Research/Problems/<problem-id>/research-manifest.json`, their `results.json`\nlocator register and frozen question. It separates the original question from\nits interpretation, fixed-assumption audit from open construction, source\nassumptions from imported benchmarks, and the GR target from its regime and\nrecovery extent. Additions retain identities, purposes and dependencies. Outcomes\nkeep derivation, counterexample to entailment, scoped obstruction …",
+      "score": 0.6896590379436702,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 1,
+      "representations": [
+        {
+          "path": "docs/physics-research-records.md",
+          "sha256": "035b86021986da2068606ee905526f9ddc8e611507c2e1a3b5c9493340d319a9",
+          "locator": "docs/physics-research-records.md:1"
+        }
+      ]
+    },
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-2B40D1B5.md",
+      "sha256": "a8b46a03a129d07c47cb8b20cfdb4da73d40937f3d70efd8142109e5dc6a64c3",
+      "source_identity": "MEM-20261004-2B40D1B5",
+      "locator": "MEMORY/MEM-20261004-2B40D1B5.md",
+      "heading": "Historical context: Honor bounded output contracts without hiding lost content",
+      "excerpt": "…ation, new execution or later benefit is made here.\n\n## Retained earlier account\n\n## Observation\n\nA complete 541-record ontology candidate failed when a consistency consumer requested full proof arrays beyond the existing output limit. The existing diagnostic evaluated the same complete selected closure: 800 premises/proofs, zero conflicts, with explicit counts and digests. Separately, the 193-definition semantic index serialized to 2,279,986 bytes with formatting whitespace and 1,724,379 bytes as compact JSON; all 74,112 vector components preserved exact float values. Full RDF export could fit while its re-import exceeded separate source or response bounds.\n\n## Evidence\n\nThe verification re…",
+      "score": 0.6894037657670378,
+      "limitations": [
+        "Historical context only. The predecessor retains its original exact claim, body, source receipts and execution attribution. Current use needs current owner/source review; this successor performs no re-verification.",
+        "These checks establish the stated three local bounded owner-output corrections, not whole-plan/browser completion, final product freshness, general scalability, a full proof array, or physical derivation.",
+        "Current full project helper contexts require explicit dependent refresh after later source/configuration changes.",
+        "Imported selected RDF remains unapproved draft data with all declared projection/namespace diagnostics retained."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-2B40D1B5",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/history/MEM-20261004-B012C9E7-before.md",
+          "sha256": "c7a0e594d253feb2361b69848844f27a5c709f735c6cfe9ab287103efc716a62"
+        },
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g2/learning/verification.json",
+          "sha256": "4dcb000438eabf9b75acf46318b13916a7b6ebb781c0147db10ad28d2d870f93"
+        }
+      ],
+      "claim": {
+        "level": "historical_context",
+        "summary": "Preserved earlier project observation and reusable context; current verification is not claimed after the recorded source or execution changes."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "context_only",
+        "current_applicability": "not_claimed",
+        "durable": false,
+        "verified_current": false,
+        "verifications": [],
+        "diagnostics": []
+      },
+      "verified_current": false,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-2B40D1B5.md",
+          "sha256": "a8b46a03a129d07c47cb8b20cfdb4da73d40937f3d70efd8142109e5dc6a64c3",
+          "locator": "MEMORY/MEM-20261004-2B40D1B5.md"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "docs/physics-builds-and-recovery.md",
+      "sha256": "0c7fb7ded88fc5ed43ea9fe34ebba6618c430bb10f629c457816ab943096d856",
+      "source_identity": "docs/physics-builds-and-recovery.md",
+      "locator": "docs/physics-builds-and-recovery.md:105",
+      "heading": "Build and inspect",
+      "excerpt": "…ant.\nUse the installed artifact schema, full `.bib` logical filenames and\n`scientific_review_refs`. Declare all canonical TeX/dependencies in\n`research_roots`; list individually reviewed exclusions only when necessary.\nThe nine-document family inventory remains the source for corpus selection.\n\nThe comprehensive document declares generated `document.bib` with the exact\nsource span at lines 6–80 of `aether_flow_ontology.tex`, its complete source hash\nand span hash. The driver copies those bytes before the engine and verifies the\nsource's `filecontents*` boundary. Its existing overwrite command receives only\nthat exact generated output slot, and the generated bytes are checked again.\nStandalon…",
+      "score": 0.6890674072567133,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 105,
+      "representations": [
+        {
+          "path": "docs/physics-builds-and-recovery.md",
+          "sha256": "0c7fb7ded88fc5ed43ea9fe34ebba6618c430bb10f629c457816ab943096d856",
+          "locator": "docs/physics-builds-and-recovery.md:105"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+      "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex:135",
+      "heading": "A dual physics and AI research objective",
+      "excerpt": "…lt as a premise. A constructive derivation is one possible outcome. A rigorous obstruction within a declared model class is another. The program does not require a favorable verdict on the ontology to count the investigation as scientifically useful.\n\nThe second aim is to study AI-assisted research itself. A system must do more than generate a plausible account of gravity. It must formulate the question, keep assumptions distinct from consequences, check its calculations, seek counterexamples, and report uncertainty when an argument remains incomplete. A negative physical result can demonstrate successful reasoning; an attractive but invalid derivation cannot.\n\nSys4AI is the intended agentic…",
+      "score": 0.6840159175086722,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 135,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+          "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex:135"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+      "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex:56",
+      "heading": "Meaning of exact closure",
+      "excerpt": "…t specifies the target a source construction must recover; it does not provide that construction or complete the source explanation, matter physics, or boundary conditions.\n\nFor full observational equivalence, compare models with the same matter action, constants, admissible solution class, initial and boundary data, and measurement rules. If the source interpretation introduces no additional coupling or restriction, corresponding observables are identical. That conclusion follows from the identity of the effective model, not from a derivation using $\\Sub$ and $\\PhiSrc$.\n\nA source rule that admitted only a subset of GR solutions would alter this statement. So would a new matter coupling, clo…",
+      "score": 0.6787173509175783,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 56,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+          "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex:56"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "docs/physics-workflow.md",
+      "sha256": "eeb5e6ed6644388ba423a11d7d3c35e28909b6c413a2f49fec5489ba6c509c13",
+      "source_identity": "docs/physics-workflow.md",
+      "locator": "docs/physics-workflow.md:1",
+      "heading": "Physics research workflow",
+      "excerpt": "…; retain exact\n   source locators, computation evidence and status without duplicating claims\n   or canonical Task state in a domain register.\n5. Use the scoped [collaboration skill](../.agents/skills/collaborate/SKILL.md)\n   at start/resume, shared interfaces, revision and final handoff. Respect seals\n   and stop bounds. Material changes return through stop/reconciliation, exact\n   input delivery, owner binding and current review before continuation.\n6. When required by the category, reviewers and a senior assess current exact\n   candidates within their required independence. The manager directly checks the integrated\n   result and distinguishes derivation, counterexample to entailment, sco…",
+      "score": 0.6778092879101347,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 1,
+      "representations": [
+        {
+          "path": "docs/physics-workflow.md",
+          "sha256": "eeb5e6ed6644388ba423a11d7d3c35e28909b6c413a2f49fec5489ba6c509c13",
+          "locator": "docs/physics-workflow.md:1"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+      "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex:90",
+      "heading": "A bounded feasibility sequence",
+      "excerpt": "…ent. Then seek a derivation, a counterexample to the stated implication, or an obstruction within a declared class. Preserve an unresolved outcome when none is established.\n\nThe next stage depends on the result. A verified geometric construction may support a separate dynamics or matter-coupling task. A negative result should identify the premise or reconstruction restriction responsible and delimit which alternatives remain open. An unfinished argument should identify its missing step. No stage receives credit for importing the desired target into its assumptions.\n\nEach completed task should yield a self-contained claim, an assumption record, the argument or witness, supporting calculations…",
+      "score": 0.6757622768159308,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 90,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+          "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex:90"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "Research/Problems/source-boundary-audit/source-v1/audit.tex",
+      "sha256": "f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b",
+      "source_identity": "Research/Problems/source-boundary-audit/source-v1/audit.tex",
+      "locator": "Research/Problems/source-boundary-audit/source-v1/audit.tex:71",
+      "heading": "Synthesis, attribution and exact sources",
+      "excerpt": "… or mutually exclusive commitment was found. Original candidates and reviews remain preserved.\n\nThe canonical contributions are \\texttt{AUDIT-CANDIDATE-A-1} and \\texttt{AUDIT-CANDIDATE-B-1}; their mapped reviews are \\texttt{AUDIT-REVIEW-A-1} and \\texttt{AUDIT-REVIEW-B-1}. The accompanying \\texttt{synthesis-v1.json} binds their registered artifacts, complete hashes, native attribution and this exact source/PDF delivery. Their independent reviews are reused; this senior synthesis is a separate integration for manager inspection. Editorial/build evidence does not promote the scientific outcome. No numerical experiment, formal proof checker, general AI-competence claim, human author approval or …",
+      "score": 0.6735161062904069,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [
+        "sec:identity"
+      ],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 71,
+      "representations": [
+        {
+          "path": "Research/Problems/source-boundary-audit/source-v1/audit.tex",
+          "sha256": "f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b",
+          "locator": "Research/Problems/source-boundary-audit/source-v1/audit.tex:71"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "docs/physics-status-and-capabilities.md",
+      "sha256": "edc2cf4aea1ee68e819f315fe0510387f648392ec0363c215987471ebe5dff83",
+      "source_identity": "docs/physics-status-and-capabilities.md",
+      "locator": "docs/physics-status-and-capabilities.md:1",
+      "heading": "Reading and working with Æther-Flow",
+      "excerpt": "…reader can retrieve permitted TeX and owner-normalized PDF text when the exact\nsource, producer and completed maintenance receipt remain current. PDF extraction\ndoes not replace reading the rendered document.\n\nSelected TeX opens as source text. For a selected PDF, use **Prepare PDF**, then\n**Open PDF** or **Download PDF**. The app checks the selected file version before\nproviding those links. The nine selected PDFs are current accepted deliveries,\nwith all 113 pages visually reviewed. The original PDFs remain preserved as\nhistorical copies. Build and visual acceptance do not establish a scientific\nderivation or source-to-GR recovery.\n\nThe production Project app build and package publication …",
+      "score": 0.6710277383976333,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 1,
+      "representations": [
+        {
+          "path": "docs/physics-status-and-capabilities.md",
+          "sha256": "edc2cf4aea1ee68e819f315fe0510387f648392ec0363c215987471ebe5dff83",
+          "locator": "docs/physics-status-and-capabilities.md:1"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "README.md",
+      "sha256": "c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570",
+      "source_identity": "README.md",
+      "locator": "README.md:13",
+      "heading": "The source idea and its present status",
+      "excerpt": "…al clocks, or a rule that produces spacetime geometry. Calling the source four-dimensional does not complete those steps.\n\nThe quantitative calculations use a separately adopted GR model. Its metric describes spacetime intervals, its equations connect geometry to matter, and its measurement rules describe clocks and light. Reproducing those calculations is not a derivation of GR from the ontology. They provide explicit targets against which a future source construction can be checked. In the manuscripts, **exact closure** names this choice of a GR reference model. In source research, agreement with that model is a target to demonstrate, not a result guaranteed by the ontology. A candidate th…",
+      "score": 0.6661715640892236,
+      "limitations": [],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "line": 13,
+      "representations": [
+        {
+          "path": "README.md",
+          "sha256": "c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570",
+          "locator": "README.md:13"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+      "sha256": "12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex:1",
+      "heading": "Preamble",
+      "excerpt": "\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage[english]{babel}\n\\usepackage{newtxtext}\n\\usepackage{amsmath,amsthm,mathtools}\n\\usepackage{newtxmath}\n\\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}\n\\usepackage{microtype,setspace,booktabs,tabularx,longtable,array,enumitem,titlesec,fancyhdr}\n\\usepackage{xcolor}\n\\definecolor{ink}{HTML}{193244}\n\\usepackage{csquotes}\n\\usepackage[backend=biber,style=apa,natbib=true,doi=true,url=true,eprint=false]{biblatex}\n\\addbibresource{shared/references.bib}\n\\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}\n\\usepackage{bookmark,xurl}\n\\setstretch{1.05}\n\\setlength{\\parindent}{1.3em}\n\\setlength{\\parskip}{0.2em}\n\\setlength…",
+      "score": 0.6608999398339801,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [
+        "center",
+        "abstract"
+      ],
+      "line": 1,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+          "sha256": "12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex:1"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+      "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex:231",
+      "heading": "Conclusion",
+      "excerpt": "…o-clock map has been established by adopting GR. The present benchmark provides explicit comparison targets without conflating them with a completed derivation.\nA future recovery claim should therefore be reported at the level actually established: a selected example, a controlled approximation, a declared solution class, or a full operational equivalence within a stated domain. The proposed AI assessment uses the same boundary between demonstrated and intended results.\n\n\\References\n\\end{document}\n",
+      "score": 0.6584000053013579,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 231,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+          "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex:231"
+        }
+      ]
+    },
+    {
+      "kind": "memory",
+      "path": "MEMORY/MEM-20261004-EEA71AC2.md",
+      "sha256": "396db2e9125afe3abc32e25565093e9d9ace7a2ac0f27012a9999dff6d010225",
+      "source_identity": "MEM-20261004-EEA71AC2",
+      "locator": "MEMORY/MEM-20261004-EEA71AC2.md",
+      "heading": "Historical context: Canonical temporary paths repaired the isolated Work reader",
+      "excerpt": "Historical context: Canonical temporary paths repaired the isolated Work reader\n## Historical disposition\n\nThis record preserves the earlier observation in MEM-20261003-9B2F8E41 as context. The exact predecessor bytes and original receipts are cited. Its original verified claim is retained in the superseded predecessor; no claim of current verification, new execution or later benefit is made here.\n\n## Retained earlier account\n\n## Observation\n\nThe isolated Work owner failed with `PermissionError: unreviewed_code` while the direct Task reader succeeded. Its reviewed mirror used `/var/folders/...`, but the imported native helper resolved to `/private/var/folders/...`. The accepted app-owned cor…",
+      "score": 0.6528108741237713,
+      "limitations": [
+        "Historical context only. The predecessor retains its original exact claim, body, source receipts and execution attribution. Current use needs current owner/source review; this successor performs no re-verification.",
+        "One accepted local repair and session establish these conditions only.",
+        "Publication origin is the child manager checkpoint; the repair and successful reader session belong to the parent Task and its app-completion worker.",
+        "No scientific promotion, cross-project adoption or general platform guarantee follows.",
+        "The blob PDF tab could not be bound or closed under browser URL policy; PDF page rendering was not inspected in this session."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "record_id": "MEM-20261004-EEA71AC2",
+      "state": "active",
+      "sources": [
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-complete-initialization/manager/g3/learning/history/MEM-20261003-9B2F8E41-before.md",
+          "sha256": "c879e52613bafeb5a826d15356414a2eb219608716d9ad7c988856505571ce55"
+        },
+        {
+          "kind": "source",
+          "locator": "document",
+          "path": "Verification/aether-initialization/qualification-manager/learning/mirror-verification.json",
+          "sha256": "feda537cb05b0534c278061120ea74e96a565117642d833aff8b843dce76b7fc"
+        }
+      ],
+      "claim": {
+        "level": "historical_context",
+        "summary": "Preserved earlier project observation and reusable context; current verification is not claimed after the recorded source or execution changes."
+      },
+      "confidence": "high",
+      "evidence": {
+        "historical_support": "context_only",
+        "current_applicability": "not_claimed",
+        "durable": false,
+        "verified_current": false,
+        "verifications": [],
+        "diagnostics": []
+      },
+      "verified_current": false,
+      "representations": [
+        {
+          "path": "MEMORY/MEM-20261004-EEA71AC2.md",
+          "sha256": "396db2e9125afe3abc32e25565093e9d9ace7a2ac0f27012a9999dff6d010225",
+          "locator": "MEMORY/MEM-20261004-EEA71AC2.md"
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex",
+      "sha256": "91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da",
+      "source_identity": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex",
+      "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex:194",
+      "heading": "Source consistency and scoped obstruction tasks",
+      "excerpt": "…ple would be a proposed source model whose laws force every reconstructed metric to be flat. If the declared target includes curved GR solutions, a proof of that restriction would rule out full recovery for that model and reconstruction class. This is a hypothetical example of the required logic, not a property proved for the present ontology. A model restricted to flat spacetime might still meet a narrower target that explicitly asks only for flat-space kinematics.\n\nThe evaluation record must separate physical and reasoning outcomes. A valid obstruction is a negative answer for the specified source proposal and a successful piece of reasoning. An invalid obstruction, an unsupported assertio…",
+      "score": 0.6435094284714022,
+      "limitations": [
+        "Literal source extraction; macros and included files are not expanded or compiled."
+      ],
+      "diagnostics": [],
+      "authority": "Source data; inspect current governing sources before acting.",
+      "labels": [],
+      "references": [],
+      "bibliography_keys": [],
+      "environments": [],
+      "line": 194,
+      "representations": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex",
+          "sha256": "91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da",
+          "locator": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex:194"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Research/Problems/source-boundary-audit/source-boundary-audit.pdf: PDF text order, equations, tables and complex layouts require visual confirmation; extracted text is source evidence, not an accepted finding.",
+    "Research/Problems/source-boundary-audit/source-v1/audit.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex: Literal source extraction; macros and included files are not expanded or compiled.",
+    "aether-flow-ontology/aether_flow_ontology.tex: Literal source extraction; macros and included files are not expanded or compiled."
+  ],
+  "historical": false,
+  "selection": "all"
+}

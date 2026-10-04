@@ -1,0 +1,45 @@
+{
+  "operation_id": "delivery-interface-v7",
+  "thread_id": "delivery-interface",
+  "reply_to": null,
+  "supersedes": "AETHER-DELIVERY.delivery-interface-v6",
+  "subtask": "DELIVERY-ADAPTER",
+  "type": "change-notice",
+  "title": "Biber production scratch corrected",
+  "body": "Biber now receives only a dedicated admitted job-local scratch subtree with reserved bytes, no-follow entry checks, monitored byte/count limits and cleanup after terminal reap. Exact retained real production BCF/BIB inputs processed successfully for all 16 citekeys, with no TeX pass repeated. The helper resumes complete documents only; partial first-pass output is preserved evidence and the affected incomplete document requires its normal production continuation/rebuild. No network, fork, immutable configuration or packed-cache write grant was added.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Inspect the exact result and current adapter versions. Accept this bounded handoff or return a concrete defect; stop exchange at acceptance.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "47fef856b2a4fa7c6f98882822084ee5893bead2b4ae6eb28b5222bf6baa83b3"
+    },
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "3bdd9470a953ed2a5dfa818536cc7cf34e9317d5098862694e1e25f2fe1f87c3"
+    },
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "4444535d0a2f0f17bf69c917d76b1f5d0cdf4971f91593b6947e5938374aa6c9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v7.json",
+      "sha256": "b2582fdafcb1366a6e528f7537092fa2eee52d8080979ce3be706aa8f170f5c9"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/scratch-qualification-v7.json",
+      "sha256": "be3ed7c956b3ae374b761c43fb3851076091838eda0668cdac35e22dd54d7004"
+    }
+  ],
+  "limitations": [
+    "Aggregate scratch byte/count enforcement is sampled, not a filesystem quota. Actual final corpus delivery remains separately assigned."
+  ],
+  "material": false
+}

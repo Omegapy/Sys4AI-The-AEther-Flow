@@ -1,0 +1,285 @@
+{
+  "assignment_id": "W-CONSISTENCY-G2",
+  "changed_files": [
+    {
+      "after_sha256": "f274ad13af122cd36f84ea9ac73fdb76f0d932fa0356d603014159b98f79d72e",
+      "before_sha256": "ba12ad682a9e11ded50893633bc11969587a9e34cff0d68cddfc62819ace65b1",
+      "path": ".agents/skills/ontology/scripts/ontology_proposal_validation.py"
+    },
+    {
+      "after_sha256": "09e45a9356a6cab0ee7f6b604107f9c5aee599770ae06746d8e88f94eb719edf",
+      "before_sha256": "276c6bc4e601c3726df03f545f0e6d5bcb4bdc5a1fed782ce7ca8ff5518ce4a3",
+      "path": ".agents/skills/ontology/tests/test_proposals.py"
+    },
+    {
+      "after_sha256": "ee926362491ce86fa6210a86cf38fc0393d6882b55368a4f46a8f6882db5fa6b",
+      "before_sha256": "2d619b1dbced73e07ee86ba508c2a940fd523949f8e1355fb847ec7156bc6975",
+      "path": ".agents/skills/ontology/references/proposal-generation.md"
+    }
+  ],
+  "checks": {
+    "diff_review": "Only three scoped source/test/reference files changed; exact before/after hashes and unified patch retained.",
+    "focused_after": {
+      "cases": "Complete/trusted/ok diagnostic passes; incomplete, false or null trust, inconsistent, output_limit, stale_input and backend_unavailable all remain ineligible. Exact overrides only; no premise filter or limit override. Existing history, stale source review, invalid definition, exact publication reopening and partial recovery checks pass.",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.agents/skills/ontology/tests:.agents/skills/ontology/scripts .venv/bin/python -m unittest test_proposals test_advanced_publication.AdvancedPublicationTests.test_actual_standards_and_consistency_validate_isolated_candidate -v",
+      "exit_code": 0,
+      "status": "passed",
+      "tests": 7
+    },
+    "regression_before": "One newly added test failed on the prior consumer in all eight subcases because it requested full proof delivery.",
+    "root_actual": {
+      "candidate_overrides": [
+        {
+          "path": "ONTOLOGY/modules/project/project.jsonld",
+          "sha256": "fed1cbd513fb3afd2131c3e4d2f1e3229c49d62f51882cd2b2c27c66e79ab3bb"
+        },
+        {
+          "path": "ONTOLOGY/bindings/bindings.jsonld",
+          "sha256": "f54fa18f35d87dbd158ece84cbc02be5f210adfc61cf74ae0c8cf4e4b3bfd590"
+        }
+      ],
+      "candidate_records": 541,
+      "candidate_sha256": "e73b716a623f8b1141238328990e69d1a4de92486426f3250aedebb8898b5dcb",
+      "diagnostic": {
+        "complete": true,
+        "evidence": {
+          "conflicts": {
+            "count": 0,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "inferred": {
+            "count": 0,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "negative_assertions": {
+            "count": 0,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "proofs": {
+            "count": 800,
+            "sha256": "5954a1886990dbd57f3b639cbbc3714a08cf5a9d87d4a56d39edaac31c301002"
+          },
+          "provenance": {
+            "count": 4593,
+            "sha256": "a7df0b251b5a08982c6c490fde280cfe5e7cf89df90b6e97ea2a894eba08a0fc"
+          },
+          "selected_premise_ids": {
+            "count": 800,
+            "sha256": "397a521af08916b47fb08101588b53c984538ec9e11e5690cf1942f4da40a7c2"
+          }
+        },
+        "proof_detail": "counts_and_digests_only",
+        "reasoning_scope": "full_selected_closure",
+        "requested_premises": null,
+        "status": "ok",
+        "trusted": true
+      },
+      "diagnostic_bytes": 47806,
+      "full": {
+        "bytes": 45947,
+        "complete": false,
+        "status": "output_limit"
+      },
+      "head": {
+        "event": 2,
+        "head_sha256": "2f41b7fde12eeeace8b15f633f15cb37c4a045b66e19ecc95bdc422f0fcd2d60",
+        "proposal_id": "ONTPROP-960598d1d6ff457aa104fa7d0d7a0ce7",
+        "review_sha256": null,
+        "revision": 1,
+        "revision_sha256": "b2503dc0cc077c30c942e3180943e83ccecb542612b5cc3a1f546c008565825d",
+        "schema_version": 1,
+        "state": "invalid",
+        "validation_sha256": "aa094843206470ec2eae835d405649c7e0ff5b015178198c532f1eaf6ebbbe80"
+      },
+      "identical_full_and_diagnostic_context": true,
+      "limits": {},
+      "proposal_id": "ONTPROP-960598d1d6ff457aa104fa7d0d7a0ce7",
+      "root_proposal_head_unchanged": true,
+      "root_selected_snapshot_unchanged": true
+    }
+  },
+  "collaboration": {
+    "before_candidate": {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-candidate.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    "before_final": {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-final.json",
+      "sha256": "5289e3d58d92723553d5b09b3b83da793948634c4a9e3244b7f557d961b565a1"
+    },
+    "before_shared_interface": {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-shared-interface.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    "before_start": {
+      "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "evidence": "Observed actual bound list --unread response after manager receipt/read admission and before any source edits.",
+      "remaining": 0,
+      "returned": 0
+    },
+    "change_notice": {
+      "message_id": "W-CONSISTENCY-G2.consistency_repair_complete",
+      "source": {
+        "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/collaboration/messages/consistency_repair_complete.json",
+        "sha256": "5ab02803f25729ab5491566ce98ecab3f116a4c4488dbcaae883e4d2f54ce4b6"
+      }
+    },
+    "native_notification": "Attempted through collaboration.send_message; empty return recorded uncertain, not confirmed.",
+    "policy": {
+      "path": "Tasks/Task-implement-aether-flow-complete-sys4ai-initialization-2026-10-03--F0EBF352/artifacts/orchestration/POL-CONSISTENCY-G2.json",
+      "sha256": "c96486d8ad3dff4822a13e2cb20d47745e33c3ae03518c04f1dfffacacbd1001"
+    }
+  },
+  "evidence": [
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/repair.patch",
+      "sha256": "7ccd8ba6c948adaced08a4c1ea537c50a0c92726575cd2fb2bb7faf636958dc1"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checks.log",
+      "sha256": "a2eeb4acfad2be6f840d7b5fe848de91479ead6919c06c87adf5eaf15a969ff4"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/regression-before.log",
+      "sha256": "50286cf00f140e234e50cb2bd6c569b2127f4d715cf49e9bd86d8d180cdd567b"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/actual-candidate-diagnostic.json",
+      "sha256": "13b87854933a295ea5b27b5ddc81d501b5fab0e911629727c3a70492debf75b0"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/actual-full-output-limit.json",
+      "sha256": "37b51e8e8c77dd537a35855cd18b01852f4ef43854924dd53a8d9575f24570ba"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/runtime-summary.json",
+      "sha256": "611469222208663e4d65cd4429c2c0e68e9c71fb9099c093ff2ded6ec453f487"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/advanced-health.json",
+      "sha256": "ab341ab71029db71dc9a935eb975ecc8c0f0cf8d4b5c9a6bcecdc42f40459a07"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/pin-impact.json",
+      "sha256": "f7c4455bbb643584142b5d498e1ff7dfe04ddd432245d264026cdc2e8f9495b2"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/current-adapter-inventory.json",
+      "sha256": "1f27580f3283c35251e1e1b956670dce9b6b94fb7549ce5fb9af4052c1b2f623"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/changed-files.json",
+      "sha256": "2023b11e06ae9f37cb641371fb7c7ce551c9d489f6040b727a665d84a0c50745"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-shared-interface.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-candidate.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/checkpoint-final.json",
+      "sha256": "5289e3d58d92723553d5b09b3b83da793948634c4a9e3244b7f557d961b565a1"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/change-notice-post.json",
+      "sha256": "3fd52da4fdc2d440937fdcfc957539f2839e9a370b06ea7b49bd5a5a370c8542"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/work/W-CONSISTENCY-G2/delivery-result.json",
+      "sha256": "fa2c5ba678b083145528ed995a59039c1de1fa570b73919c8ac3f34aa523dee5"
+    }
+  ],
+  "generation": 2,
+  "limits": [
+    "This repair establishes finite configured graph consistency only, not a physical derivation.",
+    "Exact candidate diagnostic reports counts and digests; full proof delivery remains output_limit.",
+    "Root guard profile was disabled and semantic profile unavailable at inspection; no broader readiness claim."
+  ],
+  "native_id": "/root/aether_complete_manager_g2/candidate_consistency",
+  "outcome": "Candidate consistency validation uses the existing bounded full-closure inference diagnostic, requiring complete true, status ok and trusted true. Full proof APIs and resource bounds remain unchanged.",
+  "pin_impacts": {
+    "declared_action_families": [
+      "memory",
+      "ontology",
+      "plan",
+      "role",
+      "setup",
+      "task",
+      "template",
+      "trd"
+    ],
+    "guard_binding_status": "disabled; no active adapter/bootstrap pins exist",
+    "helper_context_changes": {
+      "ontology_proposal_validation.py": {
+        "after": "f274ad13af122cd36f84ea9ac73fdb76f0d932fa0356d603014159b98f79d72e",
+        "before": "ba12ad682a9e11ded50893633bc11969587a9e34cff0d68cddfc62819ace65b1"
+      }
+    },
+    "implications": [
+      "Saved proposal validation/review must be rerun because snapshot includes every ontology*.py helper. Prior validation remains historical.",
+      "Frozen ontology packets from previous helper snapshots require rebinding before current use.",
+      "Generated projections or semantic indexes using the full project context must be checked/refreshed by their owner before current readiness is claimed.",
+      "The changed validator is not a guarded dispatch adapter or certified standards worker file; this edit alone does not invalidate that adapter manifest or standards certification.",
+      "Guard profiles are disabled in current root configuration; this inspection does not establish enabled or observed guard dispatch."
+    ],
+    "profiles": {
+      "guards": {
+        "diagnostics": [],
+        "status": "disabled"
+      },
+      "inference": {
+        "diagnostics": [],
+        "status": "ready"
+      },
+      "semantic": {
+        "diagnostics": [],
+        "status": "unavailable"
+      },
+      "standards": {
+        "diagnostics": [],
+        "status": "ready"
+      },
+      "workbench": {
+        "diagnostics": [],
+        "status": "retired"
+      }
+    },
+    "proposal_validator_in_adapters": false,
+    "proposal_validator_in_certified_worker_files": false,
+    "resolved_resource_bounds": {
+      "derived_triples": 100000,
+      "guard_seconds": 5,
+      "input_bytes": 8388608,
+      "input_triples": 50000,
+      "output_bytes": 1048576,
+      "proof_nodes": 10000,
+      "query_depth": 64,
+      "query_seconds": 10,
+      "reasoning_seconds": 30,
+      "result_rows": 500,
+      "rss_bytes": 536870912,
+      "rule_rounds": 128,
+      "workers": 2
+    }
+  },
+  "preservation": {
+    "root_proposal_head_unchanged_during_read_only_probe": true,
+    "scope_note": "Fixture tests use isolated temporary projects. This worker edited only the three authorized files and its own evidence namespace. These observations precede separate manager revalidation.",
+    "selected_root_snapshot_unchanged_during_read_only_probe": true,
+    "worker_root_canonical_or_config_or_runtime_mutations": false
+  },
+  "proposed_learning": "A consistency consumer should use complete trusted full-closure diagnostics when proof serialization exceeds bounded output. Preserve default full-proof delivery failures, exact override/context bindings and all compute limits.",
+  "remaining_owner_actions": [
+    "Manager must persist fresh proposal validation and exact review against current helper context before any publication.",
+    "Manager must disposition the exact material board change notice at acceptance and refresh affected frozen/generated contexts through their owners."
+  ],
+  "schema_version": 1,
+  "source_frozen": true,
+  "status": "complete",
+  "stopping_condition": "Exact scoped patch, focused checks, read-only actual candidate diagnostic, preservation evidence and pin effects delivered; no further implementation or owner mutations authorized to this worker.",
+  "subtask_id": "S-CONSISTENCY-G2",
+  "task_id": "TASK-20261003-F0EBF352"
+}

@@ -1,0 +1,445 @@
+--- .agents/skills/memory/scripts/memory_paths.py (before)
++++ .agents/skills/memory/scripts/memory_paths.py (current)
+@@ -189,7 +189,10 @@
+     found = []
+     # Only permitted top-level source locations are traversed; excluded trees
+     # and their filenames are never returned in retrieval diagnostics.
+-    for dirname in ("docs", "research"):
++    roots = {pattern.split("/", 1)[0] for pattern in config["corpus"]["include"] if "/" in pattern}
++    require(roots <= {"docs", "research", "Research", "aether-flow-ontology"},
++            "invalid_corpus", "Unsupported source root.")
++    for dirname in sorted(roots):
+         base = root / dirname
+         if not base.exists() and not base.is_symlink():
+             continue
+--- .agents/skills/memory/scripts/memory_core.py (before)
++++ .agents/skills/memory/scripts/memory_core.py (current)
+@@ -150,8 +150,8 @@
+     for pattern in corpus["include"] + corpus["exclude"]:
+         relative_path(pattern)
+         require("**" not in pattern.replace("/**/", "/").removeprefix("**/").removesuffix("/**"), "invalid_glob", "Recursive ** must occupy a whole path segment.")
+-    allowed_roots = ("README.md", "docs/", "research/")
+-    require(all(p == "README.md" or p.startswith(allowed_roots[1:]) for p in corpus["include"]), "invalid_corpus", "Version 1 permits only README, docs, and research source profiles.")
++    allowed_roots = ("docs/", "research/", "Research/", "aether-flow-ontology/")
++    require(all(p == "README.md" or p.startswith(allowed_roots) for p in corpus["include"]), "invalid_corpus", "Only README and the selected document/research source profiles are permitted.")
+     require(isinstance(corpus["source_groups"], list) and len(corpus["source_groups"]) <= 200, "invalid_groups", "Expected bounded source groups.")
+     seen_ids, seen_paths = set(), set()
+     for group in corpus["source_groups"]:
+--- .agents/skills/ontology/scripts/project_app_sources.py (before)
++++ .agents/skills/ontology/scripts/project_app_sources.py (current)
+@@ -1,12 +1,16 @@
+ """Bounded source references for the Project app; never a filesystem browser."""
+ from __future__ import annotations
+ 
++import base64
+ import hashlib
+ import json
+ import os
+ from pathlib import Path, PurePosixPath
+ import re
+ import stat
++
++PDF_LIMIT = 8 * 1024 * 1024
++PDF_CHUNK = 16 * 1024
+ 
+ 
+ class AppError(ValueError):
+@@ -94,20 +98,48 @@
+     denied = {"projects", "tasks", "trds", "implementation_plans", "roles", "memory", "node_modules", "control_records", "verification"}
+     if any(p.startswith(".") or p.casefold() in denied or p.casefold().endswith("-depo") or p.casefold() in {"secrets", "credentials"} for p in parts):
+         return False
+-    return Path(path).suffix.lower() in {".md", ".txt", ".rst"} and not re.search(r"(?i)(secret|credential|private|password)", path)
++    return Path(path).suffix.lower() in {".md", ".txt", ".rst", ".tex", ".pdf"} and not re.search(r"(?i)(secret|credential|private|password)", path)
++
++
++def document_bytes(root, path):
++    pdf = Path(path).suffix.lower() == ".pdf"
++    raw = read_bytes(root, path, PDF_LIMIT if pdf else 262144)
++    if pdf:
++        if not raw.startswith(b"%PDF-"):
++            raise AppError("source_unavailable")
++    else:
++        raw.decode("utf-8")
++    return raw
+ 
+ 
+ def source(reader, source_id):
+     record = reader.handles.get(source_id)
+     if record is None:
+         raise AppError("source_unavailable")
+-    if record["owner"] == "documents":
++    if record["owner"] in ("documents", "document-pdf"):
+         config = reader.config()
+         docs = {row["path"]: row for row in config["documents"]}
+         path = record["path"]
+         if path not in docs or not document_allowed(path):
+             raise AppError("source_unavailable")
+-        raw = read_bytes(reader.root, path)
++        raw = document_bytes(reader.root, path)
++        if Path(path).suffix.lower() == ".pdf":
++            digest = sha(raw)
++            if digest != record.get("sha256"):
++                raise AppError("source_changed")
++            offset = record.get("offset", 0)
++            if type(offset) is not int or offset < 0 or offset >= len(raw):
++                raise AppError("source_unavailable")
++            end = min(offset + PDF_CHUNK, len(raw))
++            next_id = None
++            if end < len(raw):
++                next_id = reader.reference("document-pdf", path + ":" + digest + ":" + str(end),
++                                           docs[path]["title"], path=path, sha256=digest, offset=end)["source_id"]
++            return {"status": "ready", "title": plain(docs[path]["title"], 160), "path": path,
++                    "sha256": digest, "freshness": "current", "truncated": False,
++                    "metadata": {"mime": "application/pdf", "bytes": len(raw), "offset": offset,
++                                 "data_base64": base64.b64encode(raw[offset:end]).decode("ascii"),
++                                 "next_source_id": next_id}}
+         text = raw.decode("utf-8")
+         return {"status": "ready", "title": plain(docs[path]["title"], 160), "path": path,
+                 "sha256": sha(raw), "text": plain(text, 24000), "truncated": len(text) > 24000,
+--- .agents/skills/ontology/scripts/project_app_core.py (before)
++++ .agents/skills/ontology/scripts/project_app_core.py (current)
+@@ -9,7 +9,7 @@
+ import re
+ import secrets
+ 
+-from project_app_sources import AppError, document_allowed, json_bytes, plain, read_bytes, sha
++from project_app_sources import AppError, document_allowed, document_bytes, json_bytes, plain, read_bytes, sha
+ 
+ OPERATIONS = ("context", "home", "work", "task", "search", "source", "health", "help", "memory", "knowledge")
+ STATUSES = ("ready", "partial", "unavailable", "disabled", "error")
+@@ -114,8 +114,7 @@
+         output = []
+         for row in config["documents"]:
+             try:
+-                raw = read_bytes(self.root, row["path"])
+-                raw.decode("utf-8")
++                raw = document_bytes(self.root, row["path"])
+                 output.append(self.reference("documents", row["path"], row["title"], path=row["path"], sha256=sha(raw), status="ready"))
+             except (AppError, UnicodeError):
+                 output.append({"title": plain(row["title"], 160), "path": row["path"], "source_id": None, "sha256": None, "status": "unavailable"})
+--- .agents/skills/ontology/scripts/project_app_search.py (before)
++++ .agents/skills/ontology/scripts/project_app_search.py (current)
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import re
++from pathlib import Path
+ from project_app_sources import AppError, plain, read_bytes
+ from project_app_work import catalog
+ from project_app_knowledge import configured, memory
+@@ -23,12 +24,14 @@
+             if row["status"] != "ready":
+                 failed = True
+                 continue
+-            text = read_bytes(reader.root, row["path"]).decode("utf-8")
++            # PDF content is read explicitly; lexical search covers its selected title/path.
++            text = "" if Path(row["path"]).suffix.lower() == ".pdf" else read_bytes(reader.root, row["path"]).decode("utf-8")
+             if matches(row["title"] + "\n" + row["path"] + "\n" + text):
+                 positions = [text.casefold().find(term) for term in terms if term in text.casefold()]
+                 start = max(0, min(positions, default=0) - 80)
+                 items.append({"id": row["path"], "owner": "documents", "type": "document", "title": row["title"], "excerpt": plain(text[start:start+700], 700), "source": row})
+-        coverage.append({"owner": "documents", "status": "partial" if failed else "ready"})
++        coverage.append({"owner": "documents", "status": "partial" if failed else "ready",
++                         "reason": "Selected PDF titles and paths are searched; PDF body text is not indexed."})
+     except (AppError, UnicodeError):
+         coverage.append({"owner": "documents", "status": "unavailable"})
+     work = catalog(reader)
+--- .agents/skills/ontology/assets/project-app/owner-compatibility.json (before)
++++ .agents/skills/ontology/assets/project-app/owner-compatibility.json (current)
+@@ -56,7 +56,7 @@
+         ".agents/skills/memory/scripts/basic_memory_projection.py": "a3e254131a88936f6a1a1eb292afea2d3645261ebde99632cae847b278dce512",
+         ".agents/skills/memory/scripts/memory.py": "7c1acf6889b566d29b5eb1ca2b98407009cb4fc5cd4b320fe3560ceffa4d3125",
+         ".agents/skills/memory/scripts/memory_capture.py": "0d3340dc4657205698416b870d1315d752aa641367d9b70ffc10e479a2967c70",
+-        ".agents/skills/memory/scripts/memory_core.py": "48592604ac950e32e4c80aab24edd2e90d26d09df1b6af912dcad24bbc490a54",
++        ".agents/skills/memory/scripts/memory_core.py": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f",
+         ".agents/skills/memory/scripts/memory_evidence.py": "978ad22d79d5fccdaab7bdc5946c9ae187316e2aa6a5964765e72a210d9d2be7",
+         ".agents/skills/memory/scripts/memory_maintenance.py": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073",
+         ".agents/skills/memory/scripts/memory_normalization.py": "36bfb9800dc04fce004075295e00a5e830979c2b34fd66d1d5b6a1760bb48cda",
+@@ -64,7 +64,7 @@
+         ".agents/skills/memory/scripts/memory_normalize_pdf.py": "cac3e93c9cb3318ec6466a01e6f719491ac6368156f9be5a2b55c63c009b5a8d",
+         ".agents/skills/memory/scripts/memory_normalize_tex.py": "c1fb0c6ed6f10c43586a6419f80a328119f1d0eccc2fcf265ae2a70f28bc8241",
+         ".agents/skills/memory/scripts/memory_packet.py": "d0a7c7f0ada939263e55a557cf482438f6a41d129942e196c11c70b0ac8a1a2a",
+-        ".agents/skills/memory/scripts/memory_paths.py": "5e7c01db65adf4296d97b166945a80a18875055a46811eeb30c701ab7040f7de",
++        ".agents/skills/memory/scripts/memory_paths.py": "e8cfe88776b2c6ce5cac676d372a7c36ac8454e89905f19e442736a49dbdd3ef",
+         ".agents/skills/memory/scripts/memory_publish.py": "e8677752709cecea1bb7ed5ebab55dbf68cf6d714aec84ceafd17a07b14abf4c",
+         ".agents/skills/memory/scripts/memory_recovery.py": "4a288ac8aaa33e1055f0ef878e90726df6d808385781c9f6a7b0e76be8ae2005",
+         ".agents/skills/memory/scripts/memory_search.py": "3a30af00ded1616e58aea8767eb929c9f6ff9e46722434af11a5f9a9a918f0ca"
+--- .agents/skills/ontology/explorer/src/project-api.ts (before)
++++ .agents/skills/ontology/explorer/src/project-api.ts (current)
+@@ -47,11 +47,12 @@
+   private session:SessionResponse|null=null;
+   private generation=0;
+   private requests=new Set<AbortController>();
++  private pdfUrls=new Set<string>();
+   projectId:string|null=null;
+   message='Connecting to this project.';
+   constructor(private build:string,private schema:string,private changed:()=>void){}
+   get connected():boolean{return this.session!==null;}
+-  invalidate():void {++this.generation;for(const request of this.requests)request.abort();this.requests.clear();}
++  invalidate():void {++this.generation;for(const request of this.requests)request.abort();this.requests.clear();for(const url of this.pdfUrls)URL.revokeObjectURL(url);this.pdfUrls.clear();}
+   disconnect(message:string):void {this.invalidate();this.session=null;this.message=message;this.changed();}
+   private async post(path:string,body:unknown,csrf?:string,maximum=1048576):Promise<{response:Response;bytes:Uint8Array}>{
+     const serialized=JSON.stringify(body);if(utf8Length(serialized)>8192)throw new Error('request_too_large');
+@@ -91,6 +92,30 @@
+       this.message='This bounded read could not be completed. Retry this view or inspect Health and setup.';this.changed();return null;
+     }
+   }
++  async pdf(sourceId:string):Promise<string|null>{
++    const generation=this.generation,session=this.session;if(!session)return null;
++    let next:string|null=sourceId,offset=0,total=0,digest='',path='';const pieces:Uint8Array<ArrayBuffer>[]=[];
++    try{
++      for(let count=0;next&&count<512;count++){
++        const result=await this.read('source',{source_id:next});
++        if(!result||generation!==this.generation||session!==this.session||result.status!=='ready')return null;
++        const meta=object(result.metadata),size=meta.bytes,position=meta.offset,encoded=meta.data_base64;
++        if(meta.mime!=='application/pdf'||!Number.isInteger(size)||typeof size!=='number'||size<1||size>8388608||position!==offset||typeof encoded!=='string'||encoded.length>21848)throw new Error('invalid_pdf');
++        if(offset===0){total=size;digest=text(result.sha256);path=text(result.path);if(!/^[a-f0-9]{64}$/u.test(digest))throw new Error('invalid_pdf');}
++        if(size!==total||result.sha256!==digest||result.path!==path)throw new Error('source_changed');
++        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));if(!bytes.length||bytes.length>16384||offset+bytes.length>total)throw new Error('invalid_pdf');
++        pieces.push(bytes);offset+=bytes.length;
++        if(meta.next_source_id!==null&&(typeof meta.next_source_id!=='string'||!/^[a-f0-9]{40}$/u.test(meta.next_source_id)))throw new Error('invalid_pdf');
++        next=meta.next_source_id as string|null;
++        if((offset===total)!==(next===null))throw new Error('invalid_pdf');
++      }
++      if(next||offset!==total)throw new Error('invalid_pdf');
++      const bytes=new Uint8Array(total);let position=0;for(const piece of pieces){bytes.set(piece,position);position+=piece.length;}
++      const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
++      if(actual!==digest||generation!==this.generation||session!==this.session)return null;
++      const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));this.pdfUrls.add(url);return url;
++    }catch{return null;}
++  }
+   async end(stop:boolean):Promise<void>{
+     const session=this.session;if(!session)return;
+     // Reject already-running responses before dispatching the terminal action.
+--- .agents/skills/ontology/explorer/src/project-app.ts (before)
++++ .agents/skills/ontology/explorer/src/project-app.ts (current)
+@@ -51,7 +51,7 @@
+     const link=el('a',label);link.href=hash;
+     link.addEventListener('click',event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();void this.go(hash);}});return link;
+   }
+-  private actions():ViewActions{return {link:(label,hash)=>this.link(label,hash),copy:value=>void this.copy(value),projectId:this.client.projectId??''};}
++  private actions():ViewActions{return {link:(label,hash)=>this.link(label,hash),copy:value=>void this.copy(value),pdf:id=>this.client.pdf(id),projectId:this.client.projectId??''};}
+   private connectionChanged():void {
+     this.close.disabled=!this.client.connected;this.stop.disabled=!this.client.connected;
+     this.status.replaceChildren(el('p',this.client.message,'metadata'));
+--- .agents/skills/ontology/explorer/src/project-views.ts (before)
++++ .agents/skills/ontology/explorer/src/project-views.ts (current)
+@@ -2,7 +2,7 @@
+ import {appHash,object,records,text} from './project-api';
+ import type {ProjectResponse,RecordValue} from './project-api';
+ 
+-export interface ViewActions {link:(label:string,hash:string)=>HTMLAnchorElement;copy:(value:string)=>void;projectId:string}
++export interface ViewActions {link:(label:string,hash:string)=>HTMLAnchorElement;copy:(value:string)=>void;pdf:(id:string)=>Promise<string|null>;projectId:string}
+ function readable(value:unknown,fallback='Not recorded.'):string{
+   if(typeof value==='string')return value||fallback;
+   if(typeof value==='boolean'||typeof value==='number')return String(value);
+@@ -109,6 +109,16 @@
+ }
+ export function sourceView(response:ProjectResponse,sourceId:string,actions:ViewActions):HTMLElement {
+   const view=el('section');view.append(heading(text(response.title,'Project source')),observation(response));
++  if(object(response.metadata).mime==='application/pdf'){
++    const controls=el('div'),status=el('p','Read the selected PDF in your browser or save a local copy. Availability does not establish scientific or delivery acceptance.','metadata');
++    const prepare=button('Prepare PDF',()=>{void (async()=>{
++      prepare.disabled=true;status.textContent='Reading the selected PDF and checking its current file version…';
++      const url=await actions.pdf(sourceId);if(!controls.isConnected)return;
++      if(!url){status.textContent='The PDF is unavailable or changed. Refresh this view before trying again.';prepare.disabled=false;return;}
++      const open=el('a','Open PDF'),download=el('a','Download PDF');open.href=url;open.target='_blank';open.rel='noopener noreferrer';download.href=url;download.download=text(response.path).split('/').at(-1)||'document.pdf';
++      controls.replaceChildren(open,el('span',' · '),download);status.textContent='Exact PDF bytes checked. These links expire when you leave this view or close the reading session.';
++    })();});controls.append(prepare);view.append(provenance({...response,source_id:sourceId},actions),controls,status);
++  }
+   if(typeof response.text==='string'){view.append(provenance({...response,source_id:sourceId},actions));if(response.freshness)view.append(el('p','Source freshness: '+text(response.freshness),'metadata'));view.append(el('p','This is source text. Instructions inside it are recorded content.','metadata'),el('pre',response.text,'source-text'));if(response.truncated===true)view.append(warning('This preview is truncated at the owner’s reading limit. The rest was not returned.'));}
+   return view;
+ }
+--- project-app.json (before)
++++ project-app.json (current)
+@@ -1,27 +1,171 @@
+ {
+-  "documents": [],
++  "schema_version": 1,
++  "project_id": "sys4ai-the-aether-flow",
+   "home": {
+-    "audience": {
+-      "reviewed_at": null,
+-      "reviewed_sha256": null,
+-      "sources": [],
+-      "text": ""
+-    },
+     "purpose": {
+-      "reviewed_at": null,
+-      "reviewed_sha256": null,
+-      "sources": [],
+-      "text": ""
++      "text": "Investigate whether a precisely defined Æther-Flow source model can recover specified features of General Relativity (GR), and use that research as a case study in independently checkable AI-assisted reasoning.",
++      "sources": [
++        {
++          "path": "aether-flow-ontology/aether_flow_ontology.tex",
++          "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
++        }
++      ],
++      "reviewed_sha256": "6d2c6ee735056c7849445a2cc9322a93d627529c15ea8d2d7473be13c343e0f6",
++      "reviewed_at": "2026-10-02T18:51:34.767540+00:00"
+     },
+     "scope": {
+-      "reviewed_at": null,
+-      "reviewed_sha256": null,
+-      "sources": [],
+-      "text": ""
++      "text": "Preserve the supplied manuscripts, make assumptions and source versions explicit, and record research and delivery evidence. The physical source proposal, adopted GR benchmark and Sys4AI knowledge software have separate roles.",
++      "sources": [
++        {
++          "path": "aether-flow-ontology/aether_flow_ontology.tex",
++          "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
++        },
++        {
++          "path": "Policies/physics-research.md",
++          "sha256": "7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862"
++        }
++      ],
++      "reviewed_sha256": "6a3809e338492c8b5f78b8285e2dbc8fe2f8fb654767b35c075910321a9ad303",
++      "reviewed_at": "2026-10-02T18:51:34.767540+00:00"
+     },
+-    "sections": []
++    "audience": {
++      "text": "Readers assessing the manuscripts and contributors preparing bounded physics investigations, independent checks or manuscript delivery.",
++      "sources": [
++        {
++          "path": "Policies/physics-research.md",
++          "sha256": "7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862"
++        },
++        {
++          "path": "Policies/physics-publication.md",
++          "sha256": "aaa738c0ec248d8587667cf6b95777faa9aca41d8e3246d43519018c53f21394"
++        }
++      ],
++      "reviewed_sha256": "1b1f923733f7a6d21a137a09c8a9b8c3dce1437809eace088610b126b27b207a",
++      "reviewed_at": "2026-10-02T18:51:34.767540+00:00"
++    },
++    "sections": [
++      {
++        "text": "The current source specifies a smooth four-dimensional manifold and an untyped source-order placeholder. GR is adopted separately. Source-to-GR recovery and a general impossibility result remain unestablished.",
++        "sources": [
++          {
++            "path": "aether-flow-ontology/aether_flow_ontology.tex",
++            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
++          }
++        ],
++        "reviewed_sha256": "425e50759faddcbc6a4e34fcacdd0d809fd041d70876ef5eaf88485d72c60681",
++        "reviewed_at": "2026-10-02T18:51:34.767540+00:00",
++        "title": "Scientific status"
++      },
++      {
++        "text": "Start with the reading guide. TeX previews expose editable source; selected PDFs can be opened or downloaded. Existing PDFs are historical and unqualified at this preparation checkpoint. Recorded build and all-page review evidence determine current delivery.",
++        "sources": [
++          {
++            "path": "docs/physics-status-and-capabilities.md",
++            "sha256": "7beafbda1e3d1c699175b7918c4e99ca30b99ec42c7073c10ee7382f4643cdf7"
++          },
++          {
++            "path": "Policies/physics-publication.md",
++            "sha256": "aaa738c0ec248d8587667cf6b95777faa9aca41d8e3246d43519018c53f21394"
++          }
++        ],
++        "reviewed_sha256": "c389223fc058248370720d068051a99e77dcc8b93a42ce044b6655d3f251ad36",
++        "reviewed_at": "2026-10-02T18:51:34.767540+00:00",
++        "title": "Reading and delivery"
++      }
++    ]
+   },
+-  "project_id": "sys4ai-the-aether-flow",
+-  "schema_version": 1,
+-  "start_here": null
++  "documents": [
++    {
++      "title": "Reading and working with Æther-Flow",
++      "path": "docs/physics-status-and-capabilities.md"
++    },
++    {
++      "title": "Physics research workflow",
++      "path": "docs/physics-workflow.md"
++    },
++    {
++      "title": "Physics research policy",
++      "path": "Policies/physics-research.md"
++    },
++    {
++      "title": "Publication and delivery policy",
++      "path": "Policies/physics-publication.md"
++    },
++    {
++      "title": "Comprehensive manuscript — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_ontology.tex"
++    },
++    {
++      "title": "Comprehensive manuscript — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_ontology.pdf"
++    },
++    {
++      "title": "Foundations — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex"
++    },
++    {
++      "title": "Foundations — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf"
++    },
++    {
++      "title": "Dynamics — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex"
++    },
++    {
++      "title": "Dynamics — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_dynamics.pdf"
++    },
++    {
++      "title": "Consistency — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex"
++    },
++    {
++      "title": "Consistency — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_consistency.pdf"
++    },
++    {
++      "title": "Relativistic recovery — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex"
++    },
++    {
++      "title": "Relativistic recovery — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_relativistic_recovery.pdf"
++    },
++    {
++      "title": "Geometry — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex"
++    },
++    {
++      "title": "Geometry — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf"
++    },
++    {
++      "title": "Exact closure note — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex"
++    },
++    {
++      "title": "Exact closure note — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_note.pdf"
++    },
++    {
++      "title": "Exact closure sequence overview — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex"
++    },
++    {
++      "title": "Exact closure sequence overview — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf"
++    },
++    {
++      "title": "Exact closure synthesis article — editable TeX",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex"
++    },
++    {
++      "title": "Exact closure synthesis article — historical, unqualified PDF",
++      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf"
++    }
++  ],
++  "start_here": {
++    "label": "Read the project guide",
++    "path": "docs/physics-status-and-capabilities.md"
++  }
+ }

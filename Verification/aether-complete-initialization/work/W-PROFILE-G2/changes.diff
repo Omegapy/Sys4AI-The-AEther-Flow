@@ -1,0 +1,240 @@
+--- .agents/skills/ontology/scripts/ontology_profiles.py (before)
++++ .agents/skills/ontology/scripts/ontology_profiles.py (after)
+@@ -165,12 +165,13 @@
+ 
+ 
+ def configure_profile(root,profile,enabled,expected_config_sha256,authority):
+-    """Explicit local configuration under current Director authority, without setup."""
++    """Explicit local configuration under current Director or manager authority."""
+     from ontology_core import exact,load_project,operation_lock,atomic_write
+-    from ontology_authority import validate_native_observation,validate_director_binding,active_managers,within
++    from ontology_authority import validate_native_observation,validate_director_binding,validate_manager_binding,read_task,active_managers,within
+     import re
++    manager_fields = ('task',) if isinstance(authority,dict) and authority.get('actor_kind') == 'manager' else ()
+     exact(authority,('schema_version','operation_id','operation','project_id','profile','enabled','expected_config_sha256',
+-          'actor_id','actor_kind','native_receipt','observed_at','expires_at'))
++          'actor_id','actor_kind','native_receipt','observed_at','expires_at',*manager_fields))
+     require(authority['schema_version']==1 and authority['operation']=='configure-profile' and
+             authority['profile']==profile and authority['enabled'] is enabled and
+             authority['expected_config_sha256']==expected_config_sha256,'grant_scope','Setup authority must select these exact profile/configuration bytes.')
+@@ -207,10 +208,16 @@
+             raise OntologyError(exc.code,str(exc)) from exc
+     def authorize():
+         project=load_project(root,validate=False)
+-        require(authority['project_id']==project.project_id and authority['actor_kind']=='director','director_required','Profile configuration requires its current destination-local Director.')
+-        validate_native_observation(authority); validate_director_binding(project,authority['actor_id'])
+-        for _,_,assignment in active_managers(Path(root).absolute()):
+-            require(not any(within('ontology-advanced.yaml',scope) or within(scope,'ontology-advanced.yaml') for scope in assignment.get('fit',{}).get('writes',[])),'manager_owns_scope','An unreconciled manager owns the selected configuration.')
++        require(authority['project_id']==project.project_id,'grant_project','Profile authority names a different project.')
++        validate_native_observation(authority)
++        if authority['actor_kind'] == 'director':
++            validate_director_binding(project,authority['actor_id'])
++            for _,_,assignment in active_managers(Path(root).absolute()):
++                require(not any(within('ontology-advanced.yaml',scope) or within(scope,'ontology-advanced.yaml') for scope in assignment.get('fit',{}).get('writes',[])),'manager_owns_scope','An unreconciled manager owns the selected configuration.')
++        else:
++            validate_manager_binding(project,authority['actor_id'],authority['task'],{'ontology-advanced.yaml'})
++            state,_=read_task(project.root,authority['task']['path'])
++            require(state['orchestration']['version']==1,'grant_version','Profile schema-1 authority requires orchestration version 1; protected-native v2 remains unsupported.')
+     authorize()
+     with operation_lock(root,'control_records/ontology/publication.lock'):
+         recheck()
+--- .agents/skills/ontology/tests/test_advanced_profiles.py (before)
++++ .agents/skills/ontology/tests/test_advanced_profiles.py (after)
+@@ -2,8 +2,11 @@
+ from datetime import datetime,timedelta,timezone
+ from pathlib import Path
+ import tempfile
++import copy
++import shutil
++import sys
+ import unittest
+-from support import make_project,bind_director,write_json
++from support import PACKAGE,make_project,bind_director,write_json
+ from ontology_core import read_json,sha256,OntologyError
+ from ontology_profiles import configure_profile,preview_profile,health
+ 
+@@ -40,4 +43,111 @@
+         self.assertEqual(recovered['status'],'configured');self.assertTrue((self.root/recovered['receipt_path']).exists())
+ 
+ 
++def confirmed_manager(test, writes=None):
++    """Real Task owner checks with conspicuously synthetic native fixtures."""
++    sys.path.insert(0, str(PACKAGE.parent / 'agent-task/tests'))
++    from test_orchestration_state import OrchestrationTests
++    driver = OrchestrationTests(methodName='test_legacy_and_v2_read_only_and_strict_keys')
++    original = driver.manager_data
++    def manager_data(aid):
++        data = original(aid)
++        data['fit']['writes'] = writes if writes is not None else ['ontology-advanced.yaml', 'control_records/ontology']
++        return data
++    driver.manager_data = manager_data
++    driver.setUp()
++    test.addCleanup(driver.tearDown)
++    shutil.copytree(PACKAGE.parent / 'agent-task', driver.root / '.agents/skills/agent-task',
++                    dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
++    return driver
++
++
++def manager_authority(driver, authority):
++    relative = (driver.folder.relative_to(driver.root) / 'task.json').as_posix()
++    return dict(authority, actor_kind='manager', actor_id=driver.actor,
++                native_receipt=driver.roster(driver.actor, 'running'),
++                task={'path': relative, 'sha256': sha256(driver.root / relative),
++                      'task_id': driver.state['task_id'], 'execution_id': driver.exec_id,
++                      'generation': driver.generation, 'assignment_id': 'manager1'})
++
++
++class ManagerProfileConfiguration(unittest.TestCase):
++    def setUp(self):
++        self.driver = confirmed_manager(self)
++        self.root = make_project(self.driver.root)
++        bind_director(self.root)
++        write_json(self.root / 'ontology-advanced.yaml', {'schema_version': 1,
++                   'profiles': {'standards': {'enabled': False}, 'guards': {'enabled': False}},
++                   'extensions': [], 'limits': {}})
++        self.expected = sha256(self.root / 'ontology-advanced.yaml')
++        self.director = ProfileConfiguration.authority(self, 'standards', True, self.expected)
++        self.authority = manager_authority(self.driver, self.director)
++
++    def test_current_manager_enable_replay_and_partial_receipt_recovery(self):
++        task = self.root / self.authority['task']['path']
++        before_task = task.read_bytes()
++        result = configure_profile(self.root, 'standards', True, self.expected, self.authority)
++        self.assertEqual(result['status'], 'configured')
++        self.assertEqual(result['authority'], self.authority)
++        self.assertFalse(result['provisioned'])
++        self.assertFalse((self.root / '.venv-ontology-standards').exists())
++        cfg = read_json(self.root / 'ontology-advanced.yaml')
++        self.assertTrue(cfg['profiles']['standards']['enabled'])
++        self.assertFalse(cfg['profiles']['guards']['enabled'])
++        self.assertTrue(configure_profile(self.root, 'standards', True, self.expected, self.authority)['replayed'])
++        (self.root / result['receipt_path']).unlink()
++        self.assertEqual(configure_profile(self.root, 'standards', True, self.expected, self.authority)['status'], 'configured')
++        self.assertEqual(task.read_bytes(), before_task)
++
++    def test_invalid_manager_bindings_and_director_overlap_preserve_config(self):
++        cases = []
++        for key, value, code in [('generation', 2, 'manager_unconfirmed'),
++                                 ('sha256', '0' * 64, 'task_changed'),
++                                 ('task_id', 'TASK-other', 'manager_unconfirmed'),
++                                 ('execution_id', 'other-execution', 'manager_unconfirmed'),
++                                 ('assignment_id', 'other-manager', 'manager_unconfirmed')]:
++            grant = copy.deepcopy(self.authority)
++            grant['task'][key] = value
++            cases.append((key, grant, code))
++        grant = copy.deepcopy(self.authority)
++        grant.update(actor_id='/root/wrong', native_receipt=self.driver.roster('/root/wrong', 'running'))
++        cases.append(('actor', grant, 'manager_unconfirmed'))
++        grant = copy.deepcopy(self.authority)
++        grant['native_receipt']['result']['agents'] = []
++        cases.append(('native observation', grant, 'publisher_not_running'))
++        grant = copy.deepcopy(self.authority)
++        grant['expires_at'] = '2000-01-01T00:00:00Z'
++        cases.append(('expired', grant, 'grant_expired'))
++        grant = copy.deepcopy(self.authority)
++        grant['project_id'] = 'other-project'
++        cases.append(('project', grant, 'grant_project'))
++        cases.append(('Director overlap', self.director, 'manager_owns_scope'))
++        for label, grant, code in cases:
++            with self.subTest(label=label):
++                with self.assertRaises(OntologyError) as error:
++                    configure_profile(self.root, 'standards', True, self.expected, grant)
++                self.assertEqual(error.exception.code, code)
++                self.assertEqual(sha256(self.root / 'ontology-advanced.yaml'), self.expected)
++                self.assertFalse((self.root / 'control_records/ontology/profile-setup').exists())
++
++    def test_manager_without_configuration_scope_is_rejected(self):
++        driver = confirmed_manager(self, writes=['control_records/ontology'])
++        root = make_project(driver.root)
++        expected = sha256(root / 'ontology-advanced.yaml')
++        authority = manager_authority(driver, ProfileConfiguration.authority(self, 'standards', True, expected))
++        with self.assertRaises(OntologyError) as error:
++            configure_profile(root, 'standards', True, expected, authority)
++        self.assertEqual(error.exception.code, 'manager_scope')
++        self.assertEqual(sha256(root / 'ontology-advanced.yaml'), expected)
++
++    def test_protected_native_task_cannot_use_schema_one_profile_grant(self):
++        from unittest.mock import patch
++        with patch('ontology_authority.validate_manager_binding'), patch('ontology_authority.read_task',
++                  return_value=({'orchestration': {'version': 2}}, None)):
++            with self.assertRaises(OntologyError) as error:
++                configure_profile(self.root, 'standards', True, self.expected, self.authority)
++        self.assertEqual(error.exception.code, 'grant_version')
++        self.assertEqual(sha256(self.root / 'ontology-advanced.yaml'), self.expected)
++
++
+ if __name__=='__main__':unittest.main()
++
+--- .agents/skills/ontology/tests/test_guard_profiles.py (before)
++++ .agents/skills/ontology/tests/test_guard_profiles.py (after)
+@@ -49,6 +49,29 @@
+         self.assertTrue(self.owner.configure_profile(self.root, "semantic", True, checksum, authority)["replayed"])
+         self.assertFalse((self.root / ".venv-ontology-semantic").exists())
+ 
++    def test_current_manager_uses_actual_guard_and_retains_adapter_pin(self):
++        from test_advanced_profiles import confirmed_manager, manager_authority
++        driver = confirmed_manager(self)
++        self.root = project(driver.root)
++        self.owner = importlib.import_module("ontology_profiles")
++        self.core = importlib.import_module("ontology_core")
++        path = self.root / "ontology-advanced.yaml"
++        checksum = self.core.sha256(path)
++        authority = manager_authority(driver, self.authority("semantic", True, checksum))
++        result = self.owner.configure_profile(self.root, "semantic", True, checksum, authority)
++        self.assertEqual(result["ontology_guard"]["semantic_status"], "conformant")
++        self.assertEqual(result["authority"], authority)
++        self.assertTrue(self.owner.configure_profile(self.root, "semantic", True, checksum, authority)["replayed"])
++        helper = self.root / ".agents/skills/ontology/scripts/ontology_profiles.py"
++        helper.write_bytes(helper.read_bytes() + b"\n# Changed after reviewed adapter selection.\n")
++        checksum = self.core.sha256(path)
++        authority = manager_authority(driver, self.authority("workbench", True, checksum))
++        authority["operation_id"] = "ONTPROFILE-stale-adapter"
++        with self.assertRaises(self.core.OntologyError) as rejected:
++            self.owner.configure_profile(self.root, "workbench", True, checksum, authority)
++        self.assertEqual(rejected.exception.code, "guard_stale")
++        self.assertEqual(self.core.sha256(path), checksum)
++
+     def test_guard_dependency_and_missing_backend_block_without_disabling_guards(self):
+         path = self.root / "ontology-advanced.yaml"
+         checksum = self.core.sha256(path)
+--- .agents/skills/ontology/references/standards.md (before)
++++ .agents/skills/ontology/references/standards.md (after)
+@@ -62,9 +62,14 @@
+ certification. `provision=False` only certifies an existing selected runtime.
+ Reads never invoke setup. `preview_profile` prepares an exact enable/disable
+ change. `configure_profile` requires current native destination-local Director
+-authority, exact selected config hash/profile/value, and no overlapping manager.
+-It preserves all other profiles and publication binding. An enabled guard
+-requires the owning guard repair workflow instead of this direct setup path.
++authority or an exact confirmed current Task manager binding, with the selected
++config hash/profile/value. A Director cannot overlap an unreconciled manager; a
++manager needs `ontology-advanced.yaml` in its current Task write scope and cannot
++overlap another manager. The schema-1 authority supports orchestration version 1
++only; protected-native version 2 needs a separate supported grant. It preserves
++all other profiles and publication binding. Enabled guards require their current
++reviewed adapter and semantic checks, and prevent disabling standards. Stale
++guard coverage requires the owning guard repair workflow before configuration.
+ Profile setup retains an exact pre/post intent and completion receipt; a retry
+ reopens those bytes and requires current authority before completing a partial
+ receipt. A disabled or absent companion reports runtime presence separately
+--- .agents/skills/ontology/references/commands.md (before)
++++ .agents/skills/ontology/references/commands.md (after)
+@@ -167,9 +167,16 @@
+ `reference-assets/ONTOLOGY-depo/advanced-profile.md` and `advanced-limits.md`.
+ 
+ `profile-configure` takes exactly `profile`, `enabled`,
+-`expected_config_sha256` and `authority`. Its current Director authority names
++`expected_config_sha256` and `authority`. Its schema-1 authority names
+ the exact operation, project, actor, configuration hash, selected profile and
+-Boolean state, plus an actual recent native observation and expiry. Guarded
++Boolean state, plus an actual recent native observation and expiry. The existing
++Director shape is unchanged. An `actor_kind: "manager"` authority additionally
++requires `task` with exactly `path`, `sha256`, `task_id`, `execution_id`,
++`generation` and `assignment_id`. The installed Task owner must confirm the
++current actor, active generation, exact Task bytes and `ontology-advanced.yaml`
++write scope, with no other overlapping manager. This schema supports
++orchestration version 1 only. Authority is rechecked under the publication lock,
++including replay and partial receipt recovery. Guarded
+ configuration preserves guard and publication scope and cannot disable the
+ standards backend required by an enabled guard. Provisioning restores missing
+ packages separately; no read performs it.

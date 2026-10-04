@@ -1,0 +1,37 @@
+{
+  "operation_id": "ts1_metric_failure1",
+  "thread_id": "corpus_delivery",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "CORPUS-DELIVERY",
+  "type": "blocker",
+  "title": "Actual newtx text requires absent TS1 font metric",
+  "body": "Actual pdfLaTeX reaches comprehensive source line 180, then TS1/ntxtlf/m/n/8 requires absent ts1-qtmr.tfm. kpathsea attempts mktextfm; the existing fork denial prevents automatic generation. This is a missing font metric dependency, not a source or visual defect.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Resolve the actual missing font package through the host installation boundary and current tool-profile owner; rebind before production retry. Stop after current dependency readiness or diagnosed blocker.",
+  "urgency": "blocker",
+  "targets": [
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "f0bfa46f0535541e28778ed782450228c8357c01b778d4d9c9dac736fb756f02"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/attempts/corpus-v1-309285d39fa741d28076835a308c76dc/failure.json",
+      "sha256": "0d4ad5fbcf96ba8510b6a6deee8c4d5394bc8a2f4ec3b0ba1b426bd8367bf069"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/result-v3.json",
+      "sha256": "96fb1cfbfa6454d1be70c92f29e00f6d25f6a1610947142a336ed84fc2362cad"
+    }
+  ],
+  "limitations": [
+    "Zero completed PDFs or visually observed pages; original corpus bytes preserved."
+  ],
+  "material": true
+}

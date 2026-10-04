@@ -1,0 +1,274 @@
+{
+  "documents": [
+    {
+      "path": "SPECS.md",
+      "sha256": "e22949912911f8170c7b53853336ad63332852947941cd12fd8f978248c8101c",
+      "text": "# Æther-Flow project specifications\n\nThis project is `sys4ai-the-aether-flow`, as recorded in [project.json](project.json).\nIt prepares accountable physics research into the question stated in the\n[README](README.md). Initialization is intended to establish operating capability; it does\nnot establish a source-to-General-Relativity derivation or scientific result.\n\n## Required project duties\n\nEvery reasoning role must read and apply the [physics research policy](Policies/physics-research.md)\nand [publication policy](Policies/physics-publication.md) before assigned work.\nThis includes the Director, Task manager, general workers, solvers, reviewers,\nseniors, computational/editorial/build participants and Curator roles. Apply\ndoctoral-level physics responsibilities appropriate to the assignment: explicit\nobjects, assumptions, conventions, units and dimensions where relevant,\nsupported deductions, boundary and approximation conditions, limiting checks\nand claims calibrated to evidence. These are performance duties, not claims\nof earned credentials. Deterministic tools have no academic persona.\n\nThe Director, manager and relevant implementation roles also apply systems and\nsoftware engineering: preserve owners and interfaces, track dependencies and\nversions, verify compatibility and reproducibility, bound resources, identify\nchange impact, retain recovery evidence and report untested behavior. The\ninstalled [Task](.agents/skills/task/SKILL.md), [Agent Task](.agents/skills/agent-task/SKILL.md)\nand [role](.agents/skills/manage-subagent-roles/SKILL.md) owners retain their\nnative identity, sole-writer, category, independence and generation gates.\nReading this specification grants no new authority or standing assignment.\n\nUse [the workflow](docs/physics-workflow.md) to prepare exact question, source,\nresearch-mode, target and handoff boundaries. Preserve the physical source\nontology, separately adopted GR benchmark and Sys4AI ontology software as three\ndistinct concepts. No operational configuration may silently add physical laws.\n\n## Delivery and verification boundaries\n\nScientific authoring requires the complete regular communication parent followed\nby the exact physics-writing specialization described in the publication policy.\nThat specialization's required bytes remain unavailable at this governance\nhandoff. Its expected digest is an input gate, not a substitute implementation.\nOperational documentation may use the installed regular communication skill.\n\nPreserve the canonical comprehensive TeX/PDF pair and eight standalone pairs in\n`aether-flow-ontology/`, including established biblatex/Biber/APA conventions.\nA future qualified build must resolve the authoritative bibliography, verify\ncompatible dependencies, retain exact source/output provenance and pass visual\ninspection of every delivered page before promotion. No build compatibility or\ncurrent-PDF claim follows from these instructions. Separately requested\nstandalone LaTeX work uses Codex's built-in editor and compiler by default;\nthat route and an exported multi-file corpus build have different evidence.\n\n[PLAN-20261002-D5C7F0CB](Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)\nrequires only essential checks and reuse of unchanged evidence. It retains\nthorough all-page PDF review, one small integrated native source-boundary audit\nand one app session; it excludes the old 52-scenario campaign, redundant pilots,\nspeculative fixtures and broad suites. Report actual coverage and gaps without\nclaiming the superseded TRD testing obligations passed.\n\n## Foundation contracts\n\nThe following installed foundation specifications describe supported ownership\nand setup behavior. Current receipts establish actual installation; configuration,\nauthorization, dependency readiness and runtime behavior require their own evidence.\nThe authority-bearing `SOUL.md`, `AGENTS.md` and `ROLE.md` and destination memory\nand ontology bindings remain unchanged by this specialization. New authority\nchanges require the affected owner's supported review and rebinding route.\n\n## Python environment\n\nUse a project-local Python 3 virtual environment at `.venv/` when Python-based\nproject tools require one. Dependency installation needs its own authorization.\nThe bundled governance and project-setup helpers use the Python standard library.\nUse Python 3.12 for the depot's documented checks.\n\nNo target-local `.venv` was present at this governance handoff. Depot-hosted\nstandard-library setup and static checks use the existing depot Python 3.12\nenvironment with the target root explicitly selected. This does not provision\na project runtime. Never copy or move another project's installed environment.\n\nAfter authorized creation of this project's environment, activate it with\n`source .venv/bin/activate` on macOS/Linux or `.venv\\Scripts\\Activate.ps1`\nin Windows PowerShell. Check `python --version`; leave it with `deactivate`.\n\n## Skill and runtime dependencies\n\n| Dependency | Use in this project |\n| --- | --- |\n| Python standard library | The bundled Task, role-catalog, implementation-plan, To-TRD and project-setup helpers require no third-party Python packages. |\n| `PyMuPDF` | PDF inspection, text and image extraction, and page rendering through `pymupdf` or `fitz` when that library is selected. The `pdf-pymupdf` skill is not one of this project's embedded starter packages; verify actual availability before use. |\n\nDeclare selected third-party dependencies in the project's tracked dependency\nmanifest before authorized provisioning. Verify the actual selected runtime\nbefore using a skill. Template or depot availability does not establish target\ndependency readiness; this governance work installs no package or environment.\n\n## Governance setup\n\nThe depot's `init-new-project` helper reads starter assets only from the\nregistered Template. Its `create` and `prepare-existing` routes specialize\nidentity, adopt complete governance packages, preserve customized content, and\nmaintain factual project registration. Setup records source hashes and checked\nstages in the project-owned `control_records/project-setup.json` receipt.\nEquivalent reruns preserve identity and avoid duplicate registration.\n\nThe licensing starters are `LICENSE`, `LICENSE-CODE`, and `LICENSE-DOCS`.\nThey define the Apache 2.0 code / CC BY 4.0 document split and default\nattribution. Setup contracts `governance-starter-v4` and `governance-starter-v5` adopt the complete trio\nwhen no existing root license markers are present. It preserves existing\nlicensing as a whole, records original and observed marker hashes separately,\nand skips missing companions. Earlier setup editions retain their own source\nrequirements; a rerun does not adopt a later licensing edition. Follow the\ninitializer skill for recognized markers and explicit adoption boundaries.\n\nSetup does not define a product runtime or configure a repository. Product\nimplementation, dependency installation, Git setup, and publication are\nseparate project work. Existing independent project state remains project-owned.\n\n## Git exclusions\n\nPreserve the existing project-owned [.gitignore](./.gitignore) and independent\nrepository state. Initialization does not authorize Git mutations or replacement\nwith depot exclusions. Any later necessary exclusion change needs its exact\nproject-local scope and review.\n\n## Task and role storage\n\nThe Task helper preserves schema-1 history and adds a versioned orchestration\nextension for enabled records. Task state, role definitions, native execution\nand managed document lifecycles stay separate. Current role definitions use\npaired files under `Roles/` with a destination-generated `Roles/INDEX.md`.\nThe role mutation helper uses Python standard-library POSIX advisory locking;\nunsupported hosts must report the missing capability rather than bypass it.\nNo database, queue service, memory/ontology backend or new production package\nis required by orchestration.\n\nUse the installed Task and role contracts for current commands, exact writer\nand version checks, index repair, selected legacy transition and recovery.\nInitializer starter data excludes native handles, live execution and role\ntransition runtime receipts. Existing customized projects require their own\nreviewed adoption; registration and read-only inspection do not migrate them.\n\n## Project memory runtime\n\nThe memory core, Task integration and lexical source lookup use Python 3.12's\nstandard library. `memory.yaml` and record frontmatter accept a documented JSON\nobject subset of YAML; no general YAML parser is imported by governance helpers.\nCanonical notes live only in `MEMORY/`, with adopted contracts under\n`reference-assets/MEMORY-depo/`. Configuration and canonical records remain\ntrackable; the Template starts empty with neutral identity and backend disabled.\n\nOptional PDF extraction is declared in the memory skill's\n`requirements-extraction.txt`. The pinned Basic Memory local pilot has a separate\n`requirements-backend-pilot.txt`, immutable model profile and runtime. Neither is\ninstalled by initialization or lookup. The backend's ordinary CLI/MCP writers\nare not canonical publication tools; the guarded adapter uses derived products\nand exact result revalidation. A failed compatibility gate retains lexical use.\n\nThe memory [state-path contract](./.agents/skills/memory/references/state-paths.md)\ndistinguishes rebuildable projection, normalization, index and model products\nfrom durable backend configuration and pending maintenance journals. Never\nclassify the whole `.sys4ai` directory as disposable. Setup edition v6 selects\nthe empty capability, defaults automatic capture on and binds the destination\nDirector to its local governance. It records copied, specialized or preserved\nassets and reports the setting with an opt-out after completion. Existing\nchoices and v1-v5 receipt editions retain their original adoption evidence.\n\n## Learning capability\n\nInitializer edition v7 adds the complete `what-did-you-learn` skill and\n`reference-assets/LEARNING-depo/` resources. Memory remains supported for v5-v8\nand automatic capture for v6-v8. The module supplies learning review and\nimprovement disposition through the existing memory completion reference;\nrecord schema, publication, retrieval and recovery remain owned by memory.\nCanonical learned records remain project-local in `MEMORY/`.\n\nSelected prior-edition adoption uses `prepare-existing --adopt-module\nwhat-did-you-learn`. Optional `--refresh-dependency memory` requires a complete\nunchanged receipt-owned dependency package. The existing setup receipt gains\nvalidated `module_adoptions`, preserving its original base fields and\ncontent-hashed history. Existing configuration, capture off, bound governance,\ncustomizations and notes remain intact. First memory binding may add its missing\nstable completion link before local authority hashes are computed.\n\nThe standard-library read-only assessment separates interface capability,\ncapture preference, current binding, required operation grants and optional\nbackend status. Unknown customized inspectors are preserved without execution.\nNo setup or lookup installs a backend, starts a service, records transcripts,\nadds runtime hooks or provisions a model. Inspect the installed learning and\ninitializer contracts for supported commands and exact recovery boundaries.\n\n## Ontology starter and initialization v8\n\nInitializer 10.0.0 introduced the `governance-starter-v8` ontology assets.\nThe [ontology contract](./reference-assets/ONTOLOGY-depo/profile.md) defines a\nstrict JSON-LD subset with pinned local contexts and versioned core imports.\nCanonical project graphs and bindings live under `ONTOLOGY/`; `ontology.yaml`\nconfigures the local project. Python 3.12 standard-library helpers provide core\nvalidation, lookup and explicit generated outputs without an ontology service.\nGenerated `.sys4ai/ontology/` and `ONTOLOGY/WIKI/` paths are separate from durable\n`control_records/ontology/` publication and recovery records.\n\nSetup specializes the saved project identity, namespace and local Director\nbinding. The initializer statically verifies declaration/import integrity and\ncurrent binding without executing customized project code. Semantic/source\nreadiness is inspected by the installed ontology `health` command; setup grants\nno operation-specific publication authority. Existing receipts retain their\noriginal edition. Explicit ontology adoption and receipt-owned refresh use the\n[initializer contract](./.agents/skills/init-new-project/SKILL.md), preserving\nexisting memory, learning, governance, Tasks, roles, licensing and project data.\n\n## Curator capability and initialization v10\n\nEdition `governance-starter-v10` introduced the Curator assets; earlier v1-v9 setup\nreceipts keep their original edition and recorded ownership. Curator adds its\ncharter, inactive destination configuration, protected ownership map, complete\nskill/reference package and four paired roles. Existing role discovery owns the\ngenerated index. Source distribution installs no service, hook, environment,\nmodel, queue, credentials or live entitlement and copies no project knowledge.\n\nCurator status/review are read-only. Current Task intake/continuation can consult\nexisting scoped Curator notices; unrelated work proceeds silently. Exact manual\nand automatic operations use the same Application route and original owner APIs.\nFixed direct calls bind the actual current Task, manager, root, revision and exact\nselected arguments. Existing Broker callbacks retain their supported route and\nevery owner still performs its own checks. Separate\nauthority covers integration, canonical knowledge, governance, dependencies and\nruntime effects. Installed capability is not activation; selected native and\nhost proof remains required. Explicit existing-project adoption uses the one\nsetup receipt, retains licensing/capture/custom roles and preserves partial\nrecovery and later edits without implicit refresh on completed reruns.\n\nNew ordinary Curator executions use Task schema 2 with orchestration version 1.\nThe read-only `validate_controller_selection` helper validates a versioned\nselection artifact against the prepared project, selected charter and policy,\nand current filesystem role catalog. Its exact bytes and source references enter\nthe normal manager reservation's `source_refs` and context. Actual reservation,\nnative launch receipt, required reads and confirmed activation remain mandatory;\nthe selection artifact itself creates no Task or standing runtime permission.\nExisting orchestration version 2 records retain their original Broker and native\nprotocol requirements and are never converted by ordinary selection. Static-ready\nsetup remains installed-inactive and establishes no native or callback readiness.\n\n## Project Knowledge Explorer and initialization v13\n\nEdition `governance-starter-v13` includes the read-only Project Knowledge Explorer\nand its static capability inventory. Earlier receipts keep their original\nedition and ownership. Setup copies static capability without starting a reader,\nbuilding frontend assets, or provisioning a product environment.\n\nThe reader uses Python 3.12 and a packaged local frontend. Explicit\n`explore --open` starts one loopback service for the selected project root;\nOverview, Terms, Processes, and Map read canonical knowledge and permitted\nsources. No browser route grants authoring or execution authority, and core\nreads require no optional advanced profile. The old browser workbench is retired.\n\n`ontology.yaml` owns the destination's identity and permitted knowledge.\nOptional `ontology-explorer.yaml` controls presentation and must match that\nidentity. The Template's `project_id: null` is intentionally neutral and reports\n`configuration_needed` if launched directly. A destination uses documented\nabsent-file defaults or explicitly specializes its presentation configuration.\nExisting product packages require scoped adoption; Template synchronization\ndoes not update them.\n\nAn active reading session has no automatic time limit. Close reading session\nrevokes the selected session; service stop or package replacement also invalidates\nit. Closing a browser tab alone does not revoke the server session. The one-use\nbootstrap retains its 60-second lifetime, and pagination cursors remain bounded.\nLoopback, Host/Origin, session/CSRF, source confinement, and per-request budgets\nremain enforced. Reload can resume against the same live service.\n\nUse [Explorer operations](./.agents/skills/ontology/references/explorer-operations.md)\nfor launch and package adoption, [the reader contract](./.agents/skills/ontology/references/explorer-contract.md)\nfor API/resource rules, and [BUILD.md](./.agents/skills/ontology/explorer/BUILD.md)\nfor explicit production builds. Static installation and package checks do not\nestablish live browser, accessibility, performance, or participant validation.\n\n## Default Task collaboration\n\nThe complete collaborate package and Task/Agent Task collaboration instructions\nare neutral starter assets. Current initializer create and prepare routes enable\ncollaboration automatically after complete package and exact owner compatibility\nchecks. Selected earlier completed setup receipts gain the capability through\nan additive module transaction; their base edition and history remain preserved.\nCustom, incomplete or unsupported package/guidance/owner combinations block\nreadiness without execution or overwrite. No populated board, Task assignment,\npolicy, grant, learned record, backend or service belongs to this starter.\n\nThe installed collaboration health check verifies recorded package inventory,\none complete reviewed owner profile and default instruction markers. Static\nreadiness enables the habit; actual Task execution still binds manager-produced\npolicy, current native assignments, scoped grants and independence checkpoints.\nPosts, notification, reported reading and canonical decisions remain distinct.\n\n## Shared Project app and initialization v14\n\nThe Project app uses the same reviewed local build as Knowledge Explorer, with\nan independent Home and project context. Primary identity comes from a child's\n`project.json`; the depot alone may use its exact registry self entry. Optional\nknowledge and memory readers retain their own compatible owner, identity and\nsource limits. Static availability does not establish running services or agents.\n\n`project-app.json` holds bounded, reviewed Home prose and source hashes. Reader\nrequests never revise those records. Work, lexical search, source previews,\ncapability notices and help use fixed bounded read integrations. Browser actions\nprovide no project-authoring, Task execution, maintenance or publication authority.\n\nInitializer `governance-starter-v14` adds neutral app content, static setup guidance\nand `Launch Project.command` with recorded executable mode 0755. Earlier receipt\neditions retain their meanings. Explicit `prepare-existing --adopt-module\nproject-app` adds the app through the existing module transaction; complete\nunchanged receipt-owned reader packages can be refreshed, while custom prose,\nconfiguration and conflicting packages are preserved. This route retains the\nbeneath-Projects boundary. Depot adoption is a separate exact manifest operation.\n\nInstallation starts no app, backend or model and installs no dependencies.\n[Operations](./.agents/skills/ontology/references/project-app-operations.md) and\n[the content/read contract](./.agents/skills/ontology/references/project-app-contract.md)\ndefine supported behavior and limits.\n"
+    },
+    {
+      "path": "Policies/physics-publication.md",
+      "sha256": "e998043156deadff6ac1e8a5a18ef77f74c8824c50678af821ca2caa8bb70972",
+      "text": "# Physics publication and delivery policy\n\nThis policy sets writing and delivery requirements under the\n[research policy](physics-research.md). Scientific, editorial, build, visual,\nTask, knowledge and external-distribution acceptance are separate.\n\n## Exact writing dependency and edit boundary\n\nRead the complete installed [communication parent](../.agents/skills/communication/SKILL.md)\nbefore the exact `communication-physics-writing.md` specialization. The required\nSHA-256 is `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`.\nIts planned local destination is\n`.agents/skills/communication-physics-writing/SKILL.md`. The authoritative bytes\nare unavailable at this governance handoff, and that destination is not an\ninstalled capability. Obtain and verify the original unchanged file through the\nauthorized owner route before dependent scientific authoring or full workflow\nacceptance. Record actual parent/extension reads, paths, hashes and provenance\nin the assignment. Do not reconstruct the missing skill from a summary or treat\nthis policy as its replacement. Operational documentation uses regular communication.\n\nSelect draft, rewrite, light edit, proofread or fill-only mode and retain its\nauthorized boundary. Preserve source meaning, assumptions, claim strength,\nnotation, citation keys, macros, labels and protected text. Fill-only work leaves\nunmarked text exact; proofreading does not silently repair a proof. Report an\nargument gap to the research owner. Titles, abstracts, captions, examples and\nfamily-wide terminology must not imply stronger findings than their supported\nstatements. Attribution and AI/human contribution statements must be factual.\n\n## Editable research and reader context\n\nSubstantive retained scientific exposition, derivations, problem formulations,\ncandidate arguments, reviews and papers use editable UTF-8 LaTeX. Supply current\ncontext-sufficient PDF counterparts at saved research checkpoints, candidate\nsubmission, review handoff and final delivery. Independently retained fragments\nneed an explicit composition or wrapper that supplies their assumptions,\nnotation and dependencies. Do not hide substantive research in macros or broad\nexclusions. Operational records retain their owners' formats and link the TeX.\n\nProvide the reader with the question, prerequisites, definitions, assumptions,\nsupported outcome or gap, argument and limits. Preserve existing manuscript\nconventions and meaningful symbols; choose structure proportionate to the work.\nThe comprehensive canonical TeX/PDF pair and eight standalone pairs keep their\npaths and scientific roles. A compact family/dependency inventory links their\nsource versions, notation, shared bibliography, overlap and current delivery.\nBibliography membership alone does not prove a citation supports the claim.\n\n## Compatible build and current output\n\nPreserve the existing biblatex `backend=biber`, `style=apa` conventions, shared\npreamble and scientific corpus. Restore `shared/references.bib` only from verified\nauthoritative bibliography content; never invent entries or substitute BibTeX\nmerely to fit a reference implementation. Mathematics is an architectural\nreference, not a transferable tool profile, path, resource qualification or receipt.\nBuild compatibility remains unverified until the actual corpus is built with\nits complete dependencies in the selected environment.\n\nBuild in dedicated staging from declared inputs. Record exact source, include,\nmacro/class, bibliography, figure, tool/package and trusted-configuration versions;\nbounded argument arrays, execution profile, diagnostics, exits, observed resources\nand resulting PDF hashes/page counts. Support staged bibliography generation\nand the required Biber pass before final reference resolution. Reconcile declared\nand observed dependencies. Select and qualify resource/pass/retry bounds for the\nactual corpus and machine; do not copy Mathematics' numerical limits as evidence.\n\nConfine selected source/runtime reads and generated writes, deny network by\ndefault, disable shell escape, reject path/configuration escapes and control\nsubprocess cancellation. Report whether a boundary is cooperative validation or\nobserved host enforcement; shell-escape disabling alone is not confinement.\nUse existing suitable runtimes first. Missing tools or unqualified confinement\nblock dependent delivery; they do not authorize installation or weaker checks.\n\nA successful build creates a pending-review candidate. Promotion requires an\nadmitted current writer and all-page review bound to exact current source,\ndependency, build, PDF and rendered-page versions. Source, bibliography,\nmeaningful macro, figure, tool or trusted-configuration changes stale affected\noutputs and passes. Preserve attributable build history and the last good PDF\nas historical when current delivery fails. Never replace it with a partial or\nunreviewed output. Use supported exact-request recovery; retry only a diagnosed\nchange within the selected bounds.\n\nSeparately requested standalone LaTeX creation/editing in Codex uses its built-in\nsource editor and compiler by default. Open and preserve the `.tex` source,\ninspect actual compiler diagnostics and apply its bounded repair procedure.\nThat editor requires no terminal TeX installation or plugin. Opening a file is\nnot compilation proof, and a standalone editor result does not qualify the\nmulti-file exported manuscript pipeline.\n\n## Essential visual review and handoff\n\nInspect every page of every delivered PDF. Check text and symbols, equations,\ntables, figures/images, captions, cross-references, citation resolution, missing\nglyphs, clipping, overlap and page breaks. No figure or other content may be cut\noff or incorrectly broken. A page count, successful engine exit or sampled pages\ncannot stand in for all-page visual observation. Bind the review to exact output\nand rendered-page versions and record real coverage and defects.\n\nOnly necessary layout fixes belong to initialization; preserve scientific meaning.\nAfter a fix, rebuild affected output and recheck affected pages plus any pages\nwhose layout or numbering changed. Reuse unchanged page observations only when\ntheir exact versions and context still apply. Undefined labels, unresolved\ncitations, missing glyphs and material clipping block delivery.\n\nThe approved plan limits testing to essential evidence. Use the real nine-document\nbatch for compatibility and all-page review, the selected small adapter/confinement\nchecks, one integrated native audit and one app session. Do not import the old\n52-scenario campaign, broad suites, seeded editorial fixtures or redundant pilots.\nHand off complete editable sources/dependencies, current PDFs, exact evidence and\nremaining limits. A readable PDF does not repair an incomplete scientific argument.\n\nExternal distribution requires separate authority for exact content and destination.\nInternal acceptance, a license file, project registration or PDF delivery grants\nno journal submission, Git publication, external message or release authority.\n"
+    },
+    {
+      "path": "docs/physics-workflow.md",
+      "sha256": "9f440dcc776c9f017848810139c3e66d6f1df4dc27f08b101fb1726225730d9a",
+      "text": "# Physics research workflow\n\nBegin an authorized research request with `$task`, the original question, source\nversion, research mode, target, requested outcome and intended reader. Ordinary\ninspection stays read-only. The [Task owner](../.agents/skills/task/SKILL.md)\npreserves those inputs and the distinction between a proof-required objective\nand a bounded investigation.\n\n1. Read [SPECS.md](../SPECS.md), the [research policy](../Policies/physics-research.md)\n   and [publication policy](../Policies/physics-publication.md). Separate the\n   physical source, adopted GR benchmark and Sys4AI ontology software.\n2. Freeze the question, exact source, assumptions, admissible models, permitted\n   reconstructions, target/subtarget, regime, approximation status, output,\n   methods and resource/stop bounds. State fixed-assumption audit or open\n   construction; enumerate every authorized added premise in the latter.\n3. The Director/activated manager uses a fresh [role catalog](../Roles/INDEX.md)\n   through its owner and verifies role fit, tools and exact skill availability.\n   Record actual native reservation, launch, reads and activation. Preserve\n   category teams, equal settings, independent contexts and current write scope.\n4. Work within those inputs. Label imported target structures and support model\n   existence or leave it unresolved. Record arguments in TeX; retain exact\n   source locators, computation evidence and status without duplicating claims\n   or canonical Task state in a domain register.\n5. Use the scoped [collaboration skill](../.agents/skills/collaborate/SKILL.md)\n   at start/resume, shared interfaces, revision and final handoff. Respect seals\n   and stop bounds. Material changes return through stop/reconciliation, exact\n   input delivery, owner binding and current review before continuation.\n6. When required by the category, reviewers and a senior assess current exact\n   candidates within their required independence. The manager directly checks the integrated\n   result and distinguishes derivation, counterexample to entailment, scoped\n   obstruction and unresolved search at the declared extent.\n7. Deliver current editable TeX and readable PDF counterparts. Build success\n   leaves review pending until every page is visually checked against current\n   versions. Keep scientific, computation, formal, editorial, build, visual,\n   Task and external-distribution statuses distinct.\n8. Return exact evidence, useful partial results, failed routes, objections and\n   a justified continuation if needed. Only the current owner accepts results,\n   publishes scoped memory/ontology proposals or closes the canonical Task.\n\nThe exact physics-writing specialization remains a prerequisite for scientific\nauthoring. Its required digest and missing status are recorded in the publication\npolicy; regular communication alone does not satisfy that gate. This workflow is\noperational guidance, not evidence of completed native qualification, compatible\nbuilds, reviewed PDFs or a new physics result.\n\nThe [original manuscript reading guide](../README.md#reading-the-manuscripts)\nremains the scientific entry point. The\n[approved initialization plan](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)\nsets the essential verification scope. Its reduced testing policy preserves the\nall-page visual gate and the complete team requirements for actual future work.\n"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b11b09cecd336d60251c122f395edb144eef52ca7d3386f1a7b292c2298223f8",
+      "text": "# Æther-Flow Ontology\n\n<p align=\"center\">\n  <img src=\"https://github.com/user-attachments/assets/aac9e81a-321f-4952-9e84-10a8c41555dc\" alt=\"The Æther-Flow research program\" width=\"100%\" />\n</p>\n\nLast revised: 15 September 2026.\n\nÆther-Flow is a physics research proposal and an AI-assisted research case study. Its scientific goal is to determine whether General Relativity (GR) can be derived from a precisely specified development of the ontology, or whether a proposed route can be ruled out under explicit assumptions. A justified negative result is an acceptable research outcome.\n\nThe project has an installed **Sys4AI** governance foundation for coordinating research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI organizes the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.\n\n## The source idea and its present status\n\nThe project asks what physical reality could underlie the spacetime geometry described by GR. Its working hypothesis is a four-dimensional substrate called the **Æther**, whose intrinsic ordered motion is **Æther-Flow**. \"Substrate\" means a proposed underlying physical reality, not an observed material. The intended explanation would preserve GR rather than introduce different predictions for their own sake.\n\nIn this picture, observers are part of the underlying reality and register its local effects. Experienced three-dimensional space and **S-time**, the proposed connection between ordered change and temporal experience, describe what the research seeks to explain. The flow is not intended as a wind through an already existing space. The question is whether it can produce the metric, the structure that assigns spacetime intervals and causal relations, together with the measurement rules used by observers.\n\nThis physical intent is distinct from its mathematical specification. At present, the source assumptions provide a smooth four-dimensional manifold, a setting described locally by four coordinates, and an unresolved symbol for source order or evolution. They do not yet define source dynamics, physical clocks, or a rule that produces spacetime geometry. Calling the source four-dimensional does not complete those steps.\n\nThe quantitative calculations use a separately adopted GR model. Its metric describes spacetime intervals, its equations connect geometry to matter, and its measurement rules describe clocks and light. Reproducing those calculations is not a derivation of GR from the ontology. They provide explicit targets against which a future source construction can be checked. In the manuscripts, **exact closure** names this choice of a GR reference model. In source research, agreement with that model is a target to demonstrate, not a result guaranteed by the ontology. A candidate that fails the target can be rejected without abandoning GR as the reference.\n\nNo source-to-GR derivation or theorem excluding every possible source completion is established in these manuscripts. The first research milestone is a defined source model and a checkable claim, not another restatement of the GR equations.\n\n## What would count as a result?\n\nEach research task must specify its assumptions, permitted reconstructions, target, and domain. Recovering a local causal structure is different from recovering a clock rule, gravitational dynamics, or a full specified GR model. A selected solution, an approximation, and an exact result must be labeled accordingly.\n\n| Outcome | Meaning |\n| --- | --- |\n| Verified derivation | The declared target follows from the stated assumptions, with the relevant checks completed. |\n| Counterexample to entailment | An admissible example violates the required conclusion. The assumptions do not force that conclusion; a compatible completion may still exist. |\n| Scoped obstruction | A proof excludes recovery within the defined model or reconstruction class and stated conditions. It does not automatically exclude every future version of the ontology. |\n| Unresolved search | Neither a verified derivation nor a valid negative argument has been obtained. Failure to find a proof is not proof of impossibility. |\n\nA source specification must also have admissible models, or identify existence as an unresolved condition. An inconsistent set of assumptions cannot earn physical recovery credit through a vacuous implication. Likewise, adding Einstein's equations as a premise cannot count as deriving them.\n\n## How AI research would be assessed\n\nA **fixed-assumption audit** checks what follows from the proposal as given. **Open construction** permits new definitions or laws, but each addition must be recorded and the resulting claim must name the strengthened assumptions. AI can help develop the missing mathematics; it must not silently change the question.\n\nThe physical outcome and the correctness of the reasoning are assessed separately. A valid obstruction can count as successful AI-assisted research even when it rules out a candidate source model. Repeating a gap already described in these manuscripts is an audit finding, not new research. Credit for progress requires an inspectable construction, implication, counterexample, or other result beyond the supplied material.\n\nThe proposed protocol calls for independent checking, recorded sources and assumptions, comparable tools and resource budgets, and disclosure of human intervention. A result from a multi-agent Sys4AI workflow measures that whole arrangement unless a controlled comparison isolates the model's contribution. One ontology is a case study, not a validated measure of general scientific competence. The [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) gives the full protocol; it reports no benchmark scores or completed evaluation runs.\n\n## Reading the manuscripts\n\nThe [comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) and its [self-contained TeX source](aether-flow-ontology/aether_flow_ontology.tex) are the **canonical versions**. The eight standalone manuscripts remain available for focused reading and reference. Their source assumptions, outcome categories, and scientific claims are synchronized with the comprehensive document.\n\nStart with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence, or the synthesis article for the conceptual argument and AI evaluation design. [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) defines the source proposal. The technical papers supply the adopted GR calculations and their limits.\n\n## Project overview video\n\nThe video communicates the project's physical intent: a deeper account of spacetime through intrinsic ordered motion, with observers inside the proposed source and GR retained as the target. Its statements that the flow generates the metric or supplies a complete physical explanation describe the intended outcome, not an established derivation. The AI research objective and its evaluation protocol are specified separately in the manuscripts.\n\nThe technical papers also qualify the video's geometric shorthand. An observer congruence is a family of worldlines defined within an existing spacetime, not yet a reconstruction of that spacetime. The [Geometry paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf) distinguishes frame dragging from congruence vorticity, tidal curvature from shear, and local inertial coordinates from vanishing curvature. The [Dynamics paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_dynamics.pdf) explains why coupling matter to one metric does not by itself verify the full source theory. Read the video as a conceptual introduction and the manuscripts as the statement of assumptions, calculations, and current research status.\n\n<p>\n   Overview of The Æther-Flow Ontology Video:<br />\n  <a href=\"https://www.youtube.com/watch?v=psbk97rd9T8\">\n    <img src=\"https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=COiwrNUG&rs=AOn4CLBdV0XNTvN2oQmF33VCC7r_RavO7g\" alt=\"The Æther-Flow Ontology\">\n  </a>\n</p>\n<p>\n   Overview of The Æther-Flow Project Video:<br />\n  <a href=\"https://www.youtube.com/watch?v=qp5vEEbI2kk\">\n    <img src=\"https://i9.ytimg.com/vi_webp/qp5vEEbI2kk/mq1.webp?sqp=CLyurNUG-oaymwEmCMACELQB8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgZShlMA8=&rs=AOn4CLD77Jyp5Tb4o9wr5CAJwDMCplqlIA\" alt=\"The Æther-Flow Project\">\n  </a>\n</p>\n\n## Research operations\n\nRead [the project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the required scientific and engineering duties. The exact physics-writing specialization remains unavailable, and full research/build qualification is incomplete. Installed governance does not establish current PDFs or a completed scientific evaluation.\n\n## File map\n\nSelected files and folders at the repository root are shown here. The ontology folder's README maps its contents.\n\n```text\nSys4AI-The-AEther-Flow/\n├── .gitignore               # Git exclusions for local and generated files\n├── README.md                # Purpose, research status, outcomes, and reading guide\n├── SPECS.md                 # Project duties and technical specifications\n├── Policies/                # Physics research and publication requirements\n├── docs/                    # Operational workflow\n├── Roles/                   # Current paired role definitions and generated catalog\n├── TRDs/                    # Managed requirements\n├── Implementation_Plans/    # Managed implementation plans\n├── LICENSE                  # Repository licensing notice\n├── LICENSE-CODE             # License terms for code\n├── LICENSE-DOCS             # License terms for documentation\n└── aether-flow-ontology/    # Canonical manuscript and eight standalone manuscripts\n```\n"
+    }
+  ],
+  "protected": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "9d390b0129b1fea65c7dd69b459704bd90a74184cb69b8f43ae1d5cffbcecbb3"
+    },
+    {
+      "path": "ROLE.md",
+      "sha256": "8d7c10f78e4de18ba8cfeaed6e9235a01d2f68f96f4fce180d3582ec07129cd0"
+    },
+    {
+      "path": "Roles/INDEX.md",
+      "sha256": "4d497170d43b867543274d5dfad37f9fc66b418e7a9d78fb46dad4780e8f1b1b"
+    },
+    {
+      "path": "Roles/curator-manager/AGENTS.md",
+      "sha256": "e7aa97f641bba5fdcadfecb36e643084ec8e96bb868e4dc67cc9c9d7aa42c610"
+    },
+    {
+      "path": "Roles/curator-manager/ROLE.md",
+      "sha256": "ef9a2cd1e4f106f20a0f7ce082fb7f9865c47ee863ab16ab1829f900518ea8d2"
+    },
+    {
+      "path": "Roles/documentation-curator/AGENTS.md",
+      "sha256": "e590b647865b674d8947e0b533ff99ccab873eeabf389e6c5e84eb64dd6fd2dd"
+    },
+    {
+      "path": "Roles/documentation-curator/ROLE.md",
+      "sha256": "d90978bd3ad1a47c7a8752821a4ceba0ca39cf7afcf6aca91709e259e91498ae"
+    },
+    {
+      "path": "Roles/improvement-maintenance/AGENTS.md",
+      "sha256": "e590b647865b674d8947e0b533ff99ccab873eeabf389e6c5e84eb64dd6fd2dd"
+    },
+    {
+      "path": "Roles/improvement-maintenance/ROLE.md",
+      "sha256": "034dd7b3ce155cd9b8576d5917f9bb208400241bfeb1599bf0d1e413b096b098"
+    },
+    {
+      "path": "Roles/knowledge-curator/AGENTS.md",
+      "sha256": "e590b647865b674d8947e0b533ff99ccab873eeabf389e6c5e84eb64dd6fd2dd"
+    },
+    {
+      "path": "Roles/knowledge-curator/ROLE.md",
+      "sha256": "b6d509eff7984b1ad02ce9b2a9893c299af045de0ebefa87accd0b45ba3d3c75"
+    },
+    {
+      "path": "Roles/physics-delivery-engineer/AGENTS.md",
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b"
+    },
+    {
+      "path": "Roles/physics-delivery-engineer/ROLE.md",
+      "sha256": "aa0bef3c11e6c31c447a4e16357d6871c067ead5d3962a522e2f527f5baef6b6"
+    },
+    {
+      "path": "Roles/physics-mathematics-philosophy-researcher/AGENTS.md",
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b"
+    },
+    {
+      "path": "Roles/physics-mathematics-philosophy-researcher/ROLE.md",
+      "sha256": "ddf64e2d94b7c6f9118a6113decfc78ec7c0f3ee3fb48bbaa44484294cbf7992"
+    },
+    {
+      "path": "Roles/physics-mathematics-researcher/AGENTS.md",
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b"
+    },
+    {
+      "path": "Roles/physics-mathematics-researcher/ROLE.md",
+      "sha256": "a775cda920e6cc6add1ee5c2da7b112d5b5dc34479dbcbd6e4fb1cd79c6820ba"
+    },
+    {
+      "path": "Roles/physics-philosophy-researcher/AGENTS.md",
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b"
+    },
+    {
+      "path": "Roles/physics-philosophy-researcher/ROLE.md",
+      "sha256": "a12a2893089a99c1310dec2d431ef80592e581d895daaa4209b74143d136a26c"
+    },
+    {
+      "path": "Roles/physics-researcher/AGENTS.md",
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b"
+    },
+    {
+      "path": "Roles/physics-researcher/ROLE.md",
+      "sha256": "b1e681b5c01bce573042a991def3007ea55e713135c6c270ca7223d719e0ec45"
+    },
+    {
+      "path": "Roles/project-sub-agent/AGENTS.md",
+      "sha256": "8805e75917354bc6b0c5a034f340bd95d10b446b4d71fb4cfad90b1589c404d1"
+    },
+    {
+      "path": "Roles/project-sub-agent/ROLE.md",
+      "sha256": "6ee3620b8d3f1eba006d11aca44f1f2f672263cf247711031d1c78806d066547"
+    },
+    {
+      "path": "Roles/task-manager/AGENTS.md",
+      "sha256": "e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027"
+    },
+    {
+      "path": "Roles/task-manager/ROLE.md",
+      "sha256": "b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d"
+    },
+    {
+      "path": "SOUL.md",
+      "sha256": "3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/before-README.md",
+      "sha256": "638458ca9d04afbb34e47826a85fd72787c245d13b79080bd135e193f03a27cf"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/before-SPECS.md",
+      "sha256": "3df3126ca39c7f48a076471fbfc88045e4501933ea18926256e1448ed751ed8d"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/before.json",
+      "sha256": "046369f523005f60582a4a067308e281fb8c7da2d6c4af1cd4618858e4669e38"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/checkpoints.json",
+      "sha256": "2f442b0c0b5424339a90534d9aef1d925ace14790d66b43ed2ab95f1691f1371"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/governance.diff",
+      "sha256": "3579cdc97acaaf81cb9be25733ed9671805fe6a6c7141b0babcbf2dd10aec2e8"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/result.json",
+      "sha256": "266c5d27308c061c676ffcf53bf3f7be45353afa4b0f6868ead9eb6207525d3d"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/role-catalog-before.json",
+      "sha256": "1fc8de2046e75f4f1354ad5512d5615be6a7e3a1ec081a505b165c70c15a38ac"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/role-proposals.json",
+      "sha256": "6f97ab633a61cb340662c2ba3c227bdc13289747da048dcfe87dbf5c7a3b1be4"
+    },
+    {
+      "path": "Verification/aether-initialization/governance/static-checks.json",
+      "sha256": "b1d35cc63d4f437bd237e50ad5cfb164b1d5331cbf7ef6463e9d850c0f15735e"
+    },
+    {
+      "path": "aether-flow-ontology/README.md",
+      "sha256": "7fb54d7ec7fd6df0e3e476cba6e9d5b593089509b1bb1b468b8e8dbe52b7dc91"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md",
+      "sha256": "c0718b1bdc072c0f5c50b11f57dc7a771893d69ac3bcb869ac654bd57d4b680c"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_consistency.pdf",
+      "sha256": "2daf96333a2f8ff0e39a8471ebfb6b86205c1e3956994ffdb0fba46ba88a9bbb"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_dynamics.pdf",
+      "sha256": "dfc00359d40cb7c7292fa788e7646f9142d8e3bc6b7e3ce6438c2b9dec26e839"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf",
+      "sha256": "68a06cd0fa48ddad7ccbaab988028c45a2201bdbd5736b76d400c8a74ca219a0"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_note.pdf",
+      "sha256": "ac6b4a1b2e9766d76801c5394992a01453aa69a4921e9f2865729c33a84fad35"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf",
+      "sha256": "b614d6490d0ae0b4287927287acd14e774254800857dbf845d43b4ca5bb38daf"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf",
+      "sha256": "836d3a9185351635cd21b103a725a17851c5c294a7eca593aebe61021f662657"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf",
+      "sha256": "ef11c410a7c45efb4974e6376bb94ef8f9af0873ddd3aa27842fb7826e9d3899"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_relativistic_recovery.pdf",
+      "sha256": "500f544af75a16d667cf9bd738fe27e342dee7ac6f63aa0a9a9a91da98c52622"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md",
+      "sha256": "5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex",
+      "sha256": "91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+      "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+      "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+      "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+      "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+      "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+      "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+      "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/README.md",
+      "sha256": "bb4e402d32481bde53b1492b3b2b9fcdf704b559fc0ee194ce28bb00be412d50"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+      "sha256": "12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/references.bib",
+      "sha256": "7ec27f2077e97eb1cf2648e3714dbe459db956443debbf6c2ad98f027aeb8962"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_ontology.pdf",
+      "sha256": "6bf610adc95ec4b245ec87a5de1bf109b7f593e27ee6914dc4f18c902427d6f5"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_ontology.tex",
+      "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+    },
+    {
+      "path": "memory.yaml",
+      "sha256": "e6133f0058f7f1a49e53d56d03a90de6e4962432c70b5e62cd0fda8955bae8fe"
+    },
+    {
+      "path": "ontology-advanced.yaml",
+      "sha256": "70f093ab2356187d924dde8f5cd90ce2274762ed783f90b0c5eb03b7df4afaa2"
+    },
+    {
+      "path": "ontology.yaml",
+      "sha256": "a1fc5bb5435d616249894a659da756d7ca4f045ce3ff4c299c8c287bfdfe4385"
+    }
+  ]
+}

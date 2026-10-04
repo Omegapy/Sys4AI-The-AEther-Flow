@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "setup_receipt": {
+    "path": "control_records/project-setup.json",
+    "sha256": "a7c3060a4fb4b4cb75ba37f6815324f30a42cb52a5221fcaa35e6b9cdbfb5a1d"
+  },
+  "setup_operation": "project-setup-977d2abe235e4296bb1b65076714ce81",
+  "exact_installed_initial_provider_refs": [
+    {
+      "path": ".agents/skills/memory/scripts/memory_evidence.py",
+      "sha256": "28f30641a83a640e669611a932293501293246936b27d5098645fe28a854ae3b"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_publish.py",
+      "sha256": "12df681916ef98e1163b3786fd2cc06692086aff01aead66eb5042434bde0096"
+    },
+    {
+      "path": ".agents/skills/agent-task/assets/INDEX.md.template",
+      "sha256": "b8e2c15a4b93115f021474e1eb7bd808c044deda81eedc7d5c58ba0d7050256b"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+      "sha256": "d4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "sha256": "90c077df7c725b9ed260aaddfcbdf7e5b65e36a7d8d2ba8fb2f02ad8a3f25556"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/native_observations.py",
+      "sha256": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31"
+    }
+  ],
+  "predecessor_comparison": {
+    "path": "Verification/aether-initialization/qualification-manager/owner-closure-review-provenance.json",
+    "sha256": "1914f458b17d859e63b2145fe3d74932c67c6a8a084568c8d52901d157e96416"
+  },
+  "scope": "Review only interfaces consumed by app Task status/list/show/continue and memory read/search. Keep providers, commands, budgets and canonical schema/authority bytes unchanged. Existing target Task and normal memory validator evidence supports current version1 owners.",
+  "closure_addition": "Current orchestration_state imports exact adjacent native_observations.py at load time. Review and include this exact setup-bound module in Task authored compatibility closure; no new native protocol activation is authorized.",
+  "verification": "Reuse passed source/PDF/client/schema tests. One affected app-owned Task status read through the current owner dispatcher is justified if needed to establish the changed closure; no broad provider suite, memory query or app/browser session.",
+  "handoff": "Refresh only authored compatibility input from inspected current bytes and exact source provenance. Preserve partial v1 and return v2; actual generated build still waits for consolidated dependency approval."
+}

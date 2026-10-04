@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task": "TASK-20261002-B64A749D",
+  "execution": "EXEC-AETHER-QUALIFICATION-20261002",
+  "generation": 1,
+  "assignment": "AETHER-DELIVERY",
+  "native_id": "/root/aether_manager_g2/qualification/delivery",
+  "baseline_sha256": "1385102a2c7bf86cf6b0da487d16154ebd4c9ef02b3c1e6ae7007695938b391d",
+  "round": 4,
+  "prior_result": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v3.json",
+    "sha256": "5f84404c442c6b28f71981b2d549d6b2d624fcce5808cc1d04d4a78a9bafdbb1"
+  },
+  "correction_input": {
+    "path": "Verification/aether-initialization/qualification-manager/recorder-correction-inputs-v4.json",
+    "sha256": "5ab5d828494dc1950aff4acdbb6c4a07031ddcc60bb7aefb2bab229692a9f33d"
+  },
+  "outcome": "Isolated recorder bootstrap now resolves only its exact version-pinned adjacent source_records helper. The one affected actual pdfTeX --version startup passed with no stderr and terminal wait4 reap.",
+  "changed_files": [
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "4f993cd0ab10da6d26558a0796165565012c489899d49e2d3ec57c8a3773afc9"
+    },
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "a10698287bb16b87bca7807661f6f61257a76da4652dcc966ebbdc2b9a36defb"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "8a83545fe8d8f19154a972ff41a7fd8d15e5cf10a8b25205197bc5025306f53b"
+    },
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "1606024401b254c70e0c423b3a06f107ea273fb836a891071a570f64170a5d34"
+    },
+    {
+      "path": "docs/physics-builds-and-recovery.md",
+      "sha256": "a41b174fdfe500d49c78534b63a8f097559b83828e9226b5724d0338098b61af"
+    },
+    {
+      "path": "tests/physics/test_changed_delivery_adapter.py",
+      "sha256": "e7856ffe776221d2a3a2540ac6b9cfa1404974ced68afb7aa5ca1ff142d47910"
+    }
+  ],
+  "changed_this_round": [
+    "tools/physics/run_confined.py",
+    "control_records/physics/tool-profile.json",
+    "docs/physics-builds-and-recovery.md"
+  ],
+  "actual_startup_check": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/recorder-startup-v4.json",
+    "sha256": "4a5880fc2da5d7a359558a1ef7df2d4bced4c2cfef9500af2760a6fb1ca83f69"
+  },
+  "current_qualification": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/recorder-qualification-v4.json",
+    "sha256": "935bb491324e4a8d8145aa82917b9719571ef5b1c1f9c95dbe7a1373443d6748"
+  },
+  "profile_snapshot": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/profile-at-handoff-v4.json",
+    "sha256": "1606024401b254c70e0c423b3a06f107ea273fb836a891071a570f64170a5d34"
+  },
+  "preserved_runner": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/run-confined-before-recorder-v4.py",
+    "sha256": "816f2439bfafe3e445760ecf659f33500956d9b5b1bbd5fb349f6575576da802"
+  },
+  "collaboration_checkpoints": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v4-start.json",
+      "sha256": "6f59f024881aee0276e3f91b1a6da612b66d2180329bb2f666924500a4ad2bbe"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v4-shared-interface.json",
+      "sha256": "4638e49c624a92318445285f53bfff83e2a655ecf0b2e9f2041a7043a18c5554"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v4-candidate.json",
+      "sha256": "070dbf3d8b4fde4fdf7c8ea32d631092e11862c9117c84b7ccb09fdeb2d7152b"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/checkpoint-v4-final-handoff.json",
+      "sha256": "608ec026ee1162ba3b69e93fff9ffc288a0253210e954e255f2594bfb3aee0bc"
+    }
+  ],
+  "inspection": "The exact added helper-admission block is the only runner-byte difference. All function and class ASTs match the preceding qualified runner. No runtime grants, selected tool/context, stop/reap code or Biber path changed. Old runtime checks remain bound to their original evidence.",
+  "verification_level": "Actual affected isolated startup observed; exact code comparison supports reuse of unchanged prior boundary and Biber evidence.",
+  "preservation": [
+    "Previous v1-v3 results, checks and failed corpus evidence retained.",
+    "source_records helper bytes and all accepted schemas unchanged.",
+    "No canonical TeX, bibliography, PDFs or family map edited."
+  ],
+  "remaining_gates": [
+    "Resume the first real corpus batch under current code/profile bindings.",
+    "Actual document compilation, all-page observation, admitted promotion and canonical publication remain separately assigned."
+  ],
+  "new_corpus_or_fixture_build": false,
+  "unchanged_runtime_probes_repeated": false,
+  "stop_condition_reached": true
+}

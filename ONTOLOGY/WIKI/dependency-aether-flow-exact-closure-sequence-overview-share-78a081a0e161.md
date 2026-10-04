@@ -1,0 +1,28 @@
+# Overview of the Æther-flow Framework dependency
+
+> Generated from canonical ontology. Edit the owning canonical record, then run build-wiki explicitly.
+
+[Wiki index](INDEX.md)
+
+Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:dependency-aether-flow-exact-closure-sequence-overview-shared-manuscript-preamble`
+
+Kind: relation. Lifecycle: **approved**. Fact classification: asserted.
+Module: project (project-local). Source freshness: current.
+
+The inventory explicitly records this shared build dependency for the standalone manuscript.
+
+Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/51](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/51`
+
+## Relationships
+
+- [Overview of the Æther-flow Framework](manuscript-aether-flow-exact-closure-sequence-overview-7f7ce18d0aab.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+
+## Sources
+
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex>) `lines:1-71` SHA256 `12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+
+## Backlinks
+

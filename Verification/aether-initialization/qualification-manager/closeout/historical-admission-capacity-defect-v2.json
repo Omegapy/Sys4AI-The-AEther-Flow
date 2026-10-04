@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-03T06:44:55.970916+00:00",
+  "level": "direct static control-path and exact retained metadata inspection; no failing execution run claimed",
+  "finding": "Current capacity policy rejects a legitimate historical delivery admission snapshot before downstream freshness can validate preserved output provenance.",
+  "paths": [
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "dcbcc467719ac69506892c0c53aa949e99f2015e1bea3e81d67763c280c3a616"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "sha256": "7a68b0ac0f6ab90deb3ca996a63818fe7561b1ab58ff613e8dddea46998b3457"
+    },
+    {
+      "path": ".agents/skills/agent-task/assets/task-capacity-exceptions.json",
+      "sha256": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+    }
+  ],
+  "call_chain": [
+    "source_records.retained_scope -> owner.validate_state_shape(historical, canonical Task folder, raw)",
+    "task_state.validate_state_shape line1093 -> task_json_text(canonical_state(state), folder)",
+    "task_json_text -> state_capacity; line521 rejects revision less than admitted_revision244"
+  ],
+  "accepted_record": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/accepted-record.json",
+    "sha256": "3bc93aacf08e21f8532a75ac44afe82ac18a7c42b1d30af68919db980e76bf90"
+  },
+  "retained_admission": {
+    "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/owner-admission-task.json",
+    "sha256": "7997dac7dcae92055f9cbdd06d68e58333b81da4ddb4528645eaaf519df926d2"
+  },
+  "actual_admission_revision": 155,
+  "actual_admission_bytes": 832557,
+  "policy_admitted_revision": 244,
+  "actual_task": {
+    "path": "Tasks/Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D/task.json",
+    "sha256": "025a692a9a723b7333f7f33206543cb3ef7f8faa9e2c5a9b8d9e1a429cf3866b"
+  },
+  "actual_task_revision": 254,
+  "preservation": "No source/PDF/page/review/journal/Task provider changes; no admission rewritten. Corpus current revalidation withheld.",
+  "owner_route": "Root directed same parent/original capacity owner repair distinguishing default <=1MB historical snapshot shape/encoding from strict selected live ancestry. One actual historical155 regression plus normal affected publisher/freshness check; no science reruns.",
+  "scope_limit": "This manager performs only evidence retention and native reconciliation before yielding; no provider repair.",
+  "prior_finding": {
+    "path": "Verification/aether-initialization/qualification-manager/closeout/historical-admission-capacity-defect.json",
+    "sha256": "e0774356547cb72add803ce3588670911d3eb834026b480ed21573ae2ed2bbb7"
+  },
+  "additional_live_caller": "source_records._task lines74-84 also passes the live canonical Task through validate_state_shape; the historical-compatible interface must not grant selected2MB capacity to mismatched or historical state.",
+  "required_separation": "Normal <=1MB historical shape and canonical-encoding validation must remain possible; live read_task_json/current writers and selected >1MB states retain exact reviewed244+ ancestry. No generic size override, historical2MB grant or proof rewriting."
+}

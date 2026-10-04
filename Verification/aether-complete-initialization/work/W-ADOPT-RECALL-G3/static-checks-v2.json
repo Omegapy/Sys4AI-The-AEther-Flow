@@ -1,0 +1,43 @@
+{
+  "observed_at": "2026-10-04T05:44:47.709590+00:00",
+  "prior_result": {
+    "path": "Verification/aether-complete-initialization/work/W-ADOPT-RECALL-G3/result.json",
+    "sha256": "541cf5614de6bc526feb26804c6ac4f149fdbf736b4cff21e32a5ff2ca5ead5c"
+  },
+  "prior_result_unchanged": true,
+  "preimage": {
+    "path": "Verification/aether-complete-initialization/work/W-ADOPT-RECALL-G3/runtime-guide-before-v2.md",
+    "sha256": "2949ccc5d714febdb0baf9a0f8d72ba4e2981b360deec2c3bfaee0cadd4ca5e6"
+  },
+  "exact_only_sentence_added": true,
+  "original_applicability_correction_preserved": true,
+  "current_source": {
+    "path": "docs/sys4ai-runtime.md",
+    "sha256": "7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28"
+  },
+  "source_evidence": [
+    {
+      "path": ".agents/skills/memory/scripts/memory.py",
+      "sha256": "06b26f0c7c48e0d73a9c7b1d1c7520bb72db832166cd9116508a2fe06b1d3d2f"
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_core.py",
+      "sha256": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/manager/g3/recall-history-health-clarification.json",
+      "sha256": "674b4a6ead5bd7d6d2bbeeb62dbaf4614ce11123d408e13872c0ae061ab28f35"
+    }
+  ],
+  "source_inspection": "memory.py validate loads records with historical=True and retains all record diagnostics; memory_core.health retains all records for inspection but gates active record diagnostics plus explicitly selected products/backend.",
+  "no_new_tests_or_runtime_commands": true,
+  "unchanged_13_criterion_adoption": {
+    "path": "Verification/aether-complete-initialization/work/W-ADOPT-RECALL-G3/adoption-inspection.json",
+    "sha256": "4b94120ce99a99b5e3c50553c0a26e51f7e7ec722096279aba989ac2f4556c65"
+  },
+  "prior_static_checks": {
+    "path": "Verification/aether-complete-initialization/work/W-ADOPT-RECALL-G3/static-checks.json",
+    "sha256": "39cd0d28f2d6d22b31ef7f9639bd64f88203813cdbcc62cde6211e52ac42ac5a"
+  },
+  "boundary": "Source comparison only for this documentation clarification. Prior verification remains at original attribution/context; no blanket archive validation pass or current runtime pass is claimed."
+}

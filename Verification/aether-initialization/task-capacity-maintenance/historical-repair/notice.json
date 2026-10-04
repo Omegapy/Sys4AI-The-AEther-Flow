@@ -1,0 +1,37 @@
+{
+  "operation_id": "capacity-historical-staged-v3",
+  "thread_id": "capacity-maintenance",
+  "reply_to": "AETHER-CAPACITY.capacity-adopted-v2",
+  "supersedes": null,
+  "subtask": "CAPACITY-MAINTENANCE",
+  "type": "change-notice",
+  "title": "Historical shape compatibility repair staged",
+  "body": "The actual retained revision155 failure was reproduced. A narrow validator correction restores historical shape/encoding within the original 1 MB bound. Two affected tests passed; strict live reader/writer/intent and larger-state policy checks remain. Live files and child255 are unchanged.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-MANAGER-G2"
+  ],
+  "requested_response": "Review the exact five-file staged closure; stop this phase before live adoption. After admitted adoption, use only affected package, retained freshness and isolated reader evidence.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/task-capacity-maintenance/historical-repair/staged-files.json",
+      "sha256": "4543f8101a9922dbea50ac04eadfff723601527b5bcbbec406ff456b43f4720d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/task-capacity-maintenance/historical-repair/checks.json",
+      "sha256": "8d91ae0129cce69a3d6e50afb71691fa08806a59be5aa38c6193e7cfd52eda68"
+    },
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/task-capacity-maintenance/historical-repair/closure.json",
+      "sha256": "8ed433f66a1936ac897ea02339599507c79f56fb74cdb2aa6eb2b8010060a3e4"
+    }
+  ],
+  "limitations": [
+    "No freshness, package or live adoption performed in this phase."
+  ],
+  "material": true
+}

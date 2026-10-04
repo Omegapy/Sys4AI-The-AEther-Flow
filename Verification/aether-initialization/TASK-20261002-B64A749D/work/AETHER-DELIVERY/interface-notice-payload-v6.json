@@ -1,0 +1,37 @@
+{
+  "operation_id": "delivery-interface-v6",
+  "thread_id": "delivery-interface",
+  "reply_to": null,
+  "supersedes": "AETHER-DELIVERY.delivery-interface-v5",
+  "subtask": "DELIVERY-ADAPTER",
+  "type": "change-notice",
+  "title": "Approved font families and map admitted",
+  "body": "The approved tex-gyre and txfonts installation now has six exact host-provided metric pins plus the selected pdfTeX map in the production profile. Current Session admission passed. Existing implementation and actual recorder/Biber/shared-boundary proofs remain unchanged. Only the necessary map lookup was run; host metric lookups were reused. The original corpus worker can resume its real batch under the new profile hash.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-QUALIFICATION-MANAGER"
+  ],
+  "requested_response": "Inspect the exact result and current adapter versions. Accept this bounded handoff or return a concrete defect; stop exchange at acceptance.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "control_records/physics/tool-profile.json",
+      "sha256": "1853d16667a99819bdf24ffe1c74e3c9f3820600e828d5cec6a7480b49a757b1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/result-v6.json",
+      "sha256": "a68947a92d7ad896b7fbe2cf28c13f3b03b1af451c4d4c3318a954ef54ee1d5c"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-DELIVERY/font-family-admission-v6.json",
+      "sha256": "28eab27d62a538a086603f8b55f26f767c09c58c3d0138e7e5513a3ee8f7b0b0"
+    }
+  ],
+  "limitations": [
+    "The first actual corpus build still owns complete dependency closure and delivery evidence."
+  ],
+  "material": false
+}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+import {resolveObjectURL} from 'node:buffer';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+registerHooks({resolve(specifier,context,next){return next(specifier.startsWith('.')&&!path.extname(specifier)?specifier+'.ts':specifier,context);}});
+const root=process.cwd(),{ProjectClient}=await import(pathToFileURL(path.join(root,'.agents/skills/ontology/explorer/src/project-api.ts')));
+const raw=readFileSync(path.join(root,'aether-flow-ontology/aether_flow_ontology.pdf')),digest=createHash('sha256').update(raw).digest('hex');
+const session={schema_version:1,status:'connected',csrf:Buffer.alloc(32,1).toString('base64url'),session_scope:'a'.repeat(32),service_instance:'b'.repeat(32),code_epoch:'c'.repeat(64),build_id:'d'.repeat(64),schema_sha256:'e'.repeat(64)};
+globalThis.fetch=async()=>new Response(JSON.stringify(session));
+const client=new ProjectClient(session.build_id,session.schema_sha256,()=>{});
+assert.equal(await client.connect({bootstrap:session.csrf,desired:'',invalid:false}),true);
+let offset=0;
+globalThis.fetch=async()=>{
+  const start=offset;offset=Math.min(offset+16384,raw.length);
+  return new Response(JSON.stringify({schema_version:1,operation:'source',status:'ready',project_id:'sample-project',observed_at:'2026-10-02T00:00:00Z',issues:[],path:'selected.pdf',sha256:digest,metadata:{mime:'application/pdf',bytes:raw.length,offset:start,data_base64:raw.subarray(start,offset).toString('base64'),next_source_id:offset<raw.length?'a'.repeat(40):null}}));
+};
+const url=await client.pdf('a'.repeat(40));assert.ok(url);
+assert.deepEqual(Buffer.from(await resolveObjectURL(url).arrayBuffer()),raw);
+client.invalidate();assert.equal(resolveObjectURL(url),undefined);
+console.log(JSON.stringify({status:'passed',checks:['client assembles exact existing PDF bytes and verifies SHA-256','view/session invalidation revokes retained PDF object URL'],pdf_sha256:digest,bytes:raw.length}));

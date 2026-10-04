@@ -1,0 +1,698 @@
+--- previous-reviewed-root/.agents/skills/agent-task/scripts/task_state.py
++++ installed-template/.agents/skills/agent-task/scripts/task_state.py
+@@ -49,20 +49,16 @@
+     "blocked",
+     "completed",
+     "cancelled",
+-    "close-old-task",
+ )
+ NONTERMINAL = {"open", "paused", "awaiting_user", "blocked"}
+-TERMINAL = {"completed", "cancelled", "close-old-task"}
+-OLD_TASK_INACTIVITY = dt.timedelta(days=30)
+-OLD_TASK_CONCLUSION = "Task closed after 30 days of inactivity. Completion was not verified."
++TERMINAL = {"completed", "cancelled"}
+ ALLOWED_TRANSITIONS = {
+-    "open": {"paused", "awaiting_user", "blocked", "completed", "cancelled", "close-old-task"},
+-    "paused": {"open", "awaiting_user", "blocked", "completed", "cancelled", "close-old-task"},
+-    "awaiting_user": {"open", "paused", "blocked", "completed", "cancelled", "close-old-task"},
+-    "blocked": {"open", "paused", "awaiting_user", "completed", "cancelled", "close-old-task"},
++    "open": {"paused", "awaiting_user", "blocked", "completed", "cancelled"},
++    "paused": {"open", "awaiting_user", "blocked", "completed", "cancelled"},
++    "awaiting_user": {"open", "paused", "blocked", "completed", "cancelled"},
++    "blocked": {"open", "paused", "awaiting_user", "completed", "cancelled"},
+     "completed": {"open"},
+     "cancelled": set(),
+-    "close-old-task": set(),
+ }
+ 
+ STATE_FIELDS = (
+@@ -124,8 +120,7 @@
+ )
+ 
+ MAX_PAYLOAD_BYTES = 1_000_000
+-MAX_PRETTY_JSON_BYTES = 1_000_000
+-MAX_JSON_BYTES = 2_000_000
++MAX_JSON_BYTES = 1_000_000
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+ MAX_DESCRIPTION = 20_000
+@@ -162,8 +157,8 @@
+ def orchestration_call(fn, *args, **kwargs):
+     try:
+         return fn(*args, **kwargs)
+-    except orch.OrchestrationError as exc:
+-        raise TaskError(EXIT_INVALID, exc.code, str(exc)) from exc
++    except (orch.OrchestrationError, orch.native.NativeError) as exc:
++        raise TaskError(EXIT_INVALID, getattr(exc, "code", "ORCH_NATIVE_PROTOCOL"), str(exc)) from exc
+ 
+ 
+ def state_fields(state):
+@@ -486,7 +481,7 @@
+ def task_json_text(state: dict[str, Any]) -> str:
+     """Preserve small-state bytes; encode larger complete states within the cap."""
+     content = json_text(state)
+-    if len(content.encode("utf-8")) <= MAX_PRETTY_JSON_BYTES:
++    if len(content.encode("utf-8")) <= MAX_JSON_BYTES:
+         return content
+     content = json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+     if len(content.encode("utf-8")) > MAX_JSON_BYTES:
+@@ -686,8 +681,6 @@
+     blockers_and_questions = "\n\n".join(blocker_parts) or "None"
+     if state_after["status"] == "completed":
+         next_step = "Task completed. No next step required."
+-    elif state_after["status"] == "close-old-task":
+-        next_step = OLD_TASK_CONCLUSION
+     else:
+         next_step = markdown_block(state_after["next_step"]) if state_after["next_step"] is not None else "None"
+     rendered = render_template(
+@@ -836,10 +829,6 @@
+         if key not in table:
+             errors.append(finding("RESPONSE_TABLE", f"Task Response table is missing {key}.", path=str(path)))
+     table["Timestamp"] = title_timestamp
+-    if table.get("Status after") == "close-old-task":
+-        next_step = re.search(r"^## Next step\n\n(.*?)(?=\n## |\Z)", text, re.MULTILINE | re.DOTALL)
+-        if not next_step or next_step.group(1).strip() != OLD_TASK_CONCLUSION:
+-            errors.append(finding("CLOSURE_CONCLUSION", "Age closure must explicitly state that completion was not verified.", path=str(path)))
+     return table, errors
+ 
+ 
+@@ -934,10 +923,10 @@
+     valid_count = isinstance(count, int) and not isinstance(count, bool) and count >= 0
+     if state["next_step"] is not None and (not isinstance(state["next_step"], str) or not state["next_step"].strip()):
+         errors.append(finding("NEXT_STEP", "next_step must be null or a nonblank string.", task_id=task_id))
+-    if state["status"] in {"completed", "close-old-task"} and state["next_step"] is not None:
+-        errors.append(finding("COMPLETION_NEXT_STEP", "A completed or age-closed task must have next_step null.", task_id=task_id))
+-    if state["status"] not in {"completed", "close-old-task"} and state["next_step"] is None:
+-        errors.append(finding("NEXT_STEP_REQUIRED", "A task without completion or age closure must name a next action or decision.", task_id=task_id))
++    if state["status"] == "completed" and state["next_step"] is not None:
++        errors.append(finding("COMPLETION_NEXT_STEP", "A completed task must have next_step null.", task_id=task_id))
++    if state["status"] != "completed" and state["next_step"] is None:
++        errors.append(finding("NEXT_STEP_REQUIRED", "A non-completed task must name a next action or decision.", task_id=task_id))
+     if valid_count and count == 0 and state["status"] != "open":
+         errors.append(finding("INITIAL_STATUS", "A task with no responses must remain in its initial open status.", task_id=task_id))
+ 
+@@ -1083,7 +1072,6 @@
+                     errors.append(finding("LATEST_SUPERSEDES_MISMATCH", "Latest response supersession disagrees with task.json.", task_id=state.get("task_id")))
+ 
+     previous_status = "open"
+-    previous_timestamp = state.get("created_at")
+     for sequence in sorted(metadata):
+         item = metadata[sequence]
+         before = item.get("Status before")
+@@ -1092,13 +1080,6 @@
+             errors.append(finding("RESPONSE_STATUS_CHAIN", "Task Response status chain is discontinuous.", task_id=state.get("task_id"), sequence=sequence))
+         if before in STATUSES and after in STATUSES and before != after and after not in ALLOWED_TRANSITIONS[before]:
+             errors.append(finding("RESPONSE_TRANSITION", "Task Response records a prohibited lifecycle transition.", task_id=state.get("task_id"), sequence=sequence))
+-        if after == "close-old-task" and before != "close-old-task":
+-            try:
+-                elapsed = parse_timestamp(item.get("Timestamp"), "closure timestamp") - parse_timestamp(previous_timestamp, "prior updated_at")
+-                if before not in NONTERMINAL or elapsed < OLD_TASK_INACTIVITY:
+-                    errors.append(finding("CLOSURE_AGE", "Age closure history does not prove 30 days of inactivity.", task_id=state.get("task_id"), sequence=sequence))
+-            except ValueError as exc:
+-                errors.append(finding("CLOSURE_AGE", str(exc), task_id=state.get("task_id"), sequence=sequence))
+         supersedes = item.get("Supersedes")
+         if supersedes and supersedes != "None":
+             match_id = RESPONSE_ID_RE.fullmatch(supersedes)
+@@ -1106,7 +1087,6 @@
+                 errors.append(finding("SUPERSEDES_TARGET", "Task Response supersedes a missing prior response.", task_id=state.get("task_id"), sequence=sequence))
+         if after in STATUSES:
+             previous_status = after
+-        previous_timestamp = item.get("Timestamp")
+     return errors, warnings, metadata
+ 
+ 
+@@ -1499,6 +1479,76 @@
+     return result
+ 
+ 
++# Read-only optional Curator bridge. Only the exact reviewed adapter buffers may
++# execute; customized project Python is reported unavailable and never imported.
++CURATOR_AWARENESS_PINS = {'curator_policy': '6abbb157522ae151e60b3fc82704b6d9eb968c212cca27879dcd093985db568b', 'curator_classification': '00fbfcd59e69e510781e35da03c5207ae8b929956c3b40b7643405a3a0d5c858', 'curator_confinement': '56ccebc71ff1308a808701823317e49465ba1c4f2772d1f486e1a80093b50b42', 'curator_events': '15a74065e77baac8aa67f6f2c5c422d603756eec48a3815adebfd91f59ffa3e2', 'curator_queue': '731914209668fd45a7fa068da97a10eaac039793e7991ec016fd1feecd672aaf', 'curator_workspace': '12beabf09bebb1385eaba4a84034f3c4e1e7f52e147e3d74cb2f0dafd9437362', 'curator_awareness': '7e44001a0f549fb364cf19204d8150a2407a4d193ab3af73eb80fd2fc8eb1178'}
++
++
++def curator_awareness(project_root, affected_paths, *, required=False):
++    import builtins
++    import stat
++    import types
++    clear = {"state": "clear", "notices": [], "model_calls": 0, "task_writes": 0, "new_work": False}
++    config = project_root / "curator.yaml"
++    if not config.exists() and not config.is_symlink():
++        return {**clear, **({"state": "blocked", "infrastructure": "missing"} if required else {})}
++    def read_exact(path, limit):
++        if any(p.is_symlink() for p in (path, *path.parents)):
++            raise ValueError("linked Curator source")
++        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++        with os.fdopen(fd, "rb") as stream:
++            before = os.fstat(stream.fileno())
++            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
++                raise ValueError("unbounded Curator source")
++            raw = stream.read(limit + 1)
++            after = os.fstat(stream.fileno()); current = path.stat(follow_symlinks=False)
++            identity = lambda v: (v.st_dev, v.st_ino, v.st_size, v.st_mtime_ns, v.st_ctime_ns)
++            if len(raw) > limit or identity(before) != identity(after) or identity(after) != identity(current):
++                raise ValueError("changed Curator source")
++            return raw
++    try:
++        script_root = project_root / ".agents/skills/curate/scripts"
++        buffers = {}
++        for name, expected in CURATOR_AWARENESS_PINS.items():
++            raw = read_exact(script_root / (name + ".py"), 250000)
++            if hashlib.sha256(raw).hexdigest() != expected:
++                raise ValueError("unreviewed Curator adapter")
++            buffers[name] = raw
++        modules = {}
++        def controlled_import(name, globals=None, locals=None, fromlist=(), level=0):
++            if name.startswith("curator_"):
++                if level or name not in modules:
++                    raise ImportError("unsupported Curator adapter dependency")
++                return modules[name]
++            return builtins.__import__(name, globals, locals, fromlist, level)
++        for name, raw in buffers.items():
++            module = types.ModuleType(name); module.__file__ = str(script_root / (name + ".py"))
++            module.__dict__["__builtins__"] = {**vars(builtins), "__import__": controlled_import}
++            exec(compile(raw, module.__file__, "exec"), module.__dict__)
++            modules[name] = module
++        policy = modules["curator_policy"].validate_policy(modules["curator_policy"].decode(read_exact(config, 250000)))
++        conflicts = []
++        catalog = scan_catalog(project_root / "Tasks")
++        require_valid_catalog(catalog)
++        for state in catalog["states"].values():
++            orchestration = state.get("orchestration")
++            if not orchestration: continue
++            assignments = [a for a in orchestration["assignments"].values() if a["state"] not in ("completed", "cancelled", "revoked")]
++            for assignment in assignments:
++                paths = assignment.get("fit", {}).get("writes", [])
++                if modules["curator_workspace"].overlaps(paths, affected_paths):
++                    conflicts.append({"paths": paths, "task_id": state["task_id"], "assignment_id": assignment["assignment_id"],
++                                      "owner": assignment["native_id"], "state": assignment["state"]})
++            if orchestration.get("writer") and not assignments and orchestration["stage"] not in ("completed", "cancelled"):
++                conflicts.append({"paths": list(affected_paths), "task_id": state["task_id"], "state": "uncertain"})
++        result = modules["curator_awareness"].inspect(project_root, policy, affected_paths=list(affected_paths), owner_conflicts=conflicts)
++        if required and not all(policy["project"].values()):
++            result.update(state="blocked", infrastructure="unselected")
++        return result
++    except (OSError, ValueError, ImportError, TaskError) as error:
++        return {**clear, "state": "blocked" if required else "clear", "infrastructure": "unavailable", "code": getattr(error, "code", "curator_adapter_unavailable")}
++
++
+ def command_show(project_root: Path, tasks_root: Path, selector: str, *, continuation: bool = False) -> dict[str, Any]:
+     command = "continue" if continuation else "show"
+     result = base_result(command, project_root, tasks_root)
+@@ -1541,8 +1591,11 @@
+         "integrity_warnings": catalog["warnings"],
+     }
+     if state["status"] in TERMINAL:
+-        result["status"] = "terminal_history"
+-        result["next_action"] = "For renewed work, use intake to create a related successor automatically. This inspection does not reopen or change the terminal task."
++        result["status"] = "decision_required"
++        if state["status"] == "completed":
++            result["decision"] = "Choose status-only inspection, explicit reopen of the same objective, or a related new task."
++        else:
++            result["decision"] = "Cancelled tasks cannot reopen; choose status-only inspection or a related new task."
+     return result
+ 
+ 
+@@ -1550,11 +1603,17 @@
+     require_object_keys(
+         payload,
+         required={"name", "description", "definition_of_done"},
+-        optional={"parent_task_id", "current_summary", "next_step", "blockers", "open_questions", "thread_refs", "orchestration_enabled"},
++        optional={"parent_task_id", "current_summary", "next_step", "blockers", "open_questions", "thread_refs", "orchestration_enabled", "orchestration_version", "controller_origin", "native_protocol"},
+         label="new payload",
+     )
+     if "orchestration_enabled" in payload and type(payload["orchestration_enabled"]) is not bool:
+         raise TaskError(EXIT_INVALID, "ORCH_ENABLE", "orchestration_enabled must be boolean.")
++    selected_version = payload.get("orchestration_version", 1)
++    if type(selected_version) is not int or selected_version not in (1, 2):
++        raise TaskError(EXIT_INVALID, "ORCH_VERSION", "Unsupported orchestration version.")
++    if selected_version == 2 and payload.get("orchestration_enabled") is not True:
++        raise TaskError(EXIT_INVALID, "ORCH_ENABLE", "Version 2 must be explicitly enabled on a new Task.")
++    orchestration_call(orch.empty, selected_version, payload.get("controller_origin"), payload.get("native_protocol"))
+     name = require_text(payload["name"], "name", max_length=MAX_NAME)
+     description = require_text(payload["description"], "description", max_length=MAX_DESCRIPTION)
+     assert isinstance(name, str) and isinstance(description, str)
+@@ -1564,11 +1623,14 @@
+         "definition_of_done": require_string_list(payload["definition_of_done"], "definition_of_done", nonempty=True),
+         "parent_task_id": payload.get("parent_task_id"),
+         "current_summary": require_text(payload.get("current_summary", "Task created; work has not started."), "current_summary"),
+-        "next_step": require_text(payload.get("next_step", "Begin the approved task work."), "next_step"),
++        "next_step": require_text(payload.get("next_step", "Begin the approved task work."), "next_step", nullable=True),
+         "blockers": require_string_list(payload.get("blockers", []), "blockers"),
+         "open_questions": require_string_list(payload.get("open_questions", []), "open_questions"),
+         "thread_refs": [],
+         "orchestration_enabled": payload.get("orchestration_enabled", False),
++        "orchestration_version": selected_version,
++        "controller_origin": payload.get("controller_origin"),
++        "native_protocol": payload.get("native_protocol"),
+     }
+     if result["parent_task_id"] is not None:
+         result["parent_task_id"] = require_text(result["parent_task_id"], "parent_task_id", max_length=MAX_NAME)
+@@ -1576,8 +1638,6 @@
+     if not isinstance(refs, list):
+         raise TaskError(EXIT_INVALID, "FIELD_TYPE", "thread_refs must be an array.")
+     result["thread_refs"] = [validate_thread_ref(ref, f"thread_refs[{index}]") for index, ref in enumerate(refs)]
+-    if len({ref["thread_id"] for ref in result["thread_refs"]}) != len(result["thread_refs"]):
+-        raise TaskError(EXIT_INVALID, "THREAD_REF_DUPLICATE", "thread_refs contains a duplicate thread_id.")
+     reject_secrets(result)
+     return result
+ 
+@@ -1682,23 +1742,14 @@
+     atomic_write_text(tasks_root / "INDEX.md", render_index_markdown(states, now_local()))
+ 
+ 
+-def command_new(
+-    project_root: Path,
+-    tasks_root: Path,
+-    payload: dict[str, Any],
+-    *,
+-    _catalog_locked: bool = False,
+-) -> dict[str, Any]:
++def command_new(project_root: Path, tasks_root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+     validated = validate_new_payload(payload)
+-    initial_catalog = scan_catalog(tasks_root, ignore_catalog_lock=_catalog_locked)
++    initial_catalog = scan_catalog(tasks_root)
+     require_valid_catalog(initial_catalog)
+     operation_id = new_operation_id()
+     result = base_result("new", project_root, tasks_root)
+-    catalog_lock = contextlib.nullcontext() if _catalog_locked else acquire_lock(
+-        tasks_root, "catalog", operation_id=operation_id, command="new", task_id=None
+-    )
+-    with catalog_lock:
+-        catalog = scan_catalog(tasks_root, ignore_catalog_lock=True)
++    with acquire_lock(tasks_root, "catalog", operation_id=operation_id, command="new", task_id=None):
++        catalog = scan_catalog(tasks_root, ignore_catalog_lock=True, check_transactions=False)
+         require_valid_catalog(catalog)
+         parent_id = validated["parent_task_id"]
+         if parent_id is not None:
+@@ -1728,7 +1779,7 @@
+                 "blockers": validated["blockers"],
+                 "open_questions": validated["open_questions"],
+                 "thread_refs": validated["thread_refs"],
+-                **({"orchestration": orch.empty()} if validated["orchestration_enabled"] else {}),
++                **({"orchestration": orch.empty(validated["orchestration_version"], validated["controller_origin"], validated["native_protocol"])} if validated["orchestration_enabled"] else {}),
+             }
+         )
+         _, tmp_root = ensure_runtime_directories(tasks_root)
+@@ -1815,7 +1866,7 @@
+         "updates",
+         "completion_evidence",
+         "user_authorized",
+-        "actor", "execution_id", "generation", "legacy_sha256", "reconciliation", "policy_receipt",
++        "actor", "execution_id", "generation", "legacy_sha256", "reconciliation",
+     }
+     require_object_keys(payload, required=required, optional=optional, label=f"{command} payload")
+     if state["schema_version"] == 1 and any(key in payload for key in ("actor", "execution_id", "generation", "reconciliation")):
+@@ -1840,7 +1891,7 @@
+         "updates": None,
+         "completion_evidence": None,
+         "user_authorized": payload.get("user_authorized", False),
+-        **{key: payload[key] for key in ("actor", "execution_id", "generation", "legacy_sha256", "reconciliation", "policy_receipt") if key in payload},
++        **{key: payload[key] for key in ("actor", "execution_id", "generation", "legacy_sha256", "reconciliation") if key in payload},
+     }
+     if "status_reason" in payload:
+         result["status_reason"] = require_text(payload["status_reason"], "status_reason")
+@@ -1905,12 +1956,10 @@
+ 
+ 
+ def choose_status(command: str, payload: dict[str, Any], state: dict[str, Any]) -> str:
+-    forced = {"pause": "paused", "complete": "completed", "cancel": "cancelled", "reopen": "open", "close-old-task": "close-old-task"}
++    forced = {"pause": "paused", "complete": "completed", "cancel": "cancelled", "reopen": "open"}
+     if state["status"] in TERMINAL and command != "reopen":
+         if state["status"] == "completed":
+             raise TaskError(EXIT_LIFECYCLE, "EXPLICIT_REOPEN_REQUIRED", "A completed task requires explicit reopen before further mutation.")
+-        if state["status"] == "close-old-task":
+-            raise TaskError(EXIT_LIFECYCLE, "AGE_CLOSED_TERMINAL", "An age-closed task cannot be mutated or reopened; intake creates related work.")
+         raise TaskError(EXIT_LIFECYCLE, "CANCELLED_TERMINAL", "A cancelled task cannot be mutated or reopened.")
+     target = forced.get(command, payload.get("status_after") or state["status"])
+     if target not in STATUSES:
+@@ -1942,33 +1991,6 @@
+             raise TaskError(EXIT_INVALID, "COMPLETION_NEXT_STEP", "Completing a task requires next_step null.")
+     elif command == "complete":
+         raise TaskError(EXIT_LIFECYCLE, "COMPLETION_TARGET", "complete must transition to completed.")
+-    if target == "close-old-task":
+-        if payload.get("next_step") is not None:
+-            raise TaskError(EXIT_INVALID, "CLOSURE_NEXT_STEP", "Age closure requires next_step null.")
+-        if payload.get("completion_evidence") is not None:
+-            raise TaskError(EXIT_INVALID, "CLOSURE_NOT_COMPLETION", "Age closure cannot claim completion evidence.")
+-
+-
+-def eligible_for_age_closure(state: dict[str, Any], timestamp: str) -> bool:
+-    return state["status"] in NONTERMINAL and (
+-        parse_timestamp(timestamp, "closure timestamp") - parse_timestamp(state["updated_at"], "updated_at")
+-        >= OLD_TASK_INACTIVITY
+-    )
+-
+-
+-def validate_age_closure(state: dict[str, Any], timestamp: str) -> str:
+-    if not eligible_for_age_closure(state, timestamp):
+-        raise TaskError(
+-            EXIT_LIFECYCLE,
+-            "TASK_NOT_OLD",
+-            "Age closure requires an unfinished task with at least 30 elapsed days since updated_at.",
+-            details={"task_id": state["task_id"], "updated_at": state["updated_at"], "checked_at": timestamp},
+-        )
+-    elapsed = parse_timestamp(timestamp, "closure timestamp") - parse_timestamp(state["updated_at"], "updated_at")
+-    return (
+-        f"Age closure checked against updated_at={state['updated_at']} at {timestamp}; "
+-        f"{elapsed.total_seconds():.0f} elapsed seconds meets the 2592000-second inactivity threshold."
+-    )
+ 
+ 
+ def apply_state_updates(state: dict[str, Any], payload: dict[str, Any], target: str, timestamp: str) -> dict[str, Any]:
+@@ -2006,10 +2028,8 @@
+     selector: str,
+     expected_revision: int,
+     raw_payload: dict[str, Any],
+-    *,
+-    _catalog_locked: bool = False,
+ ) -> dict[str, Any]:
+-    initial_catalog = scan_catalog(tasks_root, ignore_catalog_lock=_catalog_locked)
++    initial_catalog = scan_catalog(tasks_root)
+     require_valid_catalog(initial_catalog)
+     initial_state, _ = resolve_task(selector, initial_catalog)
+     event = None
+@@ -2030,12 +2050,9 @@
+     staged_response: Path | None = None
+     core_committed = False
+     try:
+-        catalog_lock = contextlib.nullcontext() if _catalog_locked else acquire_lock(
+-            tasks_root, "catalog", operation_id=operation_id, command=command, task_id=initial_state["task_id"]
+-        )
+-        with catalog_lock:
++        with acquire_lock(tasks_root, "catalog", operation_id=operation_id, command=command, task_id=initial_state["task_id"]):
+             with acquire_lock(tasks_root, initial_state["task_id"], operation_id=operation_id, command=command, task_id=initial_state["task_id"]):
+-                catalog = scan_catalog(tasks_root, ignore_catalog_lock=True)
++                catalog = scan_catalog(tasks_root, ignore_catalog_lock=True, check_transactions=False)
+                 require_valid_catalog(catalog)
+                 state, folder = resolve_task(initial_state["task_id"], catalog)
+                 if state["revision"] != expected_revision:
+@@ -2061,14 +2078,8 @@
+                     target = choose_status(command, payload, state)
+                     validate_transition_authority(command, payload, state, target)
+                     if command != "orchestrate":
+-                        if target == "close-old-task" and state["schema_version"] == 2:
+-                            reopened_orchestration = validate_root_age_writer(state, payload)
+-                        else:
+-                            reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
++                        reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
+                 timestamp = now_local()
+-                if target == "close-old-task":
+-                    age_evidence = validate_age_closure(state, timestamp)
+-                    payload["verification_evidence"] = [*payload["verification_evidence"], age_evidence]
+                 updated = apply_state_updates(state, payload, target, timestamp)
+                 if reopened_orchestration is not None:
+                     updated["orchestration"] = reopened_orchestration
+@@ -2187,7 +2198,6 @@
+             "diagnostic": exc.message,
+             "task_id": initial_state["task_id"],
+             "canonical_core_committed": core_committed,
+-            "response_published": bool(response_path and response_path.is_file()),
+         }
+         if response_id:
+             details["response_id"] = response_id
+@@ -2209,210 +2219,12 @@
+         if response_path:
+             details["response_path"] = str(response_path)
+         details["canonical_core_committed"] = core_committed
+-        details["response_published"] = bool(response_path and response_path.is_file())
+         raise TaskError(
+             EXIT_TRANSACTION,
+             "TRANSACTION_INCOMPLETE",
+             "Task response transaction did not complete; explicit validation and reconciliation are required.",
+             details=details,
+             recovery_required=True,
+-        ) from exc
+-
+-
+-def intent_profile(value: dict[str, Any]) -> tuple[str, str, tuple[str, ...]]:
+-    """Exact normalized fallback only; semantic selection belongs to the Director."""
+-    def normalize(text: str) -> str:
+-        return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+-
+-    return (
+-        normalize(value["name"]),
+-        normalize(value["description"]),
+-        tuple(sorted(normalize(criterion) for criterion in value["definition_of_done"])),
+-    )
+-
+-
+-def select_intake_match(
+-    payload: dict[str, Any],
+-    catalog: dict[str, Any],
+-    selector: str | None,
+-    timestamp: str,
+-) -> dict[str, Any] | None:
+-    for old in catalog["states"].values():
+-        if eligible_for_age_closure(old, timestamp):
+-            orchestration_call(orch.age_guard, old)
+-    parent_id = payload["parent_task_id"]
+-    if parent_id is not None:
+-        parent, _ = resolve_task(parent_id, catalog)
+-        payload["parent_task_id"] = parent_id = parent["task_id"]
+-    if selector is not None:
+-        selected, _ = resolve_task(selector, catalog)
+-    else:
+-        profile = intent_profile(payload)
+-        matches = [state for state in catalog["states"].values() if intent_profile(state) == profile]
+-        active = [state for state in matches if state["status"] in NONTERMINAL and not eligible_for_age_closure(state, timestamp)]
+-        if len(active) > 1:
+-            raise TaskError(EXIT_AMBIGUOUS, "AMBIGUOUS_INTAKE", "More than one unfinished task matches the work objective; supply one exact --match-task selector.", details={"candidates": sorted(state["task_id"] for state in active)})
+-        if active:
+-            selected = active[0]
+-        elif parent_id is not None:
+-            # An explicit parent supplies lineage for a new objective without
+-            # allowing a similarly named historical task to replace that choice.
+-            return None
+-        else:
+-            ancestors: set[str] = set()
+-            for state in matches:
+-                ancestor = state["parent_task_id"]
+-                while ancestor is not None:
+-                    ancestors.add(ancestor)
+-                    ancestor = catalog["states"][ancestor]["parent_task_id"]
+-            latest_lineage = [state for state in matches if state["task_id"] not in ancestors]
+-            # Independent terminal histories cannot supply a unique parent,
+-            # but they must not prevent automatic creation of renewed work.
+-            selected = latest_lineage[0] if len(latest_lineage) == 1 else None
+-    if selected is not None and parent_id is not None:
+-        expected_parent = selected["parent_task_id"]
+-        if selected["status"] in TERMINAL or eligible_for_age_closure(selected, timestamp):
+-            expected_parent = selected["task_id"]
+-        if parent_id != expected_parent:
+-            raise TaskError(EXIT_INVALID, "INTAKE_PARENT_CONFLICT", "The supplied parent disagrees with the selected task's lineage.", details={"task_id": selected["task_id"], "expected_parent_task_id": expected_parent})
+-    return selected
+-
+-
+-def validate_root_age_writer(state, payload):
+-    orchestration_call(orch.age_guard, state)
+-    o = json.loads(json.dumps(state["orchestration"]))
+-    actor = payload.get("actor")
+-    if payload.get("execution_id") != o["execution_id"] or payload.get("generation") != o["generation"] or type(payload.get("generation")) is not int:
+-        raise TaskError(EXIT_INVALID, "ORCH_STALE_GENERATION", "Age closure has stale execution binding.")
+-    if o["bootstrap"] is not None and actor != o["bootstrap"]:
+-        raise TaskError(EXIT_INVALID, "ORCH_WRITER", "Only the confirmed original bootstrap can take reconciled age-closure ownership.")
+-    if orchestration_call(orch.receipt, payload.get("policy_receipt"), subject=actor) != "running":
+-        raise TaskError(EXIT_INVALID, "ORCH_INTAKE_ACTOR", "Age closure needs a current native bootstrap receipt.")
+-    if o["execution_id"] is not None:
+-        for assignment in o["assignments"].values():
+-            assignment["state"] = "revoked"
+-        o.update(writer=actor, stage="stopped")
+-    return o
+-
+-
+-def age_closure_payload(state: dict[str, Any]) -> dict[str, Any]:
+-    prior_next_step = state["next_step"]
+-    prior_summary = state["current_summary"]
+-    return {
+-        "work_completed": [OLD_TASK_CONCLUSION],
+-        "verification_evidence": [
+-            "The intake operation inspected canonical Task status and updated_at.",
+-            "The previously recorded current summary is preserved in the following item(s):",
+-            *(prior_summary[index:index + MAX_ITEM] for index in range(0, len(prior_summary), MAX_ITEM)),
+-            "The previously recorded next step is preserved in the following item(s):",
+-            *(prior_next_step[index:index + MAX_ITEM] for index in range(0, len(prior_next_step), MAX_ITEM)),
+-        ],
+-        "user_response_summary": OLD_TASK_CONCLUSION,
+-        "current_summary": OLD_TASK_CONCLUSION,
+-        "next_step": None,
+-        "blockers": state["blockers"],
+-        "open_questions": state["open_questions"],
+-        "relevant_files": [],
+-    }
+-
+-
+-def command_intake(
+-    project_root: Path,
+-    tasks_root: Path,
+-    raw_payload: dict[str, Any],
+-    match_task: str | None = None,
+-) -> dict[str, Any]:
+-    intake_actor = raw_payload.get("intake_actor")
+-    raw_payload = {k: v for k, v in raw_payload.items() if k != "intake_actor"}
+-    if intake_actor is not None:
+-        require_object_keys(intake_actor, required={"native_id", "receipt"}, optional=set(), label="intake_actor")
+-        if orchestration_call(orch.receipt, intake_actor["receipt"], subject=intake_actor["native_id"]) != "running":
+-            raise TaskError(EXIT_INVALID, "ORCH_INTAKE_ACTOR", "Intake actor needs a current native running receipt.")
+-    payload = validate_new_payload(raw_payload)
+-    if match_task is not None:
+-        validate_selector_text(match_task)
+-    initial_catalog = scan_catalog(tasks_root)
+-    require_valid_catalog(initial_catalog)
+-    # Fail invalid identity/lineage before acquiring locks or closing old work.
+-    select_intake_match(dict(payload), initial_catalog, match_task, now_local())
+-    closed_tasks: list[dict[str, Any]] = []
+-    operation_id = new_operation_id()
+-    result = base_result("intake", project_root, tasks_root)
+-    result["closed_tasks"] = closed_tasks
+-    result["intake_result"] = None
+-    try:
+-        with acquire_lock(tasks_root, "catalog", operation_id=operation_id, command="intake", task_id=None):
+-            catalog = scan_catalog(tasks_root, ignore_catalog_lock=True)
+-            require_valid_catalog(catalog)
+-            timestamp = now_local()
+-            selected = select_intake_match(payload, catalog, match_task, timestamp)
+-            expired = sorted(
+-                (state for state in catalog["states"].values() if eligible_for_age_closure(state, timestamp)),
+-                key=lambda state: (parse_timestamp(state["updated_at"], "updated_at"), state["task_id"]),
+-            )
+-            # Validate all generated closure fields before committing the first
+-            # closure. Filesystem failures still use per-task recovery receipts.
+-            closure_payloads = {
+-                state["task_id"]: age_closure_payload(state)
+-                for state in expired
+-            }
+-            for state in expired:
+-                orchestration_call(orch.age_guard, state)
+-                if state["schema_version"] == 2:
+-                    if intake_actor is None:
+-                        raise TaskError(EXIT_INVALID, "ORCH_INTAKE_ACTOR", "Schema-2 age closure requires a current intake_actor receipt.")
+-                    o = state["orchestration"]
+-                    closure_payloads[state["task_id"]].update(actor=intake_actor["native_id"], execution_id=o["execution_id"], generation=o["generation"], policy_receipt=intake_actor["receipt"])
+-                    validate_root_age_writer(state, closure_payloads[state["task_id"]])
+-                validate_response_payload(closure_payloads[state["task_id"]], "close-old-task", state, project_root)
+-            for state in expired:
+-                receipt = response_transaction(
+-                    "close-old-task", project_root, tasks_root, state["task_id"],
+-                    state["revision"], closure_payloads[state["task_id"]], _catalog_locked=True,
+-                )
+-                receipt["status_after"] = "close-old-task"
+-                receipt["previous_updated_at"] = state["updated_at"]
+-                closed_tasks.append(receipt)
+-            catalog = scan_catalog(tasks_root, ignore_catalog_lock=True)
+-            require_valid_catalog(catalog)
+-            if selected is not None:
+-                selected = catalog["states"][selected["task_id"]]
+-            if selected is not None and selected["status"] in NONTERMINAL:
+-                folder = catalog["folders"][selected["task_id"]]
+-                selection = base_result("intake", project_root, tasks_root)
+-                selection.update({
+-                    "status": "matched", "task_id": selected["task_id"], "task_folder": str(folder),
+-                    "task": selected, "revision_before": selected["revision"], "revision_after": selected["revision"],
+-                    "warnings": catalog["warnings"],
+-                })
+-            else:
+-                if selected is not None:
+-                    payload["parent_task_id"] = selected["task_id"]
+-                selection = command_new(project_root, tasks_root, payload, _catalog_locked=True)
+-                result["intake_result"] = selection
+-                selection["task"] = read_json_file(Path(selection["task_folder"]) / "task.json", "created task")[0]
+-            result["intake_result"] = selection
+-            for key in ("task_id", "task_folder", "task", "revision_before", "revision_after", "warnings", "recovery_required"):
+-                result[key] = selection[key]
+-            result["status"] = selection["status"]
+-            result["mutated"] = bool(closed_tasks) or selection["mutated"]
+-            return result
+-    except (TaskError, OSError) as exc:
+-        error = exc if isinstance(exc, TaskError) else TaskError(EXIT_TRANSACTION, "INTAKE_IO_FAILURE", "Task intake encountered a filesystem error.", details={"diagnostic": str(exc)})
+-        if not closed_tasks and error.exit_code != EXIT_TRANSACTION:
+-            raise
+-        details = dict(error.details)
+-        details.update({
+-            "closed_tasks": closed_tasks,
+-            "intake_result": result["intake_result"],
+-            "mutated": bool(closed_tasks) or bool(error.details.get("canonical_core_committed")) or bool(error.details.get("response_published")) or bool(result["intake_result"] and result["intake_result"]["mutated"]),
+-            "result_status": "partial",
+-        })
+-        raise TaskError(
+-            error.exit_code, "INTAKE_INCOMPLETE",
+-            "Task intake stopped. Inspect the committed closure receipts and the failing operation before continuing; do not retry a partial transaction blindly.",
+-            details={**details, "failed_operation": error.finding()},
+-            recovery_required=error.recovery_required,
+         ) from exc
+ 
+ 
+@@ -3299,16 +3111,16 @@
+         allow_documented_format_position(sub)
+         sub.add_argument("selector")
+ 
++    awareness = subparsers.add_parser("curator-awareness", help="Read existing scoped Curator metadata without analysis or writes")
++    allow_documented_format_position(awareness)
++    awareness.add_argument("--scope", action="append", required=True)
++    awareness.add_argument("--required", action="store_true", help="Hold dependent work when required infrastructure is unavailable")
++
+     new = subparsers.add_parser("new", help="Create a task from JSON")
+     allow_documented_format_position(new)
+     new.add_argument("--payload-file", default="-", help="One-use JSON payload path, or - for stdin")
+ 
+-    intake = subparsers.add_parser("intake", help="Close inactive tasks and match or create explicitly requested work")
+-    allow_documented_format_position(intake)
+-    intake.add_argument("--match-task", help="Exact task selector chosen by the Director after reviewing the work objective")
+-    intake.add_argument("--payload-file", default="-", help="One-use new-task JSON payload path, or - for stdin")
+-
+-    for command in ("update", "record-response", "pause", "complete", "cancel", "reopen", "close-old-task", "orchestrate", "upgrade-orchestration"):
++    for command in ("update", "record-response", "pause", "complete", "cancel", "reopen", "orchestrate", "upgrade-orchestration"):
+         sub = subparsers.add_parser(command, help=f"Run a {command} response transaction")
+         allow_documented_format_position(sub)
+         sub.add_argument("selector")
+@@ -3339,6 +3151,13 @@
+     project_root = establish_project_root(args.project_root)
+     tasks_root = get_tasks_root(project_root)
+     command = args.command
++    if command == "curator-awareness":
++        result = base_result(command, project_root, tasks_root)
++        result["curator_awareness"] = curator_awareness(project_root, args.scope, required=args.required)
++        if result["curator_awareness"]["state"] == "blocked":
++            result["status"] = "blocked"
++            return result, EXIT_LIFECYCLE
++        return result, EXIT_OK
+     if command == "status":
+         if args.limit < 1 or args.limit > 100:
+             raise TaskError(EXIT_INVALID, "LIMIT", "status --limit must be between 1 and 100.")
+@@ -3369,8 +3188,6 @@
+         payload, payload_path = load_payload(args.payload_file, project_root, tasks_root)
+         if command == "new":
+             return command_new(project_root, tasks_root, payload), EXIT_OK
+-        if command == "intake":
+-            return command_intake(project_root, tasks_root, payload, args.match_task), EXIT_OK
+         if command == "reconcile":
+             return command_reconcile(project_root, tasks_root, args.selector, args.expected_revision, payload), EXIT_OK
+         return (
+@@ -3410,11 +3227,6 @@
+         for key in ("task_id", "response_id", "response_path"):
+             if key in exc.details:
+                 result[key] = exc.details[key]
+-        for key in ("closed_tasks", "intake_result", "failed_operation", "mutated"):
+-            if key in exc.details:
+-                result[key] = exc.details[key]
+-        if "result_status" in exc.details:
+-            result["status"] = exc.details["result_status"]
+         if "expected_revision" in exc.details:
+             result["revision_before"] = exc.details["expected_revision"]
+         if "actual_revision" in exc.details:
+@@ -3509,7 +3321,7 @@
+ def _ontology_adapter_error(code, message, details):
+     return TaskError(EXIT_INVALID, code, message, details=details)
+ 
+-ONTOLOGY_GUARDED_ACTIONS = ['command_new', 'response_transaction', 'command_rebuild', 'command_reconcile', 'reconcile_transaction', 'reconcile_redaction_intent', 'reconcile_lock', 'reconcile_response_redaction', 'command_intake']
++ONTOLOGY_GUARDED_ACTIONS = ['command_new', 'response_transaction', 'command_rebuild', 'command_reconcile', 'reconcile_transaction', 'reconcile_redaction_intent', 'reconcile_lock', 'reconcile_response_redaction']
+ command_new = _ontology_guard_adapter(command_new, 'task', 'project_root', ['Tasks'])
+ response_transaction = _ontology_guard_adapter(response_transaction, 'task', 'project_root', ['Tasks'])
+ command_rebuild = _ontology_guard_adapter(command_rebuild, 'task', 'project_root', ['Tasks'])
+@@ -3519,7 +3331,5 @@
+ reconcile_lock = _ontology_guard_adapter(reconcile_lock, 'task', 'project_root', ['Tasks'])
+ reconcile_response_redaction = _ontology_guard_adapter(reconcile_response_redaction, 'task', 'project_root', ['Tasks'])
+ 
+-command_intake = _ontology_guard_adapter(command_intake, 'task', 'project_root', ['Tasks'])
+-
+ if __name__ == "__main__":
+     raise SystemExit(main())

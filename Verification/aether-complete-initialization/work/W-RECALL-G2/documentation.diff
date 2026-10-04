@@ -1,0 +1,235 @@
+--- docs/sys4ai-runtime.md before
++++ docs/sys4ai-runtime.md after
+@@ -12,6 +12,23 @@
+ | `.venv-memory-pilot` | [memory lock](../.agents/skills/memory/requirements-backend-pilot.txt) and [Basic Memory profile](../reference-assets/MEMORY-depo/profiles/basic-memory-v0.23.0.json) | Separate Basic Memory 0.23.0 compatibility pilot, index build and local queries |
+ | `.venv-ontology-standards` | [standards lock](../.agents/skills/ontology/requirements-standards.txt) and [profile](../.agents/skills/ontology/profiles/standards-v1.json) | Local RDF, SHACL and finite inference |
+ | `.venv-ontology-semantic` | [semantic lock](../.agents/skills/ontology/requirements-semantic.txt) and [profile](../.agents/skills/ontology/profiles/semantic-v1.json) | Independent local ontology embedding runtime |
++
++## Recorded setup checkpoint
++
++At the October 3, 2026 recovery checkpoint, core Python 3.12.13 and PyMuPDF
++1.28.2 were available in `.venv`. The separate Basic Memory environment and
++eight exact model files were provisioned, and the mandatory isolated compatibility
++checks passed. The standards environment passed its host certification. These
++observations are recorded in the [memory provisioning receipt](../Verification/aether-complete-initialization/manager/g2/memory-provision.json),
++[isolated compatibility assessment](../Verification/aether-complete-initialization/manager/g2/memory-isolated-assessment.json)
++and [standards setup receipt](../Verification/aether-complete-initialization/manager/g2/standards-setup.json).
++
++This checkpoint precedes root-memory qualification and final profile enablement.
++It does not certify the complete initialization plan, a browser session or any
++scientific result. `memory.yaml` and `ontology-advanced.yaml` select current
++behavior; current health and operation receipts must confirm runtime readiness.
++Installation, compatibility checks, profile selection and observed use are
++separate evidence.
+ 
+ ## Core setup and launch
+ 
+@@ -49,12 +66,19 @@
+ .venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" prepare-model
+ ```
+ 
+-The Basic Memory environment is created with
+-`/opt/homebrew/bin/python3.12 -m venv .venv-memory-pilot`. Resolve its build
+-dependencies from the exact URLs and SHA-256 values in the profile's
+-`build_dependencies`; install those verified artifacts first. Install the full
+-profile lock with the environment's `python -m pip install --require-hashes
+---no-deps --no-build-isolation -r .agents/skills/memory/requirements-backend-pilot.txt`.
++The Basic Memory environment is created locally with the selected Python 3.12
++interpreter. Resolve its build dependencies from the exact URLs and SHA-256
++values in the profile's `build_dependencies`; install those verified artifacts
++first. The actual provisioning used the [derived build requirements](../Verification/aether-complete-initialization/manager/g2/memory-build-requirements.txt)
++and these commands after creating `.venv-memory-pilot`:
++
++```sh
++.venv-memory-pilot/bin/python -I -m pip install --disable-pip-version-check --require-hashes --no-deps -r Verification/aether-complete-initialization/manager/g2/memory-build-requirements.txt
++.venv-memory-pilot/bin/python -I -m pip install --disable-pip-version-check --no-build-isolation --require-hashes -r .agents/skills/memory/requirements-backend-pilot.txt
++.venv-memory-pilot/bin/python -I -m pip check
++```
++
++Compare the build requirements with the current exact profile before reuse.
+ Do not replace a failed pinned artifact with a newer package. Preserve a failed
+ environment and report the exact unresolved input before rebuilding.
+ 
+@@ -73,6 +97,31 @@
+ `reindex --grant-file GRANT --actor CURRENT_OWNER --expected-payload-sha256 DIGEST`.
+ Configuration or producer changes require the owner to refresh affected products.
+ Recovery uses the original operation and current grant, never a normal read.
++
++For ontology enablement, `profile-configure REQUEST.json` accepts the exact
++`profile`, `enabled`, `expected_config_sha256` and `authority` fields. The
++[owner contract](../.agents/skills/ontology/references/commands.md) defines the
++current Director or confirmed Task-manager binding, including exact Task bytes,
++execution, generation, native observation and write scope. A saved request does
++not renew that authority. Replay or partial receipt completion uses the same
++request and fresh current authority. Enabled guards require a current guard
++adapter and standards backend. Changed helper, source, package, model or
++configuration versions require affected owner refresh before current-readiness
++claims; retain durable journals and previous accepted products for recovery.
++
++Read current selected runtime state without provisioning:
++
++```sh
++.venv/bin/python -B .agents/skills/memory/scripts/memory.py --project-root "$PWD" health --scope selected --level operational
++.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" advanced-health --level operational
++```
++
++Operational memory health starts a bounded local query worker; it starts no
++service and performs no model download or index build. A disabled profile or
++missing/stale product remains an explicit limitation. Use the memory owner's
++`backend-recover` with the original operation ID and current exact maintenance
++grant for interrupted reindex work. Never delete unresolved journals or treat
++the entire `.sys4ai` tree as disposable.
+ 
+ ## Recall and source boundaries
+ 
+--- docs/physics-builds-and-recovery.md before
++++ docs/physics-builds-and-recovery.md after
+@@ -14,14 +14,19 @@
+ harmless denied-read, denied-write, denied-network and timeout/terminal-reap
+ check. It does not establish Biber execution, corpus compatibility, page review
+ or publication. `dependencies_ready` is a separate production gate. After the approved package installation, Biber 2.22 launches successfully with
+-the declared cache. The profile reports dependency readiness. Actual manuscript
+-compilation and bibliography processing remain for the first corpus batch; no
+-production document was built by this subtask.
++the declared cache. The profile reports dependency readiness. The subsequent
++qualified corpus batch
++completed bibliography processing and delivered all nine canonical PDFs with
++113 reviewed pages. The [completed initialization report](../Verification/aether-initialization/RESULT.md)
++and [manuscript family](../Research/manuscript-family.json) retain the exact
++accepted records. The boundary check alone is still a narrower observation.
+ 
+ ## Prepare the exact runtime
+ 
+-Use the existing depot Python 3.12 interpreter for these standard-library
+-helpers. Pass the actual current owner binding as JSON with exactly `task_path`,
++Use the project `.venv/bin/python` (Python 3.12) for these standard-library
++helpers; see [local runtime setup](sys4ai-runtime.md). Existing delivery receipts
++retain the interpreter that actually produced them. Pass the actual current owner
++binding as JSON with exactly `task_path`,
+ `assignment`, `actor`, `execution` and `generation`. The manager must grant the
+ exact work namespace, inputs and operation-specific outputs before execution.
+ 
+@@ -89,8 +94,10 @@
+ 
+ The selected ceilings are six engine passes, two Biber passes, 180 seconds per
+ document, a sampled 2 GiB process-RSS threshold and 256 MiB complete retained
+-staging per document. These locally chosen ceilings are enforced bounds; corpus
+-sufficiency remains unverified until the real build. RSS is observed by libproc
++staging per document. These locally chosen ceilings are enforced bounds. The
++accepted nine-document
++corpus batch completed within them; that observation does not qualify a larger
++or changed corpus. RSS is observed by libproc
+ and terminal wait4, so short overshoot remains possible; it is not a kernel hard
+ RSS cap. File size uses RLIMIT_FSIZE, stdout/stderr are bounded, and cancellation
+ kills and reaps the owned process group. A failed reap retains blocked ownership.
+@@ -140,8 +147,9 @@
+ lost all per-run measurements when aggregate serialization failed. Final files,
+ logs and control-flow evidence cannot reconstruct actual elapsed/RSS/pass data.
+ Those outputs stay unqualified historical evidence. The necessary qualifying
+-rerun is all nine affected documents after this fix, preserving that history;
+-no old measurements or review passes are invented. The focused persistence check
++rerun subsequently completed all nine affected documents after this fix and
++retained their measured run records. The failed attempt remains history; no old
++measurements or review passes were reconstructed. The focused persistence check
+ uses retained metadata only and performs no document compilation.
+ 
+ Success returns `awaiting_all_page_review`. Inspect every PNG at readable detail
+--- docs/physics-research-records.md before
++++ docs/physics-research-records.md after
+@@ -18,17 +18,22 @@
+ Use `research_links.py intake` to prepare a packet for an already admitted
+ assignment, `chain` to read current owner eligibility and `assembly` to reference
+ an accepted source without copying it. Bind packets through the normal owner
+-workflow before native use. No current target-local research Task is instantiated
+-by this installation. Read-only `question` and `status` requests remain read-only.
++workflow before native use. These tools do not instantiate a research Task.
++The separate local qualification
++Task `TASK-20261002-B64A749D` completed at revision 309, including the
++[source-boundary audit](../Research/Problems/source-boundary-audit/retained-delivery.json).
++Its retained TeX/PDF records the bounded scientific result and limits. Read-only
++`question` and `status` requests remain read-only.
+ 
+ Run `tools/physics/validate_research.py --family Research/manuscript-family.json`
+ with an available Python 3.12 interpreter for the existing manuscript inventory.
+-Its nine original PDFs remain historical and unqualified. `original_pdf` points
++The nine canonical PDFs are accepted deliveries with all 113 pages reviewed.
++The nine original PDFs remain historical and unqualified. `original_pdf` points
+ to an exact recovery copy under the evidence namespace's `original-pdfs/` folder;
+-`pdf_path` identifies the separate canonical corpus path that a future authorized
+-delivery may replace. Source references remain in `entrypoint`; a later delivery uses
+-`current_delivery` links to an actual owner manifest, record and reviewed PDF.
+-Original recovery refs must be preserved when those links are added. Validation
++`pdf_path` identifies the canonical delivered PDF. Source references remain in
++`entrypoint`; `current_delivery` links each accepted owner manifest, record and
++reviewed PDF. Preserve the original recovery references during future delivery.
++Validation
+ checks recovery-copy hashes independently of the bytes at `pdf_path`. The bibliography
+ coverage evidence is reused from the accepted restoration record.
+ 
+@@ -56,7 +61,7 @@
+ 
+ The research code imports no build driver or confinement runtime. Its lazy
+ `freshness(manifest_path, binding, checkpoint='final_delivery')` delegates only to
+-the future `tools/physics/validate_delivery.py`. Missing delivery capability fails
++the installed `tools/physics/validate_delivery.py`. Missing delivery capability fails
+ closed. The return must include `status: current` and exact `record.path` and
+ `record.sha256`. The owner record must contain `owner` and `documents`, each with
+ `id`, exact `sources` and exact PDF `outputs`. Research validation also checks
+@@ -70,7 +75,9 @@
+ enforce actual ceilings. `bibliography_passes` is explicit. No Mathematics tool
+ profile, copied maximum, build result or confinement claim is inherited.
+ 
+-Minimum verification for this port uses the actual nine-document inventory and
+-one changed-source rejection in the production adapter, plus changed-file static
+-checks. Native owner admission, research packet handoff, build freshness and
+-all-page PDF delivery remain for the separately assigned target-local execution.
++The initial port checks used the actual nine-document inventory, one
++changed-source rejection and changed-file static checks. The subsequent local
++qualification exercised native owner admission, independent research handoff,
++build freshness and all-page PDF delivery. The [initialization result](../Verification/aether-initialization/RESULT.md)
++separates that accepted scope from its historical collaboration and browser
++limits. A completed operational workflow does not establish source-to-GR recovery.
+--- docs/physics-status-and-capabilities.md before
++++ docs/physics-status-and-capabilities.md after
+@@ -26,8 +26,14 @@
+ derivation or source-to-GR recovery.
+ 
+ The production Project app build and package publication have passed, and the
+-source-backed vocabulary is published. Open Work and the current
+-qualification Task to track source-boundary audit and reader-session acceptance.
++source-backed vocabulary is published. Qualification Task
++`TASK-20261002-B64A749D` completed at revision 309; the earlier initialization
++plan `PLAN-20261002-D5C7F0CB` completed at revision 103. Its accepted
++source-boundary audit and reader session retain the limits recorded in the
++[initialization result](../Verification/aether-initialization/RESULT.md).
++The separate complete-initialization Task `TASK-20261003-F0EBF352` tracks
++current runtime, recall and operational integration work. See the
++[local runtime guide](sys4ai-runtime.md) for its dated observations.
+ 
+ To request research, follow the [physics workflow](physics-workflow.md): state the
+ question, exact source, assumptions, target and stopping conditions. A
+--- Verification/aether-initialization/RESULT.md before
++++ Verification/aether-initialization/RESULT.md after
+@@ -1,6 +1,6 @@
+ # Æther-Flow initialization result
+ 
+-The project initialization, nine-document delivery and required native research workflow are implemented and verified at the scope below. Qualification Task `TASK-20261002-B64A749D` completed at revision 309 with valid final state and reconciled workers. The remaining closeout gate is explicit confirmation of the managed plan’s resulting revision and hash, reported by [the plan owner](final-publication/plan-closeout-result.json). Overall parent Task and native-goal completion are not claimed here.
++The project initialization, nine-document delivery and required native research workflow are implemented and verified at the scope below. Qualification Task `TASK-20261002-B64A749D` completed at revision 309 with valid final state and reconciled workers. The managed plan `PLAN-20261002-D5C7F0CB` completed at revision 103, SHA-256 `969261225552dae1d137186e5a66d4c9c3125cb7a00eb98c9f4c7eeb9b0a37e9`, following explicit approval. The [plan completion receipt](final-publication/plan-completion-result.json) and [lifecycle addendum](COMPLETION.md) retain that transition. The [current parent observation](../aether-complete-initialization/manager/g2/prior-parent-task-observation.json) confirms `TASK-20261002-501D818B` completed at revision 235 with stage `finished` and no next step. Native-goal lifecycle remains separate and is not inferred here. This correction concerns the earlier minimal-testing plan, not completion of the subsequent `PLAN-20261004-7B06B457`.
+ 
+ The nine canonical PDFs contain 113 visually inspected pages. Original scientific TeX is unchanged; the shared bibliography contains 16 entries restored from authoritative source text, and every original PDF remains recoverable. The audit used two independent solvers, their two distinct reviewers, a distinct senior and a separate implementer. Its source-linked TeX/PDF distinguishes an adopted GR target model from unresolved recovery from the source ontology. It establishes no new empirical or source-to-target proof.
+ 
+@@ -15,7 +15,7 @@
+ | TASK-006–007 | Confined Biber-compatible delivery, durable receipts, nine current PDFs and complete 113-page visual review. |
+ | TASK-008–009 | Source-backed ontology/memory, actual bounded retrieval, operational learning, reviewed Home and reader configuration. |
+ | TASK-010–011 | Full independent native source-boundary audit and the actual app reading/cleanup session, with disclosed browser limits. |
+-| TASK-012 | Bidirectional coverage, preserved original evidence, current owner closeout and managed-plan evidence tracking; final revision confirmation remains separate. |
++| TASK-012 | Bidirectional coverage, preserved original evidence, owner closeout and approved managed-plan completion at revision 103. |
+ 
+ All 55 source requirements and 12 plan tasks have forward/reverse mappings, exact criteria, verification steps and source hashes in [final-coverage-closeout.json](/Volumes/P-SSD/AngryOwl/Sys4AI/Verification/aether-initialization/manager-g2/final-coverage-closeout.json). REQ-014 remains not_required and REQ-051 remains superseded by REQ-055.
+ 
+@@ -35,4 +35,4 @@
+ 
+ The early delivery handoff’s missing distinct shared-interface read remains a historical gap; later work supplied its prospective checkpoints. A separate auxiliary roster summary was overwritten during child closeout and its earlier raw bytes are unrecoverable. Intact canonical observation/input receipts support current grants, and current baselines/results/verifications have no direct dependence on the lost digest. No reconstruction, repinning or complete auxiliary-history integrity is claimed.
+ 
+-No historical 52-scenario campaign, separate generic/complex pilot, broad security/browser/platform matrix, alternate launch/restart flow, future-project rollout, Git commit/push or external publication was run. Build accounting and per-file limits are measured controls, not a filesystem quota. This work made no source-collection or reference-project changes; the recorded scoped comparisons are retained. The only remaining user decision is the exact managed-plan completion transition after reviewing its resulting revision/hash.
++No historical 52-scenario campaign, separate generic/complex pilot, broad security/browser/platform matrix, alternate launch/restart flow, future-project rollout, Git commit/push or external publication was run. Build accounting and per-file limits are measured controls, not a filesystem quota. This work made no source-collection or reference-project changes; the recorded scoped comparisons are retained. The earlier managed-plan completion decision was supplied and executed. The subsequent complete-initialization work has its own requirements and acceptance evidence. This mutable report now reflects the approved lifecycle; its earlier accepted bytes remain preserved in [the scoped correction backup](../aether-complete-initialization/work/W-RECALL-G2/before/Verification/aether-initialization/RESULT.md), and historical receipts retain their original hashes.

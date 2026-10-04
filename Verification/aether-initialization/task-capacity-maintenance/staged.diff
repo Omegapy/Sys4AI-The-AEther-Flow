@@ -1,0 +1,556 @@
+--- original/.agents/skills/agent-task/scripts/task_state.py
++++ staged/.agents/skills/agent-task/scripts/task_state.py
+@@ -121,6 +121,10 @@
+ 
+ MAX_PAYLOAD_BYTES = 1_000_000
+ MAX_JSON_BYTES = 1_000_000
++TASK_ENCODING_CUTOVER_BYTES = 1_000_000
++# Exact selected-project maintenance input; no caller-controlled capacity flag.
++CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
++CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+ MAX_DESCRIPTION = 20_000
+@@ -478,13 +482,64 @@
+     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+ 
+ 
+-def task_json_text(state: dict[str, Any]) -> str:
+-    """Preserve small-state bytes; encode larger complete states within the cap."""
++def capacity_policy(folder: Path | None) -> dict[str, Any] | None:
++    """Resolve only the reviewed selected Task policy, including in an owner mirror."""
++    if folder is None or folder.name != CAPACITY_TASK_FOLDER or folder.parent.name != "Tasks":
++        return None
++    path = Path(__file__).resolve().parent.parent / "assets/task-capacity-exceptions.json"
++    if not path.exists():
++        return None
++    check_regular_file(path, "Task capacity policy")
++    with path.open("rb") as handle:
++        raw = handle.read(16_385)
++    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != CAPACITY_POLICY_SHA256:
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
++    policy = json.loads(raw)
++    entry = policy["exceptions"][0]
++    project, _ = read_json_file(folder.parent.parent / "project.json", "project identity")
++    if (project.get("project_id") != entry["project_id"]
++            or folder.is_symlink() or folder.parent.is_symlink()
++            or entry["task_path"] != f"Tasks/{folder.name}/task.json"):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_IDENTITY", "Task capacity project or path binding differs.")
++    return entry
++
++
++def capacity_digest(value: Any) -> str:
++    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
++
++
++def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
++    entry = capacity_policy(folder)
++    if entry is None:
++        return MAX_JSON_BYTES
++    extension = state.get("orchestration", {})
++    if not isinstance(extension, dict):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_ANCESTRY", "Task execution identity is malformed.")
++    revision = state.get("revision")
++    events = extension.get("events", [])
++    if (state.get("task_id") != entry["task_id"]
++            or type(revision) is not int or revision < entry["admitted_revision"]
++            or any(extension.get(key) != entry[key] for key in ("writer", "execution_id", "generation", "manager_id"))
++            or capacity_digest({key: state.get(key) for key in entry["identity_fields"]}) != entry["identity_sha256"]
++            or not isinstance(events, list) or len(events) < entry["events_count"]
++            or capacity_digest(events[:entry["events_count"]]) != entry["events_sha256"]
++            or capacity_digest(extension.get("history")) != entry["history_sha256"]):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_ANCESTRY", "Task differs from the admitted identity, writer, generation or history.")
++    if revision == entry["admitted_revision"]:
++        raw = json.dumps(canonical_state(state), ensure_ascii=False, separators=(",", ":")) + "\n"
++        if hashlib.sha256(raw.encode("utf-8")).hexdigest() != entry["admitted_sha256"]:
++            raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The admitted Task revision differs from its exact preimage.")
++    return entry["state_max_bytes"]
++
++
++def task_json_text(state: dict[str, Any], folder: Path | None = None) -> str:
++    """The fixed formatting cutover is independent of the selected state cap."""
++    limit = state_capacity(state, folder)
+     content = json_text(state)
+-    if len(content.encode("utf-8")) <= MAX_JSON_BYTES:
++    if len(content.encode("utf-8")) <= TASK_ENCODING_CUTOVER_BYTES:
+         return content
+     content = json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+-    if len(content.encode("utf-8")) > MAX_JSON_BYTES:
++    if len(content.encode("utf-8")) > limit:
+         raise TaskError(EXIT_INVALID, "ORCH_STATE_LIMIT", "Canonical state exceeds its bounded size; preserve history and report a resource blocker.")
+     return content
+ 
+@@ -553,19 +608,34 @@
+     atomic_write_text(path, json_text(value))
+ 
+ 
+-def transaction_intent_text(value: dict[str, Any]) -> str:
++def intent_capacity(value: dict[str, Any], folder: Path | None) -> int:
++    entry = capacity_policy(folder)
++    if entry is None or value.get("task_id") != entry["task_id"]:
++        return MAX_JSON_BYTES
++    planned = value.get("planned_state")
++    if (value.get("schema_version") != 2 or not isinstance(planned, dict)
++            or any(value.get(key) != entry[bound] for key, bound in (("actor", "writer"), ("execution_id", "execution_id"), ("generation", "generation")))
++            or type(value.get("expected_revision")) is not int
++            or value["expected_revision"] < entry["admitted_revision"]
++            or planned.get("revision") != value["expected_revision"] + 1
++            or (value["expected_revision"] == entry["admitted_revision"] and value.get("pre_state_sha256") != entry["admitted_sha256"])):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent differs from the selected Task owner or admitted revision.")
++    state_capacity(planned, folder)
++    if hashlib.sha256(task_json_text(planned, folder).encode("utf-8")).hexdigest() != value.get("post_state_sha256"):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent post-state digest differs from the selected encoding.")
++    return entry["intent_max_bytes"]
++
++
++def transaction_intent_text(value: dict[str, Any], folder: Path | None = None) -> str:
+     """Bound durable intent bytes without adding indentation to embedded state."""
++    limit = intent_capacity(value, folder)
+     content = json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
+-    if len(content.encode("utf-8")) > MAX_JSON_BYTES:
++    if len(content.encode("utf-8")) > limit:
+         raise TaskError(EXIT_INVALID, "ORCH_INTENT_LIMIT", "Transaction evidence exceeds bounded intent size.")
+     return content
+ 
+ 
+-def read_json_file(path: Path, label: str) -> tuple[dict[str, Any], str]:
+-    check_regular_file(path, label)
+-    data = path.read_bytes()
+-    if len(data) > MAX_JSON_BYTES:
+-        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", f"{label} exceeds the size limit.", details={"path": str(path)})
++def decode_json_file(data: bytes, path: Path, label: str) -> tuple[dict[str, Any], str]:
+     try:
+         text = data.decode("utf-8")
+         value = json.loads(text, object_pairs_hook=no_duplicate_object)
+@@ -573,6 +643,46 @@
+         raise TaskError(EXIT_INTEGRITY, "MALFORMED_JSON", f"{label} is malformed: {exc}", details={"path": str(path)}) from exc
+     if not isinstance(value, dict):
+         raise TaskError(EXIT_INTEGRITY, "JSON_OBJECT_REQUIRED", f"{label} must contain one JSON object.")
++    return value, text
++
++
++def read_json_file(path: Path, label: str) -> tuple[dict[str, Any], str]:
++    check_regular_file(path, label)
++    data = path.read_bytes()
++    if len(data) > MAX_JSON_BYTES:
++        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", f"{label} exceeds the size limit.", details={"path": str(path)})
++    return decode_json_file(data, path, label)
++
++
++def read_task_json(folder: Path) -> tuple[dict[str, Any], str]:
++    path = folder / "task.json"
++    entry = capacity_policy(folder)
++    limit = entry["state_max_bytes"] if entry else MAX_JSON_BYTES
++    check_regular_file(path, "task.json")
++    with path.open("rb") as handle:
++        raw = handle.read(limit + 1)
++    if len(raw) > limit:
++        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "task.json exceeds the size limit.")
++    state, text = decode_json_file(raw, path, "task.json")
++    state_capacity(state, folder)
++    return state, text
++
++
++def read_transaction_intent(path: Path, tasks_root: Path) -> tuple[dict[str, Any], str]:
++    # Only this existing transaction namespace can use the selected intent cap.
++    if path.parent != tasks_root / ".tmp" or not OPERATION_ID_RE.fullmatch(path.stem) or path.suffix != ".json":
++        raise TaskError(EXIT_INTEGRITY, "TRANSACTION_INTENT_SCHEMA", "Transaction intent path is invalid.")
++    folder = tasks_root / CAPACITY_TASK_FOLDER
++    entry = capacity_policy(folder) if folder.is_dir() else None
++    limit = entry["intent_max_bytes"] if entry else MAX_JSON_BYTES
++    check_regular_file(path, "transaction intent")
++    with path.open("rb") as handle:
++        raw = handle.read(limit + 1)
++    if len(raw) > limit:
++        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "Transaction intent exceeds the size limit.")
++    value, text = decode_json_file(raw, path, "transaction intent")
++    if len(raw) > intent_capacity(value, folder if entry else None):
++        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "Transaction intent exceeds its selected size limit.")
+     return value, text
+ 
+ 
+@@ -980,7 +1090,7 @@
+                     errors.append(finding("SUPERSEDES_TYPE", "supersedes_response_id must be null or a response ID.", task_id=task_id))
+ 
+     try:
+-        canonical_text = task_json_text(canonical_state(state))
++        canonical_text = task_json_text(canonical_state(state), folder)
+         if raw_text != canonical_text:
+             errors.append(finding("CANONICAL_JSON_FORMAT", "task.json does not use canonical key order or formatting.", task_id=task_id))
+     except (KeyError, TypeError):
+@@ -1099,7 +1209,7 @@
+         errors.append(finding("TASK_FOLDER_NAME", "Task folder name is not canonical.", path=str(folder)))
+     task_json = folder / "task.json"
+     try:
+-        state, raw_text = read_json_file(task_json, "task.json")
++        state, raw_text = read_task_json(folder)
+     except TaskError as exc:
+         return None, [exc.finding()], warnings
+     errors.extend(validate_state_shape(state, folder, raw_text))
+@@ -1169,7 +1279,7 @@
+             warnings.append(finding("UNCLASSIFIED_TEMP_ENTRY", "An unclassified temporary entry requires inspection.", path=str(entry)))
+             continue
+         try:
+-            intent, _ = read_json_file(entry, "transaction intent")
++            intent, _ = read_transaction_intent(entry, tasks_root)
+         except TaskError as exc:
+             errors.append(exc.finding())
+             continue
+@@ -2117,7 +2227,7 @@
+                 response_path = folder / relpath
+                 if response_path.exists() or response_path.is_symlink():
+                     raise TaskError(EXIT_INTEGRITY, "RESPONSE_COLLISION", "Next Task Response path already exists.", details={"path": str(response_path)})
+-                planned_errors = validate_state_shape(updated, folder, task_json_text(updated))
++                planned_errors = validate_state_shape(updated, folder, task_json_text(updated, folder))
+                 if planned_errors:
+                     raise TaskError(EXIT_INTEGRITY, "PLANNED_STATE_INVALID", "Planned task state failed validation.", details={"findings": planned_errors})
+                 table, response_errors = parse_response_text(response_path, response_text)
+@@ -2142,8 +2252,8 @@
+                     "created_at": timestamp,
+                 }
+                 if state["schema_version"] == 2 or command == "upgrade-orchestration":
+-                    intent.update(schema_version=2, pre_state_sha256=hashlib.sha256((folder / "task.json").read_bytes()).hexdigest(), post_state_sha256=hashlib.sha256(task_json_text(updated).encode()).hexdigest(), actor=event["actor"] if event else payload.get("actor"), execution_id=event["execution_id"] if event else payload.get("execution_id"), generation=event["generation"] if event else payload.get("generation"), event_id=event["event_id"] if event else None, event_sha256=orch.hash_json(event) if event else None, artifacts=[{"path": w["path"], "sha256": hashlib.sha256(w["content"]).hexdigest(), "content_base64": base64.b64encode(w["content"]).decode()} for w in artifact_writes])
+-                intent_content = transaction_intent_text(intent)
++                    intent.update(schema_version=2, pre_state_sha256=hashlib.sha256((folder / "task.json").read_bytes()).hexdigest(), post_state_sha256=hashlib.sha256(task_json_text(updated, folder).encode()).hexdigest(), actor=event["actor"] if event else payload.get("actor"), execution_id=event["execution_id"] if event else payload.get("execution_id"), generation=event["generation"] if event else payload.get("generation"), event_id=event["event_id"] if event else None, event_sha256=orch.hash_json(event) if event else None, artifacts=[{"path": w["path"], "sha256": hashlib.sha256(w["content"]).hexdigest(), "content_base64": base64.b64encode(w["content"]).decode()} for w in artifact_writes])
++                intent_content = transaction_intent_text(intent, folder)
+                 intent_path = tmp_root / f"{operation_id}.json"
+                 atomic_write_text(intent_path, intent_content)
+                 inject_fault("before_response_publish")
+@@ -2153,7 +2263,7 @@
+                 os.replace(staged_response, response_path)
+                 staged_response = None
+                 inject_fault("after_response_publish")
+-                atomic_write_text(folder / "task.json", task_json_text(updated))
++                atomic_write_text(folder / "task.json", task_json_text(updated, folder))
+                 core_committed = True
+                 inject_fault("after_state_publish")
+                 atomic_write_text(folder / "TASK.md", render_task_markdown(updated))
+@@ -2501,14 +2611,14 @@
+                 raise TaskError(EXIT_INTEGRITY, "RECONCILE_TASK_MISSING", "Redaction task is missing.", recovery_required=True)
+             state = catalog["states"][task_id]
+             folder = catalog["folders"][task_id]
+-            planned_errors = validate_state_shape(planned, folder, task_json_text(planned))
++            planned_errors = validate_state_shape(planned, folder, task_json_text(planned, folder))
+             if planned_errors:
+                 raise TaskError(EXIT_INTEGRITY, "TRANSACTION_PLANNED_STATE", "Redaction planned state is invalid.", details={"findings": planned_errors})
+             if intent.get("schema_version") == 2:
+                 expected_keys = {"schema_version", "kind", "operation_id", "command", "task_id", "expected_revision", "old_response_id", "old_response_path", "original_sha256", "redacted_sha256", "redacted_content", "correction_response_id", "correction_response_path", "correction_response_sha256", "correction_response_content", "staged_response_path", "planned_state", "created_at", "pre_state_sha256", "post_state_sha256", "actor", "execution_id", "generation"}
+                 require_object_keys(intent, required=expected_keys, optional=set(), label="schema-2 redaction intent")
+                 live_sha = hashlib.sha256((folder / "task.json").read_bytes()).hexdigest()
+-                if live_sha not in (intent["pre_state_sha256"], intent["post_state_sha256"]) or hashlib.sha256(task_json_text(planned).encode()).hexdigest() != intent["post_state_sha256"]:
++                if live_sha not in (intent["pre_state_sha256"], intent["post_state_sha256"]) or hashlib.sha256(task_json_text(planned, folder).encode()).hexdigest() != intent["post_state_sha256"]:
+                     raise TaskError(EXIT_INTEGRITY, "ORCH_RECOVERY_STATE_HASH", "Redaction state bytes differ from the exact reviewed transaction.")
+                 if any((actor_payload or {}).get(k) != intent[k] for k in ("actor", "execution_id", "generation")):
+                     orchestration_call(orch.auth, state, actor_payload or {})
+@@ -2538,7 +2648,7 @@
+                 os.replace(staged, correction_path)
+ 
+             if state["revision"] == intent["expected_revision"]:
+-                atomic_write_text(folder / "task.json", task_json_text(planned))
++                atomic_write_text(folder / "task.json", task_json_text(planned, folder))
+                 state = planned
+             elif state["revision"] == planned["revision"]:
+                 state = planned
+@@ -2606,7 +2716,7 @@
+             result.update({"status": "already_reconciled", "task_id": receipt.get("task_id"), "reconciliation_receipt": str(receipt_path)})
+             return result
+         raise TaskError(EXIT_NOT_FOUND, "TRANSACTION_INTENT_NOT_FOUND", "Exact transaction intent was not found.")
+-    intent, _ = read_json_file(intent_path, "transaction intent")
++    intent, _ = read_transaction_intent(intent_path, tasks_root)
+     if intent.get("operation_id") != operation_id:
+         raise TaskError(EXIT_INTEGRITY, "TRANSACTION_INTENT_SCHEMA", "Transaction intent identity is invalid.", recovery_required=True)
+     if intent.get("kind") == "redaction_transaction":
+@@ -2645,13 +2755,13 @@
+             planned = intent.get("planned_state")
+             if not isinstance(planned, dict):
+                 raise TaskError(EXIT_INTEGRITY, "TRANSACTION_PLANNED_STATE", "Transaction intent has no exact planned state.", recovery_required=True)
+-            planned_errors = validate_state_shape(planned, folder, task_json_text(planned))
++            planned_errors = validate_state_shape(planned, folder, task_json_text(planned, folder))
+             if planned_errors:
+                 raise TaskError(EXIT_INTEGRITY, "TRANSACTION_PLANNED_STATE", "Exact planned state is invalid.", details={"findings": planned_errors}, recovery_required=True)
+             if intent.get("schema_version") == 2:
+                 expected_keys = {"schema_version", "kind", "operation_id", "command", "task_id", "expected_revision", "response_id", "response_path", "response_sha256", "response_content", "staged_response_path", "planned_state", "created_at", "pre_state_sha256", "post_state_sha256", "actor", "execution_id", "generation", "event_id", "event_sha256", "artifacts"}
+                 require_object_keys(intent, required=expected_keys, optional=set(), label="schema-2 transaction intent")
+-                if hashlib.sha256(task_json_text(planned).encode()).hexdigest() != intent["post_state_sha256"]:
++                if hashlib.sha256(task_json_text(planned, folder).encode()).hexdigest() != intent["post_state_sha256"]:
+                     raise TaskError(EXIT_INTEGRITY, "ORCH_POST_STATE_HASH", "Planned state digest differs from intent.")
+                 live_sha = hashlib.sha256((folder / "task.json").read_bytes()).hexdigest()
+                 if live_sha not in (intent["pre_state_sha256"], intent["post_state_sha256"]):
+@@ -2707,7 +2817,7 @@
+             if state["revision"] == expected and response_path.is_file() and not response_path.is_symlink():
+                 if hashlib.sha256(response_path.read_bytes()).hexdigest() != intent["response_sha256"]:
+                     raise TaskError(EXIT_INTEGRITY, "ORPHAN_RESPONSE_HASH", "Published orphan response differs from transaction evidence.", recovery_required=True)
+-                atomic_write_text(folder / "task.json", task_json_text(planned))
++                atomic_write_text(folder / "task.json", task_json_text(planned, folder))
+                 state = planned
+             elif state["revision"] == planned_revision and not response_path.exists():
+                 staged = write_staged_text(response_path, response_content)
+@@ -2916,7 +3026,7 @@
+                 correction_path = folder / relpath
+                 if correction_path.exists() or correction_path.is_symlink():
+                     raise TaskError(EXIT_INTEGRITY, "RESPONSE_COLLISION", "Correction Task Response path already exists.")
+-                planned_errors = validate_state_shape(updated, folder, task_json_text(updated))
++                planned_errors = validate_state_shape(updated, folder, task_json_text(updated, folder))
+                 if planned_errors:
+                     raise TaskError(EXIT_INTEGRITY, "PLANNED_STATE_INVALID", "Planned correction state failed validation.", details={"findings": planned_errors})
+                 _, correction_errors = parse_response_text(correction_path, correction_text)
+@@ -2946,8 +3056,8 @@
+                     "created_at": timestamp,
+                 }
+                 if state["schema_version"] == 2:
+-                    intent.update(schema_version=2, pre_state_sha256=hashlib.sha256((folder / "task.json").read_bytes()).hexdigest(), post_state_sha256=hashlib.sha256(task_json_text(updated).encode()).hexdigest(), actor=payload.get("actor"), execution_id=payload.get("execution_id"), generation=payload.get("generation"))
+-                intent_content = transaction_intent_text(intent)
++                    intent.update(schema_version=2, pre_state_sha256=hashlib.sha256((folder / "task.json").read_bytes()).hexdigest(), post_state_sha256=hashlib.sha256(task_json_text(updated, folder).encode()).hexdigest(), actor=payload.get("actor"), execution_id=payload.get("execution_id"), generation=payload.get("generation"))
++                intent_content = transaction_intent_text(intent, folder)
+                 intent_path = tmp_root / f"{operation_id}.json"
+                 atomic_write_text(intent_path, intent_content)
+                 inject_fault("before_redaction_correction_publish")
+@@ -2955,7 +3065,7 @@
+                 os.replace(staged_response, correction_path)
+                 staged_response = None
+                 inject_fault("after_redaction_correction_publish")
+-                atomic_write_text(folder / "task.json", task_json_text(updated))
++                atomic_write_text(folder / "task.json", task_json_text(updated, folder))
+                 core_committed = True
+                 inject_fault("after_redaction_state_publish")
+                 atomic_write_text(old_path, redacted_text)
+--- original/.agents/skills/agent-task/assets/task-capacity-exceptions.json
++++ staged/.agents/skills/agent-task/assets/task-capacity-exceptions.json
+@@ -0,0 +1,35 @@
++{
++  "version": 1,
++  "exceptions": [
++    {
++      "project_id": "sys4ai-the-aether-flow",
++      "task_id": "TASK-20261002-B64A749D",
++      "task_path": "Tasks/Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D/task.json",
++      "writer": "/root/aether_manager_g2/qualification",
++      "execution_id": "EXEC-AETHER-QUALIFICATION-20261002",
++      "generation": 1,
++      "manager_id": "AETHER-QUALIFICATION-MANAGER",
++      "admitted_revision": 244,
++      "admitted_sha256": "dfd67b3b6d8f57709e1864cc31e9259c8b4a108e27ddb90568fde6eaabea2eb6",
++      "identity_fields": [
++        "schema_version",
++        "task_id",
++        "name",
++        "original_name",
++        "slug",
++        "folder_name",
++        "description",
++        "definition_of_done",
++        "created_at",
++        "parent_task_id"
++      ],
++      "identity_sha256": "3875fba7f432fd4379d48da926fe82c2a581de5a68a7272624df8dbb45ca2b36",
++      "events_count": 235,
++      "events_sha256": "33b67233cca23f80002fe5fdba1a65dc0d14a84d24a29f2d7f4f9797fcca0f7f",
++      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
++      "state_max_bytes": 2000000,
++      "intent_max_bytes": 2000000,
++      "encoding_cutover_bytes": 1000000
++    }
++  ]
++}
+--- original/.agents/skills/agent-task/references/task-system-contract.md
++++ staged/.agents/skills/agent-task/references/task-system-contract.md
+@@ -124,6 +124,33 @@
+ semantics. Reading a state does not rewrite it. Transaction intents have their
+ own unchanged 1,000,000-byte limit and use compact JSON to avoid duplicating
+ indentation around embedded state; this does not change the Task schema.
++
++### Selected Æther-Flow capacity maintenance exception
++
++The separately approved local policy `assets/task-capacity-exceptions.json`
++permits only `TASK-20261002-B64A749D` to use up to 2,000,000 canonical-state
++bytes and 2,000,000 transaction-intent bytes. The helper pins the exact policy
++SHA256. The project identity, canonical path, original writer, execution,
++generation, manager and revision-244 SHA256 are bound in that policy. Installation
++is the reviewed maintenance operation and does not rewrite the admitted Task.
++
++The 1,000,000-byte pretty/compact selection boundary remains fixed. The admitted
++994,930-byte compact revision stays byte-identical. Later states must retain the
++admitted Task identity and complete existing event prefix under the same writer,
++execution and generation; normal shape, append, artifact, actor and recovery
++checks still apply. The exception creates no schema field or CLI size override.
++Missing policy keeps default caps; a changed policy or selected identity fails
++closed. Other Tasks and generic JSON, request, lock, response, artifact and
++bootstrap limits remain unchanged. Intent recovery uses the same bound policy
++and selected encoding. A 2,000,000-byte overflow remains a resource blocker.
++
++The app's reviewed Task-owner inputs include the exact policy asset and helper.
++Its existing isolated mirror receives those bytes through the compatibility
++manifest. No filesystem search or app time/output-limit change is required.
++Preserve the original helper and admitted state as rollback evidence. Before a
++larger append, the old helper may be restored only with its corresponding app
++package; after a larger append, retain readable capacity support and never
++restore an older Task over newer history.
+ 
+ Schema version 1 contains these fields in this order:
+ 
+--- original/.agents/skills/agent-task/tests/test_task_capacity_exception.py
++++ staged/.agents/skills/agent-task/tests/test_task_capacity_exception.py
+@@ -0,0 +1,138 @@
++"""Selected-policy checks using an exact retained preimage and isolated writes only."""
++import copy
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++
++SKILL = Path(__file__).resolve().parents[1]
++spec = importlib.util.spec_from_file_location('capacity_test_owner', SKILL/'scripts/task_state.py')
++owner = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(owner)
++EVIDENCE = Path(os.environ.get('AETHER_CAPACITY_EVIDENCE', SKILL.parents[2]/'Verification/aether-initialization/task-capacity-maintenance')).resolve()
++REL = Path('Tasks')/owner.CAPACITY_TASK_FOLDER/'task.json'
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++class SelectedCapacityTests(unittest.TestCase):
++    def setUp(self):
++        self.scratch = tempfile.TemporaryDirectory(dir=EVIDENCE, prefix='isolated-')
++        self.addCleanup(self.scratch.cleanup)
++        self.root = Path(self.scratch.name)
++        (self.root/'project.json').write_bytes((EVIDENCE/'original/project.json').read_bytes())
++        self.folder = self.root/REL.parent
++        self.folder.mkdir(parents=True)
++        self.raw = (EVIDENCE/'original'/REL).read_bytes()
++        (self.folder/'task.json').write_bytes(self.raw)
++        self.state = json.loads(self.raw)
++
++    def rejected(self, code, function, *args):
++        with self.assertRaises(owner.TaskError) as failure:
++            function(*args)
++        self.assertEqual(failure.exception.code, code)
++
++    def descendant(self):
++        state = copy.deepcopy(self.state)
++        state['revision'] += 1
++        return state
++
++    def intent(self):
++        planned = self.descendant()
++        return dict(schema_version=2, task_id=planned['task_id'],
++                    actor=planned['orchestration']['writer'], execution_id=planned['orchestration']['execution_id'],
++                    generation=1, expected_revision=244, planned_state=planned,
++                    pre_state_sha256=sha(self.raw), post_state_sha256=sha(owner.task_json_text(planned, self.folder).encode()),
++                    response_content='')
++
++    def test_exact_preimage_and_fixed_encoding(self):
++        state, raw = owner.read_task_json(self.folder)
++        self.assertEqual(sha(self.raw), 'dfd67b3b6d8f57709e1864cc31e9259c8b4a108e27ddb90568fde6eaabea2eb6')
++        self.assertEqual(len(self.raw), 994930)
++        self.assertEqual(len(owner.json_text(state).encode()), 1335030)
++        self.assertEqual(owner.task_json_text(owner.canonical_state(state), self.folder).encode(), self.raw)
++        self.assertEqual(owner.validate_state_shape(state, self.folder, raw), [])
++        # Format choice does not depend on the raised selected capacity.
++        self.assertEqual(owner.TASK_ENCODING_CUTOVER_BYTES, 1000000)
++        small = {'value':'x'*999982}
++        self.assertEqual(len(owner.json_text(small).encode()),1000000)
++        self.assertEqual(owner.task_json_text(small),owner.json_text(small))
++        small['value'] += 'x'
++        self.assertNotEqual(owner.task_json_text(small),owner.json_text(small))
++
++    def test_selected_state_cap_and_unrelated_defaults(self):
++        state = self.descendant()
++        # Serialization-bound fixture; it is not a valid lifecycle mutation.
++        state['current_summary'] += 'x'*(2000000-len(owner.task_json_text(state, self.folder).encode()))
++        raw = owner.task_json_text(state,self.folder).encode()
++        self.assertEqual(len(raw),2000000)
++        (self.folder/'task.json').write_bytes(raw)
++        self.assertEqual(owner.read_task_json(self.folder)[0],state)
++        self.rejected('ORCH_STATE_LIMIT',owner.task_json_text,state)
++        self.rejected('ORCH_STATE_LIMIT',owner.task_json_text,state,self.root/'Tasks/unrelated')
++        state['current_summary'] += 'x'
++        self.rejected('ORCH_STATE_LIMIT',owner.task_json_text,state,self.folder)
++        (self.folder/'task.json').write_bytes(raw+b' ')
++        self.rejected('JSON_TOO_LARGE',owner.read_task_json,self.folder)
++        self.assertEqual(owner.MAX_JSON_BYTES,1000000)
++        self.assertEqual(owner.MAX_PAYLOAD_BYTES,1000000)
++        generic=self.root/'generic.json';generic.write_bytes(raw)
++        self.rejected('JSON_TOO_LARGE',owner.read_json_file,generic,'generic')
++        other=copy.deepcopy(self.state);other['task_id']='TASK-20261002-AAAAAAAA'
++        self.rejected('TASK_CAPACITY_ANCESTRY',owner.task_json_text,other,self.folder)
++
++    def test_intent_cap_writer_and_recovery_reader(self):
++        intent=self.intent()
++        intent['response_content']='x'*(2000000-len(owner.transaction_intent_text(intent,self.folder).encode()))
++        raw=owner.transaction_intent_text(intent,self.folder).encode()
++        self.assertEqual(len(raw),2000000)
++        tmp=self.root/'Tasks/.tmp';tmp.mkdir();path=tmp/('TXN-'+'a'*32+'.json');path.write_bytes(raw)
++        self.assertEqual(owner.read_transaction_intent(path,self.root/'Tasks')[0],intent)
++        self.rejected('ORCH_INTENT_LIMIT',owner.transaction_intent_text,intent)
++        unrelated=copy.deepcopy(intent);unrelated['task_id']='TASK-20261002-AAAAAAAA'
++        self.rejected('ORCH_INTENT_LIMIT',owner.transaction_intent_text,unrelated,self.folder)
++        path.write_text(json.dumps(unrelated,separators=(',',':'))+'\n')
++        self.rejected('JSON_TOO_LARGE',owner.read_transaction_intent,path,self.root/'Tasks')
++        intent['response_content']+='x'
++        self.rejected('ORCH_INTENT_LIMIT',owner.transaction_intent_text,intent,self.folder)
++        path.write_bytes(raw+b' ')
++        self.rejected('JSON_TOO_LARGE',owner.read_transaction_intent,path,self.root/'Tasks')
++        forged=self.intent();forged['actor']='/other/writer'
++        self.rejected('TASK_CAPACITY_INTENT',owner.transaction_intent_text,forged,self.folder)
++        forged=self.intent();forged['pre_state_sha256']='0'*64
++        self.rejected('TASK_CAPACITY_INTENT',owner.transaction_intent_text,forged,self.folder)
++        forged=self.intent();forged['post_state_sha256']='0'*64
++        self.rejected('TASK_CAPACITY_INTENT',owner.transaction_intent_text,forged,self.folder)
++
++    def test_ancestry_and_exact_policy_fail_closed(self):
++        changed=copy.deepcopy(self.state);changed['current_summary']+='changed'
++        self.rejected('TASK_CAPACITY_PREIMAGE',owner.task_json_text,changed,self.folder)
++        for field,value in [('writer','/other/writer'),('generation',2),('execution_id','OTHER')]:
++            changed=self.descendant();changed['orchestration'][field]=value
++            self.rejected('TASK_CAPACITY_ANCESTRY',owner.task_json_text,changed,self.folder)
++        changed=self.descendant();changed['orchestration']=None
++        self.rejected('TASK_CAPACITY_ANCESTRY',owner.task_json_text,changed,self.folder)
++        changed=self.descendant();changed['orchestration']['events'][0]['actor']='/other/actor'
++        self.rejected('TASK_CAPACITY_ANCESTRY',owner.task_json_text,changed,self.folder)
++        (self.root/'project.json').write_text('{"project_id":"unrelated"}\n')
++        self.rejected('TASK_CAPACITY_IDENTITY',owner.task_json_text,self.state,self.folder)
++        (self.root/'project.json').write_bytes((EVIDENCE/'original/project.json').read_bytes())
++        # Copy just the reviewed policy into an isolated owner mirror; never alter the staged input.
++        mirror=self.root/'mirror/.agents/skills/agent-task';(mirror/'assets').mkdir(parents=True)
++        original_file=owner.__file__;self.addCleanup(setattr,owner,'__file__',original_file)
++        owner.__file__=str(mirror/'scripts/task_state.py')
++        policy=mirror/'assets/task-capacity-exceptions.json'
++        self.assertIsNone(owner.capacity_policy(self.folder))
++        policy.write_bytes((SKILL/'assets/task-capacity-exceptions.json').read_bytes())
++        self.assertEqual(owner.task_json_text(self.state,self.folder).encode(),self.raw)
++        policy.write_bytes(policy.read_bytes()+b' ')
++        self.rejected('TASK_CAPACITY_POLICY',owner.task_json_text,self.state,self.folder)
++
++
++if __name__=='__main__':
++    unittest.main(verbosity=2)
+--- original/.agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ staged/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -108,8 +108,9 @@
+         ".agents/skills/agent-task/assets/TASK.md.template": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+         ".agents/skills/agent-task/assets/Task-Response.md.template": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+         ".agents/skills/agent-task/scripts/orchestration_state.py": "d4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8",
+-        ".agents/skills/agent-task/scripts/task_state.py": "90c077df7c725b9ed260aaddfcbdf7e5b65e36a7d8d2ba8fb2f02ad8a3f25556",
+-        ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31"
++        ".agents/skills/agent-task/scripts/task_state.py": "7a68b0ac0f6ab90deb3ca996a63818fe7561b1ab58ff613e8dddea46998b3457",
++        ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
++        ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+       }
+     },
+     "trd": {
+--- original/.agents/skills/collaborate/scripts/collaboration_task.py
++++ proposed/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -11,7 +11,7 @@
+ _TASK_MODULES = {}
+ _TASK_LOCK = Lock()
+ # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
+-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '90c077df7c725b9ed260aaddfcbdf7e5b65e36a7d8d2ba8fb2f02ad8a3f25556', '.agents/skills/agent-task/scripts/orchestration_state.py': 'd4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
++OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '7a68b0ac0f6ab90deb3ca996a63818fe7561b1ab58ff613e8dddea46998b3457', '.agents/skills/agent-task/scripts/orchestration_state.py': 'd4901e205c1ed23f9f11a7da5043883dd2df6c8f4e168830ab46913dbc2965f8', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+ 
+ 

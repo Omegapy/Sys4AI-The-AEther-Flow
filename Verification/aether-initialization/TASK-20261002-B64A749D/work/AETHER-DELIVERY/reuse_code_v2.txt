@@ -1,0 +1,53 @@
+
+def reusable_documents(prior_path, manifest, binding, scope):
+    """Reuse only exact successful document evidence from this same owner namespace."""
+    from source_records import retained_scope
+    from validate_delivery import verify_tool_pin
+    if prior_path is None:
+        return {}, None
+    prior_path = local_path(prior_path, regular=True)
+    if not prior_path.is_relative_to(scope) or prior_path.stat().st_size > RECORD_BYTES_MAX:
+        raise DeliveryError('prior_record_scope_or_size')
+    prior = json.loads(prior_path.read_text())
+    if prior.get('owner') != binding or prior.get('state') not in ('failed', 'awaiting_all_page_review', 'accepted'):
+        raise DeliveryError('prior_record_owner_or_state')
+    if retained_scope(binding, prior['owner_admission']) != scope:
+        raise DeliveryError('prior_admission_scope')
+    check_reference(prior['owner_admission'])
+    for ref in prior['implementation'] + [prior['tool_profile']]:
+        check_reference(ref)
+    if prior['limits'] != manifest['limits']:
+        raise DeliveryError('prior_limits_changed')
+    for tool in prior['tools']:
+        verify_tool_pin(tool)
+    for group in prior['trusted_configuration']:
+        for ref in group['files']:
+            check_reference(ref)
+    if prior['state'] == 'accepted':
+        review = json.loads(check_reference(prior['layout_review']).read_text())
+        validate_review(prior, review, prior['originating_candidate_record_sha256'])
+    reusable = {}
+    desired = {d['id']: d for d in manifest['documents']}
+    for document in prior['documents']:
+        if document['id'] in reusable:
+            raise DeliveryError('prior_duplicate_document')
+        # A changed declaration/source is rebuilt; a corrupt output is a diagnosed
+        # failure, never silently accepted or hidden by a cached success label.
+        if document.get('document_contract') != desired.get(document['id']):
+            continue
+        if any(sha(local_path(ROOT / r['path'], regular=True)) != r['sha256'] for r in document['sources']):
+            continue
+        for ref in document['observed_dependencies'] + document['outputs'] + document['page_previews']:
+            check_reference(ref)
+        if document['page_count'] < 1 or document['page_count'] != len(document['page_previews']):
+            raise DeliveryError('prior_page_inventory')
+        if any(not local_path(ROOT / ref['path'], regular=True).is_relative_to(scope) for ref in document['outputs'] + document['page_previews']):
+            raise DeliveryError('prior_output_scope')
+        copy = json.loads(json.dumps(document))
+        copy['reused_from'] = reference(prior_path)
+        copy['prior_owner_admission'] = prior['owner_admission']
+        if prior.get('layout_review'):
+            copy['prior_page_review'] = prior['layout_review']
+        reusable[document['id']] = copy
+    return reusable, reference(prior_path)
+

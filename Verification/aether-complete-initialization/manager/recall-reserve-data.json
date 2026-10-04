@@ -1,0 +1,129 @@
+{
+  "assignment_id": "W-RECALL",
+  "subtask_id": "S-RECALL",
+  "slot": "worker",
+  "role": {
+    "name": "project-sub-agent",
+    "agents_path": "Roles/project-sub-agent/AGENTS.md",
+    "role_path": "Roles/project-sub-agent/ROLE.md",
+    "agents_sha256": "8805e75917354bc6b0c5a034f340bd95d10b446b4d71fb4cfad90b1589c404d1",
+    "role_sha256": "6ee3620b8d3f1eba006d11aca44f1f2f672263cf247711031d1c78806d066547",
+    "catalog": {
+      "path": "Verification/aether-complete-initialization/manager/recall-catalog.json",
+      "sha256": "8999c22bfdc816c40b77d824e47ccbaffc7899669092009501b931a51539113e"
+    }
+  },
+  "fit": {
+    "objective": "Implement exact plan TASK-004 through TASK-007: child core runtime, source reproducibility, saved-note selection and isolated source recall. Manager performs canonical normalization maintenance from returned exact instructions.",
+    "capabilities": [
+      "bounded implementation",
+      "Python runtime setup",
+      "reader isolation and source provenance",
+      "focused regressions"
+    ],
+    "reads": [
+      "AGENTS.md",
+      "SOUL.md",
+      "ROLE.md",
+      "SPECS.md",
+      "Policies",
+      "README.md",
+      ".agents",
+      "reference-assets",
+      "Roles/project-sub-agent",
+      "Tasks",
+      "Implementation_Plans",
+      "TRDs",
+      "Research",
+      "aether-flow-ontology",
+      "Verification",
+      "control_records",
+      "memory.yaml",
+      "ontology.yaml",
+      "ontology-advanced.yaml",
+      "project-app.json",
+      "project.json",
+      "Launch Project.command",
+      "docs",
+      "tools"
+    ],
+    "writes": [
+      "Verification/aether-complete-initialization/work/W-RECALL",
+      ".venv",
+      "tools/runtime",
+      "docs/sys4ai-runtime.md",
+      ".agents/skills/memory/scripts/memory.py",
+      ".agents/skills/memory/scripts/memory_search.py",
+      ".agents/skills/memory/scripts/memory_normalization.py",
+      ".agents/skills/memory/scripts/memory_normalize_pdf.py",
+      ".agents/skills/memory/tests/test_normalization.py",
+      ".agents/skills/memory/tests/test_memory_search.py",
+      ".agents/skills/ontology/scripts/project_app_work.py",
+      ".agents/skills/ontology/scripts/project_app_knowledge.py",
+      ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+      ".agents/skills/ontology/tests/test_project_app_readers.py"
+    ],
+    "deliverable": "Verification/aether-complete-initialization/work/W-RECALL/result.json",
+    "tools": [
+      "exec_command",
+      "send_message"
+    ],
+    "skills": [
+      "communication",
+      "collaborate",
+      "memory",
+      "ontology"
+    ],
+    "authority": "User authorized exact plan implementation including selected local dependency/model provisioning. Worker may create child .venv and declare pinned runtime instructions; no canonical Task/knowledge/configuration publication, no Git, no unrelated changes.",
+    "risk": "Preserve isolation and reviewed owner helper compatibility; no query-side writes/network/import broadening.",
+    "stop": "Stop after required scoped code/core-runtime work and focused checks; return precise owner maintenance requests where manager-only grants apply.",
+    "rationale": "General project role fits selected software/runtime work. Improvement-maintenance is restricted to an isolated candidate workspace and physics-delivery is manuscript-specific."
+  },
+  "runtime": {
+    "tools": [
+      "spawn_agent",
+      "list_agents",
+      "send_message",
+      "followup_task",
+      "interrupt_agent",
+      "wait_agent"
+    ],
+    "depth": 2,
+    "available_slots": 2,
+    "evidence": [
+      {
+        "path": "Verification/aether-complete-initialization/native-capability.json",
+        "sha256": "151a50f53aea3a178ba841d30a084f03c7248f6f2ef11ca4cf45623766acfd93"
+      }
+    ]
+  },
+  "settings": {
+    "effort": null,
+    "evidence": [
+      {
+        "path": "Verification/aether-complete-initialization/native-capability.json",
+        "sha256": "151a50f53aea3a178ba841d30a084f03c7248f6f2ef11ca4cf45623766acfd93"
+      }
+    ],
+    "mode": "verified_inheritance",
+    "model": null
+  },
+  "context": [
+    {
+      "path": "Implementation_Plans/Plan_aether-flow-complete-sys4ai-initialization_2026-10-04_7B06B457/plan.json",
+      "sha256": "562926d6289978d0dd42969bf192682892a5e1648695282899ef24e0024bac86"
+    },
+    {
+      "path": "Verification/aether-complete-initialization/execution-authority.json",
+      "sha256": "7c40499a1592dece5c628f0ee495570036528b8fb8496f89322802b99320bd73"
+    },
+    {
+      "path": "Tasks/Task-implement-aether-flow-complete-sys4ai-initialization-2026-10-03--F0EBF352/artifacts/orchestration/POL-RECALL.json",
+      "sha256": "fc5169f9497ffa283de8fed90e01bacbb741250298d5b068aded5d612b6d6149"
+    },
+    {
+      "path": "Tasks/Task-implement-aether-flow-complete-sys4ai-initialization-2026-10-03--F0EBF352/artifacts/orchestration/baseline_f2628bd774595635a3fcf92a1a7669fc4e53032f19bb0708f264ecfb9bc44a7e.json",
+      "sha256": "f2628bd774595635a3fcf92a1a7669fc4e53032f19bb0708f264ecfb9bc44a7e"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "status": "exact_candidate_review_passed",
+  "operation_id": "ONTGUARD-AETHER-G3-CAPTURE-AWARENESS",
+  "preview_sha256": "a0f974e684a9736054f4e1d144ee0aa658a50776deb942fe5b7ac62c38e1b902",
+  "preview_file": {
+    "path": "Verification/aether-complete-initialization/manager/g3/guard-repair-preview.json",
+    "sha256": "1f8087d7d5e684fe7f9719aa553d89e153b11ad4bbf8649fc3f16da09dbe208e"
+  },
+  "changes": [
+    {
+      "path": ".agents/skills/memory/scripts/memory_capture.py",
+      "expected_sha256": "0d3340dc4657205698416b870d1315d752aa641367d9b70ffc10e479a2967c70",
+      "sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "expected_sha256": "a0771eb2b011aa6656c3de49b9898b8057b274ecee16d36cc4c197f27c5bff3d",
+      "sha256": "3a8e780ceab49fd4ef322c06ba04104e7992e418f06120dc4fc6eab831200b62"
+    },
+    {
+      "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-G3-CAPTURE-AWARENESS-adapters.json",
+      "expected_sha256": null,
+      "sha256": "6423f4a0e637f0c519f603f57ffa2ef2d14143ffe66685cff25d115e47565b5f"
+    },
+    {
+      "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-G3-CAPTURE-AWARENESS-bootstrap.json",
+      "expected_sha256": null,
+      "sha256": "cbada5375626be63def0faaf44baaf20ca24da7b31df93e7e97a45a908222da7"
+    },
+    {
+      "path": "ontology-advanced.yaml",
+      "expected_sha256": "a023fcac3642ec820672044f5999a009868e6304be59bf362d2dcd465ba441ab",
+      "sha256": "67ed7c7b2aa596f53653afe8fb124945d75aa6503edfff4d5a3e14b072fe8449"
+    }
+  ],
+  "candidate_manifest": {
+    "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/candidate-manifest.json",
+    "sha256": "3be8dd8b99aac96d93f5c2a81d91f12f73d8e5a9b5d3050a05c8456a84426057"
+  },
+  "focused": {
+    "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/focused-result.json",
+    "sha256": "3ffa41f9a83733567ea334716b6e19a1ddc9efb20f96d1cd597b08ccbc9b39e4"
+  },
+  "coverage": {
+    "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/coverage-validation.json",
+    "sha256": "daade2e96518ce95f1e4336956cbd4e9aff8888b7da31a504d3e7a11a7668b8a"
+  },
+  "verification": {
+    "path": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/guard-family-evidence-candidate.json",
+    "sha256": "20375e68199ccfbaac79283b387b8258f3e811c05d64fa522985c924a1d20d97"
+  },
+  "separate_metadata_candidates": [
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_task.py",
+      "candidate": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/candidate/.agents/skills/collaborate/scripts/collaboration_task.py",
+      "expected_sha256": "df5694f95a1ffb846fbee8dcf62736eff6b078273d209d4bdad118d8f692faf8",
+      "sha256": "a4318b3abeb58338ba7d899275da2dca21d3caf89541cf402aff37258b885d12",
+      "bytes": 16127
+    },
+    {
+      "path": ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+      "candidate": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/candidate/.agents/skills/ontology/assets/project-app/owner-compatibility.json",
+      "expected_sha256": "0b78ad7632fced3cdae0c3b2242f590fcd2001406c61f640d0390848645bef0b",
+      "sha256": "1791e3dd3d97076c11ca001644954c7391dc23f9d3cf3badb1df623c7b15fed6",
+      "bytes": 9904
+    },
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_install.py",
+      "candidate": "Verification/aether-complete-initialization/work/W-CAPTURE-REPAIR-G3/candidate/.agents/skills/collaborate/scripts/collaboration_install.py",
+      "expected_sha256": "beb4c46d69641d136cb2245292bd32fe94996d29f936dc31b5c7b3835471956d",
+      "sha256": "007f820c92d7479804ab1860a5c6081644571ea5c93a1314702468165294e857",
+      "bytes": 12103
+    }
+  ],
+  "review": "Inspected five minimal source diffs and actual focused tests. Capture target only changes to MEMORY; set_capture target unchanged. Task change is one already-reviewed Curator hash; capacity/lifecycle logic exact. Actual owner verifies12fresh affected cases plus36explicitly retained unaffected cases; no bound changes. No root edit performed by preview."
+}

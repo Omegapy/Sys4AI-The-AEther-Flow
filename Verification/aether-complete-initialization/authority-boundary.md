@@ -1,0 +1,13 @@
+# Execution authority and prerequisite record
+
+The current user requested `/goal implement` the exact PLAN-20261004-7B06B457. This authorizes the selected local implementation, configuration, project-local runtime and model provisioning, source-backed knowledge publication through existing owners, and focused verification described by that plan. It does not authorize Git publication, deployment, external communications, unattended AI, new physical premises, or unrelated changes.
+
+The native goal is active. The selected managed plan remains draft revision 1 and its source TRD remains draft revision 1. Their separate explicitly activated tracking skills have not been invoked for mutation. The previous completed qualification Task and completed plan remain preserved. No old execution is resumed.
+
+The project Task skill separately requires an explicit new-Task choice. That choice was requested through the asynchronous user-input tool and is pending. No Task creation, manager reservation or agent dispatch has occurred. `proposed-task-payload.json` is reviewable intake data only. Native tool inspection reports four total slots and only `/root` running. Full-history spawning inherits the host model and effort without overrides; the current local configuration has no observed sub-agent override.
+
+The Director completed the prerequisites permitted before governed dispatch: current source and preservation hashes, all 18 initial audit dispositions, exact review of both earlier Task-capacity maintenance receipts, and the checked collaboration installation renewal. The owner function validates prior inventory, complete current package, trusted owner profile, current evidence and preserved sources, then exclusively creates the separate installation record. It never replaces the original setup receipt.
+
+Six focused renewal checks and all five existing Task-capacity checks passed. Current Task validation is valid. All 845 files across the 18 protected paths remain byte-identical to the pre-implementation baseline. The isolated test first encountered macOS temporary-path normalization; resolving the fixture root corrected the test setup, with no live write on that failed attempt.
+
+After explicit Task selection, the distinct manager receives sole canonical Task ownership via the existing reservation, actual native receipt and activation sequence. It must inspect current prerequisites, manage the remaining phase work, retain exact requirement evidence and perform the existing project memory completion checkpoint within the granted project-local scope. Global Codex memory is outside this work.

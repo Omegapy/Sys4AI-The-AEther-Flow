@@ -1,0 +1,45 @@
+{
+  "operation_id": "records-publication-blocker-v5",
+  "thread_id": "records-publication-validation",
+  "reply_to": null,
+  "supersedes": "AETHER-RECORDS.records-publication-blocker-v4",
+  "subtask": "RESEARCH-RECORDS",
+  "type": "blocker",
+  "title": "Lifecycle repaired; publication family hash needs owner renewal",
+  "body": "The bounded lifecycle correction now admits only the exact historical or published tuple, binds published document identity and canonical PDF hash, and retains real owner/page-review checks. The one historical/recovery/stale/lifecycle test passes. Actual production validation ran once and passed schema admission but stopped at family_delivery_stale: the schema-pin-only family change is not the exact family hash bound by the unchanged publication journal. Scientific TeX, all9PDFs, original recovery copies and build/page/publication evidence remain unchanged. No owner proof or freshness gate was weakened.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "AETHER-MANAGER-G2"
+  ],
+  "requested_response": "Have the actual publication owner resolve the exact family-reference binding before admitted current-delivery revalidation; stop this worker at its bounded evidence return.",
+  "urgency": "blocker",
+  "targets": [
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Research/manuscript-family.json",
+      "sha256": "caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3"
+    },
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/research-records/publication-binding-blocker-v5.json",
+      "sha256": "5bd63e90094362b31de6e26bc240e18c97a953236b7e7d560e34d79ea0ece67e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/research-records/actual-family-validation-v5.json",
+      "sha256": "f14dc4bcc85fad0b577a4693f5dbe517f2b2e12c4fa7efce111224e56e0ab1cd"
+    },
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/research-records/focused-check-v5.json",
+      "sha256": "059723d1859f55840c03d93b99481642255452079568d2a546675e175e9341c4"
+    },
+    {
+      "path": "Projects/Sys4AI-The-AEther-Flow/Verification/aether-initialization/research-records/lifecycle-correction-v5.diff",
+      "sha256": "33fb8cc34352054b986041a72fe0e1eb5b9737110a0fc0c011e608764d9e8a54"
+    }
+  ],
+  "limitations": [
+    "The actual9current-delivery validation remains blocked. No rebuild, re-review or journal mutation was performed."
+  ],
+  "material": true
+}
