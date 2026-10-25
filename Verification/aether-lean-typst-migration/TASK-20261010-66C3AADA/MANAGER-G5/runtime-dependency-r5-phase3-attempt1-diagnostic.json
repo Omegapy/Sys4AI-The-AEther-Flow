@@ -1,0 +1,88 @@
+{
+  "kind": "bounded_actual_preflight_failure_diagnostic",
+  "actual_attempt_terminal": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v3/acquisition-attempt1-terminal.json",
+    "sha256": "fc474e0530956b6ec6bf1ff7d464c012b925591a468845320033086c55e0b775"
+  },
+  "actual_observation": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v3/run-curl-version/observation.json",
+    "sha256": "cdfda7e2260f7ec313819c24603d713094e1b4a93e7e85cea4325e556633f9ee"
+  },
+  "actual_result": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v3/run-acquisition/result.json",
+    "sha256": "afbb7e66430017c7042a863315cc87db7f0ac765a5421fb7145c50350dee256c"
+  },
+  "read_chunks": [
+    "865184",
+    "eed225",
+    "605573",
+    "4c3181"
+  ],
+  "crash_report_source": {
+    "path": "/Users/alex.omegapy/Library/Logs/DiagnosticReports/curl-2026-10-22-161817.ips",
+    "sha256": "0163f1e880dd1d361b514b4b901c1cae84a96e1c17f4d43225464f1e7f09d119",
+    "bytes": 6924
+  },
+  "crash_selected_fields": {
+    "pid": 74879,
+    "procName": "curl",
+    "procPath": "/usr/bin/curl",
+    "parentPid": 74878,
+    "parentProc": "Python",
+    "captureTime": "2026-10-22 16:18:17.5645 -0600",
+    "exception": {
+      "codes": "0x0000000000000000, 0x0000000000000000",
+      "rawCodes": [
+        0,
+        0
+      ],
+      "type": "EXC_CRASH",
+      "signal": "SIGABRT"
+    },
+    "termination": {
+      "namespace": "<0x23>",
+      "flags": 582,
+      "code": 2
+    },
+    "faultingThread": 0
+  },
+  "faulting_frames": [
+    "__abort_with_payload",
+    "abort_with_payload_wrapper_internal",
+    "abort_with_reason",
+    "ignition_halt",
+    "boot_boot",
+    "ignite",
+    "dyld4::CacheFinder::CacheFinder(dyld4::ProcessConfig::Process const&, dyld4::ProcessConfig::Logging const&, dyld4::SyscallDelegate&)",
+    "dyld4::ProcessConfig::DyldCache::DyldCache(dyld4::ProcessConfig::Process&, dyld4::ProcessConfig::Security const&, dyld4::ProcessConfig::Logging const&, dyld4::SyscallDelegate&, lsl::Allocator&, dyld4::ProcessConfig const&)",
+    "dyld4::ProcessConfig::ProcessConfig(dyld4::KernelArgs const*, dyld4::SyscallDelegate&, lsl::Allocator&)",
+    "dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const",
+    "start"
+  ],
+  "actual_log_observation": {
+    "argv": [
+      "/usr/bin/log",
+      "show",
+      "--start",
+      "2026-10-22 16:18:15",
+      "--end",
+      "2026-10-22 16:18:20",
+      "--style",
+      "compact",
+      "--predicate",
+      "eventMessage CONTAINS \"74879\""
+    ],
+    "chunk_id": "4c3181",
+    "exit_code": 0,
+    "relevant_line": "2026-10-22 16:18:17.585 E kernel[0:1335a4d] (Sandbox) Sandbox: curl(74879) deny(1) file-read-data /",
+    "other_returned_lines": "AMFI core-dump/exception-handler and ReportCrash processing messages; no additional denied path."
+  },
+  "source_search": {
+    "chunk_id": "6fe319",
+    "exit_code": 1,
+    "scope": "Cryptex/Preboot/dyld strings in installed runner and retained phase2 policies; no matches; no absence or cause inference."
+  },
+  "assessment": "The matching process crash occurs in dyld CacheFinder/ignition startup, and the exact kernel record denies file-read-data on the root directory. Current policy allows only metadata on literal /. This supports a narrow literal-directory read correction; no claim that a subsequent run has succeeded.",
+  "next_bounded_change": "Prepare immutable successor policies adding only file-read-data for literal / (no subtree read), fresh attempt output paths, exact unchanged driver/supervisor/adapter/tool/source bindings and explicit preserved failure. No invocation until new exact release; no installed/native profile change.",
+  "limits": "Selected local operational diagnostics only; no other crash contents copied, no candidate inspection, no rerun, no network or installed mutation."
+}

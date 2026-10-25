@@ -1,0 +1,14 @@
+# Guard inventory recovery boundary at Task504
+
+The actual assignment.observe operation failed before mutation at the immutable diagnosis in guard-inventory-gate-r504.json. Both solver native handles and all reported subprocesses are terminal. Their partial candidate contents remain sealed. No owner, guard, capacity or plan change has been made.
+
+The guard recursively snapshots every nonhidden regular file in Tasks twice conceptually: as global authority context and as the response transaction target. Its 128 MiB aggregate byte bound is distinct from the Task-specific 2 MB record capacity and the qualified native 256 MiB output ceiling. Exact current inventory is 1,072,165,982 bytes in 2,091 files. Of that, canonical records, responses and registered artifacts outside artifacts/orchestration/work total 8,361,946 bytes in 1,371 files. Work namespaces total 1,063,804,036 bytes in 720 files. These counts use path/stat metadata only, without inspecting scientific bodies.
+
+The separate guard repair interface does not escape this condition: preview_repair invokes _context, which recursively includes Tasks, and apply repeats it before accepting a new intent. Ordinary Task reservation and supported guard preview are consequently both held. The existing owner remains MANAGER-G5; no replacement or false stop receipt is warranted.
+
+## Candidate design directions, not approved implementation
+
+1. Scope guard authority/transaction snapshots to actual canonical Task records, response/history and registered artifacts, while separately binding exact explicit reviewed source references. Worker work directories are noncanonical execution artifacts under their original producer and formal/delivery readers. This would address the mismatch between managed-store mutations and native output sizes. It needs an explicit complete proof of which actual owner writes and sources remain covered, pathname/symlink handling, deterministic membership/change detection and current owner checks. Merely changing response_transaction targets is insufficient because global _context also selects Tasks.
+2. A narrowly selected larger streaming inventory could retain full byte coverage, but introduces another finite aggregate ceiling and could exceed the guard semantic decision budget as the full original corpus grows. It must not be selected merely to get this operation past the present failure. No such cap change is currently authorized.
+
+Both directions still require a supported, exact pre/post recovery-bootstrap route because the installed old preview is already blocked. No current proposal changes guard allowlists, disables validation, edits canonical Task bytes, deletes/relocates evidence, changes scientific inputs or launches an unadmitted worker. A bootstrap transition must be explicitly resolved and reviewed before authorship/adoption. Existing native and delivery repairs remain pending behind this ownership boundary.

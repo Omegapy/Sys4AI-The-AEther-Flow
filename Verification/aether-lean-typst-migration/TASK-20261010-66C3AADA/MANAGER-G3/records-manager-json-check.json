@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "tools/physics/source_records.py",
+    "sha256": "1390d0a829261550512d0644b1b60bb9dab370b9df3053303c7bb88bc76b1429"
+  },
+  "argv": [
+    ".venv/bin/python",
+    "-B",
+    "focused inline load_json check"
+  ],
+  "checks": [
+    {
+      "case": "overflow",
+      "outcome": "nonfinite_json"
+    },
+    {
+      "case": "nested-negative",
+      "outcome": "nonfinite_json"
+    },
+    {
+      "case": "literal",
+      "outcome": "nonfinite_json"
+    },
+    {
+      "case": "finite",
+      "outcome": "finite_accepted"
+    }
+  ],
+  "exit_code": 0,
+  "limit": "Focused numeric parser check only."
+}

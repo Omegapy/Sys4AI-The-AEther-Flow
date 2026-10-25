@@ -1,0 +1,67 @@
+{
+  "kind": "bounded_primary_and_pinned_representation_evidence",
+  "observer": "/root/migration_manager_g5",
+  "pinned_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/typst/hayagriva/v0.10.1/src/types/strings.rs",
+      "source": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-case-sources/hayagriva-v0.10.1-strings.rs",
+        "sha256": "50a7b316cce1d4ce5168d0877a9f8ea5c611099f97b63e2c1b986f6d9530f4ac"
+      }
+    }
+  ],
+  "case_diagnosis": "Manager and root independently read pinned FormatString visitor: outer map Full consumes value/short before Val, so outer verbatim is ignored. The nested ChunkedString map honors its own verbatim flag. Move the existing flag to that native-supported inner map while preserving every literal source string; no style/runtime patch.",
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0204062",
+      "attribution": "Root direct primary source read.",
+      "observation": "The exact journal title contains capital A, agreeing with retained original bibliography."
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0402005",
+      "attribution": "Manager direct web read.",
+      "observation": "Published author metadata remains T.Jacobson and D.Mattingly; submitter is TheodoreA.Jacobson."
+    },
+    {
+      "url": "https://physics.umd.edu/~jacobson/",
+      "attribution": "Manager and root independently read official author page.",
+      "observation": "The page explicitly identifies TheodoreA.(Ted)Jacobson, establishing the named Ted representation used by the existing2001/1995 source."
+    },
+    {
+      "url": "https://ceps.unh.edu/person/david-mattingly",
+      "attribution": "Manager and root independently read official author page.",
+      "observation": "David Mattingly lists both exact2001and2004 PhysicalReviewD DOIs among his publications; the existing David and D. forms refer to this same author."
+    },
+    {
+      "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.64.024028",
+      "attribution": "Root direct official publisher read.",
+      "observation": "Retains published2001full-name form."
+    },
+    {
+      "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.70.024003",
+      "attribution": "Root direct official publisher read.",
+      "observation": "Retains published2004initial-name form; do not erase its provenance."
+    }
+  ],
+  "allowed_identity_normalization": {
+    "entry": "JacobsonMattingly2004",
+    "given_name_fields": [
+      {
+        "index": 0,
+        "original": "T.",
+        "native_consistent_identity": "Ted"
+      },
+      {
+        "index": 1,
+        "original": "D.",
+        "native_consistent_identity": "David"
+      }
+    ],
+    "preservation": "Original printed T./D.forms and exact original source files remain immutable; native same-person normalization is explicit and attributable, not a claim those full names were printed in the2004metadata."
+  },
+  "actual_r4": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/round4/probe-result.json",
+    "sha256": "052106eebb66040f90eb0efddbacb79ad9d62cfce17b8598449467336db2429f"
+  },
+  "limits": "No source text string, date/version/DOI/URL/title/author identity is changed by this proposed representation repair. Exact two-name normalization and text-identical case-wrapper conversion require a new ordinary current owner handoff and actual native output before adoption. No hypothetical new defect or unrelated normalization authorized."
+}

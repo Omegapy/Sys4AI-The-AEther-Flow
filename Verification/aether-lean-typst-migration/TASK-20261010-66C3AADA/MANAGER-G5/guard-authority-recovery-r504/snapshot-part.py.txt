@@ -1,0 +1,134 @@
+def _snapshot(root, paths, *, task_store=False):
+    """Bound selected bytes; only internal Task-store discovery prunes work.
+
+    Explicit paths are traversed independently, even below a pruned ancestor.
+    Producer work is not canonical authority. Its consumers retain their full
+    content checks; this guard binds authority and explicitly selected inputs.
+    """
+    result, count, visited = {}, 0, set()
+    root = Path(root)
+    work_roots, authority = {}, {}
+
+    def identity(st):
+        return (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+    def members(path):
+        found = []
+        with os.scandir(path) as entries:
+            for entry in entries:
+                if entry.name.startswith('.'):
+                    continue
+                fail(len(found) < MAX_FILES, 'guard_resource_limit', 'Guard directory membership exceeds its supported bound.')
+                found.append(Path(entry.path))
+        return sorted(found)
+
+    def read_file(path, remaining):
+        # Check length before allocation, and reject replacement during read.
+        with path.open('rb') as stream:
+            before = os.fstat(stream.fileno())
+            fail(stat.S_ISREG(before.st_mode), 'guard_scope', 'A selected guard input is not a regular file.')
+            fail(before.st_size <= remaining, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
+            raw = stream.read(remaining + 1)
+            after = os.fstat(stream.fileno())
+        current = path.lstat()
+        fail(not stat.S_ISLNK(current.st_mode) and identity(before) == identity(after) == identity(current),
+             'guard_stale', 'Selected guard input changed during hashing.')
+        fail(len(raw) <= remaining, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
+        return raw
+
+    def marker(path):
+        st = path.lstat()
+        fail(stat.S_ISDIR(st.st_mode), 'guard_scope', 'Canonical work boundary must be a real directory.')
+        return {'kind': 'task-work-directory', 'device': st.st_dev, 'inode': st.st_ino}
+
+    if task_store and 'Tasks' in paths and (root / 'Tasks').exists():
+        store = checked_path(root, 'Tasks')
+        fail(store.is_dir(), 'guard_scope', 'Canonical Task store is not a directory.')
+        from ontology_authority import read_task
+        ids = set()
+        for folder in members(store):
+            fail(not folder.is_symlink(), 'guard_scope', 'Task authority cannot contain symbolic links.')
+            if folder.name == 'INDEX.md':
+                fail(folder.is_file(), 'guard_scope', 'Task index must be a regular file.')
+                continue
+            fail(folder.is_dir(), 'guard_scope', 'Unexpected canonical Task entry.')
+            canonical = checked_path(root, folder.relative_to(root).as_posix() + '/task.json')
+            fail(canonical.is_file(), 'guard_scope', 'Canonical Task authority is missing.')
+            checksum = digest(read_file(canonical, MAX_BYTES))
+            try:
+                state, _ = read_task(root, canonical.relative_to(root).as_posix())
+            except Exception as exc:
+                raise GuardError('guard_task_authority', 'Installed Task reader rejected canonical authority.',
+                                 {'failure_type': type(exc).__name__}) from exc
+            fail(digest(read_file(canonical, MAX_BYTES)) == checksum, 'guard_stale', 'Task authority changed during classification.')
+            fail(state['task_id'] not in ids, 'guard_ambiguous', 'Duplicate canonical Task identity.')
+            ids.add(state['task_id'])
+            authority[canonical.relative_to(root).as_posix()] = checksum
+            if state['schema_version'] != 2:
+                continue
+            work = folder / 'artifacts/orchestration/work'
+            if work.exists() or work.is_symlink():
+                checked_path(root, work.relative_to(root).as_posix())
+                work_roots[work.relative_to(root).as_posix()] = (False, marker(work))
+            for aid in state['orchestration']['assignments']:
+                prefix = work / aid
+                if not prefix.exists() and not prefix.is_symlink():
+                    continue
+                checked_path(root, prefix.relative_to(root).as_posix())
+                boundary = marker(prefix)
+                for artifact in state['orchestration']['artifacts'].values():
+                    registered = checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
+                    fail(not registered.is_relative_to(prefix), 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
+                work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
+
+    def add(relative, value):
+        if relative not in result:
+            fail(len(result) < MAX_FILES, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
+        result[relative] = value
+
+    def visit(path, *, discovery=False, top=False):
+        nonlocal count
+        relative = path.relative_to(root).as_posix()
+        if any(part.startswith('.') for part in Path(relative).parts if part != '.sys4ai'):
+            return
+        # Bound enumeration as well as retained entries, before recursion.
+        if relative not in visited:
+            fail(len(visited) < MAX_FILES, 'guard_resource_limit', 'Guard traversal exceeds its supported bound.')
+            visited.add(relative)
+        checked_path(root, relative)
+        try:
+            observed = path.lstat()
+        except FileNotFoundError:
+            fail(top, 'guard_stale', 'Guard membership changed during traversal.')
+            add(relative, None)
+            return
+        fail(not stat.S_ISLNK(observed.st_mode), 'guard_scope', 'Target inventory contains a symbolic link.')
+        if stat.S_ISDIR(observed.st_mode):
+            if discovery and relative in work_roots:
+                prune, expected = work_roots[relative]
+                fail(marker(path) == expected, 'guard_stale', 'Work boundary changed during classification.')
+                add(relative, expected)
+                if prune:
+                    return
+            elif top:
+                add(relative, None)
+            before = (observed.st_dev, observed.st_ino)
+            for item in members(path):
+                visit(item, discovery=discovery)
+            after = path.lstat()
+            fail(stat.S_ISDIR(after.st_mode) and (after.st_dev, after.st_ino) == before,
+                 'guard_stale', 'Guard directory identity changed during traversal.')
+        else:
+            fail(stat.S_ISREG(observed.st_mode), 'guard_scope', 'Target inventory contains an unsupported file type.')
+            # A selected leaf is charged once even when also discovered above.
+            if relative in result:
+                return
+            raw = read_file(path, MAX_BYTES - count)
+            checksum = digest(raw)
+            fail(relative not in authority or authority[relative] == checksum, 'guard_stale', 'Task authority changed after classification.')
+            count += len(raw)
+            add(relative, checksum)
+
+    for relative in sorted(set(paths)):
+        visit(checked_path(root, relative), discovery=task_store and relative == 'Tasks', top=True)
+    return result

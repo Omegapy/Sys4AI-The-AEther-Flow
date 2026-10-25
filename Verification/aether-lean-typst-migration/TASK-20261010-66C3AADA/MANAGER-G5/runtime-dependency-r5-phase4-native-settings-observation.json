@@ -1,0 +1,78 @@
+{
+  "at": "2026-10-22T23:11:06.980364+00:00",
+  "method": "Read-only exact-ID selected metadata query from registered native runtime database; no rollout message/candidate content read.",
+  "database": "/Users/alex.omegapy/.codex/state_5.sqlite",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "rollout_path": "/Users/alex.omegapy/.codex/sessions/2026/10/10/rollout-2026-10-10T09-22-14-01a12668-55c4-7ab3-a040-31cc870dd8b3.jsonl",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "agent_path": null,
+      "thread_source": "user"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "rollout_path": "/Users/alex.omegapy/.codex/sessions/2026/10/10/rollout-2026-10-10T13-06-52-01a12735-fd3b-72c0-9878-0ae247bda68b.jsonl",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "agent_path": "/root/migration_manager_g5",
+      "thread_source": "subagent"
+    },
+    {
+      "id": "01a12904-db92-7dd3-aee3-16236144abb5",
+      "rollout_path": "/Users/alex.omegapy/.codex/sessions/2026/10/10/rollout-2026-10-10T21-32-26-01a12904-db92-7dd3-aee3-16236144abb5.jsonl",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/runtime_revalidation\",\"agent_nickname\":\"Averroes\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "agent_path": "/root/migration_manager_g5/runtime_revalidation",
+      "thread_source": "subagent"
+    },
+    {
+      "id": "01a12b8d-2fee-75f3-b4bb-c2e4e19266c6",
+      "rollout_path": "/Users/alex.omegapy/.codex/sessions/2026/10/11/rollout-2026-10-11T09-20-35-01a12b8d-2fee-75f3-b4bb-c2e4e19266c6.jsonl",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/native_trust\",\"agent_nickname\":\"Pasteur\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "agent_path": "/root/migration_manager_g5/native_trust",
+      "thread_source": "subagent"
+    }
+  ],
+  "root_independent_metadata_observations": {
+    "sqlite_chunk": "a3c43b",
+    "latest_turn_context_chunk": "70e752",
+    "source": "Root direct collaboration message",
+    "all_model": "gpt-6-astra",
+    "all_effort": "xhigh",
+    "turn_context_timestamps": {
+      "root": "2026-10-22T22:29:05.390Z",
+      "manager": "2026-10-22T23:03:10.803Z",
+      "runtime": "2026-10-22T22:11:05.135Z",
+      "native_trust": "2026-10-22T19:49:31.982Z"
+    }
+  },
+  "config_sha256": "81e97429e55a0b8bdf1b1ab5e266bc72b18833c5a6ef6f45f85a9db3c59996b9",
+  "global_default": {
+    "model": "gpt-6-astra",
+    "effort": "medium"
+  },
+  "agent_default_or_custom_overrides": false,
+  "effective_current_native_equality": true,
+  "effective_model": "gpt-6-astra",
+  "effective_effort": "xhigh",
+  "canonical_settings": {
+    "effort": null,
+    "evidence": [
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-capability.json",
+        "sha256": "6395dedfa1d3825127689d2f8a4c6b6b5befc0e1bb3c17ddb1cec380637e7ea5"
+      }
+    ],
+    "mode": "verified_inheritance",
+    "model": null
+  },
+  "disposition": "Global medium is not an existing native setting. Historical high observations retain historical attribution. Current native root/manager/runtime/native_trust settings are equal xhigh; canonical verified_inheritance/null selectors remain truthful and require no override, replacement, or user approval.",
+  "mutation": false
+}

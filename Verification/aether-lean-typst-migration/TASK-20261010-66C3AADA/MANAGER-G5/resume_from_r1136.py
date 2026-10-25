@@ -1,0 +1,24 @@
+"""Resume the same exact paused execution through installed public owners."""
+from operate import *
+from track_progress import CMD,PLAN,AUTH
+from resume_from_r958 import run,keep
+s=state();assert s['revision']==1136 and s['status']=='paused' and s['orchestration']['stage']=='stopped'
+assert s['orchestration']['writer']=='/root/migration_manager_g5' and s['orchestration']['generation']==5
+cp=json.loads((BASE/'PAUSED-HANDOFF-r1136.json').read_bytes());assert ref(BASE/'PAUSED-HANDOFF-r1136.json')['sha256']=='5734003e1dae5c054b90024619f2f5c7a055a3170eeb821286827e8b5c42251b'
+for key in ['task','plan']:assert ref(cp[key]['current']['path'])==cp[key]['current']
+pre=ref(BASE/'resume-r1136-read-only-preflight.json');assert pre['sha256']=='2d990b8f53f600b03faa1fa1f8d2f1a835a6245dd41c4ea7eef43fc20acdc407';pv=json.loads((ROOT/pre['path']).read_bytes());assert pv['status']=='passed' and not pv['mismatches']
+reason='Human explicitly requested resume implementing PLAN-20261010-626FC890 from PAUSED-HANDOFF-r1136.json. Resume same MANAGER-G5/execution/generation5 and inherited settings; preserve all original scope and evidence.'
+response={'work_completed':['Reopened exact paused checkpoint and current authority, settings, role catalog and affected input bindings.'],'verification_evidence':[pre['path']+' SHA256 '+pre['sha256']],'user_response_summary':'Resume the same full migration execution from its exact paused checkpoint.','current_summary':'Current runtime/native/publication/delivery/target evidence and both R7 mapped passes are retained. Same senior has partial source/manifest but no finished synthesis or native draft. Original009 integrated acceptance and later units remain incomplete; all33 requirements/34 units/nine papers retained.','next_step':'Resume SAME G5-PROJECTOR-SEN with exact unchanged inputs, fresh current admission and participant checkpoints, then NEW release for outstanding synthesis/native draft duties. No IMPL before genuine current acceptance.','blockers':[],'open_questions':[],'relevant_files':[]}
+cmd=[PYTHON,'-B',str(ROOT/'.agents/skills/agent-task/scripts/task_state.py'),'--project-root',str(ROOT),'--format','json']
+run('resume-r1136-execution-exec.json',cmd+['orchestrate',TASK,'--expected-revision','1136'],{'event':{'event_id':'G5-1137','actor':'/root/migration_manager_g5','execution_id':s['orchestration']['execution_id'],'generation':5,'kind':'execution.resume','data':{'settings':s['orchestration']['settings'],'reason':reason}},'response':response});assert state()['revision']==1137
+print(json.dumps({'operation':'execution.resume','task_revision':1137}),flush=True)
+s=state();run('resume-r1136-task-exec.json',cmd+['record-response',TASK,'--expected-revision',str(s['revision'])],{**response,'actor':'/root/migration_manager_g5','execution_id':s['orchestration']['execution_id'],'generation':5,'status_after':'open','status_reason':reason});assert state()['revision']==1138
+print(json.dumps({'operation':'Task open','task_revision':1138}),flush=True)
+current=run('resume-r1136-plan-before.json',CMD+['show',PLAN]);m=current['plan'];assert m['revision']==359 and m['plan_status']=='paused'
+run('resume-r1136-plan-exec.json',CMD+['set-status',PLAN,'--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--status','in_progress','--reason',reason,'--confirmed'])
+current=run('resume-r1136-plan-after-status.json',CMD+['show',PLAN]);m=current['plan']
+run('resume-r1136-unit-exec.json',CMD+['update-task',PLAN,'TASK-009','--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--input','-'],{'patch':{'status':'in_progress','pause_reason':None},'summary':'Resume original009 after explicit user instruction. Both current R7 candidates/mapped passes and exact senior partial source/manifest remain; its old release stays superseded until fresh checkpoints and NEW release. No current synthesis acceptance inferred.','authority_basis':AUTH})
+run('resume-r1136-task-validation.json',cmd+['validate',TASK]);run('resume-r1136-plan-validation.json',CMD+['validate',PLAN])
+s=state();p=json.loads((ROOT/cp['plan']['current']['path']).read_bytes());assert s['revision']==1138 and p['revision']==361 and len(p['requirements'])==33 and len(p['tasks'])==34
+out={'task':ref(TASKDIR/'task.json'),'task_revision':s['revision'],'task_status':s['status'],'stage':s['orchestration']['stage'],'writer':s['orchestration']['writer'],'generation':5,'plan':ref(cp['plan']['current']['path']),'plan_revision':p['revision'],'plan_status':p['status'],'unit009':next(x['status'] for x in p['tasks'] if x['task_id']=='TASK-009'),'preflight':pre,'native_goal':'Root reports actual active after explicit user resume; no manager goal mutation.','curator':'This return session was already completed once by root; pending maintenance preserved, no duplicate collection.'}
+print(json.dumps({'outcome':keep('resume-r1136-outcome.json',out),**out}),flush=True)

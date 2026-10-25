@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "observations": [
+    {
+      "case": "old-helper-old-policy",
+      "passed": true,
+      "state_capacity": 2000000,
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "old-helper-new-policy-rejected",
+      "passed": true,
+      "rejected": "invalid_task",
+      "cause": "TASK_CAPACITY_POLICY",
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "bridge-helper-old-policy",
+      "passed": true,
+      "state_capacity": 2000000,
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "bridge-helper-new-policy",
+      "passed": true,
+      "state_capacity": 6000000,
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "final-helper-new-policy",
+      "passed": true,
+      "state_capacity": 6000000,
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "final-helper-old-policy-rejected",
+      "passed": true,
+      "rejected": "invalid_task",
+      "cause": "TASK_CAPACITY_POLICY",
+      "complete_fresh_owner": true
+    },
+    {
+      "case": "bridge-helper-unknown-policy-rejected",
+      "passed": true,
+      "rejected": "invalid_task",
+      "cause": "TASK_CAPACITY_POLICY",
+      "complete_fresh_owner": true
+    }
+  ],
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "84eb5efccc5509dc532825900912c433a00c064be899d789355059f290819cad"
+  },
+  "task_bytes": 1964823,
+  "bridge": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-bridge-r603-v4/task_state-bridge.py",
+    "sha256": "4c74eaa50f73ba052c0870ff906e057aff635caad3ce9ff784e79660384758b8"
+  },
+  "final_helper": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-CAPACITY/round2/candidate-v3/.agents/skills/agent-task/scripts/task_state.py",
+    "sha256": "2919cdce07167ce98018d1a03de48dad293a7c409cf21f3f470ac99cf95cc246"
+  },
+  "old_policy": {
+    "path": ".agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json",
+    "sha256": "d68df0387cf03f4914670078140941c6f3f8ae8582bee210174303256a260e03"
+  },
+  "new_policy": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-CAPACITY/round2/candidate-v3/.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json",
+    "sha256": "ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7"
+  },
+  "limits": [
+    "Isolated full-module owner reads only; no live publication, native receipt or Task mutation.",
+    "Temporary helper accepts exactly existing2M and reviewed6M policies for the unchanged selected Task.",
+    "Final single-pin candidate remains unchanged; defaults and all identity/ancestry checks remain verbatim.",
+    "Ordinary guard previews and exact manager/Director review remain required before installation."
+  ]
+}

@@ -1,0 +1,15 @@
+from track_progress import *
+s=state();assert s['revision']==421
+assessment=json.loads((BASE/'native-round4-manager-assessment.json').read_text());assert assessment['eligible'] and not assessment['pending']
+p=call(['show',PLAN]);assert p['plan']['revision']==78
+t=next(t for t in p['data']['canonical']['tasks'] if t['task_id']=='TASK-008');assert t['status']=='in_progress'
+locator='Verification/aether-lean-typst-migration/'+TASK+'/MANAGER-G5/native-round4-inspection.json; Verification/aether-lean-typst-migration/'+TASK+'/MANAGER-G5/native-round4-manager-assessment.json; Tasks/'+TASKDIR.name+'/artifacts/orchestration/G5-NATIVE-R4-RESULT.json'
+outcomes=[
+ 'The unchanged exporter and all four current target executions remain valid. The complete 6089-declaration export and exact selected expression/universe/serializer types reopen through the current pure reader with native launch forbidden. No new native execution was needed for this pure adapter correction.',
+ 'The adapter now distinguishes real scalar references from schema reference/owner property dictionaries while preserving nested genuine references, exact digests, depth/count limits and owner-provenance terminals. The existing write-exclusion predicate is shared with validate_record and exercised directly; malformed references, stale pins and deep trusted-source write overlap reject. Sixteen focused tests pass. The 193-reference preserved graph harness is historical applicability evidence only; new proper-owner environment and manager target approval versions must pass the full actual current graph before solver dispatch.',
+ 'Accepted source imports and exact scientific statements are unchanged. No proof, physical-premise review, model-existence result or scientific acceptance was supplied by this correction. Original TASK-009 retains its complete category team, admissible-model review, two negative cases and final measured production calibration.'
+]
+for i,(criterion,outcome) in enumerate(zip(t['acceptance_criteria'],outcomes),1):
+ progress('record-evidence','TASK-008',{'evidence_type':'inspection','result_status':'passed','description':'Criterion: '+criterion,'locator_or_command':locator,'observed_result':outcome+' Manager verification421 follows independent exact-source and reference inspection; all 26 material messages and 29 targets have current attributed dispositions.','verification_level':'static_checks_passed','observation_source':'agent','summary':'Record current formal adapter correction criterion '+str(i)+'.'})
+progress('update-task','TASK-008',{'patch':{'status':'completed'},'summary':'Pure adapter correction verified421 with current focused checks; original scientific pilot and actual current target graph remain in TASK-009.'})
+progress('update-task','TASK-009',{'patch':{'status':'in_progress','blocker_reason':None},'summary':'Resume same independent target owner for affected immutable adapter-pin refresh, then genuine manager target approval and full original proof team. TASK-010 retains its phase gate.'})

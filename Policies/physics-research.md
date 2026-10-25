@@ -23,6 +23,28 @@ resource bounds and recovery. They distinguish installed, configured, authorized
 dependency-ready, statically checked, runtime-observed and end-to-end states.
 An academic responsibility label supplies no missing expertise, tool or authority.
 
+## Scoped Lean and Typst migration
+
+The user's implementation request for approved
+[PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
+authorizes the scoped format replacement defined by the
+[publication adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md).
+For assignments under this migration, Lean 4 carries formal mathematics and
+native Typst carries editable human exposition. This newer format rule replaces
+older TeX-specific duties in local specifications, policies, workflow and role
+guidance for that route only. Scientific meaning, complete skill reads, Task
+teams, exact owner grants, review, recovery and all-page PDF gates remain in force.
+It introduces no source law or mathematical type for unresolved source flow.
+
+Retain original TeX, version-1 research records, earliest PDFs and distinct
+accepted predecessors as exact historical evidence. They remain readable without
+running TeX. Existing canonical PDFs remain in place until later reviewed native
+delivery replaces them through the publication owner. Policy adoption alone
+establishes no qualified runtime, checked proof, converted corpus or current PDF.
+The current user request covers required local provisioning and local promotion
+within the plan and existing owner grants; it creates no external distribution,
+sibling-project, depot or global-removal authority.
+
 ## Source, target and research mode
 
 The [README's scientific account](../README.md) and original manuscript corpus
@@ -74,11 +96,15 @@ the evidence. Do not claim general AI competence from this one research case.
 Record actual settings, tools, resource observations, human steering and access
 limits for any case-study evaluation.
 
-Keep substantive arguments in editable TeX with current context-sufficient PDFs
-at declared handoffs. Thin research records point to exact statements, labels,
-support, dependencies, producer and owner records; they do not duplicate editable
-scientific claims or canonical Task state. Preserve supported partial results,
-failed routes and reasons, objections and the smallest justified next inquiry.
+For the scoped migration, keep formal statements and proofs in editable Lean 4
+and substantive human arguments in native editable Typst, with current
+context-sufficient PDFs at declared handoffs. Thin version-2 research records
+point to exact typed declarations, narrative labels or provenance spans, support,
+dependencies, producer and owner records; they do not duplicate scientific claims
+or canonical Task state. A source span or narrative label alone supplies no proof
+acceptance. A research draft may retain an unproved goal, conditional result or
+specification gap with explicit limits; readable delivery cannot admit it as an
+accepted proof. Preserve supported partial results, failed routes and reasons, objections and the smallest justified next inquiry.
 A proof-required Task remains incomplete without its proof; a bounded
 investigation may finish with its scientific question open. Continue only for
 a targeted revision, material evidence or a new justified hypothesis.
@@ -135,8 +161,9 @@ entries and elapsed time do not prove revoked ownership.
 ## Knowledge, maintenance and scope
 
 Memory stores local supported findings; ontology stores sourced meanings; Tasks
-own execution; TeX and evidence carry scientific arguments. Preserve exact source
-and status links, locked ontology imports, owner schemas and separate publication
+own execution; Lean formal sources, native Typst exposition and exact evidence
+carry migrated scientific arguments. Original TeX carries retained history.
+Preserve exact source and status links, locked ontology imports, owner schemas and separate publication
 grants. Children return proposals only in their assigned evidence area. Never
 import Mathematics findings or active execution state as local evidence.
 
@@ -144,8 +171,10 @@ Use the existing memory/learning completion checkpoint under its current grant
 and capture preference. Curator maintenance uses current owners and bounded
 session policy, preserving active work and pending obligations. Maintenance does
 not rewrite scientific claims, assumptions or role authority. Optional semantic,
-formal, cloud and model services remain unselected until authorized. Broad
-manuscript revision, new source laws, dependency/service provisioning and external
-distribution require their own scope. Apply the plan's minimum-testing policy;
-this policy specifies duties and makes no claim that native or scientific
-qualification has already passed.
+cloud and model services remain unselected until authorized. The approved
+migration selects local Lean/Typst provisioning and corpus conversion within its
+current Task grants; perform their existing owner and qualification gates without
+requesting the same user authority again. New source laws, unrelated manuscript
+revision, additional services and external distribution require separate scope.
+Apply the current plan's essential verification requirements. This policy specifies
+duties and makes no claim that runtime or scientific qualification has passed.

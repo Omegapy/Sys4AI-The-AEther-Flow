@@ -220,15 +220,11 @@ def detail(reader, identifier):
         digest = result.get("plan", {}).get("sha256")
     if isinstance(path, str) and path.startswith(str(reader.root) + "/"):
         path = path[len(str(reader.root)) + 1:]
-    if owner == "task" and isinstance(path, str):
-        try:
-            raw = read_bytes(reader.root, path, 2000000)
-            canonical = json_bytes(raw)
-            if canonical.get("task_id") != identifier or canonical.get("revision") != value.get("revision"):
-                raise AppError("source_changed")
-            digest = sha(raw)
-        except AppError:
-            raise AppError("source_changed") from None
+    if owner == "task":
+        if (value.get("task_id") != identifier or not isinstance(path, str)
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+                or type(value.get("canonical_bytes")) is not int or value["canonical_bytes"] <= 0):
+            raise AppError("source_changed")
     source = public_source(reader, owner, identifier, title, path=path, sha256=digest, status="ready")
     links = []
     relevant = strings(value.get("relevant_files", []), 30)
@@ -259,11 +255,7 @@ def detail(reader, identifier):
                              "task_completion": "Only the Task lifecycle records Task completion.", "assignments": "Not an observation of current agent activity.",
                              "agent_activity": "Not checked.", "release": "Not recorded unless explicit evidence is shown."}}
     if owner == "task":
-        shown = owner_read(reader, owner, "show", identifier).get("task", {})
-        if shown.get("revision") != value.get("revision"):
-            raise AppError("source_changed")
-        if isinstance(path, str) and sha(read_bytes(reader.root, path, 2000000)) != digest:
-            raise AppError("source_changed")
+        shown = value
         item["title"] = plain(shown.get("name", identifier), 180)
         latest_metadata = shown.get("last_response")
         if isinstance(latest_metadata, dict):
@@ -280,7 +272,7 @@ def detail(reader, identifier):
                 history["recorded_path"] = plain(latest_metadata["path"], 500)
             item["history"] = [history]
         else:
-            item["history"] = ["The supported Task show route returned no latest response metadata. Earlier response history is unavailable through this route."]
+            item["history"] = ["The supported Task continuation route returned no latest response metadata. Earlier response history is unavailable through this route."]
         for row in shown.get("completion_evidence", [])[:20]:
             if isinstance(row, dict):
                 item["evidence"].append({k: plain(row[k], 2000) for k in ("criterion", "evidence", "result", "verification") if isinstance(row.get(k), str)})
@@ -324,4 +316,9 @@ def detail(reader, identifier):
             item["history"].append("No history entries were returned by the supported plan show route.")
     if owner == "trd":
         item["history"] = ["History is unavailable through the supported TRD show route. The current document revision and source hash are shown above."]
+    if owner == "task":
+        latest = owner_read(reader, owner, "continue", identifier).get("continuation", {})
+        if any(latest.get(key) != value.get(key) for key in
+               ("task_id", "revision", "sha256", "canonical_bytes", "canonical_state_path")):
+            raise AppError("source_changed")
     return {"status": "ready", "item": item}

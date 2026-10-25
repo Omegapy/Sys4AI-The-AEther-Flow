@@ -1,0 +1,16 @@
+{
+  "stage": "Manager read-request preparation only",
+  "schema_failure": "Missing or unsupported orchestration fields: agents_sha256, evidence, role_reads, role_sha256",
+  "cause": "role read fields placed directly in data instead of required role_reads object; local validate_event_data refused before request or canonical write.",
+  "dependent_launch": {
+    "chunk": "91c637",
+    "exit_code": 1,
+    "failure": "FileNotFoundError for absent consumer-runtime-r5-reads-request.json before canonical helper invocation"
+  },
+  "preserved_success": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/consumer-runtime-r5-read-inspection.json",
+    "sha256": "e484d3f052e6332a2524a998c30e7745c5308d69f011c3e048534ec97d771d9a"
+  },
+  "task_revision_unchanged": 1094,
+  "correction": "Wrap existing exact role hashes and inspected reading evidence in role_reads; keep inspection and owner acknowledgement unchanged."
+}

@@ -1,0 +1,23 @@
+{
+  "assignment": "IF-SEN",
+  "proposal": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-IF-PROPOSAL-V1.json",
+    "sha256": "4b033649127ee5ed1bd76c2d569e5675634897ed551881073a6080b4808e469f"
+  },
+  "finding": "Manager direct inspection found accepted-contract.md lines 26-31 applies a blanket 250000-byte limit to every referenced file. This conflates Task evidence and bounded JSON records with PDF/font/domain output references. Current comprehensive PDF is 438607 bytes; source_records.reference has no such generic byte cap, and delivery output bounds are selected runtime/staging limits. This would block required full-family preservation/delivery.",
+  "evidence": [
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "dcbcc467719ac69506892c0c53aa949e99f2015e1bea3e81d67763c280c3a616"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "e0b535077a61c8fa0e9d3ae82add6251d4cbdaf1a27a9dbe32b950e0b1733dcd"
+    },
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "47fef856b2a4fa7c6f98882822084ee5893bead2b4ae6eb28b5222bf6baa83b3"
+    }
+  ],
+  "correction": "Retain 250000 where the existing Task evidence/artifact or bounded domain JSON loader applies it. Referenced PDFs/fonts/binary/runtime/source assets retain their own explicitly selected per-file/aggregate/profile bounds; do not impose 250000 globally or remove existing bounds. Create proposal-v2.json and accepted-contract-v2.md, preserving v1. Update only corresponding disposition/verification links. No candidate/schema semantics otherwise change, no broader review campaign."
+}

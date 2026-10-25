@@ -6,6 +6,16 @@ inspection stays read-only. The [Task owner](../.agents/skills/task/SKILL.md)
 preserves those inputs and the distinction between a proof-required objective
 and a bounded investigation.
 
+The user's implementation request for approved
+[PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
+selects Lean 4 formal sources and native Typst exposition for the scoped migration.
+Its [format adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md)
+replaces only older TeX-specific duties for that route. Original TeX, old records,
+earliest PDFs and distinct accepted predecessors remain exact history. Existing
+canonical PDFs stay in place until later real native delivery passes the current
+owner gates. This scope is separate from final family cutover and external
+distribution; policy adoption alone establishes no proof or publication result.
+
 1. Read [SPECS.md](../SPECS.md), the [research policy](../Policies/physics-research.md)
    and [publication policy](../Policies/physics-publication.md). Separate the
    physical source, adopted GR benchmark and Sys4AI ontology software.
@@ -18,9 +28,11 @@ and a bounded investigation.
    Record actual native reservation, launch, reads and activation. Preserve
    category teams, equal settings, independent contexts and current write scope.
 4. Work within those inputs. Label imported target structures and support model
-   existence or leave it unresolved. Record arguments in TeX; retain exact
-   source locators, computation evidence and status without duplicating claims
-   or canonical Task state in a domain register.
+   existence or leave it unresolved. Record formal mathematics in Lean and human
+   arguments in native Typst; retain exact typed declarations, narrative labels,
+   provenance spans, computation evidence and separate status dimensions without
+   duplicating claims or canonical Task state in a domain register. Keep unresolved
+   source flow untyped; migration supplies no new physical law.
 5. Use the scoped [collaboration skill](../.agents/skills/collaborate/SKILL.md)
    at start/resume, shared interfaces, revision and final handoff. Respect seals
    and stop bounds. Material changes return through stop/reconciliation, exact
@@ -29,7 +41,11 @@ and a bounded investigation.
    candidates within their required independence. The manager directly checks the integrated
    result and distinguishes derivation, counterexample to entailment, scoped
    obstruction and unresolved search at the declared extent.
-7. Deliver current editable TeX and readable PDF counterparts. Build success
+7. Deliver editable Lean formal sources, native Typst exposition and current
+   context-sufficient PDFs at saved research checkpoints, candidate submission,
+   review handoff and final delivery. Give retained fragments an explicit
+   composition with assumptions, notation and dependencies. Incomplete drafts
+   state their limits and cannot enter accepted-proof publication. Build success
    leaves review pending until every page is visually checked against current
    versions. Keep scientific, computation, formal, editorial, build, visual,
    Task and external-distribution statuses distinct.
@@ -39,12 +55,19 @@ and a bounded investigation.
 
 The exact physics-writing specialization is installed unchanged; its verified
 digest and provenance are recorded in the publication policy. Scientific
-assignments must read it after the complete communication parent. This workflow is
-operational guidance, not evidence of completed native qualification, compatible
-builds, reviewed PDFs or a new physics result.
+assignments read the complete communication parent, complete unchanged
+specialization, project adapter, then their exact assignment/evidence/edit packet,
+in that order, recording actual versions. Preserve citation meaning and native
+APA bibliography entries; the current native route has no TeX/Biber dependency.
+The user request covers required local provisioning and reviewed local promotion
+through existing owners within the plan, without another human confirmation.
+This workflow is operational guidance, not evidence of completed qualification,
+compatible builds, reviewed PDFs or a new physics result.
 
 The [original manuscript reading guide](../README.md#reading-the-manuscripts)
 remains the scientific entry point. The
-[approved initialization plan](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
-sets the essential verification scope. Its reduced testing policy preserves the
-all-page visual gate and the complete team requirements for actual future work.
+[earlier initialization plan](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
+retains its historical verification scope. The current migration plan requires
+formal Gate A, native delivery Gate B, knowledge/reader Gate C and the real
+nine-document batch with every delivered page inspected. Both retain the full
+team requirements, scientific boundaries, review and recovery duties.

@@ -125,6 +125,8 @@ TASK_ENCODING_CUTOVER_BYTES = 1_000_000
 # Exact selected-project maintenance input; no caller-controlled capacity flag.
 CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
 CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+MIGRATION_CAPACITY_POLICY_SHA256 = "ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7"
+MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 MAX_RESPONSE_BYTES = 250_000
 MAX_NAME = 300
 MAX_DESCRIPTION = 20_000
@@ -484,18 +486,27 @@ def json_text(value: Any) -> str:
 
 def capacity_policy(folder: Path | None) -> dict[str, Any] | None:
     """Resolve only the reviewed selected Task policy, including in an owner mirror."""
-    if folder is None or folder.name != CAPACITY_TASK_FOLDER or folder.parent.name != "Tasks":
+    if folder is None or folder.parent.name != "Tasks":
         return None
-    path = Path(__file__).resolve().parent.parent / "assets/task-capacity-exceptions.json"
-    if not path.exists():
+    if folder.name == CAPACITY_TASK_FOLDER:
+        filename, expected, task_id = ("task-capacity-exceptions.json", CAPACITY_POLICY_SHA256, "TASK-20261002-B64A749D")
+    elif folder.name == MIGRATION_CAPACITY_TASK_FOLDER:
+        filename, expected, task_id = ("task-capacity-TASK-20261010-66C3AADA.json", MIGRATION_CAPACITY_POLICY_SHA256, "TASK-20261010-66C3AADA")
+    else:
+        return None
+    path = Path(__file__).resolve().parent.parent / "assets" / filename
+    if not path.exists() and not path.is_symlink():
         return None
     check_regular_file(path, "Task capacity policy")
     with path.open("rb") as handle:
         raw = handle.read(16_385)
-    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != CAPACITY_POLICY_SHA256:
+    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != expected:
         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
     policy = json.loads(raw)
-    entry = policy["exceptions"][0]
+    entries = [entry for entry in policy["exceptions"] if entry["task_id"] == task_id]
+    if policy.get("version") != 1 or len(entries) != 1:
+        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy does not select the exact reviewed Task.")
+    entry = entries[0]
     project, _ = read_json_file(folder.parent.parent / "project.json", "project identity")
     if (project.get("project_id") != entry["project_id"]
             or folder.is_symlink() or folder.parent.is_symlink()
@@ -526,19 +537,24 @@ def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
             or capacity_digest(extension.get("history")) != entry["history_sha256"]):
         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_ANCESTRY", "Task differs from the admitted identity, writer, generation or history.")
     if revision == entry["admitted_revision"]:
-        raw = json.dumps(canonical_state(state), ensure_ascii=False, separators=(",", ":")) + "\n"
+        raw = task_json_encoding(canonical_state(state))
         if hashlib.sha256(raw.encode("utf-8")).hexdigest() != entry["admitted_sha256"]:
             raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The admitted Task revision differs from its exact preimage.")
     return entry["state_max_bytes"]
 
 
-def task_json_text(state: dict[str, Any], folder: Path | None = None) -> str:
-    """The fixed formatting cutover is independent of the selected state cap."""
-    limit = state_capacity(state, folder)
+def task_json_encoding(state: dict[str, Any]) -> str:
+    """Choose canonical formatting without recursive capacity or ancestry checks."""
     content = json_text(state)
     if len(content.encode("utf-8")) <= TASK_ENCODING_CUTOVER_BYTES:
         return content
-    content = json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+    return json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def task_json_text(state: dict[str, Any], folder: Path | None = None) -> str:
+    """The fixed formatting cutover is independent of the selected state cap."""
+    limit = state_capacity(state, folder)
+    content = task_json_encoding(state)
     if len(content.encode("utf-8")) > limit:
         raise TaskError(EXIT_INVALID, "ORCH_STATE_LIMIT", "Canonical state exceeds its bounded size; preserve history and report a resource blocker.")
     return content
@@ -672,16 +688,22 @@ def read_transaction_intent(path: Path, tasks_root: Path) -> tuple[dict[str, Any
     # Only this existing transaction namespace can use the selected intent cap.
     if path.parent != tasks_root / ".tmp" or not OPERATION_ID_RE.fullmatch(path.stem) or path.suffix != ".json":
         raise TaskError(EXIT_INTEGRITY, "TRANSACTION_INTENT_SCHEMA", "Transaction intent path is invalid.")
-    folder = tasks_root / CAPACITY_TASK_FOLDER
-    entry = capacity_policy(folder) if folder.is_dir() else None
-    limit = entry["intent_max_bytes"] if entry else MAX_JSON_BYTES
     check_regular_file(path, "transaction intent")
+    selected = {}
+    for name in (CAPACITY_TASK_FOLDER, MIGRATION_CAPACITY_TASK_FOLDER):
+        folder = tasks_root / name
+        entry = capacity_policy(folder) if folder.is_dir() else None
+        if entry is not None:
+            selected[entry["task_id"]] = (folder, entry)
+    limit = max([MAX_JSON_BYTES] + [entry["intent_max_bytes"] for _, entry in selected.values()])
     with path.open("rb") as handle:
         raw = handle.read(limit + 1)
     if len(raw) > limit:
         raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "Transaction intent exceeds the size limit.")
     value, text = decode_json_file(raw, path, "transaction intent")
-    if len(raw) > intent_capacity(value, folder if entry else None):
+    task_id = value.get("task_id")
+    folder = selected[task_id][0] if isinstance(task_id, str) and task_id in selected else None
+    if len(raw) > intent_capacity(value, folder):
         raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "Transaction intent exceeds its selected size limit.")
     return value, text
 
@@ -1679,6 +1701,12 @@ def command_show(project_root: Path, tasks_root: Path, selector: str, *, continu
         result["latest_response_path"] = str(folder / state["last_response"]["path"]) if state["last_response"] else None
         return result
 
+    # Bind the small read projection to the exact bytes validated by this owner.
+    # A same-revision substitution after catalog validation must not be returned.
+    _, canonical_text = read_task_json(folder)
+    if canonical_text != task_json_text(canonical_state(state), folder):
+        raise TaskError(EXIT_INTEGRITY, "TASK_SOURCE_CHANGED", "Canonical Task changed during the read.")
+    canonical_bytes = canonical_text.encode("utf-8")
     latest_path = folder / state["last_response"]["path"] if state["last_response"] else None
     relevant_files: list[str] = []
     if latest_path and latest_path.is_file():
@@ -1688,6 +1716,15 @@ def command_show(project_root: Path, tasks_root: Path, selector: str, *, continu
             relevant_files = re.findall(r"^- `([^`]+)`", section.group(1), re.MULTILINE)
     result["continuation"] = {
         "task_id": state["task_id"],
+        "sha256": hashlib.sha256(canonical_bytes).hexdigest(),
+        "canonical_bytes": len(canonical_bytes),
+        "name": state["name"][:MAX_NAME],
+        "last_response": state["last_response"],
+        "completion_evidence": [
+            {key: row[key][:2000] for key in ("criterion", "evidence", "result", "verification")
+             if isinstance(row.get(key), str)}
+            for row in state.get("completion_evidence", [])[:20] if isinstance(row, dict)
+        ],
         "folder": state["folder_name"],
         "status": state["status"],
         "revision": state["revision"],

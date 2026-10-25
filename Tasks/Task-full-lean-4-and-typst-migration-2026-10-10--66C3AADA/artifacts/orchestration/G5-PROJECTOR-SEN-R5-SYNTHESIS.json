@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "kind": "senior_synthesis",
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 5,
+  "assignment_id": "G5-PROJECTOR-SEN",
+  "native_id": "/root/migration_manager_g5/projector_senior",
+  "subtask": "PROJECTOR",
+  "round": 5,
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_d98ea266e0d9fde4266ccd935ebedd090ff406068aff7fdb2156158a0882cc59.json",
+    "sha256": "d98ea266e0d9fde4266ccd935ebedd090ff406068aff7fdb2156158a0882cc59"
+  },
+  "contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-PROJECTOR-SEN-round5.json",
+    "sha256": "2a2c818d647fc5e56f7f7d45c0fd552b0ffabe3a25f609fa3e7ca7316a02957e"
+  },
+  "release": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-senior-release-round5.json",
+    "sha256": "5668d1acb7958aba432c116c773e3616b8c460ad7d54d3a7b88561f28372a984"
+  },
+  "status": "complete_current_senior_proposal_pending_manager_acceptance_and_distinct_impl_applicability",
+  "prior_synthesis": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-SEN-R4-SYNTHESIS.json",
+    "sha256": "00d91df43cca052f2e543db5753ccaa0ef928c077d9ebfa187eefd5c4215f3eb"
+  },
+  "candidates": [
+    {
+      "candidate_id": "G5-CANDIDATE-PROJECTOR-A-R5",
+      "reference": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-A-R5-CANDIDATE.json",
+        "sha256": "de29b80cd35ebb1c482b0268e3655efabb3cedaa7fb48cc5579935be7a906a9f"
+      }
+    },
+    {
+      "candidate_id": "G5-CANDIDATE-PROJECTOR-B-R5",
+      "reference": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-B-R5-CANDIDATE.json",
+        "sha256": "331a46d26daceecc35aac50396dfab1b40363e9b7bd138ad9a9d98c3a6522c22"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "review_id": "G5-REVIEW-PROJECTOR-A-R5",
+      "assignment_id": "G5-PROJECTOR-RA",
+      "reference": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-RA-R5-REVIEW.json",
+        "sha256": "1e719165c30f8a8802e48299ceae62b33082e57defa9de3e8b083f2a157ef6a1"
+      },
+      "outcome": "passed_current_assigned_proposal"
+    },
+    {
+      "review_id": "G5-REVIEW-PROJECTOR-B-R5",
+      "assignment_id": "G5-PROJECTOR-RB",
+      "reference": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-RB-R5-REVIEW.json",
+        "sha256": "54cc1999948e05f20ba6988bec212455307bba8f2d6e26fe646fd3724b1e0595"
+      },
+      "outcome": "passed_current_assigned_proposal"
+    }
+  ],
+  "selection": {
+    "source": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-B/source01/AEtherFlow/GRBenchmark/RestSpace.lean",
+      "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+    },
+    "canonical_source": {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+      "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+    },
+    "instruction": "Retain exact complete installed B bytes, including imports, both theorem signatures/proofs and three named model declarations. No new copy or source mutation is needed when the canonical bytes already agree.",
+    "A_current_procedure": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/implementation-procedure-round5.json",
+      "sha256": "7bf5611f3ebd835b517f29a7736a80183c5f1e0632d1c59ab7e0df5d74cdb8f5"
+    },
+    "A_retained_original_procedure": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/implementation-procedure-round4.json",
+      "sha256": "860bab6da59276cd2f12e45381e7da7e721757a7b621bddc95c1a45c43de3d89"
+    },
+    "A_explanation": "Retain direct bilinear cancellation and exact same-file negative/restoration design. Its real-line witness is a valid alternative, not a defect.",
+    "B_model": "Real product space, g(x,y)=-x1*y1+x2*y2,c=1,u=(1,0); P(a,b)=(0,b). The fixed theorem states equality for (0,1); ordinary coordinate reasoning establishes nonzero without inventing a new named Lean theorem.",
+    "shared_definition": {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorModel.lean",
+      "sha256": "16e34c22234a67d023db015ff20b271036876e60e681a24226672a366a8c28f5"
+    },
+    "changed_scientific_files": [],
+    "rationale": "Both current mapped passes support unchanged exact science. Retain the already selected and integrated B implementation, with A explanation/procedure, without optional hybrid or redesign."
+  },
+  "dispositions": {
+    "retained": [
+      "Exact complete B source and product model, already installed; A direct cancellation explanation and original/current negative-restoration procedure.",
+      "Both current full proposals and mapped passes; original independent history, disclosed Director timing and genuine distinct integrated RB leaves.",
+      "Completed integrated positive acceptance, both intended causal rejections, same-file restorations and all twelve actual native measurements under unchanged R8/R7 context."
+    ],
+    "omitted": [
+      "A duplicate implementation remains valid alternative history and is not copied into the canonical B module.",
+      "No hybrid proof, optional theorem cleanup, extra model, target refresh, qualification, repeated successful formal campaign or fabricated integrated review."
+    ],
+    "differences": {
+      "complementary": "A contributes direct cancellation and precise negative/restoration reasoning; B supplies the selected exact proof source and a model with a nonzero fixed direction. Current versions preserve both contributions.",
+      "terminology": "Direct real-bilinear cancellation and observer-functional exposition describe the same ordered functional g(u,·); no symmetry is assumed.",
+      "scope": "Both universal targets are dimension-free. A real-line witness and B product-space witness are compatible existence examples, not competing universal dimension claims.",
+      "evidence": "Current A6830/B6667 declaration closures remain independently reviewed; their library dependency difference is not a target-type difference. R4 integrated campaign and genuine RB judgments are completed history. Current IMPL pure applicability remains required after the publication/dependency change.",
+      "exclusive": "None. There is no incompatible core scientific commitment. One source is selected without judging the alternative false or defective."
+    },
+    "assumptions": [
+      "Real vector space V with AddCommGroup and Module ℝ; real bilinear g; real c>0; u with g(u,u)=-(c^2); arbitrary v.",
+      "Shared restProjector definition16e34c22234a67d023db015ff20b271036876e60e681a24226672a366a8c28f5 retained exactly; no symmetry, nondegeneracy, dimension, derivative, field equation, foliation or source-recovery premise.",
+      "Physical normalization is interpreted within adopted GR; the source-order placeholder remains untyped and Lean does not supply dimensional types."
+    ],
+    "interfaces": [
+      "Same original six-role extra-complex team; manager alone accepts and distinct G5-PROJECTOR-IMPL performs current implementation-stage checks.",
+      "Use current source_records.admitted_scope for legitimate own current authority and formal_check.validate_record for saved positive/rejected records. Current readers retain original producer/reviewer admission provenance; no replacement live lease. Native and process entry must be forbidden during pure checks.",
+      "Existing R8 profile/boundary/import qualification and R7 target/model/witness/approval remain unchanged. Witness and statement-template objects never become accepted candidate proof imports.",
+      "Preserve actual old review/PDF artifacts as historical. Formal leaf applicability does not assert transitive freshness of every historical publication dependency. Do not insert read-time Task captures into operative trusted graph.",
+      "A genuinely rejected current integrated review binding returns to the designated RB owner under fresh material inputs. No new leaf is needed solely to relabel unchanged valid evidence.",
+      "Own current draft uses delivery-r5; later TASK-012 correspondence, TASK-013 accepted scientific PDF and all nine corpus documents remain separate."
+    ],
+    "requirements": [
+      "REQ-002/006/007: both exact statements, unchanged shared projector and complete selected B module retained.",
+      "REQ-003/004/005: adopted-GR pointwise algebra and joint admissible model; no source recovery, dynamics, global foliation, general dimension or positive-definite spatial-metric claim.",
+      "REQ-008/009: exact source, complete canonical Name/helper/dependency/axiom/export/replay chain and genuine integrated scientific/model judgments remain mandatory.",
+      "REQ-021/032: actual intended incomplete-local and changed-target rejections, exact between/after restorations and twelve measured operations remain mandatory retained evidence with current applicability."
+    ],
+    "risks": [
+      "The smallest integrated output margin is3711079bytes, max raw line8019901 against8388608, max trusted query203641 against250000. Retained sufficiency applies to exact measured sources, not future growth.",
+      "An actual current-reader failure must be preserved and resolved by its smallest genuine owner; a changed dependency version alone justifies no repeated formal native campaign.",
+      "Saved owner admissions and read-time Task captures remain historical provenance. Blanket transitive freshness would falsely treat old bibliography dependencies as current.",
+      "The original Director early-view deviation and unpublished COLLAB_SCOPE receipt remain disclosed. Actual current first-assessment preservation and native acknowledgement do not erase either."
+    ],
+    "verification": [
+      "Complete current required semantic reads, exact unchanged guidance retention and bounded reference-array hashes are accurately documented. All22 context and51 selected references matched;478/171 manager reference arrays rehashed without mismatch.",
+      "Both exact Lean sources and current narratives were freshly read; installed source matches B. Current mapped owners supplied genuine pure complete-tree/axiom audits without formal native reruns.",
+      "Senior reads the original integrated records, both causal errors, exact restoration mapping and all12 measured operations; it does not impersonate the separate current IMPL validators or recreate owner judgments.",
+      "Actual corrected native research_draft build, all4 page views, exact local promotion and pure current freshness completed. Initial successful unpromoted build, the exact one-comma correction and optional PIL crop import failure are preserved. No formal campaign was rerun."
+    ],
+    "unresolved": []
+  },
+  "resolved_conflicts": [],
+  "implementation_sequence": [
+    {
+      "step": 1,
+      "owner": "MANAGER-G5 then G5-PROJECTOR-IMPL",
+      "action": "Accept this exact synthesis and admit the same separate implementer with current inputs/read/checkpoint/release gates. Obtain actual current admitted_scope, forbid native/process entry for pure checks, and record current source/target/profile/tool identities. Do not write old admissions or replace their original identities.",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_d98ea266e0d9fde4266ccd935ebedd090ff406068aff7fdb2156158a0882cc59.json",
+          "sha256": "d98ea266e0d9fde4266ccd935ebedd090ff406068aff7fdb2156158a0882cc59"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+          "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "owner": "G5-PROJECTOR-IMPL",
+      "action": "Reopen the exact retained accepted positive formal record through installed formal_check.validate_record within current reads. Authenticate complete source/object/import/profile/tool and raw export/replay chains, both full Expr/universe targets, all canonical Name keys and owned helpers, allowed axioms only, and current trusted write exclusion. Use original compilation/export/trusted/replay observations as retained executions; dispatch no producer.",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/native-positive-final-r4-check/formal-check.json",
+          "sha256": "99863a89c9b7b61cd95d5e793771363775e8f6466bdff26b71108ef9d098b09b"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/result.json",
+          "sha256": "e9a484d70415131aa4ebf5870931777be8c3365a01feaff31113ee3af13a36c8"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "owner": "G5-PROJECTOR-IMPL; genuine RB only on an observed affected failure",
+      "action": "The same positive reader must substantiate exact distinct RB scientific/nonvacuity leaves: original owner/admission, target, model, exports, approved scope and direct evidence. Current originating proposal reviews are not substitutes. Preserve old review narrative/PDF trees as history; do not assert their full publication closure current or recursively add historical Task inspection captures to operative trust. If an actual binding fails, preserve exact error and obtain the smallest genuine-owner correction through normal material gates; never fabricate a leaf.",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/scientific_review.json",
+          "sha256": "532a26e50b5ef3c8264bcdc51940c0daa5316ef82c7f89f30e42185717ace5d5"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/nonvacuity_review.json",
+          "sha256": "218d0932a423df20cfe9eb40e1c4584595d290fadbde208eb3f1464026829a82"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-RB-R4-INTEGRATED-REVIEW.json",
+          "sha256": "08fb15bdc99e5f7b3ea60e3d006202e13ab2dc96c593ec15af7a1b7f2efd6554"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "owner": "G5-PROJECTOR-IMPL",
+      "action": "Reopen both immutable negative source snapshots, their actual execution/semantic/adapter records and saved rejected formal records using the installed pure validator. Require formal_unapproved_axiom caused by sorryAx in complete local closure with unchanged targets, and formal_dependency_semantics_changed caused by the changed restProjector_idempotent type with approved logical axioms. No unrelated owner/stale-source/missing-review failure qualifies. The positive review refs in rejected records are historical inputs to earlier rejection gates, never approval of variants. No source mutation or native execution.",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/incomplete-local-result.json",
+          "sha256": "ebbc9b31da53ea4a0ea7909a48b7f3061dd2405af2e7d5abe03d31555ffa6341"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/incomplete-local-adapter-result.json",
+          "sha256": "f2acf5ea683e629a89df140dbf28bc0c7268067812e4e913e74ae25ac27a5268"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/changed-target-result.json",
+          "sha256": "e70fdf10619118bbd7363c0afa75b718a25b474bf8b982fdad241914797aa284"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/changed-target-adapter-result.json",
+          "sha256": "88a8b6b1388a07a755af18704fed1566cf5f179888b4f98ffe642426db3b9d70"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "owner": "G5-PROJECTOR-IMPL",
+      "action": "Read original same-temporary-file observations and resolve before hashes through immutable variant snapshots. Confirm positive initial/between/final digest f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da and current final temporary/canonical bytes. Historical before observations need not match the restored live path. Preserve the exact original restoration chain and final positive reopen; after negative inspection confirm positive references remain unchanged. Repeat a full pure validator only if new changes/failures warrant it.",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/restoration-observations.json",
+          "sha256": "dc78cb2977179c94d0dc19b59f925a19de7deb3c40f9b1c2c911625d37b6b883"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/positive-final-reopen.json",
+          "sha256": "70696520926ed1e3c6d9e8ce6c7ac390a6cf25f36580b860b28d6b3f766706b6"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "owner": "G5-PROJECTOR-IMPL",
+      "action": "Substantiate retained resource sufficiency through all12 exact execution/run records and source/object/raw/query files. Reconcile native vs producer times, status/terminal/descendant flags, raw byte/line/declaration/query counts, max line, copied-object counts/bytes, diagnostic/staging counts and finite unchanged profile limits. Reuse already reopened identical chain data within the same current check; no duplicate formal campaign or capacity growth.",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/final-resource-sufficiency.json",
+          "sha256": "f02a5cd8e20dc7c6be3cc580f4dda273caf81d10a839072eff734217fb7337fb"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "owner": "G5-PROJECTOR-IMPL then MANAGER-G5",
+      "action": "Return exact current pure check results, historical producer identities, all3criterion coverage, any actual errors, preserved files and terminal state. Manager owns current applicability/verification/tracking. An actual affected source/profile/target/review binding, not the bibliography label alone, may trigger a bounded existing-owner correction. No scientific/publication completion is inferred from this senior draft.",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-IMPL-R4-RESULT.json",
+          "sha256": "8d33a6ecab0c636ff91aa402674a121add675c62e85b998910cb548f43af6ef6"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "owner": "Later original TASK-012/TASK-013 and corpus owners",
+      "action": "Continue later native pilot exposition/claim correspondence, accepted scientific PDF and nine-document corpus separately. They are not added original009 preconditions.",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inputs-G5-PROJECTOR-round5.json",
+          "sha256": "c6dd99f51727ed0b4489f803b7688cd62860be84eb02ac82b6254769a9d3ca1a"
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "Under the exact real bilinearity, c>0 and g(u,u)=-c^2 hypotheses, P(v)=v+(g(u,v)/c^2)u satisfies g(u,P(v))=0 and P(P(v))=P(v), with a concrete admissible example.",
+      "status": "completed_R4_history_preserved_current_implementation_applicability_required",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/native-positive-final-r4-check/formal-check.json",
+          "sha256": "99863a89c9b7b61cd95d5e793771363775e8f6466bdff26b71108ef9d098b09b"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/nonvacuity_review.json",
+          "sha256": "218d0932a423df20cfe9eb40e1c4584595d290fadbde208eb3f1464026829a82"
+        }
+      ]
+    },
+    {
+      "criterion": "Scientific review labels the result adopted-GR local algebra and makes no source-recovery, global-foliation or unproved dimension claim.",
+      "status": "completed_R4_history_preserved_current_implementation_applicability_required",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/scientific_review.json",
+          "sha256": "532a26e50b5ef3c8264bcdc51940c0daa5316ef82c7f89f30e42185717ace5d5"
+        }
+      ]
+    },
+    {
+      "criterion": "One temporary candidate is restored between incomplete-dependency and changed-target variants; both are rejected for their intended reason. The actual pilot calibrates final resource limits before its current evidence is accepted.",
+      "status": "completed_R4_history_preserved_current_implementation_applicability_required",
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/incomplete-local-adapter-result.json",
+          "sha256": "f2acf5ea683e629a89df140dbf28bc0c7268067812e4e913e74ae25ac27a5268"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/changed-target-adapter-result.json",
+          "sha256": "88a8b6b1388a07a755af18704fed1566cf5f179888b4f98ffe642426db3b9d70"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/restoration-observations.json",
+          "sha256": "dc78cb2977179c94d0dc19b59f925a19de7deb3c40f9b1c2c911625d37b6b883"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/final-resource-sufficiency.json",
+          "sha256": "f02a5cd8e20dc7c6be3cc580f4dda273caf81d10a839072eff734217fb7337fb"
+        }
+      ]
+    }
+  ],
+  "retained_integrated_evidence": {
+    "implementation_result": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-IMPL-R4-RESULT.json",
+      "sha256": "8d33a6ecab0c636ff91aa402674a121add675c62e85b998910cb548f43af6ef6"
+    },
+    "full_result": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/result.json",
+      "sha256": "e9a484d70415131aa4ebf5870931777be8c3365a01feaff31113ee3af13a36c8"
+    },
+    "integrated_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-RB-R4-INTEGRATED-REVIEW.json",
+      "sha256": "08fb15bdc99e5f7b3ea60e3d006202e13ab2dc96c593ec15af7a1b7f2efd6554"
+    },
+    "positive_formal": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/native-positive-final-r4-check/formal-check.json",
+      "sha256": "99863a89c9b7b61cd95d5e793771363775e8f6466bdff26b71108ef9d098b09b"
+    },
+    "scientific_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/scientific_review.json",
+      "sha256": "532a26e50b5ef3c8264bcdc51940c0daa5316ef82c7f89f30e42185717ace5d5"
+    },
+    "nonvacuity_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round4-integrated/nonvacuity_review.json",
+      "sha256": "218d0932a423df20cfe9eb40e1c4584595d290fadbde208eb3f1464026829a82"
+    },
+    "incomplete_result": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/incomplete-local-result.json",
+      "sha256": "ebbc9b31da53ea4a0ea7909a48b7f3061dd2405af2e7d5abe03d31555ffa6341"
+    },
+    "changed_target_result": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/changed-target-result.json",
+      "sha256": "e70fdf10619118bbd7363c0afa75b718a25b474bf8b982fdad241914797aa284"
+    },
+    "incomplete_adapter": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/incomplete-local-adapter-result.json",
+      "sha256": "f2acf5ea683e629a89df140dbf28bc0c7268067812e4e913e74ae25ac27a5268"
+    },
+    "changed_target_adapter": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/changed-target-adapter-result.json",
+      "sha256": "88a8b6b1388a07a755af18704fed1566cf5f179888b4f98ffe642426db3b9d70"
+    },
+    "restoration_observations": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/restoration-observations.json",
+      "sha256": "dc78cb2977179c94d0dc19b59f925a19de7deb3c40f9b1c2c911625d37b6b883"
+    },
+    "final_positive_reopen": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/positive-final-reopen.json",
+      "sha256": "70696520926ed1e3c6d9e8ce6c7ac390a6cf25f36580b860b28d6b3f766706b6"
+    },
+    "resources": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/final-stage-r4/final-resource-sufficiency.json",
+      "sha256": "f02a5cd8e20dc7c6be3cc580f4dda273caf81d10a839072eff734217fb7337fb"
+    }
+  },
+  "resource_summary": {
+    "profile": {
+      "path": "control_records/physics/native-profiles/pilot-calibrated-v1-r8.json",
+      "sha256": "3ab1e9cc28cb57863183f97589a8108424489ed822bb54f287f09f6d62c38f6e"
+    },
+    "qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round8/boundary-qualification.json",
+      "sha256": "0f6ee42e20fe3a2461c21357c1cd07fc6f6c8b246f58f26d1e9ab89206230220"
+    },
+    "operation_count": 12,
+    "headroom": {
+      "positive": {
+        "native_seconds": {
+          "bound": 300,
+          "observed": 77.64699325000402,
+          "unused": 222.35300674999598,
+          "unused_fraction": 0.7411766891666532
+        },
+        "sampled_rss_bytes": {
+          "bound": 4294967296,
+          "observed": 3336192000,
+          "unused": 958775296,
+          "unused_fraction": 0.22323226928710938
+        },
+        "sampled_processes": {
+          "bound": 16,
+          "observed": 1,
+          "unused": 15,
+          "unused_fraction": 0.9375
+        },
+        "selected_output_bytes": {
+          "bound": 268435456,
+          "observed": 264719478,
+          "unused": 3715978,
+          "unused_fraction": 0.013843096792697906
+        },
+        "raw_line_bytes": {
+          "bound": 8388608,
+          "observed": 8019901,
+          "unused": 368707,
+          "unused_fraction": 0.0439532995223999
+        },
+        "declarations": {
+          "bound": 50000,
+          "observed": 6667,
+          "unused": 43333,
+          "unused_fraction": 0.86666
+        },
+        "query_bytes": {
+          "bound": 250000,
+          "observed": 203588,
+          "unused": 46412,
+          "unused_fraction": 0.185648
+        },
+        "copied_object_bytes": {
+          "bound": 134217728,
+          "observed": 254952,
+          "unused": 133962776,
+          "unused_fraction": 0.9981004595756531
+        },
+        "diagnostic_bytes_per_stream": {
+          "bound": 65536,
+          "observed": 284,
+          "unused": 65252,
+          "unused_fraction": 0.99566650390625
+        },
+        "retained_staging_entries": {
+          "bound": 4096,
+          "observed": 3,
+          "unused": 4093,
+          "unused_fraction": 0.999267578125
+        }
+      },
+      "incomplete-local": {
+        "native_seconds": {
+          "bound": 300,
+          "observed": 77.91623249999247,
+          "unused": 222.08376750000753,
+          "unused_fraction": 0.7402792250000251
+        },
+        "sampled_rss_bytes": {
+          "bound": 4294967296,
+          "observed": 3332734976,
+          "unused": 962232320,
+          "unused_fraction": 0.22403717041015625
+        },
+        "sampled_processes": {
+          "bound": 16,
+          "observed": 1,
+          "unused": 15,
+          "unused_fraction": 0.9375
+        },
+        "selected_output_bytes": {
+          "bound": 268435456,
+          "observed": 264724377,
+          "unused": 3711079,
+          "unused_fraction": 0.013824846595525742
+        },
+        "raw_line_bytes": {
+          "bound": 8388608,
+          "observed": 8019901,
+          "unused": 368707,
+          "unused_fraction": 0.0439532995223999
+        },
+        "declarations": {
+          "bound": 50000,
+          "observed": 6669,
+          "unused": 43331,
+          "unused_fraction": 0.86662
+        },
+        "query_bytes": {
+          "bound": 250000,
+          "observed": 203641,
+          "unused": 46359,
+          "unused_fraction": 0.185436
+        },
+        "copied_object_bytes": {
+          "bound": 134217728,
+          "observed": 258592,
+          "unused": 133959136,
+          "unused_fraction": 0.9980733394622803
+        },
+        "diagnostic_bytes_per_stream": {
+          "bound": 65536,
+          "observed": 651,
+          "unused": 64885,
+          "unused_fraction": 0.9900665283203125
+        },
+        "retained_staging_entries": {
+          "bound": 4096,
+          "observed": 3,
+          "unused": 4093,
+          "unused_fraction": 0.999267578125
+        }
+      },
+      "changed-target": {
+        "native_seconds": {
+          "bound": 300,
+          "observed": 77.63396062504034,
+          "unused": 222.36603937495966,
+          "unused_fraction": 0.7412201312498655
+        },
+        "sampled_rss_bytes": {
+          "bound": 4294967296,
+          "observed": 3335520256,
+          "unused": 959447040,
+          "unused_fraction": 0.223388671875
+        },
+        "sampled_processes": {
+          "bound": 16,
+          "observed": 1,
+          "unused": 15,
+          "unused_fraction": 0.9375
+        },
+        "selected_output_bytes": {
+          "bound": 268435456,
+          "observed": 264489842,
+          "unused": 3945614,
+          "unused_fraction": 0.014698557555675507
+        },
+        "raw_line_bytes": {
+          "bound": 8388608,
+          "observed": 8019901,
+          "unused": 368707,
+          "unused_fraction": 0.0439532995223999
+        },
+        "declarations": {
+          "bound": 50000,
+          "observed": 6665,
+          "unused": 43335,
+          "unused_fraction": 0.8667
+        },
+        "query_bytes": {
+          "bound": 250000,
+          "observed": 203549,
+          "unused": 46451,
+          "unused_fraction": 0.185804
+        },
+        "copied_object_bytes": {
+          "bound": 134217728,
+          "observed": 247080,
+          "unused": 133970648,
+          "unused_fraction": 0.9981591105461121
+        },
+        "diagnostic_bytes_per_stream": {
+          "bound": 65536,
+          "observed": 1446,
+          "unused": 64090,
+          "unused_fraction": 0.977935791015625
+        },
+        "retained_staging_entries": {
+          "bound": 4096,
+          "observed": 3,
+          "unused": 4093,
+          "unused_fraction": 0.999267578125
+        }
+      }
+    },
+    "limit_scope": "Seatbelt and per-file RLIMIT_FSIZE enforced; aggregate RSS/process/output sampled, retained entry counts measured after each run. No aggregate kernel quota or unmeasured future growth claim.",
+    "current_applicability": "Separate IMPL must substantiate; these are unchanged original observations, not new senior executions."
+  },
+  "current_prerequisites": {
+    "common": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inputs-G5-PROJECTOR-round5.json",
+      "sha256": "c6dd99f51727ed0b4489f803b7688cd62860be84eb02ac82b6254769a9d3ca1a"
+    },
+    "R8_R7": "Unchanged current qualifications, exact target graph/witness and approval; no refresh solely for bibliography.",
+    "publication": [
+      {
+        "path": "aether-flow-ontology/publication/shared/bibliography.yml",
+        "sha256": "28cb37b30a50ec7a5b78a0d4d0a1acc9850c42697c0949d03cd1f2edbfc97acf"
+      },
+      {
+        "path": "aether-flow-ontology/publication/shared/pins.json",
+        "sha256": "7ebcaf353ecc172d53734f52df749d19b583673da96b816110206d6a8490c2f1"
+      },
+      {
+        "path": "aether-flow-ontology/publication/shared/README.md",
+        "sha256": "4d4d4425339d63ecadfb0516ed5bf5ac69b42467fb6c0556613aa593a552ef45"
+      }
+    ],
+    "delivery": {
+      "path": "control_records/physics/native-delivery-profiles/delivery-r5.json",
+      "sha256": "b61c09d77dcea855c1e60ed6860934309454bdad0b0dead27a59b09aa0dff70d"
+    }
+  },
+  "discussion": {
+    "message_id": "MANAGER-G5.projector_r4_timing_disposition",
+    "message_source": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/PROJECTOR/collaboration/messages/projector_r4_timing_disposition.json",
+      "sha256": "3aabaf265cbf3adaa6df6628b3b02b198024ddf16fc0c9187382ae244cbcc530"
+    },
+    "manager_snapshot": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/PROJECTOR/collaboration/snapshots/projector_senior_r5_manager.json",
+      "sha256": "f7c9dd91ed3c6939be4590c309b918a9afa020cfb02d959d7b6b4cdfb047879e"
+    },
+    "target_dispositions": [
+      {
+        "message_id": "MANAGER-G5.projector_r4_timing_disposition",
+        "target": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-A-R4-CANDIDATE.json",
+          "sha256": "cc9e0639e351db5eccd52bf24dff7df3f20702a3db560dc07f8c65b5c716595f"
+        },
+        "current_candidate_context": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-A-R5-CANDIDATE.json",
+          "sha256": "de29b80cd35ebb1c482b0268e3655efabb3cedaa7fb48cc5579935be7a906a9f"
+        },
+        "owner": "G5-PROJECTOR-SEN",
+        "disposition": "addressed",
+        "reason": "Retain exact historical R4 early Director exposure and reported absence of scientific relay; no new initial independence claim. R5 complete-set/current-first barriers and mapped passes are preserved. Current manager snapshot contains attributable addressed assessments for both original exact targets. No observation requires a restart. Current IMPL applicability remains distinct from completed R4 integrated science.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/PROJECTOR/collaboration/snapshots/projector_senior_r5_manager.json",
+            "sha256": "f7c9dd91ed3c6939be4590c309b918a9afa020cfb02d959d7b6b4cdfb047879e"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-round5-first-assessment-barrier.json",
+            "sha256": "80a1c1f2825db870ccb4f3e1138c3bb0f3315372879fb080dca0d40a71c8a8fb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-r4-director-read-timing-disposition.json",
+            "sha256": "031071404a82c17269f04fce5e939060dc5d17b11d00fbb2975ca8d2fbf21cf9"
+          }
+        ],
+        "canonical_assessment": "Supplied manager-owned snapshot is attributed to MANAGER-G5; senior creates no worker acknowledgement or manager receipt. Manager alone assesses exact current acceptance."
+      },
+      {
+        "message_id": "MANAGER-G5.projector_r4_timing_disposition",
+        "target": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-B-R4-CANDIDATE.json",
+          "sha256": "5887d9b242f1afbdd5658a959e3e2f4f366ae7c36083472baa249b38ef4ab4f5"
+        },
+        "current_candidate_context": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-PROJECTOR-B-R5-CANDIDATE.json",
+          "sha256": "331a46d26daceecc35aac50396dfab1b40363e9b7bd138ad9a9d98c3a6522c22"
+        },
+        "owner": "G5-PROJECTOR-SEN",
+        "disposition": "addressed",
+        "reason": "Retain exact historical R4 early Director exposure and reported absence of scientific relay; no new initial independence claim. R5 complete-set/current-first barriers and mapped passes are preserved. Current manager snapshot contains attributable addressed assessments for both original exact targets. No observation requires a restart. Current IMPL applicability remains distinct from completed R4 integrated science.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/PROJECTOR/collaboration/snapshots/projector_senior_r5_manager.json",
+            "sha256": "f7c9dd91ed3c6939be4590c309b918a9afa020cfb02d959d7b6b4cdfb047879e"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-round5-first-assessment-barrier.json",
+            "sha256": "80a1c1f2825db870ccb4f3e1138c3bb0f3315372879fb080dca0d40a71c8a8fb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-r4-director-read-timing-disposition.json",
+            "sha256": "031071404a82c17269f04fce5e939060dc5d17b11d00fbb2975ca8d2fbf21cf9"
+          }
+        ],
+        "canonical_assessment": "Supplied manager-owned snapshot is attributed to MANAGER-G5; senior creates no worker acknowledgement or manager receipt. Manager alone assesses exact current acceptance."
+      }
+    ],
+    "native_acknowledgement": "Actual exact message read in admitted R5 start/interface/revision digests and acknowledged via send_message.",
+    "store_reported_reading": false,
+    "handling": [],
+    "receipt_published": false,
+    "historical_receipt_failure": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round4/receipt-limit.json",
+      "sha256": "a1b4510d7de5f1fc68a88bbd782cf287fe48096c38cd9b069dac5b2cc4e21646"
+    },
+    "exchange_stop": "Both exact historical targets addressed; no repeated rejected receipt or new exchange absent changed evidence.",
+    "checkpoints": [
+      {
+        "phase": "before_start_or_resume",
+        "evidence": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/checkpoint-start.json",
+          "sha256": "5d6cd38d3b0d45a1d8fcc99f55e0faf90d892b85dbd0171d8b3f6d53d14ad8ee"
+        },
+        "checkpoint": "94e7995ef6a35795c20169ab8c818e1deda08e73ecdf149e71153a4b5109efb2"
+      },
+      {
+        "phase": "before_shared_interface",
+        "evidence": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/checkpoint-before-interface.json",
+          "sha256": "5d6cd38d3b0d45a1d8fcc99f55e0faf90d892b85dbd0171d8b3f6d53d14ad8ee"
+        },
+        "checkpoint": "94e7995ef6a35795c20169ab8c818e1deda08e73ecdf149e71153a4b5109efb2"
+      },
+      {
+        "phase": "before_candidate_revision",
+        "evidence": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/checkpoint-before-revision.json",
+          "sha256": "5d6cd38d3b0d45a1d8fcc99f55e0faf90d892b85dbd0171d8b3f6d53d14ad8ee"
+        },
+        "checkpoint": "94e7995ef6a35795c20169ab8c818e1deda08e73ecdf149e71153a4b5109efb2"
+      },
+      {
+        "phase": "before_final_handoff",
+        "evidence": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/checkpoint-final.json",
+          "sha256": "5d6cd38d3b0d45a1d8fcc99f55e0faf90d892b85dbd0171d8b3f6d53d14ad8ee"
+        },
+        "checkpoint": "94e7995ef6a35795c20169ab8c818e1deda08e73ecdf149e71153a4b5109efb2"
+      }
+    ],
+    "final_digest_coverage": {
+      "visible": 1,
+      "returned": 1,
+      "remaining": 0,
+      "exact_version": 1,
+      "reported_reading": false,
+      "handling": [],
+      "actual_complete_read": true,
+      "native_acknowledgement": true,
+      "worker_receipt_published": false,
+      "manager_current_snapshot": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/PROJECTOR/collaboration/snapshots/projector_senior_r5_manager.json",
+        "sha256": "f7c9dd91ed3c6939be4590c309b918a9afa020cfb02d959d7b6b4cdfb047879e"
+      },
+      "assessment_scope": "Supplied manager snapshot owns its two addressed assessments. Senior dispositions retain both exact original R4 targets with current R5 context; manager alone performs exact final acceptance assessment."
+    }
+  },
+  "read_provenance": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/read-provenance.json",
+    "sha256": "9c59c5479cd291d98cddf393a05191e04ff4b53e321b9ba14f3d2f2866ce659e"
+  },
+  "source_inspection": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/source-review.json",
+    "sha256": "4f11196a92aa705dcbda62f4f19a5c9f41e1a3099471091391fa162633b6d2ab"
+  },
+  "narrative": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/narrative/synthesis.typ",
+    "sha256": "eb1e6efaa67a98b0e4a456f08b6a3d57ac47e0d37877e5b629cb26b4596c37e9"
+  },
+  "authoring_correction": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/authoring-correction.json",
+    "sha256": "7680058315b867fb1867b476e9257a96fddf3aa1a6d86b7be3526eed4c34f1a5"
+  },
+  "remaining_execution_gates": [
+    "Manager current exact synthesis acceptance; same distinct IMPL pure applicability of retained full campaign; exact final manager assessment.",
+    "Only a genuine current-reader failure can require smallest existing-owner correction before affected runtime work.",
+    "Later TASK-012/013 and all nine corpus documents remain separate unfinished units."
+  ],
+  "settings": {
+    "same_original_native_identity": true,
+    "model_override": false,
+    "effort_override": false,
+    "nested_agents": false,
+    "sole_canonical_writer": "MANAGER-G5",
+    "original_category": "extra-complex",
+    "all_six_roles_preserved": true
+  },
+  "full_proposal_core": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/proposal-core.json",
+    "sha256": "cd3e2bc6b894774c4ecf52e5ad34d9422675f7d927e32334478fd43ccfa7fbc1"
+  },
+  "ledger_dispositions": {
+    "retained": [
+      "Exact installed B source/model; A explanation/procedure; both current mapped passes; completed integrated positive, genuine RB leaves, causal negatives/restores and12 measured operations."
+    ],
+    "omitted": [
+      "A duplicate implementation remains valid history. No hybrid, extra theorem, repeated formal campaign or relabeled review."
+    ],
+    "differences": {
+      "complementary": "B source/product model plus A direct argument and negative/restoration design.",
+      "terminology": "Both prove the same ordered bilinear identities.",
+      "scope": "Dimension-free targets; compatible 1D/2D existence witnesses.",
+      "evidence": "Current proposal reviews pass; completed R4 campaign needs current separate IMPL pure applicability.",
+      "exclusive": "None; unchanged B is selected without finding A defective."
+    },
+    "assumptions": [
+      "Exact real space, bilinear g, c>0, g(u,u)=-c² and shared P; no new geometry or recovery."
+    ],
+    "interfaces": [
+      "Manager accepts; same distinct IMPL reopens retained evidence with process/native entry forbidden. Genuine owner resolves only actual failed bindings. Later012/013 remain separate."
+    ],
+    "requirements": [
+      "All3 original009criteria retained, including actual causal failures, exact restores, genuine reviews and measured sufficiency."
+    ],
+    "risks": [
+      "Narrow finite headroom; old admissions/PDF trees remain history; original timing and unpublished receipt preserved."
+    ],
+    "verification": [
+      "Current corrected4-page native draft built/viewed/promoted/current;87 inputs/99 prior own files unchanged; zero formal reruns."
+    ],
+    "unresolved": []
+  },
+  "native_delivery": {
+    "channel": "research_draft",
+    "formal_evidence": [],
+    "correspondence_refs": [],
+    "manifest": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/manifest.json",
+      "sha256": "713a00d4cc1f4e8114af4862d09e9dd82036ff45ccd67c93b8010b4d31990a13"
+    },
+    "composition": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/composition.json",
+      "sha256": "3d9de84489a684cc7bd7cd41fade6aeb25fc4817b2e1ba79d9011e4c8061edc8"
+    },
+    "label_inventory": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/label-inventory.json",
+      "sha256": "be24bfc3e63db59eca99e47bdf03072fb1e83a9048c6be0afbed9d8f21685165"
+    },
+    "editable_typst": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/narrative/synthesis.typ",
+      "sha256": "eb1e6efaa67a98b0e4a456f08b6a3d57ac47e0d37877e5b629cb26b4596c37e9"
+    },
+    "source_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/source-review.json",
+      "sha256": "4f11196a92aa705dcbda62f4f19a5c9f41e1a3099471091391fa162633b6d2ab"
+    },
+    "build_result": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/build-result.json",
+      "sha256": "5be413471d42aa2571117aafef9067f6f3e12c6d5ebfa8b4f593bf32026d04fa"
+    },
+    "candidate_record": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/record.json",
+      "sha256": "4d26fbeb4f481c60f86d06fd0abd24a9bbfdeadc770d880a33c97e8bc5d741d2"
+    },
+    "all_page_layout_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/layout-review.json",
+      "sha256": "f3ffe946e571f6e168e56d32375577327ccc300065e9592696c4e8e664d8c5bb"
+    },
+    "footer_observation": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/footer-observation.json",
+      "sha256": "aaa9189bd8b861b1d568901a69e551dc4c572215aef69d9a9274f2a125e231b5"
+    },
+    "promotion_result": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/promote-result.json",
+      "sha256": "78723827b0935b7854c5d2a4f6b262411e5bf0fe26e4ed17a90462239010fa7c"
+    },
+    "accepted_record": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/editions/c5e91a2ec0e54ccebfda0e97b4d402ae/accepted.json",
+      "sha256": "dbd166a66be4c303362a231199c65c8430954762a73f217920f99a6a6f2b5d0d"
+    },
+    "current_pointer": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/current.json",
+      "sha256": "18cb53067da67762312d6921c18990c4c16803fc5ebed6d6e4a5a7f7400c6cf3"
+    },
+    "freshness_check": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/final-current-check.json",
+      "sha256": "fe8d888ee167f4c067fa1eced7b9801e9d7189e7dd76d110762d8c56d164487a"
+    },
+    "document_detail": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/document.json",
+      "sha256": "f9c5fcf8b780703709f22c4c7137a71a98732acd498c42b445202d59bd6d3c36"
+    },
+    "pdf": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/document.pdf",
+      "sha256": "185684b287ec7ef16aa0052d40fb07268cab42b0ed0ff35790aa9956ab19cf81"
+    },
+    "page_count": 4,
+    "page_previews": [
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pages/page-0001.png",
+        "sha256": "99534a5330358af7a9c74779a32bf6d7cc25e7d0d27fe81dbdfd0d66170bbb5e"
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pages/page-0002.png",
+        "sha256": "b38eb71eb7f64ddd959654ab962330a2134fd03d58387f8810a4b3b43d8dea28"
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pages/page-0003.png",
+        "sha256": "b91f8c0ffa4b03e0cb400bf455ddf5ef597bcf271ef2e6bfe43a108863858d97"
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pages/page-0004.png",
+        "sha256": "7d8eab2e74ddf4b70d955684a434310b411944a7e77bd6bf5aaf3fe87c8ac921"
+      }
+    ],
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "native_inspection": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pages/inspection.json",
+      "sha256": "ef0ff26f80c3824896a21536f6b82f6df962c2bde905448554c349ef74fdf35c"
+    },
+    "pdf_metadata": {
+      "author": "",
+      "creationDate": "",
+      "creator": "Typst 0.15.1",
+      "encryption": null,
+      "format": "PDF 1.7",
+      "keywords": "",
+      "modDate": "",
+      "producer": "",
+      "subject": "Round 5 synthesis · adopted GR algebra · research draft",
+      "title": "Selecting the observer projector proof",
+      "trapped": ""
+    },
+    "native_runs": {
+      "compile_run": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/compile-run.json",
+        "sha256": "d93d263272a2448819f92deed9b1dec2f046192fc628054646cfbc06b8534601"
+      },
+      "query_run": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/query-run.json",
+        "sha256": "9e5f3307c75473098a4e06f433077f4f417b6ca4403fee827e2df48a2d34b6dd"
+      },
+      "pdf_run": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/corrected/delivery/attempts/8627319ddd2d48e7be698c16de782a23/documents/projector-senior-r5/pdf-run.json",
+        "sha256": "526b3917642b47907d4f3360dcd676f0978801a0bc4bc26c088b0c14dcddd431"
+      }
+    },
+    "document_elapsed_milliseconds": 12593,
+    "build_wrapper_elapsed_seconds": 33.28191366698593,
+    "promotion_wrapper_elapsed_seconds": 22.286323415930383,
+    "whole_document_limit_milliseconds": 300000,
+    "retained_staging_limit_bytes": 134217728,
+    "font_closure_count": 17,
+    "font_closure_equals_current_pins": true,
+    "proof_status": "Current layout promotion establishes readable draft delivery, not current integrated formal acceptance or later scientific pilot PDF acceptance."
+  },
+  "actual_checks": {
+    "current_own_delivery_and_preservation": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/final-current-check.json",
+      "sha256": "fe8d888ee167f4c067fa1eced7b9801e9d7189e7dd76d110762d8c56d164487a"
+    },
+    "preservation_baseline": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/preservation-baseline.json",
+      "sha256": "a067e310d596f71adcc5c7e792b9093f23b897657b03ba63c98784ee8b02ac20"
+    },
+    "exact_current_input_refs_preserved": 87,
+    "prior_own_files_preserved": 99,
+    "mismatches": [],
+    "new_formal_native_runs": 0,
+    "new_qualification_runs": 0,
+    "new_target_refreshes": 0,
+    "current_integrated_formal_validators_run_by_senior": 0,
+    "native_draft_phases": 6,
+    "initial_draft_status": "successful_unpromoted_preserved",
+    "corrected_draft_status": "reviewed_promoted_current",
+    "current_pure_freshness_native_or_process_attempts": [],
+    "read_provenance": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/read-provenance.json",
+      "sha256": "9c59c5479cd291d98cddf393a05191e04ff4b53e321b9ba14f3d2f2866ce659e"
+    },
+    "scope": "Senior current source review, affected draft delivery and exact preservation only; distinct IMPL owns current retained integrated formal/review/negative/resource reader execution."
+  },
+  "memory_completion": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/memory-completion.json",
+    "sha256": "9e3fd0ada08b6710cf8796acfcec82487f2da60c99c4cf440fd0f47ec7ec4649"
+  },
+  "failures_and_corrections": [
+    {
+      "kind": "own_resource_sentence_correction",
+      "record": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/authoring-correction.json",
+        "sha256": "7680058315b867fb1867b476e9257a96fddf3aa1a6d86b7be3526eed4c34f1a5"
+      },
+      "status": "one_comma_corrected_and_new_exact_native_draft_reviewed",
+      "meaning": "Initial native build succeeded but remained unpromoted; its source/build/PDF were preserved. No scientific value, theorem, input or shared file changed."
+    },
+    {
+      "kind": "optional_existing_PNG_crop_import",
+      "record": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/authoring-correction.json",
+        "sha256": "7680058315b867fb1867b476e9257a96fddf3aa1a6d86b7be3526eed4c34f1a5"
+      },
+      "observed_error": "ModuleNotFoundError: No module named PIL",
+      "exit_code": 1,
+      "meaning": "Ended before image/file writes. Existing pymupdf PNG pixel extraction subsequently confirmed footer; no installation, native PDF rerender or hidden retry."
+    },
+    {
+      "kind": "historical_collaboration_receipt_scope_failure",
+      "record": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round4/receipt-limit.json",
+        "sha256": "a1b4510d7de5f1fc68a88bbd782cf287fe48096c38cd9b069dac5b2cc4e21646"
+      },
+      "code": "COLLAB_SCOPE",
+      "exit_code": 2,
+      "meaning": "Original failed publication remains unpublished; R5 read checkpoints/native acknowledgement and manager snapshot are separately attributed. No repeated failing mutation or bypass."
+    }
+  ],
+  "limitations": [
+    "This is the current senior proposal, not manager acceptance or distinct IMPL current applicability. Completed R4 integrated science/negative/resource history is preserved without claiming current full Task/goal completion.",
+    "Current originating proposal reviews do not replace the genuine original integrated RB scientific/nonvacuity leaves. New owner judgment is required only for a real current failed binding and cannot be impersonated.",
+    "Saved admissions and old read-time Task paths remain historical provenance, not new live leases or operative target-graph inputs. A direct valid formal leaf does not make every old publication dependency current.",
+    "The original Director early-view deviation and reported no-scientific-relay boundary remain explicit; R5 preserves current complete-set and first-assessment timing without a new initial-independence claim.",
+    "The exact historical timing message remains reported_reading:false and handling:[] despite actual complete reads/native acknowledgement. Manager owns its attributable current snapshot and final assessment.",
+    "Finite resource observations retain sampled aggregate limits, not an aggregate kernel quota or allowance for future growth. Native300s differs from producer or pure-reader elapsed time.",
+    "Later TASK-012 correspondence, TASK-013 accepted scientific pilot PDF and all nine corpus documents remain separately authorized unfinished units.",
+    "No canonical Task/plan/role/knowledge/product/shared-tool/profile/Git writes by this senior. Preservation assertions cover87 exact current inputs and99 prior own files, not a whole-repository cleanliness claim."
+  ],
+  "changed_files": {
+    "manifest": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/changed-files.json",
+      "sha256": "e383735299e6b8668f518a6a19692c037016f0dc990f6742698b184e99b55d6b"
+    },
+    "scope": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5",
+    "prior_files_changed": [],
+    "final_packet": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/synthesis-round5.json"
+  },
+  "stopping_state": {
+    "status": "writes_stop_after_this_packet",
+    "owned_handles": {
+      "39523": "initial native build exit0 observed",
+      "89006": "corrected native build exit0 observed",
+      "37794": "exact promotion exit0 observed",
+      "33050": "pure current freshness exit0 observed"
+    },
+    "all_owned_tool_handles_terminal": true,
+    "all_six_native_draft_phases_terminal": true,
+    "unknown_descendant_inventory": false,
+    "remaining_native_processes": [],
+    "native_process_evidence": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/final-current-check.json",
+      "sha256": "fe8d888ee167f4c067fa1eced7b9801e9d7189e7dd76d110762d8c56d164487a"
+    },
+    "further_work": "Return exact current proposal to MANAGER-G5. No additional build, source revision, formal campaign, qualification, target refresh, board-receipt retry or later-unit work without a new actual authorized need."
+  },
+  "final_packet_note": "Full core cd3e2bc6 remains unchanged. This packet adds actual corrected delivery/currentness and terminal/read/memory evidence; no separate transport leaf unless ordinary registration needs it."
+}

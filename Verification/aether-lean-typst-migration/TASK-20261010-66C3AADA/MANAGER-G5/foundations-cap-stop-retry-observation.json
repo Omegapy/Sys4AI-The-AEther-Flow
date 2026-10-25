@@ -1,0 +1,44 @@
+{
+  "revision": 1205,
+  "task_sha256": "113865bd2335e8fc93d92b8d9702dbc8d32f81a6ea4fec60f5d668526d5fe2c7",
+  "load_observation": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "-n",
+      "vm.loadavg"
+    ],
+    "returncode": 0,
+    "stdout": "{ 3.96 4.12 4.16 }\n",
+    "stderr": ""
+  },
+  "failed_outer_actual_terminal": {
+    "session": 4430,
+    "terminal_chunk": "1bb8f0",
+    "exit_code": 1
+  },
+  "failed_child_dispatch": {
+    "status": "error",
+    "revision_before": null,
+    "revision_after": null,
+    "errors": [
+      {
+        "code": "guard_timeout",
+        "message": "The shared semantic evaluation budget expired; no action was dispatched. Resolve the expensive input or retry with a smaller selected graph. [condition=guard_timeout; action=urn:sys4ai:ontology:action:task:response_transaction; source=reference-assets/ONTOLOGY-depo/actions/contracts-v1.json@1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275]",
+        "limit_seconds": 5,
+        "elapsed_seconds": 5.0773,
+        "action_id": "urn:sys4ai:ontology:action:task:response_transaction",
+        "contract": {
+          "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
+          "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
+        }
+      }
+    ],
+    "warnings": [],
+    "recovery_required": false
+  },
+  "normal_retry_spec": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-A-round2-cap-stop-spec02.json",
+    "sha256": "8655efa8a820873c413e641aa1ec96cb74dc93d367a907fa8c9fc9ead0f2dac1"
+  },
+  "scope": "No cause inferred from load alone. Original workers/processes stopped; retry only the uncommitted normal stop event under unchanged guard and authority."
+}

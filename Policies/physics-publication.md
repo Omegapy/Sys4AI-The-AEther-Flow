@@ -4,6 +4,15 @@ This policy sets writing and delivery requirements under the
 [research policy](physics-research.md). Scientific, editorial, build, visual,
 Task, knowledge and external-distribution acceptance are separate.
 
+The user's implementation request for approved
+[PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
+selects the scoped native Lean/Typst route. Its
+[project format adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md)
+replaces only earlier LaTeX-specific format duties for migrated assignments.
+Original TeX and prior deliveries remain preserved history; canonical replacement
+requires the later real delivery gates. This policy is not runtime, proof or
+publication evidence.
+
 ## Exact writing dependency and edit boundary
 
 Read the complete installed [communication parent](../.agents/skills/communication/SKILL.md)
@@ -13,10 +22,13 @@ The user-supplied original is installed unchanged at
 [the project-local physics-writing path](../.agents/skills/communication-physics-writing/SKILL.md),
 and its digest matches this requirement. [Adoption evidence](../Verification/aether-initialization/governance/writing-adoption-result.json)
 records its source provenance and exact bytes. Before scientific authoring,
-read both complete skills and record actual paths, hashes and provenance in
-the assignment. Installation alone does not establish manuscript-workflow
-qualification. Do not replace the exact skill with a summary or this policy.
-Operational documentation uses regular communication.
+read the complete communication parent, the complete unchanged specialization,
+the project Lean/Typst adapter, then the exact assignment's evidence packet and
+edit boundary, in that order. Record actual paths, hashes and provenance in the
+assignment. The adapter is a separately attributable local addition; preserve the
+original skill bytes and adoption receipt. Installation alone does not establish
+manuscript-workflow qualification. Do not replace either complete skill with a
+summary or this policy. Operational documentation uses regular communication.
 
 Select draft, rewrite, light edit, proofread or fill-only mode and retain its
 authorized boundary. Preserve source meaning, assumptions, claim strength,
@@ -28,46 +40,64 @@ statements. Attribution and AI/human contribution statements must be factual.
 
 ## Editable research and reader context
 
-Substantive retained scientific exposition, derivations, problem formulations,
-candidate arguments, reviews and papers use editable UTF-8 LaTeX. Supply current
-context-sufficient PDF counterparts at saved research checkpoints, candidate
-submission, review handoff and final delivery. Independently retained fragments
-need an explicit composition or wrapper that supplies their assumptions,
-notation and dependencies. Do not hide substantive research in macros or broad
-exclusions. Operational records retain their owners' formats and link the TeX.
+For the scoped migration, formal statements and proofs use Lean 4 sources;
+substantive retained scientific exposition, derivations, problem formulations,
+candidate arguments, reviews and papers use native editable UTF-8 Typst. Supply
+current context-sufficient PDF counterparts at saved research checkpoints,
+candidate submission, review handoff and final delivery. Independently retained
+fragments need an explicit composition or wrapper that supplies their assumptions,
+notation and dependencies. Explain decisive assumptions and proof steps in prose;
+tactic transcripts and theorem-name lists are not a paper. Do not hide substantive
+research in code, macros or broad exclusions. Operational records retain their
+owners' formats and link exact formal/narrative sources and evidence.
+
+Drafts and incomplete notes have explicit status and limitations. A readable
+research-draft PDF may report a conditional theorem, unproved goal, failed route
+or specification gap; it cannot enter the accepted-proof route or upgrade a
+scientific outcome. Accepted-result publication requires current evidence and
+reviewed correspondence between the narrative and its actual supported claims.
 
 Provide the reader with the question, prerequisites, definitions, assumptions,
 supported outcome or gap, argument and limits. Preserve existing manuscript
 conventions and meaningful symbols; choose structure proportionate to the work.
-The comprehensive canonical TeX/PDF pair and eight standalone pairs keep their
-paths and scientific roles. A compact family/dependency inventory links their
-source versions, notation, shared bibliography, overlap and current delivery.
+The comprehensive paper and eight standalone papers keep their exact document
+identities, canonical PDF paths and scientific roles. Preserve original TeX at its
+existing paths. The family/dependency inventory links native entrypoints,
+compositions, formal coverage, correspondence, notation, bibliography, overlap,
+current delivery, original source/PDF and accepted predecessor.
 Bibliography membership alone does not prove a citation supports the claim.
 
 ## Compatible build and current output
 
-Preserve the existing biblatex `backend=biber`, `style=apa` conventions, shared
-preamble and scientific corpus. Restore `shared/references.bib` only from verified
-authoritative bibliography content; never invent entries or substitute BibTeX
-merely to fit a reference implementation. Mathematics is an architectural
-reference, not a transferable tool profile, path, resource qualification or receipt.
-Build compatibility remains unverified until the actual corpus is built with
-its complete dependencies in the selected environment.
+Use native Typst bibliography with APA presentation and verified authoritative
+entries. Preserve citation keys, names and diacritics, dates, titles, identifiers,
+citation meaning, notation, figures and attribution. One-time conversion may read
+historical TeX and BibTeX source as data, with an exact comparison against the
+authoritative bibliography. Preserve the original biblatex/Biber conventions and
+shared preamble in historical sources; they are not current build dependencies.
+Current builds require no TeX, Biber, BibTeX, source converter, auxiliary-file
+convergence, hidden absolute-path fallback or online package service. Mathematics
+remains an architectural reference, not a transferable runtime profile or receipt.
+Build compatibility requires actual native corpus execution with complete inputs.
 
-Build in dedicated staging from declared inputs. Record exact source, include,
-macro/class, bibliography, figure, tool/package and trusted-configuration versions;
-bounded argument arrays, execution profile, diagnostics, exits, observed resources
-and resulting PDF hashes/page counts. Support staged bibliography generation
-and the required Biber pass before final reference resolution. Reconcile declared
-and observed dependencies. Select and qualify resource/pass/retry bounds for the
+Build in dedicated staging from declared native inputs. Record exact source,
+include, template, bibliography, figure, font, local package, data, label inventory,
+tool and trusted-configuration versions; bounded argument arrays, execution
+profile, diagnostics, exits, observed resources and resulting PDF hashes/page
+counts. Formal evidence and correspondence are exact dependencies without becoming
+executable rendering inputs. Reconcile declared and observed dependencies and
+qualified label-query evidence. Select and qualify resource/retry bounds for the
 actual corpus and machine; do not copy Mathematics' numerical limits as evidence.
 
 Confine selected source/runtime reads and generated writes, deny network by
-default, disable shell escape, reject path/configuration escapes and control
-subprocess cancellation. Report whether a boundary is cooperative validation or
-observed host enforcement; shell-escape disabling alone is not confinement.
-Use existing suitable runtimes first. Missing tools or unqualified confinement
-block dependent delivery; they do not authorize installation or weaker checks.
+default, reject path/configuration escapes and control subprocess cancellation.
+Do not execute historical TeX or enable shell escape. Report whether a boundary
+is cooperative validation or observed host enforcement; argument validation alone
+is not host confinement. Use existing suitable runtimes first. The current user
+implementation request authorizes required project-local provisioning under the
+plan; the current owner still checks exact scope and qualifications. Missing tools
+or unqualified confinement block dependent delivery until resolved within that
+scope, without weaker checks or another confirmation of already granted authority.
 
 A successful build creates a pending-review candidate. Promotion requires an
 admitted current writer and all-page review bound to exact current source,
@@ -78,12 +108,12 @@ as historical when current delivery fails. Never replace it with a partial or
 unreviewed output. Use supported exact-request recovery; retry only a diagnosed
 change within the selected bounds.
 
-Separately requested standalone LaTeX creation/editing in Codex uses its built-in
-source editor and compiler by default. Open and preserve the `.tex` source,
-inspect actual compiler diagnostics and apply its bounded repair procedure.
+Outside this migration, separately requested standalone LaTeX creation/editing
+in Codex uses its built-in source editor and compiler by default. Open and preserve
+the `.tex` source, inspect actual compiler diagnostics and apply its bounded repair procedure.
 That editor requires no terminal TeX installation or plugin. Opening a file is
 not compilation proof, and a standalone editor result does not qualify the
-multi-file exported manuscript pipeline.
+native manuscript pipeline. It is not a fallback for migrated research.
 
 ## Essential visual review and handoff
 
@@ -94,15 +124,17 @@ off or incorrectly broken. A page count, successful engine exit or sampled pages
 cannot stand in for all-page visual observation. Bind the review to exact output
 and rendered-page versions and record real coverage and defects.
 
-Only necessary layout fixes belong to initialization; preserve scientific meaning.
+Only layout fixes within the current assignment belong to delivery; preserve
+scientific meaning.
 After a fix, rebuild affected output and recheck affected pages plus any pages
 whose layout or numbering changed. Reuse unchanged page observations only when
 their exact versions and context still apply. Undefined labels, unresolved
 citations, missing glyphs and material clipping block delivery.
 
-The approved plan limits testing to essential evidence. Use the real nine-document
-batch for compatibility and all-page review, the selected small adapter/confinement
-checks, one integrated native audit and one app session. Do not import the old
+The current migration plan requires its formal Gate A, native delivery Gate B
+and knowledge/reader Gate C, together with the real nine-document batch and
+all-page review. Keep checks focused on changed behavior and required acceptance;
+preserve the earlier initialization evidence as history. Do not import the old
 52-scenario campaign, broad suites, seeded editorial fixtures or redundant pilots.
 Hand off complete editable sources/dependencies, current PDFs, exact evidence and
 remaining limits. A readable PDF does not repair an incomplete scientific argument.

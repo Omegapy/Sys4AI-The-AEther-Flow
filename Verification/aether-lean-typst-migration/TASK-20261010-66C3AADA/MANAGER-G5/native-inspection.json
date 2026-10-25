@@ -1,0 +1,521 @@
+{
+  "status": "passed_current_007_008_implementation",
+  "task_revision_inspected": 372,
+  "result": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/result.json",
+    "sha256": "273f0d1e1bed13cdb94796b7ab1a2f918ebaffa98409e826917e1311b0fd4e9d"
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+    "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+  },
+  "criteria": [
+    {
+      "criterion": 1,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/boundary-qualification-v8.json",
+          "sha256": "fda3c698c60339cb6fa1a7ef4067d37b7c48ef928d49a987bd605c2e37ebcf39"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-settled-checks.json",
+          "sha256": "c861b56ec6e6bd526ca1a9b07576e7fd13d6d006db01318894e9976cd7bf8b59"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/lake-route-disposition.json",
+          "sha256": "236a9fb3ef3bcb2f66cf15b8431564fc0354756bf089447259a76a6e0793cce9"
+        }
+      ],
+      "observation": "Exact default-deny Seatbelt grants selected readonly inputs/runtime and isolated staging; protected target/tool/owner closure is excluded from candidate writes. Actual read/write/socket/hardlink denials and alias preflight checks are retained.",
+      "requirement": "Candidate processes cannot modify frozen targets, trusted verifier, owner controls or canonical outputs and have no default network access or secret/unrelated reads.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Candidate write/read/network boundary"
+    },
+    {
+      "criterion": 2,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/boundary-qualification-v8.json",
+          "sha256": "fda3c698c60339cb6fa1a7ef4067d37b7c48ef928d49a987bd605c2e37ebcf39"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/inventory-final07-failure.json",
+          "sha256": "8fe6da8ec02b33c990416e5af6066e50f8c9545c908f93688edac2f34bf59d91"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/final07-lake-early-cancel.json",
+          "sha256": "dcb275f90180cbb945918e89dd5a984b3634c212ba6dc40d02f313f73dd71a24"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/lake-route-disposition.json",
+          "sha256": "236a9fb3ef3bcb2f66cf15b8431564fc0354756bf089447259a76a6e0793cce9"
+        }
+      ],
+      "observation": "Current Lean, Lake and Typst observations cover the relevant denials and cancellation. PID/start matching and independent direct-child cleanup are exercised. Unavailable inventory and an unseen Lake child remain blocked/unknown; no general process-tree or unowned PGID claim.",
+      "requirement": "Actual host evidence covers relevant denied read/write/network and cancellation/terminal reap behavior, including Lake children; old TeX qualification is retained as historical only.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Actual host denial and bounded cleanup"
+    },
+    {
+      "criterion": 3,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/cross-seed-settled-result.json",
+          "sha256": "593c99ceffdb55f82f0917d4a069d630b17ecbfe4106ecd5e891c5e59e1f1277"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/producer-guide.md",
+          "sha256": "46b0211cc1f9b825aaf592b69e35828d415d5b6797bf109e34c98e36c7fe3cee"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/retained-failures-index.json",
+          "sha256": "be3251668ddb5a4b90b7b10337bf17f9e1acf67d25cff4c7d79bd378fb2ba361"
+        }
+      ],
+      "observation": "The final runner/profile context is current and deterministic across four hash seeds. Earlier profiles/observations remain historical. Initial conservative limits are explicit; real TASK-009 calibrates production limits.",
+      "requirement": "Initial conservative bounds and later pilot-derived production limits are explicit; changes to relevant boundary context trigger only affected requalification.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Versioned initial limits and affected requalification"
+    },
+    {
+      "criterion": 4,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/current-proof-mode-settled-result.json",
+          "sha256": "37ff310c336e77b567408d18181ea1926479b9445d494ae32b6f8e23922de7b6"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-settled-checks.json",
+          "sha256": "c861b56ec6e6bd526ca1a9b07576e7fd13d6d006db01318894e9976cd7bf8b59"
+        }
+      ],
+      "observation": "Pinned trusted exporter emits actual kind/name/universes/type/body/origin and complete module/relevant-dependency data. Current complete-module operational proof with a new local helper passes; mismatches/incomplete historical raw variants reject under the current pure semantic functions.",
+      "requirement": "Exporter output identifies actual declaration kind, complete elaborated type, fully qualified name, source association and relevant dependencies; missing or mismatched declarations fail closed.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Actual structural elaborated declarations"
+    },
+    {
+      "criterion": 5,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/current-proof-mode-settled-result.json",
+          "sha256": "37ff310c336e77b567408d18181ea1926479b9445d494ae32b6f8e23922de7b6"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/import-qualification-v8.json",
+          "sha256": "da1d4174644cd39143bbcc57a6bccc647259879c4f47ca7d57adf1927161f91f"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-settled-checks.json",
+          "sha256": "c861b56ec6e6bd526ca1a9b07576e7fd13d6d006db01318894e9976cd7bf8b59"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/producer-guide.md",
+          "sha256": "46b0211cc1f9b825aaf592b69e35828d415d5b6797bf109e34c98e36c7fe3cee"
+        }
+      ],
+      "observation": "Closed pure adapters bind exact qualified context, independent earlier target object environment, source/object/import chain, complete semantic dependency authentication, allowed actual axioms, target approval and selected fresh kernel replay. Exact altered context/object/probe mode and transitive trusted write-overlap negatives fail. Production independent-owner formal acceptance is intentionally left to original TASK-009.",
+      "requirement": "Acceptance verifies the frozen target/environment, axiom policy and kernel-recheck scope with candidate-independent trusted code and immutable evidence leaves.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Frozen environment, trust policy and replay acceptance gate"
+    },
+    {
+      "criterion": 6,
+      "evidence": [
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-settled-checks.json",
+          "sha256": "c861b56ec6e6bd526ca1a9b07576e7fd13d6d006db01318894e9976cd7bf8b59"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/producer-guide.md",
+          "sha256": "46b0211cc1f9b825aaf592b69e35828d415d5b6797bf109e34c98e36c7fe3cee"
+        }
+      ],
+      "observation": "Accepted AEtherFlow root imports no candidate/incomplete module. Complete-module dependency/axiom auditing rejects incomplete local helpers. Scientific and nonvacuity review are separately required even when logical observations are labeled passed; neither is inferred from an axiom list.",
+      "requirement": "Accepted imports exclude incomplete candidates; physical premise review and model-existence checks remain independent of logical axiom reporting.",
+      "state": "implementation_verified_with_stated_scope",
+      "title": "Incomplete imports and independent scientific/model review"
+    }
+  ],
+  "direct_references": [
+    {
+      "reference": {
+        "path": "tools/physics/run_confined.py",
+        "sha256": "1d510922d427822398f5c83ff1421dc3a3239a663be17fc5c0c0aabb684d2ddc"
+      },
+      "bytes": 74207
+    },
+    {
+      "reference": {
+        "path": "tools/physics/formal_check.py",
+        "sha256": "04b08973fc23143495757fe603a1d19388d1510ca00f76df5948e1ed34a337b9"
+      },
+      "bytes": 48080
+    },
+    {
+      "reference": {
+        "path": "tools/physics/schema/formal-runtime-v1.json",
+        "sha256": "83f9d5839f83c45cd125cfab082740376510f3d1d0a3acafe48faef78cf7e9ec"
+      },
+      "bytes": 20813
+    },
+    {
+      "reference": {
+        "path": "aether-flow-ontology/lean/Tools/Export.lean",
+        "sha256": "85a562e1b4f40ccce6bb4dd03d4bf9bd75a6ebc95399fd44e37a685e8f76daf8"
+      },
+      "bytes": 9182
+    },
+    {
+      "reference": {
+        "path": "aether-flow-ontology/lean/AEtherFlow.lean",
+        "sha256": "41a2f8b1cdbb1d04288e7356beebeef29cfdcfbeba141970cc23fc560922fd89"
+      },
+      "bytes": 152
+    },
+    {
+      "reference": {
+        "path": "tests/physics/test_native_formal_adapter.py",
+        "sha256": "cb41669b860699e892455e8060526f6af2ceb9857584bb71207283135d211695"
+      },
+      "bytes": 3342
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development01.json",
+        "sha256": "a41c6a65dd53ffa17882e6d833fd41747c4b02c286f6631d0f20db3ad93f3296"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development02.json",
+        "sha256": "3395a201a35030f2fe1c4e0060c63c3e1932a92d6917e42451575096255337a6"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development03.json",
+        "sha256": "e356e88f453306af174215c6107a6c19cc4787457b9435f7ab986a0eba118d3d"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development04.json",
+        "sha256": "42da59ea1ddd137b693f844870d60257ca450409e467d757bdb2c4acb52f9c9b"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development05.json",
+        "sha256": "7e167a5f34cfcd4c882702ce7709af16d22084bb417a33cde1f28cf7487ca166"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development06.json",
+        "sha256": "8ca686abf41890b5b12c4c3d7709b1bfcb8068749ecff65ccc4b0803bf6ce359"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development07.json",
+        "sha256": "1903c63d8fafb3518bf8f4d0b46daf1067cdb3e5f27f9ae6dfff4688973005ef"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-development08.json",
+        "sha256": "b04c5630a53d0b85d5198d8383ed7acc328e296f0417f0e913097a42916a6ab4"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final01.json",
+        "sha256": "3f98cd23af44a693e3d7c057a1987e70cacd1421d53c539375b57a7ffbb62aa9"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final02.json",
+        "sha256": "7b81b485b7f6ee8b796063a63431ce618d74a7cbf3321050e3d06fdeae1b8886"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final03.json",
+        "sha256": "6b27f8d2e8e6e23780628fd9285da9b09e0f8159806795ccdea054ff32355a99"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final04.json",
+        "sha256": "981902ce2b9249ee3558a08c78d9731724d599d1e7be0b05810bc0739d91a52e"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final05.json",
+        "sha256": "5a2fc22940ebae9f9653cfd002f59e249ebc2bf6fed02c7575c25e136a31305a"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-initial-final06.json",
+        "sha256": "70dbd0e24421523567f0795a8995acce42369bb9b3498137f94cf52db279d2d0"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "control_records/physics/native-profiles/initial-v1-route07.json",
+        "sha256": "67cc094ed73bba419be10bfcd2112c743824bbf780b05a3f05a09ee0fa0adb42"
+      },
+      "bytes": 2766
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/boundary-qualification-v8.json",
+        "sha256": "fda3c698c60339cb6fa1a7ef4067d37b7c48ef928d49a987bd605c2e37ebcf39"
+      },
+      "bytes": 3077
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/import-qualification-v8.json",
+        "sha256": "da1d4174644cd39143bbcc57a6bccc647259879c4f47ca7d57adf1927161f91f"
+      },
+      "bytes": 2801
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/import11-result.json",
+        "sha256": "19d7d94fb7fbc47efbed631681f12a6fd5cc570ea277ffb2034cd11e42a4fd9d"
+      },
+      "bytes": 439
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/current-proof-mode-settled-result.json",
+        "sha256": "37ff310c336e77b567408d18181ea1926479b9445d494ae32b6f8e23922de7b6"
+      },
+      "bytes": 2153
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-settled-checks.json",
+        "sha256": "c861b56ec6e6bd526ca1a9b07576e7fd13d6d006db01318894e9976cd7bf8b59"
+      },
+      "bytes": 4259
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/focused-unit-checks-current.json",
+        "sha256": "5025180322e32d1fc4b203d4a43564a17251d742deaed7cc999e5c290d089bf5"
+      },
+      "bytes": 305
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/cross-seed-settled-result.json",
+        "sha256": "593c99ceffdb55f82f0917d4a069d630b17ecbfe4106ecd5e891c5e59e1f1277"
+      },
+      "bytes": 2629
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/lake-route-disposition.json",
+        "sha256": "236a9fb3ef3bcb2f66cf15b8431564fc0354756bf089447259a76a6e0793cce9"
+      },
+      "bytes": 1573
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/final07-lake-early-cancel.json",
+        "sha256": "dcb275f90180cbb945918e89dd5a984b3634c212ba6dc40d02f313f73dd71a24"
+      },
+      "bytes": 11877
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/inventory-final07-failure.json",
+        "sha256": "8fe6da8ec02b33c990416e5af6066e50f8c9545c908f93688edac2f34bf59d91"
+      },
+      "bytes": 10321
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/source-shape-checks.json",
+        "sha256": "bd487cd340bed62422621d27580e15c077d2a790b8d53aa7cb8d3d34607bbff8"
+      },
+      "bytes": 743
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/prior-delivery-read-regression.json",
+        "sha256": "7b8c5e54339e8076ef1d5ff15a50142f88f542eb5dd26170a3656394b9492af8"
+      },
+      "bytes": 253
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/preserved-state-final.json",
+        "sha256": "c3280b8db7ca4550752e63c5a309fce1d5164b17481cd93e22854714208c7460"
+      },
+      "bytes": 9545
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/retained-failures-index.json",
+        "sha256": "be3251668ddb5a4b90b7b10337bf17f9e1acf67d25cff4c7d79bd378fb2ba361"
+      },
+      "bytes": 3594
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/direct-artifact-size-check.json",
+        "sha256": "7d74726bde2a483f9cc26e30b7f153efb24bf4e8de0bd24dd6402977cb70935d"
+      },
+      "bytes": 7681
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/correction-replies.json",
+        "sha256": "844611948a6b2442647a54415f25e9cdc5ad9ce6de4dfb07957a49d591e727b6"
+      },
+      "bytes": 2672
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/producer-guide.md",
+        "sha256": "46b0211cc1f9b825aaf592b69e35828d415d5b6797bf109e34c98e36c7fe3cee"
+      },
+      "bytes": 12099
+    },
+    {
+      "reference": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+        "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+      },
+      "bytes": 4581
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-NATIVE.json",
+        "sha256": "604743bc37c025260cf521c89e5d1217743b8827c0af85ea76c3eff35a3e293e"
+      },
+      "bytes": 8960
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/actual-read-hashes.json",
+        "sha256": "a536e7efb8161e07fb739ed09da1914c397346be323f45c7aef8ea2359afe41c"
+      },
+      "bytes": 5068
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-start.json",
+        "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+      },
+      "bytes": 222
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-interface.json",
+        "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+      },
+      "bytes": 222
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-resume-context.json",
+        "sha256": "0a8b727b016db64732fcb54bbc980f35660241f3fe01000b19e756651b2dedf2"
+      },
+      "bytes": 12060
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-before-revision.json",
+        "sha256": "65744966be028da7fb86d665dca2d0f8c575c38038b2d779604ac8523768ec79"
+      },
+      "bytes": 2628
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-lake-findings.json",
+        "sha256": "39d08680d093f9515824392aaad0fa6b2d38f1d0e112c68021675a0a571ca2ca"
+      },
+      "bytes": 5239
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/checkpoint-final-handoff.json",
+        "sha256": "2463a12fd58091107576bf36034ab88ee68f22585a98bb9c4f0838c82c4a592f"
+      },
+      "bytes": 26215
+    },
+    {
+      "reference": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/learning-proposal.json",
+        "sha256": "ea639a8024b1f1b6a2f95ef8f170e66212eb699e0b89bacec1764b4a9eb660e3"
+      },
+      "bytes": 2147
+    }
+  ],
+  "preserved_count": 47,
+  "historical_tex_ast_nodes_preserved": 40,
+  "allowed_historical_adaptation": "Exact verified source_records pin only. All other original AST nodes unchanged.",
+  "current_profile": {
+    "path": "control_records/physics/native-profiles/initial-v1-route07.json",
+    "sha256": "67cc094ed73bba419be10bfcd2112c743824bbf780b05a3f05a09ee0fa0adb42"
+  },
+  "current_qualification": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/boundary-qualification-v8.json",
+    "sha256": "fda3c698c60339cb6fa1a7ef4067d37b7c48ef928d49a987bd605c2e37ebcf39"
+  },
+  "current_import_qualification": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/import-qualification-v8.json",
+    "sha256": "da1d4174644cd39143bbcc57a6bccc647259879c4f47ca7d57adf1927161f91f"
+  },
+  "manager_pure_reopening": "Boundary/import qualifications, current full-module helper export/frozen lookup/replay and actual multi-root execution reopened with NativeSession.run forbidden. No runtime execution repeated.",
+  "source_reviews": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot02/review.json",
+      "sha256": "858e37d126f93c1c8c5ae7188a632ab06f7e676535f6b737869541a344f10e9b"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot03/review.json",
+      "sha256": "cb7e24bf4a3864b82e37e669c2c734e7268f8df8ee4985321c040d71a99e376d"
+    }
+  ],
+  "collaboration_snapshot": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/boards/NATIVE-TRUST/collaboration/snapshots/native_final_review01.json",
+    "sha256": "3d5d8d227129c27b42aae362112764f1d82fd60436839fc2b0b1b48571decf59"
+  },
+  "material_disposition": "All ten reported defects/questions have attributable current correction replies and directly inspected final source/check evidence; addressed within the original six criteria. Formal canonical assessments follow subtask verification.",
+  "limitations": [
+    "Initial 300 s/4 GiB sampled RSS/16 sampled processes/128 MiB output/4096 entries/65536 diagnostic bytes per stream; aggregate bounds are sampled, not kernel quotas.",
+    "Lake is only the pinned one-command wait route with inert readonly minimal TOML/empty manifest and caller-restricted execs. A missed child identity is blocked/unknown. Actual reentry test is Lean Process.spawn; no raw exec-without-fork probe claimed.",
+    "Typst DNS/download error is not OS network-denial evidence; actual Lean socket EPERM qualifies the shared deny-default policy.",
+    "Pinned Lean fresh kernel replay is not an independently implemented verifier.",
+    "Historical witness01 execution leaves remain stale after runner changes; exact raw semantics were rechecked without relabeling execution. One current full-module helper proof verifies affected current interfaces.",
+    "Current operational target and proof fixtures have the same qualification-owner actor. Separate target producer, exact manager target approval, independent science/model reviews and original TASK-009 Gate A remain required before production acceptance.",
+    "One formal-check record covers one candidate module. Proof-only library dependencies must exist in the earlier frozen imported environment; new local safe helpers have explicit audited handling.",
+    "No installs, fetches, reprovisioning, scientific projector work, production limits, accepted proof imports, knowledge publication or Git mutations."
+  ],
+  "next": "Register exact result, verify original007/008 implementation and record material assessments, then trusted-target preparation and original009 full category team. Scientific Gate A, separate ownership, model review and calibrated profile remain outstanding.",
+  "memory_checkpoint": "Worker learning proposal preserved pending separately authorized existing knowledge owner; no publication in this verification."
+}

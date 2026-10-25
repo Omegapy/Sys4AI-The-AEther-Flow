@@ -9,7 +9,7 @@ import re
 from memory_paths import MemoryError, require, safe_path, safe_read_bytes, relative_path, project_root
 from memory_core import (decode_json_yaml, exact, digest, text, timestamp, strings, sha256,
                          json_bytes, load_config, parse_record, validate_record, render_record, reject_sensitive)
-from memory_evidence import read_task, validate_publication_evidence
+from memory_evidence import read_task, task_bytes, validate_publication_evidence
 
 
 def within(path, prefix):
@@ -48,7 +48,8 @@ def _task_bindings(root):
         relative = (folder / "task.json").relative_to(root).as_posix()
         if not (folder / "task.json").exists():
             continue
-        state = decode_json_yaml(safe_read_bytes(root, relative, max_bytes=2_000_000))
+        raw, _ = task_bytes(root, relative)
+        state = decode_json_yaml(raw)
         orch = state.get("orchestration")
         if orch and orch.get("manager_id") and orch.get("stage") not in {"unassigned", "finished"}:
             # A paused or uncertain manager remains an owner until reconciled.
@@ -107,8 +108,7 @@ def authorize(root, config, grant_file, operation, payload_sha256, actor, *, pat
         binding = grant["task"]
         exact(binding, ("path", "sha256", "task_id", "execution_id", "generation", "assignment_id"))
         digest(binding["sha256"])
-        require(sha256(safe_read_bytes(root, binding["path"], max_bytes=2_000_000)) == binding["sha256"], "task_changed", "Canonical Task changed after review.")
-        state, helper = read_task(root, binding["path"])
+        state, helper = read_task(root, binding["path"], expected_sha256=binding["sha256"])
         orch = state.get("orchestration", {})
         require(state["task_id"] == binding["task_id"] and orch.get("execution_id") == binding["execution_id"] and
                 orch.get("generation") == binding["generation"] and orch.get("manager_id") == binding["assignment_id"] and

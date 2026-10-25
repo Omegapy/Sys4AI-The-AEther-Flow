@@ -6,3 +6,4 @@
 | --- | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | `PLAN-20261002-D5C7F0CB` | Sys4AI-The-AEther-Flow initialization with minimal testing | `completed` | 103 | 2026-10-03T15:46:28.881974Z | `Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB` | 5 | 12 | `pass` |
 | `PLAN-20261004-7B06B457` | Aether Flow complete Sys4AI initialization | `draft` | 1 | 2026-10-04T00:45:01.575855Z | `Plan_aether-flow-complete-sys4ai-initialization_2026-10-04_7B06B457` | 9 | 31 | `unresolved` |
+| `PLAN-20261010-626FC890` | Aether Flow full Lean 4 and Typst migration | `paused` | 425 | 2026-10-24T17:49:29.698252Z | `Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890` | 8 | 34 | `pass` |

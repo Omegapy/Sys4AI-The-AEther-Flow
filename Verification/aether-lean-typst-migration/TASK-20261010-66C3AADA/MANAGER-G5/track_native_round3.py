@@ -1,0 +1,11 @@
+from track_progress import *
+r=json.loads((ROOT/'Verification/aether-lean-typst-migration'/TASK/'work/G5-NATIVE/result-round3.json').read_text())
+assert state()['revision']==407
+loc='Verification/aether-lean-typst-migration/'+TASK+'/MANAGER-G5/native-round3-inspection.json; Verification/aether-lean-typst-migration/'+TASK+'/MANAGER-G5/native-round3-manager-assessment.json; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-NATIVE-R3-RESULT.json'
+for sid,offset in [('TASK-007',0),('TASK-008',3)]:
+ if sid=='TASK-008':progress('update-task',sid,{'patch':{'status':'in_progress','blocker_reason':None},'summary':'Current bounded native implementation and qualification verified407; restore dependent adapter applicability.'})
+ for row in r['criteria'][offset:offset+3]:
+  progress('record-evidence',sid,{'evidence_type':'inspection','result_status':'passed','description':'Criterion: '+row['requirement'],'locator_or_command':loc,'observed_result':row['observation']+' Current Task407 manager inspection reopened pure evidence without nativeexecution, checked59 direct and144 preserved refs, and addressed22 material threads. Default128MiB versus explicitly selected interim256MiB remain distinct. Earlier runner-bound executions are history; independenttarget/scientificGateA/finalproductioncalibration remain009.','verification_level':'static_checks_passed','observation_source':'agent','summary':'Record current round3 affected implementation evidence with retained originalcriterion.'})
+ progress('update-task',sid,{'patch':{'status':'completed'},'summary':'All original implementation criteria currently verified407. Real009 independenttarget/proof/model/negative/productioncalibration gates remain explicitly unexercised, as originalplan requires.'})
+progress('update-task','TASK-009',{'patch':{'status':'in_progress','blocker_reason':None},'summary':'Measured output gate resolved with independently inspected interim profile; same target owner resumes fresh current qualified preparation before required scientificteam.'})
+progress('update-task','TASK-010',{'patch':{'status':'in_progress'},'summary':'Dependencies005/006 alreadyverified. Begin bounded nativepublication inputs in disjointscope alongside targetpreparation; original010 criteria and real013 pilot unchanged.'})

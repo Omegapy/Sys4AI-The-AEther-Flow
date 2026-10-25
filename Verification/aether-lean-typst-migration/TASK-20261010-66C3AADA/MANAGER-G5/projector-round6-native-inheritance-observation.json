@@ -1,0 +1,106 @@
+{
+  "task_revision": 932,
+  "observed_at": "2026-10-18T17:08:09.365206+00:00",
+  "actual_observation": {
+    "tool": "collaboration.list_agents",
+    "agents": [
+      {
+        "agent_name": "/root",
+        "agent_status": "running"
+      },
+      {
+        "agent_name": "/root/migration_manager_g5",
+        "agent_status": "running"
+      },
+      {
+        "agent_name": "/root/migration_manager_g5/delivery_consumer",
+        "agent_status": "completed"
+      },
+      {
+        "agent_name": "/root/migration_manager_g5/projector_targets",
+        "agent_status": "completed"
+      }
+    ],
+    "normalization": "Completed native object statuses are represented by their observed status; full final text is not copied."
+  },
+  "interpretation": "Actual fresh roster includes only root and this manager running. Original A/B are omitted, not freshly observed stopped. Their latest actual canonical terminal receipts and completed identities are preserved separately; no fabricated current roster entry or new native instance.",
+  "retained_terminal_observations": {
+    "G5-PROJECTOR-A": {
+      "changes": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/candidate-round5.json",
+          "sha256": "de29b80cd35ebb1c482b0268e3655efabb3cedaa7fb48cc5579935be7a906a9f"
+        }
+      ],
+      "receipt": {
+        "result": {
+          "agents": [
+            {
+              "agent_name": "/root/migration_manager_g5",
+              "agent_status": "running"
+            },
+            {
+              "agent_name": "/root/migration_manager_g5/projector_a",
+              "agent_status": "completed"
+            },
+            {
+              "agent_name": "/root/migration_manager_g5/projector_b",
+              "agent_status": "completed"
+            }
+          ]
+        },
+        "tool": "collaboration.list_agents"
+      }
+    },
+    "G5-PROJECTOR-B": {
+      "changes": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-B/candidate-round5.json",
+          "sha256": "331a46d26daceecc35aac50396dfab1b40363e9b7bd138ad9a9d98c3a6522c22"
+        }
+      ],
+      "receipt": {
+        "result": {
+          "agents": [
+            {
+              "agent_name": "/root/migration_manager_g5",
+              "agent_status": "running"
+            },
+            {
+              "agent_name": "/root/migration_manager_g5/projector_a",
+              "agent_status": "completed"
+            },
+            {
+              "agent_name": "/root/migration_manager_g5/projector_b",
+              "agent_status": "completed"
+            }
+          ]
+        },
+        "tool": "collaboration.list_agents"
+      }
+    }
+  },
+  "slots": {
+    "total": 4,
+    "running": 2,
+    "available_before_rebinding": 2
+  },
+  "configuration": {
+    "path": "/Users/alex.omegapy/.codex/config.toml",
+    "sha256": "41cf5788071af12183fc63876b8c6e729567bd123655d0ecc593a93593b11d67",
+    "default_subagent_model": null,
+    "default_subagent_reasoning_effort": null,
+    "custom_config_file_entries": {},
+    "project_config_present": false
+  },
+  "inheritance": "Same native identities retain original exact inherited Director settings. No spawn or model/effort override. Root reports current gpt-6-astra/high; this record separately verifies no configuration overrides and retains actual same-ID provenance.",
+  "role_reads": {
+    "paths": [
+      "Roles/physics-mathematics-researcher/AGENTS.md",
+      "Roles/physics-mathematics-researcher/ROLE.md"
+    ],
+    "actual_read_chunk": "1cb63c",
+    "complete": true
+  },
+  "read_only_inspection_correction": "Earlier metadata print 897b97 used nonexistent assignment key native and raised KeyError after printing the common input list. Corrected 1188f1/e68c34 used actual native_id/observations; no mutation or runtime operation resulted."
+}

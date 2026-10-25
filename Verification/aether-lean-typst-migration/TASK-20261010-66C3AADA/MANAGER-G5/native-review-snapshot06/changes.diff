@@ -1,0 +1,98 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round4-preimages/test_native_formal_adapter.py
++++ tests/physics/test_native_formal_adapter.py
+@@ -57,7 +57,7 @@
+             refs=formal_check._trusted_references([native_ref(environment)])
+             self.assertIn(native_ref(source),refs)
+             with self.assertRaisesRegex(RecordError,'formal_trusted_write_overlap'):
+-                formal_check._exclude_trusted_writes({'fit':{'writes':[str(source.relative_to(ROOT))]}},[native_ref(environment)])
++                formal_check._exclude_trusted_writes({'fit':{'writes':[str(source.relative_to(ROOT))]}},refs)
+ 
+ 
+ class UnifiedObjectView(unittest.TestCase):
+@@ -121,6 +121,35 @@
+         with self.assertRaisesRegex(RecordError,'formal_view_module_object_mismatch'):
+             formal_check._view_sources([wrong],self.profile)
+ 
++class TrustedReferenceRecognition(unittest.TestCase):
++    def test_actual_reference_schema_is_data(self):
++        schema=native_ref(ROOT/'tools/physics/schema/formal-runtime-v1.json')
++        with patch('run_confined.NativeSession.run',side_effect=AssertionError('native execution from read')):
++            self.assertEqual(formal_check._trusted_references([schema]),[schema])
++
++    def test_enriched_reference_preserves_nested_reference_and_write_exclusion(self):
++        with tempfile.TemporaryDirectory(prefix='trusted-reference-',dir=WORK) as temporary:
++            folder=Path(temporary);a=folder/'a.txt';b=folder/'b.txt'
++            a.write_text('a');b.write_text('b')
++            schema=load_json(ROOT/'tools/physics/schema/formal-runtime-v1.json')['$defs']['reference']['properties']
++            value={'schema_properties':schema,'inventory':dict(native_ref(a),bytes=1,related={'source':native_ref(b)})}
++            root=formal_check._write_once(folder/'inventory.json',value)
++            actual=formal_check._trusted_references([root])
++            self.assertEqual({x['path'] for x in actual},{root['path'],native_ref(a)['path'],native_ref(b)['path']})
++            with patch.object(formal_check,'_trusted_references',side_effect=AssertionError('closure recomputed per owner')):
++                with self.assertRaisesRegex(RecordError,'formal_trusted_write_overlap'):
++                    formal_check._exclude_trusted_writes({'fit':{'writes':[str(b.relative_to(ROOT))]}},actual)
++
++    def test_malformed_reference_candidates_remain_fail_closed(self):
++        for value,code in [({'path':{},'sha256':'0'*64},'path_syntax'),
++                           ({'path':'source.txt','sha256':{}},'reference_digest'),
++                           ({'path':17,'sha256':[]},'path_syntax'),
++                           ({'path':'source.txt','sha256':'invalid'},'reference_digest')]:
++            with self.subTest(value=value),tempfile.TemporaryDirectory(prefix='malformed-reference-',dir=WORK) as temporary:
++                root=formal_check._write_once(Path(temporary)/'nested.json',{'inventory':dict(value,bytes=1)})
++                with self.assertRaisesRegex(RecordError,code):formal_check._trusted_references([root])
++
++
+ class SelectedOutputLimits(unittest.TestCase):
+     def test_default_and_explicit_profile_limits(self):
+         from run_confined import native_profile,NATIVE_DEFAULTS
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round4-preimages/formal_check.py
++++ tools/physics/formal_check.py
+@@ -135,9 +135,14 @@
+     pending=[(r,0,True) for r in seeds];seen={};expanded=set();parsed=0
+     def edges(value):
+         if isinstance(value,dict):
+-            if {'path','sha256'}<=set(value):
++            # JSON Schema property definitions have these keys too, but their
++            # values are schemas rather than a path and digest. Recurse into
++            # that data; scalar/mixed reference candidates remain fail-closed.
++            if {'path','sha256'}<=set(value) and not all(isinstance(value[k],dict) for k in ('path','sha256')):
+                 yield {k:value[k] for k in ('path','sha256')},True
+-            elif set(value)=={'binding','admission','baseline'}:
++                for k,child in value.items():
++                    if k not in ('path','sha256'):yield from edges(child)
++            elif set(value)=={'binding','admission','baseline'} and isinstance(value['baseline'],str):
+                 yield value['admission'],False
+             else:
+                 for child in value.values():yield from edges(child)
+@@ -145,6 +150,9 @@
+             for child in value:yield from edges(child)
+     while pending:
+         ref,depth,expand=pending.pop();require(depth<=32,'formal_trusted_closure_depth')
++        require(isinstance(ref,dict) and set(ref)=={'path','sha256'},'reference_fields')
++        require(isinstance(ref['path'],str),'path_syntax')
++        require(isinstance(ref['sha256'],str) and re.fullmatch(r'[0-9a-f]{64}',ref['sha256']),'reference_digest')
+         key=records.identity(ref);name=ref['path']
+         require(name not in seen or seen[name]==ref,'formal_trusted_closure_version')
+         if name.startswith('/'):
+@@ -168,8 +176,8 @@
+     return list(seen.values())
+ 
+ 
+-def _exclude_trusted_writes(assignment,seeds,reads=None):
+-    for ref in _trusted_references(seeds,reads):
++def _exclude_trusted_writes(assignment,protected):
++    for ref in protected:
+         require(not any(ref['path']==w or ref['path'].startswith(w.rstrip('/')+'/')
+                         for w in assignment['fit']['writes']),'formal_trusted_write_overlap')
+ 
+@@ -586,9 +594,7 @@
+                                    policy['review'],policy['native_mechanism_inventory']],reads)
+     candidate_owners=[checker,*[records.owner(run['owner']) for run in (compiled,candidate,replay)]]
+     for candidate_owner in candidate_owners:
+-        for ref in protected:
+-            require(not any(ref['path']==w or ref['path'].startswith(w.rstrip('/')+'/')
+-                            for w in candidate_owner['fit']['writes']),'formal_trusted_write_overlap')
++        _exclude_trusted_writes(candidate_owner,protected)
+     runtime=load_json(reference(value['toolchain']))
+     inventory_roots=load_json(reference(runtime['prepared_file_inventory']))['roots']
+     trusted_roots=[group['root'] for group in inventory_roots]

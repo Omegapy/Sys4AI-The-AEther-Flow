@@ -1,0 +1,40 @@
+{
+  "actual_outer": {
+    "session_id": 27155,
+    "initial_chunk": "2b3f85",
+    "terminal_chunk": "f9e767",
+    "exit_code": 2
+  },
+  "failure": {
+    "schema_version": 1,
+    "command": "orchestrate",
+    "status": "error",
+    "project_root": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+    "tasks_root": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks",
+    "mutated": false,
+    "task_id": null,
+    "revision_before": null,
+    "revision_after": null,
+    "response_id": null,
+    "response_path": null,
+    "warnings": [],
+    "errors": [
+      {
+        "code": "guard_timeout",
+        "message": "The shared semantic evaluation budget expired; no action was dispatched. Resolve the expensive input or retry with a smaller selected graph. [condition=guard_timeout; action=urn:sys4ai:ontology:action:task:response_transaction; source=reference-assets/ONTOLOGY-depo/actions/contracts-v1.json@1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275]",
+        "limit_seconds": 5,
+        "elapsed_seconds": 5.0315,
+        "action_id": "urn:sys4ai:ontology:action:task:response_transaction",
+        "contract": {
+          "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
+          "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
+        }
+      }
+    ],
+    "recovery_required": false
+  },
+  "task_revision": 1229,
+  "task_sha256": "cb5f5b66c4ea49fef7eb4f0852c5caf2f53a0d3cc3cf15933f229476da7e26ee",
+  "bounded_load": "8:21  up 14 days, 13:06, 1 user, load averages: 3.33 3.80 3.55",
+  "disposition": "One normal exact retry only first uncommitted read event, after actual terminal/current unchanged state. No committed replay, guard change, recovery authority or worker operation."
+}

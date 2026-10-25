@@ -526,6 +526,42 @@ def evidence_current(o, artifact_id, folder):
     return a
 
 
+
+# A successful subtask check is reusable only while this one pure traversal is
+# active. Do not extend this context to versioned mutation/action wrappers.
+_subtask_traversal = ContextVar('orchestration_subtask_traversal', default=None)
+
+
+def _within_subtask_traversal(function):
+    @wraps(function)
+    def wrapped(o, sid, task, root, folder, *, dependencies=True):
+        scope = (id(o), id(task), root, folder)
+        previous = _subtask_traversal.get()
+        token = None
+        if previous is None or previous[0] != scope:
+            token = _subtask_traversal.set((scope, {}, set()))
+        completed, active = _subtask_traversal.get()[1:]
+        key = (sid, bool(dependencies))
+        try:
+            if key not in completed:
+                need(key not in active, 'ORCH_DEPENDENCY_CYCLE',
+                     'Cyclic subtask dependencies.')
+                active.add(key)
+                try:
+                    value = function(o, sid, task, root, folder,
+                                     dependencies=dependencies)
+                finally:
+                    active.remove(key)
+                # Publish no entry until all original checks have succeeded.
+                completed[key] = value
+            return completed[key]
+        finally:
+            if token is not None:
+                _subtask_traversal.reset(token)
+    return wrapped
+
+
+@_within_subtask_traversal
 def current_subtask(o, sid, task, root, folder, *, dependencies=True):
     need(sid in o['subtasks'], 'ORCH_SUBTASK', 'Missing subtask.')
     s = o['subtasks'][sid]

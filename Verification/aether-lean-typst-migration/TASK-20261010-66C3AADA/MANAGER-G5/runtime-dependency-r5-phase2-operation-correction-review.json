@@ -1,0 +1,67 @@
+{
+  "status": "reviewed_exact_reserved_identifier_correction",
+  "manifest": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/operation-manifest-v4.json",
+    "sha256": "04b8ad36428ed8c98ab547fc80a5d4101fb382be394a1965714a232381bbc510"
+  },
+  "prior_review": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-dependency-r5-phase2-operation-review.json",
+    "sha256": "daaf7a03b94f5a04a9019042d5d49e8649b87c7ff103b1ea111228f0e34a84ab"
+  },
+  "helper": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/CacheCoverageV2.lean",
+    "sha256": "b62c8edafa1c61a1dd98a8679a7532212540d97c833e4166f3409b3987b32605"
+  },
+  "exact_change": "Only reserved exists binder renamed sourceExists; all operation/policy differences exactly helper path and new output roots, with matching policy refs. Supervisor, limits and semantic checks unchanged.",
+  "failure": {
+    "observation": {
+      "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/run-coverage-positive/observation.json",
+      "sha256": "5c4c78c3580d44a85c733c8435535e4db51626d83032eca5b998fe36c5f225d9"
+    },
+    "stdout": {
+      "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/run-coverage-positive/stdout.txt",
+      "sha256": "d24002d452949e18cfefa8ec5c7ceb9d47af5adcbc86a7a1aa84fbe3542e2c92"
+    },
+    "stderr": {
+      "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/run-coverage-positive/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual_supervisor_terminal": {
+      "writer_pid": 73206,
+      "session_id": 51001,
+      "chunk_id": "38d8b7",
+      "exit_code": 1
+    },
+    "actual_child": {
+      "pid": 73207,
+      "exit_code": 1,
+      "wait_joined": true,
+      "remaining_after_cleanup": []
+    },
+    "error": "CacheCoverage.lean:21:14: unexpected token \u2190; reserved local binder exists."
+  },
+  "source_review_limit": "Prior source-only review missed the reserved binder. The actual failed run is retained; correction is not a successful test.",
+  "reference_count": 21,
+  "reference_bytes": 3223262,
+  "mismatches": 0,
+  "full_operation_and_policy_comparison": "All three objects compared after only exact named path/ref normalization; recovered repetitive delta omitted by truncated d7e85e display.",
+  "actual_staging_terminal": {
+    "attribution": "same native direct report",
+    "pid": 73281,
+    "chunk_id": "552089",
+    "exit_code": 0
+  },
+  "known_pid_absence": {
+    "argv": [
+      "ps",
+      "-p",
+      "73206,73207,73281,73282",
+      "-o",
+      "pid=,ppid=,stat=,command="
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "task_revision": 1050
+}

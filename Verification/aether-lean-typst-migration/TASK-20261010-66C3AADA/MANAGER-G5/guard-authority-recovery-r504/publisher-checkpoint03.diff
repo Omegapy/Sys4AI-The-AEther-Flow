@@ -1,0 +1,65 @@
+--- publisher-checkpoint02.py
++++ publisher-checkpoint03.py
+@@ -111,7 +111,21 @@
+     _validate_changes(root,preview['payload'],repair);_validate_bundle(root,preview)
+     return m,sha(raw),contents,preview,old_selection
+ 
+-def prepost(root,m,contents):
++def prepost(root,path,m,mhash,contents):
++    need(sha(read(root,path))==mhash,'manifest_changed')
++    refs=[m[k] for k in ['proposal','task','plan','verification','publisher','validator']]
++    refs.extend(row['content'] for row in m['changes'])
++    verification=decode(bound(root,m['verification']))
++    need(isinstance(verification.get('references'),list) and len(verification['references'])<=100,'verification_reference_set')
++    refs.extend(verification['references'])
++    seen={};total=0
++    for ref in refs:
++        exact(ref,'path sha256')
++        if ref['path'] in seen:
++            need(seen[ref['path']]==ref['sha256'],'reference_ambiguity')
++            continue
++        value=bound(root,ref);total+=len(value);need(total<=MAXIMUM,'staged_closure_bound')
++        seen[ref['path']]=ref['sha256']
+     for row in m['changes']:
+         p=local(root,row['path'],absent=True);actual=sha(read(root,row['path'])) if p.exists() else None
+         need(actual in {row['expected_sha256'],sha(contents[row['path']])},'unknown_target_bytes')
+@@ -154,12 +168,12 @@
+ 
+ def apply(root,path,grant,*,fail_after=None):
+     m,mhash,contents,preview,selection=manifest(root,path)
+-    prepost(root,m,contents);authorize(root,m,mhash,grant);backend(root,preview,selection)
++    prepost(root,path,m,mhash,contents);authorize(root,m,mhash,grant);backend(root,preview,selection)
+     from ontology_core import operation_lock,atomic_write
+     def checkpoint(label):
+         if fail_after==label:raise RecoveryError('fixture_interruption:'+label)
+     with operation_lock(root,'control_records/ontology/publication.lock'):
+-        prepost(root,m,contents);authorize(root,m,mhash,grant);backend(root,preview,selection)
++        prepost(root,path,m,mhash,contents);authorize(root,m,mhash,grant);backend(root,preview,selection)
+         intent_path=local(root,INTENT,absent=True)
+         if intent_path.exists():
+             accepted=decode(read(root,INTENT));exact(accepted,'schema_version kind operation_id manifest manifest_sha256 accepted_grant accepted_grant_sha256 preimages')
+@@ -181,13 +195,14 @@
+             checkpoint('before_intent');atomic_write(root,INTENT,encoded(accepted),None)
+         checkpoint('after_intent')
+         for index,row in enumerate(m['changes']):
+-            prepost(root,m,contents);authorize(root,m,mhash,grant)
++            prepost(root,path,m,mhash,contents);authorize(root,m,mhash,grant)
+             p=local(root,row['path'],absent=True);actual=sha(read(root,row['path'])) if p.exists() else None
+             target=sha(contents[row['path']])
+             if actual!=target:atomic_write(root,row['path'],contents[row['path']],row['expected_sha256'])
+             need(sha(read(root,row['path']))==target,'postimage_mismatch');checkpoint('after_'+str(index+1))
+         observed=fresh_check(root,path,m)
+-        prepost(root,m,contents);authorize(root,m,mhash,grant)
++        need(observed.get('manifest_sha256')==mhash,'fresh_manifest_changed')
++        prepost(root,path,m,mhash,contents);authorize(root,m,mhash,grant)
+         need(all(sha(read(root,p))==sha(contents[p]) for p in DESTINATIONS),'fresh_postimage_changed')
+         setup_refs=[r for r in m['preconditions'] if r['path']=='control_records/project-setup.json']
+         need(len(setup_refs)==1,'setup_receipt_binding_missing');bound(root,setup_refs[0])
+@@ -209,6 +224,6 @@
+     if args.mode=='apply':
+         need(args.grant is not None,'grant_required');result=apply(ROOT,args.manifest,decode(read(ROOT,args.grant)))
+     else:
+-        need(args.grant is None,'inspect_has_no_authorization');m,h,c,p,s=manifest(ROOT,args.manifest);prepost(ROOT,m,c)
++        need(args.grant is None,'inspect_has_no_authorization');m,h,c,p,s=manifest(ROOT,args.manifest);prepost(ROOT,args.manifest,m,h,c)
+         result={'status':'inspected','manifest_sha256':h,'mutated':False,'authorization':'not_assessed'}
+     print(json.dumps(result,sort_keys=True))

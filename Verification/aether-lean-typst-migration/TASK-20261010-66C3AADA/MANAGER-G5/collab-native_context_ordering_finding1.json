@@ -1,0 +1,34 @@
+{
+  "operation_id": "native_context_ordering_finding1",
+  "thread_id": "native_qualification",
+  "reply_to": "MANAGER-G5.native_run_context_finding1",
+  "supersedes": null,
+  "subtask": "NATIVE-TRUST",
+  "type": "finding",
+  "title": "Deterministic context requires ordered directory rules",
+  "body": "Final affected-source review found native_context creates module_dirs as a set and interpolates it unsorted into the Seatbelt policy. Different Python process hash seeds can reorder these rules for identical declared inputs, so current stored-run validation may reject unchanged evidence. Sort rule emission; inspect the same builder for other unordered iteration. Preserve previous runner/profile observations as history and requalify only affected bindings.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "requested_response": "Correct the deterministic builder and retain one focused cross-process/hash-seed comparison of a declared multi-directory context with exact final binding evidence.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+      "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot01/run_confined-unsorted-context.py",
+      "sha256": "e00a2d699378910a812c8dfce395c600291b78c8166fa27607ebeb4dd0604139"
+    }
+  ],
+  "limitations": [
+    "Final WIP review of exact source e00a2d69. Root concurs this is within the existing deterministic-context requirement; no broader test campaign or resource change."
+  ],
+  "material": true
+}

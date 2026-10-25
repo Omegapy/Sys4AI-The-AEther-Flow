@@ -1,0 +1,23 @@
+--- inspect_corpus_reviews_round3-before-accepted-shape.py
++++ inspect_corpus_reviews_round3.py
+@@ -107,14 +107,18 @@
+         for op in summary['actual_outer_terminals'].values():
+             assert op['exit_code'] == 0 and op['terminal_chunk']
+             proc = read(op['process']['path'])
+-            assert proc['returncode'] == 0
++            assert proc['exit_code'] == 0 and proc['terminal'] is True
++            assert proc['helper_pid'] == op['helper_pid'] and proc['driver_pid'] == op['driver_pid']
+         accepted_ref = summary['accepted']
+         freshness = summary['freshness_status']
+         checkpoint_names = ['final-handoff-digest.json', 'final-pending.json']
+     accepted = read(accepted_ref['path'])
+     refs(accepted)
+     attempt = read(accepted['candidate']['path'])
+-    assert {k:v for k,v in accepted.items() if k not in ['candidate','layout_review','state']} == {k:v for k,v in attempt.items() if k != 'state'}
++    assert attempt['candidate'] is None and attempt['layout_review'] is None
++    assert attempt['state'] == 'pending_review' and accepted['state'] == 'accepted'
++    assert accepted['layout_review'] == ref(p / 'layout-review.json')
++    assert {k:v for k,v in accepted.items() if k not in ['candidate','layout_review','state']} == {k:v for k,v in attempt.items() if k not in ['candidate','layout_review','state']}
+     pointer = read(p / 'delivery/current.json')
+     assert pointer['record'] == accepted_ref and pointer['state'] == 'current'
+     assert freshness['status'] == 'current' and freshness['checkpoint'] == 'final_delivery'

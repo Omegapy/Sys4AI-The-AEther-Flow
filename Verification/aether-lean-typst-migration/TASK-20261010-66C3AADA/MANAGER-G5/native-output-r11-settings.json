@@ -1,0 +1,75 @@
+{
+  "at": "2026-10-24T01:35:50.528398+00:00",
+  "method": "Read-only exact native registry rows and nonsecret config override checks; no rollout content.",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12b8d-2fee-75f3-b4bb-c2e4e19266c6",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/native_trust\",\"agent_nickname\":\"Pasteur\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "effective_model": "gpt-6-astra",
+  "effective_effort": "xhigh",
+  "native_equality": true,
+  "config_sha256": "991a418b65a407d3be0a052e903059f2512823cc6c29d1d44011d5483eb66743",
+  "global_default": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh"
+  },
+  "agent_overrides": {},
+  "project_override": false,
+  "mutation": false,
+  "retained_actual_completion": {
+    "changes": [
+      {
+        "path": "tools/physics/run_confined.py",
+        "sha256": "e6210c3bb634d523fe78dc5fed5a57f6d12578f77a4effa000d64fa8461ff1e9"
+      },
+      {
+        "path": "control_records/physics/native-profiles/pilot-calibrated-v1-r10.json",
+        "sha256": "83a14b5fb082119afa009cc5cca47039e3f5a8de9d2a6ae7851d95e6eaf410b1"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round10/result-leaf.json",
+        "sha256": "d03e653a133569439de80bffffc6d6fb56974f00e18f4894e1b9207786188b46"
+      }
+    ],
+    "receipt": {
+      "result": {
+        "agents": [
+          {
+            "agent_name": "/root/migration_manager_g5/native_trust",
+            "agent_status": "completed"
+          }
+        ]
+      },
+      "tool": "collaboration.list_agents"
+    }
+  },
+  "current_native_only_roster": {
+    "tool": "collaboration.list_agents",
+    "arguments": {
+      "path_prefix": "/root/migration_manager_g5/native_trust"
+    },
+    "result": {
+      "agents": []
+    },
+    "meaning": "Omission is not new terminal evidence; retained actual completed receipt is authoritative."
+  },
+  "capacity": 4,
+  "available_slots": 2,
+  "capacity_basis": "Current same root and manager running; both original Foundations owners actually completed and reconciled at1207. No other live delegated operation."
+}

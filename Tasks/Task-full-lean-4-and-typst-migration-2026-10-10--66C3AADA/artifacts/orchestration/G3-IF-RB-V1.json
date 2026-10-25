@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "review_id": "IF-RB-V1",
+  "assignment_id": "IF-RB",
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 3,
+  "subtask": "INTERFACES",
+  "candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-IF-B-V1.json",
+    "sha256": "cddb5c2c91cc191040f2e869dc5c0504126d873596a361a9b260219b594ffc3d"
+  },
+  "candidate_assignment": "IF-B",
+  "candidate_version": 1,
+  "outcome": "rejected",
+  "mandatory_findings": [
+    {
+      "id": "IF-RB-001",
+      "priority": "P1",
+      "title": "Reset the downstream subtask dependency binding before input rebinding",
+      "target": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/revalidation-contract.json",
+        "sha256": "9dc90e6c6175a44bf2edf12c4860020a028cae56eb87b7df77e5a77b0860c7c4"
+      },
+      "lines": "11-17",
+      "related_target": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract.md",
+        "sha256": "d1cb2c6512c44c46f5412e663e433359dd6c0f23616de08da7cd3c26016dee6a"
+      },
+      "related_lines": "410-427",
+      "criterion": "The exact manager, category teams, role discovery, frozen packets, scientific review, native settings and write grants remain owned by the existing Task workflow.",
+      "problem": "The unchanged-design route says an upstream result can be reverified and downstream dependency versions can then be rebound through the assignment input handshake. The installed owner cannot execute that route. assignment.inputs calls reserve, which calls current_subtask before updating an assignment; current_subtask rejects the retained subtask-level dependency_versions whenever the upstream verification digest changed. assignment.inputs does not reset that map. The instruction to use subtask.revise only where inputs or design materially changed fails to require this reset for unchanged-output downstream work.",
+      "impact": "Sequential changes to a shared live adapter will leave already-bound downstream subtasks inadmissible with ORCH_DEPENDENCY_CHANGED. Merely recording fresh results or rebinding assignment contexts cannot restore current completion. This is a concrete supported-owner recovery gap in the candidate, not a request to weaken the owner.",
+      "owner_sources": [
+        {
+          "reference": {
+            "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+            "sha256": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809"
+          },
+          "lines": "529-540,659-671,819-820,830-847",
+          "observations": [
+            "current_subtask validates each stored dependency verification digest.",
+            "reserve invokes current_subtask before assigning dependency_versions, and fills that map only when empty.",
+            "assignment.inputs uses reserve without resetting the subtask map.",
+            "subtask.revise resets dependency_versions and verification and increments round; it requires reconciliation of the affected transitive owners."
+          ]
+        }
+      ],
+      "observed_evidence": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/dependency-rebind-probe.json",
+        "sha256": "3c723e1adfc9e5b27847689d429d9e8566753cb961bdb523526a322da6a33396"
+      },
+      "required_correction": "Make downstream subtask.revise mandatory when its bound upstream verification digest changes, including byte-unchanged outputs/design. Specify transitive stop/reconciliation first, the new round and cleared dependency binding, then the exact input handshakes in dependency order. Re-establish all current round-specific evidence required by each unchanged category/team (solver candidates, assigned reviews, senior synthesis, acceptance and separate implementation for extra-complex work). Preserve history and do not edit dependency_versions directly. If a proposed narrower route exists, demonstrate it through the actual owner before specifying it as supported. Update both the prose and revalidation-contract.json."
+    }
+  ],
+  "criterion_coverage": [
+    {
+      "criterion": "The interface contract defines typed locators, dependency closure, current status, correspondence, schema dispatch and historical-only v1 access with existing two-key references intact.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract.md",
+          "sha256": "d1cb2c6512c44c46f5412e663e433359dd6c0f23616de08da7cd3c26016dee6a"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/v2-type-contract.json",
+          "sha256": "8066d5960d173a9ea490da711a93f59e522d66df7cb47768c82b5246fec526a6"
+        }
+      ],
+      "assessment": "Defines exact two-key Ref, closed discriminated source-span/Typst/Lean locators, complete formal/source dependency and status boundaries, correspondence scope, pure version dispatch, historical preimage access and v1 execution refusal. The formal target, transitive axiom/kernel evidence, current versus retained admission and acyclic publication graph preserve proof/scientific separation. This is design inspection, not implementation qualification."
+    },
+    {
+      "criterion": "Each protected package/authority change names a supported review/adoption/rebinding route and retained predecessor; an unavailable route blocks that change rather than granting depot edits.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract.md",
+          "sha256": "d1cb2c6512c44c46f5412e663e433359dd6c0f23616de08da7cd3c26016dee6a"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/owner-evidence.json",
+          "sha256": "332c290c7d46529dbb7159feebcdebaff387e9105083e3a3ab30a560079b214b"
+        }
+      ],
+      "assessment": "Inspected actual guard repair allowlist and setup grant, runtime package publisher, reader owner pins, memory producer closure, ontology integration limits, role commands and PDF publication journal. The proposed map preserves predecessor bytes, guards and root authority and explicitly holds unsupported package metadata/configuration/live-role changes. These holds are truthful design gates, not evidence of completed adoption."
+    },
+    {
+      "criterion": "The exact manager, category teams, role discovery, frozen packets, scientific review, native settings and write grants remain owned by the existing Task workflow.",
+      "status": "rejected",
+      "findings": [
+        "IF-RB-001"
+      ],
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/revalidation-contract.json",
+          "sha256": "9dc90e6c6175a44bf2edf12c4860020a028cae56eb87b7df77e5a77b0860c7c4"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/dependency-rebind-probe.json",
+          "sha256": "3c723e1adfc9e5b27847689d429d9e8566753cb961bdb523526a322da6a33396"
+        }
+      ],
+      "assessment": "The candidate preserves logical teams, current native identity/settings, role reads, independent assessment, write grants and separate implementation in principle. Its explicit downstream revalidation procedure is incompatible with the installed dependency-version owner and requires correction before this criterion is fully met."
+    }
+  ],
+  "other_checked_boundaries": [
+    "Real observer-projector target and admissible-model/benchmark-only limits preserved.",
+    "Accepted formal checking requires exact frozen target, trusted exporter, permitted axioms and kernel replay; unproved drafts retain a separate readable route.",
+    "Delivery preserves all nine document identities, explicit Typst-only entrypoints, bounded profile qualification, actual all-page review, earliest recovery copies and last accepted predecessors.",
+    "Current-versus-retained namespace repair is exact and rejects arbitrary Verification paths.",
+    "Package/configuration unknown routes are held; no depot edits or fabricated APIs are proposed.",
+    "Managed plan mutation is explicitly deferred or routed through actual manager replacement; no manager.inputs API is invented."
+  ],
+  "verification": {
+    "level": "Static source inspection plus a targeted read-only in-memory owner probe",
+    "reference_integrity": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/reference-integrity.json",
+      "sha256": "fca97ff7f4227c6f924ceccaed8ac6f77a627e2902c353f9e9ddbc88e46a0d5a"
+    },
+    "owner_probe": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/dependency-rebind-probe.json",
+      "sha256": "3c723e1adfc9e5b27847689d429d9e8566753cb961bdb523526a322da6a33396"
+    },
+    "collaboration": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/collaboration-checkpoints.json",
+      "sha256": "ad6f178398c2cb52d1843f2dd609337f5960c47c7d62f98ceed0d520fde46869"
+    },
+    "limitations": [
+      "No real Task mutation, package adoption, guard backend, runtime execution, formal proof or PDF promotion was performed.",
+      "The in-memory reset demonstrates the dependency guard condition only; it does not claim a fully executed recovery transaction."
+    ]
+  },
+  "required_reads": [
+    {
+      "path": "SOUL.md",
+      "sha256": "3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2"
+    },
+    {
+      "path": "ROLE.md",
+      "sha256": "8d7c10f78e4de18ba8cfeaed6e9235a01d2f68f96f4fce180d3582ec07129cd0"
+    },
+    {
+      "path": "SPECS.md",
+      "sha256": "5570f66de633ebfbab2f5081554339d754d4d7c40d3aef3800b5ed40d86da8c7"
+    },
+    {
+      "path": "Roles/project-sub-agent/AGENTS.md",
+      "sha256": "8805e75917354bc6b0c5a034f340bd95d10b446b4d71fb4cfad90b1589c404d1"
+    },
+    {
+      "path": "Roles/project-sub-agent/ROLE.md",
+      "sha256": "6ee3620b8d3f1eba006d11aca44f1f2f672263cf247711031d1c78806d066547"
+    },
+    {
+      "path": "Policies/physics-research.md",
+      "sha256": "7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862"
+    },
+    {
+      "path": "Policies/physics-publication.md",
+      "sha256": "aaa738c0ec248d8587667cf6b95777faa9aca41d8e3246d43519018c53f21394"
+    },
+    {
+      "path": ".agents/skills/communication/SKILL.md",
+      "sha256": "fa5ee878c52ed0cb4fbf1affd147fb6a41eb6b4cb519b81382c8618d3308167c"
+    },
+    {
+      "path": ".agents/skills/collaborate/SKILL.md",
+      "sha256": "a539c9faaa7365d25e391213287a4a9aa90ce118716051b2f69d0844ee3d945a"
+    }
+  ],
+  "read_gate": {
+    "manager_confirmation": "Committed Task revision 63 before substantive candidate assessment",
+    "contract": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/contract-IF-RB.json",
+      "sha256": "f267d6e77d5dfafafd88d35b27778b1f9cdbaa5d40412feb26a944713fef67db"
+    }
+  },
+  "independence": {
+    "assigned_candidate_only": true,
+    "sibling_candidate_or_reviewer_work_read": false,
+    "nested_agents": false,
+    "model_and_effort": "Exact inherited settings; no override"
+  },
+  "files_changed": [
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/dependency-rebind-probe.json",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/reference-integrity.json",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/collaboration-checkpoints.json",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/review.json"
+  ],
+  "stop": "Every criterion checked; one mandatory owner-recovery defect retained in independent first assessment. No optional improvement blocks the verdict."
+}

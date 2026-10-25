@@ -1,0 +1,131 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round3-preimages/test_native_formal_adapter.py
++++ tests/physics/test_native_formal_adapter.py
+@@ -6,7 +6,7 @@
+ import sys
+ import tempfile
+ import unittest
+-from unittest.mock import patch
++from unittest.mock import patch, Mock
+ from contextlib import contextmanager
+ 
+ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools/physics'))
+@@ -35,7 +35,7 @@
+ class StoredEvidence(unittest.TestCase):
+     def test_actual_observation_rejects_rehashed_policy_and_shadow_environment(self):
+         # Retained actual native observation, not a synthetic successful run.
+-        row=json.loads((WORK/'final07-probe-lean.json').read_text())
++        row=json.loads((WORK/'round3-probe-lean.json').read_text())
+         native_observation_context(row,row['profile'])
+         for key in ('policy','HOME','LEAN_PATH'):
+             changed=copy.deepcopy(row)
+@@ -63,7 +63,7 @@
+ class UnifiedObjectView(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):
+-        evidence=load_json(WORK/'round2-operational-result.json')
++        evidence=load_json(WORK/'round3-operational-result.json')
+         cls.profile=evidence['profile'];cls.refs=evidence['compilations'][:2]
+         cls.compilations=[formal_check._execution(r,qualified=False)[0] for r in cls.refs]
+         cls.owner=cls.compilations[0]['owner']
+@@ -113,7 +113,7 @@
+             with self.assertRaisesRegex(RecordError,'formal_view_write_overlap'):self.check(ref,root)
+ 
+     def test_actual_duplicate_module_and_wrong_filename_rejected(self):
+-        duplicate=load_json(WORK/'round2-duplicate-module-ref.json')
++        duplicate=load_json(WORK/'round3-duplicate-module-ref.json')
+         second=formal_check._execution(duplicate,qualified=False)[0]
+         with self.assertRaisesRegex(RecordError,'formal_view_module_collision'):
+             formal_check._view_sources([self.compilations[0],second],self.profile)
+@@ -121,4 +121,36 @@
+         with self.assertRaisesRegex(RecordError,'formal_view_module_object_mismatch'):
+             formal_check._view_sources([wrong],self.profile)
+ 
++class SelectedOutputLimits(unittest.TestCase):
++    def test_default_and_explicit_profile_limits(self):
++        from run_confined import native_profile,NATIVE_DEFAULTS
++        default=native_profile(load_json(WORK/'round3-default-profile.json'))
++        interim=native_profile(load_json(WORK/'round3-interim-profile.json'))
++        self.assertEqual(default['limits'],NATIVE_DEFAULTS)
++        self.assertEqual(default['limits']['staging_output_bytes'],128 << 20)
++        self.assertEqual(interim['limits'],dict(NATIVE_DEFAULTS,staging_output_bytes=256 << 20))
++        self.assertEqual(formal_check.OBJECT_VIEW_BYTES,128 << 20)
++
++    def test_profile_above_interim_ceiling_is_rejected(self):
++        from run_confined import native_profile
++        profile=native_profile(load_json(WORK/'round3-interim-profile.json'))
++        profile['limits']['staging_output_bytes']=(256 << 20)+1
++        with tempfile.TemporaryDirectory(prefix='output-ceiling-',dir=WORK) as temporary:
++            ref=formal_check._write_once(Path(temporary)/'invalid.json',profile)
++            with self.assertRaisesRegex(RecordError,'native_limit_ceiling'):native_profile(ref)
++
++    def test_raw_reader_uses_selected_profile_before_opening_output(self):
++        # Isolate the byte gate after execution validation, using real profiles.
++        # No large fabricated proof or native execution is needed for this gate.
++        for name,size,rejected in [('default',129 << 20,True),('interim',129 << 20,False),('interim',(256 << 20)+1,True)]:
++            run={'phase':'export','request':{},'profile':load_json(WORK/f'round3-{name}-profile.json'),'output':{}}
++            path=Mock();path.stat.return_value.st_size=size
++            path.open.side_effect=RuntimeError('reached bounded parser')
++            with self.subTest(profile=name,size=size),patch.object(formal_check,'_execution',return_value=(run,{},None)),patch.object(formal_check,'reference',return_value=path):
++                if rejected:
++                    with self.assertRaisesRegex(RecordError,'formal_raw_bound'):formal_check._raw_export({})
++                    path.open.assert_not_called()
++                else:
++                    with self.assertRaisesRegex(RuntimeError,'reached bounded parser'):formal_check._raw_export({})
++
+ if __name__=='__main__':unittest.main()
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round3-preimages/formal_check.py
++++ tools/physics/formal_check.py
+@@ -19,7 +19,7 @@
+ SCHEMA_SHA256='8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e'
+ EXPORTER_PATH='aether-flow-ontology/lean/Tools/Export.lean'
+ ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
+-RAW_BYTES=128 << 20
++OBJECT_VIEW_BYTES=128 << 20
+ RAW_LINE_BYTES=8 << 20
+ RAW_DECLARATIONS=50000
+ _execution_stack=ContextVar('formal_execution_stack',default=())
+@@ -68,7 +68,7 @@
+             require(relative.casefold() not in paths,'formal_view_path_collision');paths.add(relative.casefold())
+             total+=path.stat().st_size
+             entries.append({'module':module,'relative':relative,'source':source})
+-    require(0<len(entries)<=200 and total<=RAW_BYTES,'formal_view_bound')
++    require(0<len(entries)<=200 and total<=OBJECT_VIEW_BYTES,'formal_view_bound')
+     return sorted(entries,key=lambda e:e['relative'])
+ 
+ 
+@@ -365,7 +365,9 @@
+     run,observation,_=_execution(run_ref,reads,qualified=qualified)
+     require(run['phase']=='export','formal_export_phase')
+     require(not run['request'].get('qualification_only',False),'formal_probe_export_not_proof')
+-    path=reference(run['output'],reads);require(0<path.stat().st_size<=RAW_BYTES,'formal_raw_bound')
++    from run_confined import native_profile
++    raw_limit=native_profile(run['profile'])['limits']['staging_output_bytes']
++    path=reference(run['output'],reads);require(0<path.stat().st_size<=raw_limit,'formal_raw_bound')
+     def parse(line):
+         require(len(line)<=RAW_LINE_BYTES,'formal_raw_line_bound')
+         def pairs(items):
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round3-preimages/run_confined.py
++++ tools/physics/run_confined.py
+@@ -662,9 +662,12 @@
+ # Profile -> qualification -> run is acyclic. Calibration publishes new leaves.
+ NATIVE_SELECTION = {'path': 'control_records/physics/runtime-selection-v2.json',
+                     'sha256': '9a42303a2cc42821de80153e10e916d94cd9bb5725cc25db3aafd4efb9fd0db2'}
+-NATIVE_MAXIMA = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
++NATIVE_DEFAULTS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
+                  'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
+                  'observed_processes': 16, 'staging_entries': 4096}
++# The measured fixed-template export exhausted 128 MiB. Only an explicitly
++# selected immutable profile may use the bounded interim 256 MiB capacity.
++NATIVE_MAXIMA = dict(NATIVE_DEFAULTS, staging_output_bytes=256 << 20)
+ NATIVE_SYSTEM_READS = ['/System/Library', '/usr/lib', '/dev/null', '/dev/random', '/dev/urandom']
+ NATIVE_RUN_KEYS = 'schema_version kind profile qualification tool argv requested_arguments module_paths environment inputs staging cwd policy policy_sha256 status exit_code elapsed_seconds terminal_reaped descendants_terminal descendant_inventory_unknown observed_processes remaining_processes killed peak_sampled_rss_bytes peak_sampled_processes peak_sampled_staging_bytes stop_reason errors limits stdout stderr'
+ 
+@@ -765,7 +768,7 @@
+                'selection':NATIVE_SELECTION,
+                'host':{'system':os.uname().sysname,'release':os.uname().release,'machine':os.uname().machine},
+                'runner':native_ref(__file__), 'source_records':native_ref(_SOURCE_RECORDS),
+-               'tools':tools, 'limits':dict(NATIVE_MAXIMA, **(limits or {})),
++               'tools':tools, 'limits':dict(NATIVE_DEFAULTS, **(limits or {})),
+                'system_reads':NATIVE_SYSTEM_READS,
+                'lean_paths':sorted(str(p.relative_to(ROOT)) for p in (ROOT/'aether-flow-ontology/lean/.lake/packages').glob('*/.lake/build/lib/lean') if p.is_dir()),
+                'runtime_inventory':selected['prepared_file_inventory']}

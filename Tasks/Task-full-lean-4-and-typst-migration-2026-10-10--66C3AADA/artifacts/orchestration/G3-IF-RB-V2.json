@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "review_id": "IF-RB-V2",
+  "assignment_id": "IF-RB",
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 3,
+  "subtask": "INTERFACES",
+  "candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-IF-B-V2.json",
+    "sha256": "ed740a8b90c8d398398a0219b038d19d3f188402219184cdd3d7c0719e51b263"
+  },
+  "candidate_assignment": "IF-B",
+  "candidate_version": 2,
+  "previous_review": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/review.json",
+    "sha256": "5ccdb2868b28fa9995666e5d78cf181da0b60ccd110b30f4cad22601d6bc331f"
+  },
+  "input_packet": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/review-IF-B-v2-packet.json",
+    "sha256": "62f1d4f1c71401a47c04f5c3239eed24d65252e2bbdfb5d4cbfa6149029de83b"
+  },
+  "input_gate": "Manager confirmed exact assignment.inputs committed revision 74 before followup.",
+  "outcome": "passed",
+  "mandatory_findings": [],
+  "finding_dispositions": [
+    {
+      "finding_id": "IF-RB-001",
+      "disposition": "resolved",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/revalidation-contract-v2.json",
+          "sha256": "ae8217b201e568b39d4513a8121a924c9cdcffab01e480f64a8e45661e70e703"
+        },
+        {
+          "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+          "sha256": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809"
+        }
+      ],
+      "owner_lines": "529-540,659-671,798-847",
+      "assessment": "Both prose and structured contract explicitly require the supported downstream subtask revision before assignment input rebinding and describe resulting current-round evidence requirements. This matches the actual owner sequence and resolves the previously reproduced ORCH_DEPENDENCY_CHANGED gap."
+    }
+  ],
+  "criterion_coverage": [
+    {
+      "criterion": "The interface contract defines typed locators, dependency closure, current status, correspondence, schema dispatch and historical-only v1 access with existing two-key references intact.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        }
+      ],
+      "reused_review": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/review.json",
+        "sha256": "5ccdb2868b28fa9995666e5d78cf181da0b60ccd110b30f4cad22601d6bc331f"
+      },
+      "assessment": "Prior passed assessment retained. Exact scope comparison confirms all non-recovery solution text, type contract, owner evidence and source bindings unchanged; 92 required source/evidence references remain current."
+    },
+    {
+      "criterion": "Each protected package/authority change names a supported review/adoption/rebinding route and retained predecessor; an unavailable route blocks that change rather than granting depot edits.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        }
+      ],
+      "reused_review": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/review.json",
+        "sha256": "5ccdb2868b28fa9995666e5d78cf181da0b60ccd110b30f4cad22601d6bc331f"
+      },
+      "assessment": "Prior passed assessment retained. Exact scope comparison confirms all non-recovery solution text, type contract, owner evidence and source bindings unchanged; 92 required source/evidence references remain current."
+    },
+    {
+      "criterion": "The exact manager, category teams, role discovery, frozen packets, scientific review, native settings and write grants remain owned by the existing Task workflow.",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/revalidation-contract-v2.json",
+          "sha256": "ae8217b201e568b39d4513a8121a924c9cdcffab01e480f64a8e45661e70e703"
+        },
+        {
+          "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+          "sha256": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809"
+        }
+      ],
+      "assessment": "The corrected recovery procedure now requires transitive owner stop/reconciliation, mandatory downstream subtask.revise even for unchanged output/design, new round/cleared dependency bindings, exact ordered input handshakes and every current category-specific gate. It preserves all original team slots, current native provenance, assigned review, separate implementation and historical records. No direct dependency map mutation or unsupported bypass remains."
+    }
+  ],
+  "verification": {
+    "level": "Targeted static rereview and exact reference/diff checks; prior read-only probe retained",
+    "checks": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/verification-v2.json",
+      "sha256": "e5e1542fda03903c37f8f1c9caefe69bfb52cb700107a7f4dae84e2afd976969"
+    },
+    "prior_probe": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/dependency-rebind-probe.json",
+      "sha256": "3c723e1adfc9e5b27847689d429d9e8566753cb961bdb523526a322da6a33396"
+    },
+    "collaboration": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/collaboration-checkpoints-v2.json",
+      "sha256": "fe2c01a2e95c925fa345602adbb21f7fbc8d24fc62282bc66495bfd641ddd3a8"
+    },
+    "limitations": [
+      "No live Task recovery transaction or project implementation was executed in this review.",
+      "Existing explicit package/configuration/role adoption holds remain unchanged execution prerequisites; review pass does not complete them."
+    ]
+  },
+  "independence": {
+    "same_assigned_reviewer": true,
+    "sibling_candidate_or_reviewer_work_read": false,
+    "nested_agents": false,
+    "model_and_effort": "Exact inherited settings; no override"
+  },
+  "files_changed": [
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/verification-v2.json",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/collaboration-checkpoints-v2.json",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-RB/review-v2.json"
+  ],
+  "stop": "All current mandatory criteria pass; targeted rereview ends without optional redesign."
+}

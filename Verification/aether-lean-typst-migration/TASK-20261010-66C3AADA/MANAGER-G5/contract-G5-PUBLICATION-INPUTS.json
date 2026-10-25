@@ -1,0 +1,113 @@
+{
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 5,
+  "assignment_id": "G5-PUBLICATION-INPUTS",
+  "subtask": "PUBLICATION-INPUTS",
+  "slot": "WORKER",
+  "function": "worker",
+  "role": {
+    "name": "physics-delivery-engineer",
+    "agents_path": "Roles/physics-delivery-engineer/AGENTS.md",
+    "role_path": "Roles/physics-delivery-engineer/ROLE.md",
+    "agents_sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+    "role_sha256": "56f365d41838d520bf3488c0cc017cf66e986293f473ccc06076e3cacefdfba2",
+    "catalog": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/catalog-G5-PUBLICATION-INPUTS.json",
+      "sha256": "bf5b8bd1b73994b7c1834ed1ee6474180f674024f64757af71cbf5f0b9b32046"
+    }
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_7b253c7b078d255cff0f484c1e9f2398641765b42a4a921170cb3d1f5ae2ae40.json",
+    "sha256": "7b253c7b078d255cff0f484c1e9f2398641765b42a4a921170cb3d1f5ae2ae40"
+  },
+  "inputs": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-POLICY-PUBLICATION-INPUTS.json",
+      "sha256": "e40f1fe4e533483808f9756ad5bf59d9543127b37f30c4016649c40ba3979f0f"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inputs-G5-PUBLICATION-INPUTS.json",
+      "sha256": "034fbe01cdf85c1a3038d8652ea2f50da5f8ff28b84215ea00ccf418c1044d10"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-inputs-memory-context.json",
+      "sha256": "c9c5ee51f5fb4ab04a13c83fdda53aa026f510ee96ae9e88f73da9847800eea5"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/frozen-approved-plan.json",
+      "sha256": "f8665fb928d32e87e0e9bd2e2b6ad7bc2e224fcdfff10a723fedd5979e25e7f4"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-SEQUENCING-ADOPTION.json",
+      "sha256": "44e83d116c4d688fea824c7449ea829ae79d5612c9be8541b2f45bd2ff2aff6d"
+    }
+  ],
+  "additional_context": [],
+  "objective": "Create a small pinned native Typst template, notation layer and bibliography from the current authoritative sources; adapt only figure-label dependencies that require TeX.",
+  "perspective": "Valid narrow role covers nativeTypst/APA editable source delivery, exact citation/notation preservation and declared preparedfonts. Mathematical research role is unnecessary; no new science or proof assigned.",
+  "reads": [
+    "SOUL.md",
+    "ROLE.md",
+    "SPECS.md",
+    "README.md",
+    "Policies",
+    "Roles",
+    ".agents/skills",
+    "docs",
+    "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA",
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA",
+    "aether-flow-ontology",
+    "Research",
+    "control_records/physics",
+    "tools/physics",
+    "tools/runtime",
+    ".sys4ai/physics",
+    ".venv",
+    "project.json",
+    "document-ownership.json"
+  ],
+  "writes": [
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS",
+    "aether-flow-ontology/publication/shared"
+  ],
+  "protected": [
+    "Tasks",
+    "Roles",
+    "SOUL.md",
+    "AGENTS.md",
+    "ROLE.md",
+    "SPECS.md",
+    "Policies",
+    ".agents/skills",
+    "tools",
+    "tests",
+    "control_records/physics",
+    ".sys4ai/physics",
+    "Research",
+    "aether-flow-ontology/lean",
+    "aether-flow-ontology/aether_flow_ontology.tex",
+    "aether-flow-ontology/aether_flow_ontology.pdf",
+    "aether-flow-ontology/aether_flow_manuscript-sets"
+  ],
+  "criteria": [
+    "Native inputs preserve APA citation meaning, keys where possible, names/diacritics, dates, DOI/URL fields, symbols, indices, units and figure/caption credit.",
+    "Compare shared bibliography with the comprehensive embedded block; originals remain byte-identical, one-time converters stay outside production, and intentional blank PDF-author metadata remains blank.",
+    "Prose is directly editable; only bounded generated fragments are used, imported data is escaped and fonts/packages have declared pins."
+  ],
+  "deliverable": "Native editable sharedpaper/notation/bibliography with exact sourcecorrespondence, font/package pins and result.json. Realpilot013 delivery remains later.",
+  "stop": "All original010 sourceinputcriteria evidenced within grantedpaths, or concrete source/owner/tool gate reported with partial state preserved. No syntheticcorpus or PDFpromotion.",
+  "required_reads": [
+    "SOUL.md",
+    "ROLE.md",
+    "SPECS.md",
+    "Roles/physics-delivery-engineer/AGENTS.md",
+    "Roles/physics-delivery-engineer/ROLE.md",
+    "Policies/physics-research.md",
+    "Policies/physics-publication.md",
+    ".agents/skills/communication/SKILL.md",
+    ".agents/skills/collaborate/SKILL.md"
+  ],
+  "instructions": "Implement exactly originalTASK010 native publication inputs, with all three unchanged criteria. Read complete SOUL/both role files, current baseline/contract/all selected refs, physics policies and required writing chain (communication parent, unchanged specialization SHA867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87, then Lean/Typst adapter, then exact assignment/evidence). Return exact read hashes and WAIT for manager canonical read-gate release before writing. Create small directly editable publication/shared/paper.typ, notation.typ and bibliography.yml from authoritative originals. Preserve source meaning, names/diacritics, corporate authors, dates, DOI/URL fields, keys where possible, all symbols/indices/units and caption/credit. Programmatically compare the comprehensive embedded bibliography and shared references, inspect source differences before choosing authoritative values, and retain exact comparison/provenance in your evidence. Deser2004 key versus1970 original publication date is intentional source data; do not silently normalize away it. Preserve all originalTeX/BibTeX/PDF bytes. Intentional PDF author metadata stays blank, while visible author/copyright credit remains source-faithful. Source common Proj macro is D, not automatically the observer projector P. Do not conflate the source ontology with the adopted-GR benchmark. No new or strengthened scientific claims. Use exact prepared Typst0.15.1 and declared local fonts/packages. Prefer builtin capabilities with no network packages or newdependencies. Record exact pins and producer-facing template/citation/notation contract in small shared documentation/manifest if needed within shared directory; no large framework. Imported external data must be literal/escaped, never evaluated as Typst code. Prose remains ordinary native editable source; only bounded generated fragments. One-time conversion scripts remain solely your evidence namespace and are absent fromproduction. Inspect actual baseline inventory and figure generators for TeX-dependent rendering; adapt only if a real affected generator is found. Initial bounded source search found none, which is not a wholeproject finding. Report exact affected generator path before any outside-grant edit. Keep its data and credit. No speculative figure subsystem. Use source correspondence/static checks sufficient for these inputs. Actual publication build/layout/font/citation delivery qualification belongs to real pilot TASK013 after lifecycle011 and prose012; do not create a synthetic publication corpus or rerun provisioning/compatibility. Do not build or promote PDFs here. Any source ambiguity affecting meaning is a bounded unresolved finding for manager; ordinary deterministic conversion choices are within your remit. Write only your own evidence namespace and aether-flow-ontology/publication/shared. No tools/formal/runner/schema/profile/runtime/Lean/Research/Task/plan/roles/knowledge/Git writes. TASK011 is explicitly unassigned. The approved sequencing amendment now places010/011 before the scientific009 handoffs. Target preparation is verified and immutable; the two solver identities performed only administrative reconciliation and no candidate work. Preserve those formal inputs; no dependency on mutable parallel work. Complete four collaboration checkpoints with exact message/version bindings. Return result.json covering each original criterion and three verification steps; third realpilot step remains pending013. Include complete changedfile/sourcepin correspondence, checks, failedattempts, current limitations, proposedlearningonly, and stopped writes. Stop on exact boundedhandoff or concrete protectedgate. No nested agents or selfacceptance.",
+  "scope": "No canonical Task/role/index/knowledge writes; no nested agents. Current user full-plan implementation authority applies only to this assignment. Shared-store controls are cooperative; no OS isolation claimed. Complete four collaboration checkpoints. Actual read hashes and canonical receipt precede work. No model or effort override."
+}

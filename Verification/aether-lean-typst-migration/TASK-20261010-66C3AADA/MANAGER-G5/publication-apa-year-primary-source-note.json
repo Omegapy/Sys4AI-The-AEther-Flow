@@ -1,0 +1,55 @@
+{
+  "kind": "bounded_primary_source_observations_not_runtime_acceptance",
+  "observer": "/root/migration_manager_g5",
+  "method": "Read-only web search/open of exact authoritative URLs and direct pinned local documentation; no source edits/native calls.",
+  "sources": [
+    {
+      "url": "https://github.com/typst/hayagriva/issues/246",
+      "observation": "An upstream bug report describes APA year-only Web/online bibliography entries with a trailing comma under both BibTeX and YAML. It corroborates observed behavior; issue author interpretation is not a pinned-code root-cause proof."
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/9712019",
+      "entry": "Carroll1997",
+      "observation": "Author metadata describes graduate lecture notes and explicitly identifies report number NSF-ITP/97-147. Submitted1997; source native date remains1997, without adding month/day or report-number metadata."
+    },
+    {
+      "url": "https://arxiv.org/abs/1003.5015",
+      "entry": "Gourgoulhon2010",
+      "observation": "Author metadata describes lecture notes for a2010school,90pages; initial2010 and revised2011v2. Preserve original2010date and revised2011note, not substitute newer metadata."
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0703035",
+      "entry": "Gourgoulhon2007",
+      "observation": "Author metadata identifies220-page lecture notes from2006schools, submitted2007. Preserve original2007date/title/author/URL."
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0505065v3",
+      "entry": "BarceloLiberatiVisser2011",
+      "observation": "Exact selectedv3 is a2011updated review article. Page also lists an older2005journal reference and later2024v4; these are not the selected original2011v3 source and must not replace it."
+    }
+  ],
+  "pinned_documentation": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/api-sources/hayagriva-format.md",
+      "sha256": "99da1776c68deac18d1e758150ca3b4b2e4816850025ff6fdbdd285d18f62fd7"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/api-sources/hayagriva-taxonomy.rs",
+      "sha256": "af2cf72dbbcd14b76e2d4825794d63041d0735118519cddb4a1f296d5ceee3bc"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/api-provenance.json",
+      "sha256": "fe4a9992b7c4150615f1f43e316fd80c402f7ea45357819143a7273b9b17bbda"
+    }
+  ],
+  "pinned_findings": [
+    "YYYY and YYYY-MM explicitly supported; no new date precision justified.",
+    "Native web describes internet-native content, not every document accessed online. Report describes an authored purpose/audience document; article supports scientific text; manuscript describes a publication candidate.",
+    "CSL type matching distinguishes Report/Manuscript/Article and Web; data-label choice must be supported by actual work provenance independently of whether punctuation changes."
+  ],
+  "actual_evidence": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/round3/result-partial.json",
+    "sha256": "49e3277cba58e784346b18df3e64d47d59496e23c1c25436bc22aa3e439cde1d"
+  },
+  "limits": "No classification change, style patch or new experiment is adopted by this note. Existing source-preservation requirements/current owner gates remain. Four known native web rows are the bounded diagnosis candidates; other fields/keys/versions and all other entries remain protected."
+}

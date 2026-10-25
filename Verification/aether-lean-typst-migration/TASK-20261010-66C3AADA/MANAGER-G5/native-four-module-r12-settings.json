@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-24T16:06:45.909581+00:00",
+  "method": "Read-only exact native registry rows, exact parent/path checks and nonsecret configuration fields only; no rollout bodies.",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12b8d-2fee-75f3-b4bb-c2e4e19266c6",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/native_trust\",\"agent_nickname\":\"Pasteur\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "effective_model": "gpt-6-astra",
+  "effective_effort": "xhigh",
+  "native_equality": true,
+  "config_sha256": "f49c97a4b7a581453b11020e1319e7a9e9672d1c06a31bdfa76076c4d98e3557",
+  "global_default": {
+    "model": "gpt-6-astra",
+    "effort": "high"
+  },
+  "agent_overrides": {},
+  "project_override": false,
+  "mutation": false,
+  "configuration_disposition": "Global default has changed to high; the actual existing root/G5/native owner remain xhigh. Preserve both facts, use the same existing agent with no override and verify its actual post-followup settings before substantive release.",
+  "retained_failed_assertion": {
+    "tool_chunk": "882f7a",
+    "exit_code": 1,
+    "condition": "Read-only assertion expected old config991a418b; no settings record/canonical event or native wake occurred.",
+    "bounded_diagnosis": "8dfb5d exit0: all actual existing actors remain gpt-6-astra/xhigh; current configf49c97a4 defaulthigh, no agents/project overrides."
+  },
+  "retained_actual_completion": {
+    "changes": [
+      {
+        "path": "tools/physics/run_confined.py",
+        "sha256": "e720f6208c94694c849551772ace5b7cfdf476b65e247a3ae82c007e64d063fe"
+      },
+      {
+        "path": "tests/physics/test_native_formal_adapter.py",
+        "sha256": "40e954446bd4a04074e1f8625e3ebecaeadbc1e1d59fde0e41293c274ae5d818"
+      },
+      {
+        "path": "control_records/physics/native-profiles/human-authorized-output-v1-r11.json",
+        "sha256": "4543275be0c8c0d8b197335999aca6dd31caf3fa15acff495b9b6790647fd5c6"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round11/result-leaf.json",
+        "sha256": "5a7827b231c250e71ff7144fa4134bff6910a5d9ab29d09262a81175d704111b"
+      }
+    ],
+    "receipt": {
+      "result": {
+        "agents": [
+          {
+            "agent_name": "/root/migration_manager_g5/native_trust",
+            "agent_status": "completed"
+          }
+        ]
+      },
+      "tool": "collaboration.list_agents"
+    }
+  },
+  "current_native_only_roster": {
+    "tool": "collaboration.list_agents",
+    "arguments": {
+      "path_prefix": "/root/migration_manager_g5/native_trust"
+    },
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root/migration_manager_g5/native_trust",
+          "agent_status": "completed"
+        }
+      ]
+    },
+    "attribution": "Actual direct native tool in this turn; final R11 reports both writers exit0 and no open operation handles. Original complete final/terminal evidence remains separately retained."
+  },
+  "capacity": 4,
+  "available_slots": 2,
+  "capacity_basis": "Root actual G5-prefix roster reports only G5 running and native/runtime completed; root coordinator running separately. No other owner awakened; Foundations stays stopped/sealed."
+}

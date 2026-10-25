@@ -1,0 +1,219 @@
+{
+  "kind": "mapped_corpus_inventory_review",
+  "schema_version": 1,
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 5,
+  "assignment_id": "G5-CORPUS-RA",
+  "native_id": "/root/migration_manager_g5/corpus_ra",
+  "subtask_id": "CORPUS-INVENTORY",
+  "round": 1,
+  "baseline": "5142f481cda2b2bf33cfc6344162b651bbdda75d76e03bae1e0ac5a7f04b32f4",
+  "candidate_id": "G5-CANDIDATE-CORPUS-A-R1",
+  "candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-CORPUS-A-R1-CANDIDATE.json",
+    "sha256": "7394f43e82077ddd0377f700ffdf92ddccb901dd32c7dad49a363048f75995d3"
+  },
+  "verdict": "revision_required",
+  "criteria": [
+    {
+      "criterion_index": 1,
+      "status": "not_satisfied",
+      "reasons": [
+        "RA-R1-01",
+        "RA-R1-02",
+        "RA-R1-03"
+      ]
+    },
+    {
+      "criterion_index": 2,
+      "status": "not_satisfied",
+      "reasons": [
+        "RA-R1-03"
+      ]
+    },
+    {
+      "criterion_index": 3,
+      "status": "not_satisfied",
+      "reasons": [
+        "RA-R1-01",
+        "RA-R1-02"
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "id": "RA-R1-01",
+      "severity": "mandatory",
+      "criteria": [
+        1,
+        3
+      ],
+      "title": "Per-unit owner workloads omit 28 assigned claims",
+      "target": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/paper-packets.json",
+        "sha256": "e1c2c2bfc9bcaf2bf4d9e3f3607bdf79c824424c431162c26730b7ab0a7e2195"
+      },
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/first-packet-check-r1.json",
+          "sha256": "24c70cc642d1db069178e1a31f00e30719bc3be01d7c96d5fe85d61a85d98cd3"
+        }
+      ],
+      "details": "The shared-home table assigns the duties, but corresponding packets omit 28 IDs from both home_owner_claims and claims. Examples: TASK-015 omits G08/G11/G12/G13; TASK-016 omits D20/D21/R04/R05/R06; TASK-017 omits A02. TASK-024 is excluded because its packet has a different record-update shape. No claim of disappearance from the global inventory is made.",
+      "required_change": "Bind every responsible unit to its complete home-owned duties independently of source occurrence membership. Preserve all consumer dependencies and add a consistency check of owner workload versus shared_homes and responsible_later_unit."
+    },
+    {
+      "id": "RA-R1-02",
+      "severity": "mandatory",
+      "criteria": [
+        1,
+        3
+      ],
+      "title": "G05 acknowledges an open tensor bridge but assigns only retained read-only ownership",
+      "target": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-1.json",
+        "sha256": "cb54ca02e603e9386308b121b93bf45b02f2c70ffd03568d41aedf042b890755"
+      },
+      "json_pointer": "/claims/4",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/paper-packets.json",
+          "sha256": "e1c2c2bfc9bcaf2bf4d9e3f3607bdf79c824424c431162c26730b7ab0a7e2195"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorModel.lean",
+          "sha256": "16e34c22234a67d023db015ff20b271036876e60e681a24226672a366a8c28f5"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 47,
+          "end_line": 61,
+          "span_sha256": "78537add91c9a11966e91b46c696aa3538899d0eec99fdee1fe3c7d05a51e34b"
+        }
+      ],
+      "details": "G05 explicitly says the Lorentzian tensor/index correspondence remains to be supplied. Its obligation is marked retained_evidence, responsible_later_unit is retained-pilot-read-only, and its home is protected RestProjectorModel.lean. No later unit owns the remaining correspondence. The two checked G06/G07 algebraic targets do not independently establish all mapped tensor occurrences.",
+      "required_change": "Keep the accepted ordered-map definition and exact pilot evidence as retained input; split or explicitly distinguish the open covariant/mixed tensor correspondence and give it a real later unit, permitted new home and exact assumptions/dependencies. Do not mutate the retained pilot or claim correspondence already passed."
+    },
+    {
+      "id": "RA-R1-03",
+      "severity": "mandatory",
+      "criteria": [
+        1,
+        2
+      ],
+      "title": "G04 places mathematical coordinate invariance entirely in a nonmathematical disposition",
+      "target": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-1.json",
+        "sha256": "cb54ca02e603e9386308b121b93bf45b02f2c70ffd03568d41aedf042b890755"
+      },
+      "json_pointer": "/claims/3",
+      "evidence": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 43,
+          "end_line": 45,
+          "span_sha256": "5ea5c31026ac73b0a91f82d8dfb28c023e705df1dfceb2ba9c8496c6a9c004b5"
+        }
+      ],
+      "details": "G04 includes the mathematical assertion that kinematic scalars are coordinate-invariant for fixed u, but kind=interpretation, disposition=interpretive_or_methodological and obligation=null. Its narrative home preserves the observer-choice discussion but supplies no accountable tensor/scalar transformation or construction obligation.",
+      "required_change": "Retain the interpretation while separating or explicitly binding the mathematical invariance subclaim to a precise open construction/correspondence obligation with its owner and dependencies. A future tensor construction may establish the property by construction; identify that duty rather than leaving the entire composite row with no mathematical obligation."
+    }
+  ],
+  "optional_improvements": [],
+  "first_assessment": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/first-assessment-r1.json",
+    "sha256": "e1fa42ad82191716d0679987c761abecc7c894f340a29adf55ba86861e1e51ee"
+  },
+  "complete_review_data": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/review-data-r1-compact.json",
+    "sha256": "f473efc7de9508b941ed696aa0cf87604b9ee406c30edb11d49ea2e2a027c57d"
+  },
+  "readable_exposition": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/paper/review.typ",
+    "sha256": "308611f936b0bbfe2890e1f3890b9335d8aa816c4a85da4807469d0988dd933a"
+  },
+  "delivery": {
+    "channel": "research_draft",
+    "manifest": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/artifact-manifest-r1.json",
+      "sha256": "6d6c5a2edec14706f622e0b9e317f82898bc5c0aec5bd43524eff8c6d6847f9b"
+    },
+    "accepted_record": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/delivery-r1/editions/02aeae57bb14454abd8484930a3d2315/accepted.json",
+      "sha256": "e9534f96e284e1f86736e274905268ff0a96d88a77fe4fc4ef22aa515990da2b"
+    },
+    "current_pointer": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/delivery-r1/current.json",
+      "sha256": "a4fa24d4385b7cae24cdcd4ea98eac06ecb9861aaf07b18290eaa077add7abd3"
+    },
+    "pdf": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/delivery-r1/attempts/02aad1e5dd364b00a0001b9075452671/documents/corpus-inventory-ra-review/document.pdf",
+      "sha256": "4c8e7d1a6d559014c8fc7039a02c874738c269cb9ba19d1d6ce9c55272eea525"
+    },
+    "page_count": 4,
+    "all_page_review": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/layout-review-r1.json",
+      "sha256": "1320067fdeb2e696803afbeb1b76823688f4a66c734de043bdb8dcd0d2601000"
+    },
+    "scope": "Current readable native draft review only; no scientific acceptance or canonical corpus publication."
+  },
+  "checks": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/structural-inspection-r1.json",
+      "sha256": "369e8c3866bc2ae9b4fafbab0ca33c93e8e2ed91bc1ad90f700573d2ecd50a22"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/first-packet-check-r1.json",
+      "sha256": "24c70cc642d1db069178e1a31f00e30719bc3be01d7c96d5fe85d61a85d98cd3"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/candidate-all-page-review-r1.json",
+      "sha256": "604b442b81a83ab625c94440d4015f788ee7c993a0a6b14cb59be37814ef9dc1"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/build-r1-exec.json",
+      "sha256": "f89050d3235fd0fafabbbd5a074b8019ea38866922f0faf20c7f43a671df2cc4"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/promote-r1-exec.json",
+      "sha256": "2b4154d8d04c6f46e56cde536c1b7cf2f22cdddaeb9882852aab5ab8e9037121"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/terminal-and-final-bindings-r1.json",
+      "sha256": "cb6df930b6a24e3ae0dc3ab6d2c1233e0bf0cfadbcf1dbb4c06fce45f9ef1b44"
+    }
+  ],
+  "collaboration_checkpoints": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/collaboration-start-r1.json",
+      "sha256": "bf5825c413c7aa706f8ff57fc5defd9667126f35f8aa4053bf9f4a0ce5796fd2"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/collaboration-shared-interface-r1.json",
+      "sha256": "897564980463564f4063ff319ef090c439235c2a60478f9546403c6ff6c761fe"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/collaboration-before-review-handoff-r1.json",
+      "sha256": "be138f9278a064a5a22ab41fec2c323edb629589ceaa0f15331b6d69ffd8908a"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/collaboration-final-r1.json",
+      "sha256": "5a7f70b0ba550e580a0544277f12264402b8f6d7dd5472adbabc2e5ae95ef003"
+    }
+  ],
+  "role_reads": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-RA/read-acknowledgment-r1.json",
+    "sha256": "b9cdebc0e676ebec2aec4e4a821705577c3a9c7e1523b1ce5a28cb85acbe2afe"
+  },
+  "independence": "Own assigned A plus identical common sources only. No peer corpus candidate/verdict, manager private findings or comparative input was accessed before this complete review.",
+  "files_changed": "Only fixed own Task work namespace. No candidate, canonical Task, map, source, role, framework, profile or shared knowledge write.",
+  "remaining_work": "Originating solver correction and same mapped re-review; then distinct senior, manager acceptance and separate implementer. All actual later paper formalization/publication/knowledge/final duties remain.",
+  "stopping_condition": "Complete mapped review and genuine four-page native draft handoff delivered with revision required. Known build/promotion processes reaped and absent at final ps; no open exec session remains. This final evidence writer exits; manager observes native completion."
+}

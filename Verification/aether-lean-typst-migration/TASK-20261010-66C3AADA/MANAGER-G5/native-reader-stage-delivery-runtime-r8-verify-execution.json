@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+    "-B",
+    ".agents/skills/agent-task/scripts/task_state.py",
+    "--project-root",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+    "--format",
+    "json",
+    "orchestrate",
+    "TASK-20261010-66C3AADA",
+    "--expected-revision",
+    "1091",
+    "--payload-file",
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-delivery-runtime-r8-verify-payload.json"
+  ],
+  "returncode": 1,
+  "duration_seconds": 0.6179114577826113,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3486, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3363, in main\n    result, exit_code = run(args)\n                        ^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3345, in run\n    response_transaction(\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3466, in guarded\n    return module.dispatch(lambda: function(*args, **kwargs), family, function.__name__, selected_root, arguments, targets)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_guards.py\", line 939, in dispatch\n    facts = schema_check(function.__globals__, family, operation, root, arguments)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_guards.py\", line 1050, in schema_check\n    orch.validate_event_data(event[\"kind\"], event[\"data\"])\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 688, in validate_event_data\n    for item in data['criteria']: keys(item, ('criterion', 'evidence')); text(item['criterion']); text(item['evidence'])\n                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 72, in text\n    need((nullable and value is None) or (isinstance(value, str) and value.strip() and len(value) <= 20000 and not any(ord(c) < 32 and c not in '\\n\\t' for c in value)), 'ORCH_TEXT', 'Expected bounded nonblank text.')\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 62, in need\n    raise OrchestrationError(code, message)\nsys4ai_orchestration_state.OrchestrationError: Expected bounded nonblank text.\n"
+}

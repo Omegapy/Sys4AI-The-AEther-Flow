@@ -1,0 +1,227 @@
+--- prepare_corpus_reviewer_round2.py
++++ prepare_corpus_reviewer_round3.py
+@@ -14,7 +14,7 @@
+ a = o['assignments'][aid]
+ assert s['status'] == 'open' and o['stage'] == 'active'
+ assert o['writer'] == '/root/migration_manager_g5' and o['generation'] == 5
+-assert st['round'] == 2 and st['baseline']['category'] == 'extra-complex'
++assert st['round'] == 3 and st['baseline']['category'] == 'extra-complex'
+ assert len(st['baseline']['criteria']) == 3 and len(st['baseline']['slots']) == 6
+ assert a['state'] == 'completed'
+ assert a['native_id'] == '/root/migration_manager_g5/corpus_' + slot.lower()
+@@ -44,7 +44,7 @@
+     return value == 'completed' or isinstance(value, dict) and set(value) == {'completed'}
+ 
+ 
+-roster_ref = ref(BASE / ('corpus-' + slot + '-round2-native-roster.json'))
++roster_ref = ref(BASE / ('corpus-' + slot + '-round3-native-roster.json'))
+ roster = json.loads((ROOT / roster_ref['path']).read_bytes())
+ assert roster['receipt']['tool'] == 'collaboration.list_agents'
+ entries = roster['receipt']['result']['agents']
+@@ -76,7 +76,23 @@
+ assert agents.get('default_subagent_reasoning_effort') is None
+ assert not any(isinstance(v, dict) and v.get('config_file') for v in agents.values())
+ assert not (ROOT / '.codex/config.toml').exists()
+-assert cf.get('model') == 'gpt-6-astra' and cf.get('model_reasoning_effort') == 'high'
++settings_ref = ref(BASE / ('corpus-' + slot + '-round3-current-native-settings.json'))
++settings = json.loads((ROOT / settings_ref['path']).read_bytes())
++assert settings['task_revision'] == s['revision'] and settings['same_native'] == a['native_id']
++assert settings['overrides'] is False and settings['canonical_settings'] == o['settings']
++assert settings['safe_config_sha256'] == hashlib.sha256(raw).hexdigest()
++assert settings['current_roster'] == roster_ref
++assert settings['current_model'] == 'gpt-6-astra' and settings['current_effort'] == 'xhigh'
++current_rows = settings['current_native_rows']
++assert len(current_rows) == 3 and len({r['id'] for r in current_rows}) == 3
++assert all(r['model'] == settings['current_model'] and r['reasoning_effort'] == settings['current_effort'] for r in current_rows)
++root_row = next(r for r in current_rows if r['id'] == '01a12668-55c4-7ab3-a040-31cc870dd8b3')
++manager_row = next(r for r in current_rows if r['id'] == '01a12735-fd3b-72c0-9878-0ae247bda68b')
++worker_row = next(r for r in current_rows if r['id'] not in (root_row['id'], manager_row['id']))
++manager_source = json.loads(manager_row['source'])['subagent']['thread_spawn']
++worker_source = json.loads(worker_row['source'])['subagent']['thread_spawn']
++assert manager_source['parent_thread_id'] == root_row['id'] and manager_source['agent_path'] == o['writer']
++assert worker_source['parent_thread_id'] == manager_row['id'] and worker_source['agent_path'] == a['native_id']
+ 
+ run = subprocess.run([PYTHON, '-B', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py',
+                       '--repo-root', '.', 'list', '--format', 'json'], capture_output=True, text=True)
+@@ -90,85 +106,87 @@
+         ('agents_path', 'agents_sha256', 'agents_file'), ('role_path', 'role_sha256', 'role_file')):
+     assert role[path_key] == role_entry[source_key]
+     assert ref(role[path_key])['sha256'] == role[hash_key] == role_entry[hash_key]
+-role_read_ref = ref(BASE / ('corpus-' + slot + '-round2-role-read-observation.json'))
++role_read_ref = ref(BASE / ('corpus-' + slot + '-round3-role-read-observation.json'))
+ role_read = json.loads((ROOT / role_read_ref['path']).read_bytes())
+ assert role_read['assignment'] == aid and role_read['full_pair_read'] is True
+ assert role_read['agents'] == ref(role['agents_path'])
+ assert role_read['role'] == ref(role['role_path'])
+ assert role_read['actual_tool_chunks']
+ 
+-review_path = BASE / 'corpus-review-instructions-round2-preparation.md'
++review_path = BASE / 'corpus-review-instructions-round3-preparation.md'
+ review_ref = ref(review_path)
+-assert review_ref['sha256'] == '3d0eafff082fb0d0e2df60ae1bf583ddb7f4e7d0b3a03cca7baf69368664623e'
+-packet_ref = next(x for x in bl['inputs'] if x['path'].endswith('inputs-G5-CORPUS-round2.json'))
++assert review_ref['sha256'] == '9c444eb05197677300607d161f83e0c6026d3c0d48eb8409521825281ae21387'
++packet_ref = next(x for x in bl['inputs'] if x['path'].endswith('inputs-G5-CORPUS-round3.json'))
+ packet = json.loads((ROOT / packet_ref['path']).read_bytes())
+-prior_id = 'G5-CORPUS-RA-R1V2-REVIEW' if slot == 'RA' else 'G5-CORPUS-RB-R1-REVIEW'
++prior_id = 'G5-CORPUS-' + slot + '-R2-REVIEW'
+ prior = artifact_ref(prior_id)
+-origin = TASKDIR / 'artifacts/orchestration/work' / ('G5-CORPUS-' + letter) / 'round2'
+-reader_sources = (
+-    [(origin / 'current-evidence-reader.json',
+-      '541ac64fa6331efc4344b8d1976135d260a0f6f0940c4bdb593ed4025daef0a4')]
+-    if slot == 'RA' else
+-    [(origin / 'current-record-reader.process.json',
+-      '9d5ce97335ff1e35929c32b208824e9b183ba7b30026e1d5f62e0d00f134274d'),
+-     (origin / 'current-record-reader.stdout',
+-      '9817b58f5d161386f68213decd6c79cf00e4e97ec781cb0b3367a9532730f4d7')]
++# The future candidate binds its own actual current reader/terminal outcomes.
++# No historical Task995 observation is relabeled as current R3 evidence here.
++reader_context = []
++reader_instruction = (
++    '\n\nInspect the assigned exact current candidate and its actual saved validation '
++    'outcomes and terminal provenance. Keep real current reviewer admission and '
++    'semantic assessment distinct. Reuse genuine unchanged current observations only '
++    'where the installed contract and current dependencies permit; do not repeat an '
++    'unaffected long reader solely because review ownership advances. Changed inputs, '
++    'stale evidence or a current defect still require the genuine affected check. '
++    'All three criteria and the immutable current first assessment remain required.'
+ )
+-reader_context = []
+-for path, digest in reader_sources:
++operational_context = []
++prior_review_root = TASKDIR / 'artifacts/orchestration/work' / aid / 'round2'
++history = [(prior_review_root / 'first-assessment.json',
++            '4c37cbb79cb9a186e67f7eae14138a55ad9104f4cc76aab2e0fb01a3d0fa6a4f'
++            if slot == 'RA' else '24b43c531e49b653f24d13f6085fec0a84b392ec262980ca09c30c0941141f13')]
++if slot == 'RA':
++    history.extend([
++        (prior_review_root / 'audit-wrapper-correction.json', '80e47425fe68a6eb565441e9e6ca10de909b290ea4aa19bd601ff98239fe8c79'),
++        (prior_review_root / 'audit-wrapper-correction.diff', '6d6aaac85634e9c2cb416b662225f341993109d836037c7b9f6fee1e40682d2f'),
++    ])
++else:
++    incident_root = TASKDIR / 'artifacts/orchestration/work/G5-CORPUS-B/round2'
++    history.extend([
++        (incident_root / 'input-boundary-exception.json', 'cbc42dd062f780aea1b1e20e3ac0089d91ae1fef718cd284a08d16fa6fbbbddc'),
++        (incident_root / 'input-boundary-exception-addendum.json', 'b8907ebab9dc1678aa77c18f540230cc6d5a47ec8ad52c678f0cdd1c58042b56'),
++        (BASE / 'corpus-B-round2-input-boundary-disposition.json', '9dfb6191edda73580874ea716d5da4d2f1cef7e4b2916e923600ef01e58e39ae'),
++        (prior_review_root / 'checkpoint-search-exposure.json', 'd282c790fc5c3e73fe568772fef922248451a61af331f1c529c0164983c64ac8'),
++        (prior_review_root / 'checkpoint-search-exposure-addendum.json', '5e5c69a240d3d983a15794edd2553e0cccf780328da905eff76c6f11b02614fb'),
++        (BASE / 'corpus-RB-round2-checkpoint-exposure-disposition.json', '15965b2cb80e9adfccb490510dd0b76cbe6f6cd63f3af859543185595f2c58ad'),
++        (prior_review_root / 'inventory-check-failure.json', 'b0f5f97b93bdfb241cbbb905b255951e8c6d7286a911b1ef96b397fd76e754f0'),
++        (prior_review_root / 'coverage-and-preservation.json', '8d0a15d45c1f456153db92ca06c641101d3b92763e287375a939bae28ea6a167'),
++        (prior_review_root / 'terminal-observations.json', '6007ef8e6a36d854b12b2f9df3ce037578c76f1d14639f5721d02871becc64eb'),
++    ])
++for path, digest in history:
+     rr = ref(path)
+     assert rr['sha256'] == digest
+-    reader_context.append(rr)
+-reader_instruction = (
+-    '\n\nThe assigned originating solver has now completed the real installed full Research '
+-    'record validation successfully under Task995; its exact own outcome is included. '
+-    'Inspect that outcome, actual terminal provenance and current dependency/source hashes, '
+-    'separately from your real current reviewer admission and semantic assessment. Reuse '
+-    'unchanged validation evidence where its installed contract and current applicability '
+-    'permit. Do not repeat an unaffected long public validation solely because ownership '
+-    'advances to review. Any genuinely changed input, required affected owner check, '
+-    'stale result or reviewer-identified defect still uses the normal real reader and '
+-    'evidence route. This retains all three criteria, every current first-assessment '
+-    'obligation and the complete assigned proposal review; no gate is replaced with '
+-    'unchecked identity or historical success.'
++    operational_context.append(rr)
++operational_instruction = (
++    '\n\nPreserve the supplied own round2 first assessment and actual audit failure/correction '
++    'history as historical applicability context, not a current R3 verdict. All sixteen '
++    'consumer routes retain their real mathematical/specification duties and owners.'
+ )
+-operational_context = []
+-operational_instruction = ''
+ if slot == 'RB':
+-    incident_root = TASKDIR / 'artifacts/orchestration/work/G5-CORPUS-B/round2'
+-    for path, digest in (
+-        (incident_root / 'input-boundary-exception.json',
+-         'cbc42dd062f780aea1b1e20e3ac0089d91ae1fef718cd284a08d16fa6fbbbddc'),
+-        (incident_root / 'input-boundary-exception-addendum.json',
+-         'b8907ebab9dc1678aa77c18f540230cc6d5a47ec8ad52c678f0cdd1c58042b56'),
+-        (BASE / 'corpus-B-round2-input-boundary-disposition.json',
+-         '9dfb6191edda73580874ea716d5da4d2f1cef7e4b2916e923600ef01e58e39ae'),
+-    ):
+-        rr = ref(path)
+-        assert rr['sha256'] == digest
+-        operational_context.append(rr)
+-    operational_instruction = (
+-        '\n\nAssigned-owner operational context: read the exact B input-boundary incident, '
+-        'addendum and manager disposition before assessment. Preserve actual exposure and '
+-        'unknown truncation limits; no pristine independent-context claim follows from intent, '
+-        'unchanged packet hashes or instructions to ignore content. Check the final proposal '
+-        'retains the declared pre-exposure scientific version and separately attributes later '
+-        'mechanical reader/delivery outcomes. The manager disposition permits completion of '
+-        'that fixed version only and is not a scientific review verdict. Assess any actual '
+-        'changed scientific choice or unsupported provenance as a current mandatory finding. '
+-        'Do not recover broad runtime memory output or access a peer current proposal.'
++    operational_instruction += (
++        ' The two separate round2 exposure incidents and manager dispositions remain '
++        'attributable history: solver B memory search and reviewer RB own-history search. '
++        'Retain actual observed content, omitted-content unknowns and their exact original '
++        'fixed-version/continuation limits; this does not claim pristine context or impose '
++        'the historical frozen-version restriction as an invented new R3 science ban. '
++        'Assess current provenance accurately and preserve these limits in your current '
++        'first assessment/final. Do not recover truncated output or open peer current proposals.'
+     )
+ for rr in [baseline_ref(sid), *bl['inputs'], candidate, prior, review_ref, role_read_ref,
+            *reader_context, *operational_context]:
+     assert ref(rr['path']) == rr, rr
+ 
+-inheritance = keep('corpus-' + slot + '-round2-native-settings.json', {
++inheritance = keep('corpus-' + slot + '-round3-native-settings.json', {
+     'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+     'current_native_roster': roster_ref, 'retained_actual_terminals': retained_refs,
+     'same_native_id': a['native_id'], 'current_canonical_state': a['state'],
+     'roster_omission_boundary': 'Fresh absence proves no stop. Each exact retained actual terminal separately equals the unchanged assignment latest canonical observation. A present nonterminal owner fails this gate.',
++    'current_native_settings': settings_ref,
++    'actual_native_model': settings['current_model'], 'actual_native_effort': settings['current_effort'],
+     'config': {'path': str(config), 'sha256': hashlib.sha256(raw).hexdigest(),
+-               'model': cf['model'], 'reasoning_effort': cf['model_reasoning_effort'],
++               'model': cf.get('model'), 'reasoning_effort': cf.get('model_reasoning_effort'),
+                'default_subagent_model': None, 'default_subagent_reasoning_effort': None,
+                'custom_agent_config_files': {}, 'project_config_exists': False},
+     'settings': o['settings'], 'role_read_observation': role_read_ref,
+@@ -176,13 +194,13 @@
+     'capacity': {'total': 4, 'observed_active': active, 'available': roster['available_slots']},
+     'independence': 'Only identical common inputs, this reviewer assigned current candidate and its own prior review are supplied. Preserve an immutable current first assessment before any other current verdict. Historical exposure is retained; no new initial invention or erased exposure is asserted.'
+ })
+-role['catalog'] = keep('catalog-' + aid + '-round2-current.json', catalog)
++role['catalog'] = keep('catalog-' + aid + '-round3-current.json', catalog)
+ original = json.loads((BASE / ('contract-' + aid + '.json')).read_bytes())
+ work = str((TASKDIR / 'artifacts/orchestration/work' / aid).relative_to(ROOT))
+ assert a['fit']['writes'] == [work]
+ contract = copy.deepcopy(original)
+ contract.update(
+-    role=role, baseline=baseline_ref(sid), inputs=bl['inputs'], round=2,
++    role=role, baseline=baseline_ref(sid), inputs=bl['inputs'], round=3,
+     additional_context=[candidate, prior, review_ref, inheritance, *reader_context, *operational_context],
+     assigned_candidate_id=selected['candidate_id'],
+     objective=bl['objective'], criteria=bl['criteria'], protected=bl['protected'],
+@@ -191,7 +209,7 @@
+     admission='Required source/role/input reads only first. Save exact acknowledgement with full versus retained reading provenance and role digests; wait in this same native turn for committed reads, fresh start/interface checkpoints and new substantive release. Then preserve exact assigned current first assessment before other current verdicts. No native or substantive review work before release.',
+     scope='Same original mapped reviewer and fixed own Task work root. Preserve all prior review/first-assessment evidence. No solver edits, peer current proposal access, canonical Task/Plan/map/shared/role/knowledge/Git/external writes, nested agents or settings override.'
+ )
+-contract_ref = keep('contract-' + aid + '-round2.json', contract)
++contract_ref = keep('contract-' + aid + '-round3.json', contract)
+ context = [baseline_ref(sid), *bl['inputs'], candidate, prior, review_ref, inheritance,
+            *reader_context, *operational_context, contract_ref]
+ fit = copy.deepcopy(a['fit'])
+@@ -201,11 +219,11 @@
+     'typed and relation bindings receive genuine current assessment. Preserve current first-assessment isolation. '
+     + ('The mathematics role fits A formal/domain/dependency coverage.' if slot == 'RA'
+        else 'The combined role fits B inseparable physical/formal/interpretive source-fidelity coverage.'))
+-prepared = keep('corpus-' + slot + '-round2-handoff-prepared.json', {
++prepared = keep('corpus-' + slot + '-round3-handoff-prepared.json', {
+     'assignment_id': aid, 'role': role, 'fit': fit,
+     'runtime': {'tools': ['spawn_agent', 'list_agents', 'send_message', 'followup_task', 'interrupt_agent'],
+                 'depth': 3, 'available_slots': roster['available_slots'],
+-                'evidence': [inheritance, roster_ref, role_read_ref, *retained_refs]},
++                'evidence': [inheritance, roster_ref, role_read_ref, settings_ref, *retained_refs]},
+     'context': context,
+     'reason': 'Same original mapped reviewer, real complete current candidate set and stopped solvers. Exact material message must precede assignment.inputs; same-native followup and fresh required reads/checkpoints follow committed inputs.'
+ })

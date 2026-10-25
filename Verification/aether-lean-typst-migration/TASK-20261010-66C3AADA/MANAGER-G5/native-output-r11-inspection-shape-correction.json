@@ -1,0 +1,14 @@
+{
+  "original": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_native_output_r11_final-before-limit-shape.py",
+    "sha256": "7e85aa47b72a4b3dbef8fbb852cec88478340fb119c3758f2ade2d41b3782bdb"
+  },
+  "corrected": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_native_output_r11_final.py",
+    "sha256": "9e714ea58684ac32daa99cf058196af971560bdd156f7ca19d0cd112a7706d68"
+  },
+  "failure_chunk": "b2804f",
+  "recovery_read": "d52480",
+  "delta": "Only both observation limits shape assertions now check exact existing enforcement-description text; exact numeric profile limits and every current profile binding remain required. No worker or validator rerun.",
+  "diff": "--- \n+++ \n@@ -50,12 +50,12 @@\n for name,x in read('boundary-qualification.json')['checks'].items():\n     row=json.loads((ROOT/x['path']).read_bytes());assert (row['status'],row['exit_code'])==expected[name]\n     assert row['terminal_reaped'] and row['descendants_terminal'] and not row['descendant_inventory_unknown'] and not row['remaining_processes'] and not row['errors']\n-    assert row['profile']==r['profile'] and row['limits']==r['limits'] and hashlib.sha256(row['policy'].encode()).hexdigest()==row['policy_sha256'];collect(row['inputs'])\n+    assert row['profile']==r['profile'] and row['limits']=='Seatbelt file/network/exec and inherited fork rules; per-file RLIMIT_FSIZE; sampled aggregate RSS/process/output bounds, no aggregate kernel quota.' and hashlib.sha256(row['policy'].encode()).hexdigest()==row['policy_sha256'];collect(row['inputs'])\n     native.append(dict(operation=name,reference=x,status=row['status'],exit_code=row['exit_code'],terminal_reaped=True,descendants_terminal=True))\n for name,x in reader['phases'].items():\n     row=json.loads((ROOT/x['observation']['path']).read_bytes());ex=json.loads((ROOT/x['execution']['path']).read_bytes())\n     assert row['status']=='passed' and row['exit_code']==0 and row['terminal_reaped'] and row['descendants_terminal'] and not row['descendant_inventory_unknown'] and not row['remaining_processes'] and not row['errors']\n-    assert row['limits']==r['limits'] and ex['profile']==r['profile'] and ex['qualification'] is None;collect(ex)\n+    assert row['limits']=='Seatbelt file/network/exec and inherited fork rules; per-file RLIMIT_FSIZE; sampled aggregate RSS/process/output bounds, no aggregate kernel quota.' and ex['profile']==r['profile'] and ex['qualification'] is None;collect(ex)\n     native.append(dict(operation=name,reference=x['observation'],status=row['status'],exit_code=0,terminal_reaped=True,descendants_terminal=True))\n assert len(native)==12\n terminals={}\n"
+}

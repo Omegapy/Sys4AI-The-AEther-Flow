@@ -1,0 +1,47 @@
+--- publisher-checkpoint01.py
++++ publisher-checkpoint02.py
+@@ -123,7 +123,7 @@
+     need(grant['schema_version']==1 and grant['kind']=='exceptional_native_guard_recovery_authorization' and grant['operation_id']==OP,'grant_kind')
+     need(grant['project_root']==str(root) and grant['project_id']==m['project_id'] and grant['proposal_sha256']==PROPOSAL and grant['manifest_sha256']==mhash and grant['publisher_sha256']==m['publisher']['sha256'],'grant_binding')
+     need(grant['actor_id']==ACTOR and grant['actor_kind']=='manager' and grant['scope']==[*DESTINATIONS,INTENT,RECEIPT],'grant_scope')
+-    from ontology_authority import validate_native_observation,validate_manager_binding
++    from ontology_authority import validate_native_observation,validate_manager_binding,read_task
+     from ontology_core import load_project
+     validate_native_observation(grant)
+     actors={r['agent_name']:r['agent_status'] for r in grant['native_receipt']['result']['agents']}
+@@ -135,6 +135,10 @@
+     project=load_project(root,validate=False);need(project.project_id==m['project_id'],'project_identity')
+     validate_manager_binding(project,ACTOR,grant['task'],grant['scope'])
+     bound(root,m['plan'])
++    _,helper=read_task(root,m['task']['path'])
++    catalog=helper.scan_catalog(root/'Tasks');helper.require_valid_catalog(catalog)
++    errors,warnings=helper.inspect_transaction_intents(root/'Tasks',catalog['states'])
++    need(not errors and not warnings,'task_transaction_pending')
+ 
+ def backend(root,preview,old_selection):
+     from ontology_guard_setup import _backend
+@@ -142,7 +146,7 @@
+     return _backend(root,shapes,preview['payload'])
+ 
+ def fresh_check(root,path,m):
+-    command=[str(root/'.venv/bin/python'),'-B',str(root/m['validator']['path']),str(root),path]
++    command=[sys.executable,'-B',str(root/m['validator']['path']),str(root),path]
+     result=subprocess.run(command,stdin=subprocess.DEVNULL,capture_output=True,timeout=60,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+     need(result.returncode==0 and len(result.stdout)<=250000 and not result.stderr,'fresh_validation_failed')
+     observed=decode(result.stdout);need(observed.get('status')=='passed' and observed.get('manifest_sha256')==sha(read(root,path)),'fresh_validation_binding')
+@@ -183,7 +187,14 @@
+             if actual!=target:atomic_write(root,row['path'],contents[row['path']],row['expected_sha256'])
+             need(sha(read(root,row['path']))==target,'postimage_mismatch');checkpoint('after_'+str(index+1))
+         observed=fresh_check(root,path,m)
+-        receipt={'schema_version':1,'kind':'exceptional_native_recovery_receipt','operation_id':OP,'status':'complete','manifest_sha256':mhash,'accepted_grant_sha256':accepted['accepted_grant_sha256'],'files':[{'path':p,'sha256':sha(contents[p])} for p in DESTINATIONS],'verification':observed}
++        prepost(root,m,contents);authorize(root,m,mhash,grant)
++        need(all(sha(read(root,p))==sha(contents[p]) for p in DESTINATIONS),'fresh_postimage_changed')
++        setup_refs=[r for r in m['preconditions'] if r['path']=='control_records/project-setup.json']
++        need(len(setup_refs)==1,'setup_receipt_binding_missing');bound(root,setup_refs[0])
++        maintenance={'preserved_setup_receipt':setup_refs[0],'status':'engine_delta_not_reconciled_by_setup_owner',
++                     'engine_preimage_sha256':m['changes'][0]['expected_sha256'],'engine_postimage_sha256':sha(contents[ENGINE]),
++                     'disposition':'Preserve original setup ownership/history; route this exact maintenance receipt to its existing owner during planned integration and qualification. No new setup qualification claimed.'}
++        receipt={'schema_version':1,'kind':'exceptional_native_recovery_receipt','operation_id':OP,'status':'complete','manifest_sha256':mhash,'accepted_grant_sha256':accepted['accepted_grant_sha256'],'files':[{'path':p,'sha256':sha(contents[p])} for p in DESTINATIONS],'verification':observed,'setup_maintenance':maintenance}
+         checkpoint('before_receipt')
+         p=local(root,RECEIPT,absent=True)
+         if p.exists():

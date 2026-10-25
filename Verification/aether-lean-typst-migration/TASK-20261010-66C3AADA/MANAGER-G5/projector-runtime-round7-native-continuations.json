@@ -1,0 +1,75 @@
+{
+  "at": "2026-10-23T05:44:13.894269+00:00",
+  "task_revision": 1112,
+  "actual_receipt": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/projector_a",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/projector_b",
+          "agent_status": "running"
+        }
+      ]
+    }
+  },
+  "registered_native_metadata": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12cbb-5813-7590-b69f-2ac502e4a34f",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/projector_a\",\"agent_nickname\":\"Singer\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12cbb-7710-7623-ac76-71abd79ebe14",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/projector_b\",\"agent_nickname\":\"Leibniz\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "capacity": {
+    "total": 4,
+    "active": 4,
+    "available": 0
+  },
+  "actual_input_commits": {
+    "A": {
+      "revision": 1111,
+      "session": 51824,
+      "terminal": "bbe3c1",
+      "exit_code": 0
+    },
+    "B": {
+      "revision": 1112,
+      "session": 72875,
+      "terminal": "43873f",
+      "exit_code": 0
+    }
+  },
+  "continuations": "Both actual followup_task calls returned normally with empty tool output, then direct roster observed the same identities running. Required reading only; no recipient read acknowledgement or substantive work is inferred.",
+  "current_candidates_opened": false,
+  "settings_overrides": false
+}

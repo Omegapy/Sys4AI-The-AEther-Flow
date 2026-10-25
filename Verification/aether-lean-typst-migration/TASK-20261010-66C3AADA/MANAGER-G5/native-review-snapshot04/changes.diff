@@ -1,0 +1,432 @@
+--- prior/tools/physics/formal_check.py
++++ current/tools/physics/formal_check.py
+@@ -8,6 +8,7 @@
+ import hashlib
+ import json
+ import re
++import stat
+ from contextvars import ContextVar
+ from pathlib import Path
+ from source_records import (ROOT, RecordError, require, reference, load_json, sha,
+@@ -15,7 +16,7 @@
+ import records_v2 as records
+ 
+ SCHEMA_PATH='tools/physics/schema/formal-runtime-v1.json'
+-SCHEMA_SHA256='83f9d5839f83c45cd125cfab082740376510f3d1d0a3acafe48faef78cf7e9ec'
++SCHEMA_SHA256='8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e'
+ EXPORTER_PATH='aether-flow-ontology/lean/Tools/Export.lean'
+ ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
+ RAW_BYTES=128 << 20
+@@ -45,6 +46,82 @@
+     scope=retained_scope(value['owner']['binding'],value['owner']['admission'])
+     require(reference(ref).is_relative_to(scope),'formal_record_owner_namespace')
+     return assignment,scope
++
++
++def _view_sources(compilations,profile,reads=None):
++    """Canonical module-relative object set from authenticated compilations."""
++    from run_confined import native_profile
++    selected=native_profile(profile);runtime=load_json(reference(selected['selection'],reads))
++    reserved=[ROOT/runtime['lean']['root']/'lib/lean',*[ROOT/p for p in selected['lean_paths']]]
++    names=set();paths=set();entries=[];total=0
++    for compiled in compilations:
++        require(compiled['phase']=='compile' and compiled['profile']==profile,'formal_view_compilation_context')
++        module=compiled['request']['module']
++        require(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*',module),'formal_view_module')
++        require(module.casefold() not in names,'formal_view_module_collision');names.add(module.casefold())
++        top=module.split('.')[0]
++        require(not any((p/top).exists() or (p/(top+'.olean')).exists() for p in reserved),'formal_view_runtime_namespace_collision')
++        root=local_path(ROOT/compiled['request']['object_root']);stem='/'.join(module.split('.'))
++        for source in compiled['objects']:
++            path=reference(source,reads);relative=str(path.relative_to(root))
++            require(relative in [stem+s for s in ('.olean','.olean.private','.olean.server')],'formal_view_module_object_mismatch')
++            require(relative.casefold() not in paths,'formal_view_path_collision');paths.add(relative.casefold())
++            total+=path.stat().st_size
++            entries.append({'module':module,'relative':relative,'source':source})
++    require(0<len(entries)<=200 and total<=RAW_BYTES,'formal_view_bound')
++    return sorted(entries,key=lambda e:e['relative'])
++
++
++def _object_view(ref,compilation_refs,compilations,profile,owner,staging,reads=None):
++    """Pure mapping and byte validation; never creates or repairs a view."""
++    value=_leaf(ref,'object_view',reads);_exact(value,reads);_,scope=_owned(ref,value)
++    require(value['owner']==owner and value['compilations']==list(compilation_refs),'formal_view_owner_or_compilations')
++    require(len({records.identity(r) for r in compilation_refs})==len(compilation_refs),'formal_view_compilation_collision')
++    root=local_path(ROOT/value['root']);staging=local_path(staging)
++    require(root==reference(ref).parent/'objects' and root.is_relative_to(scope) and root!=scope
++            and root.is_dir(),'formal_view_root')
++    require(not root.is_relative_to(staging) and not staging.is_relative_to(root),'formal_view_write_overlap')
++    expected=[]
++    for entry in _view_sources(compilations,profile,reads):
++        source=reference(entry['source'],reads)
++        require(not source.is_relative_to(root) and not source.is_relative_to(staging),'formal_view_source_overlap')
++        copy={'path':str((root/entry['relative']).relative_to(ROOT)),'sha256':entry['source']['sha256']}
++        expected.append({'module':entry['module'],'source':entry['source'],'copy':copy})
++    require(value['entries']==expected,'formal_view_mapping_changed')
++    copies=[reference(e['copy'],reads) for e in expected]
++    directories={root,*[p for file in copies for p in file.parents if p.is_relative_to(root)]}
++    actual_files=set();actual_directories={root}
++    for path in [root,*root.rglob('*')]:
++        path=local_path(path)
++        require(not stat.S_IMODE(path.stat().st_mode)&0o222,'formal_view_not_readonly')
++        if path.is_dir():actual_directories.add(path)
++        else:
++            require(path in copies,'formal_view_extra_file');actual_files.add(path)
++    require(actual_files==set(copies) and actual_directories==directories,'formal_view_incomplete_or_extra_directory')
++    return value,[e['copy'] for e in expected]
++
++
++def _make_object_view(folder,owner,compilation_refs,compilations,profile,staging):
++    """Explicit producer: independent byte copies outside native writable staging."""
++    require(len({records.identity(r) for r in compilation_refs})==len(compilation_refs),'formal_view_compilation_collision')
++    entries=_view_sources(compilations,profile);root=local_path(folder/'objects')
++    require(not root.is_relative_to(staging) and not staging.is_relative_to(root),'formal_view_write_overlap')
++    root.mkdir();mapped=[]
++    for entry in entries:
++        source=reference(entry['source']);destination=local_path(root/entry['relative'])
++        destination.parent.mkdir(parents=True,exist_ok=True)
++        data=source.read_bytes();require(hashlib.sha256(data).hexdigest()==entry['source']['sha256'],'formal_view_source_changed')
++        with destination.open('xb') as stream:stream.write(data)
++        destination.chmod(0o444)
++        mapped.append({'module':entry['module'],'source':entry['source'],
++                       'copy':{'path':str(destination.relative_to(ROOT)),'sha256':entry['source']['sha256']}})
++    for directory in sorted([root,*[p for p in root.rglob('*') if p.is_dir()]],key=lambda p:len(p.parts),reverse=True):
++        directory.chmod(0o555)
++    value={'schema_version':1,'kind':'formal_object_view','owner':owner,'root':str(root.relative_to(ROOT)),
++           'compilations':list(compilation_refs),'entries':mapped}
++    _shape(value,'object_view');ref=_write_once(folder/'object-view.json',value)
++    _,copies=_object_view(ref,compilation_refs,compilations,profile,owner,staging)
++    return ref,copies,[root]
+ 
+ 
+ def _trusted_references(seeds,reads=None):
+@@ -153,13 +230,34 @@
+     objects=[reference(r,reads) for r in value['objects']]
+     expected=root.joinpath(*module.split('.')).with_suffix('.olean')
+     require(expected in objects and all(p.is_relative_to(root) and '.olean' in p.name for p in objects),'formal_object_association')
++    compiled=None
++    if value['phase']!='compile':
++        require(value['compile'] is not None,'formal_compilation_association_missing')
++        prior=_leaf(value['compile'],'execution',reads)
++        require(prior['phase']=='compile' and prior['compile'] is None,'formal_compilation_association_cycle')
++        compiled,_,_=_execution(value['compile'],reads,qualified=qualified)
++        require(compiled['sources']==value['sources'] and compiled['objects']==value['objects']
++                and compiled['request']['module']==module and compiled['imports']==value['imports']
++                and compiled['profile']==value['profile'] and compiled['qualification']==value['qualification']
++                and compiled['request']['source_root']==request['source_root']
++                and compiled['request']['object_root']==request['object_root'],'formal_compiled_source_association')
++    if value.get('object_view') is not None:
++        view_refs=value['imports'] if compiled is None else [value['compile'],*value['imports']]
++        view_compilations=imported if compiled is None else [compiled,*imported]
++        view,resolved_objects=_object_view(value['object_view'],view_refs,view_compilations,
++                                          value['profile'],value['owner'],ROOT/row['staging'],reads)
++        resolved_roots=[view['root']]
++    else:
++        # Retained pre-view execution leaves preserve their exact original route.
++        resolved_objects=imported_objects if compiled is None else value['objects']+imported_objects
++        resolved_roots=imported_roots if compiled is None else [request['object_root'],*imported_roots]
+     if value['phase']=='compile':
+         require('qualification_only' not in request,'formal_compile_probe_mode')
+         require(len(value['sources'])>=1 and value['output'] is None and request['selected']==[]
+                 and request['query'] is None and value['compile'] is None,'formal_compile_shape')
+         require(all(r in row['inputs'] for r in value['sources']),'formal_run_source_inputs')
+         require(row['module_paths']==request['search_roots'],'formal_compile_module_paths')
+-        require(request['search_roots']==imported_roots and row['inputs']==value['sources']+imported_objects,'formal_compile_declared_closure')
++        require(request['search_roots']==resolved_roots and row['inputs']==value['sources']+resolved_objects,'formal_compile_declared_closure')
+         require(value['code']==load_json(reference(value['toolchain']))['lean']['binary'],'formal_compiler_identity')
+         source=reference(value['sources'][0],reads); source_root=local_path(ROOT/request['source_root'])
+         require(source==source_root.joinpath(*module.split('.')).with_suffix('.lean'),'formal_module_source_association')
+@@ -176,33 +274,19 @@
+                                   ':'.join(str(ROOT/p) for p in request['search_roots']),str(reference(request['query'],reads))], 'formal_export_command')
+         require(request['query'] in row['inputs'],'formal_query_not_declared')
+         from run_confined import native_profile
+-        expected_roots=[request['object_root'],*imported_roots,*native_profile(value['profile'])['lean_paths']]
+-        require(request['search_roots']==expected_roots and row['inputs']==[value['code'],*value['objects'],*imported_objects,request['query']],'formal_export_declared_closure')
+-        require(value['code'] in row['inputs'] and all(r in row['inputs'] for r in value['objects']),'formal_export_object_inputs')
+-        require(request['object_root'] in request['search_roots'],'formal_export_search_root')
++        expected_roots=[*resolved_roots,*native_profile(value['profile'])['lean_paths']]
++        require(request['search_roots']==expected_roots and row['inputs']==[value['code'],*resolved_objects,request['query']],'formal_export_declared_closure')
+         # Candidate object roots are introduced by trusted main after frontend startup.
+-        require(str(root) not in row['environment']['LEAN_PATH'].split(':'),'formal_export_startup_shadow')
++        require(all(str(ROOT/p) not in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_export_startup_shadow')
+         require(row['module_paths']==[],'formal_export_startup_paths')
+     else:
+         require('qualification_only' not in request,'formal_replay_probe_mode')
+         runtime=load_json(reference(value['toolchain']))
+         require(value['code']==runtime['lean']['rechecker'] and row['tool']=='leanchecker'
+                 and row['argv'][1:]==['--fresh',module] and value['output'] is None,'formal_replay_command')
+-        require(all(r in row['inputs'] for r in value['objects']),'formal_replay_object_inputs')
+-        require(str(root) in row['environment']['LEAN_PATH'].split(':'),'formal_replay_search_root')
++        require(all(str(ROOT/p) in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_replay_search_root')
+         require(row['module_paths']==request['search_roots'],'formal_replay_module_paths')
+-        require(request['search_roots']==[request['object_root'],*imported_roots] and row['inputs']==value['objects']+imported_objects,'formal_replay_declared_closure')
+-    if value['phase']!='compile':
+-        require(value['compile'] is not None,'formal_compilation_association_missing')
+-        # A compile leaf has no predecessor, bounding this association to one edge.
+-        compiled=_leaf(value['compile'],'execution',reads)
+-        require(compiled['phase']=='compile' and compiled['compile'] is None,'formal_compilation_association_cycle')
+-        compiled,_,_=_execution(value['compile'],reads,qualified=qualified)
+-        require(compiled['sources']==value['sources'] and compiled['objects']==value['objects']
+-                and compiled['request']['module']==module and compiled['imports']==value['imports']
+-                and compiled['profile']==value['profile'] and compiled['qualification']==value['qualification']
+-                and compiled['request']['source_root']==request['source_root']
+-                and compiled['request']['object_root']==request['object_root'],'formal_compiled_source_association')
++        require(request['search_roots']==resolved_roots and row['inputs']==resolved_objects,'formal_replay_declared_closure')
+     return value,row,assignment
+ 
+ 
+@@ -540,12 +624,12 @@
+     return folder,owner
+ 
+ 
+-def _finish_execution(folder,owner,profile,qualification,phase,code,request,sources,objects,observation,output,compiled=None,imports=()):
++def _finish_execution(folder,owner,profile,qualification,phase,code,request,sources,objects,observation,output,compiled=None,imports=(),object_view=None):
+     from run_confined import NATIVE_SELECTION
+     observed=_write_once(folder/'run.json',observation)
+     value={'schema_version':1,'kind':'formal_execution','phase':phase,'owner':owner,'profile':profile,
+            'qualification':qualification,'toolchain':NATIVE_SELECTION,'code':code,'request':request,
+-           'sources':sources,'objects':objects,'observation':observed,'output':output,'compile':compiled,'imports':list(imports)}
++           'sources':sources,'objects':objects,'observation':observed,'output':output,'compile':compiled,'imports':list(imports),'object_view':object_view}
+     _shape(value,'execution')
+     ref=_write_once(folder/'execution.json',value)
+     # A failed attempt is retained, never relabeled or silently replaced.
+@@ -564,9 +648,10 @@
+     folder,owner=_producer(binding,tag);stage=folder/'stage';stage.mkdir()
+     source_path=reference(source);source_root=local_path(ROOT/source_root)
+     require(source_path==source_root.joinpath(*module.split('.')).with_suffix('.lean'),'formal_source_module')
+-    dependencies=[];roots=[]
++    dependencies=[];roots=[];view=None;compiled_imports=[]
+     for ref in imports:
+-        prior,_,_=_execution(ref,qualified=qualification is not None);dependencies.extend(prior['objects']);roots.append(ROOT/prior['request']['object_root'])
++        prior,_,_=_execution(ref,qualified=qualification is not None);compiled_imports.append(prior)
++    if imports:view,dependencies,roots=_make_object_view(folder,owner,imports,compiled_imports,profile,stage)
+     objects_target=stage.joinpath(*module.split('.')).with_suffix('.olean');objects_target.parent.mkdir(parents=True,exist_ok=True)
+     runner=session or NativeSession(profile,binding=binding,qualification=qualification)
+     require(runner.binding==binding and runner.profile_ref==profile and runner.qualification==qualification,'formal_session_binding')
+@@ -586,7 +671,7 @@
+     from run_confined import NATIVE_SELECTION
+     compiler=load_json(reference(NATIVE_SELECTION))['lean']['binary']
+     return _finish_execution(folder,owner,profile,qualification,'compile',compiler,
+-                             request,[source],objects,observation,None,imports=imports)
++                             request,[source],objects,observation,None,imports=imports,object_view=view)
+ 
+ 
+ def export_module(*,binding,profile,qualification,compiled,selected,tag,imports=(),session=None,qualification_only=False):
+@@ -600,9 +685,12 @@
+     base,_,_=_execution(compiled,qualified=qualification is not None)
+     require(base['phase']=='compile' and selected and len(selected)<=RAW_DECLARATIONS,'formal_export_request')
+     folder,owner=_producer(binding,tag);stage=folder/'stage';stage.mkdir()
+-    exporter=native_ref(ROOT/EXPORTER_PATH);inputs=[exporter,*base['objects']];roots=[base['request']['object_root']]
++    exporter=native_ref(ROOT/EXPORTER_PATH);compiled_imports=[]
+     for ref in imports:
+-        dep,_,_=_execution(ref,qualified=qualification is not None);inputs.extend(dep['objects']);roots.append(dep['request']['object_root'])
++        dep,_,_=_execution(ref,qualified=qualification is not None);compiled_imports.append(dep)
++    require(list(imports)==base['imports'],'formal_export_imports_binding')
++    view,copies,paths=_make_object_view(folder,owner,[compiled,*imports],[base,*compiled_imports],profile,stage)
++    inputs=[exporter,*copies];roots=[str(p.relative_to(ROOT)) for p in paths]
+     roots += native_profile(profile)['lean_paths']
+     require(len(set(roots))==len(roots),'formal_search_root_alias')
+     output=stage/'declarations.jsonl'
+@@ -620,23 +708,25 @@
+     request=dict(base['request'],selected=list(selected),search_roots=roots,query=query)
+     if qualification_only:request['qualification_only']=True
+     return _finish_execution(folder,owner,profile,qualification,'export',exporter,request,
+-                             base['sources'],base['objects'],observation,out_ref,compiled,imports)
++                             base['sources'],base['objects'],observation,out_ref,compiled,imports,view)
+ 
+ 
+ def replay_module(*,binding,profile,qualification,compiled,tag,imports=(),session=None):
+     from run_confined import NativeSession,native_ref,NATIVE_SELECTION
+     base,_,_=_execution(compiled,qualified=qualification is not None)
+     folder,owner=_producer(binding,tag);stage=folder/'stage';stage.mkdir()
+-    inputs=list(base['objects']);roots=[ROOT/base['request']['object_root']]
++    compiled_imports=[]
+     for ref in imports:
+-        dep,_,_=_execution(ref,qualified=qualification is not None);inputs.extend(dep['objects']);roots.append(ROOT/dep['request']['object_root'])
++        dep,_,_=_execution(ref,qualified=qualification is not None);compiled_imports.append(dep)
++    require(list(imports)==base['imports'],'formal_replay_imports_binding')
++    view,inputs,roots=_make_object_view(folder,owner,[compiled,*imports],[base,*compiled_imports],profile,stage)
+     runner=session or NativeSession(profile,binding=binding,qualification=qualification)
+     require(runner.binding==binding and runner.profile_ref==profile and runner.qualification==qualification,'formal_session_binding')
+     observation=runner.run('leanchecker',['--fresh',base['request']['module']],inputs=inputs,staging=stage,module_paths=roots)
+     runtime=load_json(reference(NATIVE_SELECTION))
+     request=dict(base['request'],search_roots=[str(p.relative_to(ROOT)) for p in roots])
+     return _finish_execution(folder,owner,profile,qualification,'replay',runtime['lean']['rechecker'],request,
+-                             base['sources'],base['objects'],observation,None,compiled,imports)
++                             base['sources'],base['objects'],observation,None,compiled,imports,view)
+ 
+ 
+ def publish_check(*,binding,payload,tag):
+--- prior/tools/physics/schema/formal-runtime-v1.json
++++ current/tools/physics/schema/formal-runtime-v1.json
+@@ -217,6 +217,16 @@
+         "kind": {
+           "const": "formal_execution",
+           "type": "string"
++        },
++        "object_view": {
++          "anyOf": [
++            {
++              "$ref": "#/$defs/reference"
++            },
++            {
++              "type": "null"
++            }
++          ]
+         },
+         "objects": {
+           "items": {
+@@ -598,6 +608,70 @@
+       ],
+       "type": "object"
+     },
++    "object_view": {
++      "additionalProperties": false,
++      "properties": {
++        "compilations": {
++          "items": {
++            "$ref": "#/$defs/reference"
++          },
++          "minItems": 1,
++          "type": "array"
++        },
++        "entries": {
++          "items": {
++            "$ref": "#/$defs/object_view_entry"
++          },
++          "minItems": 1,
++          "type": "array"
++        },
++        "kind": {
++          "const": "formal_object_view",
++          "type": "string"
++        },
++        "owner": {
++          "$ref": "#/$defs/owner"
++        },
++        "root": {
++          "minLength": 1,
++          "type": "string"
++        },
++        "schema_version": {
++          "const": 1,
++          "type": "integer"
++        }
++      },
++      "required": [
++        "schema_version",
++        "kind",
++        "owner",
++        "root",
++        "compilations",
++        "entries"
++      ],
++      "type": "object"
++    },
++    "object_view_entry": {
++      "additionalProperties": false,
++      "properties": {
++        "copy": {
++          "$ref": "#/$defs/reference"
++        },
++        "module": {
++          "minLength": 1,
++          "type": "string"
++        },
++        "source": {
++          "$ref": "#/$defs/reference"
++        }
++      },
++      "required": [
++        "module",
++        "source",
++        "copy"
++      ],
++      "type": "object"
++    },
+     "owner": {
+       "additionalProperties": false,
+       "properties": {
+--- prior/tests/physics/test_native_formal_adapter.py
++++ current/tests/physics/test_native_formal_adapter.py
+@@ -6,10 +6,12 @@
+ import sys
+ import tempfile
+ import unittest
++from unittest.mock import patch
++from contextlib import contextmanager
+ 
+ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools/physics'))
+ from run_confined import native_owned_snapshot,native_observation_context,native_ref
+-from source_records import ROOT,RecordError
++from source_records import ROOT,RecordError,load_json,reference
+ import formal_check
+ 
+ WORK=ROOT/'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE'
+@@ -57,4 +59,66 @@
+             with self.assertRaisesRegex(RecordError,'formal_trusted_write_overlap'):
+                 formal_check._exclude_trusted_writes({'fit':{'writes':[str(source.relative_to(ROOT))]}},[native_ref(environment)])
+ 
++
++class UnifiedObjectView(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        evidence=load_json(WORK/'round2-operational-result.json')
++        cls.profile=evidence['profile'];cls.refs=evidence['compilations'][:2]
++        cls.compilations=[formal_check._execution(r,qualified=False)[0] for r in cls.refs]
++        cls.owner=cls.compilations[0]['owner']
++
++    @contextmanager
++    def view(self):
++        with tempfile.TemporaryDirectory(prefix='r2-object-view-',dir=WORK) as temporary:
++            folder=Path(temporary);stage=folder/'stage';stage.mkdir()
++            ref,copies,_=formal_check._make_object_view(folder,self.owner,self.refs,self.compilations,self.profile,stage)
++            try:yield folder,stage,ref,copies
++            finally:
++                for path in [folder,*folder.rglob('*')]:
++                    if path.is_dir() and not path.is_symlink():path.chmod(0o755)
++
++    def check(self,ref,stage):
++        return formal_check._object_view(ref,self.refs,self.compilations,self.profile,self.owner,stage)
++
++    def test_current_view_read_is_pure_and_preserves_exact_bytes(self):
++        with self.view() as (_,stage,ref,copies),patch('run_confined.NativeSession.run',side_effect=AssertionError('native execution from read')):
++            value,actual=self.check(ref,stage)
++            self.assertEqual(actual,copies)
++            for row in value['entries']:
++                self.assertEqual(reference(row['source']).read_bytes(),reference(row['copy']).read_bytes())
++
++    def test_mapping_module_tamper_rejected(self):
++        with self.view() as (folder,stage,ref,_):
++            value=load_json(reference(ref));value['entries'][0]['module']='ViewProbe.Wrong'
++            bad=formal_check._write_once(folder/'tampered.json',value)
++            with self.assertRaisesRegex(RecordError,'formal_view_mapping_changed'):self.check(bad,stage)
++
++    def test_changed_copy_rejected_without_changing_source(self):
++        with self.view() as (_,stage,ref,copies):
++            source=reference(load_json(reference(ref))['entries'][0]['source']);before=source.read_bytes()
++            path=reference(copies[0]);path.chmod(0o644);path.write_bytes(b'altered copy');path.chmod(0o444)
++            with self.assertRaisesRegex(RecordError,'changed_reference'):self.check(ref,stage)
++            self.assertEqual(source.read_bytes(),before)
++
++    def test_symlink_substitution_rejected(self):
++        with self.view() as (_,stage,ref,copies):
++            path=reference(copies[0]);path.parent.chmod(0o755);path.unlink()
++            path.symlink_to(reference(load_json(reference(ref))['entries'][0]['source']))
++            with self.assertRaisesRegex(RecordError,'symlink'):self.check(ref,stage)
++
++    def test_candidate_staging_overlap_rejected(self):
++        with self.view() as (_,_,ref,_):
++            root=ROOT/load_json(reference(ref))['root']
++            with self.assertRaisesRegex(RecordError,'formal_view_write_overlap'):self.check(ref,root)
++
++    def test_actual_duplicate_module_and_wrong_filename_rejected(self):
++        duplicate=load_json(WORK/'round2-duplicate-module-ref.json')
++        second=formal_check._execution(duplicate,qualified=False)[0]
++        with self.assertRaisesRegex(RecordError,'formal_view_module_collision'):
++            formal_check._view_sources([self.compilations[0],second],self.profile)
++        wrong=copy.deepcopy(self.compilations[0]);wrong['request']['module']='ViewProbe.Wrong'
++        with self.assertRaisesRegex(RecordError,'formal_view_module_object_mismatch'):
++            formal_check._view_sources([wrong],self.profile)
++
+ if __name__=='__main__':unittest.main()

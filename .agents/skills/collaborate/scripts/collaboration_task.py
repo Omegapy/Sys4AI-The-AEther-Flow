@@ -11,7 +11,7 @@ from collaboration_store import CollaborationError, digest, exact, identifier, p
 _TASK_MODULES = {}
 _TASK_LOCK = Lock()
 # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '3a8e780ceab49fd4ef322c06ba04104e7992e418f06120dc4fc6eab831200b62', '.agents/skills/agent-task/scripts/orchestration_state.py': '6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '2919cdce07167ce98018d1a03de48dad293a7c409cf21f3f470ac99cf95cc246', '.agents/skills/agent-task/scripts/orchestration_state.py': '4558413785f2135e4103a18dc7d140059af53a27928cabf71beeba13a3d7fcc9', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': 'ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
 OWNER_PROFILE = OWNER_PROFILES['current']['files']
 
 
@@ -84,16 +84,27 @@ def owner_interface(owner):
     return orch
 
 
+def task_read_limit(owner, folder):
+    """Only the exact selected provider can grant a larger canonical read."""
+    try:
+        policy = owner.capacity_policy(folder) if owner._collaboration_profile == 'current' else None
+        return policy['state_max_bytes'] if policy is not None else owner.MAX_JSON_BYTES
+    except owner.TaskError as exc:
+        raise CollaborationError('COLLAB_TASK') from exc
+
+
 class Context:
     def __init__(self, root, task_path, assignment, actor, execution, generation, policy):
         self.root = Path(root).absolute(); parts(task_path)
         require(task_path.endswith('/task.json') and task_path.startswith('Tasks/'), 'COLLAB_TASK')
         self.task_path = task_path; self.folder = self.root / Path(task_path).parent
-        raw = read_bytes(self.root, task_path, 2000000)
+        self.owner = task_module(self.root); self.orch = owner_interface(self.owner)
+        raw = read_bytes(self.root, task_path, task_read_limit(self.owner, self.folder))
         self.task_sha256 = digest(raw)
         try:
             self.task = json.loads(raw)
-            self.owner = task_module(self.root); self.orch = owner_interface(self.owner)
+            if self.owner._collaboration_profile == 'current':
+                self.owner.state_capacity(self.task, self.folder)
             require(not self.owner.validate_state_shape(self.task, self.folder, raw.decode('utf-8')), 'COLLAB_TASK')
             require(self.task['schema_version'] == 2, 'COLLAB_LEGACY')
             self.o = self.task['orchestration']
@@ -112,6 +123,8 @@ class Context:
             data = reference(self.root, policy)
             self.policy = json.loads(data)
             self._policy()
+        except self.owner.TaskError as exc:
+            raise CollaborationError('COLLAB_TASK') from exc
         except (KeyError, TypeError, ValueError, OSError) as exc:
             if isinstance(exc, CollaborationError):
                 raise
@@ -136,7 +149,7 @@ class Context:
 
     def current(self):
         require(task_module(self.root) is self.owner, 'COLLAB_OWNER_UNSUPPORTED')
-        require(digest(read_bytes(self.root, self.task_path, 2000000)) == self.task_sha256, 'COLLAB_STALE')
+        require(digest(read_bytes(self.root, self.task_path, task_read_limit(self.owner, self.folder))) == self.task_sha256, 'COLLAB_STALE')
         reference(self.root, self.policy_ref)
         self.validate_actor()
 

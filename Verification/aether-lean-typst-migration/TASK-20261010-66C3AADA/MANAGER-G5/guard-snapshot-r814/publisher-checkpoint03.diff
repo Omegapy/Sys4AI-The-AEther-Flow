@@ -1,0 +1,48 @@
+--- checkpoint02
++++ checkpoint03
+@@ -79,11 +79,25 @@
+ def own_imports(root):
+     sys.path.insert(0,str(root/'.agents/skills/ontology/scripts'))
+ 
++def standards_selection(root,context):
++    import ontology_standards as standards
++    need(Path(standards.__file__).absolute().parent==root/'.agents/skills/ontology/scripts','standards_module_owner')
++    profile={'path':'.agents/skills/ontology/profiles/standards-v1.json','sha256':context['standards_profile_sha256']}
++    need(set(context['contracts'])=={'rules/finite-profile-v1.json','shapes/ontology-v1.ttl'},'standards_contract_set')
++    contracts={}
++    for name,value in context['contracts'].items():
++        selected=standards.contract_asset(name).absolute()
++        need(selected.is_relative_to(root),'standards_contract_escape')
++        reference={'path':selected.relative_to(root).as_posix(),'sha256':value}
++        bound(root,reference);contracts[name]=reference
++    bound(root,profile)
++    return {'profile':profile,'contracts':contracts}
++
+ def manifest(root,path):
+     need(root==ROOT and root.resolve()==ROOT,'wrong_project_root');own_imports(root)
+     need(path==STAGE_REL+'/installation-manifest.json','manifest_path')
+     raw=read(root,path);m=decode(raw)
+-    exact(m,'schema_version kind operation_id project_root project_id core task plan checkpoint preconditions closure changes verification publisher validator request')
++    exact(m,'schema_version kind operation_id project_root project_id core task plan checkpoint preconditions closure changes verification publisher validator request standards_selection')
+     need(m['schema_version']==1 and m['kind']=='stopped_manager_guard_recovery' and m['operation_id']==OP and m['project_root']==str(root),'manifest_identity')
+     need(m['core']=={'path':STAGE_REL+'/manifest.json','sha256':CORE_SHA},'core_manifest_binding')
+     core=decode(bound(root,m['core']))
+@@ -131,6 +145,9 @@
+     adapters=decode(bound(root,old_selection['adapters']))
+     for family in adapters['families'].values():
+         for adapter in family:require_ref({k:adapter[k] for k in ('path','sha256')})
++    selected=standards_selection(root,context);need(m['standards_selection']==selected,'standards_selection_changed')
++    for reference in [selected['profile'],*selected['contracts'].values()]:require_ref(reference)
++    for name,value in context.get('advanced_inputs',{}).items():require_ref({'path':name,'sha256':value})
+     actual={r['path']:r['sha256'] for r in m['preconditions']}
+     need(all(actual.get(name)==value for name,value in required.items()),'required_dependency_missing')
+     return m,sha(raw),contents,preview,old_selection
+@@ -145,6 +162,8 @@
+         if reference['path'] in seen:
+             need(seen[reference['path']]==reference['sha256'],'reference_ambiguity');continue
+         value=bound(root,reference);total+=len(value);need(total<=MAXIMUM,'staged_closure_bound');seen[reference['path']]=reference['sha256']
++    core=decode(bound(root,m['core']));preview=decode(bound(root,core['preview']))
++    need(standards_selection(root,preview['backend_context'])==m['standards_selection'],'standards_selection_changed')
+     pre={r['path']:r['expected_sha256'] for r in m['changes']}
+     need(set(pre)-{BOOT}<=set(r['path'] for r in m['preconditions']),'preimage_missing')
+     for row in m['changes']:

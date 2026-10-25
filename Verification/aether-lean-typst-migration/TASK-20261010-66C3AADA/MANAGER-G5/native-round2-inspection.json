@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "result": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/result-round2.json",
+    "sha256": "bd177d037bd536436eadda9d82152afc812b7e9f203379088bb0b50dffb9d838"
+  },
+  "direct_references_checked": 52,
+  "unchanged_preservation_references_checked": 115,
+  "exact_live_changes": [
+    {
+      "path": "tools/physics/formal_check.py",
+      "sha256": "6254029758f625b95c223c78bc4f35eb6807524ca87a733e10a30ebe2def47f8"
+    },
+    {
+      "path": "tools/physics/schema/formal-runtime-v1.json",
+      "sha256": "8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e"
+    },
+    {
+      "path": "tests/physics/test_native_formal_adapter.py",
+      "sha256": "1dad142aa47f17c9c0c9d6fd3ee99432ac34060dde0f30e5f4b88e861ce53a77"
+    }
+  ],
+  "preserved_preimages": [
+    {
+      "current_reference": {
+        "path": "tools/physics/formal_check.py",
+        "sha256": "6254029758f625b95c223c78bc4f35eb6807524ca87a733e10a30ebe2def47f8"
+      },
+      "old_live_reference": {
+        "path": "tools/physics/formal_check.py",
+        "sha256": "04b08973fc23143495757fe603a1d19388d1510ca00f76df5948e1ed34a337b9"
+      },
+      "preserved_preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round2-preimages/formal_check.py",
+        "sha256": "04b08973fc23143495757fe603a1d19388d1510ca00f76df5948e1ed34a337b9"
+      }
+    },
+    {
+      "current_reference": {
+        "path": "tools/physics/schema/formal-runtime-v1.json",
+        "sha256": "8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e"
+      },
+      "old_live_reference": {
+        "path": "tools/physics/schema/formal-runtime-v1.json",
+        "sha256": "83f9d5839f83c45cd125cfab082740376510f3d1d0a3acafe48faef78cf7e9ec"
+      },
+      "preserved_preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round2-preimages/formal-runtime-v1.json",
+        "sha256": "83f9d5839f83c45cd125cfab082740376510f3d1d0a3acafe48faef78cf7e9ec"
+      }
+    },
+    {
+      "current_reference": {
+        "path": "tests/physics/test_native_formal_adapter.py",
+        "sha256": "1dad142aa47f17c9c0c9d6fd3ee99432ac34060dde0f30e5f4b88e861ce53a77"
+      },
+      "old_live_reference": {
+        "path": "tests/physics/test_native_formal_adapter.py",
+        "sha256": "cb41669b860699e892455e8060526f6af2ceb9857584bb71207283135d211695"
+      },
+      "preserved_preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round2-preimages/test_native_formal_adapter.py",
+        "sha256": "cb41669b860699e892455e8060526f6af2ceb9857584bb71207283135d211695"
+      }
+    }
+  ],
+  "changed_existing_functions": [
+    "_execution_body",
+    "_finish_execution",
+    "compile_module",
+    "export_module",
+    "replay_module"
+  ],
+  "new_functions": [
+    "_make_object_view",
+    "_object_view",
+    "_view_sources"
+  ],
+  "unchanged_existing_functions": [
+    "_compare_environment",
+    "_declaration",
+    "_environment",
+    "_exact",
+    "_exclude_trusted_writes",
+    "_execution",
+    "_import_qualification",
+    "_leaf",
+    "_native_observation",
+    "_owned",
+    "_producer",
+    "_raw_export",
+    "_shape",
+    "_statement",
+    "_tree",
+    "_trusted_references",
+    "_write_once",
+    "publish_check",
+    "validate_record",
+    "validate_statement"
+  ],
+  "schema_change": "Only additive optional execution.object_view and two closed object-view definitions; all previous definitions exactly retained.",
+  "source_review": "Complete changed mapping, producer, stored execution, schema and focused test diff directly read. Exact original compilation/module/source-to-copy set, readonly regular single-link complete tree, aliases/collisions/runtime namespace and stage overlap checks; deterministic native input/root binding preserved. No new source defect found.",
+  "pure_reader_inspection": [
+    {
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-left/execution.json",
+        "sha256": "e20d8f728ae6003cef9a106eb5c4b0476d00b7df7b215032b2472a7d5be31f85"
+      },
+      "phase": "compile",
+      "object_view": null,
+      "status": "passed",
+      "terminal_reaped": true,
+      "descendants_terminal": true
+    },
+    {
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-right/execution.json",
+        "sha256": "d835cd5575f3c5a77f2edbe6cd5b01f030a1473650ad675d919657f7793aabe1"
+      },
+      "phase": "compile",
+      "object_view": null,
+      "status": "passed",
+      "terminal_reaped": true,
+      "descendants_terminal": true
+    },
+    {
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-join/execution.json",
+        "sha256": "bb2f79168eaa0487c768705fa025eb92878276855298b8d47e19425063c21a6a"
+      },
+      "phase": "compile",
+      "object_view": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-join/object-view.json",
+        "sha256": "025d86a68372b62d19b0ab6bc7c87f05fda40abbee62fcd9927fbf4c3dc436e1"
+      },
+      "status": "passed",
+      "terminal_reaped": true,
+      "descendants_terminal": true
+    },
+    {
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-export/execution.json",
+        "sha256": "124136ff3a081660e99106214f054a286db6364b4a8a8017d8ffdef848f565f8"
+      },
+      "phase": "export",
+      "object_view": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-export/object-view.json",
+        "sha256": "50c9b0737b305349577713f53d1d26a49ba763846bdd760f80e212fb91b53207"
+      },
+      "status": "passed",
+      "terminal_reaped": true,
+      "descendants_terminal": true
+    },
+    {
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-replay/execution.json",
+        "sha256": "c51f2c69357fe3c67d32fa42e90bf0056808a5faa6c41d20b1c975215e24b810"
+      },
+      "phase": "replay",
+      "object_view": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/native-r2-replay/object-view.json",
+        "sha256": "00a558320e126984dff6725d86f1443b3b9abcd943ed23cb179f184fa78f8022"
+      },
+      "status": "passed",
+      "terminal_reaped": true,
+      "descendants_terminal": true
+    }
+  ],
+  "exported_expected_names": [
+    "ViewProbe.Left.value",
+    "ViewProbe.Right.value",
+    "ViewProbe.Join.target"
+  ],
+  "native_commands_launched": false,
+  "write_denial": "Actual retained native attempt returned operation not permitted; current pure execution context and terminal state reopened.",
+  "focused_test_result": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round2-focused-test-result.json",
+    "sha256": "fbd64f18a1bf5e39b759da333f11067b032e627fa31c87dc4e99164edcfa6dba"
+  },
+  "applicability": "Runner/profile/exporter/runtime and boundary/import qualification bytes unchanged; reopened with current pure readers. Prior adapter-pinned environments remain historical. Real independent target retry, model/proof review, Gate A and measured final limits remain subsequent work.",
+  "review_snapshot": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot04/changes.diff",
+    "sha256": "1394f1deb831c6510faf55a28e3934f4ffdc57ca2cc5e9a0017c81b8f6f13b97"
+  }
+}

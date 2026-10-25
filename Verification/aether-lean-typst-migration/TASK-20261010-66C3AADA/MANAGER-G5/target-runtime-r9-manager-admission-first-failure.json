@@ -1,0 +1,21 @@
+{
+  "actual_tool_chunk": "410874",
+  "exit_code": 1,
+  "exception": "source_records.RecordError: scope_write_grant",
+  "failed_call": "source_records.admitted_scope(MANAGER-G5 binding)",
+  "source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/adopt_target_runtime_r9-first-worker-scope-attempt.py",
+    "sha256": "e0054de228308d59321168661d258fa0f876d1acbfb28324c04333c27e39e438"
+  },
+  "task_revision_after": 1104,
+  "approval_outputs_absent": [
+    "projector-trust-review-runtime-r9.json",
+    "projector-axiom-policy-runtime-r9.json",
+    "projector-frozen-target-runtime-r9.json",
+    "projector-target-approval-runtime-r9.json",
+    "projector-target-adoption-runtime-r9.json"
+  ],
+  "new_manager_admission_files": [],
+  "explanation": "Worker scope resolver has only fixed worker namespace candidates. Manager approval uses current public task_record plus explicit active sole-writer/native/generation/role/scope checks and installed manager_owner on the exact admission. No current owner check is weakened; the worker-only call is inapplicable.",
+  "task_mutation_or_native_validation": false
+}

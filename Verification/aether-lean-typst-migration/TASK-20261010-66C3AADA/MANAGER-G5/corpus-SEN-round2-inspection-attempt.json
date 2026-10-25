@@ -1,0 +1,8 @@
+{
+  "actual_tool_chunk": "2a5033",
+  "exit_code": 1,
+  "failure": "AssertionError line31 in manager accepted-record comparison. It removed candidate/layout_review from accepted but retained their existing null keys on pending candidate.",
+  "observed_boundary": "Actual terminal observation saved first and preserved unchanged; no reference manifest, final inspection or canonical event was written.",
+  "diagnosis": "e1adf2 confirms candidate has both keys with null values. Exact full accepted==candidate with state/candidate/layout_review replaced is true.",
+  "correction": "Use full-object equality replacing precisely these three fields, preserving every other key; no native/owner artifact edit or revalidation."
+}

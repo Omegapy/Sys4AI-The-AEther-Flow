@@ -160,6 +160,53 @@ larger append, the old helper may be restored only with its corresponding app
 package; after a larger append, retain readable capacity support and never
 restore an older Task over newer history.
 
+### Selected Lean and Typst migration capacity maintenance
+
+The separately reviewed exact asset
+`assets/task-capacity-TASK-20261010-66C3AADA.json` permits only
+`TASK-20261010-66C3AADA` to use 2,000,000 state bytes and 2,000,000 intent
+bytes. It binds the actual admitted canonical bytes, original Task identity,
+complete event prefix, history, native writer, execution, generation and manager.
+The original qualification exception and asset remain unchanged. No wildcard,
+caller-selected policy, generic size option or inferred successor is supported.
+Missing selected assets retain the default; changed bytes or bindings fail closed.
+
+Admission and post-state digests use the fixed canonical formatting selector:
+complete two-space-indented JSON when it fits 1,000,000 bytes, otherwise compact
+JSON, with UTF-8, `ensure_ascii=False` and one terminating newline. Formatting
+does not depend on the selected cap. Admission never rewrites existing Task bytes.
+Historical shape checks retain the original bounded semantics described above;
+larger states require the exact selected policy and admitted ancestry.
+
+Intent reads first enforce their existing namespace and regular-file gates, then
+bound decoding by the maximum of the installed exact selected intent policies.
+The decoded Task selects its own exact policy and owner/prestate/poststate checks.
+Unmatched Tasks still have the 1,000,000-byte intent limit. Every normal Task,
+request, response, artifact, actor, review, history and recovery gate is preserved.
+The app retains its independent resource budgets and requires the exact complete
+owner edition, including both policy assets. The collaboration profile and its
+installer's independent profile digest require reviewed companion adoption.
+A later manager or generation needs separately reviewed capacity maintenance;
+this exception supplies no transition authority.
+
+### Selected migration capacity successor and bounded reading
+
+The reviewed successor for `TASK-20261010-66C3AADA` permits 6,000,000 canonical
+state bytes and 7,000,000 intent bytes. It retains the original revision-268
+admitted SHA, identity, event prefix, history and exact manager/execution bindings.
+The installation revision is separate evidence; it does not replace that ancestry.
+The old 2,000,000-byte migration policy is retained as a predecessor. The other
+selected Task exception, ordinary 1,000,000-byte defaults, fixed formatting cutoff
+and all record/response/artifact/actor/recovery controls remain unchanged.
+
+The read-only `continue` projection adds exact owner-validated canonical SHA256
+and byte count, bounded name, latest-response metadata and up to twenty bounded
+completion-evidence rows. It includes no orchestration or event transcript.
+A concurrent same-revision substitution fails. App readers use this projection
+and recheck its exact SHA before returning; independent child/output/time budgets
+remain unchanged. Collaboration selects the complete pinned provider before its
+bounded Task read and uses only that provider's exact selected capacity.
+
 Schema version 1 contains these fields in this order:
 
 ```json

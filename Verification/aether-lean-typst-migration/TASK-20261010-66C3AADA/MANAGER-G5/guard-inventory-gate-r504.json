@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "36d6fd4644560ee26be5d9397c1eea9e6dc846ba04bc26630274aa6f95740562"
+  },
+  "revision": 504,
+  "observed_native_status": [
+    {
+      "native_id": "/root/migration_manager_g5/projector_a",
+      "state": "completed",
+      "writes_stopped_reported": true,
+      "partial_checkpoint": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/partial-checkpoint01.json",
+        "sha256": "43c00d141d74d726d07d32afc905939823ff2b070409e6cd8c8ab3b439052b53"
+      }
+    },
+    {
+      "native_id": "/root/migration_manager_g5/projector_b",
+      "state": "completed",
+      "writes_stopped_reported": true,
+      "partial_checkpoint": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-B/candidate.json",
+        "sha256": "b2ea5ea96dd43c4a49ef89f98f331ccbc4744435e7f0d0756c891add50e79b25"
+      }
+    }
+  ],
+  "failed_operation": {
+    "command": "orchestrate",
+    "event": "assignment.observe",
+    "assignment_id": "G5-PROJECTOR-A",
+    "expected_revision": 504,
+    "observed_exit_code": 1,
+    "error_code": "guard_resource_limit",
+    "message": "Guard target inventory exceeds its supported bound.",
+    "action_id": "urn:sys4ai:ontology:action:task:response_transaction",
+    "mutated": false,
+    "recovery_required": false,
+    "source": "actual exec result b6fb71; this file records observed fields rather than claiming raw stdout capture"
+  },
+  "source_refs": [
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_guards.py",
+      "sha256": "f4bc624fdf2cc80822d6c77954a8505bbcffafa26cb6b416c4202d8b984962af"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "sha256": "852a5df811d603f9ec353daa1547d306f20f1df71f173e780431513114c9e2b8"
+    },
+    {
+      "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
+      "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
+    },
+    {
+      "path": "reference-assets/ONTOLOGY-depo/actions/repair-v1.json",
+      "sha256": "474fee61f03a089af6f4d79bc2ed3d17d0240dba056a2f346372534b61e42a65"
+    }
+  ],
+  "inventory": {
+    "method": "Exact nonhidden regular-file membership/stat sizes using current _snapshot selection predicate; scientific content not opened",
+    "files": 2091,
+    "bytes": 1072165982,
+    "max_files": 10000,
+    "max_bytes": 134217728,
+    "largest_four": [
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-B/native-proof01-export/stage/declarations.jsonl",
+        "bytes": 264716297
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/native-proof-export01/stage/declarations.jsonl",
+        "bytes": 263687279
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-A/native-trusted-lookup01/stage/declarations.jsonl",
+        "bytes": 261578957
+      },
+      {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-B/native-proof01-trusted/stage/declarations.jsonl",
+        "bytes": 248219299
+      }
+    ]
+  },
+  "boundary": "No deletion, relocation, guard disable, direct canonical edit or cap change. Original Task504/open/active and Plan142/in_progress remain unchanged; normal assignment admission is held before mutation. Supported separate guard-repair route exists but requires exact scoped candidate/grant and current owner authority."
+}

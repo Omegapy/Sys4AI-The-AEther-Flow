@@ -1,0 +1,37 @@
+{
+  "operation_id": "native_write_gate_provenance_correction4",
+  "thread_id": "native_trusted_closure",
+  "subtask": "NATIVE-TRUST",
+  "phase": "component",
+  "type": "finding",
+  "title": "Clarify preexisting private-helper provenance",
+  "body": "The complete final diff proves _exclude_trusted_writes already existed in round3; my earlier description as newly added was inaccurate. The substantive issue was its separation from validate_record and the duplicated predicate, which this round now fixes through one shared production gate and once-computed closure. Worker guide correctly calls it existing. This clarification changes no acceptance requirement or requested work.",
+  "targets": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round4-preimages/formal_check.py",
+      "sha256": "69682284794c4fb04021804e66dba3aa2371a15408222f09d92459433d3c2b2d"
+    },
+    {
+      "path": "tools/physics/formal_check.py",
+      "sha256": "2e972bf151b172355ea013aa2754954f9c88d911d8bea488dfeee6c95b2ac416"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/round4-changes.diff",
+      "sha256": "a5d5b03c0996bdd3085136a6a5583075a81c539c50eb6255b3e055dd9dc5c36c"
+    }
+  ],
+  "recipients": [
+    "MANAGER-G5"
+  ],
+  "visibility": "findings",
+  "urgency": "routine",
+  "material": true,
+  "reply_to": "MANAGER-G5.native_write_gate_check_round4",
+  "supersedes": null,
+  "requested_response": "Manager retains this exact provenance correction in final assessment; no child wake or extra check.",
+  "limitations": [
+    "Source provenance wording correction only; actual gate finding and current correction remain valid."
+  ]
+}

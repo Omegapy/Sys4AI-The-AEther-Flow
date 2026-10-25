@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "packet_manifest_sha256": "2d50a037658de32c6c9788f34695e6611d3f8d3944d9d90f859146d3ce636fb6",
+  "checks": [
+    {
+      "check": "migration",
+      "argv": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-final-checks/isolated-owner/.agents/skills/agent-task/tests/test_migration_task_capacity_exception.py"
+      ],
+      "exit": 0,
+      "seconds": 0.7984,
+      "log": "migration.log",
+      "sha256": "e10b71555a803f1b9958b64bfa18d9f06121e32bb52676258df1aadf93cb1eca"
+    },
+    {
+      "check": "original-exception",
+      "argv": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-final-checks/isolated-owner/.agents/skills/agent-task/tests/test_task_capacity_exception.py"
+      ],
+      "exit": 0,
+      "seconds": 0.9581,
+      "log": "original-exception.log",
+      "sha256": "50694ca211f6477ba74311637007876257bdd6def9a6734f416d540de91e0aec"
+    },
+    {
+      "check": "encoding",
+      "argv": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_task_encoding.TaskEncodingTests.test_small_state_and_exact_utf8_threshold",
+        "test_task_encoding.TaskEncodingTests.test_actual_pretty_to_compact_transaction_and_next_transaction",
+        "test_task_encoding.TaskEncodingTests.test_boundary_fault_recovery_preserves_exact_post_digest_and_retry",
+        "test_task_encoding.TaskEncodingTests.test_actual_compact_to_pretty_update_and_recovery"
+      ],
+      "exit": 0,
+      "seconds": 6.7404,
+      "log": "encoding.log",
+      "sha256": "09700357ebb7989deff6fa2bf4b550370cfe0ba688d4202bc568269778d09270"
+    },
+    {
+      "check": "companions",
+      "argv": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-CAPACITY/check_companions.py",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-final-checks/isolated-owner"
+      ],
+      "exit": 0,
+      "seconds": 0.0874,
+      "log": "companions.log",
+      "sha256": "ac27a8922ab4747b5ec98b3c1ec42f2cc55607cf09893608faea46f556de4ef9"
+    }
+  ],
+  "limits": [
+    "Isolated serialization/owner behavior and complete static provider companions only.",
+    "No live guard repair, collaboration renewal, app build or final Task event was performed by the worker."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "conditional_manager_caller_shape_alignment",
+  "basis": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-SEN/round7/proposal-core.json",
+    "sha256": "808f87d54c1bd25390a20aeff1cdb5d2900e108bb2da48306a10e9c5200c9d26"
+  },
+  "changes": [
+    {
+      "before": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_projector_senior_runtime_r7-pre-actual-r7-shape.py",
+        "sha256": "24363862ffee09d00d58eb9db204cd82d5f68412e2c67cb54613b9f8b2403c27"
+      },
+      "after": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_projector_senior_runtime_r7.py",
+        "sha256": "de317587630c8a2d489e8982017fffaa7e6d8beb2bf0b6fd0996e524ceed04bf"
+      },
+      "exact_old": "assert [v['criterion'] for v in full_value['criteria']]==s['orchestration']['subtasks']['PROJECTOR']['baseline']['criteria']",
+      "exact_new": "assert [v['criterion'] for v in full_value['criteria']]==[1,2,3]\nassert [v['text'] for v in full_value['criteria']]==s['orchestration']['subtasks']['PROJECTOR']['baseline']['criteria']"
+    },
+    {
+      "before": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/accept_projector_senior_runtime_r7-pre-actual-r7-shape.py",
+        "sha256": "5f41dbd69b4fec7150a9e8537f6d5d31d95a541f0c651192dd286759355767bd"
+      },
+      "after": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/accept_projector_senior_runtime_r7.py",
+        "sha256": "24a8ca53ecfb68a7e4f311c517f8d56d17fe600ca1fa54987c8b2c666bfc4f18"
+      },
+      "exact_old": "item['source']==d['discussion']['message_source']",
+      "exact_new": "item['source']==d['discussion']['source']"
+    },
+    {
+      "before": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_positive_runtime_r7-pre-actual-r7-shape.py",
+        "sha256": "4152edb95c90e40d5e676a8676770ce8decc664b027cb5dcf46c362b2629539c"
+      },
+      "after": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_positive_runtime_r7.py",
+        "sha256": "61cd1d36873a9d00cbd03dc7e85febcd6544bca33d4883db2fe30f450453dddd"
+      },
+      "exact_old": "assert iv['status']=='passed' and iv['synthesis']==sr",
+      "exact_new": "assert iv['status']=='passed' and iv['synthesis']['sha256']==sr['sha256'] and ref(iv['synthesis']['path'])==iv['synthesis'] and (ROOT/iv['synthesis']['path']).read_bytes()==(ROOT/sr['path']).read_bytes()"
+    }
+  ],
+  "scope": "Unexecuted manager helpers only. R7 criterion numbers and exact text and discussion.source follow actual core. Final inspection names owned original; registered canonical copy must have equal exact bytes/hash, not identical path. Canonical/source/worker state unchanged. Final actual packet and stop/current gates still required.",
+  "syntax": "passed_ast_parse_only",
+  "executed": false
+}

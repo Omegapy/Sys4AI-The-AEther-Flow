@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from source_records import (ROOT, admitted_scope, local_path, retained_scope,
-                            freshness, safe_relative, sha, reference, RecordError, require)
+                            freshness, safe_relative, sha, reference, RecordError, require, load_json)
 
 SCHEMA_PATH = ROOT / 'tools/physics/schema/research-manifest-v1.json'
 
@@ -49,7 +49,8 @@ def check_shape(value, spec, definitions):
         for item in value:
             check_shape(item, spec['items'], definitions)
     if isinstance(value, str):
-        require(len(value) >= spec.get('minLength', 0), 'empty_required_string')
+        require(len(value) >= spec.get('minLength', 0) and
+                (not spec.get('minLength') or bool(value.strip())), 'empty_required_string')
         if 'pattern' in spec:
             require(re.fullmatch(spec['pattern'], value) is not None, 'field_pattern')
     if type(value) is int and 'minimum' in spec:
@@ -186,10 +187,10 @@ def validate_outcome(result, question, document, reads=None):
         require(outcome['limitations'], 'unresolved_search_without_limits')
 
 
-def validate_family(manifest_path):
+def _validate_family_v1(manifest_path):
     """Inventory original sources/PDFs; never qualify them by mere existence."""
     path = local_path(ROOT / safe_relative(str(manifest_path)), regular=True)
-    value = json.loads(path.read_text())
+    value = load_json(path)
     definitions = json.loads(SCHEMA_PATH.read_text())['$defs']
     check_shape(value, definitions['family'], definitions)
     require(value['schema'] == {'path':str(SCHEMA_PATH.relative_to(ROOT)), 'sha256':sha(SCHEMA_PATH)},
@@ -226,8 +227,9 @@ def validate_family(manifest_path):
         if delivery is not None:
             require(delivery['document_id'] == row['document_id'], 'family_delivery_document_id')
             record = json.loads(reference(delivery['record']).read_text())
-            observed = freshness(reference(delivery['manifest']), record['owner'], checkpoint='final_delivery')
-            require(observed['status'] == 'current' and
+            from historical_records import delivery as historical_delivery
+            observed = historical_delivery(delivery)
+            require(observed['status'] == 'historical' and
                     {k:observed['record'][k] for k in ('path','sha256')} == delivery['record'],
                     'family_delivery_stale')
             built = next((d for d in record['documents'] if d['id'] == delivery['document_id']), None)
@@ -236,8 +238,7 @@ def validate_family(manifest_path):
                     'family_delivery_source_binding')
             require(delivery['pdf'] in [{'path':p['path'],'sha256':p['sha256']} for p in built['outputs']],
                     'family_delivery_pdf_binding')
-            require(sha(local_path(ROOT / canonical_pdf, regular=True)) == delivery['pdf']['sha256'],
-                    'family_canonical_pdf_binding')
+            # A replaced canonical PDF does not change its exact retained predecessor.
             reference(delivery['pdf']); current += 1
     for item in value['shared_dependencies'] + [value['bibliography_evidence'], value['conventions']['shared_preamble']]:
         reference(item)
@@ -247,9 +248,8 @@ def validate_family(manifest_path):
     require(sources == actual, 'family_source_coverage')
     source_locator(value['conventions']['comprehensive_bibliography'])
     source_locator(value['overlap']['source'])
-    status = ('valid_current_family_inventory' if current == len(seen) else
-              'valid_mixed_family_inventory' if current else 'valid_historical_family_inventory')
-    return {'status':status, 'documents':len(seen), 'current_deliveries':current,
+    status = 'valid_historical_family_inventory'
+    return {'status':status, 'documents':len(seen), 'current_deliveries':0, 'historical_deliveries':current,
             'scientific_limit':'Source and dependency integrity only; no physics or current-build qualification.'}
 
 
@@ -373,13 +373,13 @@ def related_work(value, documents, definitions, reads):
             'bibliography_entries': len(value['bibliography'])}
 
 
-def validate(manifest_paths):
+def _validate_v1(manifest_paths):
     schema = json.loads(SCHEMA_PATH.read_text())
     definitions = schema['$defs']
     all_results, documents, summaries, related = [], {}, [], {}
     for manifest_path in manifest_paths:
         path = local_path(ROOT / safe_relative(str(manifest_path)), regular=True)
-        manifest = json.loads(path.read_text())
+        manifest = load_json(path)
         check_shape(manifest, definitions['manifest'], definitions)
         problem_root = 'Research/Problems/' + manifest['problem_id']
         require(manifest['root'] == problem_root and
@@ -414,8 +414,9 @@ def validate(manifest_paths):
             delivery = doc['delivery']
             record = json.loads(reference(delivery['record'], reads).read_text())
             delivery_manifest = reference(delivery['manifest'], reads)
-            observed = freshness(delivery_manifest, record['owner'], checkpoint='final_delivery')
-            require(observed['status'] == 'current', 'document_delivery_not_current')
+            from historical_records import delivery as historical_delivery
+            observed = historical_delivery(delivery, reads)
+            require(observed['status'] == 'historical', 'document_delivery_not_current')
             require(all(observed['record'][key] == delivery['record'][key]
                         for key in ('path', 'sha256')), 'document_delivery_version_changed')
             built = next((d for d in record['documents']
@@ -451,7 +452,7 @@ def validate(manifest_paths):
             all_results.append(result)
             summaries.append({'result_id':result['result_id'], 'statement':result['statement'],
                               'source_origin':result['source']['kind'], 'outcome':result['outcome'],
-                              'statuses':result['statuses'], 'build_observation':'current_pdf',
+                              'statuses':result['statuses'], 'build_observation':'historical_pdf', 'formal_observation':'historical_unverified',
                               'task_observation':{'task_id':task['task_id'], 'status':task['status'],
                                                   'revision':task['revision'], 'path':owner['binding']['task_path']},
                               'lifecycle':lifecycle})
@@ -460,11 +461,54 @@ def validate(manifest_paths):
     graph = dependency_graph(all_results)
     maps = {name: related_work(json.loads(reference(ref, reads).read_text()),
                               documents, definitions, reads) for name, (ref, reads) in related.items()}
-    return {'status':'valid_source_linked_records', 'results':summaries,
+    return {'status':'valid_historical_source_linked_records', 'results':summaries,
             'documents':len(documents), **graph, 'related_work':maps,
             'scientific_limit':'Exact metadata/source/dependency checks do not certify physical truth or independent review.',
             'owner_limit':'Read-only; no Task, memory, ontology, assignment or distribution mutation.'}
 
+
+
+def schema_preflight(spec, definitions=None):
+    """Reject unsupported keywords rather than silently ignoring schema policy."""
+    supported = {'$schema','title','description','$defs','$ref','type','const','enum',
+                 'anyOf','properties','required','additionalProperties','items',
+                 'minItems','uniqueItems','minLength','pattern','minimum'}
+    require(isinstance(spec, dict) and not set(spec) - supported, 'unsupported_schema_keyword')
+    definitions = spec.get('$defs', definitions)
+    if '$ref' in spec:
+        require(spec['$ref'].startswith('#/$defs/') and
+                spec['$ref'].split('/')[-1] in definitions, 'unknown_schema_reference')
+    for key in ('$defs','properties'):
+        for child in spec.get(key, {}).values():
+            schema_preflight(child, definitions)
+    for child in spec.get('anyOf', []):
+        schema_preflight(child, definitions)
+    if 'items' in spec:
+        schema_preflight(spec['items'], definitions)
+
+
+def record_version(value):
+    version = value.get('schema_version')
+    require(type(version) is int and version in (1,2), 'unknown_schema_version')
+    return version
+
+
+def validate_family(manifest_path):
+    value = load_json(local_path(ROOT / safe_relative(str(manifest_path)), regular=True))
+    if record_version(value) == 2:
+        from records_v2 import validate_family as validate_native_family
+        return validate_native_family(manifest_path)
+    return _validate_family_v1(manifest_path)
+
+
+def validate(manifest_paths):
+    versions = {record_version(load_json(local_path(ROOT / safe_relative(str(p)), regular=True)))
+                for p in manifest_paths}
+    require(len(versions) == 1, 'mixed_schema_versions')
+    if versions == {2}:
+        from records_v2 import validate as validate_native
+        return validate_native(manifest_paths)
+    return _validate_v1(manifest_paths)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,33 @@
+{
+  "operation_id": "native_write_gate_check_round4",
+  "thread_id": "native_trusted_closure",
+  "subtask": "NATIVE-TRUST",
+  "phase": "component",
+  "type": "finding",
+  "title": "Focused write-exclusion check must use production predicate",
+  "body": "Current a4bc497e source adds _exclude_trusted_writes used only by the new test, while validate_record retains a separate inline overlap loop. The negative tests a duplicate gate. Use the actual existing production predicate or one shared small gate wired into validate_record, retaining once-computed closure and unchanged behavior. No broad refactor or native rerun.",
+  "targets": [
+    {
+      "path": "tools/physics/formal_check.py",
+      "sha256": "a4bc497e36d6e498b3e3ab1f7ad1cd1b6e0f7db0ca4e078ceaf91823e00192fb"
+    },
+    {
+      "path": "tests/physics/test_native_formal_adapter.py",
+      "sha256": "48f33ab85ab3a1df7c3f768776e5c25914af04f1afeaa4cc8e2fa0841321e43e"
+    }
+  ],
+  "evidence": [],
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "visibility": "findings",
+  "urgency": "routine",
+  "material": true,
+  "reply_to": "MANAGER-G5.native_schema_reference_collision4",
+  "supersedes": null,
+  "requested_response": "Address this in the same current focused batch and retain exact current check evidence; stop at final handoff.",
+  "limitations": [
+    "WIP source review within original write-exclusion criteria. No new scope or behavior requested."
+  ]
+}

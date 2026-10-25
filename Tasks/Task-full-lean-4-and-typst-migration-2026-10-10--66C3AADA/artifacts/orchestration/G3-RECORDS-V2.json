@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 3,
+  "assignment_id": "RECORDS",
+  "subtask": "RECORDS-ADMISSION",
+  "native_id": "/root/migration_manager_g3/records_implementation",
+  "status": "implemented_ready_for_manager_verification",
+  "plan_units": [
+    "TASK-003",
+    "TASK-004"
+  ],
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_249bcf88d00e728d6071792815a74b9eb85b1563c993c80745937033f72cfdb9.json",
+    "sha256": "249bcf88d00e728d6071792815a74b9eb85b1563c993c80745937033f72cfdb9"
+  },
+  "changes": [
+    {
+      "path": "tools/physics/schema/research-manifest-v2.json",
+      "sha256": "816e19763edead44a77c7aa1762d9a52883e812cef9d9a0013376f57ef552e03"
+    },
+    {
+      "path": "tools/physics/schema/artifact-manifest-v2.json",
+      "sha256": "5c9847145fd3edd2e358675324b2b02c82f84af5722c820e11168cd91c7b6c85"
+    },
+    {
+      "path": "tools/physics/validate_research.py",
+      "sha256": "f77ff10f2ed2bf362e6a344ad130622d6e8e34dd2a6f54ad3beaeb5781bbcdc0"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "dde9dcbfd676715d64820c9cd8f7604bdcf080d5451b3f1a5b4ca89c0f207e25"
+    },
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "1390d0a829261550512d0644b1b60bb9dab370b9df3053303c7bb88bc76b1429"
+    },
+    {
+      "path": "tools/physics/research_links.py",
+      "sha256": "5267df52545122b74bbad50b45f606fca864ccaf7d3c419c1e713b92ba3f835a"
+    },
+    {
+      "path": "tools/physics/records_v2.py",
+      "sha256": "c6106e26c7d7ab35bc9fa04909ca79eb303ef8bf821f3332a7507211e35e981a"
+    },
+    {
+      "path": "tools/physics/historical_records.py",
+      "sha256": "d1820ea2a30105f8b07730037093d1811c19da05b2cab01ac7df6831287eee88"
+    },
+    {
+      "path": "tests/physics/test_changed_research_adapter.py",
+      "sha256": "03f9d2432f58abb304d85bc635533182d2cdbbc00e8d035526972c9dafbed5de"
+    }
+  ],
+  "checks": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/check-receipts-v2.json",
+      "sha256": "dcda3ba4f955115d5312f1852e75f909949853c43fcf719b8d8e1d6e2ec3fdc2"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/approval-scope-check-v2.json",
+      "sha256": "b307ddb6e5540f93910bfff94aa3c748d4b5c1466c2c3e5ddda88501fdd15e5c"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/real-owner-checks.json",
+      "sha256": "f67781a784617c2d348cc5eceabe33d8bfeb47e4ec8602fd9fff2ff41de00985"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/producer-interfaces-v2.md",
+      "sha256": "5f90473c1a4d4635216bf5deb8e6cafb9ef3674df2c92e4ea8cf416f080abb64"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/final-board-checkpoint-v2.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "lean_declaration, typst_label and source_span have exact typed identities; source_span/narrative alone cannot pass a proof gate.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Typed draft locators, unknown fields/versions, source freshness, no source/narrative proof substitution, exact statement/export identity, non-theorem proof rejection and independent statement/proof tests pass."
+    },
+    {
+      "criterion": "Version-2 validation retains frozen mode, assumption origins, model existence, dependency cycles, exact source and owner checks; fields used are actually enforced.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Frozen mode/addition rejection, model evidence, premise/proof cycles, typed dependency identity, enclosing question binding, strict finite JSON including exponent overflow and complete draft record dispatch pass. Actual formal/runtime acceptance remains delegated fail-closed."
+    },
+    {
+      "criterion": "Version-1 schemas and original records remain byte-identical and historical status cannot become current merely through conversion.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Both original schema SHA256 values unchanged. All nine retained family deliveries and original source-boundary audit read historically without importing run_confined; active v1 delivery is rejected."
+    },
+    {
+      "criterion": "A real current assignment can use exactly Verification/aether-lean-typst-migration/<actual Task ID>/work/<actual assignment> with one exact grant; broad parent grants and fabricated identities remain rejected.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Actual current RECORDS assignment admitted at revision100 in its exact migration namespace. Wrong native actor, broad parent grant and ambiguous exact grants are rejected."
+    },
+    {
+      "criterion": "Retained admission verifies historical provenance without supplying a current lease, and original source references retain path/hash shape.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Original audit retained admission resolves while current write admission is rejected. Actual manager approval provenance uses its existing exact manager grant; forged manager is rejected. Ordinary references retain exactly path/sha256."
+    },
+    {
+      "criterion": "Intake, chain and assembly carry the same frozen formal target, assumptions and correspondence context without copying canonical scientific claims or Task lifecycle.",
+      "status": "passed_for_record_and_admission_scope",
+      "evidence": "Intake, chain and assembly use the same source-derived frozen_context; packet tests preserve assumption, composition, formal target and correspondence references without status promotion. Existing canonical owner gate calls remain; real future proof/PDF workflow awaits its producer gates."
+    }
+  ],
+  "actual_tests": "Seven focused tests pass including prior-question and reused-formal-evidence packet cases. Actual manager-path positive/worker-path rejection, formal-call/overlap binding inspection, syntax and git diff --check pass. Unchanged historical/owner observations retained from v1.",
+  "real_owner_check": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/real-owner-checks.json",
+    "sha256": "f67781a784617c2d348cc5eceabe33d8bfeb47e4ec8602fd9fff2ff41de00985"
+  },
+  "producer_interfaces": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/producer-interfaces-v2.md",
+    "sha256": "5f90473c1a4d4635216bf5deb8e6cafb9ef3674df2c92e4ea8cf416f080abb64"
+  },
+  "collaboration": {
+    "checkpoints": [
+      {
+        "phase": "start",
+        "observation": "Actual helper unread read returned zero messages",
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "phase": "shared_interface",
+        "observation": "Actual helper unread read before real owner/shared admission integration returned zero messages",
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "phase": "candidate_revision",
+        "observation": "Read full manager integration and finite-JSON findings; both corrected within unchanged input contract",
+        "messages": [
+          "MANAGER-G3.records-integration-gates",
+          "MANAGER-G3.records-finite-json"
+        ]
+      },
+      {
+        "phase": "final_handoff",
+        "reference": {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/final-board-checkpoint.json",
+          "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+        },
+        "observation": "No unread messages remain; manager disposition is still required."
+      }
+    ],
+    "receipts": [
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/finite-notice-observed.json",
+        "sha256": "b9ae8f1a2224d1c85e108714416f233bd6439972c319cabb70f44b6a5f74a7bd"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/finite-notice-read.json",
+        "sha256": "7785b82c6d7580f9224c2d23af7895b97b0d2bf90ecfde6ef5a75ff4af556b43"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/manager-notice-observed.json",
+        "sha256": "881fab354bdd9712b94d0e0db43e0813f57e0f8690febde6e7cec5f99e4b839c"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/manager-notice-read.json",
+        "sha256": "58efaaee45466b23fde162f814951c31842e1018bbac31bb8b874e5e696c66a1"
+      }
+    ]
+  },
+  "findings_resolved": [
+    "Actual manager approval provenance without a fourth worker namespace",
+    "Statement elaboration independent of proof acceptance",
+    "Enclosing frozen question and allowed premises bound to the formal target",
+    "Acyclic prior Lean locators and non-theorem limited uses",
+    "Finite float parsing rejects exponent overflow while retaining finite values"
+  ],
+  "limits": [
+    "No Lean or Typst process, proof acceptance, native label query, current PDF promotion, or canonical publication was performed.",
+    "Formal and native delivery providers deliberately fail closed until their later planned implementations supply the exact fixed stored-evidence interfaces.",
+    "Tests that mock formal statement dispatch or record ownership are explicitly isolated unit fixtures; actual native identity and manager/retained checks are recorded separately.",
+    "All-page PDF review and full formal/family/knowledge integration belong to later plan gates."
+  ],
+  "preservation": "Version-1 schemas and original scientific/history/PDF bytes unchanged. No canonical Task, policy, runtime, package, memory, ontology, role, index or publication mutation.",
+  "stopping_condition": "Narrow approval-path correction and affected frozen-packet integration pass; ready for exact manager verification with original evidence preserved.",
+  "result_version": 2,
+  "predecessor": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/result.json",
+    "sha256": "3917f499a3fae4908b8d1555e3049c672308d2135020703be9cb29abdf53c633"
+  },
+  "correction": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/records-approval-path-correction.json",
+    "sha256": "90775781a2ec0ede9c9e6847a0aacc9aa527d7b39f9018c87b674b9b7dfef673"
+  },
+  "preserved_v1_evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/check-receipts.json",
+      "sha256": "e9d463c61cc0f056c6492c73029504f9bd4672017716603e16babe63d48620e4"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/real-owner-checks.json",
+      "sha256": "f67781a784617c2d348cc5eceabe33d8bfeb47e4ec8602fd9fff2ff41de00985"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/producer-interfaces.md",
+      "sha256": "783f45aabc164741ada71ac507ff2711d913f9671fa8be145a3179f6528061b2"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/final-board-checkpoint.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    }
+  ],
+  "revision_102_admission": "Actual admitted_scope and bound current context passed before edits; original result and immutable code preimage match the correction packet.",
+  "correction_outcome": "Formal approval bytes must resolve under the genuine manager admission parent/exact grant and are included in trusted-write-overlap protection. The actual manager path passes; worker result path is rejected with manager_record_scope. No theorem approval was fabricated.",
+  "packet_correction": "Current result statements remain checked against the exact current question. Prior Lean declaration context and reused document formal evidence retain exact source/export/check/target dependency_refs without being relabeled as current targets. Focused packet cases pass.",
+  "collaboration_correction": {
+    "message_id": "MANAGER-G3.records-approval-path",
+    "source_sha256": "8c683503da3dd60dc972c92675dee7de995f8203e2569fa269006f0e62fa018e",
+    "receipts": [
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/approval-notice-observed.json",
+        "sha256": "2a61e94e5c67278a5bdf04643da741b1eb13b9b0b2a397f541481f36790b8637"
+      },
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/collaboration/receipts/approval-notice-read.json",
+        "sha256": "bbca90ff37445ab15e1301b891cc96a39289badb7be840e3f225b1b00f7a0d34"
+      }
+    ],
+    "final_checkpoint": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RECORDS/final-board-checkpoint-v2.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    "manager_disposition_required": true
+  }
+}

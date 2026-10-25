@@ -1,0 +1,47 @@
+{
+  "status": "failed_before_acceptance",
+  "error": "TypeError: unhashable type: dict",
+  "source": {
+    "path": "tools/physics/formal_check.py",
+    "sha256": "69682284794c4fb04021804e66dba3aa2371a15408222f09d92459433d3c2b2d"
+  },
+  "entry": "_trusted_references on actual manager-authored current target/approval/trust-review roots",
+  "actual_bad_edge": [
+    {
+      "origin": {
+        "source": {
+          "path": "tools/physics/schema/formal-runtime-v1.json",
+          "sha256": "8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e"
+        },
+        "json_locator": "$.$defs.reference.properties"
+      },
+      "misclassified": {
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        }
+      }
+    }
+  ],
+  "visited": 45,
+  "roots": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-frozen-target-initial-r3.json",
+      "sha256": "ad091a05d3b7986f2d6929994105b0111384488cf9e2a76167922e405d8b60df"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-target-approval-initial-r3.json",
+      "sha256": "9f5f2bdfa0625c04bffbd3c36df511ffb5da391d2710a9f375c541220e1ffc92"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-trust-review-initial-r3.json",
+      "sha256": "a1406449cd15adcc5fa8bc86c78f5d134b2fb9565c2f39abeac641bf3af3bdce"
+    }
+  ],
+  "effect": "Closed target and manager_owner checks passed, but operative transitive trusted closure cannot validate. No Task verification/solver dispatch/proof/model acceptance. Preserve these immutable provisional manager leaves; correct exact existing adapter and rebind affected typed environment/manager outputs before use.",
+  "native_execution": false
+}

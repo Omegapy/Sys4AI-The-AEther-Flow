@@ -1,0 +1,29 @@
+{
+  "operation_id": "native_cleanup_findings1",
+  "thread_id": "native_cleanup",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "NATIVE-TRUST",
+  "type": "finding",
+  "title": "Native process cleanup identity and inventory failure",
+  "body": "Root preliminary source review found two current007 defects and the worker agrees: traversal seeded from a reaped/reused leader PID can adopt unrelated children; cleanup that calls observe again after an inventory failure can fail to kill/reap the known Popen child. Seed ancestry only from identity-matched owned processes, retain matching known descendants, and make known-child cleanup independent of inventory failure. Preserve an unknown descendant state as blocked.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "requested_response": "Return one evidence-bound correction reply covering both findings and focused identity-reuse/inventory-failure checks before qualification; stop the exchange after manager disposition.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+      "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+    }
+  ],
+  "evidence": [],
+  "limitations": [
+    "Preliminary WIP source observations from root, acknowledged by worker; no final qualification or acceptance verdict. Original criteria and assignment inputs unchanged."
+  ],
+  "material": true
+}

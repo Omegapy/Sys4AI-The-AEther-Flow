@@ -1,0 +1,34 @@
+{
+  "operation_id": "native_trust_linkage_finding1",
+  "thread_id": "native_qualification",
+  "reply_to": "MANAGER-G5.native_qualification_finding1",
+  "supersedes": null,
+  "subtask": "NATIVE-TRUST",
+  "type": "finding",
+  "title": "Bind import probes and transitive trusted write exclusion",
+  "body": "Full manager source review found two linkage omissions. Import qualification checks markers and tool prefixes but does not link its source/control compilation to the exact objects used by trusted export/replay; unrelated runs could satisfy those predicates. Candidate write exclusion collects only one level from target/environment/trusted/profile/qualification and misses sources or tools within additional-import executions and deeper trusted leaves. Require the actual same source/compilation/object chain and a bounded typed transitive trusted-reference closure, treating owner admission snapshots as provenance leaves rather than traversing unrelated Task history.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "requested_response": "Close both original trust gates and retain focused mismatched-probe-object and nested-trusted-source write-overlap rejection evidence; reuse unchanged runtime observations where applicable.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+      "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot01/formal_check.py",
+      "sha256": "62d37ac33fae0c6231a38a6cc392602cedcf8360a5066196158b4402dab0af74"
+    }
+  ],
+  "limitations": [
+    "Snapshot62d37ac3/source-based findings, not final acceptance. No new authority system or broad test suite."
+  ],
+  "material": true
+}

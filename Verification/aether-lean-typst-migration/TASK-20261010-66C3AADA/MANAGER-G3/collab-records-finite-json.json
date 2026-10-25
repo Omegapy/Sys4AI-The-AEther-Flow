@@ -1,0 +1,33 @@
+{
+  "operation_id": "records-finite-json",
+  "thread_id": "records-acceptance",
+  "reply_to": null,
+  "supersedes": null,
+  "subtask": "RECORDS-ADMISSION",
+  "type": "finding",
+  "title": "Reject exponent overflow in bounded JSON",
+  "body": "Root directly verified that Python json.loads with only a rejecting parse_constant still accepts 1e309 as nonfinite float infinity. The accepted record contract rejects nonfinite values, so load_json must check finite parsed floats or equivalently validate the bounded result recursively. Preserve valid finite numbers and add one focused overflow regression. The original worker has received this correction before final handoff.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "RECORDS"
+  ],
+  "requested_response": "Return exact finite parsing and overflow regression evidence under the unchanged record contract; stop after the affected check passes.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_249bcf88d00e728d6071792815a74b9eb85b1563c993c80745937033f72cfdb9.json",
+      "sha256": "249bcf88d00e728d6071792815a74b9eb85b1563c993c80745937033f72cfdb9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-IF-PROPOSAL-V2.json",
+      "sha256": "083b604b8ceae079b8fbcf5fc98e888e1c24961ed9bb555c00a0257de53a7ecc"
+    }
+  ],
+  "limitations": [
+    "Root-provided in-progress direct finding, not a claim about final implementation."
+  ],
+  "material": true
+}

@@ -1,0 +1,16 @@
+--- old/task_state.py
++++ temporary/task_state.py
+@@ -500,7 +500,12 @@
+     check_regular_file(path, "Task capacity policy")
+     with path.open("rb") as handle:
+         raw = handle.read(16_385)
+-    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != expected:
++    # Temporary exact transition: this selected Task's two reviewed policies.
++    # Both still undergo the original project/path/identity/ancestry checks.
++    accepted = (expected,)
++    if folder.name == MIGRATION_CAPACITY_TASK_FOLDER:
++        accepted += ("ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7",)
++    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() not in accepted:
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
+     policy = json.loads(raw)
+     entries = [entry for entry in policy["exceptions"] if entry["task_id"] == task_id]

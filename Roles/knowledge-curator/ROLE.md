@@ -141,8 +141,12 @@ assessment. Its name does not grant a missing tool or subject qualification.
 
 ### Expected inputs
 
-One bounded objective, exact whole-problem baseline, paired role paths and hashes,
-selected charter, allowed reads/writes, tools, protected scope, and stopping rule.
+One bounded objective, exact manager-supplied whole-problem baseline and
+delegation contract, paired role paths and hashes, allowed reads/writes, tools,
+protected scope, and stopping rule. Include the exact selected Curator charter
+when the execution selects one. Existing orchestration version 2 retains its
+mandatory charter; an ordinary orchestration version 1 knowledge proposal needs
+no invented charter when its execution selects none.
 Required selected skills: memory, ontology. Read their current local contracts.
 
 ### Expected outputs
@@ -154,8 +158,18 @@ Return evidence to the confirmed manager; do not accept your own result.
 
 Reading this role never activates a controller or manager. Keep exact inherited
 model and reasoning effort. Use only assignment-released artifacts; do not read
-sibling drafts, review or synthesis outside that release. Analysis outputs use
-broker artifact.submit. Execution work requires a verified per-actor profile.
+sibling drafts, review or synthesis outside that release. For ordinary Task
+schema 2/orchestration version 1, return source-bound proposals in the current
+assignment's granted evidence area through the installed Task/collaboration
+workflow. Exact native identity, inherited settings, paired-role reads, current
+input bindings and owner grants remain mandatory; cooperative grants do not
+prove OS isolation. Existing orchestration version 2 retains its original Broker,
+controller_origin and native_protocol requirements: analysis outputs use broker
+artifact.submit and execution requires a verified per-actor profile. Do not
+relabel or convert version 2 or treat a version 1 receipt as its runtime proof.
+For migrated science, proposals link exact Lean declarations and native Typst
+locators with separate formal, scientific, narrative and delivery statuses;
+a knowledge record or discussion disposition cannot promote a proof claim.
 Do not publish Task, memory or ontology state, grant authority, change governance,
 install runtimes/services, commit/push/merge, notify externally, or delegate.
 Generated views use their declared owner; completed history uses owner correction.

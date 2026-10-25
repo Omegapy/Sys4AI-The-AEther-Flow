@@ -1,0 +1,24 @@
+from team import *
+assert state()['revision']==554 and state()['orchestration']['assignments']['G5-PROJECTOR-TARGETS']['state']=='completed'
+w=ROOT/'Verification/aether-lean-typst-migration'/TASK/'work/G5-PROJECTOR-TARGETS';r=json.loads((w/'result-round6.json').read_text())
+ir=ref(str((BASE/'projector-targets-final-inspection-round6.json').relative_to(ROOT)));ar=ref(str((BASE/'projector-target-adoption-round6.json').relative_to(ROOT)))
+adoption=json.loads((ROOT/ar['path']).read_text());assert adoption['status']=='approved_exact_initial_targets' and adoption['trusted_closure_refs']==195
+pages=json.loads((BASE/'projector-targets-round6-digest-pages.json').read_text());items=[i for p in pages for i in p['items']];assert len(items)==9 and pages[-1]['remaining']==0 and len(set(p['checkpoint'] for p in pages))==1
+for i in items:
+ assert ref(i['source']['path'])==i['source']
+ assert json.loads((ROOT/i['source']['path']).read_text())['payload']==i['message']
+snap=collab('G5-POLICY-PROJECTOR-TARGETS','snapshot',{'operation_id':'target_final_review06','selected_ids':[i['message']['message_id'] for i in items]});save('projector-targets-round6-snapshot-receipt.json',snap)
+sp=str((BASE/'boards/PROJECTOR-TARGETS/collaboration/snapshots/target_final_review06.json').relative_to(ROOT))
+event('artifact.register',{'artifact_id':'G5-PROJECTOR-TARGETS-R6-RESULT','assignment_id':'G5-PROJECTOR-TARGETS','source_path':str((w/'result-round6.json').relative_to(ROOT))})
+event('artifact.register',{'artifact_id':'G5-PROJECTOR-TARGETS-R6-REVIEW-SNAPSHOT','assignment_id':'MANAGER-G5','source_path':sp})
+event('artifact.register',{'artifact_id':'G5-PROJECTOR-TARGETS-R6-ADOPTION','assignment_id':'MANAGER-G5','source_path':ar['path']})
+event('result.record',{'result_id':'G5-RESULT-PROJECTOR-TARGETS-R6','assignment_id':'G5-PROJECTOR-TARGETS','acceptance_id':None,'baseline':r['baseline']['sha256'],'round':6,'artifact_ids':['G5-PROJECTOR-TARGETS-R6-RESULT'],'changes':r['changes'],'checks':r['checks']+[ir,ar],'limitations':r['limitations']})
+criteria=[{'criterion':x['criterion'],'evidence':x['observation']+' Manager independently inspected63 exact direct and247 preserved refs, two genuinely new qualified exports and two explicitly current-valid reused compilations, complete6089-declaration export, both exact type structures and unchanged shared definition. Genuine manager admission554 binds current trust/policy/target/approval and passes all195 trusted refs with write exclusion for planned implementation and both actual recorded solver grants. Actual final rebound grants are rechecked before dispatch. Target preparation only; original009 proof/model, independent review, restored-between negatives and final measured calibration remain.'} for x in r['criteria']]
+event('subtask.verify',{'subtask_id':'PROJECTOR-TARGETS','baseline':r['baseline']['sha256'],'round':6,'result_id':'G5-RESULT-PROJECTOR-TARGETS-R6','acceptance_id':None,'artifacts':['G5-PROJECTOR-TARGETS-R6-RESULT','G5-PROJECTOR-TARGETS-R6-REVIEW-SNAPSHOT','G5-PROJECTOR-TARGETS-R6-ADOPTION'],'criteria':criteria,'inspection':[ir,ar,ref(sp),ref(str((w/'result-round6.json').relative_to(ROOT))),*r['checks']]})
+reasons={'target_preparation':'Exact available-import template preserves both statements; current qualified compilation and type evidence remain valid.','shared_namespace':'The readonly same-namespace object view passes actual current R5 compilation/export and current pure checks; historical lookup failure is preserved.','exporter_output_bound':'Complete222336422-byte export passes selected interim256MiB context;128MiB failure retained. Final production calibration remains original009.','target_metadata_refresh':'Earlier metadata refresh is retained history; current R6 exports/reused R5 compilations and manager approval replace affected runner-bound applicability.', 'target_native_context':'Two fresh R6 qualified exports, current-valid reused R5 compiles, identical complete type trees and current195-reference approved graph pass. No scientific or final-calibration acceptance.'}
+assessments=[]
+for i in items:
+ m=i['message']
+ for target in m['targets'] or [None]:assessments.append({'message_id':m['message_id'],'target':target,'disposition':'addressed','owner':'MANAGER-G5','decision_kind':'verification','decision_id':'PROJECTOR-TARGETS','evidence':[ar],'reason':reasons[m['thread_id']]})
+a=collab('G5-POLICY-PROJECTOR-TARGETS','assess',{'subtask':'PROJECTOR-TARGETS','assessments':assessments});save('projector-targets-round6-manager-assessment.json',a);assert a['eligible'] and not a['pending']
+print(json.dumps({'revision':state()['revision'],'assessment':ref(str((BASE/'projector-targets-round6-manager-assessment.json').relative_to(ROOT))),'messages':len(items),'targets':len(assessments),'eligible':a['eligible']}))

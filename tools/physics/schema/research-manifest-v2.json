@@ -1,0 +1,2708 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Physics research manifest version 2",
+  "$ref": "#/$defs/manifest",
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/typst_locator"
+        },
+        {
+          "$ref": "#/$defs/lean_locator"
+        },
+        {
+          "$ref": "#/$defs/provenance_locator"
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "task_path",
+        "assignment",
+        "actor",
+        "execution",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "required": [
+        "binding",
+        "admission",
+        "baseline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": [
+        "manifest",
+        "record",
+        "document_id",
+        "pdf"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "record": {
+          "$ref": "#/$defs/reference"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "pdf": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "entrypoint",
+        "fragments",
+        "delivery",
+        "composition",
+        "formal_evidence",
+        "correspondence",
+        "channel"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "entrypoint": {
+          "$ref": "#/$defs/reference"
+        },
+        "fragments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/delivery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "formal_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "correspondence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "research_draft",
+            "accepted_result"
+          ]
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "state",
+        "scope",
+        "evidence",
+        "independence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "defects_found",
+            "checked_within_stated_scope",
+            "stale"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "independence": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "unavailable",
+            "supported"
+          ]
+        }
+      }
+    },
+    "formal": {
+      "type": "object",
+      "required": [
+        "statement",
+        "proof",
+        "evidence",
+        "admission"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/observation"
+        },
+        "proof": {
+          "$ref": "#/$defs/observation"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "admission": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed",
+            "changes_needed",
+            "stale"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "private_draft",
+            "authorized_release"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "statuses": {
+      "type": "object",
+      "required": [
+        "argument",
+        "scientific_review",
+        "formal",
+        "editorial",
+        "build",
+        "task",
+        "distribution",
+        "computation",
+        "visual",
+        "correspondence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "argument": {
+          "type": "string",
+          "enum": [
+            "no_argument",
+            "heuristic",
+            "proof_sketch",
+            "incomplete",
+            "complete_candidate",
+            "conditional",
+            "refuted"
+          ]
+        },
+        "formal": {
+          "$ref": "#/$defs/formal"
+        },
+        "editorial": {
+          "$ref": "#/$defs/editorial"
+        },
+        "build": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "pending",
+            "linked_delivery_owner"
+          ]
+        },
+        "task": {
+          "type": "string",
+          "enum": [
+            "linked_canonical_owner"
+          ]
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "scientific_review": {
+          "$ref": "#/$defs/review"
+        },
+        "computation": {
+          "$ref": "#/$defs/computation"
+        },
+        "visual": {
+          "type": "object",
+          "required": [
+            "state",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "not_reviewed",
+                "every_page_reviewed",
+                "defects_found",
+                "stale"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "minItems": 0
+            }
+          }
+        },
+        "correspondence": {
+          "$ref": "#/$defs/correspondence_status"
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": [
+        "result_id",
+        "version",
+        "statement_sha256",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "result_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement_sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "proof_support",
+            "context"
+          ]
+        }
+      },
+      "description": "statement_sha256 hashes canonical typed statement locator, resolved and semantically checked against the exact referenced result."
+    },
+    "support": {
+      "type": "object",
+      "required": [
+        "kind",
+        "locator"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "proof",
+            "gap",
+            "counterexample",
+            "observation",
+            "condition"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "kind",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "supplied",
+            "cited",
+            "locally_derived",
+            "computational_observation"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "state",
+        "supersedes",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "current",
+            "superseded",
+            "retracted"
+          ]
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "result_id",
+        "version",
+        "document_id",
+        "statement",
+        "assumptions",
+        "support",
+        "dependencies",
+        "source",
+        "statuses",
+        "lifecycle",
+        "outcome",
+        "narrative",
+        "disposition",
+        "obligations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "result_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "statement": {
+          "$ref": "#/$defs/locator"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/support"
+          },
+          "minItems": 1
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          },
+          "minItems": 0
+        },
+        "source": {
+          "$ref": "#/$defs/origin"
+        },
+        "statuses": {
+          "$ref": "#/$defs/statuses"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "narrative": {
+          "$ref": "#/$defs/typst_locator"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "formalized_checked",
+            "formalized_conditional",
+            "formal_statement_only",
+            "legacy_argument_unformalized",
+            "interpretive_or_methodological",
+            "requires_specification",
+            "superseded_with_reason"
+          ]
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "description",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "proof_step",
+                  "specification",
+                  "model_existence",
+                  "library_dependency",
+                  "correspondence"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/reference"
+                },
+                "minItems": 0
+              }
+            }
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "problem_id",
+        "version",
+        "results"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "problem_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "required": [
+        "mode",
+        "previous"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "versioned_replace_preserve_prior"
+          ]
+        },
+        "previous": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "related_document": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "notation": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "definition",
+        "documents"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "$ref": "#/$defs/locator"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9-]{0,63}"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "related_link": {
+      "type": "object",
+      "required": [
+        "from_document",
+        "to_document",
+        "relation",
+        "contribution_locators"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from_document": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "to_document": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "shared_reading_context",
+            "distinct_contribution"
+          ]
+        },
+        "contribution_locators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "external_limit": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "requested_path",
+        "access",
+        "used_as_support"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "requested_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "not_supplied",
+            "inaccessible",
+            "unverified"
+          ]
+        },
+        "used_as_support": {
+          "type": "boolean"
+        }
+      }
+    },
+    "related_work": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "version",
+        "documents",
+        "notation",
+        "links",
+        "bibliography",
+        "external_dependencies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/related_document"
+          },
+          "minItems": 1
+        },
+        "notation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notation"
+          },
+          "minItems": 0
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/related_link"
+          },
+          "minItems": 0
+        },
+        "bibliography": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "external_dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_limit"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "schema",
+        "problem_id",
+        "version",
+        "root",
+        "owner",
+        "documents",
+        "results",
+        "related_work",
+        "update",
+        "question"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "schema": {
+          "$ref": "#/$defs/reference"
+        },
+        "problem_id": {
+          "type": "string",
+          "pattern": "[a-z][a-z0-9-]{0,63}"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/document"
+          },
+          "minItems": 1
+        },
+        "results": {
+          "$ref": "#/$defs/reference"
+        },
+        "related_work": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "update": {
+          "$ref": "#/$defs/update"
+        },
+        "question": {
+          "$ref": "#/$defs/question"
+        }
+      }
+    },
+    "source_span": {
+      "type": "object",
+      "required": [
+        "source",
+        "start_line",
+        "end_line",
+        "span_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span_sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "statement",
+        "origin",
+        "dependencies"
+      ],
+      "properties": {
+        "assumption_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "$ref": "#/$defs/locator"
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "source_input",
+            "explicit_postulate",
+            "established_intermediate",
+            "imported_benchmark"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "addition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addition_id",
+        "statement",
+        "purpose",
+        "status",
+        "dependencies"
+      ],
+      "properties": {
+        "addition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "$ref": "#/$defs/locator"
+        },
+        "purpose": {
+          "$ref": "#/$defs/locator"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "adopted_postulate",
+            "established_intermediate"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "model_existence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement",
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/locator"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "supported",
+            "inconsistent"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_model",
+        "subtarget",
+        "recovery_extent",
+        "regime",
+        "precision",
+        "approximation"
+      ],
+      "properties": {
+        "reference_model": {
+          "type": "string",
+          "enum": [
+            "general_relativity"
+          ]
+        },
+        "subtarget": {
+          "$ref": "#/$defs/locator"
+        },
+        "recovery_extent": {
+          "type": "string",
+          "enum": [
+            "local_causal",
+            "clock_rule",
+            "solution_sector",
+            "gravitational_dynamics",
+            "full_specified_gr",
+            "other_declared_subtarget"
+          ]
+        },
+        "regime": {
+          "$ref": "#/$defs/locator"
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "asymptotic",
+            "unresolved"
+          ]
+        },
+        "approximation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/locator"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original",
+        "interpreted",
+        "mode",
+        "source_assumptions",
+        "admissible_models",
+        "permitted_reconstructions",
+        "target",
+        "additions",
+        "source_to_target"
+      ],
+      "properties": {
+        "original": {
+          "$ref": "#/$defs/source_span"
+        },
+        "interpreted": {
+          "$ref": "#/$defs/locator"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fixed_assumption_audit",
+            "open_construction"
+          ]
+        },
+        "source_assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "minItems": 1
+        },
+        "admissible_models": {
+          "$ref": "#/$defs/model_existence"
+        },
+        "permitted_reconstructions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 0
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "additions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/addition"
+          },
+          "minItems": 0
+        },
+        "source_to_target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structural_premises",
+            "imports_target_as_premise",
+            "circularity_evidence"
+          ],
+          "properties": {
+            "structural_premises": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/assumption"
+              },
+              "minItems": 0
+            },
+            "imports_target_as_premise": {
+              "type": "boolean"
+            },
+            "circularity_evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "extent",
+        "conditions",
+        "nonvacuity",
+        "source_to_target_claim",
+        "limitations",
+        "continuation"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "verified_derivation",
+            "counterexample_to_entailment",
+            "scoped_obstruction",
+            "unresolved_search"
+          ]
+        },
+        "extent": {
+          "$ref": "#/$defs/locator"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 0
+        },
+        "nonvacuity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "evidence"
+          ],
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "unresolved",
+                "supported",
+                "inconsistent"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "minItems": 0
+            }
+          }
+        },
+        "source_to_target_claim": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 0
+        },
+        "continuation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "computation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_selected",
+            "not_run",
+            "observed",
+            "failed",
+            "stale"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "defects_found",
+            "stale"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "family_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "role",
+        "role_source",
+        "audience",
+        "entrypoint",
+        "fragments",
+        "dependencies",
+        "original_pdf",
+        "original_pdf_status",
+        "current_delivery",
+        "scientific_status",
+        "build_status",
+        "visual_status",
+        "task_status",
+        "distribution_status",
+        "pdf_path",
+        "original_source",
+        "accepted_predecessor",
+        "formal_coverage",
+        "correspondence",
+        "composition"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role_source": {
+          "$ref": "#/$defs/source_span"
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entrypoint": {
+          "$ref": "#/$defs/reference"
+        },
+        "fragments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "original_pdf": {
+          "$ref": "#/$defs/reference"
+        },
+        "original_pdf_status": {
+          "type": "string",
+          "enum": [
+            "historical_unqualified"
+          ]
+        },
+        "current_delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/delivery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scientific_status": {
+          "type": "string",
+          "enum": [
+            "not_audited",
+            "reviewed_within_scope",
+            "changes_needed",
+            "stale"
+          ]
+        },
+        "build_status": {
+          "type": "string",
+          "enum": [
+            "not_built",
+            "pending_review",
+            "current_compatible_build",
+            "stale",
+            "historical",
+            "unavailable"
+          ]
+        },
+        "visual_status": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "every_page_reviewed_current",
+            "defects_found",
+            "stale"
+          ]
+        },
+        "task_status": {
+          "type": "string",
+          "enum": [
+            "no_target_local_execution_link",
+            "linked_target_local_execution"
+          ]
+        },
+        "distribution_status": {
+          "type": "string",
+          "enum": [
+            "private_draft",
+            "unchanged_existing_distribution",
+            "authorized_release"
+          ]
+        },
+        "pdf_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_source": {
+          "$ref": "#/$defs/reference"
+        },
+        "accepted_predecessor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formal_coverage": {
+          "$ref": "#/$defs/reference"
+        },
+        "correspondence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "schema",
+        "family_id",
+        "version",
+        "root",
+        "role",
+        "documents",
+        "shared_dependencies",
+        "bibliography_evidence",
+        "conventions",
+        "overlap",
+        "delivery_limit"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "schema": {
+          "$ref": "#/$defs/reference"
+        },
+        "family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/family_document"
+          },
+          "minItems": 1
+        },
+        "shared_dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "bibliography_evidence": {
+          "$ref": "#/$defs/reference"
+        },
+        "conventions": {
+          "type": "object",
+          "required": [
+            "engine",
+            "bibliography_style",
+            "template",
+            "notation",
+            "bibliography",
+            "bibliography_conversion_review"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "engine": {
+              "const": "typst",
+              "type": "string"
+            },
+            "bibliography_style": {
+              "const": "apa",
+              "type": "string"
+            },
+            "template": {
+              "$ref": "#/$defs/reference"
+            },
+            "notation": {
+              "$ref": "#/$defs/reference"
+            },
+            "bibliography": {
+              "$ref": "#/$defs/reference"
+            },
+            "bibliography_conversion_review": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "overlap": {
+          "type": "object",
+          "required": [
+            "source",
+            "relation",
+            "correspondence_review"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/source_span"
+            },
+            "relation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "correspondence_review": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reference"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "delivery_limit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "typst_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "document_id",
+        "label",
+        "composition",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "typst_label",
+          "type": "string"
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "lean_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "source",
+        "module",
+        "declaration",
+        "declaration_kind",
+        "target",
+        "export"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "lean_declaration",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration_kind": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "theorem",
+            "axiom",
+            "opaque",
+            "inductive",
+            "constructor",
+            "recursor"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "export": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "provenance_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "source_span",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "state",
+        "applicability",
+        "evidence",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "incomplete",
+            "not_applicable"
+          ]
+        },
+        "applicability": {
+          "type": "string",
+          "enum": [
+            "current",
+            "stale",
+            "unavailable",
+            "historical",
+            "unverified"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "correspondence_status": {
+      "type": "object",
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "changes_needed",
+            "stale"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "document_id",
+        "entrypoint",
+        "includes",
+        "bibliography",
+        "figures",
+        "templates",
+        "fonts",
+        "packages",
+        "data",
+        "label_inventory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entrypoint": {
+          "$ref": "#/$defs/reference"
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "bibliography": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "fonts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "label_inventory": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "frozen_target": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "target_id",
+        "problem_id",
+        "problem_version",
+        "source_model",
+        "question",
+        "declarations",
+        "environment_closure",
+        "assumptions",
+        "trust_policy",
+        "toolchain",
+        "exporter",
+        "rechecker",
+        "scientific_domain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_model": {
+          "$ref": "#/$defs/reference"
+        },
+        "question": {
+          "$ref": "#/$defs/reference"
+        },
+        "declarations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "module",
+              "declaration",
+              "declaration_kind",
+              "target_specification_source",
+              "elaborated_type",
+              "serializer"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              },
+              "declaration": {
+                "type": "string",
+                "minLength": 1
+              },
+              "declaration_kind": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "theorem"
+                ]
+              },
+              "elaborated_type": {
+                "$ref": "#/$defs/reference"
+              },
+              "serializer": {
+                "$ref": "#/$defs/reference"
+              },
+              "target_specification_source": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "environment_closure": {
+          "$ref": "#/$defs/reference"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "trust_policy": {
+          "$ref": "#/$defs/reference"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "rechecker": {
+          "$ref": "#/$defs/reference"
+        },
+        "scientific_domain": {
+          "type": "string",
+          "enum": [
+            "source_ontology",
+            "adopted_gr_benchmark",
+            "explicit_reconstruction"
+          ]
+        }
+      }
+    },
+    "declaration_export": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "target",
+        "module",
+        "declaration",
+        "declaration_kind",
+        "source",
+        "universe_parameters",
+        "elaborated_type",
+        "serializer",
+        "declaration_dependencies",
+        "environment_closure",
+        "exporter",
+        "run"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration_kind": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "theorem",
+            "axiom",
+            "opaque",
+            "inductive",
+            "constructor",
+            "recursor"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "universe_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "elaborated_type": {
+          "$ref": "#/$defs/reference"
+        },
+        "serializer": {
+          "$ref": "#/$defs/reference"
+        },
+        "declaration_dependencies": {
+          "$ref": "#/$defs/reference"
+        },
+        "environment_closure": {
+          "$ref": "#/$defs/reference"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "run": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "axiom_policy": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "policy_id",
+        "toolchain",
+        "permitted",
+        "forbidden",
+        "native_trust",
+        "native_mechanism_inventory",
+        "trusted_execution_closure",
+        "review"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        },
+        "permitted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "native_trust": {
+          "type": "string",
+          "enum": [
+            "forbidden",
+            "separately_reviewed"
+          ]
+        },
+        "native_mechanism_inventory": {
+          "$ref": "#/$defs/reference"
+        },
+        "trusted_execution_closure": {
+          "$ref": "#/$defs/reference"
+        },
+        "review": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "formal_check": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "target",
+        "target_approval",
+        "exports",
+        "input_closure",
+        "toolchain",
+        "exporter",
+        "rechecker",
+        "trust_policy",
+        "target_match",
+        "axiom_audit",
+        "kernel_recheck",
+        "runs",
+        "scientific_review",
+        "nonvacuity_review",
+        "admission"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        },
+        "input_closure": {
+          "$ref": "#/$defs/reference"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "rechecker": {
+          "$ref": "#/$defs/reference"
+        },
+        "trust_policy": {
+          "$ref": "#/$defs/reference"
+        },
+        "target_match": {
+          "$ref": "#/$defs/observation"
+        },
+        "axiom_audit": {
+          "$ref": "#/$defs/observation"
+        },
+        "kernel_recheck": {
+          "$ref": "#/$defs/observation"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        },
+        "scientific_review": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "nonvacuity_review": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "admission": {
+          "$ref": "#/$defs/owner"
+        },
+        "target_approval": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "document_id",
+        "composition",
+        "claims",
+        "review_state",
+        "reviewer",
+        "checked_dimensions",
+        "findings",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "narrative",
+              "evidence_kind",
+              "evidence",
+              "result_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "narrative": {
+                "$ref": "#/$defs/typst_locator"
+              },
+              "evidence_kind": {
+                "type": "string",
+                "enum": [
+                  "formal",
+                  "conditional_formal",
+                  "nonformal_argument",
+                  "interpretation",
+                  "methodology",
+                  "open_specification"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/reference"
+                },
+                "minItems": 1
+              },
+              "result_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "review_state": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "changes_needed"
+          ]
+        },
+        "reviewer": {
+          "$ref": "#/$defs/owner"
+        },
+        "checked_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "quantifiers",
+              "premises",
+              "domain",
+              "precision",
+              "locality",
+              "dimensions",
+              "solution_class",
+              "repeated_claims"
+            ]
+          },
+          "minItems": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "publication_dependency": {
+      "type": "object",
+      "required": [
+        "source",
+        "logical_path",
+        "role",
+        "non_secret"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "logical_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "source",
+            "include",
+            "bibliography",
+            "figure",
+            "template",
+            "font",
+            "package",
+            "data",
+            "formal_evidence",
+            "correspondence"
+          ]
+        },
+        "non_secret": {
+          "const": true,
+          "type": "boolean"
+        }
+      }
+    },
+    "artifact_document": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "audience",
+        "owner",
+        "source_version",
+        "problem_refs",
+        "result_refs",
+        "entrypoint",
+        "fragments",
+        "dependencies",
+        "expected_pdf",
+        "canonical_pdf",
+        "argument_status",
+        "scientific_review_refs",
+        "editorial_review_refs",
+        "formal_evidence",
+        "correspondence_refs",
+        "composition",
+        "channel",
+        "bibliography"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "standalone",
+            "assembled",
+            "independent_fragment",
+            "draft",
+            "review_note",
+            "incomplete_note",
+            "counterexample"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "entrypoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fragments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/publication_dependency"
+          },
+          "minItems": 1
+        },
+        "expected_pdf": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_pdf": {
+          "type": "string",
+          "minLength": 1
+        },
+        "argument_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_review_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "editorial_review_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "formal_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "correspondence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "research_draft",
+            "accepted_result"
+          ]
+        },
+        "bibliography": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "backend",
+                "style",
+                "databases"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "backend": {
+                  "const": "typst_native",
+                  "type": "string"
+                },
+                "style": {
+                  "const": "apa",
+                  "type": "string"
+                },
+                "databases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "artifact_manifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "delivery_id",
+        "version",
+        "owner",
+        "research_roots",
+        "documents",
+        "excluded",
+        "delivery_root",
+        "runtime_profile",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "delivery_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "research_roots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_document"
+          },
+          "minItems": 1
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "non_secret",
+              "classification",
+              "reason",
+              "assertion_free_review"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "$ref": "#/$defs/reference"
+              },
+              "non_secret": {
+                "const": true,
+                "type": "boolean"
+              },
+              "classification": {
+                "type": "string",
+                "enum": [
+                  "infrastructure",
+                  "vendor",
+                  "generated_temporary"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assertion_free_review": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "delivery_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime_profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "limits": {
+          "type": "object",
+          "required": [
+            "total_milliseconds",
+            "memory_bytes",
+            "processes",
+            "diagnostic_bytes",
+            "staging_output_bytes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "total_milliseconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memory_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "processes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "diagnostic_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "staging_output_bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "target_approval": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "target",
+        "owner",
+        "decision",
+        "evidence",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    }
+  }
+}

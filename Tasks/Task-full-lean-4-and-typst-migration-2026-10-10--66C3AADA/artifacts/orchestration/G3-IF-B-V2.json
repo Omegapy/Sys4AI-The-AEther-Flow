@@ -1,0 +1,256 @@
+{
+  "candidate_version": 2,
+  "assignment_id": "IF-B",
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 3,
+  "subtask": "INTERFACES",
+  "status": "complete_independent_design_with_explicit_adoption_gates",
+  "perspective": "Owner adoption, preservation, execution/publication and reader boundaries",
+  "contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/contract-IF-B.json",
+    "sha256": "d343d7bab80bd11e1e73183e6e737b409e49bd0cbe9fe7152fe954d6e187c064"
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_8c6693c446c3e5d94d587126ee6d59e58970a920e222492de1ba00383e413fc3.json",
+    "sha256": "8c6693c446c3e5d94d587126ee6d59e58970a920e222492de1ba00383e413fc3"
+  },
+  "inputs": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-POLICY-INTERFACES.json",
+      "sha256": "662c04eefbd945d7e9f8bbd513b4e4c5c49e965d33d5a3f9247325ccdb5931af"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-MEMORY-INTERFACES.json",
+      "sha256": "d687648a4535f1eb283431460ef56a7f7e24e214221e6340faade70a5ecef4cd"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/INVENTORY-RESULT.json",
+      "sha256": "f06da67ae1bd2a7fded3cc97b42d28730f3ee3ed1c28c33177727edfa7bd4877"
+    },
+    {
+      "path": "TRDs/trd_aether-flow-full-lean-4-and-typst-migration_2026-10-09.md",
+      "sha256": "af8aececd655752be6f4f68febbe6a5806c65f9f2cdc672e422b4a91d4946ad6"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G2/generation-3-grant-map.json",
+      "sha256": "412805ee1970d89ceffb5212645bf9eed78e55a1a19824163de342b688c413ae"
+    }
+  ],
+  "solution": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+    "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+  },
+  "type_contract": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/v2-type-contract.json",
+    "sha256": "8066d5960d173a9ea490da711a93f59e522d66df7cb47768c82b5246fec526a6"
+  },
+  "owner_evidence": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/owner-evidence.json",
+    "sha256": "332c290c7d46529dbb7159feebcdebaff387e9105083e3a3ab30a560079b214b"
+  },
+  "source_bindings": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/source-bindings.json",
+    "sha256": "7ec2de1dc8be51142d26d7f3e4254a5d592c983e8ff6128af67c8f4fdc91f2fe"
+  },
+  "revalidation": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/revalidation-contract-v2.json",
+    "sha256": "ae8217b201e568b39d4513a8121a924c9cdcffab01e480f64a8e45661e70e703"
+  },
+  "gates": [
+    {
+      "id": "G-NS",
+      "state": "required_physics_adapter_change",
+      "targets": [
+        "tools/physics/source_records.py",
+        "tools/physics/validate_delivery.py"
+      ],
+      "route": "Add exact approved migration worker namespace and pure version dispatch; preserve current/retained distinction.",
+      "source_ids": [
+        "physics_namespace",
+        "pure_history"
+      ]
+    },
+    {
+      "id": "G-GUARD",
+      "state": "supported_route_pending_exact_operation",
+      "targets": [
+        ".agents/skills/memory/scripts",
+        ".agents/skills/ontology/scripts",
+        "control_records/ontology/guard-bootstrap",
+        "ontology-advanced.yaml"
+      ],
+      "route": "preview_repair/apply/recover with actual backend, exact full candidate bundle and fresh current setup grant; companion last.",
+      "source_ids": [
+        "guard_scope",
+        "guard_manifest"
+      ]
+    },
+    {
+      "id": "G-PACKAGE-META",
+      "state": "hold_until_exact_package_adoption_established",
+      "targets": [
+        ".agents/skills/ontology/assets/project-app/owner-compatibility.json"
+      ],
+      "route": "Complete explicitly reviewed authored-package adoption, retained predecessor and subsequent public bundle build/publish. Guard repair and runtime bundle publisher do not publish this metadata. No unsupported helper name is asserted.",
+      "source_ids": [
+        "reader_package",
+        "reader_compatibility"
+      ]
+    },
+    {
+      "id": "G-CONFIG",
+      "state": "hold_until_project_owner_config_route_established",
+      "targets": [
+        "memory.yaml",
+        "ontology.yaml"
+      ],
+      "route": "Only exact scoped project-owned config adoption with full candidate validation and preserved publication/identity bindings is potentially applicable. No generic memory/ontology configure/publish API exists. Alternatively keep already selected paths and use accepted readable projections where all requirements still hold.",
+      "source_ids": [
+        "memory_config",
+        "ontology_config",
+        "ontology_integration"
+      ]
+    },
+    {
+      "id": "G-ROLE",
+      "state": "hold_live_pair_replacement",
+      "targets": [
+        "Roles"
+      ],
+      "route": "Preserve live manager/participant pairs; separately reviewed local role authorship plus role-owner validation/reindex and fresh catalog for new assignments. No role.update API.",
+      "source_ids": [
+        "role_updates"
+      ]
+    },
+    {
+      "id": "G-LIVE",
+      "state": "mandatory_execution_invariant",
+      "targets": [
+        "tools/physics/source_records.py",
+        "tools/physics/validate_research.py",
+        "tools/physics/validate_delivery.py",
+        "tools/physics/research_links.py",
+        "tools/physics/run_confined.py",
+        "tools/physics/build.py"
+      ],
+      "route": "Revalidate actual live-file results; every bound downstream upstream-verification digest change requires transitive owner reconciliation, subtask.revise, exact input handshake and complete category-specific current-round evidence. No immutable wrapper substitution.",
+      "source_ids": [
+        "task_results"
+      ]
+    },
+    {
+      "id": "G-PLAN",
+      "state": "mandatory_execution_order",
+      "targets": [
+        "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json"
+      ],
+      "route": "Defer managed plan mutations until the last boundary after operations requiring old manager-input admission; check actual remaining Task/owner gates. If earlier mutation is necessary, use stopped/reconciled manager replacement with exact new inputs and current-generation result revalidation. assignment.inputs forbids manager; reconnect is not rebind.",
+      "source_ids": [
+        "task_results",
+        "plan_mutation"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "The interface contract defines typed locators, dependency closure, current status, correspondence, schema dispatch and historical-only v1 access with existing two-key references intact.",
+      "status": "addressed_in_complete_candidate",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/owner-evidence.json",
+          "sha256": "332c290c7d46529dbb7159feebcdebaff387e9105083e3a3ab30a560079b214b"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/v2-type-contract.json",
+          "sha256": "8066d5960d173a9ea490da711a93f59e522d66df7cb47768c82b5246fec526a6"
+        }
+      ]
+    },
+    {
+      "criterion": "Each protected package/authority change names a supported review/adoption/rebinding route and retained predecessor; an unavailable route blocks that change rather than granting depot edits.",
+      "status": "addressed_in_complete_candidate",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/owner-evidence.json",
+          "sha256": "332c290c7d46529dbb7159feebcdebaff387e9105083e3a3ab30a560079b214b"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/v2-type-contract.json",
+          "sha256": "8066d5960d173a9ea490da711a93f59e522d66df7cb47768c82b5246fec526a6"
+        }
+      ]
+    },
+    {
+      "criterion": "The exact manager, category teams, role discovery, frozen packets, scientific review, native settings and write grants remain owned by the existing Task workflow.",
+      "status": "addressed_in_complete_candidate",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/interface-contract-v2.md",
+          "sha256": "6be52815fad3dd66caecd07e47115f7a473982e39d4b3ced061440066f33e742"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/owner-evidence.json",
+          "sha256": "332c290c7d46529dbb7159feebcdebaff387e9105083e3a3ab30a560079b214b"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/v2-type-contract.json",
+          "sha256": "8066d5960d173a9ea490da711a93f59e522d66df7cb47768c82b5246fec526a6"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    "typed formal/narrative provenance",
+    "closed v2 schemas and inert v1 historical dispatch",
+    "frozen target/dependency/trust contract",
+    "independent acceptance statuses and scientific source separation",
+    "current/retained Task admission and exact worker namespace",
+    "immutable publication history and exact-request recovery",
+    "complete nine-paper family and TeX retirement",
+    "guard repair, package metadata/runtime, project config, role and knowledge owner boundaries",
+    "shared-live-file result revalidation and managed-plan mutation timing"
+  ],
+  "verification_level": "static source inspection and pure owner-scope function probes",
+  "protected_state": "No live product, canonical Task, role, memory, ontology, policy, package, PDF or protected-source edits. Own IF-B evidence only.",
+  "uncertainty": [
+    "No live guard backend, package/config adoption or runtime qualification was exercised.",
+    "No existing general package-metadata replacement or source-selection configuration mutation API was found; affected target gates remain explicit.",
+    "No Lean API/toolchain/version claim is made before runtime/formal selection.",
+    "Current owner writes remain manager-only where required; candidate approval cannot itself perform them."
+  ],
+  "independence": "Same frozen input packet; no sibling output read; no nested agents; native model/effort inherited unchanged.",
+  "verification": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/verification-v2.json",
+    "sha256": "8607e0b307aa2269ea314e8351e02bb20e773eb272cc82fae207654979f311e3"
+  },
+  "collaboration_checkpoints": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/collaboration-checkpoints-v2.json",
+    "sha256": "7e61c7510e264d37450cedcdc1326290e50a2de7b45b6997e74caff9d70dd7e2"
+  },
+  "predecessor": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-B/candidate.json",
+    "sha256": "cddb5c2c91cc191040f2e869dc5c0504126d873596a361a9b260219b594ffc3d"
+  },
+  "correction_packet": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/correction-IF-B-v2.json",
+    "sha256": "d80278a8586902825c8d419f995172581f3eeb0381ea666e573a6f41834378f6"
+  },
+  "assigned_review": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G3-IF-RB-V1.json",
+    "sha256": "5ccdb2868b28fa9995666e5d78cf181da0b60ccd110b30f4cad22601d6bc331f"
+  },
+  "correction": {
+    "finding": "IF-RB-001",
+    "status": "addressed",
+    "scope": "Mandatory downstream subtask revision and current-round gates only; unchanged content and prior owner-adoption gates retained."
+  }
+}

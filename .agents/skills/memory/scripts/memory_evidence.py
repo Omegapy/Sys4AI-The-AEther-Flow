@@ -24,15 +24,35 @@ def installed_helper(root, name):
     return module
 
 
-def read_task(root, path):
+def task_bytes(root, path, helper=None):
+    """Bound only an exact canonical Task through its installed selected owner."""
     require(path.startswith("Tasks/") and path.endswith("/task.json"), "invalid_task_path", "Expected exact canonical Task path.")
-    canonical = decode_json_yaml(safe_read_bytes(root, path, max_bytes=2_000_000))
-    helper = installed_helper(root, "task")
+    folder = safe_path(root, path).parent
+    require(folder.parent == Path(root) / "Tasks", "invalid_task_path", "Expected one canonical Task folder.")
+    helper = installed_helper(root, "task") if helper is None else helper
+    try:
+        entry = helper.capacity_policy(folder)
+        limit = entry["state_max_bytes"] if entry is not None else helper.MAX_JSON_BYTES
+        raw = safe_read_bytes(root, path, max_bytes=limit)
+        canonical = decode_json_yaml(raw)
+        require(isinstance(canonical, dict), "invalid_task", "Canonical Task must be an object.")
+        helper.state_capacity(canonical, folder)
+    except helper.TaskError as exc:
+        raise MemoryError("invalid_task", "Installed Task capacity/identity inspection failed.") from exc
+    return raw, helper
+
+
+def read_task(root, path, *, expected_sha256=None):
+    raw, helper = task_bytes(root, path)
+    if expected_sha256 is not None:
+        require(sha256(raw) == expected_sha256, "task_changed", "Canonical Task changed after review.")
+    canonical = decode_json_yaml(raw)
     try:
         state, errors, _ = helper.validate_task_folder(safe_path(root, path).parent)
     except helper.TaskError as exc:
         raise MemoryError("invalid_task", "Installed Task inspection is unavailable or reports invalid state.") from exc
     require(not errors and state == canonical, "invalid_task", "Canonical Task fails the installed read-only validator.", {"codes": [e.get("code") for e in errors]})
+    require(task_bytes(root, path, helper)[0] == raw, "task_changed", "Canonical Task changed during owner inspection.")
     if state.get('orchestration', {}).get('version') == 2:
         try:
             helper.orch.native.controller(state['orchestration']['controller_origin'])

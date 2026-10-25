@@ -1,0 +1,34 @@
+{
+  "operation_id": "native_run_context_finding1",
+  "thread_id": "native_qualification",
+  "reply_to": "MANAGER-G5.native_qualification_finding1",
+  "supersedes": null,
+  "subtask": "NATIVE-TRUST",
+  "type": "finding",
+  "title": "Stored runs must match exact qualified policy and environment",
+  "body": "Manager direct source review: _native_observation verifies the policy self-hash and environment keys but not the actual qualified policy/environment values. Export validation excludes only its primary object root from startup LEAN_PATH. A rehashed allow-default policy or a different candidate-writable shadow search root should fail stored evidence validation. Bind actual deterministic phase/profile/declared-input/staging policy and exact allowed module roots/environment, rather than treating self-consistency as qualification.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "requested_response": "Correct the pure gate and retain focused altered-policy/environment/search-root rejection evidence; preserve exact owner and actual execution checks.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+      "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-review-snapshot01/formal_check.py",
+      "sha256": "62d37ac33fae0c6231a38a6cc392602cedcf8360a5066196158b4402dab0af74"
+    }
+  ],
+  "limitations": [
+    "WIP snapshot62d37ac3, not final acceptance. This is the existing qualified-context/non-shadowing requirement, not a new authority system."
+  ],
+  "material": true
+}

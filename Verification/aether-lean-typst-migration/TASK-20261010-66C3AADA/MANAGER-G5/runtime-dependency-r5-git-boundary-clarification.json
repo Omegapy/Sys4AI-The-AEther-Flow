@@ -1,0 +1,39 @@
+{
+  "kind": "attributed_authority_wording_clarification",
+  "task_revision": 1046,
+  "contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-RUNTIME-dependency-round5.json",
+    "sha256": "427b1c3d7f97b8f11341eecae551db247853ff49c8fda9ceccb3c08b222db39f"
+  },
+  "release": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-dependency-r5-preparation-release.json",
+    "sha256": "caf1651f122791f2981567e4daf409ff7e3c96fc26ca535c964b63aae300ea91"
+  },
+  "origin": "Root direct coordination message; correction of root's earlier shorthand, not a newly requested user approval.",
+  "earlier_interpretation": "Manager and runtime worker treated No Git as excluding read-only queries and began checking existing alternatives; no Git/cache/download/extraction command was executed.",
+  "clarification": "The user has not forbidden read-only Git inspection. Necessary read-only provenance queries are within authorized implementation. Prohibited: Git mutations, staging/commits, pushes, branch/remote/config changes and publication.",
+  "root_source_observation": {
+    "chunks": [
+      "ebd78b",
+      "b3d447",
+      "cfff31"
+    ],
+    "observed_commands": [
+      "rev-parse",
+      "name-rev --tags",
+      "config --get",
+      "remote get-url",
+      "remote -v"
+    ],
+    "cwd": "explicit mathlib package cwd",
+    "additional_observation": "Canonical --repo bypasses the fork HEAD warning at Warning195.",
+    "attribution_limit": "These are root source observations, not new manager or worker execution; actual reachable path including HEAD behavior remains the runtime owner's before-use duty."
+  },
+  "current_phase_unchanged": "Source-only preparation. No Git/cache/extraction command now. No lower-level bypass solely to avoid legitimate read-only provenance.",
+  "next_binding": "Later concrete staged-operation contract must explicitly enumerate permitted read-only commands, pin executable/environment/cwd and preserve the no-mutation boundary through normal stopped-owner material inputs before any operation.",
+  "recipient": "/root/migration_manager_g5/runtime_revalidation",
+  "actual_relay_tool": "collaboration.send_message",
+  "actual_relay_return": null,
+  "acknowledgement_inferred": false,
+  "canonical_mutations": 0
+}

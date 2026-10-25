@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "observations": [
+    {
+      "case": "ontology-exact6M-read",
+      "passed": true,
+      "canonical_sha256": "98ec05d03a7af1d6f3cf8a8ab8f8a25b92b7a739b7d71d31392b8a8a1bde7c42"
+    },
+    {
+      "case": "ontology-wrong-digest",
+      "passed": true,
+      "rejection": "task_changed"
+    },
+    {
+      "case": "ontology-nonobject-[]",
+      "passed": true,
+      "rejection": "invalid_task"
+    },
+    {
+      "case": "ontology-nonobject-null",
+      "passed": true,
+      "rejection": "invalid_task"
+    },
+    {
+      "case": "ontology-same-revision-drift-after-real-validation",
+      "passed": true,
+      "rejection": "task_changed"
+    },
+    {
+      "case": "memory-exact6M-read",
+      "passed": true,
+      "canonical_sha256": "98ec05d03a7af1d6f3cf8a8ab8f8a25b92b7a739b7d71d31392b8a8a1bde7c42"
+    },
+    {
+      "case": "memory-wrong-digest",
+      "passed": true,
+      "rejection": "task_changed"
+    },
+    {
+      "case": "memory-nonobject-[]",
+      "passed": true,
+      "rejection": "invalid_shape"
+    },
+    {
+      "case": "memory-nonobject-null",
+      "passed": true,
+      "rejection": "invalid_shape"
+    },
+    {
+      "case": "memory-same-revision-drift-after-real-validation",
+      "passed": true,
+      "rejection": "task_changed"
+    },
+    {
+      "case": "both-actual-manager-enumerations-at6M",
+      "passed": true
+    },
+    {
+      "case": "ontology-current-manager-binding-at6M",
+      "passed": true,
+      "limit": "Isolated copied authority only; no native publisher grant or publication."
+    },
+    {
+      "case": "ontology-null-binding-digest",
+      "passed": true,
+      "rejection": "invalid_digest"
+    },
+    {
+      "case": "ontology-ordinary2M-bound-unchanged",
+      "passed": true,
+      "rejection": "input_too_large"
+    },
+    {
+      "case": "memory-ordinary-explicit2M-bound-unchanged",
+      "passed": true,
+      "rejection": "unsafe_file"
+    }
+  ],
+  "source_manifest": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-owner-readers-r603-v2/adoption-manifest.json",
+    "sha256": "390f4a758797ca4325c0d5207252cba3a5f406fd23b18d747c64a863662b4cf1"
+  },
+  "script": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/check_capacity_owner_readers_v2.py",
+    "sha256": "27886fd51ba858cd16a0f1bda5e1b9cf39dc1593d5e1cb39ddd0df9976a894cc"
+  },
+  "limits": [
+    "Complete staged owner modules and valid isolated6M Task with actual pinned provider.",
+    "Only drift injection wraps real validation; no owner/capacity/provider checks mocked.",
+    "No live source, canonical Task, native process, publication or qualification changes."
+  ]
+}

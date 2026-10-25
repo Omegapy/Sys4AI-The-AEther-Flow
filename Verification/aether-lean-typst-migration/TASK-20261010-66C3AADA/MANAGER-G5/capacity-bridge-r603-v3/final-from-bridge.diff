@@ -1,0 +1,54 @@
+--- temporary/task_state.py
++++ final/task_state.py
+@@ -125,7 +125,7 @@
+ # Exact selected-project maintenance input; no caller-controlled capacity flag.
+ CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+ CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+-MIGRATION_CAPACITY_POLICY_SHA256 = "d68df0387cf03f4914670078140941c6f3f8ae8582bee210174303256a260e03"
++MIGRATION_CAPACITY_POLICY_SHA256 = "ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7"
+ MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+@@ -500,12 +500,7 @@
+     check_regular_file(path, "Task capacity policy")
+     with path.open("rb") as handle:
+         raw = handle.read(16_385)
+-    # Temporary exact transition: this selected Task's two reviewed policies.
+-    # Both still undergo the original project/path/identity/ancestry checks.
+-    accepted = (expected,)
+-    if folder.name == MIGRATION_CAPACITY_TASK_FOLDER:
+-        accepted += ("ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7",)
+-    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() not in accepted:
++    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != expected:
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
+     policy = json.loads(raw)
+     entries = [entry for entry in policy["exceptions"] if entry["task_id"] == task_id]
+@@ -1706,6 +1701,12 @@
+         result["latest_response_path"] = str(folder / state["last_response"]["path"]) if state["last_response"] else None
+         return result
+ 
++    # Bind the small read projection to the exact bytes validated by this owner.
++    # A same-revision substitution after catalog validation must not be returned.
++    _, canonical_text = read_task_json(folder)
++    if canonical_text != task_json_text(canonical_state(state), folder):
++        raise TaskError(EXIT_INTEGRITY, "TASK_SOURCE_CHANGED", "Canonical Task changed during the read.")
++    canonical_bytes = canonical_text.encode("utf-8")
+     latest_path = folder / state["last_response"]["path"] if state["last_response"] else None
+     relevant_files: list[str] = []
+     if latest_path and latest_path.is_file():
+@@ -1715,6 +1716,15 @@
+             relevant_files = re.findall(r"^- `([^`]+)`", section.group(1), re.MULTILINE)
+     result["continuation"] = {
+         "task_id": state["task_id"],
++        "sha256": hashlib.sha256(canonical_bytes).hexdigest(),
++        "canonical_bytes": len(canonical_bytes),
++        "name": state["name"][:MAX_NAME],
++        "last_response": state["last_response"],
++        "completion_evidence": [
++            {key: row[key][:2000] for key in ("criterion", "evidence", "result", "verification")
++             if isinstance(row.get(key), str)}
++            for row in state.get("completion_evidence", [])[:20] if isinstance(row, dict)
++        ],
+         "folder": state["folder_name"],
+         "status": state["status"],
+         "revision": state["revision"],

@@ -1,0 +1,94 @@
+{
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--start",
+    "2026-10-22 16:25:18",
+    "--end",
+    "2026-10-22 16:25:54",
+    "--style",
+    "compact",
+    "--predicate",
+    "process == \"kernel\" AND eventMessage CONTAINS \"curl(75174)\" AND eventMessage CONTAINS \"deny(1)\""
+  ],
+  "returncode": 0,
+  "stdout": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-dependency-r5-phase3-attempt3-denials.stdout.txt",
+    "sha256": "9f40c8da6b00bf4bde497dec9e3282777c3fa1af3a1b965f9c83bff257f659cb",
+    "bytes": 1422003
+  },
+  "stderr": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-dependency-r5-phase3-attempt3-denials.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "parsed_rows": 12283,
+  "unique_denials": [
+    {
+      "operation_target": "file-read-metadata /System/Cryptexes/OS",
+      "matching_log_lines": 8,
+      "sample": "2026-10-22 16:25:20.982 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-metadata /System/Cryptexes/OS"
+    },
+    {
+      "operation_target": "file-read-data /dev/dtracehelper",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.983 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-data /dev/dtracehelper"
+    },
+    {
+      "operation_target": "file-read-metadata /var",
+      "matching_log_lines": 4043,
+      "sample": "2026-10-22 16:25:20.983 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-metadata /var"
+    },
+    {
+      "operation_target": "mach-lookup com.apple.system.notification_center",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.983 E  kernel[0:133743e] (Sandbox) Sandbox: curl(75174) deny(1) mach-lookup com.apple.system.notification_center"
+    },
+    {
+      "operation_target": "mach-lookup com.apple.system.opendirectoryd.libinfo",
+      "matching_log_lines": 9,
+      "sample": "2026-10-22 16:25:20.984 E  kernel[0:133743e] (Sandbox) Sandbox: curl(75174) deny(1) mach-lookup com.apple.system.opendirectoryd.libinfo"
+    },
+    {
+      "operation_target": "file-read-metadata /etc",
+      "matching_log_lines": 8206,
+      "sample": "2026-10-22 16:25:20.984 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-metadata /etc"
+    },
+    {
+      "operation_target": "file-read-data /usr/bin",
+      "matching_log_lines": 2,
+      "sample": "2026-10-22 16:25:20.985 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-data /usr/bin"
+    },
+    {
+      "operation_target": "mach-lookup com.apple.logd",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.985 E  kernel[0:133743e] (Sandbox) Sandbox: curl(75174) deny(1) mach-lookup com.apple.logd"
+    },
+    {
+      "operation_target": "file-read-metadata /System/Cryptexes/App",
+      "matching_log_lines": 7,
+      "sample": "2026-10-22 16:25:20.985 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-metadata /System/Cryptexes/App"
+    },
+    {
+      "operation_target": "file-read-metadata /Users/alex.omegapy",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.985 E  kernel[0:133756b] (Sandbox) Sandbox: curl(75174) deny(1) file-read-metadata /Users/alex.omegapy"
+    },
+    {
+      "operation_target": "file-read-data /Library/Preferences/.GlobalPreferences.plist",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.985 E  kernel[0:133756c] (Sandbox) Sandbox: curl(75174) deny(1) file-read-data /Library/Preferences/.GlobalPreferences.plist"
+    },
+    {
+      "operation_target": "mach-lookup com.apple.SystemConfiguration.configd",
+      "matching_log_lines": 1,
+      "sample": "2026-10-22 16:25:20.986 E  kernel[0:133743e] (Sandbox) Sandbox: curl(75174) deny(1) mach-lookup com.apple.SystemConfiguration.configd"
+    },
+    {
+      "operation_target": "file-read-data /Library/Preferences/com.apple.networkd.plist",
+      "matching_log_lines": 2,
+      "sample": "2026-10-22 16:25:20.988 E  kernel[0:133756e] (Sandbox) Sandbox: curl(75174) deny(1) file-read-data /Library/Preferences/com.apple.networkd.plist"
+    }
+  ],
+  "limits": "Only exact curl PID and original 36-second operation window. Counts are matching emitted log lines, not all operations; duplicate summary lines may be present. No new network/process run."
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "attributed_external_source_lead_for_later_binding",
+  "origin": "Root direct read-only web inspection during RUNTIME preparation; no local source files supplied or worker invocation.",
+  "current_task_revision": 1046,
+  "not_current_worker_input": true,
+  "current_phase_unchanged": true,
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/293d5d0c0c3f3dded4688b3ccd6a33939ac5102b/CMakeLists.txt",
+      "observation": "Default LEANTAR_VERSION v0.1.20 and digama0/leangz release origin. find_program/LEANTAR override means this alone does not attest bundled binary source."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/digama0/leangz/v0.1.20/Cargo.toml",
+      "observation": "leantar target maps to src/tar.rs."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/digama0/leangz/v0.1.20/src/tar.rs",
+      "observation": "Lines 149\u2013245 parse base overrides and call ltar::unpack; multiple archives may run in parallel with aggregated errors."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/digama0/leangz/v0.1.20/src/ltar.rs",
+      "observation": "Lines 378\u2013400 join archive paths to selected basedir without a lexical containment check at that site. Lines 420\u2013431 create parent directories. Lines 463\u2013501 save sequentially, with rollback removing already saved paths on save error."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/digama0/leangz/v0.1.20/src/lib.rs",
+      "observation": "Lines 18\u201326 create a NamedTempFile in destination parent then persist(target)."
+    }
+  ],
+  "bounded_implication": "Base redirection alone does not establish confinement or no-clobber. Later concrete operation must account for entry validation, empty-stage/collision behavior and actual containment. This is a source lead, not a complete security audit.",
+  "unresolved_identity": "GitHub git-ref API did not resolve v0.1.20 through the root web tool; no immutable tag commit or local binary/source equivalence is claimed.",
+  "no_local_download_install_or_native_execution": true,
+  "next_action": "Wait for the existing owner's finite preparation and actual stop; select exact missing evidence and operation scope through the normal later material handoff. Do not expand the current frozen release or invent a bypass."
+}

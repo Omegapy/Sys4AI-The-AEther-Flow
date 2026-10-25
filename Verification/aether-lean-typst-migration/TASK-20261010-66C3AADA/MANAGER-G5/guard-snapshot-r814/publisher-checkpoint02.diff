@@ -1,0 +1,63 @@
+--- checkpoint01
++++ checkpoint02
+@@ -25,7 +25,10 @@
+ PUBLISH_ORDER=[BOOT,ENGINE,CONFIG]
+ LOCK='control_records/ontology/publication.lock'
+ 
+-class RecoveryError(ValueError):pass
++class RecoveryError(ValueError):
++    def __init__(self,code,details=None):
++        self.code,self.details=code,details
++        super().__init__(code if details is None else json.dumps({'code':code,'details':details},sort_keys=True))
+ 
+ def need(ok,code):
+     if not ok:raise RecoveryError(code)
+@@ -115,6 +118,21 @@
+     need(preview['payload']['changes']==[{'path':p,'expected_sha256':expected[p],'sha256':sha(contents[p]),'content':contents[p].decode()} for p in DESTINATIONS],'preview_changes')
+     from ontology_guard_setup import _validate_bundle,_validate_changes
+     repair=decode(bound(root,old_bootstrap['repair']));_validate_changes(root,preview['payload'],repair);_validate_bundle(root,preview)
++    required={}
++    def require_ref(reference):
++        exact(reference,'path sha256')
++        need(reference['path'] not in required or required[reference['path']]==reference['sha256'],'dependency_ambiguity')
++        required[reference['path']]=reference['sha256']
++    for reference in [*preview['inputs'].values(),*preview['governance']]:require_ref(reference)
++    context=preview['backend_context']
++    for name,value in context['inputs'].items():
++        need(isinstance(value,str) and len(value)==64,'backend_input_unavailable');require_ref({'path':name,'sha256':value})
++    for name,value in context['helpers'].items():require_ref({'path':'.agents/skills/ontology/scripts/'+name,'sha256':value})
++    adapters=decode(bound(root,old_selection['adapters']))
++    for family in adapters['families'].values():
++        for adapter in family:require_ref({k:adapter[k] for k in ('path','sha256')})
++    actual={r['path']:r['sha256'] for r in m['preconditions']}
++    need(all(actual.get(name)==value for name,value in required.items()),'required_dependency_missing')
+     return m,sha(raw),contents,preview,old_selection
+ 
+ def prepost(root,path,m,mhash,contents):
+@@ -176,10 +194,22 @@
+     definitions=decode(bound(root,selection['contract']));return _backend(root,bound(root,definitions['shapes']).decode(),preview['payload'])
+ 
+ def fresh_check(root,path,m):
+-    result=subprocess.run([sys.executable,'-I','-B',str(root/m['validator']['path']),str(root),path],stdin=subprocess.DEVNULL,capture_output=True,timeout=60,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+-    need(result.returncode==0 and len(result.stdout)<=250000 and not result.stderr,'fresh_validation_failed')
+-    observed=decode(result.stdout)
+-    need(observed.get('status')=='passed' and observed.get('manifest_sha256')==sha(read(root,path)),'fresh_validation_binding')
++    command=[sys.executable,'-I','-B',str(root/m['validator']['path']),str(root),path]
++    def stream(raw):
++        raw=raw or b''
++        if isinstance(raw,str):raw=raw.encode()
++        return {'bytes':len(raw),'sha256':sha(raw),'text':raw[:250000].decode('utf-8',errors='replace'),'truncated':len(raw)>250000}
++    try:
++        result=subprocess.run(command,stdin=subprocess.DEVNULL,capture_output=True,timeout=60,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
++    except subprocess.TimeoutExpired as exc:
++        raise RecoveryError('fresh_validation_timeout',{'command':command,'timeout_seconds':60,'stdout':stream(exc.stdout),'stderr':stream(exc.stderr)}) from exc
++    outcome={'command':command,'returncode':result.returncode,'stdout':stream(result.stdout),'stderr':stream(result.stderr)}
++    if result.returncode!=0 or len(result.stdout)>250000 or result.stderr:
++        raise RecoveryError('fresh_validation_failed',outcome)
++    try:observed=decode(result.stdout)
++    except (ValueError,TypeError) as exc:raise RecoveryError('fresh_validation_unreadable',outcome) from exc
++    if not isinstance(observed,dict) or observed.get('status')!='passed' or observed.get('manifest_sha256')!=sha(read(root,path)):
++        raise RecoveryError('fresh_validation_binding',outcome)
+     return observed
+ 
+ def apply(root,path,grant,*,fail_after=None):

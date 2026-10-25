@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "candidate_id": "G4-IF-B-V1",
+  "assignment_id": "G4-IF-B",
+  "subtask": "INTERFACES",
+  "task_id": "TASK-20261010-66C3AADA",
+  "execution_id": "EXEC-LEAN-TYPST-20261010",
+  "generation": 4,
+  "native_id": "/root/migration_manager_g4/interfaces_b",
+  "status": "complete_candidate_pending_assigned_review",
+  "contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G4/contract-G4-IF-B.json",
+    "sha256": "a89c45c89d7567a5d7f5b943cc0875bb0ac0e92fa196f981e65e5c1c3a872817"
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_695cb7c8cbc2b4fa9c526228f5cbb07c08b67122035c166d30b9da462c8f25d5.json",
+    "sha256": "695cb7c8cbc2b4fa9c526228f5cbb07c08b67122035c166d30b9da462c8f25d5"
+  },
+  "input_packet": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G4/if-inputs.json",
+    "sha256": "d826f8f73423d6cd2a05ef99621eacd277c1fc4844a467763038ca357bb5ff68"
+  },
+  "scope": "Complete independent interface revalidation against identical retained contract and current recovery inputs; owner/adoption/preservation/recovery perspective. Proposed artifacts only, no product mutation.",
+  "proposal": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/accepted-contract-v2.md",
+    "sha256": "f3e450569889c4e345306c68fc14674be81db577b8bfd5fef267ccda298e2cdc"
+  },
+  "artifacts": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/interfaces-v2.schema.json",
+      "sha256": "99b524ade38017e7fefe9bf8eec57a2971d6ced2df3f692001b31ffd899f95e3"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/owner-adoption-map.json",
+      "sha256": "c34c59a26c7e5e926870dfc864ea93857bc9e381f4f340371433a7a5676cb077"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/revalidation-contract.json",
+      "sha256": "570882e471152d29cc0e97dbfb77c666ad8c4c72495744de7e7903860b540205"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/physics-research-records.md",
+      "sha256": "a9465e957438a10ab5b8402f41c4a4820b68f2429b1e480fb4415cf03a0f57b5"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/physics-builds-and-recovery.md",
+      "sha256": "af200a8397dacf7c914ebaa1d86622f984b8181c599bbb5ca77eaddd54e3fbfc"
+    }
+  ],
+  "mandatory_corrections": [
+    {
+      "id": "G4-IF-B-001",
+      "affected": "Role/adoption clauses in full contract, owner map and builds guide",
+      "finding": "Preserving only active pair bytes and editing inactive roles is insufficient: actual orchestration_state.role compares the entire saved/live catalog. Any role modification can stale the active manager.",
+      "resolution": "Keep complete catalog stable during live execution. Necessary changes require actual stop/observation/reconciliation, supported replacement and original-bootstrap role adoption, actual guarded validate/reindex, fresh manager catalog/reservation/reads/activation, and every required current-generation result revalidation. No in-place refresh or helper/hash bypass.",
+      "support": [
+        "orchestration_state.py:232-259 role",
+        "orchestration_state.py:830-842 assignment.inputs",
+        "orchestration_state.py:979-990 replacement/reservation",
+        "current recovery and actual bootstrap-g4 role-adoption journal"
+      ]
+    },
+    {
+      "id": "G4-IF-B-002",
+      "affected": "Manager plan context in full contract, owner map, revalidation JSON and research-record guide",
+      "finding": "The old live-plan freeze was specific to G3; current G4 context binds the immutable approved snapshot and current tracking has already advanced through its owner.",
+      "resolution": "Retain the G3 context as historical and explicitly record the immutable G4 context. Current managed-plan tracking uses plan_state under exact grant, preserves frozen requirements, retains completion/preservation checks and remains separate from Task/native goal state. Actual manager input changes still use reconciled replacement.",
+      "support": [
+        "MANAGER-G4/delegation.json",
+        "MANAGER-G3/recovery-continuation.md",
+        "live manager context read-only inspection selecting only context provenance"
+      ]
+    },
+    {
+      "id": "G4-IF-B-003",
+      "affected": "Formal trust prose in contract and research-record guide",
+      "finding": "Existing exact environment/target trust requirements need an explicit operational boundary against allowed-name substitution and candidate initializer/plugin execution in trusted extraction or replay.",
+      "resolution": "Authenticate permitted logical declarations by exact kind/type/universes/body where applicable/origin and trusted closure. Isolate candidate elaboration, prevent candidate initializer/extension/plugin/foreign execution in trusted extraction/replay, qualify selected import/load mode and sanitized paths, and never admit candidate stdout as authenticated evidence. Closed schema and accepted proof policy remain unchanged.",
+      "support": [
+        "TRD REQ-007/008/021",
+        "MANAGER-G4/interface-revalidation-context.json",
+        "work/RUNTIME/qualification-prerequisites.md; source-inspected prerequisites only, adversarial qualification still pending"
+      ]
+    }
+  ],
+  "retained_complete_contract": [
+    "All 50 closed v2 definitions, exactly two-key ordinary references and five-field Task bindings remain byte-identical; schema dispatch, strict type/finite/bounded/source path rules and semantic gates remain.",
+    "Three typed locator kinds retain exact source spans, native label composition/query evidence and actual Lean declaration identity; pure retrieval invokes no compiler. Actual theorem acceptance needs independent frozen target/approval, export, exact full type/environment, transitive audit, kernel replay, scientific and nonvacuity evidence.",
+    "Acyclic evidence edges, seven per-claim formalization dispositions and independent formal/scientific/computation/correspondence/editorial/build/visual/Task/distribution dimensions remain; draft readability is separate from proof acceptance.",
+    "Same admitted writer and manifest namespace retain build, all-page review, promotion and publication, exact canonical file grants, earliest original and distinct accepted predecessor, expected-current hashes, individual atomic replacement, non-atomic batch journal and final family pointer.",
+    "Historical v1 remains pure read-only; active v2 refuses retired runner before import; no TeX fallback, source-type invention, imported physics law, depot edits, external distribution or competing database.",
+    "Memory/ontology guarded repair and publication, reviewed local config/package authorship, complete reader compatibility/build/publisher, pinned core/source boundaries and pending journals retain exact existing owners. New ontology import selection remains the one unavailable route if actually necessary.",
+    "Unchanged-input resume and every changed-dependency downstream subtask.revise remain in full, in dependency order, with complete category teams, native identities/settings, input messages/commits and separate multi-solution implementer."
+  ],
+  "criteria": [
+    {
+      "criterion": "The interface contract defines typed locators, dependency closure, current status, correspondence, schema dispatch and historical-only v1 access with existing two-key references intact.",
+      "status": "satisfied_by_complete_proposed_contract",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/accepted-contract-v2.md",
+          "sha256": "f3e450569889c4e345306c68fc14674be81db577b8bfd5fef267ccda298e2cdc"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/interfaces-v2.schema.json",
+          "sha256": "99b524ade38017e7fefe9bf8eec57a2971d6ced2df3f692001b31ffd899f95e3"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/physics-research-records.md",
+          "sha256": "a9465e957438a10ab5b8402f41c4a4820b68f2429b1e480fb4415cf03a0f57b5"
+        }
+      ],
+      "assessment": "Retains all original schema/locator/closure/status/correspondence/history semantics and strengthens only explicit operational trust clarification required by current recovery inputs."
+    },
+    {
+      "criterion": "Each protected package/authority change names a supported review/adoption/rebinding route and retained predecessor; an unavailable route blocks that change rather than granting depot edits.",
+      "status": "satisfied_by_complete_proposed_contract",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/owner-adoption-map.json",
+          "sha256": "c34c59a26c7e5e926870dfc864ea93857bc9e381f4f340371433a7a5676cb077"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/physics-builds-and-recovery.md",
+          "sha256": "af200a8397dacf7c914ebaa1d86622f984b8181c599bbb5ca77eaddd54e3fbfc"
+        }
+      ],
+      "assessment": "Exact guarded, ordinary authored, publisher and role-replacement routes are separated; predecessor/receipt recovery retained. Missing new-import route blocks only that operation; no depot/helper authority invented."
+    },
+    {
+      "criterion": "The exact manager, category teams, role discovery, frozen packets, scientific review, native settings and write grants remain owned by the existing Task workflow.",
+      "status": "satisfied_by_complete_proposed_contract",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/revalidation-contract.json",
+          "sha256": "570882e471152d29cc0e97dbfb77c666ad8c4c72495744de7e7903860b540205"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/accepted-contract-v2.md",
+          "sha256": "f3e450569889c4e345306c68fc14674be81db577b8bfd5fef267ccda298e2cdc"
+        }
+      ],
+      "assessment": "Whole-catalog implications and immutable approved plan binding match actual G4 ownership. Every original category/native/independence/current-round gate retained; no candidate self-acceptance."
+    }
+  ],
+  "implementation_handoff": {
+    "targets": [
+      "docs/physics-research-records.md",
+      "docs/physics-builds-and-recovery.md"
+    ],
+    "mode": "After actual assigned review, senior synthesis and manager acceptance, the distinct implementer applies exact selected two-document successor and records genuine current revalidation. If senior final paths or bytes differ, update/rehash links as part of exact accepted design. No schema/code/role/plan/knowledge/PDF product changes in this interface unit.",
+    "unchanged_schema": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/interfaces-v2.schema.json",
+      "sha256": "99b524ade38017e7fefe9bf8eec57a2971d6ced2df3f692001b31ffd899f95e3"
+    },
+    "retained_prior": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/IF-SEN/accepted-contract-v2.md",
+      "sha256": "d0964640725c312319c888f199c5525e365a1c85cba6cebd6854cb2e4a716cb2"
+    }
+  },
+  "verification": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/verification.json",
+    "sha256": "3b495adc123d196b22bc2a1bcefe879c9a2afa229f9f5529524fdb289a701391"
+  },
+  "input_integrity": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/input-integrity.json",
+    "sha256": "9428c935efa9c59a6a07c136124b652befbfbe161f174e2bd44af1e349b567d9"
+  },
+  "required_read_versions": [
+    {
+      "path": "SOUL.md",
+      "sha256": "3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2"
+    },
+    {
+      "path": "ROLE.md",
+      "sha256": "8d7c10f78e4de18ba8cfeaed6e9235a01d2f68f96f4fce180d3582ec07129cd0"
+    },
+    {
+      "path": "SPECS.md",
+      "sha256": "5570f66de633ebfbab2f5081554339d754d4d7c40d3aef3800b5ed40d86da8c7"
+    },
+    {
+      "path": "Roles/project-sub-agent/AGENTS.md",
+      "sha256": "8805e75917354bc6b0c5a034f340bd95d10b446b4d71fb4cfad90b1589c404d1"
+    },
+    {
+      "path": "Roles/project-sub-agent/ROLE.md",
+      "sha256": "6ee3620b8d3f1eba006d11aca44f1f2f672263cf247711031d1c78806d066547"
+    },
+    {
+      "path": "Policies/physics-research.md",
+      "sha256": "64010e8b7acf3ee05b391a6f4deb3ed154b029483126479dc745b86534516df8"
+    },
+    {
+      "path": "Policies/physics-publication.md",
+      "sha256": "a44de00cadee5453922e4ef51a5f8ad3f0674a5fa8cde26f47e870a531e21c11"
+    },
+    {
+      "path": ".agents/skills/communication/SKILL.md",
+      "sha256": "fa5ee878c52ed0cb4fbf1affd147fb6a41eb6b4cb519b81382c8618d3308167c"
+    },
+    {
+      "path": ".agents/skills/collaborate/SKILL.md",
+      "sha256": "a539c9faaa7365d25e391213287a4a9aa90ce118716051b2f69d0844ee3d945a"
+    },
+    {
+      "path": ".agents/skills/collaborate/references/collaboration-contract.md",
+      "sha256": "ad59e435fc8a1b28c345edec35b4f5486f379190707cda67682d71dff19e3349"
+    },
+    {
+      "path": ".agents/skills/collaborate/references/commands.md",
+      "sha256": "86f891c71983baf980b0bbd6798772409c9512ca4e9018c81e20da924a2d585b"
+    },
+    {
+      "path": ".agents/skills/collaborate/references/task-integration.md",
+      "sha256": "c3c1e79970eff6cb0497615d03243ae170cfedb7e9536504af9f40599549b467"
+    },
+    {
+      "path": ".agents/skills/collaborate/references/native-delivery.md",
+      "sha256": "90f0030636b026ec9a8329530e247b18975f6c6a8e1dcdfc0dccf4c867e555fe"
+    }
+  ],
+  "owner_source_versions": [
+    {
+      "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+      "sha256": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809"
+    },
+    {
+      "path": ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
+      "sha256": "b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2"
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
+      "sha256": "1cd332edc0775021f58df4bb493a34d4caaf4f71a904bcf2acb21adefbafacbf"
+    },
+    {
+      "path": ".agents/skills/ontology/explorer/BUILD.md",
+      "sha256": "92aafef444bb9d82f19ca93135676d397287dcd72b85bc5a4f50ab8374081e43"
+    },
+    {
+      "path": ".agents/skills/ontology/references/explorer-operations.md",
+      "sha256": "ff58025fa7077c7148fd57c9cd0f2f5ddfe69db6607481c68ac9c56549dedcfd"
+    },
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "1390d0a829261550512d0644b1b60bb9dab370b9df3053303c7bb88bc76b1429"
+    },
+    {
+      "path": "tools/physics/records_v2.py",
+      "sha256": "c6106e26c7d7ab35bc9fa04909ca79eb303ef8bf821f3332a7507211e35e981a"
+    },
+    {
+      "path": "tools/physics/validate_research.py",
+      "sha256": "f77ff10f2ed2bf362e6a344ad130622d6e8e34dd2a6f54ad3beaeb5781bbcdc0"
+    },
+    {
+      "path": "tools/physics/build.py",
+      "sha256": "8a2640d708104e74aa7c067a05ad1fbd5084f1df69fcc14d21126cd9232b7688"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/qualification-prerequisites.md",
+      "sha256": "c3016821ec44825a7f0018f85f43088a0f634a2432cce710b301e6c18bf8d21b"
+    }
+  ],
+  "assumptions": [
+    "Current full-plan authority and exact current owner grants continue to cover the scoped operations; an accepted design is never itself a grant.",
+    "Actual Lean/Typst runtime and producer qualification remains later work; inspected provisioning does not provide those passes.",
+    "Current ontology vocabulary suffices; a demonstrated new-import need must first establish its real setup owner route."
+  ],
+  "risks": [
+    "Any later catalog edit or manager-bound immutable input change triggers real recovery consequences. Do not use the proposed text as permission to alter live roles.",
+    "A later change to live files bound by prior result/check references requires earliest affected producer revalidation and downstream current rounds.",
+    "No current runtime proof/PDF/knowledge/app acceptance is claimed by this candidate.",
+    "Deep historical fixture/Task-relative reference dictionaries are not current input failures; all 44 explicit selected original/context references were rehashed exact, and proposed changes rely on directly inspected current sources."
+  ],
+  "independence": "No current sibling candidate/review read; native messages carried only read acknowledgements and status. Complete common retained accepted inputs were the same as the other initial solver. No children or settings override.",
+  "files_changed": "Only own canonical work/G4-IF-B evidence namespace; product documents and protected project sources remain unchanged.",
+  "stopping_condition": "Complete bounded candidate produced with all three original criteria assessed, required current corrections proposed, current source/schema/reference/admission checks passed; awaiting assigned review and manager workflow.",
+  "collaboration": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-B/collaboration-checkpoints.json",
+    "sha256": "43f89ed14ef49ce67d440712495d88399dac9cdd2ee60a4261bc6f8fda8ed2ae"
+  }
+}

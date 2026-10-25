@@ -6,8 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from run_confined import MAXIMA, verify_tool_pin, verify_biber_cache
-from source_records import ROOT, admitted_scope, retained_scope, local_path
+from source_records import ROOT, admitted_scope, retained_scope, local_path, load_json
 
 CHECKPOINTS = ('saved_checkpoint', 'candidate_submission', 'review_handoff', 'final_delivery')
 KINDS = ('standalone', 'assembled', 'independent_fragment', 'draft', 'review_note', 'incomplete_note', 'counterexample')
@@ -70,7 +69,8 @@ def sha_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def load_manifest(path, binding, *, check_hashes=True, writing=True, admission=None):
+def _load_manifest_v1(path, binding, *, check_hashes=True, writing=True, admission=None):
+    from run_confined import MAXIMA
     scope = admitted_scope(binding) if writing else retained_scope(binding, {k: admission[k] for k in ('path', 'sha256')})
     p = local_path(path, regular=True)
     if not p.is_relative_to(scope):
@@ -289,6 +289,7 @@ def load_delivery_record(path):
     return value
 
 def inspect_current(manifest_path, binding, record, checkpoint):
+    from run_confined import verify_tool_pin, verify_biber_cache
     if checkpoint not in CHECKPOINTS:
         raise DeliveryError('checkpoint')
     m, scope = load_manifest(manifest_path, binding, writing=False, admission=record['owner_admission'])
@@ -353,7 +354,7 @@ def validate_review(record, review, candidate_sha256):
     return True
 
 
-def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_path=None):
+def _freshness_v1(manifest_path, binding, *, checkpoint='saved_checkpoint', record_path=None):
     try:
         # Reading has no live write-lease requirement. A captured actual admission
         # also supports historical generations after subsequent owner transitions.
@@ -392,6 +393,52 @@ def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_p
         return {'status': 'current', **result, 'record': reference(p), 'scientific_status': 'Separate from build/layout freshness; original argument and review references remain authoritative.'}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {'status': 'stale_or_blocked', 'checkpoint': checkpoint, 'code': str(exc)}
+
+
+def load_manifest(path, binding, *, check_hashes=True, writing=True, admission=None):
+    from validate_research import record_version
+    value = load_json(path)
+    version = record_version(value)
+    if version == 1:
+        raise DeliveryError('historical_v1_not_active')
+    from records_v2 import artifact_manifest
+    return artifact_manifest(path, binding, writing=writing, admission=admission)
+
+
+def validate_labels(composition_ref, locators, delivery):
+    """Native query evidence is supplied by the qualified delivery adapter."""
+    adapter = _native_adapter()
+    if not callable(getattr(adapter, 'validate_labels', None)):
+        raise DeliveryError('typst_query_validator_unavailable')
+    observed = adapter.validate_labels(composition_ref, locators, delivery)
+    if not isinstance(observed, dict) or observed.get('status') != 'current' or observed.get('composition') != composition_ref:
+        raise DeliveryError('typst_labels_not_current')
+    return observed
+
+
+def _native_adapter():
+    import importlib
+    try:
+        return importlib.import_module('native_delivery')
+    except ModuleNotFoundError as exc:
+        if exc.name != 'native_delivery':
+            raise
+        raise DeliveryError('native_delivery_validator_unavailable') from exc
+
+
+def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_path=None):
+    from validate_research import record_version
+    try:
+        value = load_json(manifest_path)
+        if record_version(value) == 1:
+            return {'status':'historical', 'checkpoint':checkpoint,
+                    'code':'historical_v1_not_current', 'current_qualification':False}
+        adapter = _native_adapter()
+        if not callable(getattr(adapter, 'freshness', None)):
+            raise DeliveryError('native_delivery_validator_unavailable')
+        return adapter.freshness(manifest_path, binding, checkpoint=checkpoint, record_path=record_path)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {'status':'stale_or_blocked', 'checkpoint':checkpoint, 'code':str(exc)}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

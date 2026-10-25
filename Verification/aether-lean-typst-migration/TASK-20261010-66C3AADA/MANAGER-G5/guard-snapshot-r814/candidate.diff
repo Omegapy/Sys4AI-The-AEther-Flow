@@ -1,0 +1,24 @@
+--- installed/ontology_guards.py
++++ candidate/ontology_guards.py
+@@ -359,14 +359,19 @@
+             if work.exists() or work.is_symlink():
+                 checked_path(root, work.relative_to(root).as_posix())
+                 work_roots[work.relative_to(root).as_posix()] = (False, marker(work, membership=True))
++            registered_paths = None
+             for aid in state['orchestration']['assignments']:
+                 prefix = work / aid
+                 if not prefix.exists() and not prefix.is_symlink():
+                     continue
+                 checked_path(root, prefix.relative_to(root).as_posix())
+                 boundary = marker(prefix)
+-                for artifact in state['orchestration']['artifacts'].values():
+-                    registered = checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
++                if registered_paths is None:
++                    # Paths belong to this already validated canonical record.
++                    # Resolve once per snapshot, then check every work boundary.
++                    registered_paths = [checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
++                        for artifact in state['orchestration']['artifacts'].values()]
++                for registered in registered_paths:
+                     fail(not registered.is_relative_to(prefix), 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
+                 work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
+ 

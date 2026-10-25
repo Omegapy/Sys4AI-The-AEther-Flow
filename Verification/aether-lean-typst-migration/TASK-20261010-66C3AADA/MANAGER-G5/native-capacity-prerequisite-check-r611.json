@@ -1,0 +1,54 @@
+{
+  "revision": 611,
+  "task_sha256": "d5d83a34975e5b45797820235fcf90807d68a4deac335c0b66c6f62d7741c204",
+  "helper_sha256": "4558413785f2135e4103a18dc7d140059af53a27928cabf71beeba13a3d7fcc9",
+  "rows": [
+    {
+      "subtask": "RECORDS-ADMISSION",
+      "status": "current",
+      "dependencies": [
+        "INTERFACES"
+      ]
+    },
+    {
+      "subtask": "FORMAT-POLICY",
+      "status": "rejected",
+      "code": "ORCH_DEPENDENCY_CHANGED",
+      "message": "Dependency delivery changed after this subtask input was bound.",
+      "dependencies": [
+        "RECORDS-ADMISSION"
+      ]
+    },
+    {
+      "subtask": "RUNTIME",
+      "status": "rejected",
+      "code": "ORCH_DEPENDENCY_CHANGED",
+      "message": "Dependency delivery changed after this subtask input was bound.",
+      "dependencies": [
+        "FORMAT-POLICY"
+      ]
+    },
+    {
+      "subtask": "ROLE-CUTOVER-PREP",
+      "status": "rejected",
+      "code": "ORCH_DEPENDENCY_CHANGED",
+      "message": "Dependency delivery changed after this subtask input was bound.",
+      "dependencies": [
+        "FORMAT-POLICY"
+      ]
+    },
+    {
+      "subtask": "NATIVE-TRUST",
+      "status": "rejected",
+      "code": "ORCH_DEPENDENCY_CHANGED",
+      "message": "Dependency delivery changed after this subtask input was bound.",
+      "dependencies": [
+        "INTERFACES",
+        "RECORDS-ADMISSION",
+        "RUNTIME",
+        "ROLE-CUTOVER-PREP"
+      ]
+    }
+  ],
+  "mutated": false
+}

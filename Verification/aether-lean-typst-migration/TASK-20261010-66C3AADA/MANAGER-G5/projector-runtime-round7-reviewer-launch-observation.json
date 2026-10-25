@@ -1,0 +1,90 @@
+{
+  "at": "2026-10-23T06:25:42.092614+00:00",
+  "actual_roster": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/projector_ra",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/projector_rb",
+          "agent_status": "running"
+        }
+      ]
+    }
+  },
+  "actual_current_native_metadata": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a136d3-2f29-7c63-8854-229329afde8e",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/projector_ra\",\"agent_nickname\":\"Euler\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a136d3-644b-73a3-867c-66ee9879075a",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/projector_rb\",\"agent_nickname\":\"Halley\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "53ad80ccb7ea13314560fea8063b6ceeadbf78114997e67023f4e00ca5eb6d90"
+  },
+  "task_revision": 1122,
+  "collection_terminal": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-runtime-r7-collection-terminal.json",
+    "sha256": "42cfc0dd3a7cbb4ccf07e3df0dd19e52011c97cfb5270fdd3e98e91b472bbde9"
+  },
+  "reviewer_inputs": {
+    "A": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-projector-RA-runtime-round7-inputs-execution.json",
+      "sha256": "e1f4a938ae0d61a8ae16619fc434f18ee8d7132807d301950b0f238ad8924f58"
+    },
+    "B": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-projector-RB-runtime-round7-inputs-execution.json",
+      "sha256": "fed6ccfa5d2f5cbd6f28526cd42938c2893b761899c62e1949dc0ad245c9f4e8"
+    }
+  },
+  "actual_input_terminals": {
+    "RA": {
+      "session_id": 1392,
+      "chunk_id": "cc751b",
+      "exit_code": 0
+    },
+    "RB": {
+      "session_id": 60468,
+      "chunk_id": "a54a0c",
+      "exit_code": 0
+    }
+  },
+  "capacity": {
+    "total": 4,
+    "active": 4,
+    "available": 0
+  },
+  "candidate_bodies_read_by_manager": false,
+  "boundary": "Both same native reviewers actually continued after their input commits, required reads only. Assigned-current-candidate visibility is now permitted, but all comparative feedback/current other verdicts remain held until both immutable substantive first assessments. No current scientific pass or release is inferred."
+}

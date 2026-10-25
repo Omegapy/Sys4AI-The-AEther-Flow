@@ -1,0 +1,1035 @@
+{
+  "$defs": {
+    "axiom_audit": {
+      "additionalProperties": false,
+      "properties": {
+        "axioms": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "candidate_export": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "formal_axiom_audit",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "trusted_export": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "target",
+        "candidate_export",
+        "trusted_export",
+        "policy",
+        "axioms"
+      ],
+      "type": "object"
+    },
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "assignment": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "execution": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "task_path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_path",
+        "assignment",
+        "actor",
+        "execution",
+        "generation"
+      ],
+      "type": "object"
+    },
+    "dependencies": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "export_run": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "declaration_dependencies",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "trusted_export": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "export_run",
+        "declaration",
+        "trusted_export"
+      ],
+      "type": "object"
+    },
+    "elaborated_type": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "$ref": "#/$defs/node"
+        },
+        "kind": {
+          "const": "lean_elaborated_type",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "serializer": {
+          "$ref": "#/$defs/reference"
+        },
+        "universes": {
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "universes",
+        "expression",
+        "serializer"
+      ],
+      "type": "object"
+    },
+    "environment": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "$ref": "#/$defs/reference"
+        },
+        "additional_imports": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "import_qualification": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "formal_environment",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "qualification": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "serializer": {
+          "$ref": "#/$defs/reference"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        },
+        "trusted_module": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "profile",
+        "qualification",
+        "import_qualification",
+        "toolchain",
+        "trusted_module",
+        "additional_imports",
+        "serializer",
+        "adapter"
+      ],
+      "type": "object"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/reference"
+        },
+        "compile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imports": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_execution",
+          "type": "string"
+        },
+        "object_view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "observation": {
+          "$ref": "#/$defs/reference"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "phase": {
+          "enum": [
+            "compile",
+            "export",
+            "replay"
+          ],
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "qualification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "phase",
+        "owner",
+        "profile",
+        "qualification",
+        "toolchain",
+        "code",
+        "request",
+        "sources",
+        "objects",
+        "observation",
+        "output",
+        "compile",
+        "imports"
+      ],
+      "type": "object"
+    },
+    "import_qualification": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary": {
+          "$ref": "#/$defs/reference"
+        },
+        "compilation": {
+          "$ref": "#/$defs/reference"
+        },
+        "control_run": {
+          "$ref": "#/$defs/reference"
+        },
+        "export_run": {
+          "$ref": "#/$defs/reference"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "trusted_import_qualification",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "load_mode": {
+          "const": "initializers-off-extensions-off-plugins-empty-trust-0",
+          "type": "string"
+        },
+        "markers": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "rechecker": {
+          "$ref": "#/$defs/reference"
+        },
+        "replay_run": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "profile",
+        "boundary",
+        "exporter",
+        "rechecker",
+        "source",
+        "control_run",
+        "export_run",
+        "replay_run",
+        "markers",
+        "load_mode",
+        "limitations",
+        "compilation"
+      ],
+      "type": "object"
+    },
+    "input_closure": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_compile": {
+          "$ref": "#/$defs/reference"
+        },
+        "candidate_export": {
+          "$ref": "#/$defs/reference"
+        },
+        "environment": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "formal_input_closure",
+          "type": "string"
+        },
+        "replay": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "trusted_export": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "environment",
+        "candidate_compile",
+        "candidate_export",
+        "trusted_export",
+        "replay"
+      ],
+      "type": "object"
+    },
+    "kernel_recheck": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "formal_kernel_recheck",
+          "type": "string"
+        },
+        "mode": {
+          "const": "--fresh",
+          "type": "string"
+        },
+        "modules": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "run": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "target",
+        "run",
+        "mode",
+        "modules"
+      ],
+      "type": "object"
+    },
+    "native_inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "native_trust_inventory",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mechanisms": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "native_trust": {
+          "const": "forbidden",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "toolchain",
+        "sources",
+        "native_trust",
+        "mechanisms",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "node": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "nonvacuity_review": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "unresolved"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "exports": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_nonvacuity_review",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "recovery_claim": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "scope": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_model": {
+          "$ref": "#/$defs/reference"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "target",
+        "source_model",
+        "exports",
+        "decision",
+        "scope",
+        "evidence",
+        "recovery_claim",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "object_view": {
+      "additionalProperties": false,
+      "properties": {
+        "compilations": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/object_view_entry"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_object_view",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "root": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "root",
+        "compilations",
+        "entries"
+      ],
+      "type": "object"
+    },
+    "object_view_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "copy": {
+          "$ref": "#/$defs/reference"
+        },
+        "module": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "module",
+        "source",
+        "copy"
+      ],
+      "type": "object"
+    },
+    "owner": {
+      "additionalProperties": false,
+      "properties": {
+        "admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "baseline": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        }
+      },
+      "required": [
+        "binding",
+        "admission",
+        "baseline"
+      ],
+      "type": "object"
+    },
+    "reference": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "object_root": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "qualification_only": {
+          "type": "boolean"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "search_roots": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "selected": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_root": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "module",
+        "source_root",
+        "object_root",
+        "selected",
+        "search_roots",
+        "query"
+      ],
+      "type": "object"
+    },
+    "scientific_review": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "unresolved"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "exports": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_scientific_review",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "recovery_claim": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "scope": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_model": {
+          "$ref": "#/$defs/reference"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "target",
+        "source_model",
+        "exports",
+        "decision",
+        "scope",
+        "evidence",
+        "recovery_claim",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "serializer": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "const": "lean-structural-json-v1",
+          "type": "string"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "lean_serializer",
+          "type": "string"
+        },
+        "metadata": {
+          "const": "erase-kernel-irrelevant-mdata",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "exporter",
+        "toolchain",
+        "encoding",
+        "metadata"
+      ],
+      "type": "object"
+    },
+    "source_model": {
+      "additionalProperties": false,
+      "properties": {
+        "admissibility": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "type": "array"
+        },
+        "conventions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_source_model",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "scientific_domain": {
+          "enum": [
+            "source_ontology",
+            "adopted_gr_benchmark",
+            "explicit_reconstruction"
+          ],
+          "type": "string"
+        },
+        "target_in_premises": {
+          "type": "boolean"
+        },
+        "unresolved": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "scientific_domain",
+        "assumptions",
+        "admissibility",
+        "conventions",
+        "target_in_premises",
+        "unresolved"
+      ],
+      "type": "object"
+    },
+    "target_match": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_export": {
+          "$ref": "#/$defs/reference"
+        },
+        "declarations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "formal_target_match",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "trusted_export": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "target",
+        "candidate_export",
+        "trusted_export",
+        "declarations"
+      ],
+      "type": "object"
+    },
+    "trust_review": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ],
+          "type": "string"
+        },
+        "environment": {
+          "$ref": "#/$defs/reference"
+        },
+        "exporter": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "formal_trust_review",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "native_inventory": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "rechecker": {
+          "$ref": "#/$defs/reference"
+        },
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "decision",
+        "environment",
+        "toolchain",
+        "exporter",
+        "rechecker",
+        "native_inventory",
+        "limitations"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

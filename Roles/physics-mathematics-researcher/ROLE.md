@@ -30,7 +30,7 @@ Analyze the mathematical structures and deductions needed by a precisely specifi
 
 - communication: read the complete installed parent.
 - collaborate: use only the current registered policy, input bindings and granted namespace.
-- communication-physics-writing: before scientific authoring, require the exact original SHA-256 867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87 after the parent; verify the exact installed bytes and record complete parent and specialization reads before dependent work.
+- communication-physics-writing: before scientific authoring, read the complete communication parent, the complete unchanged physics-writing specialization, the [project Lean/Typst adapter](../../.agents/skills/communication-physics-writing/references/lean-typst-publication.md), then the exact assignment and evidence packet, in that order. Verify the specialization's original SHA-256 867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87 and record the actual paths, hashes and provenance of all required reads before dependent work. The adapter changes only format duties within PLAN-20261010-626FC890; separately requested standalone LaTeX retains its publication-policy route.
 
 ## Expected inputs
 
@@ -41,7 +41,7 @@ Analyze the mathematical structures and deductions needed by a precisely specifi
 ## Expected outputs
 
 - Attributable version-bound deliverable with source/support locators, assumptions, scope, actual checks, limitations and unresolved items.
-- Editable TeX and context-sufficient current PDF for retained scientific arguments at declared handoffs; operational evidence stays in the granted owner-compatible format.
+- For PLAN-20261010-626FC890, editable Lean 4 formal statements and proofs, native editable Typst scientific exposition, and context-sufficient current PDFs at declared handoffs, within the assigned formal or editorial boundary. Retain original TeX and predecessor PDFs as history; operational evidence stays in the granted owner-compatible format.
 - Separate scientific outcome, review scope/independence, computation/formal, editorial/build/visual, Task and external distribution statuses; proposed knowledge only in assigned evidence.
 
 ## Working method

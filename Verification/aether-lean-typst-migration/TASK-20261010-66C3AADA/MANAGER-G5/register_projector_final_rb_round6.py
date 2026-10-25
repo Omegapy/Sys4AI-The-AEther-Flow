@@ -1,0 +1,10 @@
+from team import *
+s=state();assert s['revision']==972
+inspection=ref(BASE/'projector-final-rb-manager-inspection-round6.json');ip=json.loads((ROOT/inspection['path']).read_bytes());terminal=json.loads((BASE/'projector-final-rb-round6-terminal-roster.json').read_bytes())
+for r in [ip['review'],ip['scientific_review'],ip['nonvacuity_review']]:assert ref(r['path'])==r
+items=[('projector-final-rb-r6-stop','assignment.observe',{'assignment_id':'G5-PROJECTOR-RB','receipt':terminal['actual_receipt'],'changes':[ip['review'],ip['scientific_review'],ip['nonvacuity_review']]},'Same final RB actually completed integrated current review and stopped all processes/writes; exact genuine approval leaves and reviewed current draft retained.'),('projector-final-rb-r6-artifact','artifact.register',{'artifact_id':'G5-PROJECTOR-RB-R6-INTEGRATED-REVIEW','assignment_id':'G5-PROJECTOR-RB','source_path':ip['review']['path']},'Exact genuine final integrated R6 review registered; current proposal pass remains unchanged and final sameIMPL formal acceptance is still pending.')]
+for label,kind,data,summary in items:
+ p=BASE/(label+'-request.json')
+ with p.open('x') as f:json.dump({'label':label,'kind':kind,'data':data,'summary':summary,'evidence':[inspection['path']+' SHA256 '+inspection['sha256'],ip['review']['path']+' SHA256 '+ip['review']['sha256'],'Actual finalwriter234ca8 exit0 and current native completed; four owned long operations exited0.'],'current_summary':'Original009 current final reviewer gate complete within its scientific/nonvacuity scope. SameIMPL positive/causal-negative formal acceptance and resource/restoration applicability remain; all33requirements/34units/ninepapers preserved.','next_step':'Bind exact stopped genuine RB review and leaves to same distinct IMPL through material inputs, actual fresh reads/checkpoints and new release.'},f,indent=2);f.write('\n')
+ r=subprocess.run([PYTHON,'-B','-u',str(BASE/'native_reader_event.py'),str(p)],cwd=ROOT)
+ if r.returncode:raise SystemExit(r.returncode)

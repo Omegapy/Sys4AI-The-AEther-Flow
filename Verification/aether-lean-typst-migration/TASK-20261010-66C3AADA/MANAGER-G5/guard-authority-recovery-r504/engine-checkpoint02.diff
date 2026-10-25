@@ -1,0 +1,266 @@
+--- installed/ontology_guards.py
++++ candidate/ontology_guards.py
+@@ -15,6 +15,8 @@
+ import inspect
+ import json
+ import math
++import os
++import stat
+ from pathlib import Path
+ import re
+ import sys
+@@ -252,30 +254,175 @@
+     raise GuardError("guard_schema", "Unsupported action argument type.", {"type": type(value).__name__})
+ 
+ 
+-def _snapshot(root, paths):
+-    result, count = {}, 0
++def _snapshot(root, paths, *, task_store=False):
++    """Bound selected bytes; only internal Task-store discovery prunes work.
++
++    Explicit paths are traversed independently, even below a pruned ancestor.
++    Producer work is not canonical authority. Its consumers retain their full
++    content checks; this guard binds authority and explicitly selected inputs.
++    """
++    result, count, visited = {}, 0, set()
++    root = Path(root)
++    work_roots, authority = {}, {}
++
++    def identity(st):
++        return (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
++
++    def members(path):
++        found = []
++        with os.scandir(path) as entries:
++            for entry in entries:
++                if entry.name.startswith('.') and entry.name != '.sys4ai':
++                    continue
++                fail(len(found) < MAX_FILES, 'guard_resource_limit', 'Guard directory membership exceeds its supported bound.')
++                found.append(Path(entry.path))
++        return sorted(found)
++
++    def read_file(path, remaining):
++        # Check length before allocation, and reject replacement during read.
++        from ontology_core import directory_fd
++        parent = directory_fd(path.parent)
++        try:
++            fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
++            with os.fdopen(fd, 'rb') as stream:
++                before = os.fstat(stream.fileno())
++                fail(stat.S_ISREG(before.st_mode), 'guard_scope', 'A selected guard input is not a regular file.')
++                fail(before.st_size <= remaining, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
++                raw = stream.read(remaining + 1)
++                after = os.fstat(stream.fileno())
++            current = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
++            checked_path(root, path.relative_to(root).as_posix())
++            opened, named = os.fstat(parent), path.parent.stat()
++            fail((opened.st_dev, opened.st_ino) == (named.st_dev, named.st_ino),
++                 'guard_stale', 'Selected guard parent changed during hashing.')
++        finally:
++            os.close(parent)
++        fail(not stat.S_ISLNK(current.st_mode) and identity(before) == identity(after) == identity(current),
++             'guard_stale', 'Selected guard input changed during hashing.')
++        fail(len(raw) <= remaining, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
++        return raw
++
++    def marker(path, *, membership=False):
++        st = path.lstat()
++        fail(stat.S_ISDIR(st.st_mode), 'guard_scope', 'Canonical work boundary must be a real directory.')
++        value = {'kind': 'task-work-directory', 'device': st.st_dev, 'inode': st.st_ino}
++        if membership:
++            value['members'] = []
++            for item in members(path):
++                mode = item.lstat().st_mode
++                fail(not stat.S_ISLNK(mode), 'guard_scope', 'Work membership cannot contain symbolic links.')
++                fail(stat.S_ISDIR(mode) or stat.S_ISREG(mode), 'guard_scope', 'Unsupported work member type.')
++                value['members'].append([item.name, 'directory' if stat.S_ISDIR(mode) else 'file'])
++        return value
++
++    if task_store and 'Tasks' in paths and (root / 'Tasks').exists():
++        store = checked_path(root, 'Tasks')
++        fail(store.is_dir(), 'guard_scope', 'Canonical Task store is not a directory.')
++        # Read canonical authority with its installed owner. Full response-folder
++        # integrity belongs to the owner's preflight: an in-lock transaction can
++        # temporarily publish a response before committing its matching state.
++        helper = checked_path(root, '.agents/skills/agent-task/scripts/task_state.py')
++        spec = importlib.util.spec_from_file_location('_guard_task_snapshot_reader', helper)
++        reader = importlib.util.module_from_spec(spec)
++        sys.modules[spec.name] = reader
++        spec.loader.exec_module(reader)
++        ids = set()
++        for folder in members(store):
++            fail(not folder.is_symlink(), 'guard_scope', 'Task authority cannot contain symbolic links.')
++            if folder.name == 'INDEX.md':
++                fail(folder.is_file(), 'guard_scope', 'Task index must be a regular file.')
++                continue
++            fail(folder.is_dir(), 'guard_scope', 'Unexpected canonical Task entry.')
++            canonical = checked_path(root, folder.relative_to(root).as_posix() + '/task.json')
++            fail(canonical.is_file(), 'guard_scope', 'Canonical Task authority is missing.')
++            fail(len(authority) < MAX_FILES, 'guard_resource_limit', 'Task authority entry bound exceeded.')
++            raw = read_file(canonical, MAX_BYTES - count)
++            checksum = digest(raw)
++            try:
++                state, text = reader.read_task_json(folder)
++                fail(digest(text.encode('utf-8')) == checksum, 'guard_stale', 'Parsed Task bytes differ from the selected authority.')
++                fail(not reader.validate_state_shape(state, folder, text),
++                     'guard_task_authority', 'Installed Task reader rejected canonical authority.')
++            except GuardError:
++                raise
++            except (reader.TaskError, OSError, ValueError, TypeError, KeyError) as exc:
++                raise GuardError('guard_task_authority', 'Installed Task reader rejected canonical authority.',
++                                 {'failure_type': type(exc).__name__}) from exc
++            fail(digest(read_file(canonical, MAX_BYTES - count)) == checksum, 'guard_stale', 'Task authority changed during classification.')
++            fail(state['task_id'] not in ids, 'guard_ambiguous', 'Duplicate canonical Task identity.')
++            ids.add(state['task_id'])
++            authority[canonical.relative_to(root).as_posix()] = (checksum, len(raw))
++            count += len(raw)
++            if state['schema_version'] != 2:
++                continue
++            work = folder / 'artifacts/orchestration/work'
++            if work.exists() or work.is_symlink():
++                checked_path(root, work.relative_to(root).as_posix())
++                work_roots[work.relative_to(root).as_posix()] = (False, marker(work, membership=True))
++            for aid in state['orchestration']['assignments']:
++                prefix = work / aid
++                if not prefix.exists() and not prefix.is_symlink():
++                    continue
++                checked_path(root, prefix.relative_to(root).as_posix())
++                boundary = marker(prefix)
++                for artifact in state['orchestration']['artifacts'].values():
++                    registered = checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
++                    fail(not registered.is_relative_to(prefix), 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
++                work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
++
++    def add(relative, value):
++        if relative not in result:
++            fail(len(result) < MAX_FILES, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
++        result[relative] = value
++
++    def visit(path, *, discovery=False, top=False):
++        nonlocal count
++        relative = path.relative_to(root).as_posix()
++        if any(part.startswith('.') for part in Path(relative).parts if part != '.sys4ai'):
++            return
++        # Bound enumeration as well as retained entries, before recursion.
++        if relative not in visited:
++            fail(len(visited) < MAX_FILES, 'guard_resource_limit', 'Guard traversal exceeds its supported bound.')
++            visited.add(relative)
++        checked_path(root, relative)
++        try:
++            observed = path.lstat()
++        except FileNotFoundError:
++            fail(top, 'guard_stale', 'Guard membership changed during traversal.')
++            add(relative, None)
++            return
++        fail(not stat.S_ISLNK(observed.st_mode), 'guard_scope', 'Target inventory contains a symbolic link.')
++        if stat.S_ISDIR(observed.st_mode):
++            if discovery and relative in work_roots:
++                prune, expected = work_roots[relative]
++                fail(marker(path, membership=not prune) == expected, 'guard_stale', 'Work boundary changed during classification.')
++                add(relative, expected)
++                if prune:
++                    return
++            elif top:
++                add(relative, None)
++            before = (observed.st_dev, observed.st_ino, observed.st_mtime_ns, observed.st_ctime_ns)
++            for item in members(path):
++                visit(item, discovery=discovery)
++            after = path.lstat()
++            fail(stat.S_ISDIR(after.st_mode) and (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns) == before,
++                 'guard_stale', 'Guard directory identity changed during traversal.')
++        else:
++            fail(stat.S_ISREG(observed.st_mode), 'guard_scope', 'Target inventory contains an unsupported file type.')
++            # A selected leaf is charged once even when also discovered above.
++            if relative in result:
++                return
++            precharged = authority.get(relative)
++            raw = read_file(path, MAX_BYTES - count + (precharged[1] if precharged else 0))
++            checksum = digest(raw)
++            fail(precharged is None or precharged == (checksum, len(raw)), 'guard_stale', 'Task authority changed after classification.')
++            if precharged is None:
++                count += len(raw)
++            add(relative, checksum)
++
+     for relative in sorted(set(paths)):
+-        path = checked_path(root, relative)
+-        if not path.exists():
+-            result[relative] = None
+-            continue
+-        if path.is_dir():
+-            result[relative] = None  # A helper may create its empty lock parent.
+-        found = sorted(path.rglob("*")) if path.is_dir() else [path]
+-        for item in found:
+-            rel = item.relative_to(root).as_posix()
+-            # Lock bookkeeping and projection temporaries are owned by the helper.
+-            if any(part.startswith(".") for part in Path(rel).parts if part != ".sys4ai"):
+-                continue
+-            fail(not item.is_symlink(), "guard_scope", "Target inventory contains a symbolic link.", path=rel)
+-            if not item.is_file():
+-                continue
+-            raw = item.read_bytes()
+-            count += len(raw)
+-            fail(len(result) < MAX_FILES and count <= MAX_BYTES, "guard_resource_limit", "Guard target inventory exceeds its supported bound.")
+-            result[rel] = digest(raw)
++        visit(checked_path(root, relative), discovery=task_store and relative == 'Tasks', top=True)
+     return result
+-
+ 
+ PATH_FIELDS = {"path", "grant_file", "input", "input_file", "source_path", "receipt_path", "file_path", "journal_path"}
+ CONTENT_FIELDS = {"content", "content_base64", "content_b64", "data", "data_base64", "body", "text", "stdout", "stderr", "raw"}
+@@ -409,7 +556,7 @@
+     for relative in ("ONTOLOGY/modules", "ONTOLOGY/bindings", "ONTOLOGY/extensions", "Tasks", "Roles"):
+         if (root / relative).exists():
+             files.add(relative)
+-    return contract, adapters, {**_snapshot(root, files), **_external_argument_context(root, arguments)}
++    return contract, adapters, {**_snapshot(root, files, task_store=True), **_external_argument_context(root, arguments)}
+ 
+ 
+ def _direct_facts(root, family, operation, arguments, budget):
+@@ -610,6 +757,11 @@
+         self.pre = self.context = self.backend = None
+         if self.selected is None:
+             return
++        # These are read-only producer inputs, never an owning Task mutation.
++        # Capture them while present so later deletion cannot hide a stale input.
++        self.explicit_work_inputs = {name for name in _argument_paths(root, arguments)
++            if len(Path(name).parts) >= 7 and Path(name).parts[0] == 'Tasks'
++            and Path(name).parts[2:5] == ('artifacts', 'orchestration', 'work')}
+         budget = _GuardBudget(root)
+         fail("_semantic_state" not in arguments, "guard_missing_evidence", "Caller-supplied semantic state is not current owning-helper evidence.", action_id=self.action_id)
+         fail(family in FAMILIES, "guard_unsupported", "Unsupported guarded action family.", action_id=self.action_id)
+@@ -625,7 +777,7 @@
+              "Action must resolve to exactly one current semantic contract.", action_id=self.action_id)
+         fail(any(operation in item["operations"] for item in adapters["families"][family]), "guard_coverage", "No current adapter binds this operation.", action_id=self.action_id)
+         fail(len(targets) == len(set(targets)), "guard_ambiguous", "Duplicate action targets are ambiguous.", action_id=self.action_id)
+-        self.pre = _snapshot(root, targets)
++        self.pre = _snapshot(root, targets, task_store=family == "task")
+         facts = observed if observed is not None else _direct_facts(root, family, operation, arguments, budget)
+         self.request_sha256 = digest({"arguments": arguments, "observations": facts})
+         self.facts = facts
+@@ -698,7 +850,7 @@
+             # exact accepted pre/post digests.  Keep every other source bound.
+             accepted = _accepted_publication(self.root, self.arguments) if self.family == "ontology" else None
+             own_new_intent = accepted[0] if accepted and self.lock_checked and accepted[0] not in self.context else None
+-            return {key: value for key, value in values.items() if key != own_new_intent and (targets or not any(
++            return {key: value for key, value in values.items() if key != own_new_intent and (targets or key in self.explicit_work_inputs or not any(
+                 key == target or key.startswith(target.rstrip("/") + "/") for target in self.targets))}
+         fail(retained(current) == retained(self.context), "guard_stale", "Ontology, rules, source or authority context changed before dispatch.", action_id=self.action_id)
+         current_arguments = normalize(self.live_arguments) if self.live_arguments is not None else self.arguments
+@@ -709,7 +861,7 @@
+                 self.family == "setup" and self.lock_checked and key == "record")}
+         fail(digest(request_fields(current_arguments)) == digest(request_fields(self.arguments)), "guard_stale", "Action arguments changed before dispatch.", action_id=self.action_id)
+         if targets:
+-            fail(_snapshot(self.root, self.targets) == self.pre, "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
++            fail(_snapshot(self.root, self.targets, task_store=self.family == "task") == self.pre, "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
+ 
+     def finish(self, receipt):
+         if self.selected is None:
+@@ -717,7 +869,7 @@
+         evidence = {"schema_version": 1, "action_id": self.action_id, "request_sha256": self.request_sha256,
+                     "semantic_status": "conformant", "context_sha256": digest(self.context),
+                     "backend_context": self.backend.get("context"), "pre_state_sha256": digest(self.pre),
+-                    "post_state_sha256": digest(_snapshot(self.root, self.targets)),
++                    "post_state_sha256": digest(_snapshot(self.root, self.targets, task_store=self.family == "task")),
+                     "owning_helper": "returned", "authorization": "retained_in_owning_helper",
+                     "execution_and_verification": "see_owning_helper_receipt", "lock_rechecked": self.lock_checked}
+         evidence["observations_sha256"] = digest(self.facts)

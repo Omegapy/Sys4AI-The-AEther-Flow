@@ -1,0 +1,9 @@
+from team import *
+assert state()['revision']==796
+p=TASKDIR/'artifacts/orchestration/work/G5-PROJECTOR-SEN/round5/synthesis-round5.json';r=ref(str(p.relative_to(ROOT)));assert r['sha256']=='4978e453f5f4a447f5ae16c8bc46c6765baf1c16f36172ced90435f58cdd1f2a';d=json.loads(p.read_bytes())
+ir=ref(str((BASE/'projector-senior-manager-inspection-round5.json').relative_to(ROOT)));assert ir['sha256']=='1507eba0a19ea4ca1a76a8ad82ef84d7aa51d334906b1ec893f7aea6f6408ca7'
+roster=json.loads((BASE/'projector-senior-round5-terminal-roster.json').read_bytes())
+event('assignment.observe',{'assignment_id':'G5-PROJECTOR-SEN','receipt':roster['receipt'],'changes':[r]},evidence=['Actual same native completed directly observed after exact final packet. All4shells and6draftnativephases terminal, writes stopped.',ir['path']+' SHA256 '+ir['sha256']])
+event('artifact.register',{'artifact_id':'G5-PROJECTOR-SEN-R5-SYNTHESIS','assignment_id':'G5-PROJECTOR-SEN','source_path':r['path']},evidence=['Exact full core/final/narrative and all4PDF-derivedpages inspected;291refs28124177bytes hashmatch. No formal native campaign repeated.',ir['path']+' SHA256 '+ir['sha256']])
+event('synthesis.record',{'synthesis_id':'G5-SYNTHESIS-PROJECTOR-R5','assignment_id':'G5-PROJECTOR-SEN','candidate_ids':[x['candidate_id'] for x in d['candidates']],'review_ids':[x['review_id'] for x in d['reviews']],'baseline':d['baseline'],'round':5,'artifact_id':'G5-PROJECTOR-SEN-R5-SYNTHESIS','dispositions':d['ledger_dispositions'],'resolved_conflicts':d['resolved_conflicts']},evidence=['Current coherent senior proposal preserves every original criterion, exact selected source, original integrated positive/reviews/causalnegatives/restores/resources and distinct current IMPL pure applicability. Timing and unpublished receipt retained.',ir['path']+' SHA256 '+ir['sha256']])
+print(json.dumps({'revision':state()['revision'],'next':'Exact current manager material assessment and acceptance'}),flush=True)

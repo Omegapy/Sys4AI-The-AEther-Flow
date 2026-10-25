@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+    "-B",
+    ".agents/skills/agent-task/scripts/task_state.py",
+    "--project-root",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+    "--format",
+    "json",
+    "orchestrate",
+    "TASK-20261010-66C3AADA",
+    "--expected-revision",
+    "1066",
+    "--payload-file",
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-runtime-r6-result-payload.json"
+  ],
+  "returncode": 1,
+  "duration_seconds": 0.6308234999887645,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3486, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3363, in main\n    result, exit_code = run(args)\n                        ^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3345, in run\n    response_transaction(\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/task_state.py\", line 3466, in guarded\n    return module.dispatch(lambda: function(*args, **kwargs), family, function.__name__, selected_root, arguments, targets)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_guards.py\", line 939, in dispatch\n    facts = schema_check(function.__globals__, family, operation, root, arguments)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/scripts/ontology_guards.py\", line 1050, in schema_check\n    orch.validate_event_data(event[\"kind\"], event[\"data\"])\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 678, in validate_event_data\n    elif field in ('context', 'source_refs', 'inspection', 'changes', 'checks'): evidence_list(value, nonempty=field in ('context', 'source_refs', 'inspection', 'checks'))\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 132, in evidence_list\n    evidence(value, root)\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 122, in evidence\n    keys(value, ('path', 'sha256'))\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 67, in keys\n    need(set(required) <= set(value) and set(value) <= set(required) | set(optional),\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py\", line 62, in need\n    raise OrchestrationError(code, message)\nsys4ai_orchestration_state.OrchestrationError: Missing or unsupported orchestration fields: bytes\n"
+}

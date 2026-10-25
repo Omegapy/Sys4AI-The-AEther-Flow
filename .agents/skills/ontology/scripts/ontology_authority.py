@@ -1,28 +1,50 @@
 """Ontology-specific cooperative authority checks; no memory grant is imported."""
 from datetime import datetime, timezone
+from pathlib import Path
 import importlib.util
 import sys
-from ontology_core import (OntologyError, safe_path, read_json, sha256, canonical_bytes, require, exact, digest)
+from ontology_core import (OntologyError, safe_path, read_json, read_bytes, decode_json, sha256, canonical_bytes, require, exact, digest)
 
 
 def within(path, prefix):
     return path == prefix or path.startswith(prefix.rstrip("/") + "/")
 
 
-def read_task(root, path):
+def task_bytes(root, path, helper=None):
+    """Exact canonical Task bytes under the installed owner's selected bound."""
     require(path.startswith("Tasks/") and path.endswith("/task.json"), "invalid_task_path", "Expected an exact canonical Task record.")
     source = safe_path(root, path)
-    helper_path = safe_path(root, ".agents/skills/agent-task/scripts/task_state.py")
-    sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("_ontology_current_task", helper_path)
-    helper = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = helper
-    spec.loader.exec_module(helper)
+    require(source.parent.parent == Path(root) / "Tasks", "invalid_task_path", "Expected one canonical Task folder.")
+    if helper is None:
+        helper_path = safe_path(root, ".agents/skills/agent-task/scripts/task_state.py")
+        sys.dont_write_bytecode = True
+        spec = importlib.util.spec_from_file_location("_ontology_current_task", helper_path)
+        helper = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = helper
+        spec.loader.exec_module(helper)
+    try:
+        entry = helper.capacity_policy(source.parent)
+        limit = entry["state_max_bytes"] if entry is not None else helper.MAX_JSON_BYTES
+        raw = read_bytes(source, max_bytes=limit)
+        canonical = decode_json(raw, path=str(source))
+        require(isinstance(canonical, dict), "invalid_task", "Canonical Task must be an object.")
+        helper.state_capacity(canonical, source.parent)
+    except helper.TaskError as exc:
+        raise OntologyError("invalid_task", "Installed Task capacity/identity inspection failed.") from exc
+    return raw, helper
+
+
+def read_task(root, path, *, expected_sha256=None):
+    raw, helper = task_bytes(root, path)
+    if expected_sha256 is not None:
+        require(sha256(raw) == expected_sha256, "task_changed", "Canonical Task changed after exact review.")
+    source = safe_path(root, path)
     try:
         state, errors, _ = helper.validate_task_folder(source.parent)
     except (helper.TaskError, OSError) as exc:
         raise OntologyError("invalid_task", "Installed read-only Task inspection failed.") from exc
-    require(not errors and state == read_json(source), "invalid_task", "Canonical Task is not valid under its current installed helper.")
+    require(not errors and state == decode_json(raw, path=str(source)), "invalid_task", "Canonical Task is not valid under its current installed helper.")
+    require(task_bytes(root, path, helper)[0] == raw, "task_changed", "Canonical Task changed during owner inspection.")
     return state, helper
 
 
@@ -37,7 +59,8 @@ def active_managers(root):
         relative = folder.relative_to(root).as_posix() + "/task.json"
         selected = safe_path(root, relative, must_exist=False)
         if not selected.exists(): continue
-        task = read_json(selected)
+        raw, _ = task_bytes(root, relative)
+        task = decode_json(raw, path=relative)
         orch = task.get("orchestration", {}) or {}
         if orch.get("manager_id") and orch.get("stage") not in {"unassigned", "finished"}:
             assignment = orch.get("assignments", {}).get(orch["manager_id"], {})
@@ -100,8 +123,8 @@ def validate_director_binding(project, actor):
 def validate_manager_binding(project, actor, binding, paths):
     """Validate exact active manager ownership without performing any state write."""
     exact(binding, ("path", "sha256", "task_id", "execution_id", "generation", "assignment_id"))
-    require(sha256(safe_path(project.root, binding["path"])) == binding["sha256"], "task_changed", "Canonical Task changed after exact review.")
-    state, helper = read_task(project.root, binding["path"])
+    digest(binding["sha256"])
+    state, helper = read_task(project.root, binding["path"], expected_sha256=binding["sha256"])
     orch = state.get("orchestration", {})
     require(state["task_id"] == binding["task_id"] and orch.get("execution_id") == binding["execution_id"] and orch.get("generation") == binding["generation"] and orch.get("manager_id") == binding["assignment_id"] and orch.get("stage") == "active" and orch.get("writer") == actor, "manager_unconfirmed", "Task does not confirm this exact active manager generation.")
     assignment = orch.get("assignments", {}).get(binding["assignment_id"], {})

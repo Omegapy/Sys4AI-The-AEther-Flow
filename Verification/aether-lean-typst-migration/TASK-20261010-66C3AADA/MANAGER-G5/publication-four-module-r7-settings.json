@@ -1,0 +1,72 @@
+{
+  "at": "2026-10-24T16:50:46.230821+00:00",
+  "method": "Read-only exact native rows and parent/path metadata; no rollout bodies",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12d1b-8b54-7390-95a9-1973bdb5b601",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/publication_inputs\",\"agent_nickname\":\"Hypatia\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "native_equality": true,
+  "effective_model": "gpt-6-astra",
+  "effective_effort": "xhigh",
+  "config_sha256": "f49c97a4b7a581453b11020e1319e7a9e9672d1c06a31bdfa76076c4d98e3557",
+  "global_default": {
+    "model": "gpt-6-astra",
+    "effort": "high"
+  },
+  "agent_overrides": {},
+  "project_override": false,
+  "mutation": false,
+  "disposition": "Current same-native root/manager/publication settings are equal; global default remains separately recorded. No override or replacement.",
+  "retained_actual_completion": {
+    "changes": [
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PUBLICATION-INPUTS/round6/result-leaf.json",
+        "sha256": "eb13dabaaba2a835e569203b571224c464308ff9469dcd2848b98527f7b57697"
+      }
+    ],
+    "receipt": {
+      "result": {
+        "agents": [
+          {
+            "agent_name": "/root/migration_manager_g5/publication_inputs",
+            "agent_status": "completed"
+          }
+        ]
+      },
+      "tool": "collaboration.list_agents"
+    }
+  },
+  "retained_stop_evidence": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-runtime-r6-final-native-observation.json",
+    "sha256": "4e3ff97c8f49d766cf43310efddc86162917a12b6baaef3cce06c7f141163152"
+  },
+  "actual_narrow_roster": {
+    "tool": "collaboration.list_agents",
+    "arguments": {
+      "path_prefix": "/root/migration_manager_g5/publication_inputs"
+    },
+    "result": {
+      "agents": []
+    }
+  },
+  "roster_limit": "Omission is not a new terminal receipt. The actual prior completed receipt and exact stopped owner remain authoritative.",
+  "capacity": 4,
+  "available_slots": 2,
+  "capacity_basis": "Current root/manager active; same native/runtime actually completed, no intervening wake. Foundations remains stopped/sealed."
+}

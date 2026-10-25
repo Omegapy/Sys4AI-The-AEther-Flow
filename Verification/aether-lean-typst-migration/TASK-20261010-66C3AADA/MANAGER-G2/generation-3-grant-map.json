@@ -1,0 +1,589 @@
+{
+  "purpose": "Complete pre-dispatch publication-scope correction; new generation is needed before independent design and guarded implementation.",
+  "actual_sources": [
+    {
+      "path": "reference-assets/ONTOLOGY-depo/actions/repair-v1.json",
+      "sha256": "474fee61f03a089af6f4d79bc2ed3d17d0240dba056a2f346372534b61e42a65"
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
+      "sha256": "1cd332edc0775021f58df4bb493a34d4caaf4f71a904bcf2acb21adefbafacbf"
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_authority.py",
+      "sha256": "c5eda42e85d5b3d02d2950e958c59ee52dfa58837580b19146a3b9f7adee289a"
+    },
+    {
+      "path": ".agents/skills/ontology/references/action-guards.md",
+      "sha256": "902a37d68abd46bfa7a1d47b7f69d08d0b9e5f026ecc4cead0513dc92ea83f98"
+    },
+    {
+      "path": ".agents/skills/ontology/references/explorer-operations.md",
+      "sha256": "ff58025fa7077c7148fd57c9cd0f2f5ddfe69db6607481c68ac9c56549dedcfd"
+    },
+    {
+      "path": ".agents/skills/ontology/explorer/BUILD.md",
+      "sha256": "92aafef444bb9d82f19ca93135676d397287dcd72b85bc5a4f50ab8374081e43"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+      "sha256": "6279ab8838178ec9aa88fd910269abd520f52078fe2d0cd1f3e544782c41c809"
+    }
+  ],
+  "manager_reads": [
+    ".agents/skills",
+    ".gitignore",
+    ".sys4ai",
+    ".venv",
+    ".venv-memory-pilot",
+    ".venv-ontology-semantic",
+    ".venv-ontology-standards",
+    "AGENTS.md",
+    "CURATOR.md",
+    "Implementation_Plans",
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DOCS",
+    "Launch Project.command",
+    "MEMORY",
+    "ONTOLOGY",
+    "Policies",
+    "Project App Setup.html",
+    "README.md",
+    "ROLE.md",
+    "Research",
+    "Roles",
+    "SOUL.md",
+    "SPECS.md",
+    "TRDs",
+    "Tasks",
+    "Templates",
+    "Verification",
+    "aether-flow-ontology",
+    "control_records",
+    "curator-session.yaml",
+    "curator.yaml",
+    "docs",
+    "document-ownership.json",
+    "memory.yaml",
+    "ontology-advanced.yaml",
+    "ontology-explorer.yaml",
+    "ontology.yaml",
+    "project-app.json",
+    "project.json",
+    "reference-assets",
+    "tests",
+    "tools"
+  ],
+  "manager_writes": [
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3",
+    "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890",
+    "Implementation_Plans/INDEX.md",
+    "MEMORY",
+    "control_records/memory",
+    ".sys4ai/memory",
+    "ONTOLOGY/modules/project",
+    "ONTOLOGY/bindings",
+    "ONTOLOGY/extensions",
+    "ONTOLOGY/proposals",
+    "ONTOLOGY/WIKI",
+    "control_records/ontology",
+    ".sys4ai/ontology",
+    "Roles",
+    ".agents/skills/memory",
+    ".agents/skills/ontology",
+    ".agents/skills/communication-physics-writing/references",
+    "Policies",
+    "SPECS.md",
+    "memory.yaml",
+    "ontology.yaml",
+    "ontology-advanced.yaml",
+    "ontology-explorer.yaml",
+    "project-app.json",
+    "document-ownership.json",
+    "curator.yaml",
+    "curator-session.yaml",
+    "control_records/project-setup.json",
+    "control_records/collaboration-installation.json"
+  ],
+  "worker_direct_write_families": [
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/<assignment>",
+    "tools/physics",
+    "tools/runtime",
+    "tests/physics",
+    "aether-flow-ontology/lean",
+    "aether-flow-ontology/publication",
+    "Research/Problems/observer-rest-projector",
+    "Research/Problems/source-boundary-audit/migration-v2",
+    "Research/lean-migration-map.json",
+    "Research/manuscript-family.json",
+    "Research/formal-status.json",
+    "aether-flow-ontology/aether_flow_ontology.pdf",
+    "aether-flow-ontology/aether_flow_manuscript-sets/PDF",
+    "docs",
+    "README.md",
+    "aether-flow-ontology/README.md",
+    "aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md",
+    ".gitignore",
+    "control_records/physics",
+    ".sys4ai/physics"
+  ],
+  "worker_candidate_rule": "Every worker for manager-owned destinations writes reviewed candidate bytes only inside its own granted evidence directory. The manager performs final supported public-owner publication from those exact candidates. Do not grant any child live writes overlapping manager fits. Scientific/product file owners remain ordinary narrow workers.",
+  "guard_contract": {
+    "schema_version": 1,
+    "id": "urn:sys4ai:ontology:action:repair-v1",
+    "operations": [
+      "guard-setup",
+      "guard-repair"
+    ],
+    "allowed_prefixes": [
+      ".agents/skills/ontology/scripts",
+      ".agents/skills/memory/scripts",
+      ".agents/skills/agent-task/scripts",
+      ".agents/skills/to-trd/scripts",
+      ".agents/skills/to-implementation-plan/scripts",
+      ".agents/skills/manage-subagent-roles/scripts",
+      ".agents/skills/init-new-project/scripts",
+      "tools/template_update.py",
+      "reference-assets/ONTOLOGY-depo/actions",
+      "control_records/ontology/guard-bootstrap"
+    ],
+    "configuration": "ontology-advanced.yaml",
+    "maximum_changes": 100,
+    "retain_pre_post": true,
+    "missing_backend": "blocked",
+    "unknown_current_bytes": "blocked",
+    "profile_disable": "forbidden",
+    "authority": "current separately reviewed exact setup grant; existing Director or Task owner and native/time checks"
+  },
+  "scope_rationale": [
+    {
+      "paths": [
+        ".agents/skills/memory",
+        ".agents/skills/ontology",
+        "control_records/ontology",
+        "ontology-advanced.yaml"
+      ],
+      "basis": "GuardSetup manager grants require all selected change paths in current manager fit.writes. Actual immutable repair prefixes cover memory/ontology scripts, guard actions and bootstrap. Companion updates last; do not split atomic binding adoption. Whole memory/ontology package ownership also covers supported reader asset publication and producer inventories."
+    },
+    {
+      "paths": [
+        "Policies",
+        "SPECS.md",
+        "document-ownership.json",
+        "memory.yaml",
+        "ontology.yaml",
+        "ontology-explorer.yaml",
+        "project-app.json",
+        "curator.yaml",
+        "curator-session.yaml"
+      ],
+      "basis": "Current plan explicitly targets coherent policies/configuration and owner bindings. Stage edits with workers, then selected current project/knowledge owners publish. Reserved scope grants no bypass or authorization to change unneeded files."
+    },
+    {
+      "paths": [
+        ".agents/skills/communication-physics-writing/references"
+      ],
+      "basis": "Plan TASK-005 targets one narrow adapter. Original SKILL.md remains exact protected bytes; retain actual package adoption provenance."
+    },
+    {
+      "paths": [
+        "Roles"
+      ],
+      "basis": "Manager owns role selection, source pair adaptation and generated reindex through installed role owner; current manager pair remains unchanged."
+    },
+    {
+      "paths": [
+        "control_records/project-setup.json",
+        "control_records/collaboration-installation.json"
+      ],
+      "basis": "Reserve only for affected supported adoption receipts if their existing owner requires it. Never hand-edit inventories or forge hashes. No present change is proposed."
+    }
+  ],
+  "excluded_guard_prefixes": [
+    ".agents/skills/agent-task/scripts",
+    ".agents/skills/to-trd/scripts",
+    ".agents/skills/to-implementation-plan/scripts",
+    ".agents/skills/manage-subagent-roles/scripts",
+    ".agents/skills/init-new-project/scripts",
+    "tools/template_update.py",
+    "reference-assets/ONTOLOGY-depo/actions"
+  ],
+  "excluded_reason": "Existing owner semantics, Task capacity and action rules are not migration targets. The immutable repair allowlist is capability, not authority to rewrite owners. A demonstrated need needs exact separate scope assessment; current plan should use existing public contracts.",
+  "generation_effect": "manager.replace revokes every assignment; producer requires current generation and non-revoked native/role provenance; current verification revisits those producers. Generation 2 inventory remains immutable historical evidence and needs narrow revalidation by generation 3 generic worker before dependencies dispatch. No independent solver/reviewer/senior has launched.",
+  "inventory_reuse": {
+    "result": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/INVENTORY-RESULT.json",
+      "sha256": "f06da67ae1bd2a7fded3cc97b42d28730f3ee3ed1c28c33177727edfa7bd4877"
+    },
+    "baseline": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/INVENTORY-BASELINE.json",
+      "sha256": "fb0a47ba94e4feee90f12807de7a5335e36a97dc34238754674a454ccdba6c4f"
+    },
+    "initial_map": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/INVENTORY-MAP.json",
+      "sha256": "8c6c33d6983e6f5a3d3eb894fab62b9309fedff3014e6870ea1d88acbe1de901"
+    },
+    "inspection": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G2/inventory-inspection.json",
+      "sha256": "5ec938394f3990ae4836b094a5ff2b0ff687e9ad31fd9ef4573d16da91c7ec2f"
+    }
+  },
+  "plan_target_map": [
+    {
+      "task_id": "TASK-001",
+      "targets": [
+        "Verification/aether-lean-typst-migration/",
+        "Research/lean-migration-map.json"
+      ],
+      "status": "generation-2 static baseline verified; preserve/revalidate after replacement"
+    },
+    {
+      "task_id": "TASK-002",
+      "targets": [
+        "Verification/aether-lean-typst-migration/",
+        "docs/physics-research-records.md",
+        "docs/physics-builds-and-recovery.md"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-003",
+      "targets": [
+        "tools/physics/schema/research-manifest-v2.json",
+        "tools/physics/schema/artifact-manifest-v2.json",
+        "tools/physics/validate_research.py",
+        "tools/physics/validate_delivery.py",
+        "tests/physics/test_changed_research_adapter.py"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-004",
+      "targets": [
+        "tools/physics/source_records.py",
+        "tools/physics/research_links.py",
+        "docs/physics-research-records.md",
+        "tests/physics/test_changed_research_adapter.py"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-005",
+      "targets": [
+        "Policies/physics-research.md",
+        "Policies/physics-publication.md",
+        "docs/physics-workflow.md",
+        ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+        "document-ownership.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-006",
+      "targets": [
+        "aether-flow-ontology/lean/lean-toolchain",
+        "aether-flow-ontology/lean/lakefile.toml",
+        "aether-flow-ontology/lean/lake-manifest.json",
+        "tools/runtime/runtime-inputs.json",
+        ".gitignore",
+        "control_records/physics/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-007",
+      "targets": [
+        "tools/physics/run_confined.py",
+        "control_records/physics/tool-profile.json",
+        "Verification/aether-lean-typst-migration/",
+        "tests/physics/test_changed_delivery_adapter.py"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-008",
+      "targets": [
+        "aether-flow-ontology/lean/Tools/Export.lean",
+        "tools/physics/formal_check.py",
+        "tools/physics/schema/",
+        "aether-flow-ontology/lean/AEtherFlow.lean"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-009",
+      "targets": [
+        "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+        "Research/Problems/observer-rest-projector/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-010",
+      "targets": [
+        "aether-flow-ontology/publication/shared/paper.typ",
+        "aether-flow-ontology/publication/shared/notation.typ",
+        "aether-flow-ontology/publication/shared/bibliography.yml",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-011",
+      "targets": [
+        "tools/physics/build.py",
+        "tools/physics/validate_delivery.py",
+        "tools/physics/run_confined.py",
+        "tests/physics/test_changed_delivery_adapter.py",
+        "docs/physics-builds-and-recovery.md"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-012",
+      "targets": [
+        "Research/Problems/observer-rest-projector/exposition.typ",
+        "Research/Problems/observer-rest-projector/results.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-013",
+      "targets": [
+        "Research/Problems/observer-rest-projector/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-014",
+      "targets": [
+        "Research/lean-migration-map.json",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-015",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_foundations.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-016",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_geometry.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-017",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_dynamics.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-018",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_consistency.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-019",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-020",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_note.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-021",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-022",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-023",
+      "targets": [
+        "aether-flow-ontology/publication/aether_flow_ontology.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-024",
+      "targets": [
+        "Research/Problems/source-boundary-audit/migration-v2/",
+        "Research/Problems/observer-rest-projector/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-025",
+      "targets": [
+        ".agents/skills/memory/scripts/memory_normalization.py",
+        ".agents/skills/memory/scripts/memory_paths.py",
+        ".agents/skills/memory/scripts/memory_core.py",
+        ".agents/skills/memory/scripts/memory_search.py",
+        "memory.yaml",
+        "tests/physics/test_source_retrieval_compatibility.py"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-026",
+      "targets": [
+        "ONTOLOGY/modules/project/",
+        "ONTOLOGY/bindings/",
+        "ontology.yaml",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-027",
+      "targets": [
+        ".agents/skills/ontology/scripts/project_app_sources.py",
+        ".agents/skills/ontology/scripts/project_app_core.py",
+        ".agents/skills/ontology/scripts/project_app_knowledge.py",
+        "project-app.json",
+        "ontology-explorer.yaml",
+        "Research/formal-status.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-028",
+      "targets": [
+        "Roles/",
+        "Roles/INDEX.md",
+        "document-ownership.json",
+        "docs/physics-workflow.md",
+        "docs/sys4ai-runtime.md",
+        "control_records/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-029",
+      "targets": [
+        "README.md",
+        "SPECS.md",
+        "Policies/",
+        "docs/",
+        "aether-flow-ontology/README.md",
+        "aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md",
+        "tools/physics/",
+        "memory.yaml",
+        "ontology.yaml",
+        "project-app.json",
+        "ontology-explorer.yaml",
+        ".gitignore",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-030",
+      "targets": [
+        "aether-flow-ontology/publication/",
+        "Research/Problems/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-031",
+      "targets": [
+        "aether-flow-ontology/aether_flow_ontology.pdf",
+        "aether-flow-ontology/aether_flow_manuscript-sets/PDF/",
+        "Research/manuscript-family.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-032",
+      "targets": [
+        "MEMORY/",
+        "ONTOLOGY/",
+        "control_records/memory/",
+        "control_records/ontology/",
+        "Research/formal-status.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-033",
+      "targets": [
+        "Verification/aether-lean-typst-migration/",
+        "Research/lean-migration-map.json",
+        "Research/manuscript-family.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "TASK-034",
+      "targets": [
+        "docs/physics-status-and-capabilities.md",
+        "docs/physics-builds-and-recovery.md",
+        "docs/sys4ai-runtime.md",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "status": "pending"
+    }
+  ],
+  "remaining": "All migration implementation, tool provisioning, proof, publication, integration and final audit remain authorized and pending. Do not present inventory as migration delivery.",
+  "memory_checkpoint": "Interim owner-recovery handoff; no new durable scientific or implementation lesson selected. Existing exact guard-repair lesson is frozen for next design. Final migration manager retains the configured completion checkpoint."
+}

@@ -1,0 +1,19 @@
+{
+  "origin": "Root read-only source pointer, independently inspect before use",
+  "sources": [
+    {
+      "path": "aether-flow-ontology/lean/.lake/packages/mathlib/Cache/Main.lean",
+      "sha256": "e7d3c1e5e83675bdeeaea08bab6d11d4b388897235dbc4b5f20621daa5559251"
+    },
+    {
+      "path": "aether-flow-ontology/lean/.lake/packages/mathlib/Cache/Hashing.lean",
+      "sha256": "d38ae8d111ce0407b36d1a633f4fac5fd4b0fa065cf7dc8bfe9a69ad416398eb"
+    }
+  ],
+  "observation": "Main calls getHashMemo roots then filterByRootModules roots.keys. HashMemo exposes rootHash/depsMap/cache/hashMap; filtering uses insertDeps over actual Lean.parseImports results. A small helper importing these existing APIs can be assessed before reimplementing any cache logic. Missing roots/none statuses must remain explicit; filter warning is not a failure status.",
+  "root_read_chunks": [
+    "d16db5",
+    "0c815b"
+  ],
+  "execution": false
+}

@@ -9,9 +9,8 @@ from pathlib import Path
 import re
 import sys
 
-from source_records import ROOT, local_path, freshness, safe_relative, sha
-from validate_research import (RecordError, document_locator, reference, require,
-                               source_locator, validate_problem)
+from source_records import ROOT, local_path, freshness, safe_relative, sha, load_json
+from validate_research import RecordError, reference, require, record_version
 
 sys.path.insert(0, str(ROOT / '.agents/skills/collaborate/scripts'))
 from collaboration_task import Context
@@ -78,7 +77,8 @@ def prepare_packet(c, request, manifest_path):
     if intake['disposition'] == 'read_only_prompt':
         return intake
     manifest_ref = scoped_path_ref(c,manifest_path)
-    manifest = json.loads(scoped_reference(c, manifest_ref).read_text())
+    manifest = load_json(scoped_reference(c, manifest_ref))
+    version = record_version(manifest)
     require((request['problem_id'],request['problem_version']) ==
             (manifest['problem_id'],manifest['version']), 'research_problem_version')
     doc = next((d for d in manifest['documents'] if d['document_id'] == request['document_id']), None)
@@ -89,10 +89,15 @@ def prepare_packet(c, request, manifest_path):
             request['interpreted'] == request['question']['interpreted'] and
             request['assumptions'] == [r['statement'] for r in request['question']['source_assumptions']],
             'research_intake_question_mismatch')
-    validate_problem(request['question'], manifest['root'], c.a['fit']['reads'], manifest['documents'])
-    source_locator(request['original'], c.a['fit']['reads'])
-    for loc in [request['interpreted']] + request['assumptions']:
-        document_locator(loc, doc, c.a['fit']['reads'])
+    if version == 2:
+        from records_v2 import question, span, locator, shape
+        shape(manifest, 'manifest')
+        question(request['question'], c.a['fit']['reads'], manifest['documents'])
+        span(request['original'], c.a['fit']['reads'])
+        for loc in [request['interpreted']] + request['assumptions']:
+            locator(loc, c.a['fit']['reads'])
+    else:
+        raise RecordError('historical_v1_not_active')
     for ref in request['allowed_sources']:
         scoped_reference(c, ref)
     st = c.call('current_subtask', c.a['subtask_id'], c.task, c.root, c.folder)
@@ -109,8 +114,12 @@ def prepare_packet(c, request, manifest_path):
     versions = {'baseline':st['digest'],'round':st['round'],'problem_version':manifest['version'],
                 'candidate_ref':None,'dependency_refs':dependencies,'review_target':None}
     version_link(versions, versions)
+    frozen = frozen_context(manifest, doc, c.a['fit']['reads'])
+    for ref in frozen_references(frozen):
+        scoped_reference(c, ref)
     c.current()
-    return {'schema_version':1,'intake':intake,
+    return {'schema_version':version,'intake':intake,
+            'research_manifest':manifest_ref, 'document_id':doc['document_id'], 'frozen_context':frozen,
             'canonical_task':{'task_id':c.task['task_id'],'path':c.task_path,
                               'execution':c.o['execution_id'],'generation':c.o['generation']},
             'assignment':{'assignment_id':c.assignment,'function':c.a['function'],
@@ -121,6 +130,92 @@ def prepare_packet(c, request, manifest_path):
             'required_skills':skills,'input_refs':list({(r['path'],r['sha256']):r for r in refs}.values()),
             'domain_versions':versions,
             'owner_handoff':'Register this exact packet through artifact.register and bind its ordinary path/hash through baseline.inputs/assignment.context or assignment.inputs before the permitted native wake. No owner operation is performed here.'}
+
+
+def frozen_references(value):
+    from records_v2 import refs
+    return list(refs(value))
+
+
+def frozen_context(manifest, doc, reads):
+    """One source-derived packet, shared unchanged by intake, chain and assembly."""
+    from records_v2 import leaf, target, refs, identity, composition
+    composition(doc['composition'], reads)
+    register = leaf(manifest['results'], 'register', reads)
+    require((register['problem_id'],register['version']) ==
+            (manifest['problem_id'],manifest['version']), 'register_identity_version')
+    targets, dependency_refs = {}, {}
+    selected = [r for r in register['results'] if r['document_id'] == doc['document_id']]
+    for result in selected:
+        statement = result['statement']
+        if statement['kind'] == 'lean_declaration':
+            targets[identity(statement['target'])] = statement['target']
+    for ref in doc['formal_evidence']:
+        check = leaf(ref,'formal_check',reads)
+        frozen = target(check['target'],reads)
+        same_problem = (frozen['problem_id'],frozen['problem_version']) == (manifest['problem_id'],manifest['version'])
+        same_question = load_json(reference(frozen['question'],reads)) == manifest['question']
+        if same_problem and same_question:
+            targets[identity(check['target'])] = check['target']
+        else:
+            dependency_refs[identity(ref)] = ref
+            dependency_refs[identity(check['target'])] = check['target']
+
+    def supporting_locators(value):
+        if isinstance(value, dict):
+            if value.get('kind') == 'lean_declaration':
+                from records_v2 import locator
+                locator(value, reads)
+                for ref in refs(value):
+                    dependency_refs[identity(ref)] = ref
+            for child in value.values():
+                supporting_locators(child)
+        elif isinstance(value, list):
+            for child in value:
+                supporting_locators(child)
+    supporting_locators(manifest['question'])
+    for result in selected:
+        supporting_locators(result['assumptions'])
+        supporting_locators(result['support'])
+    for ref in targets.values():
+        frozen = target(ref,reads)
+        require((frozen['problem_id'],frozen['problem_version']) ==
+                (manifest['problem_id'],manifest['version']), 'packet_target_problem')
+        require(load_json(reference(frozen['question'],reads)) == manifest['question'], 'packet_target_question')
+    packet = {'targets':list(targets.values()),
+              'dependency_refs':list(dependency_refs.values()),
+              'assumptions':[a['statement'] for a in manifest['question']['source_assumptions']],
+              'structural_premises':[a['statement'] for a in manifest['question']['source_to_target']['structural_premises']],
+              'additions':copy.deepcopy(manifest['question']['additions']),
+              'mode':manifest['question']['mode'],'composition':doc['composition'],
+              'correspondence':copy.deepcopy(doc['correspondence']),
+              'formal_evidence':copy.deepcopy(doc['formal_evidence'])}
+    for ref in refs(packet):
+        reference(ref,reads)
+    return packet
+
+
+def bound_frozen_contexts(c):
+    """Read only exact packets already bound by the canonical Task owner."""
+    contexts = []
+    for ref in c.a['context']:
+        path = scoped_reference(c,ref)
+        if path.suffix != '.json' or path.stat().st_size > 250000:
+            continue
+        packet = load_json(path)
+        if not isinstance(packet,dict) or 'frozen_context' not in packet:
+            continue
+        require(type(packet.get('schema_version')) is int and packet['schema_version']==2,
+                'packet_version')
+        manifest = load_json(scoped_reference(c,packet['research_manifest']))
+        require(record_version(manifest)==2, 'historical_v1_not_active')
+        doc = next((d for d in manifest['documents'] if d['document_id']==packet['document_id']),None)
+        require(doc is not None, 'packet_document')
+        current = frozen_context(manifest,doc,c.a['fit']['reads'])
+        require(current==packet['frozen_context'], 'packet_frozen_context_changed')
+        contexts.append({'packet':ref,'research_manifest':packet['research_manifest'],
+                         'document_id':doc['document_id'],'frozen_context':current})
+    return contexts
 
 
 def artifact_ref(c, artifact_id):
@@ -183,7 +278,8 @@ def workflow_chain(c, subtask_id=None):
     return {'subtask_id':sid,'category':st['baseline']['category'],'baseline':st['digest'],
             'round':st['round'],'input_refs':copy.deepcopy(st['baseline']['inputs']),
             'candidates':candidates,'reviews':reviews,'conflicts':conflicts,
-            'canonical_writer':c.o['writer'],'owner_mutated':False}
+            'canonical_writer':c.o['writer'],'owner_mutated':False,
+            'frozen_contexts':bound_frozen_contexts(c)}
 
 
 def retained_assembly(c, manifest_path, document_id, result_id):
@@ -193,10 +289,24 @@ def retained_assembly(c, manifest_path, document_id, result_id):
     sid = c.o['assignments'][result['assignment_id']]['subtask_id']
     verified = c.call('verified_current', sid, c.task, c.root, c.folder)
     require(verified['result_id'] == result_id, 'research_result_not_current_verified')
-    manifest = json.loads(scoped_reference(c,scoped_path_ref(c,manifest_path)).read_text())
+    manifest = load_json(scoped_reference(c,scoped_path_ref(c,manifest_path)))
     doc = next((d for d in manifest['documents'] if d['document_id'] == document_id), None)
     require(doc is not None, 'research_assembly_document')
-    delivery = doc['delivery']; record = json.loads(scoped_reference(c,delivery['record']).read_text())
+    version = record_version(manifest)
+    require(version == 2, 'historical_v1_not_active')
+    from records_v2 import owner
+    owner(manifest['owner'])
+    require(manifest['owner']['binding']['task_path']==c.task_path, 'research_assembly_task')
+    frozen = frozen_context(manifest,doc,c.a['fit']['reads'])
+    require(manifest['owner']['binding']['assignment']==result['assignment_id'], 'research_assembly_producer')
+    if doc['delivery'] is None:
+        require(doc['channel']=='research_draft', 'accepted_delivery_missing')
+        c.current()
+        return {'mode':'reference_origin_sources', 'canonical_result_id':result_id,
+                'producer_assignment':result['assignment_id'], 'source_refs':[doc['entrypoint']]+doc['fragments'],
+                'frozen_context':frozen, 'PDF':None, 'build_observation':'unavailable',
+                'materialization':'none; draft sources remain with their original owner'}
+    delivery = doc['delivery']; record = load_json(scoped_reference(c,delivery['record']))
     require(record['owner']['assignment'] == result['assignment_id'], 'research_assembly_producer')
     observed = freshness(scoped_reference(c,delivery['manifest']), record['owner'], checkpoint='final_delivery')
     require(observed['status'] == 'current' and observed['record']['sha256'] == delivery['record']['sha256'],
@@ -217,7 +327,7 @@ def retained_assembly(c, manifest_path, document_id, result_id):
             'canonical_result_id':result_id,'baseline':result['baseline'],'round':result['round'],
             'manager_verification':{'subtask_id':sid,'result_id':verified['result_id']},
             'source_refs':[doc['entrypoint']] + doc['fragments'],'PDF':delivery['pdf'],
-            'build_record':delivery['record'],'build_observation':'current',
+            'build_record':delivery['record'],'build_observation':'current','frozen_context':frozen,
             'materialization':'none; canonical source and shared fragment are referenced without copies',
             'scientific_limit':'Existing argument/review statuses remain authoritative; build/Task approval supplies no proof certificate.'}
 
@@ -234,7 +344,7 @@ def main():
         if args.operation == 'intake':
             if c:
                 require(c.scope(str(safe_relative(args.request))), 'research_input_read_scope')
-            request = json.loads(local_path(ROOT/safe_relative(args.request),regular=True).read_text())
+            request = load_json(local_path(ROOT/safe_relative(args.request),regular=True))
             result = prepare_packet(c,request,args.manifest) if c else normalize_intake(request)
         else:
             require(c is not None,'research_current_owner_context_required')

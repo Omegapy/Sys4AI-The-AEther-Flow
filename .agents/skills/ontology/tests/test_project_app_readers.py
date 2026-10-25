@@ -88,8 +88,12 @@ class ProjectAppReaders(unittest.TestCase):
         identifier = "TASK-20260929-12345678"
         packet = {"continuation": {"task_id": identifier, "revision": 2, "description": "Build a reader", "status": "active", "current_summary": "Reader prepared", "definition_of_done": ["Read Home"], "relevant_files": [], "private_native_material": "DO_NOT_RETURN", "collaboration": {"count": 777}}}
         last_response = {"response_id": "RESP-0002", "sequence": 2, "created_at": "2026-09-29T00:00:00Z", "path": "responses/Task-Response-0002-2026-09-29T00-00-00Z.md", "supersedes_response_id": "RESP-0001", "authority_basis": "DO_NOT_RETURN", "native_count": 777}
+        packet['continuation'].update(name='Build reader', last_response=last_response,
+            sha256='a' * 64, canonical_bytes=2200000,
+            canonical_state_path=str(self.root / 'Tasks/Task-build-reader-2026-09-29--12345678/task.json'))
         def owner(*args):
-            return packet if args[2] == "continue" else {"task": {"name": "Build reader", "revision": 2, "last_response": last_response, "thread_refs": ["DO_NOT_RETURN"], "orchestration": {"count": 777}}}
+            self.assertEqual(args[2], 'continue')
+            return packet
         with patch("project_app_work.owner_read", side_effect=owner):
             result = detail(self.reader, identifier)
         serialized = json.dumps(result)

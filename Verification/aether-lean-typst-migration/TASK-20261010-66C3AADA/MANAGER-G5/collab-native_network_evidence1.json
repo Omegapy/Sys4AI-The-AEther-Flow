@@ -1,0 +1,34 @@
+{
+  "operation_id": "native_network_evidence1",
+  "thread_id": "native_qualification",
+  "reply_to": "MANAGER-G5.native_qualification_finding1",
+  "supersedes": null,
+  "subtask": "NATIVE-TRUST",
+  "type": "finding",
+  "title": "Typst download failure is not distinct network denial",
+  "body": "Root and manager inspected actual typst08-network.json: exit1 and failed-to-download text report DNS resolution failure. A generic download error cannot distinguish OS sandbox denial from ordinary offline/DNS/package failure. Final qualification must validate accurate observed outcomes; use exact denial evidence or a bounded supported comparison, or attribute the common network policy to the genuine Lean socket-denial observation and preserve the limited Typst result explicitly.",
+  "phase": "component",
+  "visibility": "findings",
+  "recipients": [
+    "MANAGER-G5",
+    "G5-NATIVE"
+  ],
+  "requested_response": "Include exact outcome/validator correction in the qualification thread disposition; no package fetch or provisioning for a control.",
+  "urgency": "routine",
+  "targets": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8.json",
+      "sha256": "14d0520e4013acc936d06f11fa61267f8a92441a823b6a4a2640a86d2738c4e8"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE/typst08-network.json",
+      "sha256": "d676d2dc4e4643e9cbf566dc5c28c4ef0bab3e85d5ba0b9b20c4f41a2d0aa639"
+    }
+  ],
+  "limitations": [
+    "Development probe, not final profile qualification. This preserves original actual-evidence criteria and introduces no new broad test campaign."
+  ],
+  "material": true
+}
