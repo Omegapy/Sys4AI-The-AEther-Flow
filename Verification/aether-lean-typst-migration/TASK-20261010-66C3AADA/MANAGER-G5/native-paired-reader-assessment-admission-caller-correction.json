@@ -1,0 +1,11 @@
+{
+  "kind": "manager-inspection-caller-schema-correction",
+  "original_tool": "a636f3",
+  "exit_code": 1,
+  "error": "AssertionError at inline source line32 before any evidence or release write",
+  "incorrect_assumption": "Stored collaboration file equals unwrapped digest.message.",
+  "actual_shape": "Stored file has exactly payload and sha256; returned digest.message equals payload. File source identity remains separately checked.",
+  "correction": "Require exact payload equality after the original full-file source hash check.",
+  "worker_evidence_changed": false,
+  "public_or_native_calls_repeated": false
+}

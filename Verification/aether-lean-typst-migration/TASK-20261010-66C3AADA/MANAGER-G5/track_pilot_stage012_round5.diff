@@ -1,0 +1,46 @@
+--- track_pilot_stage012_round4.py
++++ track_pilot_stage012_round5.py
+@@ -3,7 +3,7 @@
+ from track_progress import CMD, PLAN, AUTH
+ import time
+ 
+-binding_path=BASE/'pilot-stage012-tracking-bindings-round4.json'
++binding_path=BASE/'pilot-stage012-tracking-bindings-round5.json'
+ b=json.loads(binding_path.read_bytes())
+ def exact(r):
+  assert ref(r['path'])==r,r
+@@ -11,13 +11,13 @@
+ inspection=exact(b['inspection']);handoff=exact(b['handoff']);terminal=exact(b['registration_terminal'])
+ assessment=exact(b['assessment']);s=state();o=s['orchestration'];a=o['assignments']['G5-PILOT-DELIVERY']
+ assert s['revision']==b['expected_task_revision'] and o['writer']=='/root/migration_manager_g5' and o['generation']==5
+-assert a['state']=='active' and a['round']==4 and a['baseline']==b['baseline']
++assert a['state']=='active' and a['round']==5 and a['baseline']==b['baseline']
+ assert a['native_id']==handoff['native_id']=='/root/migration_manager_g5/pilot_delivery'
+ assert handoff['stage']=='012' and not handoff['all_six_criteria_complete'] and not handoff['original013_released']
+-assert inspection['handoff']==b['handoff'] and inspection['round']==4 and inspection['original_unit']=='TASK-012'
++assert inspection['handoff']==b['handoff'] and inspection['round']==5 and inspection['original_unit']=='TASK-012'
+ assert terminal['actual_terminal']['exit_code']==0 and 'session_id' not in terminal['actual_terminal']
+ assert terminal['revision_after']==s['revision'] and assessment['eligible'] and not assessment['pending']
+-assert artifact_ref('G5-PILOT-DELIVERY-STAGE012-R4')==b['registered_artifact']
++assert artifact_ref('G5-PILOT-DELIVERY-STAGE012-R5')==b['registered_artifact']
+ assert b['registered_artifact']['sha256']==b['handoff']['sha256']
+ assert (ROOT/b['registered_artifact']['path']).read_bytes()==(ROOT/b['handoff']['path']).read_bytes()
+ assert len(b['criterion_observations'])==3 and all(isinstance(v,str) and v for v in b['criterion_observations'])
+@@ -30,7 +30,7 @@
+  global sequence
+  sequence+=1;argv=CMD+args;started=time.monotonic()
+  result=subprocess.run(argv,input=json.dumps(payload) if payload is not None else None,capture_output=True,text=True)
+- p=BASE/('pilot-r4-012-plan-'+str(sequence).zfill(2)+'-'+label+'.json')
++ p=BASE/('pilot-r5-012-plan-'+str(sequence).zfill(2)+'-'+label+'.json')
+  with p.open('x') as f:
+   json.dump({'argv':argv,'payload':payload,'returncode':result.returncode,'seconds':time.monotonic()-started,'stdout':result.stdout,'stderr':result.stderr},f,indent=2);f.write('\n')
+  value=json.loads(result.stdout)
+@@ -54,7 +54,7 @@
+ assert unit['acceptance_criteria']==o['subtasks']['PILOT-DELIVERY']['baseline']['criteria'][:3]
+ assert len(unit['verification_steps'])==3
+ for i,(criterion,step,observation) in enumerate(zip(unit['acceptance_criteria'],unit['verification_steps'],b['criterion_observations']),1):
+- apply('criterion-'+str(i),'record-evidence','TASK-012',{'evidence_type':'inspection','result_status':'passed','description':'Criterion: '+criterion+' Planned verification: '+step,'locator_or_command':b['registered_artifact']['path']+' SHA256 '+b['registered_artifact']['sha256']+'; '+b['inspection']['path']+' SHA256 '+b['inspection']['sha256'],'observed_result':observation,'verification_level':'runtime_observed','observation_source':'agent','summary':'Record actual current original012 criterion '+str(i)+' from inspected round4 source/correspondence and draft handoff.'})
++ apply('criterion-'+str(i),'record-evidence','TASK-012',{'evidence_type':'inspection','result_status':'passed','description':'Criterion: '+criterion+' Planned verification: '+step,'locator_or_command':b['registered_artifact']['path']+' SHA256 '+b['registered_artifact']['sha256']+'; '+b['inspection']['path']+' SHA256 '+b['inspection']['sha256'],'observed_result':observation,'verification_level':'runtime_observed','observation_source':'agent','summary':'Record actual current original012 criterion '+str(i)+' from inspected round5 source/correspondence and draft handoff.'})
+ apply('complete012','update-task','TASK-012',{'patch':{'status':'completed','blocker_reason':None},'summary':'All three original012 criteria are current after inspected semantic/source work, actual native draft promotion, every-page inspection and separate terminal handoff. Scientific013 remains distinct.'})
+ final=apply('activate013','update-task','TASK-013',{'patch':{'status':'in_progress','blocker_reason':None},'summary':'Activate original013 after actual current012 completion. Same active pilot awaits a NEW second-stage release for scientific accepted-result promotion/freshness and admitted non-TeX evidence. All later corpus/Foundations/nine-paper work remains.'})
+ f=final['data']['canonical']

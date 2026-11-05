@@ -1,0 +1,71 @@
+--- prepare_foundations_reviewer_round2.py
++++ prepare_foundations_reviewer_round3.py
+@@ -7,15 +7,15 @@
+ def main():
+  assert len(sys.argv)==3,'Supply mapped A/B and currently assessed role name.'
+  letter,role_name=sys.argv[1:];assert letter in ('A','B')
+- aid='G5-FOUNDATIONS-R'+letter;sid='FOUNDATIONS';prefix='foundations-R'+letter+'-round2-'
++ aid='G5-FOUNDATIONS-R'+letter;sid='FOUNDATIONS';prefix='foundations-R'+letter+'-round3-'
+  s=state();o=s['orchestration'];st=owner.current_subtask(o,sid,s,ROOT,TASKDIR)
+  assert o['writer']=='/root/migration_manager_g5' and o['stage']=='active' and o['generation']==5
+- assert st['round']==2 and st['baseline']['category']=='extra-complex' and len(st['baseline']['slots'])==6 and len(st['baseline']['criteria'])==3
++ assert st['round']==3 and st['baseline']['category']=='extra-complex' and len(st['baseline']['slots'])==6 and len(st['baseline']['criteria'])==3
+  assert aid not in o['assignments'],'Existing native/assignment must use its supported continuation, never replacement.'
+  slot=next(x for x in st['baseline']['slots'] if x['slot']=='R'+letter)
+  assert slot['function']=='reviewer' and slot['solver_slot']==letter
+  cids=owner.candidate_set(o,sid,s,ROOT,TASKDIR)
+- assert set(cids)=={'G5-CANDIDATE-FOUNDATIONS-A-R2','G5-CANDIDATE-FOUNDATIONS-B-R2'}
++ assert set(cids)=={'G5-CANDIDATE-FOUNDATIONS-A-R3','G5-CANDIDATE-FOUNDATIONS-B-R3'}
+  def keep(n,v):
+   p=BASE/n
+   with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+@@ -24,11 +24,16 @@
+  roster_ref=ref(BASE/(prefix+'native-roster.json'));roster=json.loads((ROOT/roster_ref['path']).read_bytes())
+  assert roster['receipt']['tool']=='collaboration.list_agents'
+  age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(roster['observed_at'])).total_seconds();assert 0<=age<=180
+- entries=roster['receipt']['result']['agents'];active=sum(not completed(x['agent_status']) for x in entries)
++ entries=roster['receipt']['result']['agents']
++ assert len({x['agent_name'] for x in entries})==len(entries)
++ for required_actor in ('/root',o['writer']):
++  present=[x for x in entries if x['agent_name']==required_actor]
++  assert len(present)==1 and present[0]['agent_status']=='running',required_actor
++ active=sum(not completed(x['agent_status']) for x in entries)
+  assert roster['total_slots']==4 and roster['available_slots']==4-active>0
+  retained=[]
+  for solver_id in ['G5-FOUNDATIONS-A','G5-FOUNDATIONS-B']:
+-  a=o['assignments'][solver_id];assert a['state']=='completed' and a['round']==2 and a['baseline']==st['digest']
++  a=o['assignments'][solver_id];assert a['state']=='completed' and a['round']==3 and a['baseline']==st['digest']
+   receipt=a['observations'][-1]['receipt'];assert receipt['tool']=='collaboration.list_agents'
+   matching=[x for x in receipt['result']['agents'] if x['agent_name']==a['native_id']]
+   assert len(matching)==1 and completed(matching[0]['agent_status'])
+@@ -55,24 +60,24 @@
+  assert read['agents_sha256']==chosen['agents_sha256'] and read['role_sha256']==chosen['role_sha256'] and read['fit_rationale'] and read['alternatives']
+  role=dict(name=role_name,agents_path=chosen['agents_file'],role_path=chosen['role_file'],agents_sha256=chosen['agents_sha256'],role_sha256=chosen['role_sha256'],catalog=cat_ref)
+  for p,h in [('agents_path','agents_sha256'),('role_path','role_sha256')]:assert ref(role[p])['sha256']==role[h]
+- packet_ref=next(x for x in st['baseline']['inputs'] if x['path'].endswith('inputs-G5-FOUNDATIONS-round2.json'))
+- assert packet_ref['sha256']=='2aed5697db6b9d2f3060866495c3d9ff02d8b207a3df4a5c3bc58e275aaf23ca'
++ packet_ref=next(x for x in st['baseline']['inputs'] if x['path'].endswith('inputs-G5-FOUNDATIONS-round3.json'))
++ assert packet_ref['sha256']=='872bc3a9e9779ee4242a1dab5128beb9b2cdfc3ec8338ba7fb7cf211fb216dbd'
+  packet=json.loads((ROOT/packet_ref['path']).read_bytes())
+  for r in packet['selected_inputs']:assert ref(r['path'])==r
+- candidate=artifact_ref('G5-FOUNDATIONS-'+letter+'-R2-CANDIDATE');assert ref(candidate['path'])==candidate
++ candidate=artifact_ref('G5-FOUNDATIONS-'+letter+'-R3-CANDIDATE');assert ref(candidate['path'])==candidate
+  instruction_path=BASE/'foundations-reviewer-instructions-preparation.md';instructions=instruction_path.read_text();instruction_ref=ref(instruction_path)
+  policy=json.loads((ROOT/artifact_ref('G5-POLICY-FOUNDATIONS')['path']).read_bytes())
+  work=str((TASKDIR/'artifacts/orchestration/work'/aid).relative_to(ROOT));assert policy['participants'][aid]['namespace']==work+'/collaboration'
+  bl=st['baseline'];raw_reads=bl['reads']+[str((TASKDIR/'task.json').relative_to(ROOT)),work,str(BASE.relative_to(ROOT))]+[x['path'] for x in [baseline_ref(sid),*bl['inputs'],settings_ref,candidate,instruction_ref]]
+  reads=[p for p in dict.fromkeys(raw_reads) if not any(p!=q and p.startswith(q.rstrip('/')+'/') for q in raw_reads)]
+- contract=dict(task_id=TASK,execution_id='EXEC-LEAN-TYPST-20261010',generation=5,assignment_id=aid,subtask=sid,slot='R'+letter,function='reviewer',round=2,role=role,baseline=baseline_ref(sid),inputs=bl['inputs'],additional_context=[settings_ref,candidate,instruction_ref],objective=bl['objective'],perspective=slot['perspective'],reads=reads,writes=[work],protected=bl['protected'],criteria=bl['criteria'],
++ contract=dict(task_id=TASK,execution_id='EXEC-LEAN-TYPST-20261010',generation=5,assignment_id=aid,subtask=sid,slot='R'+letter,function='reviewer',round=3,role=role,baseline=baseline_ref(sid),inputs=bl['inputs'],additional_context=[settings_ref,candidate,instruction_ref],objective=bl['objective'],perspective=slot['perspective'],reads=reads,writes=[work],protected=bl['protected'],criteria=bl['criteria'],
+   deliverable='Immutable mapped review leaf for the exact current complete proposal, all three original criteria, substantive immutable first assessment and genuine current native research_draft review with all-page inspection, freshness and actual stopped handoff.',
+   stop='Current complete assigned review and actual terminal handoff or an exact mandatory finding. Optional cleanup does not prolong review.',
+   required_reads=['SOUL.md','ROLE.md','SPECS.md',role['agents_path'],role['role_path'],'Policies/physics-research.md','Policies/physics-publication.md','.agents/skills/communication/SKILL.md','.agents/skills/communication-physics-writing/SKILL.md','.agents/skills/communication-physics-writing/references/lean-typst-publication.md','.agents/skills/collaborate/SKILL.md'],
+-  instructions=instructions+'\nExact mapping: G5-CANDIDATE-FOUNDATIONS-'+letter+'-R2 from original G5-FOUNDATIONS-'+letter+'. Assigned canonical artifact '+json.dumps(candidate)+'. Complete identical common scope, including retained own partial history and disclosures through that candidate, remains. No other current candidate/verdict or senior synthesis is supplied. Preserve your own immutable substantive first assessment before any comparative feedback.\n',
++  instructions=instructions+'\nExact mapping: G5-CANDIDATE-FOUNDATIONS-'+letter+'-R3 from original G5-FOUNDATIONS-'+letter+'. Assigned canonical artifact '+json.dumps(candidate)+'. Complete identical common scope, including retained own partial history and disclosures through that candidate, remains. No other current candidate/verdict or senior synthesis is supplied. Preserve your own immutable substantive first assessment before any comparative feedback.\n',
+   admission='Required reads only after actual reservation/native receipt. Truthfully distinguish fresh full, retained exact and bounded/before-use reads. Committed reads, genuine current public admission/start-interface checkpoints and NEW substantive release precede active audit/native jobs.',
+   scope='Original extra-complex mapped function and exclusive own namespace. All63 selected/41 home-owner/21 open-owner duties and all33 requirements/34 units/nine papers preserved. No peer candidate/verdict before first assessment; no canonical/shared/profile/knowledge/Git mutation, nested delegation or external publication. Use narrow own-assignment fields; preserve any actual accidental exposure and known/unknown bounds.')
+- contract_ref=keep('contract-'+aid+'-round2.json',contract)
++ contract_ref=keep('contract-'+aid+'-round3.json',contract)
+  fit=dict(objective='Complete current mapped Foundations '+letter+' review under the exact baseline.',capabilities=['Mathematical and physical source/domain review','Actual proof/model/library and evidence assessment','Native exposition and complete claim correspondence review'],reads=reads,writes=[work],deliverable=contract['deliverable'],tools=['exec_command','view_image'],skills=['communication','communication-physics-writing','collaborate'],authority='Authorized full plan within this current reviewer grant; no canonical owner authority.',risk='Hidden weakened premise, incomplete workload, stale evidence or reviewer exposure.',stop=contract['stop'],rationale=read['fit_rationale'])
+  context=[baseline_ref(sid),*bl['inputs'],settings_ref,candidate,instruction_ref,contract_ref]
+  for r in context:assert ref(r['path'])==r

@@ -1,0 +1,217 @@
+{
+  "status": "passed_algorithm_probe_only",
+  "tests": [
+    {
+      "case": "sorted",
+      "equal": true,
+      "uses_fallback": false,
+      "outcome": "ok",
+      "sha256": "b14213079f1024426b3472b5e8c02c893566817c45ebbbff4608888daff64dcb",
+      "error": null
+    },
+    {
+      "case": "scalar",
+      "equal": true,
+      "uses_fallback": false,
+      "outcome": "ok",
+      "sha256": "cdc59dbd002d40b26a1dbfe823cceb9b55a1c331e9124f77528e5a4639284775",
+      "error": null
+    },
+    {
+      "case": "surrogate_pair_value",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "e8bdea870b7483653c3900736165e4d4bf321ee81cb80032a8334fa1867870af",
+      "error": null
+    },
+    {
+      "case": "surrogate_pair_key",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "ec18e6058d332a1c1d7efb2cc133256d7293ddd0dd21bba57bc6d7251d0a4073",
+      "error": null
+    },
+    {
+      "case": "unpaired_surrogate",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "7f3c6b6b4a88409efe4d2fba1cb3cf2b79b682fe4387678cba2e6b9645b58221",
+      "error": null
+    },
+    {
+      "case": "nonstring_keys",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "error",
+      "sha256": null,
+      "error": [
+        "TypeError",
+        "'<' not supported between instances of 'NoneType' and 'int'"
+      ]
+    },
+    {
+      "case": "invalid_key",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "error",
+      "sha256": null,
+      "error": [
+        "TypeError",
+        "keys must be str, int, float, bool or None, not tuple"
+      ]
+    },
+    {
+      "case": "tuple",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "036b898f9248c0e83d645e262473d1d93b3085400b881ff658928b81ca06de91",
+      "error": null
+    },
+    {
+      "case": "alias",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "25bdfacac5e78e4e4f3e995a1a9410f19b6c40368b0b9f31cbb9379587c2cbbf",
+      "error": null
+    },
+    {
+      "case": "cycle",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "error",
+      "sha256": null,
+      "error": [
+        "ValueError",
+        "Circular reference detected"
+      ]
+    },
+    {
+      "case": "deep_accepted_fallback",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "6b05045dfa93d7177591b1d8c0064e6ef6c94846a6bfbb95fef73504e162e112",
+      "error": null
+    },
+    {
+      "case": "recursion_error",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "f9dfc9b9a8c4dc8a2323d8745ff8668987cad2a821c5666f3549eb31502c3520",
+      "error": null
+    },
+    {
+      "case": "int_digit_error",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "error",
+      "sha256": null,
+      "error": [
+        "ValueError",
+        "Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+      ]
+    },
+    {
+      "case": "large_accepted_integer",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "397fc6671f9e77a223078bf9d335b890a1f4cabb25d4aec954f70ef3a84788ee",
+      "error": null
+    },
+    {
+      "case": "nan",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "d5b592c05dc25b5032553f1b27f4139be95e881f73db33b02b05ab20c3f9981e",
+      "error": null
+    },
+    {
+      "case": "inf",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "d0067cad9a63e0813759a2bb841051ca73570c0da2e08e840a8eb45db6a7a010",
+      "error": null
+    },
+    {
+      "case": "custom_dict",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "99168216144c7fed5d4c54916cf98d9c66096280c04a499822a99b6658bd177a",
+      "error": null
+    },
+    {
+      "case": "custom_str",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "ba2df4903a2c14e86dc3bcca58911b44ac1d2514b7227bf6eb08cfb978f55a1b",
+      "error": null
+    },
+    {
+      "case": "custom_int",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "ok",
+      "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "error": null
+    },
+    {
+      "case": "unsupported_value",
+      "equal": true,
+      "uses_fallback": true,
+      "outcome": "error",
+      "sha256": null,
+      "error": [
+        "TypeError",
+        "Object of type set is not JSON serializable"
+      ]
+    },
+    {
+      "case": "current_opaque_orchestration",
+      "equal": true,
+      "uses_fallback": false,
+      "outcome": "ok",
+      "sha256": "c064baa8f044b5df76d3003ab271f5c7b0022f614e06d94b62c2b8a7005f4a73",
+      "error": null
+    }
+  ],
+  "timings_seconds": {
+    "original": [
+      0.02481562504544854,
+      0.02503241691738367,
+      0.02534533408470452,
+      0.025681833969429135,
+      0.026045083068311214
+    ],
+    "proposed": [
+      0.045012291986495256,
+      0.044538167072460055,
+      0.04917454207316041,
+      0.04381804191507399,
+      0.04369216598570347
+    ]
+  },
+  "medians": {
+    "original": 0.02534533408470452,
+    "proposed": 0.044538167072460055
+  },
+  "source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/probe_sorted_json_copy_r1388.py",
+    "sha256": "f87facdfd04060d22499dc0a434913ae5e39c2e4fde715e5f0a74599760d42ed"
+  },
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "fb8cf614d8002b6fea8f10b6c9bbe2674f4c8b055afb25e7f78b5ba3d2002658"
+  },
+  "limitations": "Isolated transformation algorithm only; no installed patch, full canonical_state execution, owner/guard call or private candidate body inspection. Shared state unchanged."
+}

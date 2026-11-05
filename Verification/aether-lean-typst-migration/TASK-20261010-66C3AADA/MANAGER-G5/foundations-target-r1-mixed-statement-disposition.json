@@ -1,0 +1,76 @@
+{
+  "kind": "manager_disposition_of_statement_target_comparison_context",
+  "task_revision": 1417,
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "88cff3395f3be56c58adde344abeb3fe2522c315e71b80afe1263ab37c818efe"
+  },
+  "attribution": "Root identified the complete-export consumer mismatch after the original manager final inspection and before any adoption. The earlier manager definition/theorem separation guidance was necessary but insufficient.",
+  "original_inspection": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-target-r1-final-manager-inspection.json",
+    "sha256": "ab3fce2584342e3af11c3e23d0599bd5ee757104c2b4106ed45a196c5e56cc3d"
+  },
+  "original_worker_assembly": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-FOUNDATIONS-TARGETS/round1/assembly-v1/assembly.json",
+    "sha256": "17fe3e312a8c34308ea261045322fa7bca789e0d333536db65fd607f5f271dab"
+  },
+  "original_definition_only_proposal": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-FOUNDATIONS-TARGETS/round1/assembly-v1/logic/manager-target-definitions-proposal.json",
+    "sha256": "a01b7495cf5f28bf521dd3e2baba84c94ab302e3a4d46e831b83841f4fec583e"
+  },
+  "unchanged_theorem_proof_proposal": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-FOUNDATIONS-TARGETS/round1/assembly-v1/logic/manager-target-theorems-proposal.json",
+    "sha256": "336ff6a6ea7ca1918ab8700b089104ab9e3639ea86a0d193488b44bf9d7fb6ea"
+  },
+  "corrected_statement_proposal": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-logic-mixed-statements-r1-proposal.json",
+    "sha256": "5debfed71270805c140e4a2ef7de0e4cedd481f2fb95aa601c3c45434b1972eb"
+  },
+  "existing_reader_sources": [
+    {
+      "path": "tools/physics/formal_check.py",
+      "sha256": "fe946b8a81d68751699b0c72cc59519c7b5aadb1d0272f22892704b8827bbbbe"
+    },
+    {
+      "path": "tools/physics/records_v2.py",
+      "sha256": "eb90e173ed8dcf881991ed0339cc86cb9b95b2e061eb2874c1ed0bce25b8541d"
+    }
+  ],
+  "source_semantics": [
+    "formal_check._statement derives theorem_targets from target declarations and compares the entire candidate export, even for a definition locator.",
+    "A definition-only target has no allowed theorem-body changes and would reject the eight genuine proofs replacing frozen placeholders in the same Logic module.",
+    "The mixed statement target includes the same eight independently frozen theorem entries as comparison context, while the same four definitions remain byte/type protected.",
+    "formal_check._validate_record requires every selected proof-target row to be a theorem; the mixed target is therefore explicitly excluded from proof records."
+  ],
+  "root_structural_observation": {
+    "attribution": "Actual read-only Root tool result reported directly to G5; not a G5 invocation.",
+    "tool_chunk": "1db05c",
+    "exit_code": 0,
+    "seconds": 0.167,
+    "method": "Exact public _compare_environment extracted from the unchanged source; actual twelve-owned frozen Logic rows with explicitly synthetic theorem-body differences.",
+    "outcomes": [
+      "Definition-only context rejects theorem-body differences.",
+      "Mixed statement context permits only the same eight theorem-body differences.",
+      "A changed definition body still rejects with formal_dependency_semantics_changed."
+    ],
+    "native_calls": 0,
+    "files_written": 0,
+    "scope": "Narrow structural regression only; no proof, type, model or target acceptance."
+  },
+  "unchanged": [
+    "All twelve independent declaration/type/serializer/source bindings.",
+    "Both qualified environments and all native/strict/witness results.",
+    "The original eight-theorem Logic and four-theorem Decomposition proof sets.",
+    "Every imported-row, axiom, write-exclusion and resource protection."
+  ],
+  "manager_authority": "This is the genuine manager-owned target composition/adoption scope. No worker evidence is edited and no new independent mathematical statement or source is supplied. Original proposals remain preserved.",
+  "validation_boundary": "Actual typed target and full final approval-graph checks remain due during adoption. The later genuine integrated definition-statement and proof checks remain required; no synthetic proof is claimed.",
+  "native_calls": 0,
+  "installed_changes": 0,
+  "worker_writes": 0,
+  "source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_foundations_mixed_statement_correction.py",
+    "sha256": "1f36562dc55cc6da4386b17d4d3b0be6c17eeb8ea2b0653ca856b7f042125877"
+  },
+  "created_at": "2026-10-28T18:31:06.949058+00:00"
+}

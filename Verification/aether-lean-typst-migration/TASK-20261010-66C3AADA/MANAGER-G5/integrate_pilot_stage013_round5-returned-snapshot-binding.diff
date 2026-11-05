@@ -1,0 +1,13 @@
+--- integrate_pilot_stage013_round5-before-returned-snapshot-binding.py
++++ integrate_pilot_stage013_round5.py
+@@ -93,7 +93,9 @@
+ assert assessment['eligible'] and not assessment['pending']
+ snapshot, snapshot_receipt = board('snapshot', 'pilot-r5-final-manager-snapshot', {
+     'operation_id': 'pilot_stage013_final_r5', 'selected_ids': [item['message']['message_id']]})
+-snapshot_ref = ref(BASE / 'boards/PILOT-DELIVERY/collaboration/snapshots/pilot_stage013_final_r5.json')
++assert set(snapshot) == {'path', 'sha256'} and ref(snapshot['path']) == snapshot
++snapshot_ref = snapshot
++assert snapshot_ref == ref(BASE / 'boards/PILOT-DELIVERY/collaboration/snapshots/pilot_stage013_final_r5.json')
+ 
+ 
+ def commit(kind, data, label, summary):

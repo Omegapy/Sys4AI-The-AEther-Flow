@@ -1,0 +1,40 @@
+--- prepare_foundations_round3-before-disposition-shape.py
++++ prepare_foundations_round3.py
+@@ -138,10 +138,15 @@
+ # only where its exact successor is in this new operative selection.
+ corpus_successors = {}
+ for disposition in corpus['prior_input_dispositions']:
+-    prior, current = disposition['prior'], disposition['current']
++    prior = disposition['prior']
++    if 'current' not in disposition:
++        assert set(disposition) == {'prior', 'reason'}
++        continue  # Explicit history-only row; not an invented successor edge.
++    current = disposition['current']
+     key = (prior['path'], prior['sha256'])
+     assert key not in corpus_successors
+     corpus_successors[key] = (current, disposition['reason'])
++unresolved_dispositions = []
+ for before in old_packet['selected_inputs']:
+     path = before['path']
+     name = pathlib.Path(path).name
+@@ -174,7 +179,9 @@
+                     break
+     if after is None:
+         options = by_name.get(name, [])
+-        assert len(options) == 1, ('unresolved explicit predecessor disposition', before, options)
++        if len(options) != 1:
++            unresolved_dispositions.append({'prior': before, 'same_name_options': options})
++            continue
+         after = options[0]
+         reason = 'Same logical accepted inventory leaf now resolves through the current accepted index; scientific coverage remains the verified corpus owner responsibility.'
+     if after['path'] == path and after['sha256'] != before['sha256']:
+@@ -183,6 +190,9 @@
+     dispositions.append({'historical_reference': before, 'current_reference': after,
+                          'disposition': 'retained_exact' if before == after else 'superseded_current_input',
+                          'reason': reason})
++if unresolved_dispositions:
++    diagnostic = keep('foundations-round3-unresolved-predecessor-dispositions.json', {'prior_packet': old_packet_ref, 'current_selection': selected, 'unresolved': unresolved_dispositions, 'scope': 'Bounded metadata-only preparation refusal before packet/definition writes; no inferred successor.'})
++    raise AssertionError(('unresolved explicit predecessor dispositions', diagnostic, len(unresolved_dispositions)))
+ assert len(dispositions) == len(old_packet['selected_inputs'])
+ plan_context = keep('foundations-plan-context-round3.json', {
+     'plan_id': plan['plan_id'], 'revision': plan['revision'], 'unit': unit,

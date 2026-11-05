@@ -1,0 +1,17 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/collect_projector_candidates_reader_r9-before-per-event-identity.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/collect_projector_candidates_reader_r9.py
+@@ -45,6 +45,14 @@
+   with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+   return ref(p)
+  for label,kind,data in requests:
++  if kind in ('artifact.register','candidate.record'):
++   returned=meta['owners'][data['assignment_id']]
++   sealed=returned['candidate'];sealed_path=ROOT/sealed['path']
++   assert ref(sealed['path'])==sealed and sealed_path.stat().st_size==returned['candidate_bytes']
++   if kind=='candidate.record':
++    registered=artifact_ref(data['artifact_id'])
++    assert ref(registered['path'])==registered and registered['sha256']==sealed['sha256']
++    assert (ROOT/registered['path']).read_bytes()==sealed_path.read_bytes()
+   before=state()['revision']
+   spec=dict(label='projector-reader-r9-'+label,kind=kind,data=data,
+    summary='Record exact stopped sealed original projector R9 return: '+label+'.',

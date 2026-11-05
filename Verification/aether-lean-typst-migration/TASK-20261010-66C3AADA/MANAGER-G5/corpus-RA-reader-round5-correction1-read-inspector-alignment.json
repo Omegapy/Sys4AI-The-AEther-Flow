@@ -1,0 +1,17 @@
+{
+  "failed_inline_tool": "44d34c",
+  "exit_code": 1,
+  "failed_expression": "ack['read_boundary_issues']==[] and ack['integrity_mismatches']==ident['mismatches']==0",
+  "actual_shape_observation": "9c8a9e",
+  "actual_fields": {
+    "read_boundary_issues": [],
+    "ack_integrity_mismatches": [],
+    "identity_mismatches": []
+  },
+  "cause": "Caller compared actual empty mismatch lists to numeric zero. No ACK, owner, native or guard failure. No inspection/spec output or canonical operation occurred before this assertion.",
+  "correction": "Require the exact three actual lists to be empty; all other identity/coverage/terminal checks retained.",
+  "helper": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_corpus_RA_reader_round5_correction1_reads.py",
+    "sha256": "7edf2e2b780b98aa1a14fd03dd575fda5332f11224a39f8b5c94c603bd28d9fa"
+  }
+}

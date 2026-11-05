@@ -1,0 +1,11 @@
+--- prepare_pilot_delivery_round5-before-plan-status-alignment.py
++++ prepare_pilot_delivery_round5.py
+@@ -29,7 +29,7 @@
+     upstream.extend(verified["inspection"])
+ plan_show = call(["show", PLAN])
+ plan = plan_show["data"]["canonical"]
+-assert plan_show["plan"]["validation_status"] == "valid"
++assert plan_show["plan"]["validation_status"] == "pass"
+ units = [next(t for t in plan["tasks"] if t["task_id"] == x) for x in ("TASK-012", "TASK-013")]
+ assert units[0]["status"] == "in_progress" and units[1]["status"] in ("blocked", "planned")
+ assert [c for u in units for c in u["acceptance_criteria"]] == st["baseline"]["criteria"]

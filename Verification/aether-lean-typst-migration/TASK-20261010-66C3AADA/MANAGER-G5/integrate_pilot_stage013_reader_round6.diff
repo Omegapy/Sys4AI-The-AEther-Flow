@@ -1,0 +1,109 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_pilot_stage013_round5.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_pilot_stage013_reader_round6.py
+@@ -10,8 +10,8 @@
+ s = state()
+ assert s['revision'] == args.task_revision and s['status'] == 'open'
+ a = s['orchestration']['assignments']['G5-PILOT-DELIVERY']
+-assert a['state'] == 'active' and a['round'] == 5
+-ir = ref(BASE / 'pilot-stage013-manager-inspection-round5.json')
++assert a['state'] == 'active' and a['round'] == 6
++ir = ref(BASE / 'pilot-stage013-manager-inspection-reader-round6.json')
+ assert ir['sha256'] == args.inspection_sha256
+ inspection = json.loads((ROOT / ir['path']).read_bytes())
+ assert inspection['status'] == 'six_criterion_pilot_inspection_passed_pending_canonical_verification'
+@@ -74,13 +74,13 @@
+ 
+ 
+ # Inspect the current digest directly; an empty unread view is valid, not a missing-history gate.
+-digest, digest_ref = board('digest', 'pilot-r5-final-manager-current-digest', unread=False)
++digest, digest_ref = board('digest', 'pilot-r6-final-manager-current-digest', unread=False)
+ assert digest['remaining'] == 0 and len(digest['items']) == 1
+ item = digest['items'][0]
+ assert item['message']['message_id'] == 'G5-PILOT-DELIVERY.apa_particle_pilot01'
+ assert ref(item['source']['path']) == item['source']
+ assert item['source']['sha256'] == 'da00dd9c8dc3633657dc3e21fd17b9eb6957bfc6b2011e5aac971cc0760cc374'
+-rows = copy.deepcopy(json.loads((BASE / 'pilot-stage012-manager-assess-round5.json').read_bytes())['assessments'])
++rows = copy.deepcopy(json.loads((BASE / 'pilot-stage012-manager-assess-reader-round6.json').read_bytes())['assessments'])
+ for row in rows:
+     row['evidence'] += [ir, hr]
+     row['reason'] = (
+@@ -88,14 +88,14 @@
+         'the corrected van Elst citation/reference and preserved credit. Genuine scientific promotion and separate final '
+         'freshness now passed; the incomplete note remains a research draft. The original failed attempt and uncertain '
+         'notification transport remain historical, without a fabricated worker receipt or new source correction.')
+-assessment, ar = board('assess', 'pilot-r5-final-manager-assessment', {
++assessment, ar = board('assess', 'pilot-r6-final-manager-assessment', {
+     'subtask': 'PILOT-DELIVERY', 'assessments': rows})
+ assert assessment['eligible'] and not assessment['pending']
+-snapshot, snapshot_receipt = board('snapshot', 'pilot-r5-final-manager-snapshot', {
+-    'operation_id': 'pilot_stage013_final_r5', 'selected_ids': [item['message']['message_id']]})
++snapshot, snapshot_receipt = board('snapshot', 'pilot-r6-final-manager-snapshot', {
++    'operation_id': 'pilot_stage013_final_r6', 'selected_ids': [item['message']['message_id']]})
+ assert set(snapshot) == {'path', 'sha256'} and ref(snapshot['path']) == snapshot
+ snapshot_ref = snapshot
+-assert snapshot_ref == ref(BASE / 'boards/PILOT-DELIVERY/collaboration/snapshots/pilot_stage013_final_r5.json')
++assert snapshot_ref == ref(BASE / 'boards/PILOT-DELIVERY/collaboration/snapshots/pilot_stage013_final_r6.json')
+ 
+ 
+ def commit(kind, data, label, summary):
+@@ -105,7 +105,7 @@
+         'evidence': [ir['path'] + ' SHA256 ' + ir['sha256'],
+                      hr['path'] + ' SHA256 ' + hr['sha256']],
+         'current_summary': 'Current original012/013 pilot evidence is being integrated after genuine scientific delivery, final freshness and observed native completion. All 33 requirements, 34 units and nine papers remain in scope.',
+-        'next_step': 'Finish serial pilot verification and original013 plan tracking, then refresh the original014 team inputs and continue the full migration.'
++        'next_step': 'Finish serial current pilot verification and append observed original013 renewal evidence without lifecycle replay; original015 stays active and affected original014 team renewal follows.'
+     })
+     argv = [PYTHON, '-B', '-u', str(BASE / 'native_reader_event.py'), spec['path']]
+     started = time.monotonic()
+@@ -120,15 +120,16 @@
+ 
+ commit('assignment.observe', {'assignment_id': 'G5-PILOT-DELIVERY',
+        'receipt': terminal['receipt'], 'changes': h['changes']},
+-       'pilot-r5-final-stop', 'Recorded the actual completed pilot native, exact changes and successful terminal helper receipts.')
+-commit('artifact.register', {'artifact_id': 'G5-PILOT-DELIVERY-R5-RESULT',
++       'pilot-r6-final-stop', 'Recorded the actual completed pilot native, exact changes and successful terminal helper receipts.')
++assert ref(hr['path']) == hr
++commit('artifact.register', {'artifact_id': 'G5-PILOT-DELIVERY-R6-RESULT',
+        'assignment_id': 'G5-PILOT-DELIVERY', 'source_path': hr['path']},
+-       'pilot-r5-final-artifact', 'Registered the exact six-criterion round5 pilot handoff with its genuine worker attribution.')
+-registered = artifact_ref('G5-PILOT-DELIVERY-R5-RESULT')
++       'pilot-r6-final-artifact', 'Registered the exact six-criterion round6 pilot handoff with its genuine worker attribution.')
++registered = artifact_ref('G5-PILOT-DELIVERY-R6-RESULT')
+ assert registered['sha256'] == hr['sha256'] and (ROOT / registered['path']).read_bytes() == (ROOT / hr['path']).read_bytes()
+-commit('artifact.register', {'artifact_id': 'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R5',
++commit('artifact.register', {'artifact_id': 'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R6',
+        'assignment_id': 'MANAGER-G5', 'source_path': snapshot_ref['path']},
+-       'pilot-r5-final-snapshot', 'Registered the exact final collaboration snapshot and current manager disposition.')
++       'pilot-r6-final-snapshot', 'Registered the exact final collaboration snapshot and current manager disposition.')
+ a = state()['orchestration']['assignments']['G5-PILOT-DELIVERY']
+ checks = [ir, terminal_ref, ar, snapshot_ref, *h['evidence']]
+ # Large raw admission captures remain transitively bound through the inspected
+@@ -136,21 +137,21 @@
+ assert len(checks) <= 200
+ for row in checks:
+     assert (ROOT / row['path']).stat().st_size <= 250_000, row
+-commit('result.record', {'result_id': 'G5-RESULT-PILOT-DELIVERY-R5',
++commit('result.record', {'result_id': 'G5-RESULT-PILOT-DELIVERY-R6',
+        'assignment_id': 'G5-PILOT-DELIVERY', 'acceptance_id': None,
+        'baseline': a['baseline'], 'round': a['round'],
+-       'artifact_ids': ['G5-PILOT-DELIVERY-R5-RESULT'], 'changes': h['changes'],
++       'artifact_ids': ['G5-PILOT-DELIVERY-R6-RESULT'], 'changes': h['changes'],
+        'checks': checks, 'limitations': h['limits'] + [
+            'Actual pure build/promotion/freshness wrapper times retain their own measured scope, separate from native operation limits. The incomplete note remains unproved and no later corpus/Foundation unit is discharged.']},
+-       'pilot-r5-final-result', 'Recorded performed current pilot delivery, preserved history, actual checks and full remaining scope.')
++       'pilot-r6-final-result', 'Recorded performed current pilot delivery, preserved history, actual checks and full remaining scope.')
+ commit('subtask.verify', {'subtask_id': 'PILOT-DELIVERY',
+        'baseline': a['baseline'], 'round': a['round'],
+-       'result_id': 'G5-RESULT-PILOT-DELIVERY-R5', 'acceptance_id': None,
+-       'artifacts': ['G5-PILOT-DELIVERY-R5-RESULT', 'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R5'],
++       'result_id': 'G5-RESULT-PILOT-DELIVERY-R6', 'acceptance_id': None,
++       'artifacts': ['G5-PILOT-DELIVERY-R6-RESULT', 'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R6'],
+        'criteria': [{'criterion': row['criterion'], 'evidence': row['finding']}
+                     for row in inspection['criteria']],
+        'inspection': [ir, hr, terminal_ref, ar, snapshot_ref]},
+-       'pilot-r5-final-verify', 'Verified all six original pilot criteria from exact current owner evidence and direct manager inspection.')
++       'pilot-r6-final-verify', 'Verified all six original pilot criteria from exact current owner evidence and direct manager inspection.')
+ print(json.dumps({'task_revision': state()['revision'], 'inspection': ir,
+                   'assessment': ar, 'snapshot': snapshot_ref,
+-                  'next': 'Observe this integration wrapper terminal, then track original013 and activate original014 through the Plan owner.'}), flush=True)
++                  'next': 'Observe this integration wrapper terminal, append current original013 evidence while preserving completed012/013/014 and active015, then prepare affected same-corpus renewal.'}), flush=True)

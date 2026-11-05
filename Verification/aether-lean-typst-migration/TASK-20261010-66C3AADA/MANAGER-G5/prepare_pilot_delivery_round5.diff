@@ -1,0 +1,154 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_pilot_delivery_round4.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_pilot_delivery_round5.py
+@@ -1,7 +1,7 @@
+-"""Conditional evidence-only R4 pilot preparation after actual current R7 verification.
++"""Conditional evidence-only R5 pilot preparation after actual current R8 verification.
+ 
+ Before execution, align the selected final handoff/result field names with the actual
+-returned R7 packet. This source creates no authority, invokes no native producer,
++returned R8 packet. This source creates no authority, invokes no native producer,
+ and cannot activate or wake the pilot. Fresh role/settings/capacity remain separate.
+ """
+ from team import *
+@@ -11,11 +11,12 @@
+ o = s["orchestration"]
+ st = o["subtasks"]["PILOT-DELIVERY"]
+ a = o["assignments"]["G5-PILOT-DELIVERY"]
+-assert st["round"] == 3 and a["state"] == "completed"
++assert st["round"] == 4 and a["state"] == "completed"
+ assert o["writer"] == "/root/migration_manager_g5" and o["generation"] == 5
+ assert o["stage"] == "active"
+ assert a["native_id"] == "/root/migration_manager_g5/pilot_delivery"
+ assert st["baseline"]["category"] == "generic" and len(st["baseline"]["criteria"]) == 6
++assert len(st["baseline"]["writes"]) == 2 and a["fit"]["writes"] == st["baseline"]["writes"]
+ sys.path.insert(0, str(ROOT / ".agents/skills/agent-task/scripts"))
+ import orchestration_state as owner
+ 
+@@ -23,10 +24,12 @@
+ for dep in [*st["baseline"]["dependencies"], "DELIVERY-CHECK"]:
+     verified = owner.verified_current(o, dep, s, ROOT, TASKDIR)
+     if dep == "PROJECTOR":
+-        assert verified["round"] == 7 and verified["result_id"] == "G5-RESULT-PROJECTOR-R7"
++        assert verified["round"] == 8 and verified["result_id"] == "G5-RESULT-PROJECTOR-R8"
+     upstream.extend(artifact_ref(x) for x in o["results"][verified["result_id"]]["artifact_ids"])
+     upstream.extend(verified["inspection"])
+-plan = call(["show", PLAN])["data"]["canonical"]
++plan_show = call(["show", PLAN])
++plan = plan_show["data"]["canonical"]
++assert plan_show["plan"]["validation_status"] == "valid"
+ units = [next(t for t in plan["tasks"] if t["task_id"] == x) for x in ("TASK-012", "TASK-013")]
+ assert units[0]["status"] == "in_progress" and units[1]["status"] in ("blocked", "planned")
+ assert [c for u in units for c in u["acceptance_criteria"]] == st["baseline"]["criteria"]
+@@ -38,8 +41,8 @@
+         f.write("\n")
+     return ref(p)
+ 
+-plan_ref = keep("pilot-plan-context-round4.json", {
+-    "plan_id": PLAN, "revision": plan["revision"], "units": units,
++plan_ref = keep("pilot-plan-context-round5.json", {
++    "plan_id": PLAN, "revision": plan["revision"], "sha256": plan_show["plan"]["sha256"], "units": units,
+     "scope": "Actual original012 active after genuine009 verification; original013 remains gated. "
+     "Exact six criteria and original verification steps retained, no new plan approval."
+ })
+@@ -47,7 +50,8 @@
+     PYTHON, "-B", ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
+     "--repo-root", ".", "list", "--format", "json"
+ ], text=True))
+-catalog_ref = keep("catalog-G5-PILOT-DELIVERY-round4.json", cat)
++assert cat["index_status"] == "current" and not cat["invalid_roles"]
++catalog_ref = keep("catalog-G5-PILOT-DELIVERY-round5.json", cat)
+ x = next(x for x in cat["valid_roles"] if x["name"] == "physics-delivery-engineer")
+ role = dict(name=x["name"], agents_path=x["agents_file"], role_path=x["role_file"],
+             agents_sha256=x["agents_sha256"], role_sha256=x["role_sha256"], catalog=catalog_ref)
+@@ -60,12 +64,12 @@
+     assert not p.is_symlink()
+     if p.is_file():
+         preimages.append(ref(p))
+-preimage_ref = keep("pilot-research-preimages-round4.json", {
++preimage_ref = keep("pilot-research-preimages-round5.json", {
+     "root": str(research.relative_to(ROOT)), "files": preimages, "count": len(preimages),
+     "scope": "Exact current Research preimages; preserve immutable copies before necessary updates."
+ })
+-old_result = artifact_ref("G5-PILOT-DELIVERY-R3-RESULT")
+-terminal_ref = artifact_ref("G5-PROJECTOR-IMPL-R7-RESULT")
++old_result = artifact_ref("G5-PILOT-DELIVERY-R4-RESULT")
++terminal_ref = artifact_ref("G5-PROJECTOR-IMPL-R8-RESULT")
+ terminal = json.loads((ROOT / terminal_ref["path"]).read_bytes())
+ result = json.loads((ROOT / terminal["result"]["path"]).read_bytes())
+ positive = json.loads((ROOT / result["positive_stage"]["path"]).read_bytes())
+@@ -75,8 +79,8 @@
+ assert o["assignments"]["G5-PROJECTOR-IMPL"]["state"] == "completed"
+ assert o["assignments"]["G5-PROJECTOR-RB"]["state"] == "completed"
+ sources = [
+-    *upstream, artifact_ref("G5-PROJECTOR-SEN-R7-SYNTHESIS"),
+-    artifact_ref("G5-PROJECTOR-RB-R7-INTEGRATED-REVIEW"), terminal_ref,
++    *upstream, artifact_ref("G5-PROJECTOR-SEN-R8-SYNTHESIS"),
++    artifact_ref("G5-PROJECTOR-RB-R8-INTEGRATED-REVIEW"), terminal_ref,
+     terminal["result"], result["positive_formal"], result["final_positive_reopen"],
+     result["independent_scientific_review"], result["independent_nonvacuity_review"],
+     *positive["exports"], positive["target"], positive["target_approval"],
+@@ -86,30 +90,30 @@
+ ]
+ vroot = ROOT / "Verification/aether-lean-typst-migration" / TASK
+ sources += [ref(p) for p in [
+-    vroot / "work/G5-PROJECTOR-TARGETS/runtime-r9/question.json",
+-    vroot / "work/G5-PROJECTOR-TARGETS/runtime-r9/admissibility.json",
++    vroot / "work/G5-PROJECTOR-TARGETS/four-module-r10/question.json",
++    vroot / "work/G5-PROJECTOR-TARGETS/four-module-r10/admissibility.json",
+     ROOT / "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+     ROOT / "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorModel.lean",
+     *[ROOT / "aether-flow-ontology/publication/shared" / n for n in
+       ("paper.typ", "notation.typ", "bibliography.yml", "pins.json", "README.md")],
+-    ROOT / "control_records/physics/native-delivery-profiles/delivery-r8.json",
++    ROOT / "control_records/physics/native-delivery-profiles/delivery-r9.json",
+     *[ROOT / "tools/physics" / n for n in
+       ("build.py", "native_delivery.py", "native_pdf.py", "records_v2.py",
+        "source_records.py", "formal_check.py", "run_confined.py",
+        "schema/research-manifest-v2.json", "schema/artifact-manifest-v2.json",
+        "schema/native-delivery-v1.json")],
+     ROOT / "docs/physics-research-records.md", ROOT / "docs/physics-builds-and-recovery.md",
+-    BASE / "projector-final-runtime-r7-manager-assessment.json",
+-    BASE / "pilot-delivery-round4-conditional-instructions.md"
++    BASE / "projector-final-four-module-r8-manager-assessment.json",
++    BASE / "pilot-delivery-round5-conditional-instructions.md"
+ ]]
+ sources = list({(r["path"], r["sha256"]): r for r in sources}.values())
+ for r in sources:
+     assert ref(r["path"]) == r
+     assert (ROOT / r["path"]).stat().st_size <= 250000
+-paragraphs = (BASE / "pilot-delivery-round4-conditional-instructions.md").read_text().split("\n\n")
++paragraphs = (BASE / "pilot-delivery-round5-conditional-instructions.md").read_text().split("\n\n")
+ assert paragraphs[1].startswith("This is conditional preparation only.")
+ paragraphs[1] = (
+-    f"Original PROJECTOR round7 is genuinely verified at Task{s['revision']} and the supported plan "
++    f"Original PROJECTOR round8 is genuinely verified at Task{s['revision']} and the supported plan "
+     f"transition{plan['revision']} activates originalTASK-012. This exact contract binds their current owner "
+     "evidence. Continue only SAME G5-PILOT-DELIVERY after normal material input/read/checkpoint/"
+     "NEW release gates. Preserve the original generic category, accountable owner, two existing "
+@@ -119,7 +123,7 @@
+ bl = copy.deepcopy(st["baseline"])
+ contract = dict(task_id=TASK, execution_id="EXEC-LEAN-TYPST-20261010", generation=5,
+                 assignment_id=a["assignment_id"], native_id=a["native_id"], subtask="PILOT-DELIVERY",
+-                round=4, role=role, objective=bl["objective"], category=bl["category"],
++                round=5, role=role, objective=bl["objective"], category=bl["category"],
+                 criteria=bl["criteria"], reads=bl["reads"], writes=bl["writes"],
+                 protected=bl["protected"], sources=sources, instructions=instructions,
+                 deliverable=bl["deliverable"], stop=bl["stop"],
+@@ -130,7 +134,7 @@
+                                 ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+                                 ".agents/skills/collaborate/SKILL.md",
+                                 "Policies/physics-research.md", "Policies/physics-publication.md"])
+-cp = keep("contract-G5-PILOT-DELIVERY-round4.json", contract)
++cp = keep("contract-G5-PILOT-DELIVERY-round5.json", contract)
+ memory = next(r for r in bl["inputs"] if r["path"].endswith("pilot-memory-context.json"))
+ bl["inputs"] = [artifact_ref("G5-POLICY-PILOT-DELIVERY"), cp, memory, plan_ref,
+                 artifact_ref("G5-SEQUENCING-ADOPTION")]
+@@ -139,7 +143,7 @@
+            "correspondence/delivery bindings after genuine current original009 verification. "
+            "No new scientific choice, team reduction or independent self-review claim.",
+            reads=bl["reads"], writes=bl["writes"], deliverable=bl["deliverable"], stop=bl["stop"])
+-prepared = keep("pilot-delivery-round4-prepared.json", {
++prepared = keep("pilot-delivery-round5-prepared.json", {
+     "baseline": bl, "role": role, "fit": fit, "contract": cp, "native_id": a["native_id"],
+     "research_preimages": preimage_ref, "original_completed_result": old_result,
+     "scope": "Evidence-only preparation; no canonical mutation/native wake. Actual same-owner revise, "

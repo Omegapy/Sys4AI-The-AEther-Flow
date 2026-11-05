@@ -1,0 +1,187 @@
+{
+  "kind": "bounded_static_promotion_callgraph_observation",
+  "observed_at": "2026-11-04T20:35:19.418179+00:00",
+  "scope": "Existing public source and exact current input metadata only; no validator, native call, source mutation, limit change, restart or release gate.",
+  "sources": [
+    {
+      "path": "tools/physics/native_delivery.py",
+      "sha256": "f49cf2f1a4d270a108687c845108c5c2ae59b7e55a2496547bd383ab93ba67cd"
+    },
+    {
+      "path": "tools/physics/records_v2.py",
+      "sha256": "eb90e173ed8dcf881991ed0339cc86cb9b95b2e061eb2874c1ed0bce25b8541d"
+    },
+    {
+      "path": "tools/physics/formal_check.py",
+      "sha256": "ce97f4c83ede6f427bb01f13e1c94817ef74efa27fc796787bef1fbde440ac17"
+    },
+    {
+      "path": "tools/physics/source_records.py",
+      "sha256": "d89722e132af19cd60dd78d1c8aa8bb83d5f664635a2d5cdeffedebd3704c538"
+    },
+    {
+      "path": "tools/physics/run_confined.py",
+      "sha256": "0dba0538bdb50df4ba1aa1e88701f3bf259282caa74a764889bbf53be6141ceb"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "dde9dcbfd676715d64820c9cd8f7604bdcf080d5451b3f1a5b4ca89c0f207e25"
+    },
+    {
+      "path": "Research/Problems/observer-rest-projector/acceptance-context.json",
+      "sha256": "192d3bc5e46047fb2bb14e3c50fe26d16243deaa792f8f3d0d608f9dcd28bd99"
+    },
+    {
+      "path": "Research/Problems/observer-rest-projector/correspondence.json",
+      "sha256": "76bf4ecd94069389eeb163788ce022fb18bae10a7354a96be698739e1d8d291b"
+    },
+    {
+      "path": "Research/Problems/observer-rest-projector/results.json",
+      "sha256": "c7339c775842ad49ca584c843551083c4c082f75ebd3c1bcb764df9c74f9c8a8"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PILOT-DELIVERY/round6/stage013/manifest.json",
+      "sha256": "4ee80b15a65fe3f5bca1fb60276152921a5265a8b7b61d6332c372b9994c8fe1"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PILOT-DELIVERY/round6/stage013/promote.py",
+      "sha256": "1da9edb20bd1ab2cfd20150cb0d0fb94868de37d496f02f817d9fd337d925b05"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PILOT-DELIVERY/round6/stage013/promotion-start.json",
+      "sha256": "04f959ac3902446541eef830fe56cca502eabfb3c02a28029f0caa68353e5a9e"
+    }
+  ],
+  "source_ranges": {
+    "native_delivery.py": [
+      "265-299 _inspect",
+      "313-325 validate_labels",
+      "346-397 accepted-document",
+      "617-635 promote"
+    ],
+    "records_v2.py": [
+      "253-311 formal/public adapters",
+      "328-359 correspondence",
+      "362-431 result",
+      "563-610 artifact_manifest"
+    ],
+    "formal_check.py": [
+      "212-301 recursive execution validation",
+      "443-497 raw parse and per-call cache",
+      "554-617 environment and public cache boundaries",
+      "619-711 full record validation"
+    ],
+    "source_records.py": [
+      "27-110 safe paths/reference hashing",
+      "121-160 current and retained Task snapshots"
+    ],
+    "run_confined.py": [
+      "687-752 native profile and full inventory",
+      "824-854 qualification checks",
+      "940-961 stored native context recomputation"
+    ]
+  },
+  "actual_input_counts": {
+    "accepted_documents": 1,
+    "draft_documents": 1,
+    "support_documents": 0,
+    "problems": 1,
+    "passed_result_statements": 2,
+    "passed_result_proofs": 2,
+    "formal_correspondence_edges": 2,
+    "manifest_formal_evidence_refs": 1
+  },
+  "static_success_path_counts": {
+    "public_validate_record_calls": 13,
+    "public_validate_statement_calls": 4,
+    "derivation": [
+      {
+        "route": "promote initial artifact_manifest",
+        "record_calls": 1,
+        "statement_calls": 0
+      },
+      {
+        "route": "promote candidate _inspect -> artifact_manifest",
+        "record_calls": 1,
+        "statement_calls": 0
+      },
+      {
+        "route": "pre-save accepted_document -> two result checks",
+        "record_calls": 2,
+        "statement_calls": 2
+      },
+      {
+        "route": "pre-save accepted_document -> two formal correspondence rows",
+        "record_calls": 2,
+        "statement_calls": 0
+      },
+      {
+        "route": "pre-save accepted correspondence -> validate_labels -> _inspect -> artifact_manifest",
+        "record_calls": 1,
+        "statement_calls": 0
+      },
+      {
+        "route": "post-save _inspect -> artifact_manifest",
+        "record_calls": 1,
+        "statement_calls": 0
+      },
+      {
+        "route": "post-save accepted_document -> two result checks",
+        "record_calls": 2,
+        "statement_calls": 2
+      },
+      {
+        "route": "post-save accepted_document -> two formal correspondence rows",
+        "record_calls": 2,
+        "statement_calls": 0
+      },
+      {
+        "route": "post-save accepted correspondence -> validate_labels -> _inspect -> artifact_manifest",
+        "record_calls": 1,
+        "statement_calls": 0
+      }
+    ],
+    "limit": "Source-derived calls on the successful route for these exact inputs. These are not observed invocation/completion counts, phase timings, a benchmark or an ETA."
+  },
+  "repeated_work": [
+    "artifact_manifest calls formal for each formal_evidence even when the surrounding _inspect uses science=False.",
+    "Each accepted_document revisits result proof/statement gates and formal correspondence rows. Accepted correspondence calls validate_labels, which reinspects the delivery and its manifest.",
+    "Each public validate_record or validate_statement creates an exports dictionary and clears it on return. The at-most-two complete parse maps are shared only within that public call, not across the repeated public calls.",
+    "Even a raw parse-cache hit first revalidates the execution/import/compile chain, current profile, exact bytes/read scope and output bounds. Complete environment comparisons are repeated; no comparison-result cache is used by the inspected route.",
+    "_environment invokes native_inventory and validates profile/qualification/import provenance; runtime() also calls native_inventory for each _inspect. These are stored-evidence/current-byte traversals, not new native qualification jobs.",
+    "Source reference() performs path/regular-file checks and SHA each time; owner paths repeatedly decode/validate current Task and exact retained admission bytes. Recursive _execution repeats imported compile and associated compile validation with stack cycle protection, not general memoization."
+  ],
+  "progress_evidence": {
+    "entry": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PILOT-DELIVERY/round6/stage013/promotion-start.json",
+      "sha256": "04f959ac3902446541eef830fe56cca502eabfb3c02a28029f0caa68353e5a9e"
+    },
+    "entry_position": "Wrapper saves/prints after its candidate/current-admission/layout checks and immediately before nd.promote.",
+    "public_phase_markers": "No intermediate progress emits inside the inspected public promote/acceptance path. Next durable milestone is accepted edition, followed by post-save inspection and current pointer.",
+    "latest_owner_observation": {
+      "source": "Same owner message; manager did not invoke ps or consume the session for this report",
+      "wait_chunk": "097377",
+      "session_id": 59347,
+      "pid": 70781,
+      "ps_chunk": "f8bc13",
+      "elapsed": "26:48",
+      "cpu": "26:29.05",
+      "state": "Rs",
+      "saved_edition": false,
+      "current_pointer": false,
+      "result": false,
+      "failure": false
+    },
+    "interpretation": "Entry and continuing CPU activity are observed. No exact nested validator, completed internal phase, deadline or ETA is inferred."
+  },
+  "source_read_provenance": [
+    "8ee875",
+    "587f41",
+    "8cf283",
+    "ccbc1a",
+    "fe228a",
+    "856dc5"
+  ],
+  "read_limit": "First combined source output clipped the middle records_v2 section; complete correspondence/result source was recovered by the bounded ccbc1a read. Subsequent profile/inventory/reference/manifest slices completed the described call edges.",
+  "disposition": "Explains substantial possible repetition, without a measured cost ranking or selected repair. Original59347 continues unchanged; actual successful final result remains required."
+}

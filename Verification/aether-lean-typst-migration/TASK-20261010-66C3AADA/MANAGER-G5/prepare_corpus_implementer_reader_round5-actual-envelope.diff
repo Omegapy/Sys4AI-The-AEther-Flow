@@ -1,0 +1,13 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_implementer_reader_round5-before-actual-envelope.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_implementer_reader_round5.py
+@@ -117,8 +117,8 @@
+ assert instructions_ref["sha256"] == "70a6046a2219fbe06a4eb74937a826513e3d9bac79d99ee184d9e165368445df"
+ source = artifact_ref(syn["artifact_id"])
+ selected = json.loads((ROOT / source["path"]).read_bytes())
+-target_refs = [selected["selected_inventory"], selected["implementation_contract"],
+-               selected["data_validation"]]
++target_refs = [{k: r[k] for k in ("path", "sha256")} for r in
++               [selected["selected_inventory"], selected["implementation_contract"], selected["data_validation"]]]
+ inspection_ref = ref(BASE / "corpus-manager-SEN-reader-round5-inspection.json")
+ context_ref = ref(BASE / "corpus-current-senior-context-reader-round5.json")
+ prior = artifact_ref("G5-CORPUS-IMPL-R4-RESULT")

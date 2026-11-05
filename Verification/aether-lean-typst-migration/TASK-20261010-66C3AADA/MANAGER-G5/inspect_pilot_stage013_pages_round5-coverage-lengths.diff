@@ -1,0 +1,11 @@
+--- inspect_pilot_stage013_pages_round5-before-coverage-lengths.py
++++ inspect_pilot_stage013_pages_round5.py
+@@ -55,6 +55,8 @@
+  if reused:assert doc==prior
+  observed=next(d for d in layout['documents'] if d['id']==doc['id'])
+  assert observed['pages']==doc['page_previews'] and observed['pdf']==doc['outputs'][0] and observed['pages_inspected']==list(range(1,doc['page_count']+1)) and observed['context_sufficient'] and not observed['material_clipping']
++ assert doc['page_count']==prior['page_count'] and len(doc['page_previews'])==len(prior['page_previews'])==doc['page_count']
++ assert len(doc['outputs'])==len(prior['outputs']) and len(doc['outputs']+doc['page_previews'])==len(prior['outputs']+prior['page_previews'])
+  for current,previous in zip(doc['outputs']+doc['page_previews'],prior['outputs']+prior['page_previews']):
+   add(current);add(previous);assert current['sha256']==previous['sha256'] and (ROOT/current['path']).read_bytes()==(ROOT/previous['path']).read_bytes()
+   identities.append({'current':current,'previous_actual_viewed':previous,'exact_bytes_equal':True})

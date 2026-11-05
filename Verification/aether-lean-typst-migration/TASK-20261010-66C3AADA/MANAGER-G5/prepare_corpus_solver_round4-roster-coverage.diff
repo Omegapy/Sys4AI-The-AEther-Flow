@@ -1,0 +1,13 @@
+--- prepare_corpus_solver_round4-before-roster-coverage.py
++++ prepare_corpus_solver_round4.py
+@@ -53,6 +53,10 @@
+ roster = json.loads((ROOT / roster_ref['path']).read_bytes())
+ assert roster['receipt']['tool'] == 'collaboration.list_agents'
+ entries = roster['receipt']['result']['agents']
++assert len({row['agent_name'] for row in entries}) == len(entries)
++for actor in ('/root', '/root/migration_manager_g5'):
++    current = [row for row in entries if row['agent_name'] == actor]
++    assert len(current) == 1 and not is_completed(current[0]['agent_status']), actor
+ present = [r for r in entries if r['agent_name'] == a['native_id']]
+ assert len(present) <= 1
+ if present:

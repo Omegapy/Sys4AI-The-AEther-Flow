@@ -1,0 +1,99 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_positive_runtime_r7.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_positive_four_module_r8.py
+@@ -4,8 +4,8 @@
+ 
+ def main():
+     start = time.monotonic(); s = state(); task_before = ref(TASKDIR / 'task.json')
+-    assert s['revision'] == 1145 and s['orchestration']['writer'] == '/root/migration_manager_g5'
+-    w = ROOT / 'Verification/aether-lean-typst-migration' / TASK / 'work/G5-PROJECTOR-IMPL/round7-positive'
++    assert s['revision'] == 1310 and s['orchestration']['writer'] == '/root/migration_manager_g5'
++    w = ROOT / 'Verification/aether-lean-typst-migration' / TASK / 'work/G5-PROJECTOR-IMPL/round8-positive'
+     refs = {}
+     def walk(v):
+         if isinstance(v, dict):
+@@ -18,11 +18,11 @@
+         assert ref(r['path']) == r, r
+         walk(r); v = json.loads((ROOT / r['path']).read_bytes()); walk(v); return v
+     terminal_ref = ref(w / 'terminal-handoff.json')
+-    assert terminal_ref['sha256'] == '2dd246262ce051d5647430d1c56cf5e713ce3a0c3582c0f5dc9c522c69d164f5'
++    assert terminal_ref['sha256'] == sys.argv[1], 'Exact actually observed terminal hash required'
+     terminal = read(terminal_ref); positive_ref = terminal['positive_handoff']; d = read(positive_ref)
+-    assert positive_ref['sha256'] == 'f67827cb53e7fcf821c6a015bf57976db7efe2b337268b28d9c179e3a4789b4f'
+-    assert d['task_revision'] == terminal['task_revision_during_work'] == 1145 and d['round'] == terminal['round'] == 7
+-    assert d['acceptance'] == 'G5-ACCEPTANCE-PROJECTOR-R7'
++    assert positive_ref['sha256'] == sys.argv[2], 'Exact actually observed positive hash required'
++    assert d['task_revision'] == terminal['task_revision_during_work'] == 1310 and d['round'] == terminal['round'] == 8
++    assert d['acceptance'] == 'G5-ACCEPTANCE-PROJECTOR-R8'
+     assert d['owner']['baseline'] == s['orchestration']['subtasks']['PROJECTOR']['digest']
+     assert (ROOT / d['owner']['admission']['path']).read_bytes() == (TASKDIR / 'task.json').read_bytes()
+     assert [x['criterion'] for x in d['criteria']] == s['orchestration']['subtasks']['PROJECTOR']['baseline']['criteria']
+@@ -30,16 +30,17 @@
+     assert terminal['stop']['all_owned_native_processes_terminal'] and terminal['stop']['all_completed_helpers_terminal'] and not terminal['stop']['active_handles']
+     assert terminal['stop']['no_further_work_after_this_handoff'] and not terminal['formal_acceptance_claimed']
+     assert not terminal['scientific_review_authored'] and terminal['negative_operations'] == terminal['qualification_reruns'] == terminal['source_or_temporary_mutations'] == terminal['protected_writes'] == 0
+-    nr = ref(BASE / 'projector-IMPL-positive-runtime-r7-terminal-observation.json'); observation = read(nr)
++    nr = ref(BASE / 'projector-IMPL-positive-four-module-r8-terminal-observation.json'); observation = read(nr)
+     assert observation['receipt']['tool'] == 'collaboration.list_agents'
+     rows = [x for x in observation['receipt']['result']['agents'] if x['agent_name'] == terminal['native_id']]
+     assert len(rows) == 1 and set(rows[0]['agent_status']) == {'completed'}
+-    assert observation['actual_final_writer']['chunk_id'] == 'c6895a' and observation['actual_final_writer']['exit_code'] == 0
+-    assert 'c6895a' in rows[0]['agent_status']['completed']
++    assert observation['actual_final_writer']['exit_code'] == 0
++    assert observation['actual_final_writer']['chunk_id'] in rows[0]['agent_status']['completed']
+     returns = read(terminal['actual_producer_terminal']['complete_tool_returns'])
+-    assert len(returns) == 18 and returns[0]['session_id'] == 38958 and returns[0]['chunk_id'] == '16ad8f'
+-    assert all(x.get('session_id') == 38958 and 'exit_code' not in x for x in returns[:-1])
+-    assert returns[-1]['chunk_id'] == 'b52228' and returns[-1]['exit_code'] == 0 and 'session_id' not in returns[-1]
++    assert len(returns) >= 2 and returns[0]['session_id'] == 96217 and returns[0]['chunk_id'] == '5201c0'
++    assert all(x.get('session_id') == 96217 and 'exit_code' not in x for x in returns[:-1])
++    assert returns[-1]['exit_code'] == 0 and 'session_id' not in returns[-1]
++    assert returns[-1]['chunk_id'] == observation['actual_producer_terminal']['chunk_id']
+     lines = [json.loads(line) for r in returns for line in r['output'].splitlines() if line.strip()]
+     assert lines[-1]['phase'] == 'terminal-positive-handoff' and lines[-1]['handoff'] == positive_ref
+     assert terminal['actual_producer_terminal']['producer_seconds'] == d['producer_elapsed_seconds']
+@@ -53,7 +54,7 @@
+             else: assert v['requests'] == [] and not v['wake'] and not v['persistence_is_delivery']
+             checkpoint_count += 1
+     assert checkpoint_count == 12
+-    pre = read(d['preflight']); assert pre['status'] == 'passed' and pre['trusted_reference_count'] == len(pre['trusted_references']) == 234
++    pre = read(d['preflight']); assert pre['status'] == 'passed' and pre['trusted_reference_count'] == len(pre['trusted_references']) == 244
+     comp = read(d['comparison']); lower = read(d['lower_checks'])
+     assert comp['status'] == 'passed' and comp['declarations'] == 6667 and comp['trusted_declarations'] == 6658
+     assert len(comp['owned_declarations']) == 12 and len(comp['new_authenticated_local_declarations']) == 10
+@@ -95,16 +96,20 @@
+     assert executions['export']['objects'] == executions['replay']['objects'] == executions['compile']['objects']
+     assert executions['compile']['sources'] == executions['export']['sources'] == executions['replay']['sources'] == [d['source']]
+     assert len(executions['trusted_lookup']['request']['selected']) == 6667
+-    assert resources['raw_export_headroom_bytes'] == 3715978
++    assert resources['limits']['staging_output_bytes'] == 2000000000 and resources['purpose'] == 'initial_qualification' and resources['pilot_calibrated'] is False
++    assert resources['raw_export_headroom_bytes'] == 2000000000 - max(v.get('raw_bytes',0) for v in resources['operations'].values())
+     preservation = read(d['preservation']); baseline = read(preservation['baseline'])
+     assert preservation == terminal['checks']['preservation'] and preservation['mismatches'] == []
+-    assert len(baseline['prior_own_files']) == 243 and len(baseline['protected']) == 77
++    assert len(baseline['prior_own_files']) == preservation['prior_own_file_count']
++    assert len(baseline['protected']) == preservation['protected_reference_count']
++    assert len(baseline['prior_own_files']) >= 243
++    assert all(r in baseline['protected'] for r in s['orchestration']['assignments']['G5-PROJECTOR-IMPL']['context'])
+     assert baseline['canonical_preimage']['sha256'] == d['source']['sha256'] == d['accepted_source']['sha256']
+     for key in ['before_use_reading', 'memory_completion']: read(terminal[key])
+-    read(ref(BASE/'projector-IMPL-positive-runtime-round7-admission-inspection.json'))
+-    # The acknowledgement remains exact as an immutable record. Its old Task1144
++    read(ref(BASE/'projector-IMPL-positive-four-module-round8-admission-inspection.json'))
++    # The acknowledgement remains exact as an immutable record. Its old Task1309
+     # provenance was already checked against the preserved raw Task preimage.
+-    historical_read_preimage = ref(BASE/'projector-IMPL-positive-runtime-round7-task-at-reads-r1144.json'); walk(historical_read_preimage)
++    historical_read_preimage = ref(BASE/'projector-IMPL-positive-round8-read-task1309-preimage.json'); walk(historical_read_preimage)
+     total = 0
+     for r in refs.values():
+         p = ROOT/r['path']; h = hashlib.sha256()
+@@ -113,8 +118,8 @@
+         assert h.hexdigest() == r['sha256'], r
+         total += p.stat().st_size
+     assert ref(TASKDIR/'task.json') == task_before
+-    result = {'status':'passed_first_stage_handoff_only','task_revision':1145,'task':task_before,'terminal_handoff':terminal_ref,'positive_handoff':positive_ref,'actual_native_terminal':nr,'source':d['source'],'current_exports':d['exports'],'typed':d['typed'],'accepted_synthesis':d['synthesis'],'criteria':d['criteria'],'resources':d['resources'],'preservation':d['preservation'],'native_operations':4,'public_statements':'Both actual current/proof-unverified; no proof acceptance claim.','reference_count':len(refs),'bytes_rehashed':total,'checked_refs':list(refs.values()),'mismatches':0,'manager_native_or_semantic_reruns':0,'read_scope':'Complete 324-line producer, positive/terminal/lower/comparison/typed/statement/resource packets and substantive terminal metadata read. Native execution metadata recovered separately after oversized trusted selected-name display; all selected/query values compared in memory, not claimed as manual full-name reading. Complete native outcomes/resources matched without rerunning producers or validators.','inspection_limits':['9a4cb9 read-only display probe assumed return object; corrected actual list shape in177cb6; no Task change.','90880d combined execution display truncated at 6667 selected names; fc228f recovered all other trusted fields; whole selected list compared in memory only.'],'remaining':d['remaining'],'elapsed_seconds':time.monotonic()-start}
+-    out=BASE/'projector-positive-runtime-r7-manager-inspection.json'
++    result = {'status':'passed_first_stage_handoff_only','task_revision':1310,'task':task_before,'terminal_handoff':terminal_ref,'positive_handoff':positive_ref,'actual_native_terminal':nr,'source':d['source'],'current_exports':d['exports'],'typed':d['typed'],'accepted_synthesis':d['synthesis'],'criteria':d['criteria'],'resources':d['resources'],'preservation':d['preservation'],'native_operations':4,'public_statements':'Both actual current/proof-unverified; no proof acceptance claim.','reference_count':len(refs),'bytes_rehashed':total,'checked_refs':list(refs.values()),'mismatches':0,'manager_native_or_semantic_reruns':0,'read_scope':'Current complete positive producer source read; final packet and actual field shapes must be inspected before execution. Exact metadata/value/hash comparisons do not claim manual reading of every raw declaration tree. No producer/validator replay.','remaining':d['remaining'],'elapsed_seconds':time.monotonic()-start}
++    out=BASE/'projector-positive-four-module-r8-manager-inspection.json'
+     with out.open('x') as f: json.dump(result,f,indent=2);f.write('\n')
+     print(json.dumps({'inspection':ref(out),'references':len(refs),'bytes':total}),flush=True)
+ 

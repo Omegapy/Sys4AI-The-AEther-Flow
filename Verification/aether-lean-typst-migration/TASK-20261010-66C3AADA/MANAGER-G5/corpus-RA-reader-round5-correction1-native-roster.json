@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-11-05T01:55:16.852162+00:00",
+  "source": "Actual collaboration.list_agents({path_prefix:/root}) by G5, name/status projection of actual returned rows; tagged completed payloads normalized without inferred omitted actors.",
+  "receipt": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_a",
+          "agent_status": "completed"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_ra",
+          "agent_status": "completed"
+        }
+      ]
+    }
+  },
+  "total_slots": 4,
+  "available_slots": 2,
+  "retained_terminal_observations": {
+    "G5-CORPUS-A": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-A-reader-round5-correction1-native-terminal-observation.json",
+      "sha256": "5b8429713d1d3e269e6dca0bc051ed73d42e7a2143956df466996bced0b9bfd4"
+    },
+    "G5-CORPUS-B": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-reader-round5-solver-terminal-observation.json",
+      "sha256": "fa974d988df9d00d9521208efeaaab306d38753e512297205a64b3be88cfd56f"
+    },
+    "G5-CORPUS-RA": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-RA-reader-round5-terminal-observation.json",
+      "sha256": "41c2000b98fdf598d2b668d865f5d470d0415e84b9f26f97acf05cfcc75a6878"
+    }
+  },
+  "omission_boundary": "Original B omitted from current roster; its exact latest canonical actual completed receipt is retained separately, omission is not terminal evidence."
+}

@@ -1,0 +1,115 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_final_four_module_r8.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_final_reader_r9.py
+@@ -26,13 +26,13 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--review-artifact',required=True);ap.add_argument('--inspection',required=True);ap.add_argument('--terminal-evidence',required=True);args=ap.parse_args()
+-    s=state();o=s['orchestration'];st=o['subtasks']['PROJECTOR'];aid='G5-PROJECTOR-IMPL';a=o['assignments'][aid];rb=o['assignments']['G5-PROJECTOR-RB']
++    task_before=ref(TASKDIR/'task.json');s=state();o=s['orchestration'];st=o['subtasks']['PROJECTOR'];aid='G5-PROJECTOR-IMPL';a=o['assignments'][aid];rb=o['assignments']['G5-PROJECTOR-RB']
+     assert s['status']=='open' and o['stage']=='active' and o['writer']=='/root/migration_manager_g5' and o['generation']==5
+-    assert st['round']==8 and st['baseline']['category']=='extra-complex' and len(st['baseline']['criteria'])==3 and len(st['baseline']['slots'])==6
++    assert st['round']==9 and st['baseline']['category']=='extra-complex' and len(st['baseline']['criteria'])==3 and len(st['baseline']['slots'])==6
+     assert a['native_id']=='/root/migration_manager_g5/projector_impl' and a['function']=='implementer'
+     assert rb['native_id']=='/root/migration_manager_g5/projector_rb' and rb['function']=='reviewer'
+-    acceptance='G5-ACCEPTANCE-PROJECTOR-R8';sy=owner.acceptance_current(o,acceptance,s,ROOT,TASKDIR)
+-    assert sy['round']==8 and sy['assignment_id']=='G5-PROJECTOR-SEN'
++    acceptance='G5-ACCEPTANCE-PROJECTOR-R9';sy=owner.acceptance_current(o,acceptance,s,ROOT,TASKDIR)
++    assert sy['round']==9 and sy['assignment_id']=='G5-PROJECTOR-SEN'
+     registered=o['artifacts'][args.review_artifact];assert registered['assignment_id']=='G5-PROJECTOR-RB'
+     rr=artifact_ref(args.review_artifact);review=read(rr)
+     inspection=ref(args.inspection);iv=read(inspection);assert iv['status'].startswith('passed')
+@@ -41,9 +41,13 @@
+         assert ref(r['path'])==r and (ROOT/r['path']).read_bytes()==(ROOT/rr['path']).read_bytes()
+     terminal_evidence=ref(args.terminal_evidence);read(terminal_evidence)
+     assert terminal_evidence in list(references(iv))
+-    positive_terminal=artifact_ref('G5-PROJECTOR-IMPL-R8-POSITIVE');terminal=read(positive_terminal);pr=terminal['positive_handoff'];positive=read(pr)
++    positive_terminal=artifact_ref('G5-PROJECTOR-IMPL-R9-POSITIVE');terminal=read(positive_terminal);pr=terminal['positive_handoff'];positive=read(pr)
+     assert positive['acceptance']==acceptance and positive['synthesis']==artifact_ref(sy['artifact_id'])
+-    assert positive['native_operation_count']==4 and not positive['formal_acceptance_claimed'] and not positive['independent_reviews_authored']
++    assert set(positive['runs'])=={'compile','export','trusted_lookup','replay'} and positive['qualification_reruns']==0
++    assert positive['all_native_processes_terminal'] and not positive['remaining_native_processes']
++    assert not positive['formal_acceptance_claimed'] and not positive['independent_reviews_authored']
++    assert positive['owner']['baseline']==st['digest'] and positive['owner']['binding']['assignment']==aid
++    assert positive['round']==9 and [x['criterion'] for x in positive['criteria']]==st['baseline']['criteria']
+     assert positive['source']==ref('aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean')
+     assert positive['source']['sha256']=='f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da'
+     reviews=[review['scientific_review'],review['nonvacuity_review']]
+@@ -53,14 +57,15 @@
+         assert leaf['owner']['baseline']==st['digest'] and leaf['decision']=='approved' and not leaf['recovery_claim']
+         assert leaf['target']==positive['target'] and leaf['source_model']==positive['source_model'] and leaf['exports']==positive['exports']
+         assert ref(leaf['owner']['admission']['path'])==leaf['owner']['admission']
+-    prefix='projector-IMPL-final-four-module-round8-';roster_ref=ref(BASE/(prefix+'native-roster.json'));roster=read(roster_ref)
++    prefix='projector-IMPL-final-reader-round9-';roster_ref=ref(BASE/(prefix+'native-roster.json'));roster=read(roster_ref)
+     assert roster['receipt']['tool']=='collaboration.list_agents';entries=roster['receipt']['result']['agents']
+     age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(roster['observed_at'])).total_seconds();assert 0<=age<=180
+-    assert roster['active_outside_prefix']==['/root']
+-    active=sum(not completed(x['agent_status']) for x in entries)+len(roster['active_outside_prefix']);assert roster['total_slots']==4 and roster['available_slots']==4-active>0
++    assert len({x['agent_name'] for x in entries})==len(entries)
++    assert {'/root','/root/migration_manager_g5'} <= {x['agent_name'] for x in entries if not completed(x['agent_status'])}
++    active=sum(not completed(x['agent_status']) for x in entries);assert roster['total_slots']==4 and roster['available_slots']==4-active>0
+     retained=[]
+     for check_id in ['G5-PROJECTOR-A','G5-PROJECTOR-B','G5-PROJECTOR-RA','G5-PROJECTOR-RB','G5-PROJECTOR-SEN',aid]:
+-        ca=o['assignments'][check_id];assert ca['state']=='completed' and ca['round']==8 and ca['baseline']==st['digest']
++        ca=o['assignments'][check_id];assert ca['state']=='completed' and ca['round']==9 and ca['baseline']==st['digest']
+         receipt=ca['observations'][-1]['receipt'];assert receipt['tool']=='collaboration.list_agents'
+         saved=[x for x in receipt['result']['agents'] if x['agent_name']==ca['native_id']];assert len(saved)==1 and completed(saved[0]['agent_status'])
+         live=[x for x in entries if x['agent_name']==ca['native_id']];assert not live or len(live)==1 and completed(live[0]['agent_status'])
+@@ -81,21 +86,47 @@
+     for pk,hk,fk in [('agents_path','agents_sha256','agents_file'),('role_path','role_sha256','role_file')]:assert chosen['valid'] and role[pk]==chosen[fk] and ref(role[pk])['sha256']==role[hk]==chosen[hk]
+     work='Verification/aether-lean-typst-migration/'+TASK+'/work/'+aid;assert a['fit']['writes']==[work]
+     policy=read(artifact_ref('G5-POLICY-PROJECTOR'));assert policy['participants'][aid]['namespace']==work+'/collaboration'
+-    prep=BASE/'projector-implementer-final-four-module-round8-conditional-instructions.md';assert ref(prep)['sha256']=='8b95bb8539b30857dc704d9fc62667cca59996b5f86fc0a5aa3f7ce20b9ac6dd'
++    prior_contracts=[r for r in a['context'] if r['path']==str((BASE/'contract-G5-PROJECTOR-IMPL-positive-reader-round9.json').relative_to(ROOT))]
++    assert len(prior_contracts)==1
++    old=read(prior_contracts[0])
++    historical_result_ref=artifact_ref('G5-PROJECTOR-IMPL-R8-RESULT')
++    historical_wrapper=read(historical_result_ref);historical=read(historical_wrapper['result'])
++    restoration=read(historical['restoration_and_preservation'])
++    mutable=historical['final_temporary'];positive_preimage=restoration['positive_snapshot']
++    assert mutable==restoration['final_temporary']
++    assert mutable['path']==work+'/round8-final/temporary/AEtherFlow/GRBenchmark/RestSpace.lean'
++    assert positive_preimage['path']==work+'/round8-final/source-positive/AEtherFlow/GRBenchmark/RestSpace.lean'
++    assert ref(mutable['path'])==mutable and ref(positive_preimage['path'])==positive_preimage
++    assert mutable['sha256']==positive_preimage['sha256']==positive['source']['sha256']=='f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da'
++    assert (ROOT/mutable['path']).resolve()==ROOT/mutable['path']
++    assert (ROOT/mutable['path']).read_bytes()==(ROOT/positive_preimage['path']).read_bytes()
++    assert [r for r in old['additional_context'] if r['path']==mutable['path']]==[mutable]
++    assert [r for r in a['context'] if r['path']==mutable['path']]==[mutable]
++    # Preserve the actual immutable baseline/accepted input-packet gates. Only an
++    # additional direct live preimage leaf changes in this normal material handoff.
++    required=[baseline_ref('PROJECTOR'),*st['baseline']['inputs'],artifact_ref(sy['artifact_id'])]
++    assert all(r['path']!=mutable['path'] for r in required)
++    common_ref=next(r for r in st['baseline']['inputs'] if r['path'].endswith('inputs-G5-PROJECTOR-round9.json'))
++    common=read(common_ref)
++    assert all(r['path']!=mutable['path'] for r in common['selected_inputs'])
++    route={'path':mutable['path'],'expected_initial_sha256':mutable['sha256'],'expected_final_sha256':mutable['sha256'],'immutable_positive_preimage':positive_preimage,'retained_restoration_provenance':historical['restoration_and_preservation'],'gate':'Only after actual current positive acceptance and NEW final-stage release, with genuine stopped RB scientific/nonvacuity leaves bound.','allowed_changes':'Only the two accepted minimal variants, each captured immutably; restore exact positive on this SAME path between and after variants. All other prior files stay immutable.','input_binding':'The positive stage direct live path/hash is replaced only by its exact immutable positive snapshot in this final additional context. Existing baseline/input-packet/accepted-synthesis gates remain exact and do not directly select this mutable path. Prior contracts/results remain immutable attributed history; no public owner check is weakened.','preservation':'At both restoration points and final handoff compare exact positive bytes/hash. During each variant check its own exact captured bytes; do not treat the deliberate temporary change as an immutable-input exemption for any other path.'}
++    prep=BASE/'projector-implementer-final-reader-round9-conditional-instructions.md';assert ref(prep)['sha256']=='cda0075215360074cf7cf12e50875321e7c2873ac1c9319049853b3cb164a994'
+     paragraphs=prep.read_text().split('\n\n');assert paragraphs[1].startswith('This is conditional preparation only.')
+-    paragraphs[1]='The same distinct RB is actually stopped and its current integrated review is registered as '+args.review_artifact+' SHA256 '+rr['sha256']+'. Genuine scientific/nonvacuity leaves '+reviews[0]['sha256']+' and '+reviews[1]['sha256']+' bind the completed current R8 positive handoff '+pr['sha256']+'. G5-ACCEPTANCE-PROJECTOR-R8 remains current. This contract binds observed returned evidence. Exact material inputs, fresh required reading, current public admission/checkpoints and a NEW substantive release still precede final work. Preserve the six original functions and three criteria.'
+-    instructions='\n\n'.join(paragraphs);ip=BASE/'projector-implementer-final-four-module-round8-instructions.md'
++    paragraphs[1]='The same distinct RB is actually stopped and its current integrated review is registered as '+args.review_artifact+' SHA256 '+rr['sha256']+'. Genuine scientific/nonvacuity leaves '+reviews[0]['sha256']+' and '+reviews[1]['sha256']+' bind the completed current R9 positive handoff '+pr['sha256']+'. G5-ACCEPTANCE-PROJECTOR-R9 remains current. This contract binds observed returned evidence. Exact material inputs, fresh required reading, current public admission/checkpoints and a NEW substantive release still precede final work. Preserve the six original functions and three criteria.'
++    paragraphs.insert(2,'Exact accepted procedural routing: the only selected mutable temporary source is '+mutable['path']+' with initial and final SHA256 '+mutable['sha256']+'. Its immutable positive preimage is '+positive_preimage['path']+' SHA256 '+positive_preimage['sha256']+'. Only after actual current positive acceptance and this final-stage NEW release may the two accepted minimal variants temporarily change that one path, with immutable variant captures and same-file restoration between and after. This explicit final-stage route supersedes the first-stage prohibition only for that path. All other historical sources, snapshots, operations and files remain protected. The direct additional-context live hash is replaced by the immutable preimage; all baseline/current-input/target/public owner checks remain unchanged.')
++    instructions='\n\n'.join(paragraphs);ip=BASE/'projector-implementer-final-reader-round9-instructions.md'
+     with ip.open('x') as f:f.write(instructions)
+-    old=read(ref(BASE/'contract-G5-PROJECTOR-IMPL-positive-four-module-round8.json'))
+-    history=[r for r in old['additional_context'] if r['path'] not in {str((BASE/'projector-IMPL-positive-four-module-round8-native-settings.json').relative_to(ROOT)),str((BASE/'projector-implementer-positive-four-module-round8-conditional-instructions.md').relative_to(ROOT)),str((BASE/'projector-implementer-positive-four-module-round8-instructions.md').relative_to(ROOT))}]
+-    extras=[settings_ref,*history,positive_terminal,pr,*positive['typed'].values(),positive['resources'],rr,*reviews,inspection,terminal_evidence,ref(prep),ref(ip)]
++    history=[r for r in old['additional_context'] if r['path']!=mutable['path'] and r['path'] not in {str((BASE/'projector-IMPL-positive-reader-round9-native-settings.json').relative_to(ROOT)),str((BASE/'projector-implementer-positive-reader-round9-conditional-instructions.md').relative_to(ROOT)),str((BASE/'projector-implementer-positive-reader-round9-instructions.md').relative_to(ROOT))}]
++    extras=[settings_ref,*history,artifact_ref(sy['artifact_id']),historical_result_ref,prior_contracts[0],positive_preimage,historical['restoration_and_preservation'],positive_terminal,pr,*positive['typed'].values(),positive['resources'],rr,*reviews,inspection,terminal_evidence,ref(prep),ref(ip)]
+     unique={}
+     for r in extras:assert ref(r['path'])==r;unique[(r['path'],r['sha256'])]=r
+-    extras=list(unique.values())
+-    perspective='Same distinct implementer uses genuine current RB leaves for final positive formal acceptance, eight affected current negative native operations, intended semantic rejections, same-file restorations and final positive/current twelve-operation resource judgment. Existing four successful positive native operations are retained exact.'
+-    cp=copy.deepcopy(old);cp.update(role=role,baseline=baseline_ref('PROJECTOR'),inputs=st['baseline']['inputs'],additional_context=extras,instructions=instructions,perspective=perspective,criteria=st['baseline']['criteria'],deliverable='Immutable complete current original009 result with genuine positive formal acceptance, both intended current causal negatives, actual restorations, final positive reopening/resource judgment, all three criteria and actual stopped handoff.',stop='Complete the current final evidence or preserve a concrete actual defect; stop every process and write before manager verification.')
+-    cpr=keep('contract-G5-PROJECTOR-IMPL-final-four-module-round8.json',cp);fit=copy.deepcopy(a['fit']);fit.update(rationale=perspective,deliverable=cp['deliverable'],stop=cp['stop']);assert fit['writes']==[work]
++    extras=list(unique.values());assert all(r['path']!=mutable['path'] for r in extras)
++    perspective='Same distinct implementer uses genuine current RB leaves for actual current positive acceptance, intended causal negative rejections, exact same-file restorations and final positive/resource judgment across all twelve native associations. Preserve exact retained native work and distinguish genuinely new native invocations; no automatic campaign.'
++    assert old['baseline']==baseline_ref('PROJECTOR') and old['criteria']==st['baseline']['criteria']
++    cp=copy.deepcopy(old);cp.update(temporary_candidate_route=route,role=role,baseline=baseline_ref('PROJECTOR'),inputs=st['baseline']['inputs'],additional_context=extras,instructions=instructions,perspective=perspective,criteria=st['baseline']['criteria'],deliverable='Immutable complete current original009 result with genuine positive formal acceptance, both intended current causal negatives, actual restorations, final positive reopening/resource judgment, all three criteria and actual stopped handoff.',stop='Complete the current final evidence or preserve a concrete actual defect; stop every process and write before manager verification.')
++    assert cp['inputs']==st['baseline']['inputs']
++    cpr=keep('contract-G5-PROJECTOR-IMPL-final-reader-round9.json',cp);fit=copy.deepcopy(a['fit']);fit.update(rationale=perspective,deliverable=cp['deliverable'],stop=cp['stop']);assert fit['writes']==[work]
+     prepared=keep(prefix+'handoff-prepared.json',{'assignment_id':aid,'role':role,'fit':fit,'runtime':{'tools':['spawn_agent','list_agents','send_message','followup_task','interrupt_agent'],'depth':3,'available_slots':roster['available_slots'],'evidence':[settings_ref,roster_ref,retained_ref,cr]},'context':[baseline_ref('PROJECTOR'),*st['baseline']['inputs'],*extras,cpr],'reason':'Genuine current stopped RB review and completed positive stage enable the same implementer final acceptance. Actual material message before input commit/followup and current read/admission/release gates remain. Fresh full role-pair reading remains manager duty.'})
+-    assert state()['revision']==s['revision'];print(json.dumps({'contract':cpr,'instructions':ref(ip),'prepared':prepared,'limits':'Preparation only; no event, wake, native or semantic validation.'}),flush=True)
++    assert state()==s and ref(TASKDIR/'task.json')==task_before;print(json.dumps({'contract':cpr,'instructions':ref(ip),'prepared':prepared,'limits':'Preparation only; no event, wake, native or semantic validation.'}),flush=True)
+ 
+ if __name__=='__main__':main()

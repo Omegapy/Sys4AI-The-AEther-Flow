@@ -125,7 +125,7 @@ TASK_ENCODING_CUTOVER_BYTES = 1_000_000
 # Exact selected-project maintenance input; no caller-controlled capacity flag.
 CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
 CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
-MIGRATION_CAPACITY_POLICY_SHA256 = "ec2a45ee65a4b584af4776c915a0df8de351285f9738f5ef88a24b012846bbc7"
+MIGRATION_CAPACITY_POLICY_SHA256 = "427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320"
 MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 MAX_RESPONSE_BYTES = 250_000
 MAX_NAME = 300
@@ -543,12 +543,58 @@ def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
     return entry["state_max_bytes"]
 
 
+def _plain_encoding_tree(value: Any) -> bool:
+    """Limit the shortcut to shallow built-in JSON trees with ample stack space.
+
+    This is eligibility only: aliases, deep trees and custom values still use
+    the original encoder, including its existing output and error behavior.
+    """
+    frame = sys._getframe()
+    frames = 0
+    while frame is not None:
+        frames += 1
+        frame = frame.f_back
+    if sys.getrecursionlimit() - frames < 256:
+        return False
+    seen: set[int] = set()
+    stack = [iter((value,))]
+    while stack:
+        try:
+            item = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        kind = type(item)
+        if kind in (str, int, float, bool, type(None)):
+            continue
+        if kind not in (dict, list) or len(stack) > 32 or id(item) in seen:
+            return False
+        seen.add(id(item))
+        if kind is dict:
+            if any(type(key) is not str for key in item):
+                return False
+            stack.append(iter(item.values()))
+        else:
+            stack.append(iter(item))
+    return True
+
+
 def task_json_encoding(state: dict[str, Any]) -> str:
     """Choose canonical formatting without recursive capacity or ancestry checks."""
+    compact = None
+    if _plain_encoding_tree(state):
+        try:
+            compact = json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+            # Compact UTF-8 is a lower bound on indent=2 UTF-8, including LF.
+            if len(compact.encode("utf-8")) > TASK_ENCODING_CUTOVER_BYTES:
+                return compact
+        except (TypeError, ValueError, OverflowError, RecursionError, UnicodeError):
+            # Preserve the original pretty-first error, including its position.
+            compact = None
     content = json_text(state)
     if len(content.encode("utf-8")) <= TASK_ENCODING_CUTOVER_BYTES:
         return content
-    return json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
+    return compact if compact is not None else json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def task_json_text(state: dict[str, Any], folder: Path | None = None) -> str:

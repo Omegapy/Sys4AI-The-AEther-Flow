@@ -1,0 +1,11 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_pilot_stage012_reader_round6.pre-actual-handoff-schema.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_pilot_stage012_reader_round6.py
+@@ -14,7 +14,7 @@
+ assert a['native_id']==h['native_id']=='/root/migration_manager_g5/pilot_delivery'
+ assert h['stage']=='012' and not h['all_six_criteria_complete'] and not h['original013_released']
+ assert h['task_revision']==1536 and [x['criterion'] for x in h['criteria']]==s['orchestration']['subtasks']['PILOT-DELIVERY']['baseline']['criteria']
+-assert all(x['stage012_status']=='supported_for_manager_original012_verification' for x in h['criteria'][:3])
++assert all(x['stage012_status']=='current012_renewal_supported_for_manager_verification' for x in h['criteria'][:3])
+ assert w['handoff']==b['handoff'] and w['writes_stopped'] and w['active_handles']==[]
+ assert w['actual_terminal']['exit_code']==0 and 'session_id' not in w['actual_terminal']
+ assert w['native_status']=='running_waiting_for_stage013_release'

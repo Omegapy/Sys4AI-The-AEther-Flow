@@ -1,0 +1,12 @@
+--- before
++++ after
+@@ -116,7 +116,8 @@
+         for checkpoint in checkpoints:
+             ck = load(checkpoint); extra.append(ck)
+             if tag == 'RB': assert ck['children_all_waited']
+-            for row in ck['results']:
++            checkpoint_rows = ck['results'] if 'results' in ck else ck['digest_pages'] + [ck['pending']]
++            for row in checkpoint_rows:
+                 reference = row if tag == 'RA' else row['reference']; child = load(reference); extra.append(child)
+                 assert child['exit_code'] == 0
+                 if tag == 'RA': assert child['child_terminal_reaped']

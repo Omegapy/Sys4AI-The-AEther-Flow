@@ -1,0 +1,66 @@
+--- collect_foundations_candidates_round3_remaining.py
++++ collect_foundations_round3_final_three.py
+@@ -1,4 +1,4 @@
+-"""Missing-only opaque collection tail after the actual committed stop-A."""
++"""Only three missing opaque registrations after both stops and A artifact committed."""
+ from team import *
+ import time
+ sys.path.insert(0,str(ROOT/'.agents/skills/agent-task/scripts'))
+@@ -9,10 +9,10 @@
+  mr=ref(sys.argv[1]);assert mr['sha256']==sys.argv[2] and (ROOT/mr['path']).parent==BASE
+  meta=json.loads((ROOT/mr['path']).read_bytes())
+  s=state();o=s['orchestration'];st=o['subtasks']['FOUNDATIONS']
+- assert s['revision']==1380 and ref(TASKDIR/'task.json')['sha256']=='01998d4c03e86d65e36c8fa4ae4abd8550cfc3218e629bb67a33a2f4cfef2a68'
+- retry_ref=ref(BASE/'native-reader-stage-foundations-round3-G5-FOUNDATIONS-A-stop-retry01-execution.json');assert retry_ref['sha256']=='03e4113b13fe997a64e0727d25c2cf4481b07661eddc7649c0a5a5c0791771c7'
+- retry=json.loads((ROOT/retry_ref['path']).read_bytes());actual=json.loads(retry['stdout'])
+- assert retry['returncode']==0 and actual['revision_before']==1379 and actual['revision_after']==1380
++ assert s['revision']==1382 and ref(TASKDIR/'task.json')['sha256']=='4026a03e41132df42de5a4de4192767ab15590fe85058f903265457a714036eb'
++ actual_ref=ref(BASE/'native-reader-stage-foundations-round3-G5-FOUNDATIONS-A-artifact-after-encoding-execution.json');assert actual_ref['sha256']=='cbedd57954c7debea6e75b1485796c6353082ed76ab34f7312e80ad47453d546'
++ execution=json.loads((ROOT/actual_ref['path']).read_bytes());actual=json.loads(execution['stdout'])
++ assert execution['returncode']==0 and actual['revision_before']==1381 and actual['revision_after']==1382
+  assert o['stage']=='active' and o['writer']=='/root/migration_manager_g5' and o['generation']==5
+  assert st['round']==3 and st['digest']==meta['baseline'] and meta['round']==3
+  assert meta['kind']=='opaque_current_solver_terminal_observations'
+@@ -20,7 +20,7 @@
+  requests=[]
+  for aid in aids:
+   a=o['assignments'][aid];r=meta['owners'][aid];candidate=r['candidate']
+-  expected_state='completed' if aid=='G5-FOUNDATIONS-A' else 'active'
++  expected_state='completed'
+   assert a['state']==expected_state and a['round']==3 and a['baseline']==st['digest'] and r['native_id']==a['native_id']
+   assert r['native_receipt']['tool']=='collaboration.list_agents'
+   row=next(x for x in r['native_receipt']['result']['agents'] if x['agent_name']==a['native_id'])
+@@ -36,23 +36,29 @@
+   assert ref(candidate['path'])==candidate
+   assert path.is_relative_to(root/'round3') and path.suffix=='.json'
+   assert not any(c['assignment_id']==aid for c in o['candidates'].values())
++  assert a['observations'][-1]==dict(receipt=r['native_receipt'],changes=[candidate])
+   if aid=='G5-FOUNDATIONS-A':
+-   assert a['observations'][-1]==dict(receipt=r['native_receipt'],changes=[candidate])
++   registered=o['artifacts']['G5-FOUNDATIONS-A-R3-CANDIDATE']
++   assert registered['assignment_id']==aid and registered['sha256']==candidate['sha256'] and registered['size']==r['candidate_bytes']
++   assert ref(TASKDIR/registered['path'])['sha256']==candidate['sha256']
++   assert (TASKDIR/registered['path']).read_bytes()==path.read_bytes()
+   else:
+-   requests.append((aid+'-stop','assignment.observe',dict(assignment_id=aid,receipt=r['native_receipt'],changes=[candidate])))
++   assert 'G5-FOUNDATIONS-B-R3-CANDIDATE' not in o['artifacts']
+  for aid in aids:
+   candidate=meta['owners'][aid]['candidate'];artifact=aid+'-R3-CANDIDATE';cid='G5-CANDIDATE-FOUNDATIONS-'+aid[-1]+'-R3'
+-  requests.append((aid+'-artifact','artifact.register',dict(artifact_id=artifact,assignment_id=aid,source_path=candidate['path'])))
++  if aid=='G5-FOUNDATIONS-B':
++   requests.append((aid+'-artifact','artifact.register',dict(artifact_id=artifact,assignment_id=aid,source_path=candidate['path'])))
+   requests.append((aid+'-candidate','candidate.record',dict(candidate_id=cid,assignment_id=aid,artifact_id=artifact,
+    baseline=st['digest'],round=3,supersedes=None,findings=None,
+    revalidation='First complete canonical proposal from the original Foundations solver, preserving its own prior partial history under identical current R3 common inputs. Exact candidate hash/size and actual terminal/native stop are observed; no candidate body is interpreted by this collector. Complete63 selected/41 home-owner/21 open-owner duties and original3 criteria remain for genuine mapped review, senior selection, independent targets and separate integrated scientific/nonvacuity/formal acceptance. No old failure is relabeled current success.')))
+- assert len(requests)==5 and requests[0][0]=='G5-FOUNDATIONS-B-stop'
++ assert len(requests)==3 and [row[0] for row in requests]==['G5-FOUNDATIONS-A-candidate','G5-FOUNDATIONS-B-artifact','G5-FOUNDATIONS-B-candidate']
+  for _,kind,data in requests:owner.validate_event_data(kind,data)
+  def keep(n,v):
+   p=BASE/n
+   with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+   return ref(p)
+  for label,kind,data in requests:
++  label += '-after-encoding'
+   before=state()['revision']
+   spec=dict(label='foundations-round3-'+label,kind=kind,data=data,
+    summary='Record exact stopped sealed original Foundations R3 return: '+label+'.',

@@ -1,0 +1,16 @@
+--- prepare_foundations_solver_round3-before-contract-binding.py
++++ prepare_foundations_solver_round3.py
+@@ -93,7 +93,12 @@
+ retained_ref = keep('foundations-'+slot+'-round3-retained-stop-reconciliation.json',{'assignment_id':aid,'native_id':a['native_id'],'exact_canonical_observation':retained,'current_roster':roster_ref,'limit':'Manager-only operational reconciliation; current omission is not a new terminal. Prior candidate contents were not parsed by preparation. Do not supply peer receipt bodies as solver scientific input.'})
+ instructions_path=BASE/'foundations-instructions-round3-preparation.md'
+ assert ref(instructions_path)['sha256']=='6c6c514d29444603863875b1383a2813b76b5d4549b5ecb4c6edc15cac55f72d'
+-contract=json.loads((BASE/('contract-'+aid+'-round2.json')).read_bytes())
++prior_contract_path=str((BASE/('contract-'+aid+'-round2.json')).relative_to(ROOT))
++recorded_contracts=[r for r in a['context'] if r['path']==prior_contract_path]
++assert len(recorded_contracts)==1
++prior_contract=recorded_contracts[0]
++assert ref(prior_contract_path)==prior_contract
++contract=json.loads((ROOT/prior_contract['path']).read_bytes())
+ assert contract['criteria']==bl['criteria'] and contract['objective']==bl['objective']
+ contract.update(role=role,baseline=baseline_ref('FOUNDATIONS'),inputs=bl['inputs'],round=3,additional_context=[prior,settings],
+     reads=bl['reads'],writes=[own_work],protected=bl['protected'],criteria=bl['criteria'],instructions=instructions_path.read_text(),native_settings=settings,

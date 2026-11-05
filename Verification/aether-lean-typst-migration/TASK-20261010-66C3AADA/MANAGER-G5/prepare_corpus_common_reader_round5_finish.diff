@@ -1,0 +1,88 @@
+--- prepare_corpus_common_reader_round5.py
++++ prepare_corpus_common_reader_round5_finish.py
+@@ -39,7 +39,8 @@
+ assert s['orchestration']['stage'] == 'active'
+ assert s['orchestration']['writer'] == '/root/migration_manager_g5'
+ out = BASE / 'corpus-reader-round5-common-reader'
+-out.mkdir(exist_ok=False)
++assert out.is_dir()
++assert not (out/'operation.json').exists()
+ 
+ def keep(name, value):
+     path = out / name
+@@ -57,50 +58,34 @@
+ context = Context(ROOT, binding['task_path'], binding['assignment'], binding['actor'],
+                   binding['execution'], binding['generation'], policy)
+ context.writable(str(out.relative_to(ROOT)))
+-task_bytes = (TASKDIR / 'task.json').read_bytes()
+-assert hashlib.sha256(task_bytes).hexdigest() == context.task_sha256
+-with (out / 'manager-task-observation.json').open('xb') as stream:
+-    stream.write(task_bytes)
+-admission = keep('current-manager-admission.json', {
+-    'binding': binding, 'policy': policy, 'task_revision': s['revision'],
+-    'task_capture': ref(out / 'manager-task-observation.json'),
+-    'public_calls': ['collaboration_task.Context', 'Context.writable', 'Context.current'],
+-    'scope': 'Genuine current manager authority for this read and its own evidence writes. Raw Task capture is an integrity observation, not a native producer return.'})
+-base = [PYTHON, '-B', '.agents/skills/collaborate/scripts/collaborate.py',
+-        '--project-root', str(ROOT), '--task-path', binding['task_path'],
+-        '--assignment', binding['assignment'], '--actor', binding['actor'],
+-        '--execution', binding['execution'], '--generation', '5',
+-        '--policy-path', policy['path'], '--policy-sha256', policy['sha256']]
+-checks = []
+-for name, unread in [('current', False), ('unread', True)]:
+-    pages = []; items = []; offset = 0
+-    while True:
+-        argv = base + ['digest', '--items', '20', '--offset', str(offset)] + (['--unread'] if unread else [])
+-        start = time.monotonic(); p = subprocess.run(argv, capture_output=True, text=True)
+-        process = keep(name + '-process-' + str(offset) + '.json', {
+-            'argv': argv, 'returncode': p.returncode, 'stdout': p.stdout,
+-            'stderr': p.stderr, 'seconds': time.monotonic() - start})
+-        assert p.returncode == 0 and not p.stderr
+-        value = json.loads(p.stdout)
+-        page = keep(name + '-page-' + str(offset) + '.json', value)
+-        pages.append({'process': process, 'page': page}); items.extend(value['items'])
+-        if value['remaining'] == 0: break
+-        assert value['returned'] > 0; offset += value['returned']
+-    assert len(items) == value['total']
+-    checks.append(keep(name + '-aggregate.json', dict(value, items=items, pages=pages,
+-                                                    offset=0, returned=len(items), remaining=0)))
+-payload = keep('pending-input.json', {'recipient': 'MANAGER-G5'})
+-argv = base + ['pending', '--payload-file', payload['path']]
+-start = time.monotonic(); p = subprocess.run(argv, capture_output=True, text=True)
+-process = keep('pending-process.json', {'argv': argv, 'returncode': p.returncode,
+-    'stdout': p.stdout, 'stderr': p.stderr, 'seconds': time.monotonic() - start})
+-assert p.returncode == 0 and not p.stderr
+-pending = json.loads(p.stdout)
+-checks.append(keep('pending.json', pending))
++# Retain the successful admission/checkpoint writes from the first preparation.
++# Its final Context.current was not reached; this successor calls it below.
++admission = ref(out/'current-manager-admission.json')
++old_admission = json.loads((ROOT/admission['path']).read_bytes())
++assert old_admission['binding'] == binding and old_admission['policy'] == policy
++assert old_admission['task_revision'] == s['revision'] == 1543
++assert old_admission['task_capture'] == ref(out/'manager-task-observation.json') == b['task'] | {'path': str((out/'manager-task-observation.json').relative_to(ROOT))}
++assert (out/'manager-task-observation.json').read_bytes() == (TASKDIR/'task.json').read_bytes()
++checks = [ref(out/n) for n in ['current-aggregate.json','unread-aggregate.json','pending.json']]
++for r in checks[:2]:
++ value=json.loads((ROOT/r['path']).read_bytes())
++ assert value['remaining'] == 0 and value['returned'] == value['total'] == len(value['items'])
++ for page in value['pages']:
++  assert ref(page['page']['path']) == page['page'] and ref(page['process']['path']) == page['process']
++  raw=json.loads((ROOT/page['process']['path']).read_bytes())
++  assert raw['returncode'] == 0 and not raw['stderr']
++  assert json.loads(raw['stdout']) == json.loads((ROOT/page['page']['path']).read_bytes())
++process=ref(out/'pending-process.json');raw=json.loads((ROOT/process['path']).read_bytes())
++assert raw['returncode'] == 0 and not raw['stderr']
++assert json.loads(raw['stdout']) == json.loads((out/'pending.json').read_bytes())
++context.current()
+ 
+ # Preserve complete already-inspected reference identities, including their
+ # exact historical leaves. These are integrity inputs, not fresh proof credit.
+-rows = pilot_inventory['references'] + projector_inventory['references']
++assert projector_inventory['count'] == len(projector_inventory['references'])
++assert sum(row['bytes'] for row in projector_inventory['references']) == projector_inventory['bytes']
++assert all(set(row) == {'reference','bytes'} and isinstance(row['bytes'],int) and row['bytes'] >= 0 and set(row['reference']) == {'path','sha256'} for row in projector_inventory['references'])
++rows = pilot_inventory['references'] + [row['reference'] for row in projector_inventory['references']]
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics').glob('*.py'))]
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics/schema').glob('*.json'))]
+ rows += [b['pilot_inspection'],pilot_inventory_ref,b['projector_core_inspection'],b['projector_inventory'],b['research_root']] + b['completion_evidence']

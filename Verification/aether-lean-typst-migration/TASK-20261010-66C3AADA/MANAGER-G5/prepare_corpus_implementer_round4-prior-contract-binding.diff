@@ -1,0 +1,15 @@
+--- prepare_corpus_implementer_round4-before-prior-contract-binding.py
++++ prepare_corpus_implementer_round4.py
+@@ -165,7 +165,11 @@
+ role["catalog"] = keep("catalog-G5-CORPUS-IMPL-round4-current.json", catalog)
+ extra = [source, accepted, instructions_ref, inspection_ref, context_ref,
+          prior, *target_refs, settings]
+-contract = json.loads((BASE / "contract-G5-CORPUS-IMPL-r1v2.json").read_bytes())
++prior_contract_path = str((BASE / "contract-G5-CORPUS-IMPL-round3.json").relative_to(ROOT))
++prior_contract_refs = [r for r in a["context"] if r["path"] == prior_contract_path]
++assert len(prior_contract_refs) == 1
++assert ref(prior_contract_path) == prior_contract_refs[0]
++contract = json.loads((ROOT / prior_contract_path).read_bytes())
+ work = "Verification/aether-lean-typst-migration/" + TASK + "/work/" + aid
+ writes = ["Research/lean-migration-map.json", work]
+ assert writes == a["fit"]["writes"] == bl["writes"]

@@ -1,0 +1,122 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_solver_round4.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_solver_reader_round5.py
+@@ -7,13 +7,14 @@
+ assert slot in ('A', 'B')
+ aid = 'G5-CORPUS-' + slot
+ sid = 'CORPUS-INVENTORY'
++task_before = ref(TASKDIR/'task.json')
+ s = state()
+ o = s['orchestration']
+ st = o['subtasks'][sid]
+ a = o['assignments'][aid]
+ assert s['status'] == 'open' and o['stage'] == 'active'
+ assert o['writer'] == '/root/migration_manager_g5' and o['generation'] == 5
+-assert st['round'] == 4 and st['baseline']['category'] == 'extra-complex'
++assert st['round'] == 5 and st['baseline']['category'] == 'extra-complex'
+ assert len(st['baseline']['criteria']) == 3 and len(st['baseline']['slots']) == 6
+ assert a['state'] == 'completed' and a['native_id'] == '/root/migration_manager_g5/corpus_' + slot.lower()
+ bl = st['baseline']
+@@ -32,7 +33,7 @@
+ def is_completed(value):
+     return value == 'completed' or isinstance(value, dict) and set(value) == {'completed'}
+ 
+-settings_ref = ref(BASE / ('corpus-' + slot + '-round4-current-native-settings.json'))
++settings_ref = ref(BASE / ('corpus-' + slot + '-reader-round5-current-native-settings.json'))
+ settings = json.loads((ROOT / settings_ref['path']).read_bytes())
+ assert settings['task_revision'] == s['revision']
+ assert settings['same_native'] == a['native_id'] and settings['overrides'] is False
+@@ -78,13 +79,13 @@
+ assert agents.get('default_subagent_reasoning_effort') is None
+ assert not any(isinstance(v, dict) and v.get('config_file') for v in agents.values())
+ assert not (ROOT / '.codex/config.toml').exists()
+-role_read_ref = ref(BASE / ('corpus-' + slot + '-round4-role-read-observation.json'))
++role_read_ref = ref(BASE / ('corpus-' + slot + '-reader-round5-role-read-observation.json'))
+ role_read = json.loads((ROOT / role_read_ref['path']).read_bytes())
+ assert role_read['assignment'] == aid and role_read['full_pair_read'] is True
+ assert role_read['agents'] == ref(a['role']['agents_path'])
+ assert role_read['role'] == ref(a['role']['role_path'])
+ assert role_read['actual_tool_chunks']
+-manager_inheritance = keep('corpus-' + slot + '-round4-manager-native-settings.json', {
++manager_inheritance = keep('corpus-' + slot + '-reader-round5-manager-native-settings.json', {
+     'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+     'current_native_settings': settings_ref, 'current_native_roster': roster_ref,
+     'same_native_id': a['native_id'], 'current_canonical_state': a['state'],
+@@ -104,7 +105,7 @@
+ # Worker-facing settings contain only needed identity/settings/status metadata.
+ # Full genuine roster/retained receipts remain manager runtime evidence, not
+ # current independent solver inputs or a newly reconstructed native receipt.
+-inheritance = keep('corpus-' + slot + '-round4-native-settings.json', {
++inheritance = keep('corpus-' + slot + '-reader-round5-native-settings.json', {
+     'same_native_id': a['native_id'],
+     'actual_native_model': settings['current_model'],
+     'actual_native_effort': settings['current_effort'],
+@@ -129,7 +130,7 @@
+ assert run.returncode == 0, run.stderr
+ catalog = json.loads(run.stdout)
+ assert catalog['index_status'] == 'current' and not catalog['invalid_roles']
+-catalog_ref = keep('catalog-' + aid + '-round4-current.json', catalog)
++catalog_ref = keep('catalog-' + aid + '-reader-round5-current.json', catalog)
+ selected = next(x for x in catalog['valid_roles'] if x['name'] == a['role']['name'])
+ assert selected['valid']
+ role = copy.deepcopy(a['role'])
+@@ -138,28 +139,34 @@
+         ('agents_path', 'agents_sha256', 'agents_file'), ('role_path', 'role_sha256', 'role_file')):
+     assert role[path_key] == selected[source_key]
+     assert ref(role[path_key])['sha256'] == role[hash_key] == selected[hash_key]
+-packet_ref = next(x for x in bl['inputs'] if x['path'].endswith('inputs-G5-CORPUS-round4.json'))
++packet_ref = next(x for x in bl['inputs'] if x['path'].endswith('inputs-G5-CORPUS-reader-round5.json'))
++assert ref(packet_ref['path']) == packet_ref
+ packet = json.loads((ROOT / packet_ref['path']).read_bytes())
+-prior_id = 'G5-CORPUS-' + slot + '-R3-CANDIDATE'
++prior_id = 'G5-CORPUS-' + slot + '-R4-CANDIDATE'
+ prior = artifact_ref(prior_id)
+-original_contract = json.loads((BASE / ('contract-' + aid + '.json')).read_bytes())
++prior_contract_path = str((BASE / ('contract-' + aid + '-round4.json')).relative_to(ROOT))
++prior_contracts = [r for r in a['context'] if r['path'] == prior_contract_path]
++assert len(prior_contracts) == 1
++prior_contract_ref = prior_contracts[0]
++assert ref(prior_contract_ref['path']) == prior_contract_ref
++original_contract = json.loads((ROOT / prior_contract_ref['path']).read_bytes())
+ work = str((TASKDIR / 'artifacts/orchestration/work' / aid).relative_to(ROOT))
+ assert a['fit']['writes'] == [work]
+ contract = copy.deepcopy(original_contract)
+ contract.update(
+-    role=role, baseline=baseline_ref(sid), inputs=bl['inputs'], round=4,
++    role=role, baseline=baseline_ref(sid), inputs=bl['inputs'], round=5,
+     additional_context=[inheritance, prior],
+     objective=bl['objective'], criteria=bl['criteria'], protected=bl['protected'],
+     instructions=packet['instructions'] + '\n\n' +
+         'Your own prior canonical proposal is ' + prior['path'] + ' SHA256 ' + prior['sha256'] +
+-        '. Preserve it and every prior own file; write current successors under your own round4 directory. '
++        '. Preserve it and every prior own file; write current successors under your own round5 directory. '
+         'Return only candidate path/hash/status until the manager has the complete current canonical set. '
+         'Do not read another current solver draft, review or senior material. Select only needed own-assignment Task fields; do not print its full embedded native observation/receipt history. Full manager roster/settings evidence is not part of worker required reads.',
+     writes=[work],
+-    admission='First read root guidance, both role files, exact current contract/common inputs and own prior proposal. Before scientific authoring, follow the required complete communication, physics-writing specialization, adapter and exact packet order. Save an exact read acknowledgement with source provenance and current role digests in your own round4 evidence. Wait in the same native turn for committed assignment.reads and admitted collaboration checkpoints/new release. No substantive candidate, source write or native operation before that release.',
++    admission='First read root guidance, both role files, exact current contract/common inputs and own prior proposal. Before scientific authoring, follow the required complete communication, physics-writing specialization, adapter and exact packet order. Save an exact read acknowledgement with source provenance and current role digests in your own round5 evidence. Wait in the same native turn for committed assignment.reads and admitted collaboration checkpoints/new release. No substantive candidate, source write or native operation before that release.',
+     scope='Same original whole-corpus solver and fixed own Task work root only. Complete three-criterion applicability and affected evidence successors; unchanged science/claims/obligations preserved. Old history does not provide a new independent first pass. No canonical Task/Plan/map, role, shared source, knowledge, Git or external publication writes. No nested agents or settings override.'
+ )
+-contract_ref = keep('contract-' + aid + '-round4.json', contract)
++contract_ref = keep('contract-' + aid + '-reader-round5.json', contract)
+ context = [baseline_ref(sid), *bl['inputs'], inheritance, prior, contract_ref]
+ for rr in context:
+     assert ref(rr['path']) == rr, rr
+@@ -170,15 +177,16 @@
+     'and their exact old-to-current deltas. Retain historical science and current proposal isolation. ' +
+     ('The mathematics role fits formal/domain/dependency coverage.'
+      if slot == 'A' else 'The combined role is needed for inseparable physical, formal and interpretive/source-fidelity boundaries.'))
+-prepared = keep('corpus-' + slot + '-round4-handoff-prepared.json', {
++prepared = keep('corpus-' + slot + '-reader-round5-handoff-prepared.json', {
+     'assignment_id': aid, 'role': role, 'fit': fit,
+     'runtime': {'tools': ['spawn_agent', 'list_agents', 'send_message', 'followup_task', 'interrupt_agent'],
+                 'depth': 3, 'available_slots': settings['available_slots'],
+                 'evidence': [manager_inheritance, inheritance, roster_ref, settings_ref, role_read_ref]},
+     'context': context,
++    'prior_contract': prior_contract_ref,
+     'reason': 'Material exact current evidence refresh under original014 and unchanged full team/scope. Same original completed native and inherited settings; queue exact contract before input commit and wake only afterward.'
+ })
+-assert state()['revision'] == s['revision']
++assert ref(TASKDIR/'task.json') == task_before
+ print(json.dumps({'contract': contract_ref, 'prepared': prepared, 'native': a['native_id'],
+                   'baseline': st['digest'], 'round': st['round'],
+                   'canonical_mutations': 0, 'native_wakes': 0}), flush=True)

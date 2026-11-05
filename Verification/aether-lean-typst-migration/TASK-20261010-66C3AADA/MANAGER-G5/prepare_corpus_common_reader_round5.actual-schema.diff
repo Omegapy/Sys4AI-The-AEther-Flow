@@ -1,0 +1,24 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_common_reader_round5.pre-actual-schema.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_common_reader_round5.py
+@@ -12,10 +12,10 @@
+     assert ref(r['path'])==r,r
+     return json.loads((ROOT/r['path']).read_bytes())
+ assert ref(TASKDIR/'task.json')==b['task'] and s['status']=='open'
+-plan=exact(b['plan']);pt={x['id']:x for x in plan['tasks']}
++plan=exact(b['plan']);pt={x['task_id']:x for x in plan['tasks']}
+ assert plan['status']=='in_progress' and pt['TASK-014']['status']=='completed' and pt['TASK-015']['status']=='in_progress'
+ assert len(plan['requirements'])==33 and len(plan['tasks'])==34
+-sys.path.insert(0,str(ROOT/'.agents/skills/task/scripts'))
++sys.path.insert(0,str(ROOT/'.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ o=s['orchestration']
+ for sid,round_number,artifact in [('PILOT-DELIVERY',6,'G5-PILOT-DELIVERY-R6-RESULT'),('PROJECTOR',9,'G5-PROJECTOR-IMPL-R9-RESULT')]:
+@@ -96,7 +96,7 @@
+ 
+ # Preserve complete already-inspected reference identities, including their
+ # exact historical leaves. These are integrity inputs, not fresh proof credit.
+-rows = pilot['reference_check']['refs'] + projector_inventory['refs']
++rows = pilot['reference_check']['refs'] + projector_inventory['references']
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics').glob('*.py'))]
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics/schema').glob('*.json'))]
+ rows += [b['pilot_inspection'],b['projector_core_inspection'],b['projector_inventory'],b['research_root']] + b['completion_evidence']

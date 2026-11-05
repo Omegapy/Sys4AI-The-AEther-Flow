@@ -1,0 +1,124 @@
+--- inspect_projector_final_four_module_r8_handoff-before-actual-schema.py
++++ inspect_projector_final_four_module_r8_handoff.py
+@@ -22,24 +22,39 @@
+ rows = terminal['actual_receipt']['result']['agents']
+ row = next(x for x in rows if x['agent_name'] == t['native_id'])
+ assert isinstance(row['agent_status'], dict) and 'completed' in row['agent_status']
+-assert t['stop']['all_owned_native_processes_terminal'] and t['stop']['all_owned_helper_sessions_terminal']
+-assert t['stop']['active_handles'] == [] and t['stop']['all_work_and_writes_stop_after_this_packet']
+-assert not any(t['prohibited_actions_taken'].values())
+-assert not t['unexpected_substantive_failures'] and not t['pure_acceptance']['forbidden_entry_attempts']
++assert t['native_operations']['all_terminal'] and t['native_operations']['remaining'] == []
++assert not t['stop']['owned_helpers_running'] and t['stop']['active_handles'] == []
++assert t['stop']['remaining_native_processes'] == [] and t['stop']['writes_stop_after_final_receipt_packaging']
++assert not any(t['stop'][k] for k in ['protected_or_canonical_changes', 'scientific_leaves_authored', 'nested_agents', 'external_distribution'])
++assert t['unexpected_failures'] == []
+ assert t['positive_formal'] == r['positive_formal'] and t['final_positive_reopen'] == r['final_positive_reopen']
+ assert t['scientific_review'] == r['independent_scientific_review']
+ assert t['nonvacuity_review'] == r['independent_nonvacuity_review']
+-assert t['negatives'] == r['negatives'] and t['resources'] == r['resources']
+-assert t['preservation']['evidence'] == r['restoration_and_preservation']
+-assert t['collaboration']['checkpoints'] == r['checkpoints']
+-assert t['owner'] == r['owner'] and t['task_revision_during_final_work'] == 1318
++assert t['negative_results'] == r['negatives'] and t['resource_sufficiency'] == r['resources']
++assert t['restoration'] == r['restoration_and_preservation']
++assert [x['reference'] for x in t['collaboration']] == r['checkpoints']
++for summary in t['collaboration']:
++    cp = json.loads((ROOT / summary['reference']['path']).read_bytes())
++    assert [x['reference'] for x in summary['children']] == cp['children']
++    for child in summary['children']:
++        envelope = json.loads((ROOT / child['reference']['path']).read_bytes())
++        value = json.loads(envelope['stdout'])
++        assert child['exit_code'] == envelope['exit_code'] == 0 and child['stderr'] == envelope['stderr'] == ''
++        assert child['remaining'] == value['remaining'] == 0
++        assert child['returned'] == len(value.get('items', value.get('requests', []))) == 0
++assert t['owner'] == r['owner'] and t['task_revision'] == 1318
+ assert (ROOT / t['owner']['admission']['path']).read_bytes() == (TASKDIR / 'task.json').read_bytes()
+-for name in ['final_producer', 'final_admission_checkpoints']:
+-    record = t['actual_terminals'][name]
+-    returns = json.loads((ROOT / record['complete_returns']['path']).read_bytes())
+-    assert returns[0]['session_id'] == record['session_id']
+-    assert returns[-1]['chunk_id'] == record['terminal_chunk']
+-    assert returns[-1]['exit_code'] == record['exit_code'] == 0 and not returns[-1].get('session_id')
++admission_ref = ref(BASE / 'projector-IMPL-final-four-module-round8-admission-inspection.json')
++admission = json.loads((ROOT / admission_ref['path']).read_bytes())
++for name, returns_ref, expected in [
++    ('final_producer', t['actual_producer_terminals'], {'session_id': t['actual_session_id'], 'chunk_id': t['actual_terminal_chunk'], 'exit_code': t['actual_exit_code']}),
++    ('final_admission_checkpoints', admission['actual_outer_returns'], admission['actual_outer_terminal'])]:
++    container = json.loads((ROOT / returns_ref['path']).read_bytes())
++    assert set(container) == {'kind', 'session_id', 'returns'}
++    returns = container['returns']
++    assert container['session_id'] == returns[0]['session_id'] == expected['session_id']
++    assert returns[-1]['chunk_id'] == expected['chunk_id']
++    assert returns[-1]['exit_code'] == expected['exit_code'] == 0 and not returns[-1].get('session_id')
+     emitted = [json.loads(line) for x in returns for line in x['output'].splitlines() if line.strip()]
+     children = [x for x in emitted if 'command' in x]
+     assert len(children) == 6
+@@ -51,14 +66,41 @@
+         assert value['remaining'] == 0 and not value.get('items') and not value.get('requests')
+     if name == 'final_producer':
+         assert emitted[-1] == {'status': 'passed', 'result': t['result']}
+-assert t['actual_negative_errors'] == ['formal_unapproved_axiom', 'formal_dependency_semantics_changed']
+-assert t['negative_gate_states'] == [{'axiom-audit': 'failed', 'target-match': 'passed'},
+-                                      {'axiom-audit': 'passed', 'target-match': 'failed'}]
+-assert not t['all_negative_records_accepted']
+-assert (ROOT / t['final_temporary']['path']).read_bytes() == (ROOT / t['canonical_source']['path']).read_bytes()
+-sequence = json.loads((ROOT / t['temporal_source_sequence']['path']).read_bytes())
+-assert sequence['same_temporary_path'] == t['final_temporary']['path']
+-assert [x['step'] for x in sequence['observations']] == list(range(1, 7))
++        assert len(returns) == terminal['producer_return_count']
++lineage = json.loads((ROOT / r['lineage']['path']).read_bytes())
++assert [x['reference'] for x in t['pure_acceptance_calls']] == lineage['pure_calls']
++for summary in t['pure_acceptance_calls']:
++    call = json.loads((ROOT / summary['reference']['path']).read_bytes())
++    assert summary['actual_error'] == call['error'] and summary['invocation'] == call['invocation']
++    for key in ['elapsed_seconds', 'native_and_process_entries_denied', 'forbidden_entry_attempts']:
++        assert summary[key] == call[key]
++    assert summary['native_and_process_entries_denied'] and not summary['forbidden_entry_attempts']
++assert t['actual_errors'] == ['formal_unapproved_axiom', 'formal_dependency_semantics_changed']
++assert not t['accepted_negative_records']
++assert (ROOT / t['preservation']['final_temporary']['path']).read_bytes() == (ROOT / t['preservation']['canonical_source']['path']).read_bytes()
++sequence = json.loads((ROOT / t['temporal_summary']['path']).read_bytes())
++assert sequence['temporary_path'] == t['preservation']['final_temporary']['path']
++assert [x['step'] for x in sequence['ordered_evidence']] == [
++    'introduce_incomplete_helper', 'actual_intended_incomplete_rejection',
++    'restore_same_file_before_next_mutation', 'change_only_idempotence_conclusion',
++    'actual_intended_changed_conclusion_rejection', 'restore_same_file_after_second_variant',
++    'measure_current_twelve_operation_sufficiency', 'reopen_current_positive_acceptance']
++resources = json.loads((ROOT / t['resource_sufficiency']['path']).read_bytes())
++comparison = json.loads((ROOT / t['historical_resource_comparison']['path']).read_bytes())
++history = json.loads((ROOT / comparison['historical']['path']).read_bytes())
++assert comparison['current'] == t['resource_sufficiency'] and comparison['new_native_or_semantic_validation_calls'] == 0
++assert [x['case'] for x in comparison['comparisons']] == ['positive', 'incomplete-local', 'changed-target']
++for case in comparison['comparisons']:
++    for label, report in [('historical_R7', history), ('current_R8', resources)]:
++        assert case[label]['profile'] == report['profile']
++        for key, source in [('output', 'selected_output_bytes'), ('native_seconds', 'native_seconds'), ('sampled_rss_bytes', 'sampled_rss_bytes')]:
++            assert case[label][key] == report['headroom'][case['case']][source]
++assert t['resource_maxima'] == {k: max(x[k]['observed'] for x in resources['headroom'].values()) for k in resources['headroom']['positive']}
++assert t['minimum_output_headroom_bytes'] == min(x['selected_output_bytes']['unused'] for x in resources['headroom'].values())
++assert t['current_profile_purpose'] == resources['purpose'] == 'initial_qualification'
++assert t['selected_native_output_bytes'] == 2000000000 and not t['pilot_calibrated_profile_claimed']
++assert {k:t['full_scope'][k] for k in ['requirements', 'units', 'papers']} == {'requirements':33, 'units':34, 'papers':9}
++assert not t['whole_plan_complete']
+ 
+ 
+ def keep(name, value):
+@@ -127,7 +169,7 @@
+             walk(item)
+ 
+ 
+-for value in [tr, t, terminal_ref, terminal, cr, sequence, dr, digest, digest_return, page_returns, page_refs, pending_return, pending]:
++for value in [tr, t, terminal_ref, terminal, cr, sequence, comparison, admission_ref, admission, dr, digest, digest_return, page_returns, page_refs, pending_return, pending]:
+     walk(value)
+ out = {'status': 'passed', 'task_revision': 1318, 'task_snapshot': t['owner']['admission'],
+        'handoff': tr, 'result': t['result'], 'terminal': terminal_ref, 'core_inspection': cr,
+@@ -141,7 +183,7 @@
+        'discussion_disposition': 'Same exact historical R4 timing item/version/source/targets as accepted R8 senior; deviation remains attributable with no new initial-independence claim. Final verification assessment uses the supported current verification after its actual event.',
+        'reference_check': {'fresh_additional_refs': len(fresh), 'fresh_bytes': sum((ROOT / x['path']).stat().st_size for x in fresh.values()), 'reused_exact_core_refs': len(reused), 'core_inspection_sha256': cr['sha256'], 'mismatches': []},
+        'checked_additional_refs': list(fresh.values()), 'manager_native_or_semantic_reruns': 0,
+-       'limitations': r['limits'], 'remaining_scope': t['remaining'],
++       'limitations': r['limits'], 'remaining_scope': t['full_scope']['remaining'],
+        'memory_completion': 'No distinct new durable lesson from this successful exact current renewal. Original operational failures/corrections and pending proposals remain preserved; no shared memory publication or frozen-input mutation. Full Task completion checkpoint remains separate.'}
+ for key in ['core_actual_terminal', 'final_RB_inspection', 'senior_inspection', 'senior_assessment']:
+     assert ref(out[key]['path']) == out[key]

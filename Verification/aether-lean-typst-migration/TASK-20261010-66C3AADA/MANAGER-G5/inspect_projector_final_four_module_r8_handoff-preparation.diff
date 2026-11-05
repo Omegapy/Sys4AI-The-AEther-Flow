@@ -1,0 +1,138 @@
+--- inspect_projector_final_runtime_r7_handoff.py
++++ inspect_projector_final_four_module_r8_handoff.py
+@@ -1,22 +1,23 @@
+ """Final stopped-handoff inspection, reusing the just-completed exact core check."""
+ from team import *
+ 
++assert len(sys.argv) == 3 and all(len(x) == 64 for x in sys.argv[1:])
+ s = state()
+-assert s['revision'] == 1153 and s['orchestration']['writer'] == '/root/migration_manager_g5'
+-w = ROOT / 'Verification/aether-lean-typst-migration' / TASK / 'work/G5-PROJECTOR-IMPL/round7-final'
++assert s['revision'] == 1318 and s['orchestration']['writer'] == '/root/migration_manager_g5'
++w = ROOT / 'Verification/aether-lean-typst-migration' / TASK / 'work/G5-PROJECTOR-IMPL/round8-final'
+ tr = ref(w / 'terminal-handoff.json')
+-assert tr['sha256'] == '356e86034477eef7a80b1a40d82f5e785c5e1d949875b5390ed9534fcd4979c6'
++assert tr['sha256'] == sys.argv[1]
+ t = json.loads((ROOT / tr['path']).read_bytes())
+-cr = ref(BASE / 'projector-final-runtime-r7-core-inspection.json')
+-assert cr['sha256'] == '536302d49764fb7077aeee55e0798159011d13f40eaefabb526f72c242ab0cf4'
++cr = ref(BASE / 'projector-final-four-module-r8-core-inspection.json')
++assert cr['sha256'] == sys.argv[2]
+ core = json.loads((ROOT / cr['path']).read_bytes())
+ assert t['result'] == core['result'] and t['criteria'] == core['criteria']
+ r = json.loads((ROOT / t['result']['path']).read_bytes())
+ assert t['criteria'] == r['criteria']
+-terminal_ref = ref(BASE / 'projector-final-runtime-r7-terminal-observation.json')
++terminal_ref = ref(BASE / 'projector-final-four-module-r8-terminal-observation.json')
+ terminal = json.loads((ROOT / terminal_ref['path']).read_bytes())
+ assert terminal['handoff'] == tr and terminal['all_owned_handles_stopped']
+-assert terminal['owner_observed_final_writer_exit']['chunk_id'] == '048e88'
++assert isinstance(terminal['owner_observed_final_writer_exit']['chunk_id'], str) and terminal['owner_observed_final_writer_exit']['chunk_id']
+ assert terminal['owner_observed_final_writer_exit']['exit_code'] == 0
+ rows = terminal['actual_receipt']['result']['agents']
+ row = next(x for x in rows if x['agent_name'] == t['native_id'])
+@@ -31,7 +32,7 @@
+ assert t['negatives'] == r['negatives'] and t['resources'] == r['resources']
+ assert t['preservation']['evidence'] == r['restoration_and_preservation']
+ assert t['collaboration']['checkpoints'] == r['checkpoints']
+-assert t['owner'] == r['owner'] and t['task_revision_during_final_work'] == 1153
++assert t['owner'] == r['owner'] and t['task_revision_during_final_work'] == 1318
+ assert (ROOT / t['owner']['admission']['path']).read_bytes() == (TASKDIR / 'task.json').read_bytes()
+ for name in ['final_producer', 'final_admission_checkpoints']:
+     record = t['actual_terminals'][name]
+@@ -49,7 +50,7 @@
+         value = json.loads(envelope['stdout'])
+         assert value['remaining'] == 0 and not value.get('items') and not value.get('requests')
+     if name == 'final_producer':
+-        assert len(returns) == 34 and emitted[-1] == {'status': 'passed', 'result': t['result']}
++        assert emitted[-1] == {'status': 'passed', 'result': t['result']}
+ assert t['actual_negative_errors'] == ['formal_unapproved_axiom', 'formal_dependency_semantics_changed']
+ assert t['negative_gate_states'] == [{'axiom-audit': 'failed', 'target-match': 'passed'},
+                                       {'axiom-audit': 'passed', 'target-match': 'failed'}]
+@@ -74,16 +75,39 @@
+         '--actor', '/root/migration_manager_g5', '--execution', 'EXEC-LEAN-TYPST-20261010',
+         '--generation', '5', '--policy-path', policy['path'], '--policy-sha256', policy['sha256'],
+         'digest', '--items', '20']
+-actual = subprocess.run(argv, capture_output=True, text=True)
+-digest_return = keep('projector-final-runtime-r7-manager-digest-return.json', {
+-    'command': argv, 'exit_code': actual.returncode, 'stdout': actual.stdout, 'stderr': actual.stderr})
+-assert actual.returncode == 0 and not actual.stderr
+-digest = json.loads(actual.stdout)
+-assert digest['remaining'] == 0 and digest['total'] == len(digest['items']) == 1
+-prior = json.loads((BASE / 'projector-senior-runtime-r7-manager-final-digest.json').read_bytes())
++all_items = []
++page_refs = []
++page_returns = []
++offset = 0
++while True:
++    actual = subprocess.run(argv + ['--offset', str(offset)], capture_output=True, text=True)
++    page_returns.append(keep('projector-final-four-module-r8-manager-digest-return-' + str(offset) + '.json', {
++        'command': argv + ['--offset', str(offset)], 'exit_code': actual.returncode,
++        'stdout': actual.stdout, 'stderr': actual.stderr}))
++    assert actual.returncode == 0 and not actual.stderr
++    page = json.loads(actual.stdout)
++    page_refs.append(keep('projector-final-four-module-r8-manager-digest-page-' + str(offset) + '.json', page))
++    all_items += page['items']
++    if page['remaining'] == 0:
++        break
++    assert page['returned'] > 0
++    offset += page['returned']
++assert len(all_items) == page['total']
++digest = dict(page, items=all_items, returned=len(all_items), offset=0, remaining=0, pages=page_refs)
++prior = json.loads((BASE / 'projector-round8-impl-final-manager-start-interface-checkpoint.json').read_bytes())
+ assert [(x['message'], x['source']) for x in digest['items']] == [(x['message'], x['source']) for x in prior['items']]
+-assert digest['items'][0]['message']['message_id'] == 'MANAGER-G5.projector_r4_timing_disposition'
+-dr = keep('projector-final-runtime-r7-manager-digest.json', digest)
++assert len(digest['items']) == 1 and digest['items'][0]['message']['message_id'] == 'MANAGER-G5.projector_r4_timing_disposition'
++digest_return = keep('projector-final-four-module-r8-manager-digest-returns.json', {'pages': page_returns, 'actual_all_exit_zero': True})
++dr = keep('projector-final-four-module-r8-manager-digest.json', digest)
++pending_payload = keep('projector-final-four-module-r8-manager-pending-payload.json', {'recipient': 'MANAGER-G5'})
++pending_argv = argv[:-3] + ['pending', '--payload-file', pending_payload['path']]
++pending_actual = subprocess.run(pending_argv, capture_output=True, text=True)
++pending_return = keep('projector-final-four-module-r8-manager-pending-return.json', {
++    'command': pending_argv, 'exit_code': pending_actual.returncode,
++    'stdout': pending_actual.stdout, 'stderr': pending_actual.stderr})
++assert pending_actual.returncode == 0 and not pending_actual.stderr
++pending = json.loads(pending_actual.stdout)
++assert pending['remaining'] == 0 and not pending['requests']
+ reused = {(x['path'], x['sha256']): x for x in core['checked_refs']}
+ fresh = {}
+ 
+@@ -103,25 +127,25 @@
+             walk(item)
+ 
+ 
+-for value in [tr, t, terminal_ref, terminal, cr, sequence, dr, digest, digest_return]:
++for value in [tr, t, terminal_ref, terminal, cr, sequence, dr, digest, digest_return, page_returns, page_refs, pending_return, pending]:
+     walk(value)
+-out = {'status': 'passed', 'task_revision': 1153, 'task_snapshot': t['owner']['admission'],
++out = {'status': 'passed', 'task_revision': 1318, 'task_snapshot': t['owner']['admission'],
+        'handoff': tr, 'result': t['result'], 'terminal': terminal_ref, 'core_inspection': cr,
+-       'core_actual_terminal': ref(BASE / 'projector-final-runtime-r7-core-inspection-terminal.json'),
+-       'final_RB_inspection': ref(BASE / 'projector-final-RB-runtime-round7-manager-inspection.json'),
+-       'senior_inspection': ref(BASE / 'projector-senior-runtime-r7-final-inspection.json'),
+-       'senior_assessment': ref(BASE / 'projector-senior-runtime-r7-final-manager-assessment.json'),
+-       'current_board_digest': dr, 'digest_actual_return': digest_return, 'criteria': t['criteria'],
+-       'semantic_scope': 'Full sealed driver, actual result/positive record/both error tracebacks/temporal restorations/final positive and complete twelve-operation resource report were read. Exact current two identities and genuine separate scientific/nonvacuity review retain original scientific limits. Core inspection checked527refs/3121542996bytes without a semantic/native rerun.',
+-       'terminal_scope': 'Full final aggregate1ffef8 and temporal/memory/provenance records048719 read; all34 actual producer returns and checkpoint command outputs inspected. Producer22691/6d55ee and separate final writer048e88 exit0; direct original native completed. Actual sealed result assembly and terminal-phase elapsed values are attributed separately in the terminal observation.',
+-       'discussion_disposition': 'Same exact historical R4 timing item/version/source/targets as accepted R7 senior; deviation remains attributable with no new initial-independence claim. Final verification assessment uses the supported current verification after its actual event.',
++       'core_actual_terminal': ref(BASE / 'projector-final-four-module-r8-core-inspection-terminal.json'),
++       'final_RB_inspection': ref(BASE / 'projector-final-RB-four-module-round8-manager-inspection.json'),
++       'senior_inspection': ref(BASE / 'projector-senior-four-module-r8-final-inspection.json'),
++       'senior_assessment': ref(BASE / 'projector-senior-four-module-r8-final-manager-assessment.json'),
++       'current_board_digest': dr, 'digest_actual_return': digest_return, 'pending_actual_return': pending_return, 'criteria': t['criteria'],
++       'semantic_scope': 'Full sealed driver, actual result/positive record/both error tracebacks/temporal restorations/final positive and complete twelve-operation resource report were read. Exact current two identities and genuine separate scientific/nonvacuity review retain original scientific limits. Exact core reference coverage and counts are retained in the linked current inspection without a semantic/native rerun.',
++       'terminal_scope': 'Actual final aggregate, temporal/memory/provenance records, full original producer returns and checkpoint child outputs are inspected before this conditional helper executes. Separately observed final writer exit and actual original native completion are attributed in the exact linked manager terminal observation.',
++       'discussion_disposition': 'Same exact historical R4 timing item/version/source/targets as accepted R8 senior; deviation remains attributable with no new initial-independence claim. Final verification assessment uses the supported current verification after its actual event.',
+        'reference_check': {'fresh_additional_refs': len(fresh), 'fresh_bytes': sum((ROOT / x['path']).stat().st_size for x in fresh.values()), 'reused_exact_core_refs': len(reused), 'core_inspection_sha256': cr['sha256'], 'mismatches': []},
+        'checked_additional_refs': list(fresh.values()), 'manager_native_or_semantic_reruns': 0,
+        'limitations': r['limits'], 'remaining_scope': t['remaining'],
+        'memory_completion': 'No distinct new durable lesson from this successful exact current renewal. Original operational failures/corrections and pending proposals remain preserved; no shared memory publication or frozen-input mutation. Full Task completion checkpoint remains separate.'}
+ for key in ['core_actual_terminal', 'final_RB_inspection', 'senior_inspection', 'senior_assessment']:
+     assert ref(out[key]['path']) == out[key]
+-assert state()['revision'] == 1153
+-p = keep('projector-final-runtime-r7-manager-inspection.json', out)
++assert state()['revision'] == 1318
++p = keep('projector-final-four-module-r8-manager-inspection.json', out)
+ print(json.dumps({'inspection': p, 'terminal': terminal_ref, 'digest': dr,
+                   'additional_refs': len(fresh), 'reused_core_refs': len(reused)}), flush=True)

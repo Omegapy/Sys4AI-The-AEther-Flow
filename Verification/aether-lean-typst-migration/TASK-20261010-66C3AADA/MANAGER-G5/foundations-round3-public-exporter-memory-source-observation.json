@@ -1,0 +1,44 @@
+{
+  "kind": "attributed_public_exporter_memory_boundary_source_observation",
+  "at": "2026-10-26T15:15:52.751156+00:00",
+  "public_exporter": {
+    "path": "aether-flow-ontology/lean/Tools/Export.lean",
+    "sha256": "e245a0a1d02d711632fb795bf51a7e4010e8c46711612e2cc880a1e7af5d62ef",
+    "bytes": 10846
+  },
+  "source_attribution": {
+    "actor": "/root",
+    "complete_source_read_chunk": "0fc831",
+    "exact_hash_chunk": "0d49c2",
+    "locator_chunk": "636a4e",
+    "locator": "tools/physics/formal_check.py EXPORTER_PATH",
+    "native_supervisor_read_chunk": "4b4dac",
+    "received_via": "Actual parent collaboration messages"
+  },
+  "findings": [
+    "Exporter imports and retains the environment, enumerates all owned declarations and computes closure before opening output.",
+    "It streams one declaration at a time, but declaration() constructs the complete body/type/recursor JSON and row.compress constructs that full row string.",
+    "env.freeRegions occurs in finally. No all-export accumulation or MetaM-cache mechanism was found in the bounded source read.",
+    "Native supervision preserves peak RSS/staging and process identities, not phase-linked memory samples."
+  ],
+  "limits": [
+    "Import/closure baseline and per-declaration expansion are possible contributors, not established causes of these actual refusals.",
+    "Zero sampled output and maximum RSS do not locate the failing phase. This evidence does not establish that a streaming patch or any proposed patch would solve the problem.",
+    "No concrete safe shared patch was selected; any necessary repair would require accountable phase-level evidence and qualification while preserving full scope and4GiB."
+  ],
+  "manager_scope": "Opaque hash confirmation of the exact public exporter only; the complete source reading is attributed to Root. No private candidate/source/diagnostic/export/page content was opened, no native profiling/validation invoked, no shared files/limits changed and no new release gate or solver scientific feedback introduced.",
+  "bounded_locator_queries": [
+    {
+      "chunk": "570ddf",
+      "scope": "Exact direct selected-input Export.lean filename filter",
+      "outcome": "No direct entry; no missing dependency inference."
+    },
+    {
+      "chunk": "e81c2f",
+      "scope": "rg --files tools/physics exact Export.lean filename",
+      "exit_code": 1,
+      "outcome": "No match; search not broadened to private work."
+    }
+  ],
+  "continuation": "Original independent candidate/proof/obligation/draft work continues. Retain every actual operation outcome and current source/version boundary."
+}

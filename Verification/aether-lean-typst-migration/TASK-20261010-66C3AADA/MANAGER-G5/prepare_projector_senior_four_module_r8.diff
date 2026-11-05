@@ -1,0 +1,109 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_senior_runtime_r7.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_senior_four_module_r8.py
+@@ -6,16 +6,16 @@
+ 
+ aid='G5-PROJECTOR-SEN';sid='PROJECTOR';s=state();o=s['orchestration'];st=o['subtasks'][sid];a=o['assignments'][aid]
+ assert o['writer']=='/root/migration_manager_g5' and o['stage']=='active' and o['generation']==5
+-assert st['round']==7 and st['baseline']['category']=='extra-complex'
++assert st['round']==8 and st['baseline']['category']=='extra-complex'
+ assert len(st['baseline']['slots'])==6 and len(st['baseline']['criteria'])==3
+ assert a['state']=='completed' and a['slot']=='SENIOR'
+ assert a['native_id']=='/root/migration_manager_g5/projector_senior'
+ sys.path.insert(0,str(ROOT/'.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ candidates=owner.candidate_set(o,sid,s,ROOT,TASKDIR)
+-assert set(candidates)=={'G5-CANDIDATE-PROJECTOR-A-R7','G5-CANDIDATE-PROJECTOR-B-R7'}
++assert set(candidates)=={'G5-CANDIDATE-PROJECTOR-A-R8','G5-CANDIDATE-PROJECTOR-B-R8'}
+ reviews=owner.review_set(o,sid,candidates,ROOT,TASKDIR)
+-assert set(reviews)=={'G5-REVIEW-PROJECTOR-A-R7','G5-REVIEW-PROJECTOR-B-R7'}
++assert set(reviews)=={'G5-REVIEW-PROJECTOR-A-R8','G5-REVIEW-PROJECTOR-B-R8'}
+ 
+ def keep(name,value):
+  p=BASE/name
+@@ -23,19 +23,20 @@
+  return ref(p)
+ def completed(value):return value=='completed' or isinstance(value,dict) and set(value)=={'completed'}
+ 
+-prefix='projector-SEN-runtime-round7-'
++prefix='projector-SEN-four-module-round8-'
+ roster_ref=ref(BASE/(prefix+'native-roster.json'));roster=json.loads((ROOT/roster_ref['path']).read_bytes())
+ assert roster['receipt']['tool']=='collaboration.list_agents'
+ entries=roster['receipt']['result']['agents']
+ age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(roster['observed_at'])).total_seconds()
+ assert 0<=age<=180
+-active=sum(not completed(x['agent_status']) for x in entries)
++assert roster['active_outside_prefix']==['/root']
++active=sum(not completed(x['agent_status']) for x in entries)+len(roster['active_outside_prefix'])
+ assert roster['total_slots']==4 and roster['available_slots']==4-active>0
+ retained=[]
+ for check_id in ['G5-PROJECTOR-A','G5-PROJECTOR-B','G5-PROJECTOR-RA','G5-PROJECTOR-RB','G5-PROJECTOR-IMPL',aid]:
+  assignment=o['assignments'][check_id];assert assignment['state']=='completed' and assignment['observations']
+  if check_id in ['G5-PROJECTOR-A','G5-PROJECTOR-B','G5-PROJECTOR-RA','G5-PROJECTOR-RB']:
+-  assert assignment['round']==7 and assignment['baseline']==st['digest']
++  assert assignment['round']==8 and assignment['baseline']==st['digest']
+  receipt=assignment['observations'][-1]['receipt'];assert receipt['tool']=='collaboration.list_agents'
+  rows=[x for x in receipt['result']['agents'] if x['agent_name']==assignment['native_id']]
+  assert len(rows)==1 and completed(rows[0]['agent_status'])
+@@ -60,7 +61,7 @@
+ settings_ref=keep(prefix+'native-settings.json',dict(at=datetime.datetime.now(datetime.timezone.utc).isoformat(),rows=rows,
+  effective_model='gpt-6-astra',effective_effort='xhigh',native_equality=True,config_sha256=hashlib.sha256(raw).hexdigest(),
+  global_default=dict(model=settings.get('model'),effort=settings.get('model_reasoning_effort')),agent_overrides={},project_override=False,
+- current_roster=roster_ref,retained_actual_terminals=retained_ref,available_slots=roster['available_slots'],
++ current_operational_state='Same original senior and all required prior/current owner stops match actual canonical observations. Detailed terminal evidence remains manager-side; selected scientific and disclosure context is separately explicit.',
+  method='Exact registered native identity/settings metadata only. Same senior continuation without overrides; no candidate body or rollout recovered.',
+  boundary='Current roster omission is not a terminal observation. Each retained genuine completed receipt is copied exactly from the same assignment latest canonical observation.'))
+ run=subprocess.run([PYTHON,'-B','.agents/skills/manage-subagent-roles/scripts/role_catalog.py','--repo-root',str(ROOT),'list','--format','json'],capture_output=True,text=True)
+@@ -70,38 +71,38 @@
+ role=copy.deepcopy(a['role']);role['catalog']=catalog_ref
+ for pk,hk,fk in [('agents_path','agents_sha256','agents_file'),('role_path','role_sha256','role_file')]:
+  assert chosen['valid'] and role[pk]==chosen[fk] and ref(role[pk])['sha256']==role[hk]==chosen[hk]
+-packet_ref=next(x for x in st['baseline']['inputs'] if x['path'].endswith('inputs-G5-PROJECTOR-round7.json'))
+-assert packet_ref['sha256']=='49cb768f62b44cdb416daca76d005a7da268539c74e63e1366c445241cd74646'
++packet_ref=next(x for x in st['baseline']['inputs'] if x['path'].endswith('inputs-G5-PROJECTOR-round8.json'))
++assert packet_ref['sha256']=='b4a02303fdf06d0eced8fca6d633b3293ccd524e961a4cdea6d7c38739fd9a0d'
+ packet=json.loads((ROOT/packet_ref['path']).read_bytes())
+ for rr in packet['selected_inputs']:assert ref(rr['path'])==rr
+-context_ref=ref(BASE/'projector-runtime-r7-senior-material-context.json')
++context_ref=ref(BASE/'projector-four-module-r8-senior-material-context.json')
+ context=json.loads((ROOT/context_ref['path']).read_bytes())
+-assert context['kind']=='current_projector_senior_material_context' and context['round']==7 and context['baseline']==st['digest']
+-selected_candidates={x:artifact_ref('G5-PROJECTOR-'+x+'-R7-CANDIDATE') for x in 'AB'}
+-selected_reviews={x:artifact_ref('G5-PROJECTOR-R'+x+'-R7-REVIEW') for x in 'AB'}
++assert context['kind']=='current_projector_senior_material_context' and context['round']==8 and context['baseline']==st['digest']
++selected_candidates={x:artifact_ref('G5-PROJECTOR-'+x+'-R8-CANDIDATE') for x in 'AB'}
++selected_reviews={x:artifact_ref('G5-PROJECTOR-R'+x+'-R8-REVIEW') for x in 'AB'}
+ assert context['candidates']==selected_candidates and context['reviews']==selected_reviews
+ barrier_ref=context['first_assessment_barrier'];assert ref(barrier_ref['path'])==barrier_ref
+ barrier=json.loads((ROOT/barrier_ref['path']).read_bytes())
+-assert barrier['status']=='both_current_immutable_first_assessments_preserved' and barrier['round']==7 and barrier['baseline']==st['digest']
++assert barrier['status']=='both_current_immutable_first_assessments_preserved' and barrier['round']==8 and barrier['baseline']==st['digest']
+ assert context['material_refs']
+ for rr in context['material_refs']:assert ref(rr['path'])==rr
+-prior=artifact_ref('G5-PROJECTOR-SEN-R6-SYNTHESIS');integrated=artifact_ref('G5-PROJECTOR-IMPL-R6-RESULT')
+-instruction_path=BASE/'projector-senior-runtime-round7-conditional-instructions.md'
++prior=artifact_ref('G5-PROJECTOR-SEN-R7-SYNTHESIS');integrated=artifact_ref('G5-PROJECTOR-IMPL-R7-RESULT')
++instruction_path=BASE/'projector-senior-four-module-round8-conditional-instructions.md'
+ instructions=instruction_path.read_text();instruction_ref=ref(instruction_path)
+-assert instruction_ref['sha256']=='9dbe33f873a6539af70d8b5a9a8f13dd7264df226600419e721aff3c619d5c08'
++assert instruction_ref['sha256']=='39ab3212efefc6282fbb7695a6a17b3649c13c0c23c8a343016c40d31510afd5'
+ extra=[settings_ref,*selected_candidates.values(),*selected_reviews.values(),prior,integrated,instruction_ref,context_ref,barrier_ref]
+ for rr in extra:assert ref(rr['path'])==rr
+ policy=json.loads((ROOT/artifact_ref('G5-POLICY-PROJECTOR')['path']).read_bytes())
+ work=str((TASKDIR/'artifacts/orchestration/work'/aid).relative_to(ROOT))
+ assert a['fit']['writes']==[work] and policy['participants'][aid]['namespace']==work+'/collaboration'
+-contract=json.loads((BASE/'contract-G5-PROJECTOR-SEN-round6.json').read_bytes())
+-contract.update(role=role,baseline=baseline_ref(sid),inputs=st['baseline']['inputs'],additional_context=extra,round=7,
++contract=json.loads((BASE/'contract-G5-PROJECTOR-SEN-runtime-round7.json').read_bytes())
++contract.update(role=role,baseline=baseline_ref(sid),inputs=st['baseline']['inputs'],additional_context=extra,round=8,
+  objective=st['baseline']['objective'],criteria=st['baseline']['criteria'],protected=st['baseline']['protected'],writes=[work],
+- deliverable='Immutable synthesis-round7.json for both complete current candidates and mapped passing reviews, all three original criteria and material dispositions, selected source and finite same IMPL typed handoff/stop then genuine RB reviews then same IMPL positive/intended negatives/restoration/current resource acceptance. Current reviewed native research_draft remains separate from scientific acceptance.',
++ deliverable='Immutable synthesis-round8.json for both complete current candidates and mapped passing reviews, all three original criteria and material dispositions, selected source and finite same IMPL typed handoff/stop then genuine RB reviews then same IMPL positive/intended negatives/restoration/current resource acceptance. Current reviewed native research_draft remains separate from scientific acceptance.',
+  instructions=instructions+'\nCurrent exact candidates and mapped passes are supplied in additional_context and material context. Preserve all current and historical disclosures, failed checks/corrections and review limits. The actual current set is eligible through installed candidate_set/review_set; no old pass is relabeled.\n',
+- admission='Required reads only first. Save truthful exact role/context/current candidate-review acknowledgement under own round7; wait for committed reads, current public admission/checkpoints and NEW substantive release. No pre-release synthesis/native work.',
++ admission='Required reads only first. Save truthful exact role/context/current candidate-review acknowledgement under own round8; wait for committed reads, current public admission/checkpoints and NEW substantive release. No pre-release synthesis/native work.',
+  scope='Same distinct original senior, current complete review set and fixed own evidence namespace. No solver/manager/implementer impersonation or canonical Task/Plan/knowledge/Git mutation, protected runtime/tool/profile/source change, nested agent or external distribution. Current Foundations remains sealed.')
+-contract_ref=keep('contract-'+aid+'-runtime-round7.json',contract)
++contract_ref=keep('contract-'+aid+'-four-module-round8.json',contract)
+ all_context=[baseline_ref(sid),*st['baseline']['inputs'],*extra,contract_ref]
+ for rr in all_context:assert ref(rr['path'])==rr
+ fit=copy.deepcopy(a['fit']);fit.update(deliverable=contract['deliverable'],stop='Exact coherent current senior proposal/native draft and terminal handoff, or a concrete preserved mandatory defect; no optional expansion or repeated qualification campaign.')

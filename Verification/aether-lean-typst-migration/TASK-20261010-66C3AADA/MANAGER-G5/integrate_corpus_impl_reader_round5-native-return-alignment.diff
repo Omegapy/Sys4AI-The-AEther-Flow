@@ -1,0 +1,15 @@
+--- integrate_corpus_impl_reader_round5-before-native-return-alignment.py
++++ integrate_corpus_impl_reader_round5.py
+@@ -24,7 +24,11 @@
+ receipt = terminal['receipt']
+ assert receipt['tool'] == 'collaboration.list_agents'
+ native = next(r for r in receipt['result']['agents'] if r['agent_name'] == a['native_id'])
+-assert set(native['agent_status']) == {'completed'} and source['sha256'] in native['agent_status']['completed']
++assert set(native['agent_status']) == {'completed'}
++assert str(ROOT/source['path']) in native['agent_status']['completed']
++assert terminal['source'] == source and terminal['writes_stopped']
++assert terminal['manager_process_observation']['returncode'] == 1 and not terminal['manager_process_observation']['stdout']
++# Actual completed prose abbreviates hashes; exact handoff identity is reopened above.
+ sys.path.insert(0, str(ROOT / '.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ st = owner.current_subtask(o,'CORPUS-INVENTORY',s,ROOT,TASKDIR)

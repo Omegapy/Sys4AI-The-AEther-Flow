@@ -1,0 +1,10 @@
+--- prepare_corpus_inventory_round4-before-common-result-binding.py
++++ prepare_corpus_inventory_round4.py
+@@ -27,6 +27,7 @@
+ assert common['status']=='actual_common_public_research_observation_passed'
+ assert common['binding']['assignment']=='MANAGER-G5' and common['binding']['actor']=='/root/migration_manager_g5'
+ for r in common['evidence']:assert ref(r['path'])==r,r
++for key in ('result','terminal'):assert ref(common[key]['path'])==common[key],common[key]
+ observed=json.loads((ROOT/common['result']['path']).read_bytes())
+ assert observed['status']=='passed' and observed['exit_code']==0
+ assert observed['operation']=='records_v2.validate'

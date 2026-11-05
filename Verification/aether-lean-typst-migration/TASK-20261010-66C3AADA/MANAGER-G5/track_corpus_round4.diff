@@ -1,0 +1,75 @@
+--- track_corpus_round3.py
++++ track_corpus_round4.py
+@@ -6,30 +6,38 @@
+ 
+ parser = argparse.ArgumentParser()
+ parser.add_argument("--inspection-sha256", required=True)
++parser.add_argument("--task-revision", required=True, type=int)
++parser.add_argument("--plan-revision", required=True, type=int)
++parser.add_argument("--plan-sha256", required=True)
+ args = parser.parse_args()
+ s = state()
++assert s["revision"] == args.task_revision
++terminal = json.loads((BASE / "corpus-round4-integration-terminal.json").read_bytes())
++assert terminal["actual_terminal"]["exit_code"] == 0 and "session_id" not in terminal["actual_terminal"]
++assert terminal["revision_after"] == s["revision"]
+ o = s["orchestration"]
+ assert s["status"] == "open" and o["stage"] == "active"
+ assert o["writer"] == "/root/migration_manager_g5" and o["generation"] == 5
+ assert o["assignments"]["G5-CORPUS-IMPL"]["state"] == "completed"
+ subtask = o["subtasks"]["CORPUS-INVENTORY"]
+-assert subtask["round"] == 3
++assert subtask["round"] == 4
+ sys.path.insert(0, str(ROOT / ".agents/skills/agent-task/scripts"))
+ import orchestration_state as owner
+ 
+ verified = owner.verified_current(o, "CORPUS-INVENTORY", s, ROOT, TASKDIR)
+-assert verified["result_id"] == "G5-RESULT-CORPUS-R3"
+-assert verified["round"] == 3 and verified["baseline"] == subtask["digest"]
+-assert "G5-CORPUS-IMPL-R3-RESULT" in verified["artifacts"]
++assert verified["result_id"] == "G5-RESULT-CORPUS-R4"
++assert verified["round"] == 4 and verified["baseline"] == subtask["digest"]
++assert "G5-CORPUS-IMPL-R4-RESULT" in verified["artifacts"]
+ result = o["results"][verified["result_id"]]
+ assert result["assignment_id"] == "G5-CORPUS-IMPL"
+-assert result["acceptance_id"] == "G5-ACCEPTANCE-CORPUS-R3"
+-inspection = ref(BASE / "corpus-manager-IMPL-round3-inspection.json")
++assert result["acceptance_id"] == "G5-ACCEPTANCE-CORPUS-R4"
++inspection = ref(BASE / "corpus-manager-IMPL-round4-inspection.json")
+ assert inspection["sha256"] == args.inspection_sha256
+ assert inspection in verified["inspection"]
+ observed = json.loads((ROOT / inspection["path"]).read_bytes())
+-artifact = artifact_ref("G5-CORPUS-IMPL-R3-RESULT")
++artifact = artifact_ref("G5-CORPUS-IMPL-R4-RESULT")
+ assert observed["handoff"]["sha256"] == artifact["sha256"]
++assert (ROOT / observed["handoff"]["path"]).read_bytes() == (ROOT / artifact["path"]).read_bytes()
+ assert len(verified["criteria"]) == 3
+ assert {x["criterion"] for x in verified["criteria"]} == set(subtask["baseline"]["criteria"])
+ evidence_by_criterion = {x["criterion"]: x["evidence"] for x in verified["criteria"]}
+@@ -43,7 +51,7 @@
+     start = time.monotonic()
+     result = subprocess.run(argv, input=json.dumps(payload) if payload is not None else None,
+                             capture_output=True, text=True)
+-    path = BASE / ("corpus-r3-plan-" + str(sequence).zfill(2) + "-" + label + ".json")
++    path = BASE / ("corpus-r4-plan-" + str(sequence).zfill(2) + "-" + label + ".json")
+     with path.open("x") as stream:
+         json.dump({"argv": argv, "payload": payload, "returncode": result.returncode,
+                    "seconds": time.monotonic() - start, "stdout": result.stdout,
+@@ -62,6 +70,7 @@
+                "--expect-sha256", metadata["sha256"], "--input", "-"],
+                dict(payload, authority_basis=AUTH))
+     after = call_exact(label + "-after", ["show", PLAN])
++    assert after["plan"]["revision"] == metadata["revision"] + 1
+     call_exact(label + "-validate", ["validate", PLAN])
+     print(json.dumps({"operation": command, "unit": unit_id,
+                       "revision": after["plan"]["revision"],
+@@ -71,7 +80,8 @@
+ 
+ initial = call_exact("initial", ["show", PLAN])
+ plan = initial["data"]["canonical"]
+-assert plan["revision"] == 376 and plan["status"] == "in_progress"
++assert plan["revision"] == args.plan_revision and plan["status"] == "in_progress"
++assert initial["plan"]["sha256"] == args.plan_sha256
+ units = {row["task_id"]: row for row in plan["tasks"]}
+ unit = units["TASK-014"]
+ assert unit["status"] == "in_progress"

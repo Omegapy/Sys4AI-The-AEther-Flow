@@ -1,0 +1,20 @@
+--- prepare_foundations_round3-before-explicit-originating-aliases.py
++++ prepare_foundations_round3.py
+@@ -127,6 +127,7 @@
+     'pdf-delivery-r8.json': nd['profile'],
+     'pilot-calibrated-v1-r10.json': nt['profile'],
+ }
++explicit_originating_successor_paths = {'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-runtime-r7-manager-inspection.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-four-module-r8-manager-inspection.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-RB-runtime-round7-manager-inspection.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-RB-four-module-round8-manager-inspection.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-senior-runtime-r7-final-inspection.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-senior-four-module-r8-final-inspection.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-senior-runtime-r7-final-manager-assessment.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-senior-four-module-r8-final-manager-assessment.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-frozen-target-runtime-r9.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-frozen-target-four-module-r10.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-target-approval-runtime-r9.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-target-approval-four-module-r10.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/pilot-research-preimages-round4.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/pilot-research-preimages-round5.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-TARGETS/runtime-r9/question.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-TARGETS/four-module-r10/question.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-runtime-r7-manager-assessment.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-four-module-r8-manager-assessment.json', 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-axiom-policy-runtime-r9.json': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-axiom-policy-four-module-r10.json'}
+ old_native = '/work/G5-NATIVE/'
+ old_delivery = '/work/G5-NATIVE-DELIVERY/'
+ dispositions = []
+@@ -152,6 +153,9 @@
+     name = pathlib.Path(path).name
+     after = by_path.get(path)
+     reason = 'Same exact current source reference retained.'
++    if after is None and path in explicit_originating_successor_paths:
++        after = by_path[explicit_originating_successor_paths[path]]
++        reason = 'Exact existing originating-manager/target/pilot current successor selected under actual verified ProjectorR8/TargetR10/PilotR5; historical identity retained without relabeling its authority.'
+     if after is None and name in aliases:
+         after = aliases[name]
+         reason = 'Current admitted instruction or runtime-profile successor replaces the historical version.'

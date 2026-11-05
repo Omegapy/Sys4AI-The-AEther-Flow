@@ -1,0 +1,92 @@
+--- adopt_target_runtime_r9.py
++++ adopt_target_four_module_r10.py
+@@ -10,23 +10,25 @@
+ import run_confined as rc
+ from source_records import task_record
+ 
++assert len(sys.argv)==5, 'Supply actual current revision and inspected inspection/assembly/result SHA256 values.'
+ s=state();expected=int(sys.argv[1]);assert s['revision']==expected and s['orchestration']['stage']=='active'
+ assert s['orchestration']['writer']=='/root/migration_manager_g5' and s['orchestration']['generation']==5
+ assert s['orchestration']['assignments']['G5-PROJECTOR-TARGETS']['state']=='completed'
+-assert s['orchestration']['subtasks']['PROJECTOR-TARGETS']['round']==9
+-w=BASE.parent/'work/G5-PROJECTOR-TARGETS/runtime-r9'
++assert s['orchestration']['subtasks']['PROJECTOR-TARGETS']['round']==10
++w=BASE.parent/'work/G5-PROJECTOR-TARGETS/four-module-r10'
+ assembly=json.loads((w/'manager-assembly.json').read_bytes())
+-assert ref(w/'manager-assembly.json')['sha256']=='48637c7b1d1a14c67023d2c38c91e15e76a6367661c1d8f5edb6e20b0b1c66cd'
+-inspection=ref(BASE/'target-runtime-r9-final-manager-inspection.json')
+-assert inspection['sha256']=='b9cf150e473a6a6c64c4a50f80c64e478cfa464a9d29e3fab3f536802ac89e84'
++assert ref(w/'manager-assembly.json')['sha256']==sys.argv[3]
++inspection=ref(BASE/'target-four-module-r10-final-manager-inspection.json')
++assert inspection['sha256']==sys.argv[2]
+ ir=json.loads((ROOT/inspection['path']).read_bytes())
+ assert ir['status']=='passed_exact_preparation_pending_genuine_manager_adoption' and not ir['mismatches']
+ assert ir['assembly']==ref(w/'manager-assembly.json')
+-assert ir['result']['sha256']=='a8e087af49afef24ce02943d1e5e9355645080f1815b5b083f2782b85db05714'
++assert ir['result']['sha256']==sys.argv[4]
++assert ref(ir['result']['path'])==ir['result']
+ t=copy.deepcopy(assembly['target_payload_pending_trust_policy']);policy=copy.deepcopy(assembly['axiom_policy_payload_pending_review'])
+ assert not assembly['owner_decisions_written'] and t['trust_policy'] is None and policy['review'] is None
+ assert t['toolchain']==policy['toolchain']==rc.NATIVE_SELECTION
+-assert t['problem_version']=='migration-v2-runtime-r9' and t['target_id']=='observer-rest-projector-target-runtime-r9'
++assert t['problem_version']=='migration-v2-four-module-r10' and t['target_id']=='observer-rest-projector-target-four-module-r10'
+ assert policy['permitted']==['propext','Classical.choice','Quot.sound']
+ assert policy['forbidden']==['sorryAx','Lean.trustCompiler','Lean.ofReduceBool','Lean.ofReduceNat'] and policy['native_trust']=='forbidden'
+ binding={'task_path':str((TASKDIR/'task.json').relative_to(ROOT)),'assignment':'MANAGER-G5','actor':'/root/migration_manager_g5','execution':'EXEC-LEAN-TYPST-20261010','generation':5}
+@@ -39,25 +41,25 @@
+  assert ref(manager['role'][field])['sha256']==manager['role'][digest_field]==manager['role_reads'][digest_field]
+ assert sum(BASE==ROOT/grant for grant in manager['fit']['writes'])==1
+ for context in manager['context']: assert ref(context['path'])==context
+-raw=(TASKDIR/'task.json').read_bytes();digest=hashlib.sha256(raw).hexdigest();admission=BASE/('projector-runtime-r9-manager-admission-'+digest+'.json')
++raw=(TASKDIR/'task.json').read_bytes();digest=hashlib.sha256(raw).hexdigest();admission=BASE/('projector-four-module-r10-manager-admission-'+digest+'.json')
+ assert json.loads(raw)==s
+ with admission.open('xb') as f:f.write(raw)
+ manager=s['orchestration']['assignments']['MANAGER-G5']
+ owner={'binding':binding,'admission':ref(admission),'baseline':manager['baseline']}
+ rec.manager_owner(owner)
+ limits=[
+- 'Approval covers the exact independent target statements, unchanged ordered real-bilinear assumptions and shared semantics, and genuine current Runtime R6/Native R10 environment and six preparation operations.',
++ 'Approval covers the exact independent target statements, unchanged ordered real-bilinear assumptions and shared semantics, and genuine current Runtime R8/Native R12 environment and six preparation operations.',
+  'Two sorry bodies remain unaccepted statement carriers. Later candidate and integrated proof closures must reject sorryAx and forbidden native trust mechanisms.',
+  'The independently owned supplied witness source is unchanged; genuine current compilation and fresh replay provide construction support. Current scientific/nonvacuity acceptance remains with the original distinct proof team.',
+  'Adopted-GR pointwise algebra only; no source recovery, global foliation, universal dimension or strengthened hypotheses.',
+  'Original proof, negative, restoration, resource and page records remain history. Affected execution/profile bindings and actual current formal/review/delivery acceptance require the originating owners.',
+- 'Pinned Lean replay is not an independently implemented verifier. Numerical caps, complete operative traversal and all source/write exclusions are unchanged. This manager adoption launches no native operation.'
++ 'Pinned Lean replay is not an independently implemented verifier. Selected native output is human-authorized decimal2,000,000,000 under initial_qualification; no pilot-calibration or original Foundations COMPLETE-export credit. Separate128MiB PDF/default/object and all other caps, complete operative traversal and source/write exclusions remain unchanged. This manager adoption launches no native operation.'
+ ]
+ review={'schema_version':1,'kind':'formal_trust_review','owner':owner,'decision':'approved','environment':assembly['environment'],
+  'toolchain':t['toolchain'],'exporter':t['exporter'],'rechecker':t['rechecker'],'native_inventory':assembly['native_inventory'],'limitations':limits}
+-fc._shape(review,'trust_review');review_ref=fc._write_once(BASE/'projector-trust-review-runtime-r9.json',review);rec.manager_owner(owner,record=review_ref)
+-policy['review']=review_ref;rec.shape(policy,'axiom_policy');policy_ref=fc._write_once(BASE/'projector-axiom-policy-runtime-r9.json',policy)
+-t['trust_policy']=policy_ref;rec.shape(t,'frozen_target');target_ref=fc._write_once(BASE/'projector-frozen-target-runtime-r9.json',t)
++fc._shape(review,'trust_review');review_ref=fc._write_once(BASE/'projector-trust-review-four-module-r10.json',review);rec.manager_owner(owner,record=review_ref)
++policy['review']=review_ref;rec.shape(policy,'axiom_policy');policy_ref=fc._write_once(BASE/'projector-axiom-policy-four-module-r10.json',policy)
++t['trust_policy']=policy_ref;rec.shape(t,'frozen_target');target_ref=fc._write_once(BASE/'projector-frozen-target-four-module-r10.json',t)
+ print(json.dumps({'phase':'typed_review_policy_target_written','task_revision':expected,'target':target_ref}),flush=True)
+ started=time.monotonic()
+ with ExitStack() as stack:
+@@ -70,7 +72,7 @@
+  *[d['elaborated_type'] for d in t['declarations']],assembly['environment'],assembly['native_inventory'],assembly['trusted_template_export'],
+  assembly['question'],assembly['source_model'],assembly['admissibility'],assembly['witness_source'],assembly['witness_compile'],assembly['witness_replay']]
+ approval={'schema_version':2,'target':target_ref,'owner':owner,'decision':'approved','evidence':evidence,'limitations':limits}
+-rec.shape(approval,'target_approval');approval_ref=fc._write_once(BASE/'projector-target-approval-runtime-r9.json',approval);rec.manager_owner(owner,record=approval_ref)
++rec.shape(approval,'target_approval');approval_ref=fc._write_once(BASE/'projector-target-approval-four-module-r10.json',approval);rec.manager_owner(owner,record=approval_ref)
+ closure=fc._trusted_references([target_ref,approval_ref,review_ref,assembly['native_inventory']])
+ taskwork=str((TASKDIR/'artifacts/orchestration/work').relative_to(ROOT))
+ future=[taskwork+'/'+a for a in ['G5-PROJECTOR-A','G5-PROJECTOR-B','G5-PROJECTOR-IMPL']]+[
+@@ -85,13 +87,13 @@
+  'shared_compile':assembly['shared_compile'],'trusted_template_export':assembly['trusted_template_export'],'question':assembly['question'],
+  'source_model':assembly['source_model'],'admissibility':assembly['admissibility'],'witness_source':assembly['witness_source'],
+  'witness_compile':assembly['witness_compile'],'witness_replay':assembly['witness_replay'],'manager_inspection':inspection,
+- 'source_derivation_provenance':ref(w.parent/'witness-derivation-round7.json'),'prior_adoption':ref(BASE/'projector-target-adoption-reader-r8.json'),
++ 'source_derivation_provenance':ref(w.parent/'witness-derivation-round7.json'),'prior_adoption':ref(BASE/'projector-target-adoption-runtime-r9.json'),
+  'selected_types':[d['elaborated_type'] for d in t['declarations']],'trusted_closure_refs':len(closure),'trusted_closure':closure,
+  'future_write_exclusion_design':future,'actual_current_grants':actual,'pending_register_updates':assembly['pending_register_updates'],
+  'native_calls':0,'forbidden_entry_counts':guard_counts,'pure_target_validation_seconds':seconds,
+  'admission_attribution':'Public task_record and explicit current active manager/native/generation/role/context/exact-grant checks precede the immutable Task capture; installed manager_owner validates the exact saved authority and each approval namespace. The worker-only admitted_scope rejection is preserved; no worker scope is fabricated. Capture alone supplies no authority.',
+  'verification':'Genuine current manager review/policy/target/approval and public target reader; complete final approval graph excludes actual and prescribed future writes. Later current participant grants and full scientific acceptance remain separate.',
+  'limitations':limits}
+-p=BASE/'projector-target-adoption-runtime-r9.json'
++p=BASE/'projector-target-adoption-four-module-r10.json'
+ with p.open('x') as f:json.dump(record,f,indent=2);f.write('\n')
+ print(json.dumps({'adoption':ref(p),'target':target_ref,'approval':approval_ref,'trusted_closure_refs':len(closure),'pure_seconds':seconds}),flush=True)

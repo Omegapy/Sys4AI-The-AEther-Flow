@@ -1,0 +1,37 @@
+{
+  "status": "passed_exact_material_handoff_inspection",
+  "task_revision": 1564,
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "baa7c6da28592acd188c405f26904744e822e249cabd8ca9f50f2ae106851f94"
+  },
+  "contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-CORPUS-A-reader-round5-correction1.json",
+    "sha256": "8ad6c0e88a2c4f74ea031baf7a87115cc2db21c9d70bb8d12c6e2a1ad7197ea1"
+  },
+  "prepared": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-A-reader-round5-correction1-handoff-prepared.json",
+    "sha256": "6ea9e065b1101d57a6e0789392216b5ece83d4d601f4c5bd9cb04c625864593d"
+  },
+  "prior_contract": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-CORPUS-A-reader-round5.json",
+    "sha256": "ed9e663f399e8d212859cb6f32cac3c8bde33740a8bd79f66dec7468d9e3543c"
+  },
+  "changed_fields": [
+    "role.catalog",
+    "additional_context",
+    "instructions",
+    "admission",
+    "scope"
+  ],
+  "unchanged": "Original baseline/round/common inputs/all criteria/objective/read-write-protected grants/function/slot/perspective/deliverable preserved. Only own current candidate and own mapped rejected review supplied; no current peer candidate/verdict.",
+  "instructions": "Exact common instructions plus exact correction text and actual selected own references inspected in d08f70/3fe799/d703b1. Three consecutive LF characters at the correction-tail boundary preserve its terminal newline; source/contract need no change.",
+  "actual_read_only_inspector_failure": {
+    "chunk_id": "d08f70",
+    "exit_code": 1,
+    "cause": "split double-newline retained an extra leading LF because the included text already ended LF; this was an inspection assertion mistake, not malformed instructions.",
+    "resolution": "d703b1 verifies actual separator codepoints10,10 and exact full known prefix before reading complete tail; no source, contract or canonical change."
+  },
+  "canonical_mutations": 0,
+  "native_wakes": 0
+}

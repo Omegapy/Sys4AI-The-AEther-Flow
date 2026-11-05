@@ -1,0 +1,15 @@
+--- register_corpus_senior_round4-before-native-final-shape.py
++++ register_corpus_senior_round4.py
+@@ -33,7 +33,11 @@
+ native = [r for r in receipt['result']['agents'] if r['agent_name'] == a['native_id']]
+ assert len(native) == 1 and isinstance(native[0]['agent_status'], dict)
+ assert set(native[0]['agent_status']) == {'completed'}
+-assert source['sha256'] in native[0]['agent_status']['completed']
++assert str(ROOT / source['path']) in native[0]['agent_status']['completed']
++assert terminal['source'] == source
++assert terminal['owner_completion_message']['artifact'] == source
++assert terminal['owner_completion_message']['terminal_chunk'] == terminal['writer_terminal']['chunk_id']
++assert terminal['owner_completion_message']['exit_code'] == terminal['writer_terminal']['exit_code'] == 0
+ sys.path.insert(0, str(ROOT / '.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ st = owner.current_subtask(o, 'CORPUS-INVENTORY', s, ROOT, TASKDIR)

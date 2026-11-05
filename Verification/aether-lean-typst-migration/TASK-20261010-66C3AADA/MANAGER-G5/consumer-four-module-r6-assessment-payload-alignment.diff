@@ -1,0 +1,11 @@
+--- integrate_consumer_four_module_r6_before_assess_payload_alignment.py
++++ integrate_consumer_four_module_r6.py
+@@ -66,6 +66,7 @@
+ for x in items:
+     mid=x['message']['message_id'];reason=reasons[mid.split('.')[-1]]
+     for target in x['message']['targets'] or [None]:rows.append(dict(message_id=mid,target=target,disposition='addressed',owner='MANAGER-G5',decision_kind='verification',decision_id='DELIVERY-CHECK',evidence=[inspection],reason=reason))
+-assessment=collab('G5-POLICY-DELIVERY-CHECK','assess',dict(operation_id='consumer_four_module_r6_assessment',subtask='DELIVERY-CHECK',assessments=rows))
++assessment_payload=keep('consumer-four-module-r6-manager-assessment-payload.json',dict(subtask='DELIVERY-CHECK',assessments=rows))
++assessment=collab('G5-POLICY-DELIVERY-CHECK','assess',extra=('--payload-file',assessment_payload['path']))
+ ar=keep('consumer-four-module-r6-manager-assessment.json',assessment);assert assessment['eligible'] and not assessment['pending']
+ print(json.dumps(dict(task_revision=state()['revision'],assessment=ar,targets=len(rows),plan_tracking='Separate after actual wrapper exit')),flush=True)

@@ -1,0 +1,11 @@
+--- accept_foundations_senior_round3.py.pre-actual-return-shape
++++ accept_foundations_senior_round3.py
+@@ -64,7 +64,7 @@
+     'limits':'Empty board coverage does not erase historical context, certify pristine independence, discharge mathematics or grant new proof credit.'})
+ assert state()['revision'] == expected_revision
+ inspection_refs = [inspection_ref, inspection['terminal_observation'], board_ref,
+-                   *inspection['prior_substantive_inspections'], final['material_dispositions'], final['implementation_contract']]
++                   *inspection['prior_substantive_inspections'], final['material_dispositions'], final['selected_implementer_contract'], final['target_premise_addendum']]
+ inspection_refs=[{k:r[k] for k in ('path','sha256')} for r in inspection_refs]
+ for r in inspection_refs:assert ref(r['path'])==r
+ spec = {'label':'foundations-round3-acceptance-SEN-r3','kind':'acceptance.record',

@@ -1,0 +1,12 @@
+--- inspect_foundations_impl_acceptance_final.pre-inventory-count.py
++++ inspect_foundations_impl_acceptance_final.py
+@@ -70,7 +70,8 @@
+         inv=read(indexref);expected.add(indexref['path'])
+         for shard in inv['shards']:
+             expected.add(shard['path']);dest.extend(read(shard)['files'])
+-        assert len(dest)==inv['files'] and sum(x['bytes'] for x in dest)==inv['bytes']
++        assert inv['kind']==('actual_owned_file_inventory_before_result_and_terminal' if stage==S else 'actual_acceptance_phase_file_inventory')
++        assert len(dest)==inv['count' if stage==S else 'files'] and sum(x['bytes'] for x in dest)==inv['bytes']
+         for r in dest:assert check(r).stat().st_size==r['bytes'];expected.add(r['path'])
+         for n in ['result.json','terminal-handoff.json']:
+             tail=ref(stage/n);check(tail);expected.add(tail['path'])

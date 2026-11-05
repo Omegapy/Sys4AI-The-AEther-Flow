@@ -1,0 +1,89 @@
+{
+  "observed_at": "2026-11-04T23:10:59.471375+00:00",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "cc979890f5c24ec82592e6437d14e2f5d545ccc3ab2229325716f1f0dd6cec65"
+  },
+  "task_revision": 1543,
+  "task_bytes": 6191954,
+  "failure": {
+    "execution": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-corpus-reader-r5-definition-execution.json",
+      "sha256": "dac06ac33996bf8049b1ab29af270a9379ccd31de1661ef485c4c9f3f6091285"
+    },
+    "request": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-reader-round5-definition-spec.json",
+      "sha256": "b005e5a984088f1c20f2a190652e37f5ed12218f3d10707b7555b74dcc8b9f0f"
+    },
+    "kind": "subtask.revise",
+    "revision_before": null,
+    "revision_after": null,
+    "returncode": 2,
+    "condition": [
+      {
+        "code": "guard_timeout",
+        "message": "The shared semantic evaluation budget expired; no action was dispatched. Resolve the expensive input or retry with a smaller selected graph. [condition=guard_timeout; action=urn:sys4ai:ontology:action:task:response_transaction; source=reference-assets/ONTOLOGY-depo/actions/contracts-v1.json@1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275]",
+        "limit_seconds": 5,
+        "elapsed_seconds": 5.1478,
+        "action_id": "urn:sys4ai:ontology:action:task:response_transaction",
+        "contract": {
+          "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
+          "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
+        }
+      }
+    ],
+    "selected_argument_paths": [],
+    "guard_seconds": null,
+    "budget": null,
+    "lock_rechecked": null,
+    "semantic_status": null,
+    "payload_attribution": "Argument value reconstructed from exact retained request plus unchanged wrapper for read-only path comparison. The consumed payload file is not recreated or claimed reread."
+  },
+  "same_kind_success": {
+    "execution": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-pilot-delivery-reader-round6-definition-execution.json",
+      "sha256": "cf9e99b7758a66f6f7049ab9344b323eff2ce339f9ae3e82138e0a8f01cac062"
+    },
+    "request": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/pilot-delivery-reader-round6-definition-request.json",
+      "sha256": "43f14a3df6c1b164db886f3fcb37839b58ab75e5a4f5ab8c259b8f01fddecbb2"
+    },
+    "kind": "subtask.revise",
+    "revision_before": 1533,
+    "revision_after": 1534,
+    "returncode": 0,
+    "condition": [],
+    "selected_argument_paths": [],
+    "guard_seconds": 4.4943,
+    "budget": 5,
+    "lock_rechecked": true,
+    "semantic_status": "conformant",
+    "payload_attribution": "Argument value reconstructed from exact retained request plus unchanged wrapper for read-only path comparison. The consumed payload file is not recreated or claimed reread."
+  },
+  "recent_five_actual_successes": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/pilot-r6-actual-guard-outcomes.json",
+    "sha256": "901fdcace0dc1fc09805ced63452c51b7ba053daed8500b7bc61f6db668240ad"
+  },
+  "existing_profile": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/guard-r1538-read-only-diagnosis.json",
+    "sha256": "b1e002b1d1653a7a7673c5fa3dda6a3e403679fab7c8309b8b8e81fc32fba3ab"
+  },
+  "current_guard_implementation": {
+    "path": ".agents/skills/ontology/scripts/ontology_guards.py",
+    "sha256": "8788af189da2a0bad97f527ebc4b913b0dfcd1f45bf5f6be7df7273126bc7199"
+  },
+  "wrapper": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native_reader_event.py",
+    "sha256": "d21e4144ecb161ecf2db60537df205d9243dbff7de07e0cd0235b4bd775abc2c"
+  },
+  "load_average": [
+    3.34375,
+    4.45751953125,
+    4.85546875
+  ],
+  "new_snapshot_profiles": 0,
+  "guard_decisions": 0,
+  "canonical_mutations": 0,
+  "scope": "Same explicit selected-path set as actual recent successful definition. Existing profiled snapshot is historical component timing only; the5s budget is shared over the whole guard. Current failure does not identify a phase, semantic defect or transient-load cause. No smaller-graph override, protection change or scientific/native replay.",
+  "decision": "One ordinary exact missing subtask.revise retry with unique output label and unchanged current preconditions/limits. Preserve a second refusal and stop unchanged retries."
+}

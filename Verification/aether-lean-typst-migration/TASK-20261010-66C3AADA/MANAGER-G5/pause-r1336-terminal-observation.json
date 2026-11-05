@@ -1,0 +1,194 @@
+{
+  "kind": "graceful_stop_terminal_observation",
+  "at": "2026-10-26T05:10:50.942048+00:00",
+  "task_revision": 1336,
+  "plan_revision": 448,
+  "reason": "Human explicitly requested: Come to a graceful stop. Stop only; no further corpus retries, checkpoints or substantive release.",
+  "owners": [
+    {
+      "assignment": "G5-CORPUS-A",
+      "native_id": "/root/migration_manager_g5/corpus_a",
+      "receipt": {
+        "tool": "collaboration.list_agents",
+        "result": {
+          "agents": [
+            {
+              "agent_name": "/root/migration_manager_g5/corpus_a",
+              "agent_status": "completed"
+            }
+          ]
+        }
+      },
+      "native_observation": "Actual direct prefix list_agents returned this completed row and operational-only final after final writer; normalized status retains the true completed status.",
+      "final_writer": {
+        "pid": 64620,
+        "chunk_id": "fc0abc",
+        "exit_code": 0,
+        "actual_exit_attribution": "Actual owner message and completed native final, separate from prospective in-file writer field."
+      },
+      "changes": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round4/stop-handoff.json",
+          "sha256": "46eaa50490c312a9c1f22cc4b0cf81e492ed787c0a4ae82e80d6c993a8c250e1"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round4/read-acknowledgement.json",
+          "sha256": "01b204b2a40cbea5b712cde29150d5f796e83213c67a9f56bda3592e6b86e132"
+        }
+      ],
+      "remaining_handles": [],
+      "remaining_work_pids": []
+    },
+    {
+      "assignment": "G5-CORPUS-B",
+      "native_id": "/root/migration_manager_g5/corpus_b",
+      "receipt": {
+        "tool": "collaboration.list_agents",
+        "result": {
+          "agents": [
+            {
+              "agent_name": "/root/migration_manager_g5/corpus_b",
+              "agent_status": "completed"
+            }
+          ]
+        }
+      },
+      "native_observation": "Actual direct prefix list_agents returned this completed row and operational-only final after final writer; normalized status retains the true completed status.",
+      "final_writer": {
+        "pid": 64641,
+        "chunk_id": "984ee0",
+        "exit_code": 0,
+        "actual_exit_attribution": "Actual owner message and completed native final, separate from prospective in-file writer field."
+      },
+      "changes": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round4/graceful-stop-handoff.json",
+          "sha256": "f3064b5ac79f900bd9ffb5a11e2e42ef6bbf78da6941335fdd135e4831c7cfd6"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round4/read-acknowledgement.json",
+          "sha256": "255a1330be997f7e0b24a9ceb0cdc9a3e2bb0b711f1aed4bca3ee6b70469313b"
+        }
+      ],
+      "remaining_handles": [],
+      "remaining_work_pids": []
+    }
+  ],
+  "native_terminal_rows": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_a",
+          "agent_status": "completed"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_b",
+          "agent_status": "completed"
+        }
+      ]
+    },
+    "projection": "Only actual name/status fields retained; no invented terminal observation from omission."
+  },
+  "other_owners": "All other canonical non-manager assignments are already reconciled terminal; no unrelated or sealed candidate bodies opened.",
+  "all_children_terminal": true,
+  "manager_helpers": [],
+  "unresolved_handles": [],
+  "process_absence": {
+    "argv": [
+      "ps",
+      "-p",
+      "61387,63931,64620,64641",
+      "-o",
+      "pid=,ppid=,stat=,etime=,command="
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "",
+    "limit": "Known process absence only; exit0 evidence comes from actual owner returns."
+  },
+  "bounded_preservation": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/paused-stop-preimage-task-r1336.json",
+      "sha256": "be58d216b43792f72324c118777d670f9a90011557ffbdbc81aeecf30250f8b8"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/paused-stop-preimage-plan-r448.json",
+      "sha256": "365cb74d98a9035c01b5c2b4cf78bd1d5c25d47a97e479f62c7aac7f282ba4ec"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inputs-G5-CORPUS-round4.json",
+      "sha256": "4ab78bf473899272f03f2163def5b49012fac435d4edca6639af6a43b0350ddd"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-CORPUS-A-round4.json",
+      "sha256": "59820a23e5fb0d411e576b64247c89b47d08c1fb4e2fa8d4453c6e51925715f0"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/contract-G5-CORPUS-B-round4.json",
+      "sha256": "f290736d619c699856a1c4a7fe37ba212ff941e31a440a0fc2a251bc8bb4b7be"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-A-round4-read-inspection.json",
+      "sha256": "61a4448aceeefe58cb362b83e04a380ef4de389b0cabc759f93bc38d80dccec1"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-B-round4-read-inspection.json",
+      "sha256": "808c19e065e9e71750a19e928bd8529184ea839630befe5c0587f029a29796af"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-A-round4-reads-terminal.json",
+      "sha256": "955cc49face5aa2a810c5112daa70e56505e1f254ad464b41d8635c1621838ab"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-B-round4-reads-initial-terminal.json",
+      "sha256": "16b360bd392f8b6a932ba11800b64089afe08dd72800159b53afec799b003f03"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-B-round4-reads-retry1-terminal.json",
+      "sha256": "2b4981dbd87514b3667c7dd471a9389f23a1976a77ad9c2787824d0818922872"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-B-round4-reads-retry1-basis.json",
+      "sha256": "5245b7d1adf40db2df43dc78f0a1b851a48d50c0b5804ae499205923cd157823"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-corpus-B-r4-reads-execution.json",
+      "sha256": "987b2acfbacd0e600f055adea8d7d1f3a4fb0ea2eba80fbc963bbcfc2a3531a6"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-corpus-B-r4-reads-retry1-execution.json",
+      "sha256": "7b3a6ce7996a44f047775c54c887736593f85e8caf85d00845c551f5c3621965"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-round4-common-reader/common-observation.json",
+      "sha256": "9be783cbf724fc2009cd92d0b8fab30f21982e8a564e797636b23af87e88223a"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-round4-common-reader/result.json",
+      "sha256": "592fad78f9063b1f0d8b7bd4bb0ab86fb90a8b9651da4b6c53a6744c7840a25e"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-round4-common-reader/terminal.json",
+      "sha256": "2b510c131598b2426b37239c3f3732eaece14be3aa473ca7b47eb90fac078a6a"
+    }
+  ],
+  "uncommitted_boundary": {
+    "A_reads": "Committed at1336. Do not replay.",
+    "B_reads": "Both actual pre-dispatch guard_timeout failures preserved; first78443/3130cd exit2 at5.0088s and retry58952/d65a51 exit2 at5.1147s, recovery_required false, Task unchanged1336. No further retry during stop.",
+    "current_round4_work": "Required reads/acks only; no public checkpoint admission or substantive release, no current candidates authored.",
+    "pause": "No canonical pause event yet; subsequent actual outputs govern."
+  },
+  "pending_gates": [
+    "Supported canonical stop observation and pause settlement. If guard timeout occurs, preserve partial current state and do not repair or retry during stop.",
+    "On explicit resume: same manager and same original corpus A/B; current exact inputs/roles/settings and lawful current admission/new releases.",
+    "B read event remains uncommitted with unresolved guard boundary; A is already committed. Preserve both failures and no consumed recovery reuse.",
+    "Current corpus proposals/mapped reviews/first-assessment barrier/SEN/separate IMPL and014 verification all pending.",
+    "Original015 Foundation refresh/sixfunctions and representative COMPLETE export at decimal2000000000; all later units and full33/34/ninepaper scope."
+  ],
+  "limitations": "Stopped native owners and final writers are observed. Common public Research validation and completed009/012/013 stay preserved; no replay for pause. This file is a stop-only record, not scientific acceptance or current consumer lease."
+}

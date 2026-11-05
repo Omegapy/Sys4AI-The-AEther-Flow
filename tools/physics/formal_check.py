@@ -6,6 +6,8 @@ Candidate stdout is diagnostic data; structural exports come from the frozen too
 """
 from __future__ import annotations
 import hashlib
+import copy
+from collections.abc import Mapping
 import json
 import re
 import stat
@@ -420,6 +422,24 @@ def _declaration(row):
     return row
 
 
+class _RowMap(Mapping):
+    """Fully validated original row bytes; each access returns an isolated value."""
+    def __init__(self):
+        self._lines={}
+
+    def __getitem__(self,name):
+        return json.loads(self._lines[name])
+
+    def __iter__(self):
+        return iter(self._lines)
+
+    def __len__(self):
+        return len(self._lines)
+
+    def __contains__(self,name):
+        return name in self._lines
+
+
 def _raw_export(run_ref,reads=None,*,qualified=True,exports=None):
     run,observation,_=_execution(run_ref,reads,qualified=qualified)
     require(run['phase']=='export','formal_export_phase')
@@ -436,7 +456,7 @@ def _raw_export(run_ref,reads=None,*,qualified=True,exports=None):
              run['request']['module'],tuple(run['request']['selected']))
         if parse_key in exports:
             header,rows=exports[parse_key]
-            return run,header,rows
+            return run,copy.deepcopy(header),rows
     def parse(line):
         require(len(line)<=RAW_LINE_BYTES,'formal_raw_line_bound')
         def pairs(items):
@@ -453,23 +473,27 @@ def _raw_export(run_ref,reads=None,*,qualified=True,exports=None):
                 and header['module']==run['request']['module'] and header['selected']==run['request']['selected']
                 and header['initializers'] is False and header['extensions'] is False and header['plugins']==[]
                 and type(header['trustLevel']) is int and header['trustLevel']==0,'formal_import_load_mode')
-        rows={}
+        rows=_RowMap();owned=set();dependencies=set();origins=set()
         while line:=stream.readline(RAW_LINE_BYTES+1):
             require(len(rows)<RAW_DECLARATIONS,'formal_declaration_count')
-            row=_declaration(parse(line));require(row['name'] not in rows,'formal_duplicate_declaration');rows[row['name']]=row
+            row=_declaration(parse(line));require(row['name'] not in rows,'formal_duplicate_declaration')
+            rows._lines[row['name']]=line
+            if row['origin']==header['module']:owned.add(row['name'])
+            dependencies.update(row['dependencies']);origins.add(row['origin'])
+            del row
     for field in ('missing','owned_declarations'):
         require(isinstance(header[field],list) and header[field]==sorted(set(header[field])),'formal_name_inventory')
         for key in header[field]:_name_from_key(key)
     require(all((n[1:] in rows or n[1:] in header['missing']) if n.startswith('?') else n in rows for n in header['selected']), 'formal_selected_declaration_missing')
     require(set(header['missing'])<=set(n[1:] for n in header['selected'] if n.startswith('?')) and
             not set(header['missing'])&set(rows),'formal_missing_declaration_report')
-    require(set(header['owned_declarations'])=={n for n,r in rows.items() if r['origin']==header['module']},'formal_module_coverage')
-    require(all(set(r['dependencies'])<=set(rows) for r in rows.values()),'formal_dependency_closure_incomplete')
-    require(all(r['origin'] in header['modules'] for r in rows.values()),'formal_declaration_origin_missing')
+    require(set(header['owned_declarations'])==owned,'formal_module_coverage')
+    require(dependencies<=set(rows),'formal_dependency_closure_incomplete')
+    require(all(origin in header['modules'] for origin in origins),'formal_declaration_origin_missing')
     if exports is not None:
         # Retain at most the candidate/trusted pair; eviction changes no verdict.
         if len(exports)>=2:exports.pop(next(iter(exports)))
-        exports[parse_key]=(header,rows)
+        exports[parse_key]=(copy.deepcopy(header),rows)
     return run,header,rows
 
 
@@ -481,7 +505,8 @@ def _compare_environment(actual_header,actual,frozen_header,frozen,theorem_targe
         require(not row['unsafe'] and not row['partial'],'formal_unsafe_or_partial_dependency')
         if name in frozen:
             fields=set(row)-({'body','dependencies'} if name in theorem_targets else set())
-            require(all(row[k]==frozen[name][k] for k in fields),'formal_dependency_semantics_changed')
+            frozen_row=frozen[name]
+            require(all(row[k]==frozen_row[k] for k in fields),'formal_dependency_semantics_changed')
         else:
             require(name in actual_header['owned_declarations'] and name not in frozen_header['owned_declarations']
                     and name in frozen_header['missing'] and row['kind'] in ('theorem','definition')
@@ -622,7 +647,9 @@ def _validate_record(reference_value,reads=None,*,exports):
     for name,row in actual.items():
         require(not row['unsafe'] and not row['partial'],'formal_unsafe_or_partial_dependency')
         if name in selected:
-            require(row['kind']=='theorem' and all(row[k]==frozen[name][k] for k in row if k not in ('body','dependencies')),'formal_target_declaration_changed')
+            require(row['kind']=='theorem','formal_target_declaration_changed')
+            frozen_row=frozen[name]
+            require(all(row[k]==frozen_row[k] for k in row if k not in ('body','dependencies')),'formal_target_declaration_changed')
             expected=_leaf(selected[name]['elaborated_type'],'elaborated_type',reads)
             require(expected['expression']==row['type'] and expected['universes']==row['universes'],'formal_target_type_changed')
             require(selected[name]['target_specification_source'] in trusted['sources'],'formal_target_specification_source')

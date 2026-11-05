@@ -1,0 +1,32 @@
+--- inspect_pilot_stage012_pages_round5-before-actual-shape.py
++++ inspect_pilot_stage012_pages_round5.py
+@@ -17,7 +17,7 @@
+ assert ref(q/'build-stage012-result.json')==binding['build_result']
+ assert ref(q/'build-stage012-terminal.json')==binding['build_terminal']
+ assert build['result']['status']=='awaiting_all_page_review' and c['state']=='pending_review'
+-assert term['session_id']==98678 and term['pid']==57047 and term['terminal']==term['returns'][-1]
++assert term['session_id']==98678 and build['pid']==57047 and term['terminal']==term['returns'][-1]
+ assert term['terminal']['exit_code']==0 and 'session_id' not in term['terminal'] and term['terminal']==binding['actual_terminal']
+ assert review['candidate']==c_ref and c['accounting']['reused_jobs']==[]
+ refs={}
+@@ -50,7 +50,9 @@
+  return out
+ collect(c);collect(review)
+ for n in ['build-stage012-result.json','build-stage012-terminal.json','page-observations-stage012.json','preparation-and-before-use-provenance.json','prior-runtime-reuse-boundary.json']:add(ref(q/n))
+-add(binding['visual_observation']);add(binding['source_inspection'])
++add(binding['visual_observation']);add(binding['source_inspection']);add(visual['retained_footer_evidence']);add(visual['index_correction'])
++for row in visual['exact_output_identity_comparisons']:
++ add(row['previous']);add(row['current']);assert (ROOT/row['previous']['path']).read_bytes()==(ROOT/row['current']['path']).read_bytes()
+ if pages.get('supporting_manager_observation'):add(pages['supporting_manager_observation'])
+ for row in pages.get('identity_comparisons',[]):
+  add(row['previous']);add(row['current']);assert (ROOT/row['previous']['path']).read_bytes()==(ROOT/row['current']['path']).read_bytes()
+@@ -81,6 +83,9 @@
+   if operation=='query_run':
+    labels=json.loads(run['stdout']);assert len({r['label'] for r in labels})==len(labels) and all(r['matches']==1 for r in labels)
+   add(run['profile']);add(run['qualification'])
++  expected_profile=('019c8aaad7dd0a73d29af198fe985943aa0c007b1ee978f6cda7e41a7738f58c' if operation=='pdf_run' else '8984d585eaf3725d9da7b77a6faabba61f2ba5c363a3a4af81985e130ff96a01')
++  expected_qualification=('da969951ac9f6a83cc8d8287c97e0eebdcccc04af2796c0811add29baafa65b4' if operation=='pdf_run' else 'e22781d3ba3196961930d9ead1bdd7296ea75cadca189bf77e109461dbc95c5a')
++  assert run['profile']['sha256']==expected_profile and run['qualification']['sha256']==expected_qualification
+   native.append({'id':d['id'],'operation':operation,'record':r,'status':run['status'],'exit_code':run['exit_code'],'terminal_reaped':True,'descendants_terminal':True,'descendant_inventory_unknown':False,'remaining_processes':[],'errors':[],'elapsed_seconds':run['elapsed_seconds'],'execution_policy_forms':execution,'profile':run['profile'],'qualification':run['qualification']})
+  assert len(labels)==(15 if d['id']=='observer-rest-projector-pilot' else 4)
+  docs.append({'id':d['id'],'pdf':d['outputs'][0],'pages':d['page_previews'],'detail':d['detail'],'inspection':detail['inspection'],'page_count':d['page_count'],'labels':labels,'whole_document_milliseconds':detail['elapsed_milliseconds'],'blank_author_and_creationDate':True,'channel':declaration['channel']})

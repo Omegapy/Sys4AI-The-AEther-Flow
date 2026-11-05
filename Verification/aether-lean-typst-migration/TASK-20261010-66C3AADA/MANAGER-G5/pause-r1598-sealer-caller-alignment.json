@@ -1,0 +1,27 @@
+{
+  "kind": "pause_serializer_retained_role_read_field_assumption",
+  "source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/seal_pause_r1598.before-retained-role-read-alignment.py",
+    "sha256": "d0b75521d9b9e31b812d7d22a548e01cd215814ce0f04a3d24e62e99f7e4e543"
+  },
+  "actual_tool": {
+    "chunk": "b0e6c6",
+    "exit_code": 1
+  },
+  "failure": "role_reads is intentionally retained by assignment.inputs; None assertion was wrong",
+  "actual_read_events": {
+    "A_latest": 1378,
+    "B_latest": 1379,
+    "R4_definition": 1596,
+    "R4_read_commits": []
+  },
+  "canonical_pause_unchanged": {
+    "Task": 1603,
+    "Plan": 478
+  },
+  "already_saved_exact_snapshots": [
+    "paused-task-r1603.json",
+    "paused-plan-r478.json"
+  ],
+  "correction": "Use actual per-assignment read-event chronology after definition1596 and label retained role proof historical; reuse exact saved snapshots without overwrite."
+}

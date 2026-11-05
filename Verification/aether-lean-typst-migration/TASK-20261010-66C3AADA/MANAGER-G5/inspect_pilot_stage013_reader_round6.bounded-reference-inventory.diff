@@ -1,0 +1,21 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_pilot_stage013_reader_round6.pre-bounded-reference-inventory.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_pilot_stage013_reader_round6.py
+@@ -165,11 +165,17 @@
+     assert processes['producer_processes_absent'] is True
+     assert h['timing']['scientific_promotion_wrapper_seconds'] == promotion['wrapper_seconds']
+     assert h['timing']['final_freshness_wrapper_seconds'] == freshness['wrapper_seconds']
++    assert ref(TASKDIR/'task.json') == task_before
++    inventory_path = BASE / 'pilot-stage013-manager-reference-inventory-reader-round6.json'
++    with inventory_path.open('x') as stream:
++        json.dump({'references': list(refs.values()), 'count': len(refs), 'bytes': total}, stream, indent=2)
++        stream.write('\n')
++    inventory_ref = reference(inventory_path)
+     inspection = {
+         'status': 'six_criterion_pilot_inspection_passed_pending_canonical_verification',
+         'handoff': handoff_ref, 'actual_terminal_observation': terminal_ref,
+         'task_revision_at_inspection': 1538, 'criteria': h['criteria'],
+-        'reference_check': {'unique_refs': len(refs), 'bytes': total, 'mismatches': [], 'refs': list(refs.values())},
++        'reference_check': {'unique_refs': len(refs), 'bytes': total, 'mismatches': [], 'inventory': inventory_ref, 'scope': 'Every exact inspected reference retained in the hash-bound immutable inventory; this compact direct-check record preserves the unchanged 250000-byte evidence bound.'},
+         'historical_reference_bindings': list(historical.values()),
+         'scope': 'Exact packet, accepted edition, linkage, source/label/process evidence and preserved predecessors. No repeated full scientific validator, native build, proof or qualification execution.',
+         'current_pointer': reference(stage / 'delivery/current.json'),

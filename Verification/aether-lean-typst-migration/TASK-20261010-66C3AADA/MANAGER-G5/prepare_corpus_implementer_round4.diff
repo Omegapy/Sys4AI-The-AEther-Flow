@@ -1,0 +1,152 @@
+--- prepare_corpus_implementer_round3.py
++++ prepare_corpus_implementer_round4.py
+@@ -16,14 +16,14 @@
+ 
+ st = owner.current_subtask(o, sid, s, ROOT, TASKDIR)
+ bl = st["baseline"]
+-assert st["round"] == 3 and bl["category"] == "extra-complex"
++assert st["round"] == 4 and bl["category"] == "extra-complex"
+ assert len(bl["criteria"]) == 3
+ assert {x["slot"] for x in bl["slots"]} == {"A", "B", "RA", "RB", "SEN", "IMPL"}
+-acceptance_id = "G5-ACCEPTANCE-CORPUS-R3"
++acceptance_id = "G5-ACCEPTANCE-CORPUS-R4"
+ syn = owner.acceptance_current(o, acceptance_id, s, ROOT, TASKDIR)
+-assert syn["synthesis_id"] == "G5-SYNTHESIS-CORPUS-R3"
++assert syn["synthesis_id"] == "G5-SYNTHESIS-CORPUS-R4"
+ assert syn["assignment_id"] == "G5-CORPUS-SEN"
+-assert syn["baseline"] == st["digest"] and syn["round"] == 3
++assert syn["baseline"] == st["digest"] and syn["round"] == 4
+ candidate_ids = owner.candidate_set(o, sid, s, ROOT, TASKDIR)
+ review_ids = owner.review_set(o, sid, candidate_ids, ROOT, TASKDIR)
+ assert len(candidate_ids) == len(review_ids) == 2
+@@ -42,7 +42,7 @@
+ 
+ 
+ # These inputs must be produced from fresh actual observations after acceptance.
+-roster_ref = ref(BASE / "corpus-IMPL-round3-native-roster.json")
++roster_ref = ref(BASE / "corpus-IMPL-round4-native-roster.json")
+ roster = json.loads((ROOT / roster_ref["path"]).read_bytes())
+ assert roster["receipt"]["tool"] == "collaboration.list_agents"
+ entries = roster["receipt"]["result"]["agents"]
+@@ -63,13 +63,17 @@
+     assert completed(next(x["agent_status"] for x in receipt["result"]["agents"]
+                           if x["agent_name"] == assignment["native_id"]))
+     retained.append(rr)
++assert len({x["agent_name"] for x in entries}) == len(entries)
++for actor in ("/root", "/root/migration_manager_g5"):
++    matches = [x for x in entries if x["agent_name"] == actor]
++    assert len(matches) == 1 and not completed(matches[0]["agent_status"]), actor
+ active = sum(not completed(x["agent_status"]) for x in entries)
+ assert roster["total_slots"] == 4 and roster["available_slots"] == 4 - active > 0
+ config = pathlib.Path("/Users/alex.omegapy/.codex/config.toml")
+ raw = config.read_bytes()
+ cf = tomllib.loads(raw.decode())
+ agents = cf.get("agents", {})
+-settings_ref = ref(BASE / ('corpus-' + slot + '-round3-current-native-settings.json'))
++settings_ref = ref(BASE / ('corpus-' + slot + '-round4-current-native-settings.json'))
+ native_settings = json.loads((ROOT / settings_ref['path']).read_bytes())
+ assert native_settings['task_revision'] == s['revision'] and native_settings['same_native'] == a['native_id']
+ assert native_settings['overrides'] is False and native_settings['canonical_settings'] == o['settings']
+@@ -102,28 +106,28 @@
+ for pk, hk, ek in (("agents_path", "agents_sha256", "agents_file"),
+                    ("role_path", "role_sha256", "role_file")):
+     assert role[pk] == entry[ek] and ref(role[pk])["sha256"] == role[hk] == entry[hk]
+-pair_ref = ref(BASE / "corpus-IMPL-round3-role-read-observation.json")
++pair_ref = ref(BASE / "corpus-IMPL-round4-role-read-observation.json")
+ pair = json.loads((ROOT / pair_ref["path"]).read_bytes())
+ assert pair["assignment"] == aid and pair["full_pair_read"] is True
+ assert pair["agents"] == ref(role["agents_path"]) and pair["role"] == ref(role["role_path"])
+ assert pair["actual_tool_chunks"]
+-instructions_path = BASE / "corpus-implementer-instructions-round3-preparation.md"
++instructions_path = BASE / "corpus-implementer-instructions-round4-preparation.md"
+ instructions_ref = ref(instructions_path)
+-assert instructions_ref["sha256"] == "697aa6ce2894061d54e572e01951bb686dfaa7097442982466e950e4c07449a9"
++assert instructions_ref["sha256"] == "1615cadfecdc9b638e4704e6ae366e89a09792e99cdfd60ebb8cac9f71c0fd1e"
+ source = artifact_ref(syn["artifact_id"])
+ selected = json.loads((ROOT / source["path"]).read_bytes())
+ target_refs = [selected["selected_inventory"], selected["implementation_contract"],
+                selected["data_validation"]]
+-inspection_ref = ref(BASE / "corpus-manager-SEN-round3-inspection.json")
+-context_ref = ref(BASE / "corpus-current-senior-context-round3.json")
+-prior = artifact_ref("G5-CORPUS-IMPL-R2-RESULT")
++inspection_ref = ref(BASE / "corpus-manager-SEN-round4-inspection.json")
++context_ref = ref(BASE / "corpus-current-senior-context-round4.json")
++prior = artifact_ref("G5-CORPUS-IMPL-R3-RESULT")
+ map_ref = ref("Research/lean-migration-map.json")
+-assert map_ref["sha256"] == "df3f2ff6ecc4f2c7a619739756cb960cfe2e9b04ec1206ec4c084a387ed0fe9a"
++assert map_ref["sha256"] == "3215d67cf45841d808e9a53767ff2ea8d49c19c053463dee529ed0c2933f67cd"
+ for rr in [baseline_ref(sid), *bl["inputs"], source, *target_refs,
+            instructions_ref, inspection_ref, context_ref, prior]:
+     assert ref(rr["path"]) == rr
+ 
+-settings = keep("corpus-IMPL-round3-native-settings.json", {
++manager_settings = keep("corpus-IMPL-round4-manager-native-settings.json", {
+     "observed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+     "same_native_id": a["native_id"], "current_native_roster": roster_ref,
+     "retained_actual_terminals": retained, "role_read_observation": pair_ref,
+@@ -137,13 +141,28 @@
+     "inheritance": "Same original separate implementer, exact inherited model and effort, no new actor or override. Current accepted design is intentionally supplied. Actual retained completed receipts remain distinct from fresh roster omission.",
+     "capacity": {"total": 4, "observed_active": active, "available": roster["available_slots"]}
+ })
+-accepted = keep("corpus-accepted-target-IMPL-round3.json", {
++settings = keep('corpus-IMPL-round4-native-settings.json', {
++    'same_native_id': a['native_id'], 'actual_native_model': native_settings['current_model'],
++    'actual_native_effort': native_settings['current_effort'], 'overrides': False,
++    'canonical_settings': o['settings'], 'same_owner_prior_status': 'completed',
++    'parent_chain': [
++        {'thread_id': root_row['id'], 'role': 'root', 'model': root_row['model'], 'effort': root_row['reasoning_effort']},
++        {'thread_id': manager_row['id'], 'parent_thread_id': root_row['id'], 'agent_path': o['writer'], 'model': manager_row['model'], 'effort': manager_row['reasoning_effort']},
++        {'thread_id': worker_row['id'], 'parent_thread_id': manager_row['id'], 'agent_path': a['native_id'], 'model': worker_row['model'], 'effort': worker_row['reasoning_effort']}
++    ],
++    'manager_provenance_sha256': manager_settings['sha256'],
++    'config': {'sha256': hashlib.sha256(raw).hexdigest(), 'configured_model': cf.get('model'), 'configured_effort': cf.get('model_reasoning_effort'), 'subagent_overrides': False, 'project_config_exists': False},
++    'capacity': {'total': 4, 'observed_active': active, 'available': roster['available_slots']},
++    'scope': 'Metadata projection only, not a native receipt. Full manager roster and retained receipts are not worker required reads; exact accepted design is intentionally supplied separately.',
++    'settings_basis': 'Actual existing native parent/model/effort equality, separate from global defaults and historical claims.'
++})
++accepted = keep("corpus-accepted-target-IMPL-round4.json", {
+     "kind": "exact_current_canonical_acceptance_capture",
+     "task_revision": s["revision"], "task_sha256": ref(TASKDIR / "task.json")["sha256"],
+     "acceptance": o["acceptances"][acceptance_id], "synthesis": syn, "artifact": source,
+     "scope": "Actual current accepted target captured after genuine owner eligibility. Later input admission rechecks the live acceptance."
+ })
+-role["catalog"] = keep("catalog-G5-CORPUS-IMPL-round3-current.json", catalog)
++role["catalog"] = keep("catalog-G5-CORPUS-IMPL-round4-current.json", catalog)
+ extra = [source, accepted, instructions_ref, inspection_ref, context_ref,
+          prior, *target_refs, settings]
+ contract = json.loads((BASE / "contract-G5-CORPUS-IMPL-r1v2.json").read_bytes())
+@@ -155,27 +174,27 @@
+ reads = [p for p in raw_reads if not any(p != q and p.startswith(q.rstrip("/") + "/") for q in raw_reads)]
+ contract.update(
+     role=role, baseline=baseline_ref(sid), inputs=bl["inputs"], additional_context=extra,
+-    round=3, acceptance_id=acceptance_id, synthesis_id=syn["synthesis_id"],
++    round=4, acceptance_id=acceptance_id, synthesis_id=syn["synthesis_id"],
+     accepted_synthesis=source, objective=bl["objective"], reads=reads, writes=writes,
+     protected=bl["protected"], criteria=bl["criteria"],
+     instructions=instructions_path.read_text() + "\n\nActual current target: "
+         + acceptance_id + " / " + syn["synthesis_id"] + ", accepted synthesis "
+         + source["path"] + " SHA256 " + source["sha256"]
+-        + ". Use the exact selected implementation contract and data leaves. The same original implementer returns evidence in a new round3 descendant, preserving prior own files. No substantive work before the manager commits current reads, checks fresh participant checkpoints and issues a NEW release.",
++        + ". Use the exact selected implementation contract and data leaves. The same original implementer returns evidence in a new round4 descendant, preserving prior own files. No substantive work before the manager commits current reads, checks fresh participant checkpoints and issues a NEW release.",
+     admission="Required reads only after exact non-waking material delivery and committed assignment.inputs. Distinguish fresh complete reading, retained exact reading and before-use duties. Remain in the same native turn for current read commit, fresh checkpoints and NEW release.",
+     scope="Only the exact canonical map and original own evidence roots. No Task/Plan, role, knowledge, source, shared publication, proof, profile, framework, Git or external writes. No nested delegation or settings override."
+ )
+-cp = keep("contract-G5-CORPUS-IMPL-round3.json", contract)
++cp = keep("contract-G5-CORPUS-IMPL-round4.json", contract)
+ fit = copy.deepcopy(a["fit"])
+ fit.update(reads=reads, writes=writes, objective=bl["objective"],
+-           rationale="Same original dedicated implementer, current valid fully read delivery-engineer pair and genuine exact accepted round3 synthesis. Finite structured-data integration and preservation; any design conflict returns to the manager.")
+-prepared = keep("corpus-IMPL-round3-handoff-prepared.json", {
++           rationale="Same original dedicated implementer, current valid fully read delivery-engineer pair and genuine exact accepted round4 synthesis. Finite structured-data integration and preservation; any design conflict returns to the manager.")
++prepared = keep("corpus-IMPL-round4-handoff-prepared.json", {
+     "assignment_id": aid, "role": role, "fit": fit,
+     "runtime": {"tools": ["spawn_agent", "list_agents", "send_message", "followup_task", "interrupt_agent"],
+                 "depth": 3, "available_slots": roster["available_slots"],
+-                "evidence": [settings, roster_ref, pair_ref, settings_ref, *retained]},
++                "evidence": [manager_settings, settings, roster_ref, pair_ref, settings_ref, *retained]},
+     "context": [baseline_ref(sid), *bl["inputs"], *extra, cp],
+-    "reason": "Continue the same original separate implementer against genuine current accepted corpus round3 synthesis. Exact material message, assignment.inputs, same-native followup, current reads and checkpoints must precede any map write."
++    "reason": "Continue the same original separate implementer against genuine current accepted corpus round4 synthesis. Exact material message, assignment.inputs, same-native followup, current reads and checkpoints must precede any map write."
+ })
+ assert state()["revision"] == s["revision"]
+ print(json.dumps({"contract": cp, "prepared": prepared, "acceptance_id": acceptance_id,

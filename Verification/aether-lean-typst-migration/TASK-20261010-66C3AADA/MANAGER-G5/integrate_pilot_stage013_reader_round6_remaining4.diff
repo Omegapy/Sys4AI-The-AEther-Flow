@@ -1,0 +1,65 @@
+--- integrate_pilot_stage013_reader_round6.py
++++ integrate_pilot_stage013_reader_round6_remaining4.py
+@@ -10,7 +10,8 @@
+ s = state()
+ assert s['revision'] == args.task_revision and s['status'] == 'open'
+ a = s['orchestration']['assignments']['G5-PILOT-DELIVERY']
+-assert a['state'] == 'active' and a['round'] == 6
++assert a['state'] == 'completed' and a['round'] == 6
++assert s['revision'] == 1539
+ ir = ref(BASE / 'pilot-stage013-manager-inspection-reader-round6.json')
+ assert ir['sha256'] == args.inspection_sha256
+ inspection = json.loads((ROOT / ir['path']).read_bytes())
+@@ -78,29 +79,27 @@
+     return value, keep(label + '.json', value)
+ 
+ 
+-# Inspect the current digest directly; an empty unread view is valid, not a missing-history gate.
+-digest, digest_ref = board('digest', 'pilot-r6-final-manager-current-digest', unread=False)
++# Reuse the exact completed board work from the first zero-event attempt.
++# The successful stop changed only the Task lifecycle, not this board evidence.
++digest_ref = ref(BASE / 'pilot-r6-final-manager-current-digest.json')
++digest = json.loads((ROOT/digest_ref['path']).read_bytes())
+ assert digest['remaining'] == 0 and len(digest['items']) == 1
+ item = digest['items'][0]
+ assert item['message']['message_id'] == 'G5-PILOT-DELIVERY.apa_particle_pilot01'
+ assert ref(item['source']['path']) == item['source']
+ assert item['source']['sha256'] == 'da00dd9c8dc3633657dc3e21fd17b9eb6957bfc6b2011e5aac971cc0760cc374'
+-rows = copy.deepcopy(json.loads((BASE / 'pilot-stage012-manager-assess-reader-round6.json').read_bytes())['assessments'])
+-for row in rows:
+-    row['evidence'] += [ir, hr]
+-    row['reason'] = (
+-        'The exact current PUBLICATION-INPUTS R7 correction remains unchanged. The actual scientific pilot pages retain '
+-        'the corrected van Elst citation/reference and preserved credit. Genuine scientific promotion and separate final '
+-        'freshness now passed; the incomplete note remains a research draft. The original failed attempt and uncertain '
+-        'notification transport remain historical, without a fabricated worker receipt or new source correction.')
+-assessment, ar = board('assess', 'pilot-r6-final-manager-assessment', {
+-    'subtask': 'PILOT-DELIVERY', 'assessments': rows})
++ar = ref(BASE / 'pilot-r6-final-manager-assessment.json')
++assessment = json.loads((ROOT/ar['path']).read_bytes())
+ assert assessment['eligible'] and not assessment['pending']
+-snapshot, snapshot_receipt = board('snapshot', 'pilot-r6-final-manager-snapshot', {
+-    'operation_id': 'pilot_stage013_final_r6', 'selected_ids': [item['message']['message_id']]})
++snapshot_receipt = ref(BASE / 'pilot-r6-final-manager-snapshot.json')
++snapshot = json.loads((ROOT/snapshot_receipt['path']).read_bytes())
+ assert set(snapshot) == {'path', 'sha256'} and ref(snapshot['path']) == snapshot
+ snapshot_ref = snapshot
+ assert snapshot_ref == ref(BASE / 'boards/PILOT-DELIVERY/collaboration/snapshots/pilot_stage013_final_r6.json')
++prior_stop = json.loads((BASE/'native-reader-stage-pilot-r6-final-stop-retry1-execution.json').read_bytes())
++stop_result = json.loads(prior_stop['stdout'])
++assert prior_stop['returncode'] == 0 and stop_result['revision_before'] == 1538 and stop_result['revision_after'] == 1539
++assert stop_result['ontology_guard']['semantic_status'] == 'conformant'
+ 
+ 
+ def commit(kind, data, label, summary):
+@@ -130,9 +129,7 @@
+ for row in checks:
+     assert (ROOT / row['path']).stat().st_size <= 250_000, row
+ 
+-commit('assignment.observe', {'assignment_id': 'G5-PILOT-DELIVERY',
+-       'receipt': terminal['receipt'], 'changes': h['changes']},
+-       'pilot-r6-final-stop', 'Recorded the actual completed pilot native, exact changes and successful terminal helper receipts.')
++# Actual stop already committed at1539; do not replay it.
+ assert ref(hr['path']) == hr
+ commit('artifact.register', {'artifact_id': 'G5-PILOT-DELIVERY-R6-RESULT',
+        'assignment_id': 'G5-PILOT-DELIVERY', 'source_path': hr['path']},

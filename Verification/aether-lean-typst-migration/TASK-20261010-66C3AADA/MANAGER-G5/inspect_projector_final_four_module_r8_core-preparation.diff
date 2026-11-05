@@ -1,0 +1,65 @@
+--- inspect_projector_final_runtime_r7_core.py
++++ inspect_projector_final_four_module_r8_core.py
+@@ -6,11 +6,11 @@
+ """
+ from team import *
+ 
+-assert len(sys.argv) == 2 and len(sys.argv[1]) == 64
++assert len(sys.argv) == 3 and all(len(x) == 64 for x in sys.argv[1:])
+ s = state()
+-assert s['revision'] == 1153 and s['orchestration']['writer'] == '/root/migration_manager_g5'
++assert s['revision'] == 1318 and s['orchestration']['writer'] == '/root/migration_manager_g5'
+ w = ROOT / 'Verification/aether-lean-typst-migration' / TASK / 'work/G5-PROJECTOR-IMPL'
+-dpath = w / 'round7-final'
++dpath = w / 'round8-final'
+ rr = ref(dpath / 'result.json')
+ assert rr['sha256'] == sys.argv[1]
+ seen = {}
+@@ -39,15 +39,18 @@
+ 
+ 
+ d = load(rr)
+-assert d['round'] == 7 and d['task_revision'] == 1153
+-assert d['acceptance'] == 'G5-ACCEPTANCE-PROJECTOR-R7'
++assert d['round'] == 8 and d['task_revision'] == 1318
++assert d['acceptance'] == 'G5-ACCEPTANCE-PROJECTOR-R8'
+ assert d['binding']['actor'] == '/root/migration_manager_g5/projector_impl'
+ assert [x['criterion'] for x in d['criteria']] == s['orchestration']['subtasks']['PROJECTOR']['baseline']['criteria']
+ assert all(x['status'] == 'supported' for x in d['criteria'])
+ assert (d['native_positive_runs_repeated'], d['new_native_operations'], d['current_campaign_native_operations']) == (0, 8, 12)
+ assert not d['forbidden_pure_entry_attempts'] and d['all_native_processes_terminal']
+ assert d['remaining_native_processes'] == [] and d['writes_stop_after_packet']
+-assert ref(dpath / 'finish-current.py')['sha256'] == '617755a08cda10380e0e7b653eb5ce32292ffac6982a0c52a0eddcba611c4366'
++assert ref(dpath / 'finish-current.py')['sha256'] == sys.argv[2]
++assert d['positive_stage']['sha256'] == '262eb63baade0046ab5a5a0751e114c45379dda3d46ab934899cf1f60b5e613c'
++assert d['independent_scientific_review']['sha256'] == '718ca10abcc46cc5dfc7d16381bef530c9873f92022bbf9c1d23543b9e9ebe22'
++assert d['independent_nonvacuity_review']['sha256'] == '17471571587a404ae7e386dd986cc5bea6263c19ceaa54f5afc3a4c8c755d9c4'
+ positive = load(d['positive_stage'])
+ publication = load(d['positive_publication'])
+ formal = load(d['positive_formal'])
+@@ -136,6 +139,10 @@
+ assert len(preserved['prior_own_files']) == restoration['prior_own_file_count']
+ 
+ resources = load(d['resources'])
++assert resources['profile']['sha256'] == '8984d585eaf3725d9da7b77a6faabba61f2ba5c363a3a4af81985e130ff96a01'
++profile = load(resources['profile'])
++assert profile['limits']['output_bytes'] == 2000000000
++assert profile['purpose'] == 'initial_qualification'
+ lineage = load(d['lineage'])
+ assert resources['status'] == 'actual_twelve_current_operations_fit_unchanged_limits'
+ assert resources['operation_count'] == len(lineage['actual_operations']) == 12
+@@ -193,12 +200,12 @@
+        'positive_formal': d['positive_formal'], 'final_positive': d['final_positive_reopen'],
+        'negative_results': d['negatives'], 'restoration': d['restoration_and_preservation'],
+        'resources': d['resources'], 'lineage': d['lineage'],
+-       'scope': 'Saved exact current R7 evidence checked; real native and formal calls remain attributable to the original implementer. Manager launches no native or semantic validator. Positive review scope remains distinct from both rejected variants. Actual final driver terminal, aggregate, final writer and native completion are separately required.',
++       'scope': 'Saved exact current R8 evidence checked; real native and formal calls remain attributable to the original implementer. Manager launches no native or semantic validator. Positive review scope remains distinct from both rejected variants. Actual final driver terminal, aggregate, final writer and native completion are separately required.',
+        'resource_limits': 'Twelve actual current operations: retained four positive plus eight new negative operations. Unchanged finite limits and measured workload headroom only; no future growth or aggregate kernel-quota claim.',
+        'reference_check': {'distinct_refs': len(seen), 'bytes': sum((ROOT / r['path']).stat().st_size for r in seen.values()), 'mismatches': []},
+        'checked_refs': list(seen.values()), 'manager_native_or_semantic_reruns': 0,
+        'remaining': 'Actual final aggregate/writer/native reconciliation and canonical original009 verification; all later original full scope remains.'}
+-p = BASE / 'projector-final-runtime-r7-core-inspection.json'
++p = BASE / 'projector-final-four-module-r8-core-inspection.json'
+ with p.open('x') as stream:
+     json.dump(out, stream, indent=2)
+     stream.write('\n')

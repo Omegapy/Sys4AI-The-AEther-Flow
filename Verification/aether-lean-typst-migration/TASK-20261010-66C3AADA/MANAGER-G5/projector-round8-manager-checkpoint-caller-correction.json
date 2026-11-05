@@ -1,0 +1,25 @@
+{
+  "kind": "bounded_caller_correction",
+  "observed_terminal": {
+    "chunk_id": "bce9c2",
+    "exit_code": 1,
+    "digest_metadata": {
+      "offset": 0,
+      "returned": 1,
+      "remaining": 0,
+      "total": 1
+    },
+    "failure": "AssertionError on pending child nonzero return at line13"
+  },
+  "original_source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector_round8_manager_checkpoint-before-pending-payload.py",
+    "sha256": "d7b338ce67aac5ef9543a86ed8d67fe6c071c67b0a3ef038f079fc196a074412"
+  },
+  "corrected_source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector_round8_manager_checkpoint.py",
+    "sha256": "df78d54521b0e2dbe88460c9a6d63b3c3732fb2355ecd6a91bf3ff2d83481c12"
+  },
+  "cause_source": "Installed collaborate.py line61 requires supplied recipient for pending. Original caller omitted payload; no canonical mutation occurred.",
+  "evidence_limit": "Original child stdout/stderr were captured only in a process-local list and lost at wrapper failure. Their exact bytes and returncode are not reconstructed or claimed. The actual outer failure and digest counts are preserved; fresh small read-only digest is required to obtain saved content.",
+  "correction": "Pass exact recipient payload and durably save each actual child before assertions. No solver admission, native validation, or Task event replay."
+}

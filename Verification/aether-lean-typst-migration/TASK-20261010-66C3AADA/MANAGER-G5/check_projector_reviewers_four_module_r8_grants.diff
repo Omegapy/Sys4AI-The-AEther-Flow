@@ -1,0 +1,30 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/check_projector_solvers_four_module_r8_grants.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/check_projector_reviewers_four_module_r8_grants.py
+@@ -1,4 +1,4 @@
+-"""Current committed solver grants against the complete adopted target graph."""
++"""Current committed reviewer grants against the complete adopted target graph."""
+ from team import *
+ from contextlib import ExitStack
+ from unittest.mock import patch
+@@ -17,9 +17,9 @@
+ ad=json.loads((ROOT/adoption_ref['path']).read_bytes())
+ assert owner.verified_current(o,'PROJECTOR-TARGETS',s,ROOT,TASKDIR)['result_id']=='G5-RESULT-PROJECTOR-TARGETS-R10'
+ assignments={}
+-for aid in ['G5-PROJECTOR-A','G5-PROJECTOR-B']:
++for aid in ['G5-PROJECTOR-RA','G5-PROJECTOR-RB']:
+  a=owner.producer(o,aid)
+- assert a['round']==8 and a['baseline']==st['digest'] and a['function']=='solver'
++ assert a['round']==8 and a['baseline']==st['digest'] and a['function']=='reviewer'
+  owner.role(a['role'],ROOT);owner.role_reads(a,a['role_reads'],current_input=True)
+  owner.require_input_packet(o,a,s,ROOT,TASKDIR)
+  assert a['fit']['writes']==[str((TASKDIR/'artifacts/orchestration/work'/aid).relative_to(ROOT))]
+@@ -34,7 +34,7 @@
+ assert (TASKDIR/'task.json').read_bytes()==raw
+ report=dict(status='passed',task_revision=expected,task_sha256=hashlib.sha256(raw).hexdigest(),assignments=assignments,
+  adoption=adoption_ref,trusted_closure=closure,trusted_closure_refs=len(closure),overlaps=[],forbidden_entry_counts=counts,
+- scope='Actual committed current round8 A/B grants and exact current read bindings checked against the complete adopted graph. No current owner lease or native validation is fabricated; each owner must separately complete genuine public admission and checkpoints before its new release.')
+-p=BASE/'projector-solvers-four-module-round8-committed-grant-exclusion.json'
++ scope='Actual committed current round8 mapped RA/RB grants and exact current read bindings checked against the complete adopted graph. No current owner lease or native validation is fabricated; each owner must separately complete genuine public admission and checkpoints before its new release.')
++p=BASE/'projector-reviewers-four-module-round8-committed-grant-exclusion.json'
+ with p.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+ print(json.dumps(ref(p)),flush=True)

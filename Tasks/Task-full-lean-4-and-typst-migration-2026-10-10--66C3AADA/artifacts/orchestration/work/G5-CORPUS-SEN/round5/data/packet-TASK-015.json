@@ -1,0 +1,1359 @@
+{
+  "unit": "TASK-015",
+  "title": "Migrate Foundations",
+  "document_id": "aether-flow-foundations",
+  "source": {
+    "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+    "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+  },
+  "native_entrypoint": "aether-flow-ontology/publication/aether_flow_foundations.typ",
+  "canonical_pdf": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf",
+  "historical_original_pdf": {
+    "path": "Verification/aether-initialization/research-records/original-pdfs/aether-flow-foundations.pdf",
+    "sha256": "836d3a9185351635cd21b103a725a17851c5c294a7eca593aebe61021f662657"
+  },
+  "accepted_predecessor": {
+    "manifest": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/manifest-v1.json",
+      "sha256": "645f42b74abf7621c8d6f55c993a874b824c3ffcf250f72ebcec9c4ffcde0bd8"
+    },
+    "record": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/accepted-record.json",
+      "sha256": "3bc93aacf08e21f8532a75ac44afe82ac18a7c42b1d30af68919db980e76bf90"
+    },
+    "document_id": "aether-flow-foundations",
+    "pdf": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/documents/aether-flow-foundations/document.pdf",
+      "sha256": "4bb612aa43e1208e0e5c6fbfeaa27757bc0fa1faa28b9ae233cbf3b2dee984f3"
+    }
+  },
+  "action": "Migrate the Foundations paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Retain the source arena and unresolved source-flow type separately from the adopted GR objects; reuse only the actually proved projector scope.",
+  "plan_dependencies": [
+    "TASK-014"
+  ],
+  "claims": [
+    "A03",
+    "A04",
+    "C01",
+    "C19",
+    "C20",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "G01",
+    "G03",
+    "G04",
+    "G05",
+    "G05T",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G18",
+    "G24",
+    "G26",
+    "G35",
+    "G36",
+    "G38",
+    "G46",
+    "O01",
+    "R03",
+    "R09",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+  ],
+  "home_owner_claims": [
+    "A03",
+    "A04",
+    "C01",
+    "C19",
+    "C20",
+    "D01",
+    "D16",
+    "D17",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "G03",
+    "G04",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G18",
+    "R03",
+    "R09",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+  ],
+  "dependency_reuse": [
+    {
+      "claim_id": "D02",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "requires_specification"
+    },
+    {
+      "claim_id": "D03",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Action.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D04",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Units.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D05",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D06",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D07",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/EinsteinEquation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D08",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/BoundaryVariation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "requires_specification"
+    },
+    {
+      "claim_id": "D18",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Geodesics.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D19",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G01",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Congruence.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G05",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorModel.lean",
+      "responsible_unit": "retained-pilot-read-only",
+      "disposition": "formal_statement_only"
+    },
+    {
+      "claim_id": "G05T",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorTensor.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G06",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+      "responsible_unit": "retained-pilot-read-only",
+      "disposition": "formalized_checked"
+    },
+    {
+      "claim_id": "G07",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+      "responsible_unit": "retained-pilot-read-only",
+      "disposition": "formalized_checked"
+    },
+    {
+      "claim_id": "G24",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Frobenius.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G26",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G35",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G36",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G38",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RotatingMinkowski.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G46",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "O01",
+      "home": "aether-flow-ontology/publication/shared/family-map.typ",
+      "responsible_unit": "TASK-021",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "S02",
+      "home": "aether-flow-ontology/publication/shared/literature-comparison.typ",
+      "responsible_unit": "TASK-022",
+      "disposition": "interpretive_or_methodological"
+    }
+  ],
+  "proposed_exclusive_writes": [
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Causality.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Observer.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RelativeVelocity.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpaceDecomposition.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpaceDimension.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpaceSignature.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Spacetime.lean",
+    "aether-flow-ontology/lean/AEtherFlow/Recovery/LogicalScope.lean",
+    "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+    "aether-flow-ontology/lean/AEtherFlow/Source/Arena.lean",
+    "aether-flow-ontology/publication/aether_flow_foundations.typ",
+    "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+    "aether-flow-ontology/publication/shared/research-protocol.typ",
+    "aether-flow-ontology/publication/shared/source-boundary.typ"
+  ],
+  "evidence_writes": "Only the actual future admitted assignment evidence root; none is selected here.",
+  "map_write": "Only the manager-selected single migration-map implementer may update Research/lean-migration-map.json at a reviewed boundary. Paper teams propose exact changes in their own evidence.",
+  "read_only": [
+    "all original TeX and historical PDFs",
+    "accepted RestSpace.lean and RestProjectorModel.lean",
+    "shared native bibliography/template/notation/fonts",
+    "all other paper entrypoints and current research roots"
+  ],
+  "completion_rule": "Attempt the well-specified mathematics in dependency order. Each unclosed item retains its exact obligation and readable source argument. A paper can report partial formal coverage only under its original criteria; no full mathematical completion or accepted-result assertion until actual current support exists.",
+  "cross_unit_order": "Plan order is unchanged. If a repeated early-paper claim needs a later owner result, retain its individual obligation and revisit only its affected correspondence when that result exists. No circular self-support or silent plan dependency rewrite.",
+  "source_occurrence_claims": [
+    "A04",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D29",
+    "D30",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "G01",
+    "G03",
+    "G05",
+    "G05T",
+    "G06",
+    "G07",
+    "G09",
+    "G10",
+    "G24",
+    "G26",
+    "G35",
+    "G36",
+    "G38",
+    "G46",
+    "O01",
+    "S02",
+    "S03"
+  ],
+  "workload_rule": "claims is the union of source occurrences and the complete independent home-owner workload; source occurrence membership never filters owner obligations.",
+  "owned_obligations": [
+    "OB-A03",
+    "OB-A04",
+    "OB-D01",
+    "OB-D16",
+    "OB-D17",
+    "OB-D27",
+    "OB-D29",
+    "OB-F01",
+    "OB-F02",
+    "OB-F04",
+    "OB-F05",
+    "OB-F06",
+    "OB-F10",
+    "OB-G03",
+    "OB-G08",
+    "OB-G09",
+    "OB-G10",
+    "OB-G11",
+    "OB-G12",
+    "OB-G13",
+    "OB-R03"
+  ],
+  "consumer_correspondence_gates": [
+    "G05T"
+  ],
+  "claim_leaf_bindings": {
+    "A03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/2"
+    },
+    "A04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "C01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "C19": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "C20": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "D01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "D02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "D03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "D04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/8"
+    },
+    "D05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "D06": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "D07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "D08": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "D16": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "D17": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "D18": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/11"
+    },
+    "D19": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "D27": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+        "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "D28": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+        "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+      },
+      "json_pointer": "/claims/8"
+    },
+    "D29": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+        "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "D30": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+        "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "F01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "F02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "F03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/2"
+    },
+    "F04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "F05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "F06": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "F07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/2"
+    },
+    "F08": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "F09": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "F10": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "F11": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "F12": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "G01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "G03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/2"
+    },
+    "G04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "G05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "G05T": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "G06": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "G07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/8"
+    },
+    "G08": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "G09": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "G10": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/11"
+    },
+    "G11": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "G12": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/13"
+    },
+    "G13": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/14"
+    },
+    "G18": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "G24": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "G26": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "G35": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-09.json",
+        "sha256": "bb40b93633cc3aa50131ee3af53dd3f34a19f8a43cb4c90755851ad22934d830"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "G36": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-09.json",
+        "sha256": "bb40b93633cc3aa50131ee3af53dd3f34a19f8a43cb4c90755851ad22934d830"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "G38": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-09.json",
+        "sha256": "bb40b93633cc3aa50131ee3af53dd3f34a19f8a43cb4c90755851ad22934d830"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "G46": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-09.json",
+        "sha256": "bb40b93633cc3aa50131ee3af53dd3f34a19f8a43cb4c90755851ad22934d830"
+      },
+      "json_pointer": "/claims/14"
+    },
+    "O01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "R03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "R09": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "S02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/11"
+    },
+    "S03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "S04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/13"
+    },
+    "S05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/14"
+    },
+    "S06": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/15"
+    },
+    "S07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/16"
+    },
+    "S08": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-11.json",
+        "sha256": "e4ebe51386d56b81f246d8380336b1117f929ee7028763e54ff8daefc721aae9"
+      },
+      "json_pointer": "/claims/0"
+    }
+  },
+  "owned_obligation_resolution": [
+    {
+      "claim_id": "A03",
+      "obligation": {
+        "id": "OB-A03",
+        "missing": "Specify admissible source models, target residual and reconstruction before evaluating this quantified claim; no new law is adopted by the displayed schema.",
+        "status": "open",
+        "target": "The schema C nonempty and forall s in C, E(R(s))=0 is an obligation; neither the full source class C nor reconstruction R is defined."
+      },
+      "source_requirement_ids": [
+        "B:A-schema",
+        "B:A-outcome"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/2"
+      }
+    },
+    {
+      "claim_id": "A04",
+      "obligation": {
+        "id": "OB-A04",
+        "missing": "Construct the dimension-four smooth manifold witness and explicitly limit nonvacuity to F01; it is no counterexample to a completed source theory.",
+        "status": "open",
+        "target": "R^4 with its ordinary smooth structure realizes only the smooth four-dimensional arena clause."
+      },
+      "source_requirement_ids": [
+        "B:F-source",
+        "B:A-arena-model"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/3"
+      }
+    },
+    {
+      "claim_id": "D01",
+      "obligation": {
+        "id": "OB-D01",
+        "missing": "Encode the Lorentzian spacetime and regularity structures with explicit matter, solution and boundary parameters; no Euclidean/Riemannian surrogate for indefinite signature.",
+        "status": "open",
+        "target": "The adopted spacetime, connection, matter/constant choices and initial/boundary data define a family of GR models."
+      },
+      "source_requirement_ids": [
+        "B:F-action",
+        "B:D-aim",
+        "B:D-conventions",
+        "B:D-matter-scope",
+        "B:C-background",
+        "B:G-normalization",
+        "B:R-model",
+        "B:N-action",
+        "B:O-action",
+        "B:S-model",
+        "B:A-origin"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+          "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+        },
+        "json_pointer": "/claims/5"
+      }
+    },
+    {
+      "claim_id": "D16",
+      "obligation": {
+        "id": "OB-D16",
+        "missing": "Define causal sets excluding zero from null directions and prove the intended classification with Lorentzian signature; preserve independent time orientation.",
+        "status": "open",
+        "target": "Nonzero tangent directions are timelike/null/spacelike according to the sign of g(X,X); time orientation selects a future cone, not a preferred congruence."
+      },
+      "source_requirement_ids": [
+        "B:F-measurement",
+        "B:D-causal",
+        "B:N-measurement"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+          "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+        },
+        "json_pointer": "/claims/9"
+      }
+    },
+    {
+      "claim_id": "D17",
+      "obligation": {
+        "id": "OB-D17",
+        "missing": "Define reparameterization-invariant curve integral with differentiability/integrability and positive lapse; no source clock is constructed.",
+        "status": "open",
+        "target": "Ideal timelike clocks obey d tau^2=-g(dx,dx)/c^2 and proper-time integral (1/c) integral sqrt(-g(dx,dx))."
+      },
+      "source_requirement_ids": [
+        "B:F-clock",
+        "B:F-measurement",
+        "B:D-aim",
+        "B:D-clock",
+        "B:D-abstract-repeats",
+        "B:R-aim",
+        "B:R-proper-time",
+        "B:N-measurement",
+        "B:O-measurement",
+        "B:S-measurements",
+        "B:A-origin"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+          "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+        },
+        "json_pointer": "/claims/10"
+      }
+    },
+    {
+      "claim_id": "D27",
+      "obligation": {
+        "id": "OB-D27",
+        "missing": "Specify each action ingredient in an authorized source construction; do not add a metric or measure silently.",
+        "status": "open",
+        "target": "The displayed source action integral over A is schematic; q, integrable top-degree form/density, domain, variations and boundary data are undefined."
+      },
+      "source_requirement_ids": [
+        "B:D-source-action",
+        "B:N-open-source",
+        "B:O-gaps",
+        "B:A-origin"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+          "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+        },
+        "json_pointer": "/claims/7"
+      }
+    },
+    {
+      "claim_id": "D29",
+      "obligation": {
+        "id": "OB-D29",
+        "missing": "Define the common evaluation map and correspondence of admissible states, then prove identity by substitution; full solution-class equivalence must explicitly include both coverage and absence of unwanted alternatives.",
+        "status": "open",
+        "target": "Corresponding observables are identical when the effective model, matter, constants, admissible solutions, data and measurement procedure coincide without extra restrictions."
+      },
+      "source_requirement_ids": [
+        "B:F-aim",
+        "B:F-equivalence",
+        "B:F-status",
+        "B:D-status",
+        "B:R-aim",
+        "B:R-equivalence",
+        "B:R-light-comparison",
+        "B:R-status",
+        "B:N-equivalence",
+        "B:N-status",
+        "B:O-measurement",
+        "B:S-equivalence",
+        "B:A-outcome"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+          "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+        },
+        "json_pointer": "/claims/9"
+      }
+    },
+    {
+      "claim_id": "F01",
+      "obligation": {
+        "id": "OB-F01",
+        "missing": "Encode only the smooth dimension-four arena and an admissible arena example; do not type Phi_src or infer a physical substrate.",
+        "status": "open",
+        "target": "A is an assumed smooth four-dimensional manifold, with no topology selected."
+      },
+      "source_requirement_ids": [
+        "B:F-aim",
+        "B:F-source",
+        "B:F-status",
+        "B:N-source",
+        "B:O-source",
+        "B:O-status",
+        "B:S-source",
+        "B:A-origin",
+        "B:I-source"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+          "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+        },
+        "json_pointer": "/claims/0"
+      }
+    },
+    {
+      "claim_id": "F02",
+      "obligation": {
+        "id": "OB-F02",
+        "missing": "A separately authorized source development must specify the object type and laws, domain and admissible models. Keep this placeholder narrative-only during migration.",
+        "status": "open",
+        "target": "Phi_src has no selected mathematical type, parameter domain, composition law, generator or physical clock."
+      },
+      "source_requirement_ids": [
+        "B:F-aim",
+        "B:F-untyped",
+        "B:F-status",
+        "B:N-source",
+        "B:O-source",
+        "B:O-gaps",
+        "B:O-status",
+        "B:S-source",
+        "B:S-explanation",
+        "B:A-origin",
+        "B:I-source",
+        "B:I-gap"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+          "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+        },
+        "json_pointer": "/claims/1"
+      }
+    },
+    {
+      "claim_id": "F04",
+      "obligation": {
+        "id": "OB-F04",
+        "missing": "Specify an admissible source class and explicit reconstruction with domain, regularity and target; equal dimension and renaming u as Phi_src supply no such map.",
+        "status": "open",
+        "target": "A and effective spacetime M are not identified; no source-to-metric, source-to-congruence or operational reconstruction is supplied."
+      },
+      "source_requirement_ids": [
+        "B:F-aim",
+        "B:F-bridge",
+        "B:F-expansion-interpretation",
+        "B:F-recovery-policy",
+        "B:F-status",
+        "B:D-aim",
+        "B:D-status",
+        "B:G-aim",
+        "B:G-source-milestone",
+        "B:G-status",
+        "B:R-aim",
+        "B:R-status",
+        "B:N-source",
+        "B:N-open-source",
+        "B:N-status",
+        "B:O-source",
+        "B:O-gaps",
+        "B:O-status",
+        "B:S-aim",
+        "B:S-source",
+        "B:S-equivalence",
+        "B:S-explanation",
+        "B:S-status",
+        "B:A-origin",
+        "B:A-no-source-inference",
+        "B:P-summary",
+        "B:P-limits",
+        "B:I-source",
+        "B:I-gap"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+          "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+        },
+        "json_pointer": "/claims/3"
+      }
+    },
+    {
+      "claim_id": "F05",
+      "obligation": {
+        "id": "OB-F05",
+        "missing": "Specify which spatial target is intended and give its reconstruction; any global slicing needs its own global hypotheses beyond local Frobenius.",
+        "status": "open",
+        "target": "Experienced space does not yet denote a proved embedding, foliation or signal-based reconstruction in A."
+      },
+      "source_requirement_ids": [
+        "B:F-slice",
+        "B:G-source-milestone",
+        "B:G-status",
+        "B:R-rest",
+        "B:S-source"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+          "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+        },
+        "json_pointer": "/claims/0"
+      }
+    },
+    {
+      "claim_id": "F06",
+      "obligation": {
+        "id": "OB-F06",
+        "missing": "Define the proposed clock domain, calibration and observer comparison, if authorized. Do not infer a universal source time from proper-time notation.",
+        "status": "open",
+        "target": "S-time has no calibrated duration or monotonic clock functional; order, proper duration, thermodynamic arrow and subjective experience are distinct."
+      },
+      "source_requirement_ids": [
+        "B:F-stime",
+        "B:R-proper-time",
+        "B:R-rest",
+        "B:N-source",
+        "B:N-local",
+        "B:O-source",
+        "B:O-gaps",
+        "B:S-source",
+        "B:I-source"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+          "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+        },
+        "json_pointer": "/claims/1"
+      }
+    },
+    {
+      "claim_id": "F10",
+      "obligation": {
+        "id": "OB-F10",
+        "missing": "Formalize the quantified logical implications with explicit witnesses and reconstructors; do not instantiate an undefined source theory or assert a universal obstruction.",
+        "status": "open",
+        "target": "A counterexample refutes universal entailment without excluding compatible completions; one compatible completion establishes neither entailment nor uniqueness."
+      },
+      "source_requirement_ids": [
+        "B:F-nonentailment",
+        "B:C-source-method",
+        "B:N-method",
+        "B:S-outcomes",
+        "B:A-outcome"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+          "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+        },
+        "json_pointer": "/claims/5"
+      }
+    },
+    {
+      "claim_id": "G03",
+      "obligation": {
+        "id": "OB-G03",
+        "missing": "Encode normalized future timelike observers and the x0=ct component conversion; preserve velocity versus dimensionless time component.",
+        "status": "open",
+        "target": "u=dx/dtau is future-directed and g(u,u)=-c^2; length-coordinate components have velocity units, while u^t=dt/dtau in seconds coordinates."
+      },
+      "source_requirement_ids": [
+        "B:F-rest",
+        "B:G-normalization",
+        "B:N-congruence",
+        "B:S-congruence"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/2"
+      }
+    },
+    {
+      "claim_id": "G08",
+      "obligation": {
+        "id": "OB-G08",
+        "missing": "Prove trace of rank-one correction equals g(u,u)/c^2 and trace identity=4; this is outside the two checked pilot theorems.",
+        "status": "open",
+        "target": "In four dimensions the mixed projector has trace three."
+      },
+      "source_requirement_ids": [
+        "B:G-rest-rank.trace"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/9"
+      }
+    },
+    {
+      "claim_id": "G09",
+      "obligation": {
+        "id": "OB-G09",
+        "missing": "Prove range(P)=ker(g(u,-)), then rank-nullity/codimension-one and dimension three. Do not infer universal image dimension from the two-dimensional witness.",
+        "status": "open",
+        "target": "The image of P is the three-dimensional kernel of g(u,-)."
+      },
+      "source_requirement_ids": [
+        "B:F-rest",
+        "B:G-rest-rank.range",
+        "B:G-rest-rank.dimension",
+        "B:R-rest"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/10"
+      }
+    },
+    {
+      "claim_id": "G10",
+      "obligation": {
+        "id": "OB-G10",
+        "missing": "Prove positivity on the orthogonal complement from indefinite signature; general ordered bilinearity alone cannot establish it.",
+        "status": "open",
+        "target": "The restriction of a Lorentzian metric of signature (-+++) to the rest space is positive definite."
+      },
+      "source_requirement_ids": [
+        "B:F-rest",
+        "B:G-rest-positive",
+        "B:R-rest"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/11"
+      }
+    },
+    {
+      "claim_id": "G11",
+      "obligation": {
+        "id": "OB-G11",
+        "missing": "Prove the decomposition algebra and uniqueness of span(u) plus kernel(g(u,-)); attach temporal/spatial interpretation only in the Lorentzian case.",
+        "status": "open",
+        "target": "Every tangent X decomposes as -g(u,X)u/c^2+P(X), with temporal and spatial components relative to u."
+      },
+      "source_requirement_ids": [
+        "B:G-vector-split"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/12"
+      }
+    },
+    {
+      "claim_id": "G12",
+      "obligation": {
+        "id": "OB-G12",
+        "missing": "Prove Gamma>0/nonzero and construct v from w/Gamma-u; arbitrary rescaled timelike tangents are excluded.",
+        "status": "open",
+        "target": "For normalized future timelike w, w=Gamma(u+v), g(u,v)=0 and Gamma=-g(u,w)/c^2."
+      },
+      "source_requirement_ids": [
+        "B:G-relative.decomposition"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/13"
+      }
+    },
+    {
+      "claim_id": "G13",
+      "obligation": {
+        "id": "OB-G13",
+        "missing": "Derive squared norm identity, subluminality and positive square-root branch; do not omit future orientation or normalization of w.",
+        "status": "open",
+        "target": "For that relative velocity, Gamma=1/sqrt(1-v^2/c^2) with v^2=h(v,v) and v<c."
+      },
+      "source_requirement_ids": [
+        "B:G-relative.factor",
+        "B:G-local-sr"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+          "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+        },
+        "json_pointer": "/claims/14"
+      }
+    },
+    {
+      "claim_id": "R03",
+      "obligation": {
+        "id": "OB-R03",
+        "missing": "Provide a precise pair of admissible curves with endpoint/comparison convention and compute unequal proper-time integrals, or prove the chosen comparison theorem.",
+        "status": "open",
+        "target": "Proper time can differ along different timelike worldlines connecting comparison events."
+      },
+      "source_requirement_ids": [
+        "B:R-proper-time"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+          "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+        },
+        "json_pointer": "/claims/3"
+      }
+    }
+  ],
+  "originating_A_packet": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/packet-TASK-015.json",
+    "sha256": "76f7d9c2ec9037d1eeb40f06feea0fa333a79b6d1c529ffa3ed305244436f3f8"
+  },
+  "source_view_ids": [
+    "F-aim",
+    "F-intent",
+    "F-source",
+    "F-untyped",
+    "F-bridge",
+    "F-rest",
+    "F-slice",
+    "F-stime",
+    "F-clock",
+    "F-action",
+    "F-field-equation",
+    "F-measurement",
+    "F-equivalence",
+    "F-expansion-interpretation",
+    "F-recovery-policy",
+    "F-audit-modes",
+    "F-nonvacuity",
+    "F-outcomes",
+    "F-nonentailment",
+    "F-status"
+  ],
+  "selected_home_owner_rule": "Every claim belongs to exactly one responsible home owner, independent of paper occurrence. The packet includes full owner workload plus source-specific consumer work; all linked source requirements are mandatory at their applicable scope.",
+  "dependency_semantics": "Proposed prerequisite and source/context/reuse relationships are not automatically Lean imports or accepted proof support. Freeze the actual target-specific subset at later admission; conditional use preserves its premise and separate derivation duty. No original unit is reordered or discharged here."
+}

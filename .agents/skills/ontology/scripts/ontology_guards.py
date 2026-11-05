@@ -197,10 +197,13 @@ def profile(root):
 def checked_path(root, value):
     path = Path(value)
     fail(not path.is_absolute() and path.parts and ".." not in path.parts, "guard_scope", "Guard paths must be project relative.", path=str(value))
-    current = Path(root)
-    for part in path.parts:
-        current /= part
-        fail(not current.is_symlink(), "guard_scope", "Guard paths cannot traverse symbolic links.", path=str(value))
+    current = Path(root) / path
+    parents = current.parents
+    # Check the same relative prefixes in the same order, constructing the
+    # parsed final path once. No pathname validity or filesystem result is cached.
+    for depth in range(len(path.parts) - 1, -1, -1):
+        prefix = parents[depth - 1] if depth else current
+        fail(not prefix.is_symlink(), "guard_scope", "Guard paths cannot traverse symbolic links.", path=str(value))
     return current
 
 

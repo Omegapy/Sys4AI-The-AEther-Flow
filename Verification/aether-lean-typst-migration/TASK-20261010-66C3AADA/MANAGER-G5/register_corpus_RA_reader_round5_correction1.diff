@@ -1,0 +1,82 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_corpus_reviews_reader_round5.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_corpus_RA_reader_round5_correction1.py
+@@ -3,7 +3,7 @@
+ 
+ import argparse
+ p=argparse.ArgumentParser();p.add_argument('--manifest-sha256',required=True);args=p.parse_args()
+-manifest_path = BASE / 'corpus-reviewer-final-inspections-reader-round5.json'
++manifest_path = BASE / 'corpus-RA-final-inspection-manifest-reader-round5-correction1.json'
+ assert ref(manifest_path)['sha256'] == args.manifest_sha256
+ manifest = json.loads(manifest_path.read_bytes())
+ s = state()
+@@ -15,24 +15,29 @@
+ st = o['subtasks']['CORPUS-INVENTORY']
+ assert st['round'] == 5 and st['digest'] == manifest['baseline']
+ assert len(st['baseline']['criteria']) == 3
+-assert set(manifest['reviewers']) == {'RA', 'RB'}
++assert set(manifest['reviewers']) == {'RA'}
+ assert manifest['full_manager_inspection_complete'] is True
+ assert manifest['first_assessment_barrier'] == ref(BASE / 'corpus-first-assessment-barrier-reader-round5.json')
+-assert manifest['candidate_inspection'] == ref(BASE / 'corpus-reader-round5-candidate-inspection.json')
++assert manifest['candidate_inspection'] == ref(BASE / 'corpus-A-reader-round5-correction1-final-inspection.json')
++assert manifest['affected_first_assessment'] == ref(TASKDIR / 'artifacts/orchestration/work/G5-CORPUS-RA/round5/correction1/first-assessment.json')
++assert manifest['affected_first_assessment']['sha256'] == '22b3ee51db89b8f3f53de1f38bfe6094beb07c723c3093c3e1f6ce46ecfd05a2'
++original_rejection = copy.deepcopy(o['reviews']['G5-REVIEW-CORPUS-A-R5'])
++original_B_pass = copy.deepcopy(o['reviews']['G5-REVIEW-CORPUS-B-R5'])
++assert original_rejection['outcome'] == 'rejected' and original_B_pass['outcome'] == 'passed'
+ 
+ sys.path.insert(0, str(ROOT / '.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ current_candidates = set(owner.candidate_set(o, 'CORPUS-INVENTORY', s, ROOT, TASKDIR))
+-assert current_candidates == {'G5-CANDIDATE-CORPUS-A-R5', 'G5-CANDIDATE-CORPUS-B-R5'}
++assert current_candidates == {'G5-CANDIDATE-CORPUS-A-R5-C1', 'G5-CANDIDATE-CORPUS-B-R5'}
+ requests = []
+ sealed = {}
+-for slot, letter in [('RA', 'A'), ('RB', 'B')]:
++for slot, letter in [('RA', 'A')]:
+     row = manifest['reviewers'][slot]
+     aid = 'G5-CORPUS-' + slot
+     a = o['assignments'][aid]
+     assert a['state'] == 'active' and a['round'] == 5
+     assert a['native_id'] == '/root/migration_manager_g5/corpus_' + slot.lower()
+-    assert row['candidate_id'] == 'G5-CANDIDATE-CORPUS-' + letter + '-R5'
++    assert row['candidate_id'] == 'G5-CANDIDATE-CORPUS-' + letter + '-R5-C1'
+     assert row['outcome'] in {'passed', 'rejected'}
+     for key in ('source', 'inspection', 'terminal_observation'):
+         assert ref(row[key]['path']) == row[key]
+@@ -50,22 +55,22 @@
+     status = matches[0]['agent_status']
+     assert status == 'completed' or isinstance(status, dict) and set(status) == {'completed'}
+     sealed[aid] = {'source':row['source'],'bytes':(ROOT/row['source']['path']).stat().st_size}
+-    artifact_id = aid + '-R5-REVIEW'
++    artifact_id = aid + '-R5-C1-REVIEW'
+     steps = [
+-        ('observe-' + slot + '-reader-r5', 'assignment.observe',
++        ('observe-' + slot + '-reader-r5-c1', 'assignment.observe',
+          {'assignment_id': aid, 'receipt': receipt,
+           'changes': [row['source'], row['inspection'], row['terminal_observation']]}),
+-        ('artifact-' + slot + '-reader-r5', 'artifact.register',
++        ('artifact-' + slot + '-reader-r5-c1', 'artifact.register',
+          {'artifact_id': artifact_id, 'assignment_id': aid, 'source_path': row['source']['path']}),
+-        ('review-' + slot + '-reader-r5', 'review.record',
+-         {'review_id': 'G5-REVIEW-CORPUS-' + letter + '-R5', 'assignment_id': aid,
++        ('review-' + slot + '-reader-r5-c1', 'review.record',
++         {'review_id': 'G5-REVIEW-CORPUS-' + letter + '-R5-C1', 'assignment_id': aid,
+           'candidate_id': row['candidate_id'], 'baseline': st['digest'], 'round': 5,
+           'outcome': row['outcome'], 'findings': artifact_id}),
+     ]
+     for label, kind, data in steps:
+         spec = {
+             'label': label, 'kind': kind, 'data': data,
+-            'summary': 'Record actual stopped ' + slot + ' and exact current mapped ' + row['outcome'] + ' review for original014 round5.',
++            'summary': 'Record actual stopped ' + slot + ' and exact current mapped ' + row['outcome'] + ' review for original014 round5 correction1.',
+             'evidence': [
+                 'Exact final review, original three criteria, current semantic/source relations, native draft and all selected pages inspected by the manager; actual final writer and native terminal evidence retained.',
+                 'Current first assessments remain immutable. Solver-B, reviewer-RB and round3 reviewer-RA context exceptions are separately disclosed with unknowns and bounded dispositions; no pristine-context claim.',
+@@ -99,4 +104,6 @@
+     print(result.stdout, result.stderr, flush=True)
+     assert result.returncode == 0, str(raw)
+     assert state()['revision'] == before + 1
++assert state()['orchestration']['reviews']['G5-REVIEW-CORPUS-A-R5'] == original_rejection
++assert state()['orchestration']['reviews']['G5-REVIEW-CORPUS-B-R5'] == original_B_pass
+ print(json.dumps({'revision': state()['revision'], 'scope': 'Current mapped reviews registered; no senior dispatch or acceptance by this script.'}), flush=True)

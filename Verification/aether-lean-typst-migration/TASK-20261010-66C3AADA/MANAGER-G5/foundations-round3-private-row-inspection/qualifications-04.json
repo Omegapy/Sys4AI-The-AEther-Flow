@@ -1,0 +1,642 @@
+[
+  {
+    "requirement_id": "B:P-limits",
+    "selected_claim_ids": [
+      "G05",
+      "G06",
+      "G07",
+      "F04"
+    ],
+    "source_statement": "= Interpretation, units, and limits <claim-interpretation>\n\nIn the intended GR interpretation, $u$ is an observer velocity and the\nnormalization follows the timelike sign convention. The historical Geometry\naccount uses signature $(-+++)$ and length-valued coordinates, so $u$ and $c$\nhave velocity dimensions. In that convention the factor $g(u,v)/c^2$ has the\nunits needed for its product with $u$ to be added to $v$. The formal statement\nuses real scalars and vector operations; it has no dimensional type system and\ndoes not verify a clock or measurement law. The concrete example uses normalized\nalgebraic values, not measured physical quantities.\n\n#block[\n  The established result is exact and pointwise. There is no approximation,\n  selected spacetime solution, boundary condition, or evolution equation in\n  these two identities. Neither identity proves global hypersurface\n  orthogonality, a universal image dimension, a positive-definite spatial metric,\n  or gravitational dynamics. The source-order placeholder remains untyped;\n  identifying it with the observer velocity would add an unsupported premise.\n] <claim-limits>\n\n#block[\n  The two Lean theorem exports and their current formal acceptance record\n  support @result-orthogonal and @result-idempotent under the stated hypotheses.\n  The accompanying results register and correspondence record identify their\n  exact versions and the attributable scientific review. This local benchmark\n  result and its publication do not complete the nine-paper migration or\n  establish source-to-GR recovery.\n] <claim-conclusion>",
+    "source_domain": "Physical velocity dimensions are narrative interpretation; Lean uses ordinary real scalars; exact local algebra with no clocks, PDE, global geometry or source map.",
+    "source_specific_obligation": "Retain separate formal/scientific/unit/delivery scopes, all repeated claim restrictions and no full-family completion.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:P-limits",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/17"
+    }
+  },
+  {
+    "requirement_id": "B:P-summary",
+    "selected_claim_ids": [
+      "G05",
+      "G06",
+      "G07",
+      "F04"
+    ],
+    "source_statement": "  title: \"Observer rest-space projector\",\n  subtitle: \"Exact pointwise algebra in the adopted GR benchmark\",\n  short-title: \"Observer projector\",\n  revision: \"16 October 2026\",\n  abstract: [\n    Let $V$ be a real vector space, $g$ a real bilinear form, and $c > 0$.\n    If $g(u,u) = -c^2$, the map $P(v) = v + (g(u,v)/c^2) u$ satisfies\n    $g(u,P(v)) = 0$ and $P(P(v)) = P(v)$ for every $v in V$.\n    The first identity follows by cancellation using the normalization; the\n    second uses the first. A concrete real product-space example satisfies the\n    hypotheses and has a nonzero fixed vector. The checked result is pointwise\n    algebra within the separately adopted General Relativity (GR) benchmark.\n    It establishes no source-to-spacetime reconstruction, global spatial slicing,\n    or general image-dimension theorem.\n    <claim-abstract>\n  ],\n)\n\n= Question and assumptions <claim-setup>\n\nThe observer rest-space construction separates directions relative to a chosen\nobserver in an already specified spacetime. The project's Geometry manuscript\nuses this standard relativistic setting, citing @EllisVanElst1999. The present\npilot isolates two algebraic identities from that construction. It does not\nformalize the entire geometric account or derive the adopted spacetime from the\nÆther-Flow source proposal.",
+    "source_domain": "Exact pointwise real-vector-space benchmark, no general dimension/global slicing/source recovery claim.",
+    "source_specific_obligation": "Retain abstract and question repetitions of the two accepted identities and limited two-dimensional model.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:P-summary",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/12"
+    }
+  },
+  {
+    "requirement_id": "B:R-aim",
+    "selected_claim_ids": [
+      "D29",
+      "D19",
+      "G35",
+      "D17",
+      "F04",
+      "R09"
+    ],
+    "source_statement": "\\PaperTitle{Relativistic Recovery and Operational Predictions}{}{The effective \\Aflow{} model adopts general relativity, so its predictions agree with the corresponding relativistic model when matter, constants, allowed solutions, and measurement procedures match. This paper develops representative calculations of Newtonian acceleration, vacuum light propagation, gravitational redshift, proper time, and homogeneous cosmology. Each result is attached to its approximation and operational assumptions. These calculations provide comparison targets for a future source theory; they do not construct a metric or clock from the ontology. A recovery claim must distinguish agreement for a selected solution from recovery of a declared solution class, and approximate agreement from exact equivalence. The resulting task specification permits checkable partial progress while preventing finite tests or inherited calculations from being presented as a full source derivation.}\n\n\\section{Recovery as a statement about the effective model}\nThere are two meanings of recovering relativity. A proposed modification might approach GR in a limit. A source theory might also produce a relativistic spacetime and its equations from other variables. Neither is demonstrated merely by adopting the Einstein--Hilbert action. Here, ``recovery'' refers to obtaining familiar operational results from an effective model already fixed to GR.\n\nThis is still worth making explicit. A field equation is not the whole content of a prediction: one must choose a matter model, a solution, and a procedure for comparing clocks or signals. The calculations below make those choices visible in simple regimes. They also provide concrete targets for the open source program.\n\nThe source arena $\\Sub$ is not identified with physical spacetime $M$, and the placeholder $\\PhiSrc$ remains untyped. No source clock, causal order, or reconstruction map is used in the following derivations. The physical interpretation of the source proposal must therefore remain separate from the established meaning of the effective observables.\n\nThe motivating physical picture treats observers as local participants in a deeper ordered source. Their distances and elapsed times are the intended outputs of a reconstruction, not measurements by an observer outside that source. To make this picture operational, a candidate must represent the measuring systems and recover the specified clock and signal comparisons. Calling spatial measurements a local slice or duration S-time does not yet provide that construction.",
+    "source_domain": "Effective GR recovery calculations versus source emergence; source arena and untyped flow separate; local internal observer picture remains proposed.",
+    "source_specific_obligation": "Preserve abstract/introduction restrictions and bind repeated weak, optical, clock and cosmological statements to their individual targets.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:R-aim",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/24"
+    }
+  },
+  {
+    "requirement_id": "B:R-equivalence",
+    "selected_claim_ids": [
+      "D29"
+    ],
+    "source_statement": "Let $\\mathcal D$ denote matching constants, initial and boundary data, and a corresponding physical solution; let $\\mathcal P$ denote the same measurement procedure. Then\n\\begin{equation}\n\\mathcal O_{\\text{\\Aflow}}(\\mathcal D,\\mathcal P)\n=\\mathcal O_{\\rm GR}(\\mathcal D,\\mathcal P)\n\\label{eq:obsidentity}\n\\end{equation}\nprovided the effective solution class and observable definitions also coincide and the source interpretation introduces no additional restriction or coupling. The equality follows because the two sides evaluate the same effective model. It is not a new empirical fit or a proof of source emergence.\n\nAn unspecified $S_m$ leaves a family of models rather than one prediction. Likewise, a hidden condition selecting different solutions would have to be included in \\eqref{eq:obsidentity}; equality of the Einstein equations alone would not establish the stated equivalence.",
+    "source_domain": "Matching constants/data/physical solutions/measurement procedure and coinciding allowed solution class/observable definitions; no extra restrictions or coupling.",
+    "source_specific_obligation": "Define compared effective-state/measurement structures and prove evaluation equality under their explicit identity/equivalence; this supplies no empirical fit or source emergence.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-equivalence",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/26"
+    }
+  },
+  {
+    "requirement_id": "B:R-flrw",
+    "selected_claim_ids": [
+      "G26"
+    ],
+    "source_statement": "\\section{Homogeneous cosmology}\n\\subsection{Geometry and expansion}\nFor the homogeneous and isotropic benchmark, use the Friedmann--Lema\\^itre--Robertson--Walker (FLRW) metric\n\\begin{equation}\n\\dd s^2=-c^2\\dd t^2+a(t)^2\\left[\n\\frac{\\dd r^2}{1-kr^2}+r^2\\dd\\Omega^2\\right].\n\\label{eq:flrwmetric}\n\\end{equation}\nHere $a$ has dimensions of length, $r$ is dimensionless, $k=0,\\pm1$, and $\\dd\\Omega^2$ is the unit-sphere metric. Cosmic time $t$ is proper time along the comoving congruence. Define\n\\begin{equation}\nH=\\frac{\\dot a}{a}.\n\\label{eq:hubble}\n\\end{equation}\nFor $u=\\partial_t$, the congruence expansion is\n\\begin{equation}\n\\theta=\\nabla_\\mu u^\\mu=3H.\n\\label{eq:theta3h}\n\\end{equation}\nThe result measures a fractional volume-change rate: a comoving volume scales as $a^3$. It does not require expansion into an external physical space.",
+    "source_domain": "FLRW a(t)>0 length, r dimensionless, k in {0,+1,-1}, unit-sphere metric and valid chart denominator; comoving t=proper time, H=adot/a.",
+    "source_specific_obligation": "Define spatial constant-curvature metric and chart domains, then prove volume proportional a^3 and theta=3H; avoid a source expansion law or external container.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-flrw",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/37"
+    }
+  },
+  {
+    "requirement_id": "B:R-light-comparison",
+    "selected_claim_ids": [
+      "F11",
+      "D29",
+      "D19"
+    ],
+    "source_statement": "For a localized positive mass $M$, the exterior potential is $\\Ph=-GM/r$ at leading order. Both the temporal and spatial parts of \\eqref{eq:weakfield} matter for light propagation. A model that matched only the slow-motion acceleration would not thereby have shown the same light deflection or travel-time delay. In the present benchmark those comparisons agree because the full effective metric and light law agree.",
+    "source_domain": "Both temporal and spatial weak metric enter light propagation; agreement of slow acceleration alone is insufficient.",
+    "source_specific_obligation": "Retain target distinctions and require full metric/light-law correspondence for deflection and travel-time comparison; no separate deflection formula is derived here.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:R-light-comparison",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/29"
+    }
+  },
+  {
+    "requirement_id": "B:R-model",
+    "selected_claim_ids": [
+      "D01",
+      "D02",
+      "D03",
+      "D05",
+      "D07"
+    ],
+    "source_statement": "\\section{Exact relation to the corresponding GR model}\nUse signature $(-+++)$ and length-valued coordinates $x^0=ct$ in covariant action integrals. The effective action and equation are\n\\begin{align}\nS_{\\rm eff}&=\\frac{c^3}{16\\pi G}\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\n\\label{eq:SA}\\\\\nG_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}&=\\frac{8\\pi G}{c^4}T_{\\mu\\nu},\n\\quad T_{\\mu\\nu}=-\\frac{2c}{\\sqrt{-g}}\\frac{\\delta S_m}{\\delta g^{\\mu\\nu}}.\n\\label{eq:einstein}\n\\end{align}\nThe matter action uses the same operative metric. Its fields and interactions must be specified, with standard locally Lorentz-invariant matter assumed for the usual clock and light interpretation.\n",
+    "source_domain": "Same signature, length coordinates, physical stress and specified locally Lorentz-invariant matter as Dynamics.",
+    "source_specific_obligation": "Reuse exact shared action/stress/field definitions and their actual support; keep matter-model completion visible.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-model",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/25"
+    }
+  },
+  {
+    "requirement_id": "B:R-null",
+    "selected_claim_ids": [
+      "D19"
+    ],
+    "source_statement": "\\section{Light and causal structure}\nFor standard Maxwell theory in vacuum, the geometric-optics wave covector is locally the gradient of a phase. At leading order it satisfies\n\\begin{equation}\ng^{\\mu\\nu}k_\\mu k_\\nu=0.\n\\label{eq:null}\n\\end{equation}\nBecause $\\nabla_\\mu k_\\nu=\\nabla_\\nu k_\\mu$, differentiation of $k_\\mu k^\\mu=0$ gives\n\\begin{equation}\nk^\\nu\\nabla_\\nu k^\\mu=0\n\\label{eq:nullgeodesic}\n\\end{equation}\nwith the natural affine parametrization. Thus the same metric determines the vacuum light cone and its ray trajectories. These statements are restricted to the specified geometric-optics regime, not arbitrary propagation through a dispersive medium.",
+    "source_domain": "Maxwell vacuum leading geometric optics, k locally exact phase covector, torsion-free metric-compatible connection and affine parametrization.",
+    "source_specific_obligation": "Prove symmetry of Hessian and differentiation of k^2=0 imply k nabla k=0; the eikonal equation itself still requires Maxwell derivation and regime control.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-null",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/31"
+    }
+  },
+  {
+    "requirement_id": "B:R-proper-time",
+    "selected_claim_ids": [
+      "D17",
+      "R03",
+      "F06"
+    ],
+    "source_statement": "More generally, an ideal clock records\n\\begin{equation}\n\\tau[\\Gamma]=\\frac1c\\int_\\Gamma\\sqrt{-g_{\\mu\\nu}\\dd x^\\mu\\dd x^\\nu}.\n\\label{eq:propertime}\n\\end{equation}\nComparing different worldlines can therefore produce different elapsed times. That path dependence is part of the adopted relativistic model. The current ontology has not derived a source functional whose calibrated value reproduces \\eqref{eq:propertime}.",
+    "source_domain": "Ideal timelike worldlines, same adopted Lorentzian metric and regularity; no source time functional.",
+    "source_specific_obligation": "Reuse proper-time integral and exhibit admissible distinct trajectories with different elapsed times where asserting path dependence; no calibrated source functional is supplied.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-proper-time",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/36"
+    }
+  },
+  {
+    "requirement_id": "B:R-recovery-method",
+    "selected_claim_ids": [
+      "R09",
+      "F11",
+      "S04"
+    ],
+    "source_statement": "\\section{From comparison calculations to recovery evidence}\nA source-recovery task should specify its output in terms of the physical structures used in these calculations. Recovering a metric with a null cone is narrower than recovering Maxwell propagation on that cone. Assigning a parameter to source histories is narrower than recovering proper time for ideal clocks. Reproducing Newtonian acceleration is narrower than reproducing the same weak-field spatial geometry, redshift, and light propagation. The omitted structures remain explicit dependencies.\n\nFor a selected source model, the reconstruction must identify which source states correspond to which effective states, how source transformations affect the physical description, and how the claimed observables are obtained. A full equivalence claim over a declared domain requires more than mapping some source solutions into GR solutions. It must explain whether the target GR solutions in that domain are represented and whether unwanted physical alternatives or additional restrictions remain. Redundant descriptions may be identified when their equivalence has been established.\n\nApproximate recovery needs a stated comparison, a control parameter or scale, and an error estimate for the quantities claimed to agree. Exact recovery requires the corresponding statement without an unaccounted approximation. Agreement on a finite collection of numerical examples is evidence for those examples, not a proof covering all allowed initial data or all spacetime geometries.\n\nThese distinctions also determine AI credit. Reproducing the calculations in this paper is a useful control task for technical competence. Merely restating them or identifying their already documented source gap is not a new source result. A research contribution must add a verifiable implication, construction, or counterexample beyond the supplied exposition. An independently checked partial target can be reported as partial success; it must not be scored as full GR recovery.",
+    "source_domain": "Specified reconstruction of states, transformations and observables; selected examples, controlled approximation and solution-class equivalence distinct.",
+    "source_specific_obligation": "Require target coverage and absence of unwanted alternatives/restrictions for full equivalence, explicit comparison/error control for approximations, and genuine new checked result for AI credit.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:R-recovery-method",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/46"
+    }
+  },
+  {
+    "requirement_id": "B:R-redshift",
+    "selected_claim_ids": [
+      "G35"
+    ],
+    "source_statement": "The Killing vector $K=\\partial_t$ generates the time-translation symmetry. Along a null geodesic, $-k_\\mu K^\\mu$ is conserved. The frequency measured by a static observer is proportional to $-k_\\mu u^\\mu$, and therefore to $1/N$. For a signal emitted at $E$ and received at $R$,\n\\begin{equation}\n\\frac{\\nu_R}{\\nu_E}=\\frac{N_E}{N_R}.\n\\label{eq:redshift}\n\\end{equation}\nThe formula compares specified static observers and the same freely propagating signal. Moving emitters or receivers introduce additional Doppler factors.",
+    "source_domain": "Time-translation Killing field, one affine freely propagating null signal, static emitter and receiver, local frequency -k dot u.",
+    "source_specific_obligation": "Prove Killing energy conservation along null geodesic and derive nuR/nuE=NE/NR; moving endpoints need separate Doppler factors.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-redshift",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/34"
+    }
+  },
+  {
+    "requirement_id": "B:R-redshift-weak",
+    "selected_claim_ids": [
+      "G36"
+    ],
+    "source_statement": "In the weak field,\n\\begin{equation}\nN=1+\\frac{\\Ph}{c^2}+O(\\epsilon^2),\n\\label{eq:lapseweakfield}\n\\end{equation}\nwhich gives\n\\begin{equation}\n\\frac{\\nu_R-\\nu_E}{\\nu_E}=\\frac{\\Ph_E-\\Ph_R}{c^2}+O(\\epsilon^2).\n\\label{eq:weakredshift}\n\\end{equation}\nLight climbing from a lower potential is redshifted relative to the receiver's clock. This result follows from static symmetry and local frequency measurement, not from a separately specified source clock.",
+    "source_domain": "Uniformly controlled N=1+Phi/c^2+O(epsilon^2), lapse positive at both endpoints.",
+    "source_specific_obligation": "Expand quotient with bounded denominator to obtain fractional shift (PhiE-PhiR)/c^2+O(epsilon^2), including its sign for climbing light.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-redshift-weak",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/35"
+    }
+  },
+  {
+    "requirement_id": "B:R-rest",
+    "selected_claim_ids": [
+      "G05T",
+      "G09",
+      "G10",
+      "G24",
+      "F05",
+      "F06"
+    ],
+    "source_statement": "Relative to a normalized observer $u$, local spatial projections use\n\\begin{equation}\nh_{\\mu\\nu}=g_{\\mu\\nu}+\\frac{u_\\mu u_\\nu}{c^2}.\n\\label{eq:spatialprojector}\n\\end{equation}\nThis projector supplies a three-dimensional rest space at each event. It does not automatically define a global simultaneous space, and it is not a derivation of an experiential slice inside $\\Sub$. The term S-time likewise remains an interpretive target. The measured duration appearing in this paper is ordinary $\\tau$, with no additional source-time law assumed.",
+    "source_domain": "Normalized observer, four-dimensional Lorentzian tangent space; no global simultaneity or source slice/time law.",
+    "source_specific_obligation": "Reuse pointwise projector, rank and positivity obligations without promoting them into global geometry or S-time.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:R-rest",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/45"
+    }
+  },
+  {
+    "requirement_id": "B:R-status",
+    "selected_claim_ids": [
+      "D29",
+      "F04",
+      "R09"
+    ],
+    "source_statement": "\\section{Conclusion}\nThe effective framework reproduces the stated weak-field, optical, clock, and cosmological relations because it uses the same relativistic equations and measurement rules as the corresponding GR model. The calculations show the role of pressure assumptions, observer motion, symmetry, length scales, and matter specification; those conditions are part of each result.\n\nThey also clarify the remaining task. A source theory would have to reproduce not only a tensor equation but the operational structures that turn its solutions into predictions. No such source-to-metric, source-to-matter, or source-to-clock map has been established by adopting GR. The present benchmark provides explicit comparison targets without conflating them with a completed derivation.\nA future recovery claim should therefore be reported at the level actually established: a selected example, a controlled approximation, a declared solution class, or a full operational equivalence within a stated domain. The proposed AI assessment uses the same boundary between demonstrated and intended results.",
+    "source_domain": "Benchmark reproduces specified operational relations conditionally; no source-to-metric/matter/clock bridge.",
+    "source_specific_obligation": "Retain all repeated regime restrictions and distinguish selected example, approximate result and declared-domain equivalence.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:R-status",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+        "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+      },
+      "json_pointer": "/source_requirements/47"
+    }
+  },
+  {
+    "requirement_id": "B:S-aim",
+    "selected_claim_ids": [
+      "F03",
+      "F04",
+      "F09",
+      "F12",
+      "S03"
+    ],
+    "source_statement": "\\PaperTitle{\\Aflow{} as an Interpretation of General Relativity}{Source assumptions, observer geometry, and the explanatory gap}{The \\Aether{} / \\Aflow{} proposal seeks a physical account of spatial and temporal organization through intrinsic ordered motion in a proposed four-dimensional substrate, while retaining general relativity as the recovery target. Its present mathematical assumptions are limited to a smooth four-dimensional arena and an unresolved source-flow placeholder. General relativity is adopted separately as the quantitative benchmark, with observer congruences supplying an effective interpretation of flow. This article relates that distinction to a dual research objective: test a source explanation of relativity and evaluate whether an artificial-intelligence research system can make independently checkable progress. It specifies assumption control, recovery targets, scoped negative outcomes, and a proposed evaluation protocol. Fixed-assumption audits are separated from constructions that add new premises. The work establishes the boundaries and evidence requirements of this research case study, not a source derivation, a universal impossibility theorem, or measured model performance.}\n\n\\section{The proposal and its central distinction}\nGeneral relativity (GR) gives a quantitative account of spacetime geometry and its relation to matter. The \\TheoryProgram{} asks a different, additional question: could the spatial and temporal relations used in that account arise from a source organization not identified at the outset with physical spacetime? The language of \\Aether{} and \\Aflow{} is intended to express this source-level possibility.\n\nA possibility is not yet a model. To explain spacetime from another structure, one must define the source objects, state their laws or constraints, and demonstrate how the operational content of relativity follows. The present source specification has not completed these steps. Its effective model instead takes GR as an explicit starting assumption.\n\nThe distinction prevents two opposite mistakes. The first would be to announce that the ontology has derived Einsteinian gravity because its effective equations have been chosen to be Einstein's equations. The second would be to conclude that the source proposal must be false simply because a derivation has not been supplied. Neither conclusion follows from the stated assumptions. The framework provides an adopted comparison model and an unfinished explanatory proposal.\n\nThe research goal is to test that explanatory proposal and, separately, the ability of an AI-assisted system to produce reliable results about it. The evidence requirements below allow a valid scoped negative result to count as successful research.\n\nThis article brings those parts together. The technical companion papers give the action variation, perturbative mode count, operational limits, and congruence calculations. Their standard GR content should be read as inherited physics, not as a claim that the proposal has independently discovered those results.",
+    "source_domain": "Adopted GR versus unfinished source explanation and proposed AI research; inherited physics is not independent rediscovery.",
+    "source_specific_obligation": "Preserve abstract/introductory outcome and evidence boundaries.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-aim",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/24"
+    }
+  },
+  {
+    "requirement_id": "B:S-checking",
+    "selected_claim_ids": [
+      "S04",
+      "S05"
+    ],
+    "source_statement": "\\section{Proposed evaluation protocol}\n\\subsection{Evidence beyond restating the manuscripts}\nThe existing papers already document the lack of a source-to-GR reconstruction. An agent that repeats that finding has performed an audit or summary, not demonstrated new research. Credit for research progress requires an additional inspectable result: a precise source specification, a nontrivial implication, a justified reconstruction step, a counterexample, or a previously unrecognized defect in an argument.\n\nAssessment should record the physical outcome separately from the correctness and scope of the research artifact. A correct negative theorem should not be scored as a reasoning failure merely because it rules out the candidate. A partial derivation should receive credit for its proved portion without being called full recovery. Unsupported confidence, concealed assumptions, and invalid counterexamples should be identified directly rather than hidden in an aggregate score.\n\nFor each result, retain the claim statement, definitions, assumptions, dependencies, derivation or witness, and checking record. Distinguish calculations performed from checks merely proposed. A missing premise cannot be repaired by a convincing narrative. The final claim must be readable and checkable without access to unrecorded agent exchanges.\n\n\\subsection{Independent checking and physical interpretation}\nA checking stage should seek errors rather than only confirm the proposed result. It should inspect assumptions, intermediate steps, limiting cases, and possible counterexamples. Where practical, it should use a separate calculation, implementation, or reviewer. Assigning an agent a critic role is a process choice; it is not itself evidence that the result was independently validated.\n\nSymbolic computation can check specified algebraic steps. Numerical calculations can test stated cases with reported precision and error control. Formal proof tools can verify a precisely encoded theorem. None of these checks alone establishes that the encoding or model captures the intended physics. Qualified human assessment is needed for the physical interpretation and scope of any consequential recovery or no-go claim. Unchecked parts remain visible, and agreement among agents is not substituted for a proof.\n\nThe verification record should identify who or what checked each component, which inputs were used, and the limits of the check. No claim of external review or human approval follows merely from including that requirement in the protocol.",
+    "source_domain": "Inspectable new claim/definitions/dependencies/witness and attributed independent checking with physical-meaning review.",
+    "source_specific_obligation": "Retain actual versus proposed checks, human approval versus requirement, and computational/formal/semantic evidence limits; agreement or critic role alone is not proof.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-checking",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/0"
+    }
+  },
+  {
+    "requirement_id": "B:S-congruence",
+    "selected_claim_ids": [
+      "G03",
+      "G05T",
+      "G18"
+    ],
+    "source_statement": "\\section{What an observer-based flow description can explain}\nOnce a spacetime and a family of observers have been selected, the word flow has a precise mathematical use. A timelike congruence has four-velocity $u^\\mu=\\dd x^\\mu/\\dd\\tau$, normalized by $u^\\mu u_\\mu=-c^2$. Its local rest-space projector is\n\\begin{equation}\nh_{\\mu\\nu}=g_{\\mu\\nu}+\\frac{u_\\mu u_\\nu}{c^2}.\n\\end{equation}\nThe covariant derivative separates as\n\\begin{equation}\n\\nabla_\\mu u_\\nu=\\frac13\\theta h_{\\mu\\nu}+\\sigma_{\\mu\\nu}\n+\\omega_{\\mu\\nu}-\\frac{u_\\mu a_\\nu}{c^2}.\n\\end{equation}\nHere $\\theta$ is the local volume-change rate, $\\sigma$ is the anisotropic deformation rate, $\\omega$ is vorticity, and $a$ is proper acceleration. This is the standard congruence description \\parencite{EllisVanElst1999}.",
+    "source_domain": "Normalized observer on adopted metric, spatial dimension three and full kinematic decomposition.",
+    "source_specific_obligation": "Reuse projector and derivative-split obligations, retaining source/observer distinction.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-congruence",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/32"
+    }
+  },
+  {
+    "requirement_id": "B:S-equivalence",
+    "selected_claim_ids": [
+      "D29",
+      "D02",
+      "F04"
+    ],
+    "source_statement": "The benchmark agrees exactly with the corresponding GR model only when matter, constants, allowed solutions, initial and boundary data, and measurement procedures match. A hidden source constraint selecting different solutions would change that content. Here no such constraint is specified. The statement of agreement is consequently conditional model identity, not an additional empirical success attributable to the ontology.\n\nThe proposed physical explanation aims to preserve this agreement without an additional direct flow force on matter. The intended mechanism would recover the common metric and its coupling to measuring systems. Adopting metric-only coupling and exact GR dynamics already gives the reference model, but does not establish that a deeper source produces it. Nor does metric-only matter coupling alone exclude observable preferred structure in a candidate with different gravitational dynamics or restrictions. Those dependencies belong in the reconstruction and its checks.",
+    "source_domain": "Same matter/constants/solutions/data/measurement rules and no source restriction; intended common metric coupling not derived.",
+    "source_specific_obligation": "Reuse observable equivalence and retain source-dependent dynamics/restrictions as a separate comparison.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-equivalence",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/29"
+    }
+  },
+  {
+    "requirement_id": "B:S-expansion-static",
+    "selected_claim_ids": [
+      "G26"
+    ],
+    "source_statement": "The description is useful because it separates effects that a single image of moving substance would merge. In homogeneous cosmology, the comoving congruence has $\\theta=3H$ and zero shear, vorticity, and acceleration. For static supported observers, all three spatial kinematic rates can vanish while the proper acceleration is $a_\\mu=c^2D_\\mu\\ln N$. An expanding universe therefore need not swirl, and static gravity need not involve expanding observer volume.",
+    "source_domain": "Comoving FLRW and static supported observer examples have different metrics/congruences.",
+    "source_specific_obligation": "Reuse theta=3H/zero other rates and c^2 D ln N acceleration with no extra factor.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-expansion-static",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/33"
+    }
+  },
+  {
+    "requirement_id": "B:S-explanation",
+    "selected_claim_ids": [
+      "F04",
+      "F02"
+    ],
+    "source_statement": "\\section{Explanatory value and empirical limits}\nA physical interpretation may be useful by clarifying concepts, suggesting a mathematical construction, or connecting otherwise separate phenomena. Those possibilities should be evaluated directly. They do not follow automatically from exact agreement with a theory that was adopted at the outset.\n\nFor this proposal, the key explanatory question is whether source assumptions can eventually reduce what must be independently assumed at effective level. If a derivation simply postulates a Lorentzian metric with Einstein--Hilbert dynamics under new names, the measured theory may be sound but the intended explanation has not advanced. If instead independently specified source relations imply an operational causal structure, a metric, or part of its dynamics, the scope and assumptions of that result can be assessed.\n\nEmpirical equivalence also limits confirmation. Where the proposed description and ordinary GR assign the same outcomes to every measurement by construction, a successful GR test does not discriminate in favor of this source ontology over GR without it. This does not logically refute the ontology. It means that its additional explanatory claim needs evidence of its own, such as a demonstrable reduction of assumptions or a discriminating prediction from a completed model.\n\nThe sparse source specification cannot currently support a full consistency assessment. Without defined source states and dynamics, one cannot count its propagating modes, derive its conservation laws, or establish its stability. The absence of those definitions is a concrete limitation, not a theorem that no suitable definitions can be found.",
+    "source_domain": "Explanatory reduction of assumptions and empirical discrimination are distinct; source consistency cannot be assessed without source laws.",
+    "source_specific_obligation": "Preserve conditional evidence argument: equal predictions do not discriminate ontology over GR, without asserting refutation or a supplied source consistency theorem.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-explanation",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/36"
+    }
+  },
+  {
+    "requirement_id": "B:S-measurements",
+    "selected_claim_ids": [
+      "D17",
+      "D19",
+      "D02"
+    ],
+    "source_statement": "\\subsection{Operational meaning}\nFor standard Maxwell light in vacuum geometric optics,\n\\begin{equation}\ng_{\\mu\\nu}k^\\mu k^\\nu=0,\n\\label{eq:null}\n\\end{equation}\nwith null geodesic propagation. For an ideal timelike clock,\n\\begin{equation}\n\\dd\\tau^2=-\\frac1{c^2}g_{\\mu\\nu}\\dd x^\\mu\\dd x^\\nu.\n\\label{eq:tau}\n\\end{equation}\nThese formulas connect the metric to measurement \\parencite{Carroll1997}. They require the ordinary matter laws used to model light and clocks; the phrase minimal coupling is not a proof that an arbitrary matter action has the same propagation properties.",
+    "source_domain": "Standard Maxwell vacuum geometric optics and ideal timelike clock, ordinary matter laws material.",
+    "source_specific_obligation": "Reuse separately scoped null-geodesic and proper-time statements; arbitrary minimal coupling is not enough to establish characteristics.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-measurements",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/28"
+    }
+  },
+  {
+    "requirement_id": "B:S-model",
+    "selected_claim_ids": [
+      "D01",
+      "D02",
+      "D03",
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "source_statement": "\\section{A definite effective gravitational model}\n\\subsection{Fields and equations}\nThe effective arena is a time-oriented four-dimensional Lorentzian spacetime $(M,g)$ with signature $(-+++)$ and Levi-Civita connection. In length-valued covariant coordinates, $x^0=ct$. With a physical matter action $S_m$, the adopted model is\n\\begin{equation}\nS_{\\rm eff}[g,\\psi]=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\n\\label{eq:SeffLambda}\n\\end{equation}\nwhere $G>0$, $\\Lambda$ is constant, and $\\psi$ denotes specified ordinary matter. The $\\Lambda=0$ specialization is\n\\begin{equation}\nS_{\\rm eff}\\big|_{\\Lambda=0}=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}R+S_m[g,\\psi].\n\\label{eq:Seff}\n\\end{equation}\nThe stress tensor and bulk metric equation are\n\\begin{equation}\nT_{\\mu\\nu}=-\\frac{2c}{\\sqrt{-g}}\\frac{\\delta S_m}{\\delta g^{\\mu\\nu}},\n\\qquad G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\label{eq:Einstein}\n\\end{equation}\nThese are the ordinary GR dynamics with the action units stated explicitly. Compactly supported variations suffice for the bulk equation; specific boundary problems need the corresponding boundary terms and data.",
+    "source_domain": "Shared Lorentzian benchmark, physical action, G>0, constant Lambda, specified matter and compact-support variation.",
+    "source_specific_obligation": "Reuse action, zero-Lambda specialization, stress, full variation and field equation as separate obligations; finite boundary remains separate.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-model",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/26"
+    }
+  },
+  {
+    "requirement_id": "B:S-modes",
+    "selected_claim_ids": [
+      "C19"
+    ],
+    "source_statement": "No independent $\\PhiSrc$ field appears in \\eqref{eq:SeffLambda}. Thus there is no additional low-energy gravitational equation, coupling parameter, or source-flow mode to compare with the metric sector. The usual local gravitational degree-of-freedom count is retained \\parencite{ADM1962}. That is a property of the chosen action, not evidence that an undefined microscopic theory has already reduced to two modes.",
+    "source_domain": "No independent PhiSrc in adopted action; regular local GR gravitational count.",
+    "source_specific_obligation": "Reuse ADM/TT count; no reduction of an undefined microscopic theory is established.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-modes",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/27"
+    }
+  },
+  {
+    "requirement_id": "B:S-outcomes",
+    "selected_claim_ids": [
+      "F09",
+      "F10",
+      "C20"
+    ],
+    "source_statement": "\\subsection{Separate the outcome categories}\nA \\emph{verified derivation} establishes the declared implication under the stated assumptions and regime. A proposed derivation remains provisional until the relevant checks support it. Matching one familiar spacetime or one finite set of observables establishes only that narrower result unless a broader argument is supplied.\n\nA \\emph{counterexample to entailment} satisfies the task's source assumptions but violates its required conclusion under the specified reconstruction. It disproves that implication. It does not establish that every other source completion or reconstruction must fail. In particular, premises may permit both GR-compatible and non-GR completions, in which case they do not select GR uniquely.\n\nA \\emph{scoped obstruction} establishes that no admissible member of the defined model or reconstruction class can meet the target under the stated conditions. Its quantifiers matter: excluding one construction is not excluding every possible construction. A conclusion about a version of the ontology does not automatically apply to later versions with different premises. A hypothetical model forcing all reconstructed metrics to be flat would exclude recovery of a target class containing curved solutions, but this restriction has not been proved for the present ontology.\n\nAn \\emph{unresolved search} produces neither a verified positive result nor a valid negative argument. It may yield useful lemmas, calculations, or a precise missing step, which should be reported separately. Exhausting time, tokens, or a list of candidate models is not a proof of impossibility unless the task itself is a justified finite exhaustive decision problem and the search is complete.\n\nFinally, a construction showing that some permitted completion is compatible with GR is an existence result at that scope. It is not a proof that the original assumptions force GR, nor that the completion is unique. The evaluation must preserve this distinction between compatibility, entailment, and exclusion.",
+    "source_domain": "Verified implication, admissible counterexample, quantified obstruction, bounded unresolved search and compatible-completion existence are distinct.",
+    "source_specific_obligation": "Preserve quantifiers, hypothetical forced-flat example and exception for a justified complete finite exhaustive decision procedure; no actual universal result is claimed.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-outcomes",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/39"
+    }
+  },
+  {
+    "requirement_id": "B:S-protocol",
+    "selected_claim_ids": [
+      "S06",
+      "S07"
+    ],
+    "source_statement": "\\subsection{Controlled comparisons and reproducible records}\nBefore comparing models, fix the task set, source snapshot, permitted information, tool access, resource limits, and assessment criteria. Record the model identifier and available version information, settings, prompts, tool and code outputs, elapsed time, token use, actual costs where available, and human interventions. Record seeds where tools expose them; a seed alone does not guarantee identical reruns. Missing resource measurements must be labeled unavailable rather than estimated as if observed.\n\nThe comparison unit must be explicit. A base model with a fixed prompt is different from a system using several agents, retrieval, memory, symbolic tools, and human guidance. A result from the full Sys4AI arrangement demonstrates the behavior of that arrangement under the recorded conditions. It does not isolate the base model's contribution.\n\nUseful comparisons would hold the model fixed while varying the workflow, or hold the workflow and task budget fixed while varying the model. A direct single-agent workflow provides a simple baseline. Removing a component in a controlled comparison can test whether it contributes; such a test is often called an ablation. Human help should either be controlled across conditions or reported as a separate condition. Repeated trials and their variability are preferable to selecting a favorable run.\n\n\\subsection{Controls, exposure, and the limit of generalization}\nThe inherited GR calculations can serve as known-answer control tasks. Carefully specified flawed derivations can test error detection; known counterexamples can test whether the system distinguishes non-entailment from a class-wide obstruction. Such controls should have independently checked answers and criteria established before model outputs are graded. Their usefulness must be tested, not assumed from this proposal.\n\nEvaluation should distinguish access to source physics from access to evaluation answers. The manuscripts may be legitimate task inputs, but repeating an answer supplied in them cannot demonstrate its independent discovery. Record which documents and retrieval sources were available. Keep assessment-only material and held-out checks separate where the task design permits, and report uncertainty about prior model exposure rather than claiming it can always be excluded.\n\nThis single ontology is a research case study. Even a strong checked result would support a claim about the demonstrated task, not general scientific competence. Broader evaluation would require additional problems, stable assessment criteria, repeated trials, and examination of failure cases. No pass rate, model ranking, cost comparison, or validated benchmark score is available in the present manuscripts.",
+    "source_domain": "Prospective controlled evaluation with exact tasks/information/tools/settings/resources, model versus workflow unit, interventions, repeated trials, controls and answer exposure.",
+    "source_specific_obligation": "Preserve all proposed protocol fields, unavailable measurement labels and generalization limits; no runs, scores, rankings, costs or validated benchmark are supplied.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-protocol",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/1"
+    }
+  },
+  {
+    "requirement_id": "B:S-related",
+    "selected_claim_ids": [
+      "S02"
+    ],
+    "source_statement": "\\section{Relationship to other gravitational approaches}\n\\subsection{Standard GR and preferred-structure theories}\nThe effective benchmark is ordinary GR. Congruence kinematics and Arnowitt--Deser--Misner (ADM) variables are standard ways to analyze that theory, not additional evidence for a source ontology. The word \\Aether{} must therefore be distinguished from its use in other actions.\n\nEinstein-aether theory introduces a dynamical unit timelike vector and studies its coupled gravitational modes \\parencite{JacobsonMattingly2001,JacobsonMattingly2004}. Ho\\v{r}ava's proposal instead uses anisotropic short-distance scaling and a different spacetime-symmetry setup \\parencite{Horava2009}. The present effective action introduces neither structure. A future source completion that produced observable preferred structure would need a new analysis rather than relying on this terminological distinction.\n\n\\subsection{Derivational and analogue approaches}\nSeveral established lines of work seek relations between Einsteinian dynamics and other principles. Jacobson's thermodynamic argument uses horizon entropy and the heat relation for local causal horizons \\parencite{Jacobson1995}. Induced-gravity arguments concern how gravitational terms can arise in an effective description of other fields \\parencite{Visser2002}. Self-coupling arguments begin with a defined gauge field and use consistency requirements to motivate nonlinear interactions \\parencite{Deser2004}. Analogue-gravity systems can reproduce aspects of effective Lorentzian propagation without automatically reproducing the full Einstein dynamics \\parencite{BarceloLiberatiVisser2011}.\n\nThese are comparisons of explanatory tasks, not derivations of the present proposal. Each begins with definite mathematical and physical assumptions. The untyped source placeholder here does not inherit their conclusions. Related questions about canonical reconstruction and uniqueness likewise require their own hypotheses; general covariance or four-dimensionality alone is not the missing argument.",
+    "source_domain": "Supplied comparisons with GR, Einstein-aether, Horava, thermodynamic, induced, self-coupling and analogue gravity; each has independent premises.",
+    "source_specific_obligation": "Preserve source citations and modest comparative statements; no transferred theorem, literature-wide absence claim or newly verified citation support.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-related",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/37"
+    }
+  },
+  {
+    "requirement_id": "B:S-rotation",
+    "selected_claim_ids": [
+      "G38"
+    ],
+    "source_statement": "Rotation requires additional care. The zero-angular-momentum observers used in a circular stationary-axisymmetric geometry are hypersurface normal and have zero vorticity, even though their angular velocity relative to an appropriate asymptotic reference can reflect frame dragging \\parencite{Gourgoulhon2010}. Conversely, rotating observers in flat spacetime can have nonzero vorticity. The congruence and reference observers must be specified before assigning a physical interpretation to rotational quantities.",
+    "source_domain": "ZAMO slicing and asymptotic reference versus timelike rotating flat observers.",
+    "source_specific_obligation": "Reuse explicit ZAMO and flat rotating counterexample obligations without equating coordinate rotation with gravitational curvature.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-rotation",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/34"
+    }
+  },
+  {
+    "requirement_id": "B:S-source",
+    "selected_claim_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06"
+    ],
+    "source_statement": "\\section{What is assumed about the source}\nThe source arena is denoted by $\\Sub$ and assumed to be a smooth four-dimensional manifold. It is not identified with the effective spacetime manifold $M$. Its dimension and smooth structure are primitive assumptions, not products of a source derivation. No particular metric, physical causal order, clock, or matter content is supplied on $\\Sub$.\n\nThe symbol $\\PhiSrc$ is a placeholder for a possible source-order or evolution structure. Its mathematical type remains unresolved. It has not been specified as a one-parameter flow, a vector field, a stochastic process, or a generator. The usual properties of a mathematical flow therefore cannot be inferred from its name. In particular, no parameter has been identified as physical time.\n\nIntrinsic ordered motion is the working physical hypothesis, not merely an alternative name for observer motion in GR. The proposed substrate is meant to generate the metric rather than move through a previously specified space. Observers belong to the same underlying reality; their accessible spatial and temporal relations would be local manifestations of its organization. This is the intended explanation, not a mechanism already constructed from $\\Sub$ and $\\PhiSrc$.\n\nExperienced space and S-time retain their roles in that hypothesis. A local spatial slice expresses the intended account of three-dimensional measurement, while S-time links temporal experience to ordered change. The present assumptions do not define an embedding of that slice in $\\Sub$, a monotone clock functional, or an explanation of subjective experience. They also do not authorize treating an unspecified source parameter as physical time. Foundations separates these conceptual commitments from the mathematical structures that a reconstruction must supply.\n\nThis restraint does not remove the original source question. It makes the proposed explanation evaluable in principle. A future source model must say what carries the order, what counts as a state or process, which transformations are allowed, and how a physical observer can obtain measurements from it. Until those relations exist, referring to $\\Sub$ as underlying reality is a hypothesis about physical interpretation, not an experimentally established fact.",
+    "source_domain": "Smooth four-dimensional source assumed; no type for PhiSrc, no embedding, monotone/calibrated source clock, states, transformations or measurement map.",
+    "source_specific_obligation": "Retain individual missing source objects from Foundations and require an explicit new source specification rather than naming observer motion as a mechanism.",
+    "source_disposition": "requires_specification",
+    "binding": {
+      "id": "B:S-source",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/25"
+    }
+  },
+  {
+    "requirement_id": "B:S-status",
+    "selected_claim_ids": [
+      "F03",
+      "F04",
+      "F09",
+      "F12",
+      "S03",
+      "S08"
+    ],
+    "source_statement": "\\section{Conclusion}\nThe \\Aflow{} Interpretation of Relativity presently combines a tentative source ontology with an adopted GR model. Observer congruences make its effective flow language precise, but do not convert that language into a derivation of spacetime, matter, or clocks. Its standard relativistic predictions are inherited under explicit matching conditions.\n\nThe proposal's unresolved question is therefore clear: can a defined source structure produce some or all of the effective relational and dynamical content without importing that content as a premise? The adopted GR model supplies an intelligible benchmark for addressing that question. This benchmark neither establishes the physical reality of the proposed source nor shows that all future source constructions must fail.\n\nThe dual research objective makes both constructive and negative results relevant, but it does not make either available by declaration. A useful first contribution is a checkable result about a defined source model, accompanied by a reproducible research record. A result against that model can still demonstrate capable reasoning. The project remains an open physical proposal and a proposed AI research case study until such evidence is produced.",
+    "source_domain": "Tentative source plus adopted GR, no source reality/bridge or universal failure evidence; proposed case study pending actual checkable results.",
+    "source_specific_obligation": "Retain conclusion's conditional benchmark and dual-outcome boundaries without claiming new science or AI performance.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-status",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/3"
+    }
+  },
+  {
+    "requirement_id": "B:S-stopping",
+    "selected_claim_ids": [
+      "S08"
+    ],
+    "source_statement": "\\section{Initial feasibility study and stopping conditions}\nThe first study should select one explicit development of the source proposal and one attainable mathematical question. A causal-geometry or clock-reconstruction target is a possible starting point, not a source assumption adopted here. The study should expose its premises, give a construction or admissible example where possible, and attempt a checkable implication or obstruction.\n\nA positive result justifies only the next task supported by its dependencies. For example, a metric construction may motivate a separate dynamics task; it does not complete that task in advance. A negative result should identify the exact restriction responsible and the alternatives it leaves open. An unresolved result should locate the missing step and preserve the failed attempts needed to avoid repeating them without new information.\n\nStop a run when its predefined resource limit is reached, when the declared result has been checked to the agreed standard, or when further work would change the question without authorization. New assumptions or a larger target belong in a new task version. The research deliverable is a claim with evidence and scope, not a requirement to reach either a positive or negative verdict at any cost.",
+    "source_domain": "One explicit source development and attainable target, dependency-based continuation, exact negative restriction and finite resource stop.",
+    "source_specific_obligation": "Keep construction versus assumption distinction, failed-attempt records and no forced positive/negative verdict; new assumptions create new version.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-stopping",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/2"
+    }
+  },
+  {
+    "requirement_id": "B:S-task-method",
+    "selected_claim_ids": [
+      "S03",
+      "F07",
+      "F08",
+      "F09",
+      "F11",
+      "F12"
+    ],
+    "source_statement": "\\section{A dual physics and AI research objective}\nThe project's physical aim is to determine whether a specified development of the source ontology can account for relativistic structure without importing the claimed result as a premise. A constructive derivation is one possible outcome. A rigorous obstruction within a declared model class is another. The program does not require a favorable verdict on the ontology to count the investigation as scientifically useful.\n\nThe second aim is to study AI-assisted research itself. A system must do more than generate a plausible account of gravity. It must formulate the question, keep assumptions distinct from consequences, check its calculations, seek counterexamples, and report uncertainty when an argument remains incomplete. A negative physical result can demonstrate successful reasoning; an attractive but invalid derivation cannot.\n\nSys4AI is the intended agentic AI framework for organizing research roles, tasks, tool use, and verification records. These are proposed uses in this project, not reported implementation results. The following protocol defines a research case study that could be implemented and independently assessed. It does not establish the performance of any particular model, agent arrangement, or software release.\n\n\\section{Task specification and the meaning of success}\n\\subsection{Freeze the question before assessing the answer}\nA task must identify a source version, its mathematical objects and laws, the admissible source models, and the permitted reconstruction maps. It must name the effective target and its physical domain. Examples of different targets are a local causal structure, an operational clock, gravitational dynamics in a controlled limit, and exact recovery of a specified classical GR model. A result about one target must not be promoted to another by changing the wording after the search.\n\nThe source assumptions need not be complete before AI participates. In a fixed-assumption audit, an agent analyzes the supplied proposal without adding premises. In open construction, it may propose missing definitions or laws, but must label every addition and explain its role. Changes create a new version of the question. The original and strengthened assumption sets must remain distinguishable in the record.\n\nA task must also address existence. An inconsistent source specification does not derive physically meaningful GR through a vacuous implication. An admissible example, a suitable existence argument, or an explicit unresolved existence condition is needed. A theorem may be conditional on such a condition, but its research status must state that dependence.\n\nThe protocol does not demand that every task derive all matter or every measured constant. A gravitational result may assume a particular matter sector, and an approximate result may apply only at certain scales. Those restrictions belong in the claim. The question is what explanatory content the source construction adds after its independently supplied inputs are accounted for.",
+    "source_domain": "Dual physics/reasoning objective, frozen source models/maps/targets, fixed versus open premises, nonvacuity and scope.",
+    "source_specific_obligation": "Keep assumptions, version changes and existence conditions explicit and distinguish adopted external matter/constants from explanatory achievements.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:S-task-method",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/38"
+    }
+  },
+  {
+    "requirement_id": "B:S-wave",
+    "selected_claim_ids": [
+      "G46"
+    ],
+    "source_statement": "Likewise, shear is not curvature itself. In a weak vacuum transverse--traceless (TT) wave, a chosen freely falling congruence has $\\sigma_{ij}=\\dot h^{\\TT}_{ij}/2$ at first order, while its tidal acceleration per unit separation involves $\\ddot h^{\\TT}_{ij}/2$. A static congruence can have zero shear in the presence of nonzero tides. Geometry gives these relations, the curvature convention, and the corrected Raychaudhuri identity in full.\n\nThe result is an effective interpretive vocabulary, not a source mechanism. All these quantities are calculated after $g$ and $u$ have been supplied. Declaring them to be manifestations of $\\PhiSrc$ without a map would rename target objects rather than derive them.",
+    "source_domain": "First-order weak vacuum TT and chosen freely falling observers; static zero shear may coexist with tides.",
+    "source_specific_obligation": "Reuse amplitude/derivative/separation-controlled wave and tidal obligations, keeping effective dictionary distinct from source mechanism.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:S-wave",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+        "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+      },
+      "json_pointer": "/source_requirements/35"
+    }
+  }
+]

@@ -1,0 +1,2211 @@
+{
+  "kind": "frozen_plan_scope_preservation",
+  "source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-preparation-plan244.json",
+    "sha256": "8ba957fc83b806e9d79a56c7baeb701684d728be7db7a2a8d54652a695b21828"
+  },
+  "plan_id": "PLAN-20261010-626FC890",
+  "requirements": [
+    {
+      "acceptance_criteria": [
+        "Selected accepted modules build in the recorded environment using `lean-toolchain`, reviewed Lake configuration, `lake-manifest.json`, and an exact compatible mathlib revision where required; versions are established from actual resolution and execution.",
+        "Shared definitions have one accepted home; routine proof acceptance does not fetch dependencies, run `lake update`, or silently change pins. Downloaded caches alone are not proof evidence, and generated dependency/build trees are distinguished from canonical sources."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make mathematical checks reproducible without changing dependencies during acceptance.",
+      "negative_requirements": [],
+      "outcome": "Provide one project-local Lean 4 workspace with pinned toolchain and dependency resolution sufficient for the selected real mathematics.",
+      "requirement_id": "REQ-001",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-014",
+        "SRC-015"
+      ],
+      "status": "active",
+      "title": "Provide a reproducible Lean workspace"
+    },
+    {
+      "acceptance_criteria": [
+        "Each new formally accepted mathematical claim resolves to a selected Lean declaration and current admitted evidence; comments, prose, a goal definition, an axiom declaration, and a PDF cannot substitute for a proved theorem.",
+        "Draft or incomplete candidate sources remain in granted workspaces outside accepted imports and accepted evidence exports. Existing result registers remain thin locators/status records; memory, ontology, and generated views do not become separately editable proof authorities."
+      ],
+      "dependencies": [
+        "REQ-001"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Give each formally accepted claim one authoritative mathematical source.",
+      "negative_requirements": [
+        "No incomplete candidates in accepted imports or proof exports.",
+        "No duplicate editable proof authorities."
+      ],
+      "outcome": "Make accepted Lean definitions, statements, and proofs authoritative for formal mathematics while keeping human exposition and operational records in their distinct roles.",
+      "requirement_id": "REQ-002",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003"
+      ],
+      "status": "active",
+      "title": "Make Lean the formal authority"
+    },
+    {
+      "acceptance_criteria": [
+        "Relevant formal sources and papers identify origin, assumptions, domain, dimension, conventions, and exact/approximate scope. Existing source assumptions are distinguished from any additional mathematical conditions needed by a selected argument.",
+        "The unresolved source-flow placeholder remains unresolved in source records and exposition; migration does not silently define it as a vector field, metric, clock, order relation, universal time, or evolution equation. Any later authorized open construction has a separate identified source development and explicit added premises; fixed-assumption audits retain their frozen premises."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep a format migration from silently supplying missing physics or importing its target.",
+      "negative_requirements": [
+        "No new source law or mathematical type for unresolved source flow during migration."
+      ],
+      "outcome": "Keep the Æther-Flow source proposal, adopted GR benchmark, source-recovery constructions, scoped countermodels, and Sys4AI software ontology explicitly distinguishable.",
+      "requirement_id": "REQ-003",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve scientific source boundaries"
+    },
+    {
+      "acceptance_criteria": [
+        "Records and exposition distinguish verified derivation, counterexample to entailment, scoped obstruction, and unresolved search, with explicit assumptions and target class. A failed tactic, timeout, exhausted search, or compiler success cannot be promoted into an unsupported scientific outcome.",
+        "Conditional results, benchmark results, interpretation, and unresolved goals are labeled at their actual strength, including in titles, abstracts, captions, and conclusions."
+      ],
+      "dependencies": [
+        "REQ-003"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep useful partial outcomes and negative results scientifically honest.",
+      "negative_requirements": [
+        "No impossibility claim from timeout, failed tactic or unsuccessful search."
+      ],
+      "outcome": "Preserve the meanings of assumptions, definitions, proofs, computations, interpretations, open specifications, and the four existing scientific outcome categories.",
+      "requirement_id": "REQ-004",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve claim categories and scientific outcomes"
+    },
+    {
+      "acceptance_criteria": [
+        "Review identifies physical premises represented by hypotheses, structures, definitions, instances, coercions, and imported benchmark objects; embedding the target in a premise or projecting it from a structure does not earn recovery credit.",
+        "Model existence is supported or explicitly unresolved. An unresolved existence condition prevents an unconditional recovery claim; counterexamples satisfy the hypotheses and violate the conclusion, and obstructions quantify over a declared reconstruction class."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent vacuous or circular proofs from receiving recovery credit.",
+      "negative_requirements": [
+        "No source-to-GR credit for an imported target premise or unsupported existence."
+      ],
+      "outcome": "Require admissible-model support and premise review appropriate to every claimed scientific outcome, independently of Lean compilation and logical-axiom inspection.",
+      "requirement_id": "REQ-005",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Retain nonvacuity and non-circularity checks"
+    },
+    {
+      "acceptance_criteria": [
+        "Under explicit real bilinearity, `c > 0`, and normalization `g(u,u) = -c^2`, define `P(v) = v + (g(u,v)/c^2)u` and actually check `g(u,P(v)) = 0` and `P(P(v)) = P(v)` through the accepted Lean path, with an explicit admissible example of the selected model assumptions.",
+        "Formal evidence and exposition identify this as an algebraic result in the adopted GR benchmark. They claim no source-to-spacetime derivation, global hypersurfaces, gravitational dynamics, complete measurement rules, or image dimension without separate proof. The same result is reused for publication and affected knowledge/reader verification."
+      ],
+      "dependencies": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prove the connected workflow with a meaningful existing benchmark result.",
+      "negative_requirements": [],
+      "outcome": "Use the existing observer rest-space projector as the first genuine result exercising the complete formal-to-human-publication route.",
+      "requirement_id": "REQ-006",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003"
+      ],
+      "status": "active",
+      "title": "Establish the real observer-projector result"
+    },
+    {
+      "acceptance_criteria": [
+        "A trusted exporter uses the pinned Lean environment/declaration APIs to identify the selected source, module, fully qualified name, declaration kind, complete statement, and relevant dependencies. Missing, empty, wrong-kind, or changed-target results fail acceptance.",
+        "Candidate edits cannot silently alter the frozen target or trusted exporter. A matching name, regex over source text, pretty-printed statement, or statement digest alone is insufficient; review also checks whether notation, coercions, instances, or structure fields changed the intended assumptions or physics."
+      ],
+      "dependencies": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent a candidate from proving a different or weakened target.",
+      "negative_requirements": [],
+      "outcome": "Bind proof acceptance to the frozen target, definitions, assumptions, imports, and actual elaborated declaration in the selected environment.",
+      "requirement_id": "REQ-007",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003"
+      ],
+      "status": "active",
+      "title": "Check the exact assigned declaration"
+    },
+    {
+      "acceptance_criteria": [
+        "The default policy permits `propext`, `Classical.choice`, and `Quot.sound` when used, rejects `sorryAx` and unapproved custom axioms in transitive proof dependencies, and handles any native-evaluation trust mechanism using the actual selected toolchain policy rather than a single historical-name search.",
+        "The pilot uses the stricter route without a native-trust extension. Recorded kernel-recheck evidence names selected modules, trusted dependencies, versions, and limits; unchanged qualified dependency evidence may be reused. Metaprogramming/build-hook/foreign-code additions require review, and deliberate kernel bypass is rejected."
+      ],
+      "dependencies": [
+        "REQ-001",
+        "REQ-007"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Expose and enforce the actual logical trust used by accepted results.",
+      "negative_requirements": [
+        "No sorryAx, unapproved custom axiom, native-trust pilot extension or kernel bypass."
+      ],
+      "outcome": "Apply a reviewed, version-specific axiom policy and compatible kernel-recheck route to accepted formal results.",
+      "requirement_id": "REQ-008",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-014"
+      ],
+      "status": "active",
+      "title": "Enforce the logical trust boundary"
+    },
+    {
+      "acceptance_criteria": [
+        "Evidence identifies source/module/declaration, approved target and source-model version, elaborated statement representation or versioned digest, relevant import/dependency closure, assumption origins, Lean/Lake/mathlib and exporter/verifier versions, actual command/exit/outcome, bounded diagnostics, axiom audit, kernel-recheck scope, model/scientific review references, and current admission owner.",
+        "Evidence reports actual observations and trust limits, preserves reproducible sources, and avoids unnecessary expanded proof-term copies in memory notes, papers, or duplicate registries."
+      ],
+      "dependencies": [
+        "REQ-007",
+        "REQ-008"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make proof acceptance independently inspectable and version-bound.",
+      "negative_requirements": [],
+      "outcome": "Retain bounded, version-bound evidence sufficient to identify and reproduce each admitted formal check.",
+      "requirement_id": "REQ-009",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-008",
+        "SRC-027"
+      ],
+      "status": "active",
+      "title": "Retain reproducible formal evidence"
+    },
+    {
+      "acceptance_criteria": [
+        "Every inventory item has exact provenance and one justified disposition: `formalized_checked`, `formalized_conditional`, `formal_statement_only`, `legacy_argument_unformalized`, `interpretive_or_methodological`, `requires_specification`, or `superseded_with_reason`; reviewed successors retain predecessor links.",
+        "A retained unformalized mathematical item identifies its specific missing proof step, specification, model-existence support, or library dependency and keeps its readable argument. A blanket classification of all post-pilot mathematics as unformalized does not satisfy this requirement; equations, code lines, and comments are not inflated proof-coverage counts.",
+        "Interpretation and methodology are not treated as missing theorems. A complete workflow or converted publication family is not reported as full mathematical formalization while any relevant obligations remain open."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-009"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent the pilot or file conversion from masquerading as corpus-wide formalization.",
+      "negative_requirements": [
+        "No blanket post-pilot unformalized disposition merely to avoid formalization."
+      ],
+      "outcome": "Inventory every substantive definition, proposition, derivation, and central claim, and formalize well-specified existing mathematics in dependency order beyond the initial pilot.",
+      "requirement_id": "REQ-010",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-025",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Account for formalization across the corpus"
+    },
+    {
+      "acceptance_criteria": [
+        "Current records support exact Lean declaration identity, stable Typst labels/composition, and source spans for provenance; a span or narrative label cannot satisfy proof acceptance. Existing nested `{path, sha256}` references retain their owner contract rather than acquiring incompatible fields globally.",
+        "Current manifests declare human entrypoints, includes, bibliography, figures, template/fonts, formal evidence, correspondence reviews, and PDF destinations; formal build inputs remain distinct from publication entrypoints. Validators enforce every chosen schema feature, reject placeholders, and preserve cycle, mode, ownership, source, and scientific checks.",
+        "Existing intake, chain, assembly, family, and result-register routes carry the new references without a competing database or Task lifecycle. Historical viewing does not import a TeX runner, and new version-1 TeX builds are refused after cutover."
+      ],
+      "dependencies": [
+        "REQ-002",
+        "REQ-009"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Connect new formats through the existing strict owners without corrupting history.",
+      "negative_requirements": [],
+      "outcome": "Provide version-2 successors to affected research and artifact contracts with typed formal/narrative locators and explicit output mappings, preserving immutable version-1 history.",
+      "requirement_id": "REQ-011",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-008",
+        "SRC-010",
+        "SRC-011",
+        "SRC-012",
+        "SRC-022",
+        "SRC-027",
+        "SRC-028",
+        "SRC-029"
+      ],
+      "status": "active",
+      "title": "Version research and delivery interfaces"
+    },
+    {
+      "acceptance_criteria": [
+        "A result can truthfully show a checked conditional theorem, no claimed source recovery, reviewed narrative, and pending PDF review without collapsing these into a single `verified` flag. Task completion, ontology approval, readable prose, and a successful build do not substitute for other acceptance gates.",
+        "Correspondence review is identified as an attributable scientific/editorial judgment about exact versions, not a kernel proof of arbitrary prose equivalence."
+      ],
+      "dependencies": [
+        "REQ-004",
+        "REQ-011"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Avoid treating one kind of approval as proof of another kind of success.",
+      "negative_requirements": [],
+      "outcome": "Maintain independent formal-statement/proof, scientific argument/outcome/review, computation, narrative correspondence, editorial, build, visual, Task, and distribution statuses.",
+      "requirement_id": "REQ-012",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-006",
+        "SRC-008",
+        "SRC-011",
+        "SRC-027",
+        "SRC-029"
+      ],
+      "status": "active",
+      "title": "Keep acceptance dimensions separate"
+    },
+    {
+      "acceptance_criteria": [
+        "Scientific assignments read the complete parent, unchanged specialization with verified digest `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`, the project adapter, and their exact evidence/edit boundary in that order; actual versions and provenance remain attributable.",
+        "The adapter limits old LaTeX-preservation duties to historical input under the explicit format migration and retains scientific integrity, claim strength, citation, explanation, edit-mode, and family-consistency duties. No original skill digest or adoption receipt is forged to conceal the addition."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Preserve the exact scientific-writing behavior while explicitly adapting format.",
+      "negative_requirements": [
+        "Do not change the pinned physics-writing specialization bytes."
+      ],
+      "outcome": "Retain the complete communication parent and exact installed physics-writing specialization, adding a narrow project adapter for Lean formal sources and native Typst exposition through supported package ownership.",
+      "requirement_id": "REQ-013",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-007"
+      ],
+      "status": "active",
+      "title": "Preserve the writing skills with a format adapter"
+    },
+    {
+      "acceptance_criteria": [
+        "Each central theorem has a readable statement, decisive assumptions, important proof steps or a sufficient proof outline, and supported physical interpretation. Translation packets identify the checked statement, lemma relationships, notation, scope, and relevant documented research decisions; external or numerical evidence is classified separately.",
+        "Tactic transcripts, theorem-name lists, and code dumps do not constitute the paper. Explanatory derivations are supported by actual results or separately checked; failed approaches and research history are included only when documented. Abstracts and conclusions preserve decisive conditions and unresolved limitations."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-013"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Let physics readers understand supported reasoning without reading tactic scripts.",
+      "negative_requirements": [],
+      "outcome": "Produce editable human research accounts that explain the question, assumptions, argument, findings, interpretation, and limits without requiring knowledge of Lean tactics.",
+      "requirement_id": "REQ-014",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-007",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Produce understandable physics exposition"
+    },
+    {
+      "acceptance_criteria": [
+        "Stable claim/result identifiers, Typst labels, formal or other evidence references, and exact review/status records are connected in the existing research register or a minimal document-specific sidecar; duplicate authorities are avoided.",
+        "Checks reject missing links, unknown labels, stale hashes, and incompatible statuses. Attributable review compares quantifiers, premises, domain, equality/approximation, locality, dimensions, solution class, and repeated claims across the abstract, captions, discussion, and conclusion; automated checks do not claim arbitrary semantic equivalence."
+      ],
+      "dependencies": [
+        "REQ-009",
+        "REQ-011",
+        "REQ-012",
+        "REQ-014"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make the relationship between prose and its exact evidence reviewable.",
+      "negative_requirements": [],
+      "outcome": "Bind every central manuscript claim and displayed result statement to exact formal evidence or an explicitly classified non-formal source, with current correspondence review.",
+      "requirement_id": "REQ-015",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-007",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Make claim correspondence auditable"
+    },
+    {
+      "acceptance_criteria": [
+        "Conditional theorems, unproved formal goals, failed routes, and specification gaps can have native editable exposition and PDFs with visible status and limitations. Such outputs cannot enter the accepted-proof route or imply an unsupported scientific outcome."
+      ],
+      "dependencies": [
+        "REQ-004",
+        "REQ-012",
+        "REQ-014"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep unfinished research understandable without inflating its acceptance status.",
+      "negative_requirements": [],
+      "outcome": "Support readable research drafts and incomplete notes separately from accepted-result publication.",
+      "requirement_id": "REQ-016",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-006",
+        "SRC-028",
+        "SRC-029"
+      ],
+      "status": "active",
+      "title": "Retain a truthful route for unfinished research"
+    },
+    {
+      "acceptance_criteria": [
+        "Current PDFs build from pinned local Typst tooling, a small reviewed template, explicit includes, declared local bibliography, figures, fonts, and any necessary selected packages. Human prose remains directly editable; generated fragments are bounded and untrusted imported data is not evaluated as executable Typst.",
+        "No online Typst account or unnecessary community package is required. A TeX-based blueprint, Markdown/Pandoc-to-LaTeX route, hosted LaTeX service, or MathJax/KaTeX-to-PDF substitute is not used as the production publisher; failure reports the actual non-TeX-path problem."
+      ],
+      "dependencies": [
+        "REQ-013",
+        "REQ-014"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Remove publication dependence on TeX while keeping human sources editable.",
+      "negative_requirements": [
+        "No TeX engine, Biber/BibTeX, LaTeX conversion service or hidden fallback."
+      ],
+      "outcome": "Provide a reproducible native Typst publication route with editable prose and mathematics, independent of TeX engines, Biber/BibTeX, and hidden TeX conversion or fallback services.",
+      "requirement_id": "REQ-017",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-014",
+        "SRC-015"
+      ],
+      "status": "active",
+      "title": "Publish directly from native Typst"
+    },
+    {
+      "acceptance_criteria": [
+        "The current authoritative bibliography is compared with the comprehensive embedded source and converted to native data retaining APA formatting, citation identity, author/diacritic/title/date/DOI/URL meaning, and cross-paper references; governance's JSON-subset-of-YAML format remains distinct from publication bibliography data.",
+        "Meaningful macros/labels have traceable native equivalents; source-order symbols remain distinct from observer/target quantities, and signature, index placement, units/constants, measures, and approximation signs retain their meaning. Existing meaningful figures, captions, units, source credit, visible attribution, and intentional metadata choices are preserved; PDF author metadata is not filled from a machine account.",
+        "One-time converters may read historical `.bib` or TeX bytes without invoking TeX/Biber; they are migration aids, not active build dependencies. Unrelated figure replacement and indiscriminate escape removal are excluded."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-017"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Protect scientific meaning, references, figures and attribution during conversion.",
+      "negative_requirements": [
+        "No fabricated citations, silent notation changes or metadata from the local account."
+      ],
+      "outcome": "Preserve the corpus's scientific content and citation meaning while converting its bibliography, mathematical notation, labels, figures, and attribution to the native publication route.",
+      "requirement_id": "REQ-018",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-007",
+        "SRC-023",
+        "SRC-025",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve references, notation, figures, and attribution"
+    },
+    {
+      "acceptance_criteria": [
+        "The current family covers `aether-flow-ontology`, `aether-flow-consistency`, `aether-flow-dynamics`, `aether-flow-exact-closure-flagship-article`, `aether-flow-exact-closure-note`, `aether-flow-exact-closure-sequence-overview`, `aether-flow-foundations`, `aether-flow-geometry`, and `aether-flow-relativistic-recovery` with their existing `document_id` and `pdf_path` values.",
+        "Explicit mappings identify each paper's native entrypoint, dependencies, formal results/coverage, accepted delivery, original recovery PDF, and last accepted predecessor. Scientific roles and required content remain intact; sharing exposition requires actual agreement of content and assumptions. The old page count is not an acceptance target."
+      ],
+      "dependencies": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018",
+        "REQ-020"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Deliver the entire established paper family at stable reader-facing destinations.",
+      "negative_requirements": [],
+      "outcome": "Deliver native non-TeX editable sources and reviewed replacement PDFs for the comprehensive manuscript and all eight standalone manuscripts, preserving stable identities and canonical PDF destinations.",
+      "requirement_id": "REQ-019",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-007",
+        "SRC-011",
+        "SRC-022",
+        "SRC-025",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Migrate the complete nine-paper family"
+    },
+    {
+      "acceptance_criteria": [
+        "Existing suitable staging, exact-input, admission, review, promotion, and publication-journal mechanisms are retained while engine-specific passes and dependency recording are replaced. Formal and publication dependencies are explicitly accounted for; a `.lean` file is not treated as a PDF entrypoint.",
+        "Every page of every delivered replacement PDF is inspected for equations, symbols, citations, references, figures, breaks, missing glyphs, clipping, and overlap, bound to exact input/tool/build/PDF/rendered-page versions. Missing citations and material layout defects block delivery; prior TeX page reviews do not qualify newly rendered output.",
+        "Layout corrections trigger review of affected and reflowed pages; unchanged evidence is reused only with valid version/context bindings. Rendering alone neither changes canonical PDFs nor approves scientific claims or knowledge publication."
+      ],
+      "dependencies": [
+        "REQ-011",
+        "REQ-015",
+        "REQ-017",
+        "REQ-021"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent a build success or sampled pages from bypassing actual delivery review.",
+      "negative_requirements": [
+        "No promotion without current all-page visual review and admitted owner."
+      ],
+      "outcome": "Adapt the existing delivery lifecycle so a successful build yields a pending-review candidate and only an admitted current owner can promote an exactly reviewed output.",
+      "requirement_id": "REQ-020",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-007",
+        "SRC-009",
+        "SRC-012",
+        "SRC-013",
+        "SRC-023",
+        "SRC-025"
+      ],
+      "status": "active",
+      "title": "Preserve staged delivery and all-page review"
+    },
+    {
+      "acceptance_criteria": [
+        "Candidate execution cannot access secrets or unrelated directories, alter the verifier/frozen target/owner controls, or write canonical publication destinations. Lake subprocesses, local fonts/packages, process supervision, and read/write/network boundaries are addressed by actual profile evidence.",
+        "Time, process, memory, diagnostic, and output bounds are selected using the real pilot and host. Old Darwin TeX qualification is not presented as Lean/Typst qualification or cross-platform evidence; cooperative checks and observed host enforcement are distinguished.",
+        "Required provisioning occurs only under its own authorization. A missing dependency, unsupported boundary, or failed command produces a specific blocked state without broadening access, weakening checks, or installing tools implicitly."
+      ],
+      "dependencies": [
+        "REQ-001",
+        "REQ-017"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Bound executable code and its subprocesses using the actual local host.",
+      "negative_requirements": [],
+      "outcome": "Run Lean/Lake and Typst through a reviewed, host-qualified local execution profile with declared inputs, permitted staging outputs, resource limits, cancellation, and no default network access.",
+      "requirement_id": "REQ-021",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-007",
+        "SRC-009",
+        "SRC-010",
+        "SRC-012",
+        "SRC-014",
+        "SRC-015",
+        "SRC-023",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Bound the new executable environment"
+    },
+    {
+      "acceptance_criteria": [
+        "Proof changes recheck formal evidence and provenance; theorem types, assumptions, definitions, or relevant instances stale affected scientific/correspondence acceptance. Prose changes re-review the affected explanation without reproving unchanged mathematics, and template/bibliography/font/rendering changes stale affected PDF evidence.",
+        "Toolchain, library, verifier/exporter, trust-policy, normalizer, or source-selection changes invalidate their affected products. Relevant transitive dependencies are included; records avoid self-hash cycles. Failed checks never reuse an old pass as current, and readers distinguish current, stale, unavailable, historical, and unverified evidence as applicable."
+      ],
+      "dependencies": [
+        "REQ-009",
+        "REQ-011",
+        "REQ-012",
+        "REQ-015"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Ensure changes cannot leave unsupported evidence appearing current.",
+      "negative_requirements": [],
+      "outcome": "Propagate relevant source, assumption, dependency, tool, policy, and publication changes to the affected acceptance and derived-status records without invalidating unrelated current evidence.",
+      "requirement_id": "REQ-022",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-009",
+        "SRC-011",
+        "SRC-012",
+        "SRC-013",
+        "SRC-016",
+        "SRC-017",
+        "SRC-022",
+        "SRC-023"
+      ],
+      "status": "active",
+      "title": "Invalidate affected evidence when its basis changes"
+    },
+    {
+      "acceptance_criteria": [
+        "Before a canonical PDF replacement, preserve its exact accepted predecessor and expected current destination hash; journal completed replacements and update family/current pointers through supported owner operations. Earliest `original_pdf` recovery references are not repurposed as the newest predecessor.",
+        "Build failures retain the last good PDF as historical; mixed editions after interruption are explicit and recoverable through the exact recorded request and current ownership/hash checks. Recovery does not overwrite later unrelated user edits or claim multi-file atomicity for sequential replacements.",
+        "Historical inspection remains format-neutral and does not invoke an old TeX backend. An unavailable new runtime can expose a clearly historical accepted paper but cannot silently reactivate TeX or reuse the one-request historical `refresh_publication.py` route as a general migration command."
+      ],
+      "dependencies": [
+        "REQ-011",
+        "REQ-020",
+        "REQ-022"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Retain recoverability and attributable predecessors during a staged cutover.",
+      "negative_requirements": [
+        "No silent rollback over later user changes; no false multi-file atomicity claim."
+      ],
+      "outcome": "Preserve exact historical sources, accepted predecessors, earliest recovery copies, and per-operation publication evidence across failures and interruptions.",
+      "requirement_id": "REQ-023",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-007",
+        "SRC-008",
+        "SRC-009",
+        "SRC-010",
+        "SRC-012",
+        "SRC-013",
+        "SRC-021",
+        "SRC-023",
+        "SRC-025",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve recoverable publication history"
+    },
+    {
+      "acceptance_criteria": [
+        "Affected configuration, suffix filters, collectors, normalizers, and producer inventories support the new formats with bounded source handling. Accepted declaration metadata supplies formal identity; previews without it remain unverified, and lookup neither executes Lean/Typst nor triggers reindexing or services.",
+        "Dependency trees, `.lake/`, candidate workspaces, staging, and historical TeX are excluded from current research selection. Formal source, exposition, and PDF views share identity only with evidence; they are not counted as independent corroborating sources or merged merely by similar titles."
+      ],
+      "dependencies": [
+        "REQ-009",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make the new formal and human sources usable by existing retrieval.",
+      "negative_requirements": [
+        "No compilation, service start or reindex during ordinary lookup."
+      ],
+      "outcome": "Make the current research corpus retrievable from accepted Lean evidence and approved Typst narratives or their supported readable projections, retiring active TeX normalization and selections.",
+      "requirement_id": "REQ-024",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-016",
+        "SRC-018",
+        "SRC-024",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Update memory selection and normalization together"
+    },
+    {
+      "acceptance_criteria": [
+        "Relevant obsolete recommendations gain attributable successors/corrections without bulk rewriting history; backend ordinary writers do not bypass canonical publication, and `.sys4ai/` is not deleted wholesale. Changed normalizer/configuration evidence is reflected in cache freshness.",
+        "One representative lookup returns the pilot's readable meaning, actual formal reference, assumptions, scientific domain, and current status without presenting a superseded TeX projection as current. Unaccepted sibling drafts never enter shared searchable memory or another solver's frozen packet."
+      ],
+      "dependencies": [
+        "REQ-006",
+        "REQ-022",
+        "REQ-024"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Preserve canonical knowledge ownership and independent research inputs.",
+      "negative_requirements": [
+        "No wholesale .sys4ai deletion or publication of sealed sibling drafts."
+      ],
+      "outcome": "Publish scoped memory changes and rebuild affected derived products only through the existing owner, preserving canonical notes, durable configuration, pending journals, and independent research inputs.",
+      "requirement_id": "REQ-025",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-006",
+        "SRC-016",
+        "SRC-018",
+        "SRC-024",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Preserve memory ownership and research isolation"
+    },
+    {
+      "acceptance_criteria": [
+        "Existing suitable terms are reused; only missing declaration, assumption/model, formal-check, manuscript, and relationship meanings are added with supported domain/range/cardinality/provenance. Pinned contexts/core hashes and field rules remain intact; graph approval is not mathematical proof.",
+        "Exact permitted source files and supported line/section/JSON-pointer bindings identify the selected Lean declaration or accepted record. No wildcard source allowlist or unsupported `lean:` locator is assumed. Stable IDs retain meaning; changed meanings receive attributable replacement/deprecation, and stale hashes remain stale until owner-approved rebinding.",
+        "One exact pilot lookup resolves current formal/narrative evidence. Generated wiki/read projections follow canonical acceptance and are not hand-edited."
+      ],
+      "dependencies": [
+        "REQ-006",
+        "REQ-009",
+        "REQ-011",
+        "REQ-012",
+        "REQ-022"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Represent sourced meanings without turning graph approval into proof.",
+      "negative_requirements": [
+        "No pinned core/context rewrite, wildcard source allowlist or unsupported locator."
+      ],
+      "outcome": "Represent the required formal/narrative meanings and evidence links through the existing ontology owner and strict project-local JSON-LD extension mechanisms.",
+      "requirement_id": "REQ-026",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-019",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Extend ontology bindings through the existing profile"
+    },
+    {
+      "acceptance_criteria": [
+        "Applicable readers, filters, selections, configuration hashes, and required packaged assets support approved `.lean`, `.typ`, and PDF content. The paper is the primary reading experience, with visible status and relevant formal-source access.",
+        "Hidden/sensitive paths, Task internals, control records, and verification directories retain their protections. An owner-produced non-secret status projection may expose needed evidence under an approved path; reads preserve bounded access, loopback, session, Host/Origin, and source-confinement controls without compilation, approval, publication, or general-filesystem endpoints.",
+        "One representative reader session resolves the pilot paper, permitted source, and actual status, including affected stale-state handling."
+      ],
+      "dependencies": [
+        "REQ-006",
+        "REQ-011",
+        "REQ-012",
+        "REQ-022"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Let readers reach papers and evidence without gaining code-execution privileges.",
+      "negative_requirements": [
+        "No browser compiler, publication/approval endpoint or general filesystem reader."
+      ],
+      "outcome": "Let the existing read-only Project app expose approved native sources, human papers, and accurate research status through its current confined reader model.",
+      "requirement_id": "REQ-027",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-017",
+        "SRC-020",
+        "SRC-024",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Keep the Project app a confined reader"
+    },
+    {
+      "acceptance_criteria": [
+        "Fresh role discovery and complete paired-file reads precede changes or assignments; updates use the role owner and generated catalog. Exact manager ownership, effective settings, current native receipts, category teams, independent candidates/reviews, and separate implementation duties retain their governing requirements.",
+        "Material discussion identifies affected result/source versions and assumptions, uses bounded diagnostics, and preserves sealed candidates and first assessments. Shared-definition changes follow stop/reconciliation and refreshed-input rules; votes, discussion closure, and claimed approval cannot replace formal evidence or owner acceptance."
+      ],
+      "dependencies": [
+        "REQ-002",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Integrate new duties within existing roles, teams and sole-writer authority.",
+      "negative_requirements": [
+        "No weakening category teams, native receipts or independent first assessments."
+      ],
+      "outcome": "Update relevant existing role pairs and workflow duties for formal research, scientific interpretation, Typst delivery, knowledge proposals, and accountable acceptance without replacing the Task or collaboration system.",
+      "requirement_id": "REQ-028",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-006",
+        "SRC-010",
+        "SRC-021",
+        "SRC-027"
+      ],
+      "status": "active",
+      "title": "Adapt role and collaboration duties"
+    },
+    {
+      "acceptance_criteria": [
+        "Affected README/specifications, research/publication/workflow/runtime guidance, relevant skill routing, and document-ownership classifications agree on the new active formats. No active instruction simultaneously mandates TeX for the migrated workflow; source, editable narrative, derived output, and history retain appropriate ownership classes.",
+        "A compact supersession map links earlier format obligations, including `TRD-20261001-6F1EB1A4` REQ-042, to the replacement requirements while preserving old TRDs, Tasks, plans, and reports verbatim. Only format-specific duties are replaced; scientific, review, recovery, and authority constraints remain.",
+        "Protected authority/package changes use supported review/adoption/rebinding with prior receipts retained. Root governance is changed only if demonstrably necessary; hashes are not edited to fabricate authorization. Curator proposals remain within existing scope and do not install, reprove, rewrite manuscripts, or create a background service automatically."
+      ],
+      "dependencies": [
+        "REQ-011",
+        "REQ-013",
+        "REQ-028"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Remove contradictory active format rules without rewriting past authority.",
+      "negative_requirements": [
+        "No forged authority/package hashes or historical requirement rewrites."
+      ],
+      "outcome": "Establish coherent current Lean/Typst policies and package bindings while retaining exact historical requirements, receipts, and protected owner authority.",
+      "requirement_id": "REQ-029",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-005",
+        "SRC-006",
+        "SRC-007",
+        "SRC-018",
+        "SRC-019",
+        "SRC-020",
+        "SRC-021",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Replace active format rules through supported owners"
+    },
+    {
+      "acceptance_criteria": [
+        "A complete local active-dependency inventory classifies source, execution, instructions, knowledge selections, and historical exceptions, covering real entrypoints/configuration and relevant TeX/Biber/BibTeX artifacts. Historical scientific language, native Typst math syntax, and retained evidence are not mistaken for active TeX dependencies.",
+        "A current result is authored, checked, explained, rendered, reviewed, retrieved, and displayed with TeX/Biber unavailable to that route. Static inventory, declared dependencies, actual subprocess evidence, and the execution profile together exclude absolute-path or hidden fallback use; a restricted `PATH` alone is insufficient.",
+        "Historical TeX initially stays at its existing paths as preserved input excluded from active builds/retrieval, and obsolete launch code is inert. No source is misleadingly renamed as Lean, no historical reference is silently broken, and optional archive relocation remains separate work."
+      ],
+      "dependencies": [
+        "REQ-017",
+        "REQ-019",
+        "REQ-021",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-029"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Demonstrate complete removal of active TeX rather than hiding it behind a new interface.",
+      "negative_requirements": [
+        "No global TeX removal, hidden fallback or misleading extension rename."
+      ],
+      "outcome": "Eliminate active TeX authoring, engines, bibliography tooling, auxiliary processing, normalizers, templates, source selections, and hidden fallbacks from the migrated research-to-reader route.",
+      "requirement_id": "REQ-030",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-013",
+        "SRC-017",
+        "SRC-018",
+        "SRC-019",
+        "SRC-020"
+      ],
+      "status": "active",
+      "title": "Remove active TeX while retaining historical input"
+    },
+    {
+      "acceptance_criteria": [
+        "The execution baseline inventories relevant current sources, active records, all nine identities, bibliography, package receipts, and affected selections before replacement; later changes are reconciled and uncommitted user work is preserved. Existing suitable Python/runtime support remains usable, and generated caches are not confused with canonical `.lean`, `.typ`, evidence, configuration, or PDFs.",
+        "No root-level `lake init` overwrites the repository, no wholesale `.gitignore` replacement occurs, and no sibling/depot/global TeX or font removal occurs. Dependency provisioning, owner publication, canonical replacement, Git activity, and external distribution each retain their applicable separate authorization."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Protect unrelated work, retained state and separate action permissions.",
+      "negative_requirements": [
+        "No sibling/depot edits, wholesale .gitignore replacement or unauthorized external action."
+      ],
+      "outcome": "Confine future migration changes to the selected project's authorized scope while preserving unrelated local work, shared environments, durable state, and external-action boundaries.",
+      "requirement_id": "REQ-031",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-010",
+        "SRC-014",
+        "SRC-015",
+        "SRC-018",
+        "SRC-019",
+        "SRC-021"
+      ],
+      "status": "active",
+      "title": "Preserve project and action boundaries"
+    },
+    {
+      "acceptance_criteria": [
+        "Gate A observes real assigned-theorem acceptance and two isolated negative variations on one small temporary candidate: an incomplete dependency and a changed target, restored between variations so failures cannot mask each other. Necessary boundary denial/cancellation probes address only the changed runtime.",
+        "Gate B supplies the classified active-TeX audit and actual TeX-free route execution. Gate C checks correspondence/citations and every delivered page, observes one relevant isolated freshness change, and checks one representative memory lookup, exact ontology/source lookup, and reader session for the real result.",
+        "Valid existing tests are retained; intentionally replaced TeX expectations are updated without weakening ownership/security tests. Unchanged evidence is reused with exact bindings. There is no broad test campaign, new test framework, synthetic replacement corpus, coverage quota, or repeated successful batch without a changed basis."
+      ],
+      "dependencies": [
+        "REQ-006",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-030"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Use a small set of checks that exposes concrete migration failures.",
+      "negative_requirements": [
+        "No new testing framework, broad campaign, coverage quota or redundant successful batch."
+      ],
+      "outcome": "Verify the full migration using H01's three focused gates, reusing the real projector result and actual nine-document batch, with only additional checks justified by concrete changed behavior.",
+      "requirement_id": "REQ-032",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-009",
+        "SRC-013",
+        "SRC-014",
+        "SRC-022",
+        "SRC-023",
+        "SRC-024",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Verify only the essential changed paths"
+    },
+    {
+      "acceptance_criteria": [
+        "The handoff identifies the pinned workspace, native papers/bibliography, versioned schemas/adapters, family and claim-disposition maps, active policies/writing adapter, current knowledge/reader configuration, all nine replacement PDF locations, and minimal attributable acceptance evidence.",
+        "The report maps requirements to actual checks, names commands and observed outcomes, identifies preserved history and changed files, and lists exact remaining proof, specification, model-existence, API, correspondence, or runtime limitations. Routine-use commands are verified against installed help/behavior.",
+        "Installation, source inspection, proof acceptance, scientific review, build, visual review, retrieval, and end-to-end observation are stated at the level reached. A pilot-only result is not full migration; converted papers are not all mathematics proved; migration is not GR recovery. Untested or unqualified behavior remains explicit."
+      ],
+      "dependencies": [
+        "REQ-010",
+        "REQ-019",
+        "REQ-023",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make completion and remaining scientific work assessable from actual evidence.",
+      "negative_requirements": [],
+      "outcome": "Deliver the usable migrated artifacts and a concise report separating workflow migration, publication-family migration, and actual mathematical formalization.",
+      "requirement_id": "REQ-033",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-009",
+        "SRC-025",
+        "SRC-026"
+      ],
+      "status": "active",
+      "title": "Deliver an evidence-bound migration handoff"
+    }
+  ],
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Every item has exact source, domain/assumptions, target, paper/result, dependencies and one supported disposition with current evidence or an individual unresolved obligation.",
+        "Interpretation/methodology is distinguished from mathematical claims, and no blanket post-pilot deferral substitutes for formalization.",
+        "Shared-definition changes follow manager stop/reconciliation and input refresh; paper work has explicit exclusive writes and no assumed parallel execution."
+      ],
+      "action": "Inventory every substantive definition, derivation and central claim across the nine papers and active research; assign bounded paper packets, exact dependencies and one home for shared accepted mathematics.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-013"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-015",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "Equation or code-line counts are not formalization coverage."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "Research/lean-migration-map.json",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-014",
+      "title": "Freeze corpus claims and shared formal homes",
+      "verification_steps": [
+        "Walk all chapters/sections and central displayed statements forward into the inventory and reverse-check every item.",
+        "Identify exact missing proof, specification, model support or actual library dependency for each unresolved item.",
+        "Inspect paper packet and shared-module dependencies before actual role/team selection."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Foundations paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Retain the source arena and unresolved source-flow type separately from the adopted GR objects; reuse only the actually proved projector scope.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-014"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_foundations.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-015",
+      "title": "Migrate Foundations",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Geometry paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Preserve rest-space/congruence identities, curvature and Raychaudhuri conventions, local/global distinctions and weak-wave approximation limits.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_geometry.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-016",
+      "title": "Migrate Geometry",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Dynamics paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Keep adopted action/field equations, matter/conservation, measurements and weak-field premises distinct from an actual source-dynamics recovery.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015",
+        "TASK-016"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_dynamics.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-017",
+      "title": "Migrate Dynamics",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Consistency paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Retain admissible-background, gauge, linearization, Hamiltonian/mode and flat-radiative scope; no finite benchmark calculation becomes a universal source obstruction.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-016",
+        "TASK-017"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_consistency.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-018",
+      "title": "Migrate Consistency",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Relativistic Recovery paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Preserve adopted measurement, causal, weak-field, redshift, cosmological and observer relations and the precise extent of any recovery statement.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015",
+        "TASK-016",
+        "TASK-017"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-019",
+      "title": "Migrate Relativistic Recovery",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Exact Closure Note paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Bind effective-model, clock/light, cosmological and observer statements to shared benchmark results and preserve the open source derivation.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-017",
+        "TASK-018",
+        "TASK-019"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_note.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-020",
+      "title": "Migrate the Exact Closure Note",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Sequence Overview paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Synchronize article contributions, shared limits and feasibility stages with actual current results; methodology requires no fabricated theorem.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-021",
+      "title": "Migrate the Sequence Overview",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the Flagship Article paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Preserve the conceptual synthesis, comparisons and AI evaluation protocol; invent no benchmark scores, research history or source-to-GR result.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020",
+        "TASK-021"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-022",
+      "title": "Migrate the Flagship Article",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+        "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+        "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+      ],
+      "action": "Migrate the comprehensive manuscript paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Retain all eight scientific chapters and bibliography; share sections only where their actual content/assumptions agree and avoid duplicated formal authorities.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020",
+        "TASK-021",
+        "TASK-022"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "risks": [
+        "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/aether_flow_ontology.typ",
+        "aether-flow-ontology/lean/AEtherFlow/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-023",
+      "title": "Assemble the Comprehensive Manuscript",
+      "verification_steps": [
+        "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+        "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+        "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Every active problem identified in TASK-001 has typed formal/narrative references, exact scope/status and immutable predecessor links; old audit statements and receipts stay unchanged.",
+        "All nine document IDs and pdf_path values remain stable, with explicit native dependencies, formal coverage, accepted delivery, earliest original_pdf and latest predecessor.",
+        "Current research companions use native sources and reviewed PDFs or report a concrete blocking delivery state; historical-only records are never falsely revalidated.",
+        "The staged v2 family is a candidate, not a current publication pointer; existing canonical family/source/output associations remain intact until owner publication."
+      ],
+      "action": "Create v2 successors for active TeX-based problems, including the retained source-boundary audit, and an explicit nine-paper native source/output map. Keep the existing audit root records exact and place explicit v2 successors under Research/Problems/source-boundary-audit/migration-v2/; consumers select the successor explicitly. Stage the v2 family candidate in the admitted evidence workspace; leave the live Research/manuscript-family.json bound to its last accepted edition until TASK-031.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-023"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-005",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-016",
+        "REQ-019",
+        "REQ-022",
+        "REQ-023"
+      ],
+      "risks": [
+        "Migration must not rewrite a completed Task or repurpose original_pdf."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "Research/Problems/source-boundary-audit/migration-v2/",
+        "Research/Problems/observer-rest-projector/",
+        "Research/lean-migration-map.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-024",
+      "title": "Migrate active records and the family map",
+      "verification_steps": [
+        "Validate real v2 family/problem records and inspect source, original recovery and predecessor hashes.",
+        "Compare active selections with the inventory so no current locator relies on TeX labels or inferred TeX directories.",
+        "Review the audit successor against the original question, assumptions and outcome."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Lean identity uses accepted declaration metadata; native narrative uses bounded text/sections or an accepted synopsis without compilation.",
+        "Current selection excludes dependency trees, staging, sealed candidates and historical TeX; unaccepted source previews remain unverified.",
+        "Views share identity only through exact grouping evidence; lookup distinguishes stale/current status and never starts services or repairs indexes."
+      ],
+      "action": "Add bounded Lean/Typst normalization, selection and producer freshness through supported memory ownership, updating every demonstrated collector/filter boundary.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-024"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-006",
+      "requirement_ids": [
+        "REQ-009",
+        "REQ-012",
+        "REQ-022",
+        "REQ-024",
+        "REQ-025",
+        "REQ-029"
+      ],
+      "risks": [
+        "Configuration alone cannot enable unsupported formats; do not build a second Lean parser."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        ".agents/skills/memory/scripts/memory_normalization.py",
+        ".agents/skills/memory/scripts/memory_paths.py",
+        ".agents/skills/memory/scripts/memory_core.py",
+        ".agents/skills/memory/scripts/memory_search.py",
+        "memory.yaml",
+        "tests/physics/test_source_retrieval_compatibility.py"
+      ],
+      "task_id": "TASK-025",
+      "title": "Implement evidence-aware memory formats",
+      "verification_steps": [
+        "Inspect actual selection/format/producer gates and update only required ones.",
+        "Adapt the focused retrieval-boundary test and exercise real pilot metadata and stale producer handling.",
+        "Inspect supported package adoption and preserve canonical notes, backend/model configuration and pending journals."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Supported concepts/predicates/instances/relations represent the real pilot with exact provenance; pinned contexts/core remain unchanged and graph approval is not proof.",
+        "Exact source allowlists and supported line/section/JSON-pointer locators resolve accepted declarations/narrative; changed sources remain stale until owner rebinding.",
+        "Stable meanings retain IDs; replacement/deprecation retains history and generated wiki/read outputs follow owner regeneration."
+      ],
+      "action": "Reuse or add only needed project-local formal/narrative/evidence meanings and exact source bindings through the existing ontology owner.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-024",
+        "TASK-025"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-006",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-009",
+        "REQ-012",
+        "REQ-022",
+        "REQ-026",
+        "REQ-029"
+      ],
+      "risks": [
+        "No wildcard source allowlist, unsupported lean locator or new physical source law is introduced."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "ONTOLOGY/modules/project/",
+        "ONTOLOGY/bindings/",
+        "ontology.yaml",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-026",
+      "title": "Publish minimal ontology meanings and bindings",
+      "verification_steps": [
+        "Inspect existing vocabulary and strict profile before candidate creation; validate selected candidates through the actual owner.",
+        "Check exact pilot source/record locators, supported qualifiers and publication receipts.",
+        "Verify core module/context hashes and retained predecessor semantics."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "The paper is primary, with actual status and permitted formal/native-source links; selections/hashes and affected format filters agree.",
+        "Sensitive namespaces, no-follow bounded reads, loopback/session/Host/Origin and read-only controls remain; Verification/control_records are not exposed as general browsable directories.",
+        "The derived status projection records owner/generator and evidence basis, becomes stale on relevant change, and is never executable content."
+      ],
+      "action": "Adapt actual Project app reader/filter/configuration paths for approved Lean/Typst, readable PDFs and a non-secret owner-produced status projection.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-024",
+        "TASK-025",
+        "TASK-026"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-006",
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-022",
+        "REQ-027",
+        "REQ-029"
+      ],
+      "risks": [
+        "No new app, arbitrary compiler endpoint, proof-approval endpoint or filesystem explorer."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        ".agents/skills/ontology/scripts/project_app_sources.py",
+        ".agents/skills/ontology/scripts/project_app_core.py",
+        ".agents/skills/ontology/scripts/project_app_knowledge.py",
+        "project-app.json",
+        "ontology-explorer.yaml",
+        "Research/formal-status.json"
+      ],
+      "task_id": "TASK-027",
+      "title": "Expose native papers and safe status in the reader",
+      "verification_steps": [
+        "Inspect actual app core/knowledge/source filters and existing reader tests; repair only demonstrated integration points.",
+        "Check allowed new paths and denied sensitive paths; rebuild existing frontend only when changed packaged assets require it.",
+        "Use TASK-032 for the single representative paper/source/status reader session."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Fresh paired-role discovery supports needed formal, physical, delivery and knowledge duties without a new standing hierarchy or changed category/settings rules.",
+        "Affected package inventory and guard/producer qualifications use supported adoption/rebinding with retained predecessor receipts; missing authority blocks only dependent changes.",
+        "Formal sources, editable narrative, derived outputs and history have distinct ownership; Curator stays bounded without autonomous research, installation or services."
+      ],
+      "action": "Adopt affected roles, installed packages, configuration and governance through supported owners and reconcile producer, guard and maintenance bindings before cutover.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-025",
+        "TASK-026",
+        "TASK-027"
+      ],
+      "design_basis": [],
+      "evidence": [
+        {
+          "description": "Early role-only recovery preparation toward TASK-028 criterion: Fresh paired-role discovery supports needed formal, physical, delivery and knowledge duties without a new standing hierarchy or changed category/settings rules. Addresses planned verification of exact current owner contracts/receipts and role-index/protected-source checks, only for the staged overlay.",
+          "evidence_id": "EVID-001",
+          "evidence_type": "inspection",
+          "locator_or_command": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/role-cutover-inspection-v2.json",
+          "observation_source": "agent",
+          "observed_result": "Generation3 manager and Director inspected seven exact staged candidate files across five physics roles and the knowledge-curator pair; task-manager and other pairs remain unchanged with capability rationale. Installed role owner validates the complete11-role overlay. All23 live role files and protected root/writing hashes remain exact before adoption. Whole-catalog freshness requires reconciled manager replacement before live cutover. This is partial early management recovery under the accepted implementation; TASK-028 remains planned on025–027, all original criteria/dependencies and later package/producer/guard qualifications remain. Actual live application/index checks will be recorded by the owner after they occur.",
+          "result_status": "partial",
+          "target_digest": "sha256:6afafb3c77e80f15b8af90327fb0459269377a61c06effbb4474f1f5955c29e4",
+          "timestamp": "2026-10-10T17:44:24.274125Z",
+          "verification_level": "inspected_only"
+        }
+      ],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-006",
+      "requirement_ids": [
+        "REQ-013",
+        "REQ-021",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-031"
+      ],
+      "risks": [
+        "Directly patching authority hashes or modifying an excluded depot cannot substitute for supported adoption."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "Roles/",
+        "Roles/INDEX.md",
+        "document-ownership.json",
+        "docs/physics-workflow.md",
+        "docs/sys4ai-runtime.md",
+        "control_records/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-028",
+      "title": "Reconcile roles, packages and owner bindings",
+      "verification_steps": [
+        "Read exact current owner contracts/receipts before operations and inspect returned admission arguments and receipts afterward.",
+        "Regenerate the role index via its owner and verify protected root and writing-specialization hashes.",
+        "Requalify only affected dependencies and identify unexercised routes."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "No current migrated route or policy requires TeX/Biber, TeX auxiliary processing/normalization or hidden fallback; new v1 TeX builds fail closed.",
+        "Historical source bytes remain at original paths and obsolete launch code is inert, including reader/setup/maintenance import paths.",
+        "Supersession maps old format duties to current requirements without rewriting old Tasks/TRDs/plans; canonical knowledge, journals and unrelated environments remain intact."
+      ],
+      "action": "Activate final Lean/Typst guidance and selections, retire reachable TeX execution/normalization paths and classify all retained historical exceptions.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-028"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-007",
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-017",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031"
+      ],
+      "risks": [
+        "Word searches or a restricted PATH alone cannot establish TeX removal."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "README.md",
+        "SPECS.md",
+        "Policies/",
+        "docs/",
+        "aether-flow-ontology/README.md",
+        "aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md",
+        "tools/physics/",
+        "memory.yaml",
+        "ontology.yaml",
+        "project-app.json",
+        "ontology-explorer.yaml",
+        ".gitignore",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-029",
+      "title": "Cut over active format rules and dependencies",
+      "verification_steps": [
+        "Classify actual code, launches, instructions, templates, manifests, selections and absolute executable references against the initial inventory.",
+        "Review each historical exception and compare preserved originals.",
+        "Check current help/workflow references before pairing the static audit with TASK-030 execution."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Nine family documents and separately identified required research companions retain full content and exact proof/correspondence/build/review links.",
+        "TeX/Biber is unavailable including absolute-path use; static audit, actual subprocesses/dependencies and qualified profile establish Gate B.",
+        "Every delivered page is actually reviewed; changed/reflowed pages are rechecked after fixes, and unchanged pilot evidence is reused only with exact valid bindings."
+      ],
+      "action": "Build all nine papers and required current research companions through the final non-TeX profile, review every delivered page and promote accepted editions.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-029"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-007",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-010",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-030",
+        "REQ-032"
+      ],
+      "risks": [
+        "A failed build leaves the predecessor intact and cannot authorize fallback or skipped visual review."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/publication/",
+        "Research/Problems/",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-030",
+      "title": "Build and review the real replacement family",
+      "verification_steps": [
+        "Build from the final declared snapshot/profile, retain actual run/dependency records and investigate meaningful diagnostics.",
+        "Inspect all pages for symbols, equations, citations, figures, clipping, glyphs, layout and truthful scope/status.",
+        "Validate accepted-record freshness before canonical replacement."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Each destination has a current exact write grant, expected existing hash, accepted candidate hash and retained original/latest predecessor copies.",
+        "Journals identify every completed replacement and final pointer; interruptions preserve a recoverable exact request without overwriting later edits.",
+        "No unreviewed/failed PDF, old receipt or external distribution state is silently substituted or rewritten."
+      ],
+      "action": "Replace the exact nine canonical PDF destinations and family/current pointers through admitted owner compare-and-swap publication journals.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-030"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-007",
+      "requirement_ids": [
+        "REQ-019",
+        "REQ-020",
+        "REQ-022",
+        "REQ-023",
+        "REQ-031"
+      ],
+      "risks": [
+        "Per-file atomic replacement does not imply one atomic transaction for the family."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "aether-flow-ontology/aether_flow_ontology.pdf",
+        "aether-flow-ontology/aether_flow_manuscript-sets/PDF/",
+        "Research/manuscript-family.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-031",
+      "title": "Publish canonical replacements with recovery",
+      "verification_steps": [
+        "Preflight exact family snapshot, candidate records, destination hashes and native grants.",
+        "Inspect publication receipts and reopen every canonical output and family reference.",
+        "Recover only if an actual interruption warrants it; do not manufacture a failure or repeat an unchanged successful batch.",
+        "Check the reviewed v2 family candidate and immutable old family snapshot together; verify the new current source/output associations only after the PDF sequence succeeds."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Final source/configuration/producer changes have current owner maintenance receipts; canonical notes, durable configuration and pending journals remain preserved.",
+        "One isolated supporting-definition or statement change stales affected proof/scientific/correspondence/publication and derived status without modifying canonical research; unchanged mathematics is not reproved for prose edits.",
+        "Representative retrieval returns the pilot meaning, assumptions, exact evidence and current status; superseded TeX projections are not current and ordinary reads have no write/compile side effects."
+      ],
+      "action": "Publish selected useful accepted knowledge, rebuild affected owner products and verify the real pilot through one memory lookup, exact graph lookup and reader session, including one isolated freshness variation.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-031"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-007",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-012",
+        "REQ-015",
+        "REQ-022",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-029",
+        "REQ-032"
+      ],
+      "risks": [
+        "Do not publish sealed candidate material or treat canonical publication as automatic derived-product freshness."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "MEMORY/",
+        "ONTOLOGY/",
+        "control_records/memory/",
+        "control_records/ontology/",
+        "Research/formal-status.json",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-032",
+      "title": "Refresh knowledge and complete Gate C integration",
+      "verification_steps": [
+        "Use exact-grant memory reindex/recovery and affected ontology compile/wiki/semantic routes after final publication; inspect receipts and only necessary current health.",
+        "Perform the isolated change once, reuse its observation across affected views and restore staging.",
+        "Inspect one real memory query, graph/source lookup and browser paper/source/status session."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Every requirement criterion and planned verification step has exact current passed/failed/blocked/partial/not-exercised disposition; planned expectations are never observed results.",
+        "The complete family, active problem successors, formal coverage and Gates A/B/C agree with actual files and owner evidence.",
+        "Only authorized differences remain; every protected path has an exact affirmative preservation result and unexpected changes block completion."
+      ],
+      "action": "Perform the final forward/reverse audit of all approved requirements, current evidence, formalization dispositions and preserved files.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-032"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-008",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033"
+      ],
+      "risks": [
+        "A pilot, generic green check or copied historical receipt cannot establish full migration."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "Verification/aether-lean-typst-migration/",
+        "Research/lean-migration-map.json",
+        "Research/manuscript-family.json"
+      ],
+      "task_id": "TASK-033",
+      "title": "Audit requirements, evidence and preservation",
+      "verification_steps": [
+        "Trace all 33 requirements forward to evidence and each changed artifact/task backward to its approved basis.",
+        "Inspect the final TeX audit, gate receipts, page review coverage and individually unresolved science.",
+        "Compare protected originals, completed records, guidance, licenses, pinned core and pre-existing work with the baseline; review the final diff."
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Handoff separately states workflow migration, nine-paper publication and exact mathematical coverage with actionable remaining proof/specification/model/API/runtime gaps.",
+        "Useful source/PDF/map paths and local commands match installed help and actual observed behavior; verification levels remain honest.",
+        "Task/TRD/plan/Git/distribution remain separate. After current implementation evidence is appended, record a strictly later plan project inspection and affirmative preservation results before any plan-completed transition."
+      ],
+      "action": "Deliver useful artifacts, actual commands, evidence and limitations; let the confirmed Task owner finish only verified execution scope and maintain this plan solely through its helper under separately authorized tracking.",
+      "blocker_reason": null,
+      "completed_at": null,
+      "dependencies": [
+        "TASK-033"
+      ],
+      "design_basis": [],
+      "evidence": [],
+      "parallel_group": null,
+      "pause_reason": null,
+      "phase_id": "PHASE-008",
+      "requirement_ids": [
+        "REQ-010",
+        "REQ-019",
+        "REQ-023",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033"
+      ],
+      "risks": [
+        "Missing required evidence keeps the corresponding implementation scope incomplete."
+      ],
+      "skip_authority": null,
+      "skip_reason": null,
+      "status": "planned",
+      "target_artifacts": [
+        "docs/physics-status-and-capabilities.md",
+        "docs/physics-builds-and-recovery.md",
+        "docs/sys4ai-runtime.md",
+        "Verification/aether-lean-typst-migration/"
+      ],
+      "task_id": "TASK-034",
+      "title": "Deliver the handoff and reconcile tracking state",
+      "verification_steps": [
+        "Reopen current artifacts and verify all handoff links and status claims.",
+        "Compare command documentation with installed interfaces and bounded actual runs; disclose unexercised behavior.",
+        "Record criterion-linked evidence only while the plan is in_progress, append the required later inspection, then use lifecycle gates without inferring execution or external authority."
+      ]
+    }
+  ],
+  "all_task_ids": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003",
+    "TASK-004",
+    "TASK-005",
+    "TASK-006",
+    "TASK-007",
+    "TASK-008",
+    "TASK-009",
+    "TASK-010",
+    "TASK-011",
+    "TASK-012",
+    "TASK-013",
+    "TASK-014",
+    "TASK-015",
+    "TASK-016",
+    "TASK-017",
+    "TASK-018",
+    "TASK-019",
+    "TASK-020",
+    "TASK-021",
+    "TASK-022",
+    "TASK-023",
+    "TASK-024",
+    "TASK-025",
+    "TASK-026",
+    "TASK-027",
+    "TASK-028",
+    "TASK-029",
+    "TASK-030",
+    "TASK-031",
+    "TASK-032",
+    "TASK-033",
+    "TASK-034"
+  ],
+  "requirement_count": 33,
+  "original_unit_count": 34,
+  "scope": "Immutable scope definitions from selected preparation snapshot. Historical status fields are not current execution evidence. Current manager owns Plan253/Task863. No source/requirement/action/criterion/order is changed."
+}

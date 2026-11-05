@@ -1,0 +1,886 @@
+{
+  "unit": "TASK-018",
+  "title": "Migrate Consistency",
+  "document_id": "aether-flow-consistency",
+  "source": {
+    "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex",
+    "sha256": "91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da"
+  },
+  "native_entrypoint": "aether-flow-ontology/publication/aether_flow_consistency.typ",
+  "canonical_pdf": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_consistency.pdf",
+  "historical_original_pdf": {
+    "path": "Verification/aether-initialization/research-records/original-pdfs/aether-flow-consistency.pdf",
+    "sha256": "2daf96333a2f8ff0e39a8471ebfb6b86205c1e3956994ffdb0fba46ba88a9bbb"
+  },
+  "accepted_predecessor": {
+    "manifest": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/manifest-v1.json",
+      "sha256": "645f42b74abf7621c8d6f55c993a874b824c3ffcf250f72ebcec9c4ffcde0bd8"
+    },
+    "record": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/accepted-record.json",
+      "sha256": "3bc93aacf08e21f8532a75ac44afe82ac18a7c42b1d30af68919db980e76bf90"
+    },
+    "document_id": "aether-flow-consistency",
+    "pdf": {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/documents/aether-flow-consistency/document.pdf",
+      "sha256": "e345a46ec4dece1b40cc709bfc6b4a46e52d307992e85aa7e7b6848de9ed84dd"
+    }
+  },
+  "action": "Migrate the Consistency paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Retain admissible-background, gauge, linearization, Hamiltonian/mode and flat-radiative scope; no finite benchmark calculation becomes a universal source obstruction.",
+  "plan_dependencies": [
+    "TASK-016",
+    "TASK-017"
+  ],
+  "claims": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "D01",
+    "D02",
+    "D03",
+    "D05",
+    "D07",
+    "D30",
+    "F01",
+    "F02",
+    "F09",
+    "F10",
+    "G02",
+    "S02",
+    "S03",
+    "S05"
+  ],
+  "home_owner_claims": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18"
+  ],
+  "dependency_reuse": [
+    {
+      "claim_id": "C01",
+      "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "C19",
+      "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "C20",
+      "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "D01",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Spacetime.lean",
+      "responsible_unit": "TASK-015",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D02",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "requires_specification"
+    },
+    {
+      "claim_id": "D03",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Action.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D05",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D07",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/EinsteinEquation.lean",
+      "responsible_unit": "TASK-017",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "D30",
+      "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "F01",
+      "home": "aether-flow-ontology/lean/AEtherFlow/Source/Arena.lean",
+      "responsible_unit": "TASK-015",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "F02",
+      "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "requires_specification"
+    },
+    {
+      "claim_id": "F09",
+      "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "F10",
+      "home": "aether-flow-ontology/lean/AEtherFlow/Recovery/LogicalScope.lean",
+      "responsible_unit": "TASK-015",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "G02",
+      "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Curvature.lean",
+      "responsible_unit": "TASK-016",
+      "disposition": "legacy_argument_unformalized"
+    },
+    {
+      "claim_id": "S02",
+      "home": "aether-flow-ontology/publication/shared/literature-comparison.typ",
+      "responsible_unit": "TASK-022",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "S03",
+      "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    },
+    {
+      "claim_id": "S05",
+      "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+      "responsible_unit": "TASK-015",
+      "disposition": "interpretive_or_methodological"
+    }
+  ],
+  "proposed_exclusive_writes": [
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ADM.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FlatPerturbations.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/HyperbolicEvolution.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Perturbations.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/SVT.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/TTAction.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/TTDispersion.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/TTModes.lean",
+    "aether-flow-ontology/publication/aether_flow_consistency.typ"
+  ],
+  "evidence_writes": "Only the actual future admitted assignment evidence root; none is selected here.",
+  "map_write": "Only the manager-selected single migration-map implementer may update Research/lean-migration-map.json at a reviewed boundary. Paper teams propose exact changes in their own evidence.",
+  "read_only": [
+    "all original TeX and historical PDFs",
+    "accepted RestSpace.lean and RestProjectorModel.lean",
+    "shared native bibliography/template/notation/fonts",
+    "all other paper entrypoints and current research roots"
+  ],
+  "completion_rule": "Attempt the well-specified mathematics in dependency order. Each unclosed item retains its exact obligation and readable source argument. A paper can report partial formal coverage only under its original criteria; no full mathematical completion or accepted-result assertion until actual current support exists.",
+  "cross_unit_order": "Plan order is unchanged. If a repeated early-paper claim needs a later owner result, retain its individual obligation and revisit only its affected correspondence when that result exists. No circular self-support or silent plan dependency rewrite.",
+  "source_occurrence_claims": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "D01",
+    "D02",
+    "D03",
+    "D05",
+    "D07",
+    "D30",
+    "F01",
+    "F02",
+    "F09",
+    "F10",
+    "G02",
+    "S02",
+    "S03",
+    "S05"
+  ],
+  "workload_rule": "claims is the union of source occurrences and the complete independent home-owner workload; source occurrence membership never filters owner obligations.",
+  "owned_obligations": [
+    "OB-C02",
+    "OB-C03",
+    "OB-C04",
+    "OB-C05",
+    "OB-C06",
+    "OB-C07",
+    "OB-C08",
+    "OB-C09",
+    "OB-C10",
+    "OB-C11",
+    "OB-C12",
+    "OB-C13",
+    "OB-C14",
+    "OB-C15",
+    "OB-C16",
+    "OB-C17",
+    "OB-C18"
+  ],
+  "consumer_correspondence_gates": [],
+  "claim_leaf_bindings": {
+    "C01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "C02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "C03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "C04": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/8"
+    },
+    "C05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "C06": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "C07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/11"
+    },
+    "C08": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "C09": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/13"
+    },
+    "C10": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/14"
+    },
+    "C11": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/15"
+    },
+    "C12": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/16"
+    },
+    "C13": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/17"
+    },
+    "C14": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/18"
+    },
+    "C15": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+        "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+      },
+      "json_pointer": "/claims/19"
+    },
+    "C16": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "C17": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "C18": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/2"
+    },
+    "C19": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/3"
+    },
+    "C20": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "D01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "D02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "D03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/7"
+    },
+    "D05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/9"
+    },
+    "D07": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+        "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "D30": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+        "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+      },
+      "json_pointer": "/claims/10"
+    },
+    "F01": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/0"
+    },
+    "F02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+        "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "F09": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/4"
+    },
+    "F10": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+        "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+      },
+      "json_pointer": "/claims/5"
+    },
+    "G02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/1"
+    },
+    "S02": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/11"
+    },
+    "S03": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/12"
+    },
+    "S05": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/14"
+    }
+  },
+  "owned_obligation_resolution": [
+    {
+      "claim_id": "C02",
+      "obligation": {
+        "id": "OB-C02",
+        "missing": "Encode on-shell background admissibility and distinguish flat, Ricci-flat, nonzero-Lambda and matter cases; do not use arbitrary smooth backgrounds.",
+        "status": "open",
+        "target": "A perturbation background solves the coupled background equations; Minkowski vacuum uses Lambda=0 and no matter; displayed curved vacuum uses Ricci-flat background."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-background"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/6"
+      }
+    },
+    {
+      "claim_id": "C03",
+      "obligation": {
+        "id": "OB-C03",
+        "missing": "Define the linearized tensor/functional maps and differentiate the coupled field equation with exact normalization; include linearized matter equations when present.",
+        "status": "open",
+        "target": "For g=gbar+h and psi=psibar+delta psi, the first-order metric equation is delta G[h]+Lambda h=(8 pi G/c^4)delta T[h,delta psi]."
+      },
+      "source_requirement_ids": [
+        "B:C-linearized"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/7"
+      }
+    },
+    {
+      "claim_id": "C04",
+      "obligation": {
+        "id": "OB-C04",
+        "missing": "Derive Lie derivative of metric and matter transformation, and verify gauge covariance of C03 on the chosen background.",
+        "status": "open",
+        "target": "Active infinitesimal diffeomorphisms give h -> h+2 nablaBar_(mu xi_nu) and delta psi -> delta psi+Lie_xi psibar."
+      },
+      "source_requirement_ids": [
+        "B:C-gauge"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/8"
+      }
+    },
+    {
+      "claim_id": "C05",
+      "obligation": {
+        "id": "OB-C05",
+        "missing": "Encode trace and trace reversal, prove the dimension-four inversion/contraction identities needed below.",
+        "status": "open",
+        "target": "Trace reversal is htilde=h-(1/2)gbar trace(h)."
+      },
+      "source_requirement_ids": [
+        "B:C-trace-reversal"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/9"
+      }
+    },
+    {
+      "claim_id": "C06",
+      "obligation": {
+        "id": "OB-C06",
+        "missing": "Derive the linearized Ricci/Einstein operator with curvature commutation and impose gauge; check the stated sign/index convention.",
+        "status": "open",
+        "target": "In de Donder gauge div htilde=0 on a Ricci-flat background, boxBar htilde_mn+2 Rbar_(m r n s) htilde^rs=0."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-trace-reversal",
+        "B:C-ricci-wave"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/10"
+      }
+    },
+    {
+      "claim_id": "C07",
+      "obligation": {
+        "id": "OB-C07",
+        "missing": "Specialize C06 and compute divergence transformation to derive the residual gauge condition; ten components minus four conditions alone is not a mode count.",
+        "status": "open",
+        "target": "Minkowski vacuum reduces to box htilde=0 with box=-partial_t^2/c^2+Laplacian; residual gauge satisfies box xi=0."
+      },
+      "source_requirement_ids": [
+        "B:C-flat-wave"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/11"
+      }
+    },
+    {
+      "claim_id": "C08",
+      "obligation": {
+        "id": "OB-C08",
+        "missing": "Define the decomposition, distinguish scalar phi from Phi_src/Phi, and prove completeness/uniqueness only with explicit boundary/Fourier and zero-mode treatment.",
+        "status": "open",
+        "target": "Spatial scalar-vector-tensor decomposition uses h00=-2phi, h0i=S_i+partial_i B and hij=hTT_ij+partial_(i F_j)+(partial_i partial_j-deltaij Laplacian/3)E+deltaij H/3."
+      },
+      "source_requirement_ids": [
+        "B:C-svt"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/12"
+      }
+    },
+    {
+      "claim_id": "C09",
+      "obligation": {
+        "id": "OB-C09",
+        "missing": "Construct the gauge fixing on the specified radiative domain and prove constraints eliminate the other components; do not assume TT existence from its definition.",
+        "status": "open",
+        "target": "Radiative Minkowski vacuum constraints and residual gauge permit TT gauge h00=h0i=0, div h=0 and trace h=0."
+      },
+      "source_requirement_ids": [
+        "B:C-tt-reduction"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/13"
+      }
+    },
+    {
+      "claim_id": "C10",
+      "obligation": {
+        "id": "OB-C10",
+        "missing": "Solve the linear constraints and prove the two-parameter representation/dimension; scalar/vector sourced fields and matter modes are not thereby unphysical.",
+        "status": "open",
+        "target": "A nonzero z-propagating TT plane wave has matrix [[hplus,hcross,0],[hcross,-hplus,0],[0,0,0]], hence two polarizations."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-polarizations.matrix",
+        "B:C-polarizations.physical-count",
+        "B:C-status",
+        "B:N-modes",
+        "B:O-modes",
+        "B:S-modes"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/14"
+      }
+    },
+    {
+      "claim_id": "C11",
+      "obligation": {
+        "id": "OB-C11",
+        "missing": "Construct the actual ADM Legendre/constraint formulation and identify nondynamical lapse/shift; preserve regularity and exclude boundary/global/matter modes.",
+        "status": "open",
+        "target": "Regular local ADM gravitational phase space has six spatial metric components and six momenta; lapse/shift impose one Hamiltonian and three momentum constraints."
+      },
+      "source_requirement_ids": [
+        "B:C-adm-setup",
+        "B:C-adm.constraint-reduction"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/15"
+      }
+    },
+    {
+      "claim_id": "C12",
+      "obligation": {
+        "id": "OB-C12",
+        "missing": "Prove first-class/independence and regular reduction dimension hypotheses, then apply the reduction theorem. Arithmetic 12-8=4 and 4/2=2 is only the final calculation.",
+        "status": "open",
+        "target": "Four first-class ADM constraints and their gauge quotient remove eight phase dimensions, leaving four phase or two configuration dimensions per point."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-adm.constraint-reduction",
+        "B:C-adm.count",
+        "B:C-status",
+        "B:N-modes",
+        "B:O-modes",
+        "B:S-modes"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/16"
+      }
+    },
+    {
+      "claim_id": "C13",
+      "obligation": {
+        "id": "OB-C13",
+        "missing": "Formalize these arithmetic equalities only as subordinate checks; do not claim they prove ADM reduction or a physical mode count.",
+        "status": "open",
+        "target": "The numerical count is 2*4=8, 12-8=4 and 4/2=2."
+      },
+      "source_requirement_ids": [
+        "B:C-adm.count"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/17"
+      }
+    },
+    {
+      "claim_id": "C14",
+      "obligation": {
+        "id": "OB-C14",
+        "missing": "Expand the Einstein-Hilbert action to second order, eliminate constrained fields with valid boundary conditions and derive the TT normalization; changing measure coefficient is a separate algebraic check.",
+        "status": "open",
+        "target": "The reduced flat vacuum quadratic TT action has c^3/(64 pi G) integral d4x [(hdotTT)^2/c^2-(grad hTT)^2], equivalently c^2/(64 pi G) in dt d3x form."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-tt-action"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/18"
+      }
+    },
+    {
+      "claim_id": "C15",
+      "obligation": {
+        "id": "OB-C15",
+        "missing": "Derive conjugate momentum and Hamiltonian from the time-space action and justify the integral domain; energy expression is not a general local gravitational tensor.",
+        "status": "open",
+        "target": "The associated quadratic energy is c^2/(64 pi G) integral d3x [(hdotTT)^2+c^2(grad hTT)^2]."
+      },
+      "source_requirement_ids": [
+        "B:C-energy.legendre"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+          "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+        },
+        "json_pointer": "/claims/19"
+      }
+    },
+    {
+      "claim_id": "C16",
+      "obligation": {
+        "id": "OB-C16",
+        "missing": "Prove square/integral positivity and coefficient positivity separately from deriving C14/C15; not nonlinear or arbitrary-background stability.",
+        "status": "open",
+        "target": "For positive G the two TT energy contributions are nonnegative, excluding wrong-sign radiative kinetic energy within this reduced quadratic sector."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-energy.nonnegative",
+        "B:C-status"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+          "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+        },
+        "json_pointer": "/claims/0"
+      }
+    },
+    {
+      "claim_id": "C17",
+      "obligation": {
+        "id": "OB-C17",
+        "missing": "Derive Euler-Lagrange equation and substitute the Fourier ansatz, prove real frequency and absence of mass/wrong-gradient terms; zero modes remain separately specified.",
+        "status": "open",
+        "target": "Variation gives hddotTT-c^2 Laplacian hTT=0; Fourier modes satisfy omega^2=c^2|k|^2 and finite-wavenumber modes oscillate."
+      },
+      "source_requirement_ids": [
+        "B:C-aim",
+        "B:C-dispersion.wave-equation",
+        "B:C-dispersion.fourier",
+        "B:C-status"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+          "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+        },
+        "json_pointer": "/claims/1"
+      }
+    },
+    {
+      "claim_id": "C18",
+      "obligation": {
+        "id": "OB-C18",
+        "missing": "Choose an exact formulation and establish principal symbol, constraint propagation and local well-posedness theorem with its actual hypotheses. Retain arbitrary-background/global stability as outside the flat result.",
+        "status": "open",
+        "target": "Suitable gauge-fixed Einstein equations admit a constrained hyperbolic local evolution formulation with suitable matter; this does not establish long-time stability/global existence."
+      },
+      "source_requirement_ids": [
+        "B:C-hyperbolic"
+      ],
+      "row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+          "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+        },
+        "json_pointer": "/claims/2"
+      }
+    }
+  ],
+  "originating_A_packet": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/packet-TASK-018.json",
+    "sha256": "fbd38e928a8c85be7dc33280e669e4766f4f25f59121e6b50a58030250f0fd9f"
+  },
+  "source_view_ids": [
+    "C-aim",
+    "C-background",
+    "C-linearized",
+    "C-gauge",
+    "C-trace-reversal",
+    "C-ricci-wave",
+    "C-flat-wave",
+    "C-svt",
+    "C-tt-reduction",
+    "C-polarizations",
+    "C-adm-setup",
+    "C-adm",
+    "C-tt-action",
+    "C-energy",
+    "C-dispersion",
+    "C-hyperbolic",
+    "C-no-extra",
+    "C-source-method",
+    "C-status"
+  ],
+  "selected_home_owner_rule": "Every claim belongs to exactly one responsible home owner, independent of paper occurrence. The packet includes full owner workload plus source-specific consumer work; all linked source requirements are mandatory at their applicable scope.",
+  "dependency_semantics": "Proposed prerequisite and source/context/reuse relationships are not automatically Lean imports or accepted proof support. Freeze the actual target-specific subset at later admission; conditional use preserves its premise and separate derivation duty. No original unit is reordered or discharged here."
+}

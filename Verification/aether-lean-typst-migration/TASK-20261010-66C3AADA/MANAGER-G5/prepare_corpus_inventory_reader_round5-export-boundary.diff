@@ -1,0 +1,16 @@
+--- prepare_corpus_inventory_reader_round5-before-export-boundary.py
++++ prepare_corpus_inventory_reader_round5.py
+@@ -87,7 +87,12 @@
+     allowed_current[r['path']]=r
+ assert len(b['current_pilot_research_files'])==10
+ 
+-selected=[instructions,old['source_navigation'],map_ref,common_ref];dispositions=[]
++export_boundary=ref(BASE/'corpus-reader-round5-foundations-export-boundary.json')
++assert export_boundary['sha256']=='6a1e398a46f855a3a4bb255772ac737bd971f2789d8569ab1b1d20a4dd50a063'
++export_status=exact(export_boundary)
++assert export_status['A']['status']==export_status['B']['status']=='passed'
++for source in export_status['source_records']:assert ref(source['path'])==source
++selected=[instructions,old['source_navigation'],map_ref,common_ref,export_boundary];dispositions=[]
+ for index,r in enumerate(old['selected_inputs']):
+     if index==0:
+         dispositions.append({'prior':r,'current':instructions,'reason':'Current R5 applicability instructions preserve the entire original014 scope and distinct exposure histories.'});continue

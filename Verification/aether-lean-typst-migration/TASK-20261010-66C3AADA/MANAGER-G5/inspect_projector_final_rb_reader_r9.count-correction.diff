@@ -1,0 +1,18 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_rb_reader_r9.before-count-correction.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_rb_reader_r9.py
+@@ -68,11 +68,13 @@
+             e=read(row['reference']);result=json.loads(e['stdout']);assert e['exit_code']==0 and e['stderr']=='' and result==row['result']
+             assert not result['remaining'] and not result.get('items',[]) and not result.get('requests',[])
+     preservation=read(review['preservation']['baseline']);assert isinstance(preservation,list) and preservation;prior_count=len(preservation)
+-    assert final['prior_namespace_preservation']=={'checked':prior_count,'mismatches':[]} and final['direct_and_selected_input_preservation']=={'checked':90,'mismatches':[]}
++    assert final['prior_namespace_preservation']=={'checked':prior_count,'mismatches':[]} and final['direct_and_selected_input_preservation']=={'checked':89,'mismatches':[]}
++    assert len(a['context'])==25 and len(json.loads((ROOT/a['context'][2]['path']).read_bytes())['selected_inputs'])==52
++    assert read(ref(BASE/'projector-final-RB-reader-round9-read-inspection.json'))['guidance_count']==12
+     read(review['read_provenance']);walk(a['context']);packet=json.loads((ROOT/a['context'][2]['path']).read_bytes());walk(packet['selected_inputs'])
+     walk(ref(BASE/'projector-final-RB-reader-round9-read-inspection.json'))
+     # Required acknowledgement remains an immutable leaf here; its explicitly
+-    # historical Task1310 ref was resolved in the exact prior read inspection.
++    # historical producer and read-time Task refs were resolved in the exact prior read inspection.
+     total=0
+     for r in refs.values():
+         p=ROOT/r['path'];h=hashlib.sha256()

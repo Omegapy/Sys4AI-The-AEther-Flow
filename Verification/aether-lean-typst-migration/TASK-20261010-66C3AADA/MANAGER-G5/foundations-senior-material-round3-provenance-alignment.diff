@@ -1,0 +1,45 @@
+--- prepare_foundations_senior_material_round3.pre-provenance-alignment.py
++++ prepare_foundations_senior_material_round3.py
+@@ -9,6 +9,8 @@
+ import orchestration_state as owner
+ 
+ s = state()
++construction_task_ref = ref(TASKDIR / 'task.json')
++assert json.loads((TASKDIR / 'task.json').read_bytes()) == s
+ o = s['orchestration']
+ assert o['writer'] == '/root/migration_manager_g5' and o['generation'] == 5
+ assert o['stage'] == 'active' and s['status'] == 'open'
+@@ -85,7 +87,8 @@
+ for p in (ra / 'final-attribution-addendum.json', ra / 'export-line-applicability.json',
+           rb / 'export-line-bound-measurement.json', rb / 'structural-followup-result.json'):
+     keep(ref(p))
+-historical = json.loads((BASE / 'corpus-current-senior-context-round4.json').read_bytes())['historical_incidents']
++historical_context_ref = local('corpus-current-senior-context-round4.json')
++historical = json.loads((ROOT / historical_context_ref['path']).read_bytes())['historical_incidents']
+ for incident in historical:
+     for r in incident['evidence']:
+         keep(r)
+@@ -93,13 +96,14 @@
+ out = {
+     'kind': 'current_foundations_senior_material_context',
+     'round': 3, 'baseline': st['digest'],
+-    'source_task_revision': s['revision'], 'source_task_observation': ref(TASKDIR / 'task.json'),
++    'source_task_revision': s['revision'], 'source_task_observation': construction_task_ref,
+     'source_identity_scope': 'Historical construction observation only; the senior must obtain its own genuine current admission after reservation and receipt.',
+     'candidates': candidates, 'reviews': reviews,
+     'first_assessment_barrier': barrier_ref,
+     'candidate_contents_held_through_both_reviewer_launches': True,
+     'current_final_inspections': manifest_ref,
+     'historical_corpus_incidents': historical,
++    'historical_corpus_context_source': historical_context_ref,
+     'all_material_findings_and_disclosures_included': True,
+     'material_refs': list(evidence.values()),
+     'disposition_duties': [
+@@ -118,6 +122,7 @@
+     'preparer': ref(pathlib.Path(__file__)),
+ }
+ assert state()['revision'] == s['revision']
++assert ref(TASKDIR / 'task.json') == construction_task_ref
+ p = BASE / 'foundations-round3-senior-material-context.json'
+ with p.open('x') as f:
+     json.dump(out, f, indent=2)

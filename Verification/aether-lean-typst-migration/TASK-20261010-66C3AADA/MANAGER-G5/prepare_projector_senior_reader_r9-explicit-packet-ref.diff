@@ -1,0 +1,10 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_senior_reader_r9-before-explicit-packet-ref.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_senior_reader_r9.py
+@@ -74,6 +74,7 @@
+  assert chosen['valid'] and role[pk]==chosen[fk] and ref(role[pk])['sha256']==role[hk]==chosen[hk]
+ packet_ref=next(x for x in st['baseline']['inputs'] if x['path'].endswith('inputs-G5-PROJECTOR-round9.json'))
+ assert packet_ref['sha256']=='1a3ef1cb56f9f974945adfc0b7242c2c4206902f644abadd3ac558fa5b733132'
++assert ref(packet_ref['path'])==packet_ref
+ packet=json.loads((ROOT/packet_ref['path']).read_bytes())
+ for rr in packet['selected_inputs']:assert ref(rr['path'])==rr
+ context_ref=ref(BASE/'projector-reader-r9-senior-material-context.json')

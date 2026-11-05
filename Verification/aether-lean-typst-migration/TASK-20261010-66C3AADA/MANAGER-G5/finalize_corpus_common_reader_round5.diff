@@ -1,0 +1,35 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/finalize_corpus_common_reader_round4.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/finalize_corpus_common_reader_round5.py
+@@ -5,7 +5,7 @@
+ parser = argparse.ArgumentParser()
+ parser.add_argument('--terminal-sha256', required=True)
+ args = parser.parse_args()
+-out = BASE / 'corpus-round4-common-reader'
++out = BASE / 'corpus-reader-round5-common-reader'
+ operation_ref = ref(out / 'operation.json')
+ operation = json.loads((ROOT / operation_ref['path']).read_bytes())
+ result_ref = ref(out / 'result.json')
+@@ -37,19 +37,19 @@
+     assert ref(shard['path']) == shard
+     rows.extend(json.loads((ROOT / shard['path']).read_bytes()))
+ assert len(rows) == operation['identity_count'] == result['pre_identity_check']['refs']
+-# Immutable own evidence remains bound transitively by all ten identity shards.
++# Immutable own evidence remains bound transitively by the complete recorded identity shards.
+ # Select live shared sources/implementations and exact pointers explicitly for
+ # ordinary consumer applicability. Any changed covered dependency invalidates
+ # that portion of retained coverage, irrespective of this short selection.
+ selected = [r for r in rows if r['path'].startswith((
+     'Research/Problems/observer-rest-projector/', 'tools/physics/',
+     'aether-flow-ontology/', 'control_records/physics/'))]
+-stage = ROOT / ('Verification/aether-lean-typst-migration/' + TASK + '/work/G5-PILOT-DELIVERY/round5/stage013')
++stage = ROOT / ('Verification/aether-lean-typst-migration/' + TASK + '/work/G5-PILOT-DELIVERY/round6/stage013')
+ for p in [stage / 'manifest.json', stage / 'delivery/current.json']:
+     selected.append(ref(p))
+ pointer = json.loads((stage / 'delivery/current.json').read_bytes())
+-selected += [pointer['record'], ref(BASE / 'projector-frozen-target-four-module-r10.json'),
+-             ref(BASE / 'projector-target-approval-four-module-r10.json')]
++selected += [pointer['record'], ref(BASE / 'projector-frozen-target-reader-r11.json'),
++             ref(BASE / 'projector-target-approval-reader-r11.json')]
+ selected = list({r['path']: r for r in selected}.values())
+ for r in selected: assert ref(r['path']) == r
+ evidence = [operation_ref, result_ref, terminal_ref, result['release'],

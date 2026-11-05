@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-11-05T00:29:27+00:00",
+  "receipt": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_a",
+          "agent_status": {
+            "completed": "Completed and stopped; awaiting mapped review.\n\n- [Immutable candidate](/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round5/candidate.json): 24,555 bytes  \n  SHA256 `1ff410920caeac469ecda9e01078d0d66a54e72619280b6cba158b26b4419f56`\n- Terminal/preservation SHA256: `c767398d77bf2498c6ac97ade9f12cc4237fe9a3acf17d6254b3751a82e2f922`\n- Final writer PID 89534: actual `1e9190`, exit 0. No remaining handles; writes stopped."
+          }
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/corpus_b",
+          "agent_status": {
+            "completed": "[Round 5 candidate](/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round5/candidate.json) \u2014 14,224 bytes.\n\nSHA256: `7eb4be5bfb2593dd92cee263273f3fb60aa22de91881960ff8c5bdf64f8b4962`\n\nStatus: complete, sealed, pending mapped review and subsequent owner stages.\n\nFinal writer PID 89803, session 31911 \u2192 `de67ec`, exit 0. All owned processes and writes stopped; no remaining handles. Actual terminals, preservation, corrections and failures are linked in the candidate."
+          }
+        }
+      ]
+    }
+  },
+  "provenance": "Fresh actual direct collaboration.list_agents root-prefix result, identical four returned rows to the preserved terminal receipt. Newly observed root/G5 running and A/B completed; omitted reviewer status is established separately by its exact retained native observation, never by absence.",
+  "total_slots": 4,
+  "available_slots": 2,
+  "retained_terminal_observations": {
+    "G5-CORPUS-A": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-reader-round5-solver-terminal-observation.json",
+      "sha256": "fa974d988df9d00d9521208efeaaab306d38753e512297205a64b3be88cfd56f"
+    },
+    "G5-CORPUS-B": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-reader-round5-solver-terminal-observation.json",
+      "sha256": "fa974d988df9d00d9521208efeaaab306d38753e512297205a64b3be88cfd56f"
+    },
+    "G5-CORPUS-RB": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-RB-round4-terminal-observation.json",
+      "sha256": "566ced041b7ac2d6acd4464ca524a422c3f93168718b7cc3bcfdfbcbaf57d9bf"
+    }
+  }
+}

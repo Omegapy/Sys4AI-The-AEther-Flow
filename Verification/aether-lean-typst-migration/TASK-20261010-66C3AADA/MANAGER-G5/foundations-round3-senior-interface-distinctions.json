@@ -1,0 +1,42 @@
+{
+  "kind": "current_senior_interface_selection_duties",
+  "prior_manager_comparison": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-round3-private-scientific-comparison-v1.json",
+    "sha256": "5a8b65b3f6deae372b21c6377788e1ef9a00209af92259e6c3eaeab4fc30d2ce"
+  },
+  "sources": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-FOUNDATIONS-A/round2/formal/v1/Spacetime.lean",
+      "sha256": "951e8c074064a4ecd8edc971b7558735df9a99c4163f572174e855401115fe69"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-FOUNDATIONS-B/round3/math/attempt01/FoundationsB/SpacetimeAttempt.lean",
+      "sha256": "b895e2ce7ed7302d8c5947dd3695657b68bf0fa91d12e1c0db65b38e2a831700"
+    }
+  ],
+  "observations": [
+    {
+      "area": "State dependence and model admissibility",
+      "A": "ModelSpecification geometry: State -> LorentzGeometry and connection per state, with separately named equations, initial/boundary conditions and selected_domain; Admissible combines them.",
+      "B": "ModelFamily has one fixed Geometry, explicit matter/constants/data and an admissible Solution set. It does not package the same state-dependent fields or separate equation predicates.",
+      "disposition": "Senior must select or explicitly compose the intended target interface and retain each physical premise/domain. These representations are not silently interchangeable full GR model witnesses."
+    },
+    {
+      "area": "Topological convention",
+      "A": "LorentzGeometry explicitly packages T2Space and SecondCountableTopology, as does its arena interface.",
+      "B": "The local Geometry structure does not itself package those two fields; its concrete arena witness remains separately scoped.",
+      "disposition": "The selected shared manifold/geometry interface must preserve the original stated manifold convention, including any separately supplied context; no stronger full-model nonvacuity follows from either record compiling."
+    }
+  ],
+  "root_advisory_provenance": {
+    "manager_received_message": "Root read comparison97807a and four exact sources45392d after both-first barrier; no native run or target approval.",
+    "scope": "Specific interface distinction, not a new mandatory candidate defect without full correspondence scope."
+  },
+  "manager_current_reads": [
+    "29fea0 all A Lean sources",
+    "c33423 all B Lean sources"
+  ],
+  "acceptance": false,
+  "new_assignment_or_tooling_change": false,
+  "created_at": "2026-10-26T20:24:09.744203+00:00"
+}

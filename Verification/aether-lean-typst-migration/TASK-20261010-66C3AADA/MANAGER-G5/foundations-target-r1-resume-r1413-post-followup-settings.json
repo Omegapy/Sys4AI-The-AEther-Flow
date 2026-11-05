@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-28T16:33:45.782794+00:00",
+  "method": "Read-only exact native registry rows and at most last 1 MiB per registered rollout, emitting only turn_context settings, not conversation bodies.",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "last_turn_context_in_bounded_tail": {
+        "timestamp": "2026-10-28T16:14:22.020Z",
+        "turn_id": "01a1834a-85f5-7da3-95e4-c53122bba88a",
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "collaboration_settings": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "developer_instructions": "# Collaboration Mode: Default\n\nYou are now in Default mode. Any previous instructions for other modes (e.g. Plan mode) are no longer active.\n\nYour active mode changes only when new developer instructions with a different `<collaboration_mode>...</collaboration_mode>` change it; user requests or tool descriptions do not change mode by themselves. Known mode names are Default and Plan.\n\n## request_user_input availability\n\nUse the `request_user_input` tool only when it is listed in the available tools for this turn.\n\nIn Default mode, strongly prefer making reasonable assumptions and executing the user's request rather than stopping to ask questions.\n\nUse the `request_user_input` tool only for optional questions where the answer would materially improve the quality of the work.\n\nIf `request_user_input` returns no answers, continue with best judgment instead of asking again or treating the turn as blocked.\n\nNever use the `request_user_input` tool for permission requests or permission-related escalations.\n\nIf explicit user input is required for another reason before progress can safely continue, do not use the `request_user_input` tool. Ask the user directly with one concise plain-text question instead. Never write a multiple choice question as a textual assistant message.\n"
+        }
+      }
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "last_turn_context_in_bounded_tail": {
+        "timestamp": "2026-10-28T16:30:32.646Z",
+        "turn_id": "01a1834d-a0aa-7ed2-93ba-bbfb64928b8b",
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "collaboration_settings": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "developer_instructions": null
+        }
+      }
+    },
+    {
+      "id": "01a17a50-1065-7c03-89ac-3992c05ee49c",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/foundations_targets\",\"agent_nickname\":\"Pauli\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh",
+      "last_turn_context_in_bounded_tail": {
+        "timestamp": "2026-10-28T16:33:01.032Z",
+        "turn_id": "01a1835b-95b3-7502-b237-0010c88fe74a",
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "collaboration_settings": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "developer_instructions": null
+        }
+      }
+    }
+  ],
+  "status": "actual_existing_native_equality_preserved",
+  "overrides_used": false,
+  "native_status": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root/migration_manager_g5/foundations_targets",
+          "agent_status": "running"
+        }
+      ]
+    }
+  }
+}

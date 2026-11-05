@@ -207,6 +207,17 @@ and recheck its exact SHA before returning; independent child/output/time budget
 remain unchanged. Collaboration selects the complete pinned provider before its
 bounded Task read and uses only that provider's exact selected capacity.
 
+### Selected migration capacity extension after revision 1484
+
+The exact reviewed successor for this same Task permits 8,000,000 canonical
+state bytes and 9,000,000 intent bytes. The 6,000,000/7,000,000 edition above is
+retained predecessor evidence. Original revision-268 identity, event-prefix,
+history, writer, execution and manager bindings remain unchanged, as do the
+1,000,000-byte formatting cutoff, other Task/default limits and all guard budgets.
+This numeric bound is not a guarantee that future full-guard timing or all
+remaining work will fit; actual finite owner/compatibility evidence governs.
+No automatic later increase or history deletion is permitted.
+
 Schema version 1 contains these fields in this order:
 
 ```json

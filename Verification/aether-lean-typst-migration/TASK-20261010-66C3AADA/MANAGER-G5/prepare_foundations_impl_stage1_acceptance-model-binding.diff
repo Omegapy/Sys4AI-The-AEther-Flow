@@ -1,0 +1,10 @@
+--- prepare_foundations_impl_stage1_acceptance.pre-model-binding.py
++++ prepare_foundations_impl_stage1_acceptance.py
+@@ -53,6 +53,7 @@
+         v=read(r);assert v['owner']['binding']['assignment']==rb['assignment_id'] and v['owner']['binding']['actor']==rb['native_id']
+         assert v['owner']['baseline']==st['digest'] and v['decision']=='approved' and v['recovery_claim'] is False
+         assert v['target']==typed['target'] and v['exports']==ctx['theorem_exports']
++        assert v['source_model']==read(typed['target'])['source_model']
+         assert ref(v['owner']['admission']['path'])==v['owner']['admission']
+     assert read(j['definition_correspondence'])['definition_locators']==ctx['definition_locators']
+     assert len(p['sources'])==2 and len(p['native_operations'])==6

@@ -1,0 +1,84 @@
+{
+  "status": "passed_isolated_owner_and_transition_cases",
+  "cases": [
+    {
+      "case": "current1484",
+      "bytes": 5999149,
+      "sha256": "e09736a3318f6298a1314dad5294d85878622320723da401dde1200884ce2c52",
+      "shape": true,
+      "byte_equal": true
+    },
+    {
+      "case": "current1484_plus_synthetic_threads_to8M",
+      "bytes": 8000000,
+      "sha256": "79902b539085c5ca86d0777d68a9deea4d09bd386c49ce192de35b138b3d2a18",
+      "shape": true,
+      "byte_equal": true,
+      "original_orchestration_exact": true,
+      "added_thread_refs": 6159
+    },
+    {
+      "case": "8M_plus1_actual_read",
+      "error": "JSON_TOO_LARGE"
+    },
+    {
+      "case": "bridge_old",
+      "selected_limit": 6000000,
+      "current_bytes_preserved": true
+    },
+    {
+      "case": "bridge_successor",
+      "selected_limit": 8000000,
+      "current_bytes_preserved": true
+    },
+    {
+      "case": "final_successor",
+      "selected_limit": 8000000
+    },
+    {
+      "case": "final_rejects_old",
+      "error": "TASK_CAPACITY_POLICY"
+    },
+    {
+      "case": "bridge_rejects_unknown",
+      "error": "TASK_CAPACITY_POLICY"
+    }
+  ],
+  "timings": [
+    {
+      "name": "current1484_read_task_json",
+      "seconds": 0.02193041704595089
+    },
+    {
+      "name": "current1484_validate_state_shape",
+      "seconds": 0.14147445792332292
+    },
+    {
+      "name": "current1484_canonical_encoding",
+      "seconds": 0.04419737495481968
+    },
+    {
+      "name": "current1484_plus_thread_metadata_to8M_read_task_json",
+      "seconds": 0.032299916027113795
+    },
+    {
+      "name": "current1484_plus_thread_metadata_to8M_validate_state_shape",
+      "seconds": 0.1809926249552518
+    },
+    {
+      "name": "current1484_plus_thread_metadata_to8M_canonical_encoding",
+      "seconds": 0.05674633290618658
+    }
+  ],
+  "peak_process_rss_bytes": 665436160,
+  "source_task": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capacity-r1484-proposal/task-r1484.json",
+    "sha256": "e09736a3318f6298a1314dad5294d85878622320723da401dde1200884ce2c52"
+  },
+  "candidate_manifest_sha256": "a0612195717293b39fe6c1bd9c1fa07cf66b277604249073beca223c655e77b9",
+  "whole_guard_executed": false,
+  "installed_mutations": 0,
+  "canonical_mutations": 0,
+  "live_task_preserved": true,
+  "scope": "Real candidate owner predicates on exact current1484 complexity and a structurally valid8M descendant fixture preserving its complete orchestration. Pure operation times/RSS only; not full guard timing or future workload guarantee."
+}

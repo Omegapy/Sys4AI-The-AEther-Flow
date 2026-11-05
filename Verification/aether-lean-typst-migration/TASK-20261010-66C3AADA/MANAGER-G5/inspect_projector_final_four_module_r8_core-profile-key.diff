@@ -1,0 +1,11 @@
+--- inspect_projector_final_four_module_r8_core-before-profile-key.py
++++ inspect_projector_final_four_module_r8_core.py
+@@ -141,7 +141,7 @@
+ resources = load(d['resources'])
+ assert resources['profile']['sha256'] == '8984d585eaf3725d9da7b77a6faabba61f2ba5c363a3a4af81985e130ff96a01'
+ profile = load(resources['profile'])
+-assert profile['limits']['output_bytes'] == 2000000000
++assert profile['limits']['staging_output_bytes'] == 2000000000
+ assert profile['purpose'] == 'initial_qualification'
+ lineage = load(d['lineage'])
+ assert resources['status'] == 'actual_twelve_current_operations_fit_unchanged_limits'

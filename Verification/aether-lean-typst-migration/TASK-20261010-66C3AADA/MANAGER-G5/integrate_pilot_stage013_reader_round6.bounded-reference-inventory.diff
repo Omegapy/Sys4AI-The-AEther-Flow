@@ -1,0 +1,43 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_pilot_stage013_reader_round6.pre-bounded-reference-inventory.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_pilot_stage013_reader_round6.py
+@@ -22,7 +22,12 @@
+ assert terminal['handoff'] == hr and terminal['handoff_writer_exit_code'] == 0
+ assert terminal['remaining_owned_helpers'] == []
+ assert terminal['native_id'] == a['native_id'] == '/root/migration_manager_g5/pilot_delivery'
+-for row in [ir, hr, terminal_ref, *inspection['reference_check']['refs']]:
++inventory_ref = inspection['reference_check']['inventory']
++assert ref(inventory_ref['path']) == inventory_ref
++inventory = json.loads((ROOT/inventory_ref['path']).read_bytes())
++assert inventory['count'] == inspection['reference_check']['unique_refs'] == len(inventory['references'])
++assert inventory['bytes'] == inspection['reference_check']['bytes']
++for row in [ir, hr, terminal_ref, inventory_ref, *inventory['references']]:
+     assert ref(row['path']) == row, row
+ assert h['all_six_criteria_supported'] and len(h['criteria']) == 6
+ assert [x['criterion'] for x in h['criteria']] == s['orchestration']['subtasks']['PILOT-DELIVERY']['baseline']['criteria']
+@@ -118,6 +123,13 @@
+     print(json.dumps({'kind': kind, 'revision': before + 1, 'actual_helper_exit_code': result.returncode}), flush=True)
+ 
+ 
++checks = [ir, terminal_ref, ar, snapshot_ref, *h['evidence']]
++# Large raw admission captures remain transitively bound through the inspected
++# immutable handoff and bounded checks, within the unchanged evidence-file cap.
++assert len(checks) <= 200
++for row in checks:
++    assert (ROOT / row['path']).stat().st_size <= 250_000, row
++
+ commit('assignment.observe', {'assignment_id': 'G5-PILOT-DELIVERY',
+        'receipt': terminal['receipt'], 'changes': h['changes']},
+        'pilot-r6-final-stop', 'Recorded the actual completed pilot native, exact changes and successful terminal helper receipts.')
+@@ -131,12 +143,6 @@
+        'assignment_id': 'MANAGER-G5', 'source_path': snapshot_ref['path']},
+        'pilot-r6-final-snapshot', 'Registered the exact final collaboration snapshot and current manager disposition.')
+ a = state()['orchestration']['assignments']['G5-PILOT-DELIVERY']
+-checks = [ir, terminal_ref, ar, snapshot_ref, *h['evidence']]
+-# Large raw admission captures remain transitively bound through the inspected
+-# immutable handoff and bounded checks, within the unchanged evidence-file cap.
+-assert len(checks) <= 200
+-for row in checks:
+-    assert (ROOT / row['path']).stat().st_size <= 250_000, row
+ commit('result.record', {'result_id': 'G5-RESULT-PILOT-DELIVERY-R6',
+        'assignment_id': 'G5-PILOT-DELIVERY', 'acceptance_id': None,
+        'baseline': a['baseline'], 'round': a['round'],

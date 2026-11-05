@@ -1,0 +1,59 @@
+{
+  "mode": "same_existing_native_current_registry_equality_and_verified_inheritance",
+  "observed_at": "2026-10-28T21:24:27.084945+00:00",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12b8d-2fee-75f3-b4bb-c2e4e19266c6",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/native_trust\",\"agent_nickname\":\"Pasteur\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "actual_running_receipt": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root/migration_manager_g5/native_trust",
+          "agent_status": "running"
+        }
+      ]
+    }
+  },
+  "actual_followup": "Existing same-native followup after committed1436, no override.",
+  "bounded_turn_metadata": {
+    "path": "/Users/alex.omegapy/.codex/sessions/2026/10/11/rollout-2026-10-11T09-20-35-01a12b8d-2fee-75f3-b4bb-c2e4e19266c6.jsonl",
+    "tail_bytes": 262144,
+    "contexts_found": 1,
+    "latest": {
+      "timestamp": "2026-10-28T21:24:05.754Z",
+      "turn_id": "01a18466-1682-71f2-99af-101409983dea",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "collaboration_settings": {
+        "model": "gpt-6-astra",
+        "reasoning_effort": "xhigh",
+        "developer_instructions": null
+      }
+    },
+    "limitation": "No missing new per-turn row synthesized; actual registry/inheritance remains separate."
+  },
+  "config_sha256": "6c017218000e8c1064bcdf90a0eeaa86fa7e15e71517e90be570d9b98f2ee942",
+  "subagent_overrides": false,
+  "global_defaults_context_only": {
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  }
+}

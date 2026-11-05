@@ -1,0 +1,21 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_projector_reviews_four_module_r8-before-barrier-bind.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/register_projector_reviews_four_module_r8.py
+@@ -18,6 +18,9 @@
+  assert st['round']==8 and st['digest']=='bb1d4a132586b3d7098a675c5588d6717bfcc43393ef17ad5eb93b92d122019d'
+  observed=ROOT/bundle['terminal_observation']['path'];assert ref(observed)==bundle['terminal_observation'];meta=json.loads(observed.read_bytes())
+  assert meta['tool']=='collaboration.list_agents'
++ barrier_ref=ref(BASE/'projector-four-module-r8-first-assessment-barrier.json');assert barrier_ref['sha256']=='7de475456c734e200436dd4c8e7ece1e616876c32902a73604ac3588f8ddb3d1'
++ barrier=json.loads((ROOT/barrier_ref['path']).read_bytes());assert barrier['status']=='both_current_immutable_first_assessments_preserved' and barrier['round']==8 and barrier['baseline']==st['digest']
++ for row in barrier['assessments'].values():assert ref(row['first_assessment']['path'])==row['first_assessment']
+  requests=[];inspections=[]
+  for tag in ['RA','RB']:
+   ir=bundle['inspections'][tag];assert ref(ir['path'])==ir;inspections.append(ir)
+@@ -38,7 +41,7 @@
+   requests.append((tag+'-review','review.record',dict(review_id='G5-REVIEW-PROJECTOR-'+letter+'-R8',assignment_id=aid,candidate_id='G5-CANDIDATE-PROJECTOR-'+letter+'-R8',baseline=st['digest'],round=8,outcome='passed',findings=art)))
+  for _,kind,data in requests:owner.validate_event_data(kind,data)
+  for label,kind,data in requests:
+-  before=state()['revision'];spec=dict(label='projector-review-four-module-r8-'+label,kind=kind,data=data,summary='Reconcile stopped current mapped reviewer and register exact pass: '+label+'.',evidence=[str(observed.relative_to(ROOT))]+[x['path']+' SHA256 '+x['sha256'] for x in inspections]+['Both current first assessments preserved before feedback; all actual final writers/native completions observed. Exact current review/source/audit/all-page and terminal inspections are bound by the supplied completed inspection bundle. Preserve actual failures and corrections; no worker rerun or canonical replay.'],current_summary='Original009 current R8 mapped reviews pass at the proposal boundary. Same senior synthesis and separate integrated native/review/positive/causal-negative/restoration/calibration gates remain. All 33 requirements, 34 units and nine papers retained.',next_step='Finish missing serial review registrations, assess current material context, then same senior material-input/read/checkpoint/release route.')
++  before=state()['revision'];spec=dict(label='projector-review-four-module-r8-'+label,kind=kind,data=data,summary='Reconcile stopped current mapped reviewer and register exact pass: '+label+'.',evidence=[str(observed.relative_to(ROOT)),barrier_ref['path']+' SHA256 '+barrier_ref['sha256']]+[x['path']+' SHA256 '+x['sha256'] for x in inspections]+['Both current first assessments preserved before feedback; all actual final writers/native completions observed. Exact current review/source/audit/all-page and terminal inspections are bound by the supplied completed inspection bundle. Preserve actual failures and corrections; no worker rerun or canonical replay.'],current_summary='Original009 current R8 mapped reviews pass at the proposal boundary. Same senior synthesis and separate integrated native/review/positive/causal-negative/restoration/calibration gates remain. All 33 requirements, 34 units and nine papers retained.',next_step='Finish missing serial review registrations, assess current material context, then same senior material-input/read/checkpoint/release route.')
+   rr=keep('projector-review-four-module-r8-'+label+'-request.json',spec)
+   argv=[PYTHON,'-B','-u',str(BASE/'native_reader_event.py'),rr['path']];start=time.monotonic();run=subprocess.run(argv,capture_output=True,text=True)
+   out=keep('projector-review-four-module-r8-'+label+'-outer-return.json',dict(argv=argv,returncode=run.returncode,seconds=time.monotonic()-start,stdout=run.stdout,stderr=run.stderr))

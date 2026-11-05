@@ -1,0 +1,59 @@
+{
+  "status": "reviewed_exact_direct_app_interpreter_correction",
+  "manifest": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/operation-manifest-v6.json",
+    "sha256": "d0e1070be2dbe8e515ff8934e3288a54e1eb8e08d221eb3795ba9103919ec9a8"
+  },
+  "prior_review": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-dependency-r5-phase2-fixture-policy-review.json",
+    "sha256": "2499073290fb2ea2f3219d327770bfd4ec6fec7adf6e93abdac1a597a9e08a6e"
+  },
+  "actual_launcher_finding": {
+    "launcher": {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "sha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805"
+    },
+    "launcher_bytes": 52448,
+    "app_interpreter": {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+      "sha256": "2cb7bcb114a9a92ac12d1072406261ac039bed938b25bfc70dd30ec5855a3353"
+    },
+    "app_bytes": 51392,
+    "app_mode": "0o755",
+    "app_magic_hex": "cffaedfe",
+    "observed_launch_attempt": "Preserved run-entry-fixtures-v3 stderr names this exact installed app interpreter as the launcher posix_spawn target; no direct invocation during preparation."
+  },
+  "preserved_failure": {
+    "observation": {
+      "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/run-entry-fixtures-v3/observation.json",
+      "sha256": "2f0047f4caaeae7f9acabfab58469d6fb06f57933da74b67695282732661f912"
+    },
+    "stderr": {
+      "path": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/dependency-runtime-v2/run-entry-fixtures-v3/stderr.txt",
+      "sha256": "005402167ccc54da700adb0a65d3ed944721eaadd52154d2b63a37b84683e409"
+    },
+    "actual_supervisor_terminal": {
+      "writer_pid": 73482,
+      "chunk_id": "c3b69d",
+      "exit_code": 1
+    },
+    "actual_child": {
+      "pid": 73483,
+      "exit_code": 1,
+      "wait_joined": true,
+      "remaining_after_cleanup": []
+    }
+  },
+  "source_read_and_full_affected_comparison": "cd8673",
+  "current_refs": 31,
+  "current_bytes": 18478021,
+  "mismatches": 0,
+  "exact_scope": "Only select the existing actual app interpreter in argv and sole executable/read permission, with fresh fixture output roots. Same isolation flags/HOME/framework prefix/source/cases/limits and no fork/network/outside writes. Successful coverage retained and excluded.",
+  "actual_staging_terminal": {
+    "attribution": "same runtime direct report",
+    "pid": 73510,
+    "chunk_id": "a3dacf",
+    "exit_code": 0
+  },
+  "limits": "No fixture success or new environment/native qualification inferred before actual run."
+}

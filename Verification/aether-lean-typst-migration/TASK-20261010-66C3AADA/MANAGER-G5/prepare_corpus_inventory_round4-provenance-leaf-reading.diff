@@ -1,0 +1,11 @@
+--- prepare_corpus_inventory_round4-before-provenance-leaf-reading.py
++++ prepare_corpus_inventory_round4.py
+@@ -21,7 +21,7 @@
+  with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+  return ref(p)
+ instructions=ref(BASE/'corpus-inventory-round4-conditional-instructions.md')
+-assert instructions['sha256']=='c91da59e60c97411c408617c729a2e070388dc7bb110c859c64443e6e00c2fe0'
++assert instructions['sha256']=='36f0e356fc33c5aae6a5bb2edca85733ffd858fe54eee8e73ec9e5feae3d91cd'
+ common_ref=ref(BASE/'corpus-round4-common-reader/common-observation.json')
+ common=json.loads((ROOT/common_ref['path']).read_bytes())
+ assert common['status']=='actual_common_public_research_observation_passed'

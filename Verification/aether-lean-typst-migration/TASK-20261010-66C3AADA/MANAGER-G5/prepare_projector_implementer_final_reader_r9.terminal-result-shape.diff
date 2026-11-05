@@ -1,0 +1,11 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_final_reader_r9.before-terminal-result-shape.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_projector_implementer_final_reader_r9.py
+@@ -41,7 +41,7 @@
+         assert ref(r['path'])==r and (ROOT/r['path']).read_bytes()==(ROOT/rr['path']).read_bytes()
+     terminal_evidence=ref(args.terminal_evidence);read(terminal_evidence)
+     assert terminal_evidence in list(references(iv))
+-    positive_terminal=artifact_ref('G5-PROJECTOR-IMPL-R9-POSITIVE');terminal=read(positive_terminal);pr=terminal['positive_handoff'];positive=read(pr)
++    positive_terminal=artifact_ref('G5-PROJECTOR-IMPL-R9-POSITIVE');terminal=read(positive_terminal);pr=terminal['result'];positive=read(pr)
+     assert positive['acceptance']==acceptance and positive['synthesis']==artifact_ref(sy['artifact_id'])
+     assert set(positive['runs'])=={'compile','export','trusted_lookup','replay'} and positive['qualification_reruns']==0
+     assert positive['all_native_processes_terminal'] and not positive['remaining_native_processes']

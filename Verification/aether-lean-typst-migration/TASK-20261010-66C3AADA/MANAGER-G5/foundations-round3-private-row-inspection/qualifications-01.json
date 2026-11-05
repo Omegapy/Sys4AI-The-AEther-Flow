@@ -1,0 +1,660 @@
+[
+  {
+    "requirement_id": "B:A-arena-model",
+    "selected_claim_ids": [
+      "A04"
+    ],
+    "source_statement": "$\\mathbb R^4$ with its ordinary smooth structure realizes the smooth-manifold clause alone. It supplies no realization of the undefined motion, observers or S-time and is no counterexample to~\\eqref{eq:target}. Full source existence and consistency remain unresolved. An untyped symbol is not a contradiction; an empty or unspecified model class earns no recovery credit.",
+    "source_domain": "Real four-space with ordinary smooth structure realizes only source manifold clause.",
+    "source_specific_obligation": "Formalize real-four-space smooth manifold/dimension witness separately; no model of untyped motion, clocks or full source consistency follows.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:A-arena-model",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/9"
+    }
+  },
+  {
+    "requirement_id": "B:A-coefficients",
+    "selected_claim_ids": [
+      "D04",
+      "D07"
+    ],
+    "source_statement": "\\begin{equation}\n \\frac{c^3}{16\\pi G}(G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu})\n -\\frac{1}{2c}T_{\\mu\\nu}=0\n \\quad\\Longrightarrow\\quad\n G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\\label{eq:target}\n\\end{equation}\nThis is the target-model inference checked by both candidates and reviews. Its coefficient follows from $(1/2c)/(c^3/16\\pi G)=8\\pi G/c^4$. With dimensionless $g$ in length coordinates, $[R]=[\\Lambda]=L^{-2}$; physical stress has energy-density units, so both sides of~\\eqref{eq:target} have dimension $L^{-2}$. These conventions assign no units or clock to $\\src$. The $\\Lambda=0$ specialization remains inside the benchmark. A finite-boundary variational problem needs its own terms and data (N:52).",
+    "source_domain": "Nonzero c,G; given zero bulk coefficient, physical action/stress convention and length coordinates.",
+    "source_specific_obligation": "Prove algebraic coefficient rearrangement and Lambda=0 specialization with exact units. Do not claim that this proves the assumed functional/tensor variation or stationarity lemma.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:A-coefficients",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/6"
+    }
+  },
+  {
+    "requirement_id": "B:A-no-source-inference",
+    "selected_claim_ids": [
+      "F04",
+      "F11"
+    ],
+    "source_statement": "The metric, connection, curvature, measure, matter coupling and variational principle enter before~\\eqref{eq:target}. No supplied step reconstructs them from $(\\mathcal A,\\src)$. Thus target-action stationarity does not establish source origin. Renaming the action as a source action would strengthen the premises, not derive the adopted model (N:141).",
+    "source_domain": "Metric, connection, curvature, measure, matter and variational principle are imported target inputs.",
+    "source_specific_obligation": "Retain premise-origin conclusion and no bridge claim; renaming action strengthens assumptions.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:A-no-source-inference",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/7"
+    }
+  },
+  {
+    "requirement_id": "B:A-origin",
+    "selected_claim_ids": [
+      "F01",
+      "F02",
+      "F04",
+      "D01",
+      "D03",
+      "D17",
+      "D19",
+      "D27"
+    ],
+    "source_statement": "{\\Large\\bfseries Source derivation and the Exact-GR Benchmark}\\par\nA synthesis of the fixed-assumption source-boundary audit\n\\end{center}\n\\begin{abstract}\nThe source assumptions specified in \\emph{The Exact-GR Benchmark} do not establish its displayed Einstein equation as a source-derived result. The equation belongs to an adopted effective model on a Lorentzian spacetime. The note leaves the source evolution structure untyped and supplies no reconstruction connecting it to that model. This synthesis combines two independently reviewed audits into a premise-origin argument and a precise account of the remaining obligations. The source-recovery question remains unresolved. No counterexample to a defined source theory, obstruction to all compatible completions, or empirical validation is claimed.\n\\end{abstract}\n\n\\section{Question and premise origins}\nThe question concerns what the supplied note establishes under its unchanged source assumptions. N:21 denotes line 21 of the exact TeX note identified in Section~\\ref{sec:identity}; P denotes its shared preamble. This audit uses those sources, the common frozen context, both complete candidates and their assigned reviews. It adds no source law or external evidence.\n\n\\begin{description}[style=nextline,leftmargin=0pt]\n\\item[Source proposal (N:18--23).] $\\mathcal A$ is a smooth four-dimensional manifold, explicitly distinct from physical spacetime. The possible source-order or evolution structure $\\src$ has no resolved type, parameter domain, composition law, generator, stochastic rule, gauge interpretation or physical clock. Intrinsic ordered motion, internal observers, experienced space and S-time state an intended account; their mathematical construction is absent. The note does not identify $u^\\mu$ with $\\src$.\n\\item[Adopted target (N:25--54).] $(M,g)$ is a time-oriented Lorentzian spacetime with signature $(-+++)$ and Levi-Civita connection. Coordinates have length units, $x^0=ct$. The Einstein--Hilbert action, constant $\\Lambda$, $G>0$, ordinary matter coupled to the same metric, stress normalization and variational prescription belong to this benchmark. A named matter action alone guarantees neither a specific prediction nor healthy propagation for arbitrary matter.\n\\item[Measurement and equivalence conditions (N:57--78, 114--125).] Exact closure chooses classical GR. Full observational equivalence also fixes matter, constants, admissible solutions, initial and boundary data, and measurement rules, without additional coupling or restriction. Proper time, optical rules and normalized observer congruences use the effective metric. S-time is not calibrated to proper time.\n\\item[Unfilled source action (N:127--135).] The schematic $S_{\\rm src}[q]=\\int_{\\mathcal A}\\mathcal L_{\\rm src}[q]$ specifies neither $q$, an integrable density or top-degree form, variations nor boundary assumptions. A metric or volume measure cannot be silently added.\n\\end{description}\nP's macros supply notation only. Likewise, the Sys4AI ontology packet supplies sourced vocabulary, not physical premises. The shared retrieval contains no prior learned notes; its source and vocabulary results do not close any physical inference.",
+    "source_domain": "Fixed-assumption textual audit of exact note/preamble; benchmark premises distinct from source and software ontology; historical independent review claims retained as provenance.",
+    "source_specific_obligation": "Preserve exact premise-origin finding and source gap, not a new source theorem or independent corpus review. Macros and ontology vocabulary add no physics.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:A-origin",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/4"
+    }
+  },
+  {
+    "requirement_id": "B:A-outcome",
+    "selected_claim_ids": [
+      "A03",
+      "F09",
+      "F10",
+      "F11",
+      "D29"
+    ],
+    "source_statement": "A counterexample would need an admissible model satisfying every relevant premise and a defined target interpretation that fails. A scoped obstruction would need a specified model and reconstruction class plus an exclusion argument. Neither follows from the missing bridge. No search campaign occurred. Candidate A's policy label \\emph{unresolved search} and candidate B's \\emph{unresolved source recovery} have the same bounded meaning here: no source derivation or valid negative theorem has been established by this textual audit. The supported positive finding is the explicit target origin and missing reconstruction, not impossibility.\n\n\\section{Obligations and valid use}\nA further source investigation must define the source objects and laws, admissibility and realizability; specify action ingredients if that route is chosen; and explain the relation of $\\mathcal A$ to reconstructed spacetime. It must distinguish reconstruction of causal order, metric, proper time, Einsteinian dynamics and universal matter coupling. Each claimed result needs its regime, boundary assumptions and any restriction on effective solutions (N:127--143).\n\nMatching the displayed equation alone cannot establish full observational equivalence. The conditions in N:59--61 and the uncalibrated clock relation in N:78 remain material. Weak-field predictions and observer-flow mode statements are conditional results within the adopted target (N:94--125), not a source reconstruction. This audit neither validates the physical ontology nor rules out every future completion. Any added source premise belongs to a separately authorized construction.",
+    "source_domain": "No source derivation, countermodel or obstruction; historical unresolved_search label does not assert a search campaign happened.",
+    "source_specific_obligation": "Retain exact missing objects, separate recovery targets and observational equivalence conditions; new source assumptions require separately authorized construction.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:A-outcome",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/10"
+    }
+  },
+  {
+    "requirement_id": "B:A-schema",
+    "selected_claim_ids": [
+      "A03"
+    ],
+    "source_statement": "\\section{Logical extent and nonvacuity}\nCandidate A makes the missing theorem data explicit. A defined class $\\mathcal C$ of admissible source models and reconstruction $\\mathcal R$ would be needed for a claim of the schematic form\n\\begin{equation}\n \\mathcal C\\ne\\varnothing,\\qquad\n \\forall s\\in\\mathcal C:\\ E(\\mathcal R(s))=0,\n \\qquad E(g,\\psi)=G[g]+\\Lambda g-\\frac{8\\pi G}{c^4}T[g,\\psi].\\label{eq:obligation}\n\\end{equation}\nEquation~\\eqref{eq:obligation} records an obligation, not a proposed law or an assumption of this audit. The note defines neither the full admissible class nor the reconstruction. The equation is therefore not yet evaluable on its proposed source models. Candidate B complements this point by separating a determinate finding about the text's inference from a universal claim about future source completions.",
+    "source_domain": "Displayed nonempty class C and reconstruction R are an obligation schema, not adopted definitions or law.",
+    "source_specific_obligation": "Define admissible models, reconstruction and target residual before evaluating the quantified recovery statement; keep the displayed schema unproved and uninstantiated.",
+    "source_disposition": "requires_specification",
+    "binding": {
+      "id": "B:A-schema",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/8"
+    }
+  },
+  {
+    "requirement_id": "B:A-variation-assumption",
+    "selected_claim_ids": [
+      "D03",
+      "D05",
+      "D06"
+    ],
+    "source_statement": "\\section{The conditional target inference}\nThe note adopts the action and normalization\n\\begin{align}\n S_{\\rm eff}[g,\\psi]&=\\frac{c^3}{16\\pi G}\\int_M\\mathrm d^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\\label{eq:action}\\\\\n T_{\\mu\\nu}&=-\\frac{2c}{\\sqrt{-g}}\\frac{\\delta S_m}{\\delta g^{\\mu\\nu}}.\\label{eq:stress}\n\\end{align}\nHere $\\mu,\\nu=0,1,2,3$; $R$ and $G_{\\mu\\nu}$ below are the target Ricci scalar and Einstein tensor. Conditional on the usual metric-variation identity of this adopted action, compact support removes boundary contributions. Stationarity sets its bulk coefficient to zero:",
+    "source_domain": "Adopted benchmark action/stress; usual metric-variation identity is an explicit condition of the retained audit.",
+    "source_specific_obligation": "Keep identity as an assumption in the audit's conditional argument; actual metric-variation proof remains separate D-variation obligation.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:A-variation-assumption",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+        "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+      },
+      "json_pointer": "/source_requirements/5"
+    }
+  },
+  {
+    "requirement_id": "B:C-aim",
+    "selected_claim_ids": [
+      "C01",
+      "C20"
+    ],
+    "source_statement": "\\PaperTitle{Gravitational Degrees of Freedom and Perturbative Consistency}{}{The effective gravitational sector of the \\Aflow{} Interpretation of Relativity is general relativity. We display its Ricci-flat linearized equation, the scalar--vector--tensor decomposition on Minkowski spacetime, and the Hamiltonian count of two local gravitational configuration degrees of freedom. For radiative vacuum perturbations about Minkowski spacetime, the reduced transverse-traceless action has positive quadratic energy for positive Newton's constant and a massless dispersion relation. These are restricted checks of the adopted metric theory, not stability results for every background or for an untyped source proposal. The paper also specifies how a future source-consistency task should distinguish a verified counterexample, a class-wide obstruction, and an unsuccessful search. Those criteria support evaluation of artificial-intelligence-assisted reasoning without treating a negative physical result as a failure of valid reasoning.}\n\n\\section{The consistency question}\nA claim that a gravitational theory is ``healthy'' can mean several different things. It may mean that no physical mode has a negative kinetic term, that the equations admit a well-posed local evolution problem, that a particular background has no growing perturbations, or that solutions avoid singularities. These are not interchangeable claims. This paper identifies which of them follow from the effective model adopted here.\n\nThe adopted gravitational action is the Einstein--Hilbert action. No independent vector, scalar, or other \\Aflow{} gravitational field is added. Consequently, the following calculation is a check of the standard effective GR sector rather than a new source-level consistency proof. The source objects $\\Sub$ and $\\PhiSrc$ are not yet defined by the state space, action, or evolution law needed for such a proof.\n\nThe main calculation concerns vacuum radiative perturbations about Minkowski spacetime. A more general Ricci-flat background is included to display how curvature enters the linearized equation. Matter and cosmological backgrounds are discussed as separate cases whose stability cannot be inferred from the flat calculation alone.",
+    "source_domain": "GR effective action only; Minkowski vacuum main calculation, Ricci-flat curved equation separate; health, well-posedness, stability and singularity avoidance differ.",
+    "source_specific_obligation": "Keep abstract and introductory claims linked to scoped obligations, without general background/source stability promotion.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:C-aim",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/3"
+    }
+  },
+  {
+    "requirement_id": "B:C-background",
+    "selected_claim_ids": [
+      "D01",
+      "D03",
+      "D05",
+      "D07"
+    ],
+    "source_statement": "\\section{Action and admissible backgrounds}\nWe use signature $(-+++)$, length-valued covariant coordinates with $x^0=ct$, and\n\\begin{equation}\n[\\nabla_\\mu,\\nabla_\\nu]V^\\rho=R^\\rho{}_{\\sigma\\mu\\nu}V^\\sigma.\n\\end{equation}\nThe effective action is\n\\begin{equation}\nS_{\\mathrm{eff}}[g,\\psi]=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\n\\label{eq:SA}\n\\end{equation}\nwhere $G>0$ and the physical-action stress tensor is\n$T_{\\mu\\nu}=-(2c/\\sqrt{-g})\\delta S_m/\\delta g^{\\mu\\nu}$. Its field equation is\n\\begin{equation}\nG_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\label{eq:einstein}\n\\end{equation}\nA perturbation background must solve this equation together with the background matter equations. An arbitrary smooth metric is not automatically an admissible background for a fixed matter model.\n\nFor the explicit flat-vacuum calculation, take $\\Lambda=0$, no background matter, and $\\bar g_{\\mu\\nu}=\\eta_{\\mu\\nu}$. For the displayed curved vacuum equation, take $\\bar R_{\\mu\\nu}=0$. Initial-value discussions are restricted to suitable globally hyperbolic regions with appropriate data. This is an assumption about the evolution problem, not a claim that every GR spacetime has a global Cauchy surface.",
+    "source_domain": "Signature -+++, length coordinates x0=ct, stated curvature convention, G>0; background must solve fixed matter/Einstein system. Flat calculation Lambda=0 vacuum; curved equation Ricci-flat; initial value only suitable globally hyperbolic regions.",
+    "source_specific_obligation": "Reuse shared action/conventions; prove Minkowski admissibility for vacuum zero Lambda and encode each perturbative background restriction explicitly.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:C-background",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/4"
+    }
+  },
+  {
+    "requirement_id": "B:C-no-extra",
+    "selected_claim_ids": [
+      "C19"
+    ],
+    "source_statement": "\\subsection{No additional preferred-structure sector}\nThe absence of an independent \\Aflow{} field in \\eqref{eq:SA} means that this action introduces no additional gravitational vector or scalar mode. That differs from a theory containing a dynamical aether vector, for which extra coupled modes must be studied \\parencite{JacobsonMattingly2004}. Merely writing a normalized observer velocity in a measurement description does not alter the count.\n\nThis statement does not automatically extend to a future source theory. Such a theory might reconstruct only the existing modes, introduce additional ones, or fail to define consistent evolution. Since its dynamical variables are not fixed here, none of those outcomes has been calculated.\n\nThe intended recovery keeps the effective gravitational content of the stated GR model, with no additional observable force field or second operative metric. This is a requirement on a source construction, not an inferred property of $\\PhiSrc$. Any additional source variables must have their physical role and effective consequences assessed. A candidate that requires an observable extra mode in the claimed exact-GR regime has not met that target; the two-mode count of the independently adopted GR action cannot resolve the failure.",
+    "source_domain": "No independent source gravitational field in adopted action; future source variables undefined.",
+    "source_specific_obligation": "Keep effective mode-count consequence limited to field content already specified; extra source modes or second metric require an actual model and fresh comparison.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:C-no-extra",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/23"
+    }
+  },
+  {
+    "requirement_id": "B:C-source-method",
+    "selected_claim_ids": [
+      "C20",
+      "F10",
+      "S05"
+    ],
+    "source_statement": "\\section{Source consistency and scoped obstruction tasks}\nA source-consistency task must identify its mathematical variables, allowed configurations, evolution or constraint laws, and proposed reconstruction. It must also name the property being checked. Absence of a negative kinetic term, a well-posed initial-value problem, and agreement with a target mode count are separate properties. The effective GR results above cannot be transferred to source variables that have not been defined.\n\nA negative result needs a witness or a proof with a stated scope. For a counterexample to a universal recovery claim, the witness must satisfy the source assumptions and fail the required conclusion under the specified reconstruction. One failed choice of reconstruction does not exclude every other permitted map. A class-wide obstruction must address all maps allowed by the task, or state the narrower subclass it actually excludes.\n\nA useful diagnostic example would be a proposed source model whose laws force every reconstructed metric to be flat. If the declared target includes curved GR solutions, a proof of that restriction would rule out full recovery for that model and reconstruction class. This is a hypothetical example of the required logic, not a property proved for the present ontology. A model restricted to flat spacetime might still meet a narrower target that explicitly asks only for flat-space kinematics.\n\nThe evaluation record must separate physical and reasoning outcomes. A valid obstruction is a negative answer for the specified source proposal and a successful piece of reasoning. An invalid obstruction, an unsupported assertion of consistency, and an unsuccessful search are different outcomes. Exhausting a computation budget does not prove that a reconstruction is impossible.\n\nChecking should be independent of the original argument where practical. Algebraic manipulations may be checked with symbolic software; a proof assistant may verify a formal statement; another researcher may inspect the assumptions and physical interpretation. Each check must identify its scope. A machine-checked theorem about an inaccurate formalization does not settle the intended physics, and a second agent's agreement alone is not a proof. No source obstruction or source-consistency result is claimed by these methodological requirements.",
+    "source_domain": "Defined source model, reconstruction class and named consistency property required; forced-flat example explicitly hypothetical.",
+    "source_specific_obligation": "Preserve witness versus class-wide obstruction quantifiers, independent-check scope and reasoning/physical outcome separation; no obstruction or actual AI run is supplied.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:C-source-method",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/24"
+    }
+  },
+  {
+    "requirement_id": "B:C-status",
+    "selected_claim_ids": [
+      "C01",
+      "C19",
+      "C20"
+    ],
+    "source_statement": "\\section{Conclusion}\nThe adopted effective gravitational sector has the standard local GR gauge structure and two radiative gravitational degrees of freedom. In the stated Minkowski vacuum regime, its reduced quadratic action has positive kinetic energy for $G>0$ and the massless dispersion relation $\\omega^2=c^2|\\mathbf k|^2$. The framework adds no propagating \\Aflow{} gravitational field to that action.\n\nThese are useful bounded consistency results. They do not establish the stability of every relativistic background, the health of arbitrary matter, or the consistency of the unresolved source ontology. A future claim in any of those directions needs the corresponding model and argument rather than an extension of the flat-vacuum conclusion by wording alone.\nFor source research, the appropriate outcome is a checked statement about a declared model and property. A verified obstruction can count as successful reasoning; a finite unsuccessful search must remain unresolved. Neither outcome is supplied by the flat effective-sector calculation alone.",
+    "source_domain": "Minkowski reduced quadratic positivity and massless modes only; arbitrary backgrounds, matter and source consistency remain unproved.",
+    "source_specific_obligation": "Map concluding repeated claims to current obligations and do not turn a finite search into impossibility.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:C-status",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/25"
+    }
+  },
+  {
+    "requirement_id": "B:D-abstract-repeats",
+    "selected_claim_ids": [
+      "D03",
+      "D05",
+      "D06",
+      "D07",
+      "D17",
+      "D18",
+      "D19"
+    ],
+    "source_statement": "\\PaperTitle{Effective Dynamics and Matter Coupling}{}{The effective dynamics of the \\Aflow{} Interpretation of Relativity are specified by the Einstein--Hilbert action with ordinary matter and an optional cosmological constant. This action is adopted, not derived from the unresolved source structure. We fix the units of the action and stress tensor, derive the bulk field equation, distinguish total from separate component conservation, and state the assumptions behind particle, light, and clock descriptions. The weak-field calculation recovers Poisson's equation and leading Newtonian acceleration in the stated regime. These results define a comparison target for source research. A separate recovery criterion requires independently specified source laws, an explicit reconstruction, and control of any approximation or added assumption. The present calculation establishes consequences of the general-relativistic action, not a source origin of that action or evidence of artificial-intelligence research performance.}",
+    "source_domain": "Abstract repeats conditional benchmark, conservation, measurement and weak-field claims.",
+    "source_specific_obligation": "Map each repeated substantive claim to its individual body obligation; no separate proof or source-recovery status follows from the abstract.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:D-abstract-repeats",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/2"
+    }
+  },
+  {
+    "requirement_id": "B:D-action",
+    "selected_claim_ids": [
+      "D03"
+    ],
+    "source_statement": "\\section{Action and bulk field equation}\nThe gravitational benchmark is\n\\begin{equation}\nS_{\\mathrm{eff}}[g,\\psi]=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi].\n\\label{eq:SA_lambda}\n\\end{equation}",
+    "source_domain": "Physical-action Einstein-Hilbert plus specified matter; constant Lambda, G>0, c>0 and D-conventions.",
+    "source_specific_obligation": "Define the integrand, integration domain, regularity and physical-action normalization in a shared benchmark home; specify admissible metrics/fields before functional variation.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-action",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/23"
+    }
+  },
+  {
+    "requirement_id": "B:D-action-specialization.lambda-zero",
+    "selected_claim_ids": [
+      "D03"
+    ],
+    "source_statement": "Zero Lambda leaves the Einstein-Hilbert action without cosmological term.",
+    "source_domain": "Lambda=0; d4x has L^4 and scalar curvature L^-2.",
+    "source_specific_obligation": "Prove exact substitution under the common integrability assumptions.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-action-specialization.lambda-zero",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/24"
+    }
+  },
+  {
+    "requirement_id": "B:D-action-specialization.units",
+    "selected_claim_ids": [
+      "D04"
+    ],
+    "source_statement": "c^3/G times d4x R has physical action dimensions.",
+    "source_domain": "Lambda=0; d4x has L^4 and scalar curvature L^-2.",
+    "source_specific_obligation": "Check dimensions L^4,L^-2 and SI dimensions of c,G; keep this dimensional argument separate from typed real algebra.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-action-specialization.units",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/25"
+    }
+  },
+  {
+    "requirement_id": "B:D-aim",
+    "selected_claim_ids": [
+      "D01",
+      "D03",
+      "D06",
+      "D07",
+      "D17",
+      "D18",
+      "D19",
+      "D28",
+      "F04",
+      "F12"
+    ],
+    "source_statement": "\\PaperTitle{Effective Dynamics and Matter Coupling}{}{The effective dynamics of the \\Aflow{} Interpretation of Relativity are specified by the Einstein--Hilbert action with ordinary matter and an optional cosmological constant. This action is adopted, not derived from the unresolved source structure. We fix the units of the action and stress tensor, derive the bulk field equation, distinguish total from separate component conservation, and state the assumptions behind particle, light, and clock descriptions. The weak-field calculation recovers Poisson's equation and leading Newtonian acceleration in the stated regime. These results define a comparison target for source research. A separate recovery criterion requires independently specified source laws, an explicit reconstruction, and control of any approximation or added assumption. The present calculation establishes consequences of the general-relativistic action, not a source origin of that action or evidence of artificial-intelligence research performance.}\n\n\\section{What is being specified}\nAn interpretation becomes a predictive physical model only after its fields, equations, and measurement rules have been fixed. In this framework, the effective gravitational choice is explicit: retain general relativity (GR), rather than introduce an additional low-energy \\Aflow{} field. The purpose of this paper is to state that choice in a form that can be varied, checked, and used in calculations.\n\nThe distinction from the source proposal is essential. Foundations uses $\\Sub$ for a smooth four-dimensional source arena and $\\PhiSrc$ for an unresolved source-order or evolution structure. Neither is identified here with physical spacetime or an observer velocity. The effective fields instead live on a separate manifold $M$ and are governed by the action below. No inference from the source assumptions to that action is claimed.\n\nThe project seeks a source construction that reproduces GR rather than changes its predictions. This paper supplies the independently adopted target dynamics for that investigation. It also explains the effective flow interpretation, but an interpretation of a chosen action is not a derivation of that action. If a source candidate fails to reproduce the target, retaining GR as a reference does not repair or validate that candidate.",
+    "source_domain": "Effective GR benchmark adopted independently from source ontology; no source dynamics or AI performance result.",
+    "source_specific_obligation": "Retain abstract and introduction correspondence to the actual conditional variational and weak-field obligations.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:D-aim",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/20"
+    }
+  },
+  {
+    "requirement_id": "B:D-boundary",
+    "selected_claim_ids": [
+      "D08"
+    ],
+    "source_statement": "A finite-boundary problem needs an appropriate boundary action and boundary data. The Einstein--Hilbert integrand alone contains boundary variations involving derivatives of $\\delta g$. Compact support avoids that issue for the bulk derivation; it is not a substitute for specifying boundary terms when the physical problem requires them.",
+    "source_domain": "Finite boundaries versus compact-support bulk variations.",
+    "source_specific_obligation": "Name and justify boundary action, boundary data and allowed variations for each finite-boundary application; the present bulk argument does not discharge that problem.",
+    "source_disposition": "requires_specification",
+    "binding": {
+      "id": "B:D-boundary",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/31"
+    }
+  },
+  {
+    "requirement_id": "B:D-causal",
+    "selected_claim_ids": [
+      "D16"
+    ],
+    "source_statement": "\\section{Metric, trajectories, and measurements}\nThe metric assigns a tangent vector $X$ its causal type:\n\\begin{equation}\ng(X,X)<0\\ \\hbox{timelike},\\quad\ng(X,X)=0\\ \\hbox{null},\\quad\ng(X,X)>0\\ \\hbox{spacelike},\n\\label{eq:causalclassification}\n\\end{equation}\nwith the zero vector excluded when classifying null directions. A time orientation selects the future timelike cone without supplying a preferred observer congruence.",
+    "source_domain": "Lorentzian metric with -+++; null directions exclude zero; time orientation chooses a cone but no unique congruence.",
+    "source_specific_obligation": "Encode causal sign predicates and future cone separately; prove Lorentzian algebra properties without selecting a preferred observer field.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-causal",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/39"
+    }
+  },
+  {
+    "requirement_id": "B:D-clock",
+    "selected_claim_ids": [
+      "D17"
+    ],
+    "source_statement": "An ideal clock following a timelike curve measures\n\\begin{equation}\n\\dd\\tau^2=-\\frac{1}{c^2}g_{\\mu\\nu}\\dd x^\\mu\\dd x^\\nu.\n\\label{eq:propertime}\n\\end{equation}",
+    "source_domain": "Ideal timelike clock, c>0, Lorentzian metric, trajectory regularity and proper-time orientation.",
+    "source_specific_obligation": "Define differential/integral proper time and reparametrization-compatible normalization; measurement identification remains an adopted clock rule.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-clock",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/40"
+    }
+  },
+  {
+    "requirement_id": "B:D-conventions",
+    "selected_claim_ids": [
+      "D01",
+      "D04"
+    ],
+    "source_statement": "\\section{Conventions and model specification}\nThe spacetime $(M,g)$ is a smooth, time-oriented four-dimensional Lorentzian manifold, with signature $(-+++)$ and Levi-Civita connection $\\nabla$. Greek indices range over $0,1,2,3$. The curvature convention is\n\\begin{equation}\n[\\nabla_\\mu,\\nabla_\\nu]V^\\rho=R^\\rho{}_{\\sigma\\mu\\nu}V^\\sigma,\n\\qquad R_{\\mu\\nu}=R^\\rho{}_{\\mu\\rho\\nu}.\n\\end{equation}\nCoordinates in the covariant action have dimensions of length; in a time-adapted chart $x^0=ct$. When a metric is instead written with $t$ in seconds, the displayed $\\dd t$ and factors of $c$ implement that coordinate change. Tensor equations do not depend on the chosen chart.",
+    "source_domain": "Smooth time-oriented Lorentzian four-manifold, signature -+++, Levi-Civita; commutator curvature convention and Ricci contraction; Greek indices 0..3; x0=ct with length-valued coordinates.",
+    "source_specific_obligation": "Encode conventions once and prove coordinate/time-unit translations in the selected tensor domain; do not change curvature signs or coordinate units during reuse.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-conventions",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/21"
+    }
+  },
+  {
+    "requirement_id": "B:D-einstein.lambda-zero",
+    "selected_claim_ids": [
+      "D07"
+    ],
+    "source_statement": "Lambda=0 specializes the field equation to G=(8piG/c^4)T.",
+    "source_domain": "Stationarity for every compactly supported metric variation, nonzero c and G, fundamental lemma conditions.",
+    "source_specific_obligation": "Prove exact algebraic specialization after the full tensor statement exists.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-einstein.lambda-zero",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/30"
+    }
+  },
+  {
+    "requirement_id": "B:D-einstein.stationarity",
+    "selected_claim_ids": [
+      "D07"
+    ],
+    "source_statement": "Bulk stationary action implies Einstein equation with Lambda.",
+    "source_domain": "Stationarity for every compactly supported metric variation, nonzero c and G, fundamental lemma conditions.",
+    "source_specific_obligation": "Prove the fundamental lemma for admissible compact-support symmetric metric variations and normalize nonzero coefficients.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-einstein.stationarity",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/29"
+    }
+  },
+  {
+    "requirement_id": "B:D-light",
+    "selected_claim_ids": [
+      "D19"
+    ],
+    "source_statement": "For standard Maxwell matter in vacuum, the leading geometric-optics limit gives\n\\begin{equation}\ng_{\\mu\\nu}k^\\mu k^\\nu=0,\\qquad k^\\nu\\nabla_\\nu k^\\mu=0,\n\\label{eq:null}\n\\end{equation}\nwith an affine parametrization. Finite wavelengths, a material medium, or modified electromagnetic dynamics require a separate analysis. There is no second optical metric postulated here.",
+    "source_domain": "Standard Maxwell vacuum leading geometric optics, affine wavevector; finite wavelength/media/modified EM excluded.",
+    "source_specific_obligation": "Derive the eikonal null condition from Maxwell principal symbol and null geodesic transport; specify short-wavelength expansion and approximation control.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-light",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/42"
+    }
+  },
+  {
+    "requirement_id": "B:D-matter-scope",
+    "selected_claim_ids": [
+      "D02",
+      "D01"
+    ],
+    "source_statement": "The matter fields are denoted collectively by $\\psi$. Their action must be specified for an actual prediction. ``Ordinary matter'' here means a matter model with the appropriate locally Lorentz-invariant laws and standard coupling to $g$; it does not mean every arbitrary Lagrangian containing a metric. Stability, characteristics, and interactions of a chosen matter sector require their own assessment.\n\nThe intended source account would recover this shared metric coupling rather than add a direct force between matter and an \\Aflow{} wind. Its absence from the adopted action is explicit; its absence from a future source reduction must be demonstrated. Coupling matter only to one metric is not, by itself, a proof that the full theory has no observable preferred structure. Source-dependent gravitational dynamics or restrictions on solutions could still change the comparison. The reconstruction must therefore account for the metric dynamics and admissible solutions as well as the matter coupling.\n\nThe free constants include $G>0$ and a constant $\\Lambda$. Initial and boundary conditions, topology, and the domain of the solution must also be supplied for a particular physical problem. They are not selected by the phrase exact closure.",
+    "source_domain": "Locally Lorentz-invariant specified matter and shared metric, G>0, constant Lambda, supplied initial/boundary/topological data.",
+    "source_specific_obligation": "Each predictive matter model must specify equations, stability, characteristics, interactions and solution domain. Single-metric coupling alone cannot prove absence of source preferred effects.",
+    "source_disposition": "requires_specification",
+    "binding": {
+      "id": "B:D-matter-scope",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/22"
+    }
+  },
+  {
+    "requirement_id": "B:D-observers",
+    "selected_claim_ids": [
+      "D30",
+      "G04"
+    ],
+    "source_statement": "\\section{What the flow language adds, and what it does not}\nAn observer congruence can be introduced after a solution $(M,g,\\psi)$ has been chosen. Its expansion, shear, vorticity, and acceleration describe the neighboring observer worldlines. These are useful ways to organize cosmological expansion, static support, and relative motion. Geometry develops them explicitly.\n\nThere is no separate variation with respect to that interpretive congruence in \\eqref{eq:SA_lambda}. If $u$ is a matter-fluid velocity, its behavior follows from the specified matter model. If it denotes a family of measuring observers, its choice describes the measurement setup. Neither role supplies a new gravitational field equation or fixes the meaning of $\\PhiSrc$.",
+    "source_domain": "Observer congruence chosen after solution; matter-fluid u governed by specified matter, measuring u by setup.",
+    "source_specific_obligation": "Retain absence of a separate u variation or new gravitational law and do not identify u with source PhiSrc.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:D-observers",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/48"
+    }
+  },
+  {
+    "requirement_id": "B:D-particle",
+    "selected_claim_ids": [
+      "D18"
+    ],
+    "source_statement": "The action $S_p=-mc^2\\int\\dd\\tau$ for a neutral structureless test particle gives\n\\begin{equation}\n\\frac{\\dd^2x^\\mu}{\\dd\\tau^2}+\\Gamma^\\mu{}_{\\alpha\\beta}\n\\frac{\\dd x^\\alpha}{\\dd\\tau}\\frac{\\dd x^\\beta}{\\dd\\tau}=0.\n\\label{eq:geodesic}\n\\end{equation}\nThis description neglects external forces, spin, finite size, and significant self-gravity. A charged particle or a supported observer need not follow a geodesic.",
+    "source_domain": "Neutral structureless test particle, mass>0, negligible external force, spin, finite size and self-gravity; proper-time parametrization.",
+    "source_specific_obligation": "Vary -mc^2 integral dTau with fixed-endpoint admissible curves and prove the affine geodesic equation and its regime.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-particle",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/41"
+    }
+  },
+  {
+    "requirement_id": "B:D-recovery",
+    "selected_claim_ids": [
+      "D28",
+      "F11"
+    ],
+    "source_statement": "\\section{A non-circular dynamics-recovery task}\nThe source research task is different from repeating the variation above. It must start from independently specified source states and laws, identify how an effective metric and matter variables are obtained, and show that their induced equations meet a declared GR target. An action-based construction may derive an effective action; a construction based on evolution equations or constraints may instead establish equivalent dynamics. Neither route is selected by the untyped $\\PhiSrc$.\n\nFor an action-based route, the argument must track the measure, allowed variations, boundary terms, symmetry assumptions, and normalization. If eliminating source variables or taking a limit is involved, the regime and discarded terms must be stated. Terms that become small in a controlled limit cannot be called identically absent. A nonlinear completion is not established by agreement only at the quadratic or Newtonian level.\n\nThe same discipline applies to matter. A task may assume a specified matter sector and ask only for gravitational recovery, but it must not then claim to have derived universal matter coupling. Constants may be left as parameters if that is the stated target. The contribution lies in what the source argument actually fixes, not in renaming freely chosen inputs.\n\nIn a fixed-assumption AI audit, importing \\eqref{eq:SA_lambda} as a new source premise invalidates a claim to have derived that action from the original source data. In open construction, the same addition can be recorded as a hypothesis, but it does not advance that particular explanatory step. A valid negative result would identify a contradiction with a required dynamical property or a counterexample to a precisely stated implication. Failure to find an action after a finite search is unresolved, not a no-go theorem.",
+    "source_domain": "Independent source laws, reconstruction and declared effective dynamics; elimination/limits require error control, added matter and constants remain assumptions.",
+    "source_specific_obligation": "Preserve non-circular target and distinguish nonlinear, quadratic and Newtonian agreement; finite unsuccessful search is not a no-go theorem.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:D-recovery",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/0"
+    }
+  },
+  {
+    "requirement_id": "B:D-source-action",
+    "selected_claim_ids": [
+      "D27"
+    ],
+    "source_statement": "No source evolution law is specified. For an action-based proposal, a future expression such as\n\\begin{equation}\nS_{\\rm src}[q]=\\int_{\\Sub}\\mathcal L_{\\rm src}[q]\n\\label{eq:substrateaction}\n\\end{equation}\nwould require a defined source configuration $q$ and an integrable top-degree form or density $\\mathcal L_{\\rm src}$, together with a domain, variations, and any boundary terms. None of these is adopted merely by displaying the schematic integral. In particular, a source measure or metric cannot be supplied without acknowledgment to make it look complete.",
+    "source_domain": "Displayed source integral is schematic; q, top-degree density/form, domain, variations and boundaries absent.",
+    "source_specific_obligation": "Specify those objects in separately authorized source work before the integral is a typed action; no hidden source metric or measure may be added.",
+    "source_disposition": "requires_specification",
+    "binding": {
+      "id": "B:D-source-action",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/49"
+    }
+  },
+  {
+    "requirement_id": "B:D-status",
+    "selected_claim_ids": [
+      "D29",
+      "D28",
+      "F04"
+    ],
+    "source_statement": "\\section{Exact closure and remaining questions}\nThe effective gravitational equations are fixed by the adopted action. Their equality to the corresponding GR equations is exact, not only weak-field. Observational equality further requires the same matter sector, constants, solution class, and experimental interpretation. A source-based selection rule or new matter coupling would need a fresh comparison.\n\nRetaining this benchmark when a speculative extension fails is a reasonable comparison policy. It does not turn the source ontology into a verified theory or guarantee the consistency of later additions. Likewise, the standard conservation law and geodesic limit do not constrain undefined source degrees of freedom.\n\nThe central result of this paper is therefore a correctly normalized effective model and its representative limits. It supplies the equations needed for the companion analyses, while leaving the source origin of spacetime, gravity, matter, clocks, and the constants $G$ and $\\Lambda$ unresolved.\nThe source-research task is to justify an effective dynamics from separately stated source laws, with added assumptions and approximation errors exposed. Reproducing the benchmark variation is a control calculation; it is not evidence that this explanatory step has been completed.",
+    "source_domain": "Exact adopted action agreement versus conditional observational equivalence and unresolved source origin.",
+    "source_specific_obligation": "Retain conclusion dependencies and lack of derived source clocks, constants, gravity or matter; actual later mathematics remains individually required.",
+    "source_disposition": "interpretive_or_methodological",
+    "binding": {
+      "id": "B:D-status",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+        "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+      },
+      "json_pointer": "/source_requirements/1"
+    }
+  },
+  {
+    "requirement_id": "B:D-stress.definition",
+    "selected_claim_ids": [
+      "D05"
+    ],
+    "source_statement": "T=-(2c/sqrt(-g)) deltaSm/delta inverse-metric.",
+    "source_domain": "Metric variation with respect to inverse metric; physical matter action, x0=ct, matter on shell and appropriate boundary/compact-support treatment.",
+    "source_specific_obligation": "Define functional derivative and physical-action conventions rather than encoding a bare coefficient.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-stress.definition",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/26"
+    }
+  },
+  {
+    "requirement_id": "B:D-stress.matter-variation",
+    "selected_claim_ids": [
+      "D05"
+    ],
+    "source_statement": "deltaSm=-1/(2c) integral sqrt(-g) T delta inverse-metric on matter equations.",
+    "source_domain": "Metric variation with respect to inverse metric; physical matter action, x0=ct, matter on shell and appropriate boundary/compact-support treatment.",
+    "source_specific_obligation": "Prove derivative pairing equality with specified matter boundary conditions.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-stress.matter-variation",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/27"
+    }
+  },
+  {
+    "requirement_id": "B:D-variation",
+    "selected_claim_ids": [
+      "D06"
+    ],
+    "source_statement": "For compactly supported metric variations, the bulk variation of the full action is\n\\begin{equation}\n\\delta S_{\\mathrm{eff}}=\n\\int_M\\dd^4x\\sqrt{-g}\\left[\n\\frac{c^3}{16\\pi G}(G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu})-\n\\frac{T_{\\mu\\nu}}{2c}\\right]\\delta g^{\\mu\\nu}.\n\\end{equation}",
+    "source_domain": "Smooth admissible nondegenerate Lorentzian metrics, compactly supported variations, Levi-Civita scalar curvature, on-shell matter.",
+    "source_specific_obligation": "Prove Einstein-Hilbert plus cosmological bulk first-variation identity with boundary cancellation; do not treat the active audit's assumed identity as its proof.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:D-variation",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/28"
+    }
+  },
+  {
+    "requirement_id": "B:F-action",
+    "selected_claim_ids": [
+      "D01",
+      "D02",
+      "D03"
+    ],
+    "source_statement": "\\section{The adopted relativistic benchmark}\n\\subsection{Fields, action, and conventions}\nThe effective arena is a time-oriented four-dimensional Lorentzian spacetime with signature $(-+++)$ and Levi-Civita connection. Greek indices run from $0$ to $3$. In the covariant action, coordinates are length-valued, with $x^0=ct$; $S_m$ has the units of physical action. The benchmark is\n\\begin{equation}\nS_{\\mathrm{eff}}[g,\\psi]=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\n\\label{eq:SA}\n\\end{equation}\nwhere $G>0$, $\\Lambda$ is constant, and $\\psi$ denotes specified matter fields. Taking $\\Lambda=0$ gives the original noncosmological specialization. Matter is coupled to the same metric, with ordinary locally Lorentz-invariant matter laws when the standard light and clock interpretations are used.",
+    "source_domain": "Time-oriented Lorentzian four-manifold, signature -+++, Levi-Civita connection, length coordinates x0=ct, physical action units; G>0, constant Lambda and specified ordinary matter.",
+    "source_specific_obligation": "Use shared benchmark action definition; preserve Lambda=0 specialization and explicit matter assumptions without asserting a source law.",
+    "source_disposition": "legacy_argument_unformalized",
+    "binding": {
+      "id": "B:F-action",
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+        "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+      },
+      "json_pointer": "/source_requirements/9"
+    }
+  }
+]

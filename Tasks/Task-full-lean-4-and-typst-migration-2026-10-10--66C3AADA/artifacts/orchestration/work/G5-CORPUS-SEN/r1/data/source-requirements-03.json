@@ -1,0 +1,2999 @@
+{
+  "source_requirements": [
+    {
+      "requirement_id": "B:G-fluid-ricci",
+      "source_group": "G-fluid-ricci",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/12"
+      },
+      "source_statement": "For a comoving perfect fluid with non-$\\Lambda$ mass-equivalent density $\\rho$ and pressure $p$, Einstein's equation implies\n\\begin{equation}\nR_{\\mu\\nu}u^\\mu u^\\nu\n=4\\pi G\\left(\\rho+\\frac{3p}{c^2}\\right)-\\Lambda c^2.\n\\end{equation}",
+      "source_domain": "Comoving perfect fluid with non-Lambda mass-equivalent rho,p, Einstein equation and constant Lambda.",
+      "source_specific_obligation": "Trace Einstein equation and contract twice with normalized u to derive Ric(u,u)=4piG(rho+3p/c^2)-Lambda c^2.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 188,
+          "end_line": 192,
+          "span_sha256": "36871054632ee43d821365f6e41a5923827bfc311f42ceee15918c3d82ba5bb6"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1168,
+          "end_line": 1172,
+          "span_sha256": "36871054632ee43d821365f6e41a5923827bfc311f42ceee15918c3d82ba5bb6"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G27"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G27",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-G27"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-flrw-acceleration",
+      "source_group": "G-flrw-acceleration",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/13"
+      },
+      "source_statement": "Substituting into \\eqref{eq:raychaudhuri} gives\n\\begin{equation}\n\\dot\\theta=-\\frac13\\theta^2\n-4\\pi G\\left(\\rho+\\frac{3p}{c^2}\\right)+\\Lambda c^2,\n\\label{eq:raychaudhuri_flrw_lambda}\n\\end{equation}\nand therefore\n\\begin{equation}\n\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}\n\\left(\\rho+\\frac{3p}{c^2}\\right)+\\frac{\\Lambda c^2}{3}.\n\\label{eq:flrw_accel_lambda}\n\\end{equation}\nThe same result is obtained from the Friedmann equations in Relativistic Recovery. Positive $\\Lambda$ opposes focusing, but produces net acceleration only when the total right-hand side is positive. A negative-pressure component contributes similarly only according to its actual stress tensor and matter dynamics.\n\nA constant $\\Lambda$ can be represented by $T^{(\\Lambda)}_{\\mu\\nu}=-\\Lambda c^4g_{\\mu\\nu}/(8\\pi G)$. A general dark-energy fluid is not interchangeable with this tensor. The geometric calculation here does not identify either component with $\\PhiSrc$ or derive its magnitude.",
+      "source_domain": "FLRW plus perfect-fluid Einstein solution; general dark energy separate from constant Lambda.",
+      "source_specific_obligation": "Insert exact kinematics and Ricci contraction into Raychaudhuri, derive acceleration equation, and identify net acceleration by the sign of the total RHS, not merely Lambda>0.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 193,
+          "end_line": 207,
+          "span_sha256": "642864f0b490d40c7267fb1073fa7fbe1e0b5afc65fc503ff91e9b987ec3bbbe"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1173,
+          "end_line": 1187,
+          "span_sha256": "79b03d6156b428ef8120ebcbf11111e1cb1891af0e3ae40b67bbb8b0ad52875f"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G28",
+        "D09",
+        "D12"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G28",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-G28"
+        },
+        {
+          "claim_id": "D09",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CosmologicalConstant.lean",
+          "obligation_id": "OB-D09"
+        },
+        {
+          "claim_id": "D12",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/publication/shared/dark-energy-specification.typ",
+          "obligation_id": "OB-D12"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static.kinematics",
+      "source_group": "G-static",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/14"
+      },
+      "source_statement": "Static fixed-position observers have u=N^-1 partial_t and zero theta,sigma,omega.",
+      "source_domain": "Static region N>0, positive spatial metric gamma independent of time, u=N^-1 partial_t, x time in seconds.",
+      "source_specific_obligation": "Verify normalization and time-independent orthogonal spatial metric for N>0.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 211,
+          "end_line": 225,
+          "span_sha256": "428b8d713907d20a6bfcaa0b81716cdc5fd418b63e32ece36320e8438f12c289"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1191,
+          "end_line": 1205,
+          "span_sha256": "2a1a50030b585c988cf26f597b888c2c78c65bffe7a2623777b301407fcf3fd7"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G29"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G29",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G29"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static.acceleration",
+      "source_group": "G-static",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/15"
+      },
+      "source_statement": "Their physical four-acceleration is c^2 D ln N.",
+      "source_domain": "Static region N>0, positive spatial metric gamma independent of time, u=N^-1 partial_t, x time in seconds.",
+      "source_specific_obligation": "Calculate connection and u derivative, preserving seconds-coordinate normalization and no extra c^2.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 226,
+          "end_line": 231,
+          "span_sha256": "3ff1aa6cba39ba9e90d324acb3c1d16b1efa510fc2c9ad8e983b3eae76c73da7"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1206,
+          "end_line": 1211,
+          "span_sha256": "f7200ed04d784b7af36a627737e1973ddebea7063e9ef7cfee0993364bc957aa"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G30"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G30",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G30"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static-weak",
+      "source_group": "G-static-weak",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/16"
+      },
+      "source_statement": "In a weak field with $\\epsilon=\\sup|\\Ph|/c^2\\ll1$ and variation scale $L$,\n\\begin{equation}\nN=1+\\frac{\\Ph}{c^2}+O(\\epsilon^2),\n\\label{eq:lapseweakfield}\n\\end{equation}\nso\n\\begin{equation}\na_i=\\partial_i\\Ph+O(c^2\\epsilon^2/L).\n\\label{eq:weakfieldacceleration}\n\\end{equation}\nFor the isolated Newtonian potential $\\Ph=-GM/r$, this is outward support, while the leading free-fall acceleration is inward. The locally measured magnitude is\n\\begin{equation}\na_{\\rm proper}=\\sqrt{\\gamma^{ij}a_i a_j}.\n\\label{eq:physicalacceleration}\n\\end{equation}\nStatic observers therefore illustrate why gravity cannot be identified with vorticity or expansion. They can have neither while living in curved spacetime.",
+      "source_domain": "Weak static N=1+Phi/c^2+O(epsilon^2), derivative scale L, epsilon<<1; isolated potential -GM/r.",
+      "source_specific_obligation": "Differentiate a controlled lapse expansion to bound support acceleration, derive outward sign and spatial norm sqrt(gamma^ij ai aj), contrasting inward free fall without identifying gravity with vorticity.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 233,
+          "end_line": 248,
+          "span_sha256": "685b63455e1eaee8c7609b757061b59653329f8b4850e770f538cc9b391d8eba"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1213,
+          "end_line": 1228,
+          "span_sha256": "49ff76ef4acc7d4670e94b50701a3ada1ff3fb07a3e8519f4f48980d6d4052f2"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G31",
+        "G32",
+        "R01"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G31",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G31"
+        },
+        {
+          "claim_id": "G32",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G32"
+        },
+        {
+          "claim_id": "R01",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-R01"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static-diagnostic.acceleration",
+      "source_group": "G-static-diagnostic",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/17"
+      },
+      "source_statement": "Diagnostic ax=c^2 N'/N.",
+      "source_domain": "Diagnostic ds^2=-c^2N(x)^2dt^2+dx^2+dy^2+dz^2, N>0 twice differentiable.",
+      "source_specific_obligation": "Compute its normalized static tangent and Christoffel coefficient on N>0 patch.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 250,
+          "end_line": 260,
+          "span_sha256": "624c19f71aa000fdb9316f307beb50fd4f07a0bc3ecc9e9aea81d0a1b8713556"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1230,
+          "end_line": 1240,
+          "span_sha256": "624c19f71aa000fdb9316f307beb50fd4f07a0bc3ecc9e9aea81d0a1b8713556"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G33"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G33",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticDiagnostic.lean",
+          "obligation_id": "OB-G33"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static-diagnostic.divergence",
+      "source_group": "G-static-diagnostic",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/18"
+      },
+      "source_statement": "Diagnostic div a=c^2 N''/N.",
+      "source_domain": "Diagnostic ds^2=-c^2N(x)^2dt^2+dx^2+dy^2+dz^2, N>0 twice differentiable.",
+      "source_specific_obligation": "Use full metric volume divergence, not spatial divergence alone.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 250,
+          "end_line": 260,
+          "span_sha256": "624c19f71aa000fdb9316f307beb50fd4f07a0bc3ecc9e9aea81d0a1b8713556"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1230,
+          "end_line": 1240,
+          "span_sha256": "624c19f71aa000fdb9316f307beb50fd4f07a0bc3ecc9e9aea81d0a1b8713556"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G33"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G33",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticDiagnostic.lean",
+          "obligation_id": "OB-G33"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static-diagnostic.ricci",
+      "source_group": "G-static-diagnostic",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/19"
+      },
+      "source_statement": "Ric(u,u)=c^2 N''/N cancels div a; linear lapse is flat.",
+      "source_domain": "Diagnostic ds^2=-c^2N(x)^2dt^2+dx^2+dy^2+dz^2, N>0 twice differentiable.",
+      "source_specific_obligation": "Compute Ricci and full Riemann for this metric, prove cancellation and linear-lapse flatness within the patch.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 250,
+          "end_line": 261,
+          "span_sha256": "a06c36054fc5f205d16da7838d9e1ac211be1465209e165ff0a4def509ae522c"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1230,
+          "end_line": 1241,
+          "span_sha256": "d87829c401ec108078ac68e03e68a742160cb2c3dc26f030dad305fe3570d71b"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G33"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G33",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticDiagnostic.lean",
+          "obligation_id": "OB-G33"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-static-clock",
+      "source_group": "G-static-clock",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/20"
+      },
+      "source_statement": "\\subsection{Clock comparison}\nStatic proper time satisfies\n\\begin{equation}\n\\dd\\tau=N\\dd t.\n\\label{eq:stationarytime}\n\\end{equation}\nFor a freely propagating null signal, the Killing energy associated with $\\partial_t$ is constant. Its locally measured frequency is proportional to $1/N$, so\n\\begin{equation}\n\\frac{\\nu_R}{\\nu_E}=\\frac{N_E}{N_R},\n\\label{eq:redshift}\n\\end{equation}\nfor static emitter $E$ and receiver $R$. In the weak field,\n\\begin{equation}\n\\frac{\\nu_R-\\nu_E}{\\nu_E}=\\frac{\\Ph_E-\\Ph_R}{c^2}+O(\\epsilon^2).\n\\label{eq:redshiftweakfield}\n\\end{equation}\nThe lapse therefore enters both support acceleration and static clock comparison. That common geometric role is a valid interpretive connection. It does not show that a source flow has produced either effect.",
+      "source_domain": "Static emitter/receiver, freely propagating affine null ray and time-translation Killing field; weak expansion only at final step.",
+      "source_specific_obligation": "Reuse proper-time lapse, Killing-frequency ratio and controlled weak-redshift expansion; no source-flow cause is deduced.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 263,
+          "end_line": 279,
+          "span_sha256": "fbf4dd7af0c3e9f45d3e2d23ad784d36bf0b092044f567ec0eb0f86270f179fa"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1243,
+          "end_line": 1259,
+          "span_sha256": "7b5826ca6502ac22336cb6fa308478ea3dd2b90304a2cd51e4df3cd745539056"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G34",
+        "G35",
+        "G36"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G34",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G34"
+        },
+        {
+          "claim_id": "G35",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G35"
+        },
+        {
+          "claim_id": "G36",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G36"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-zamo.algebra",
+      "source_group": "G-zamo",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/21"
+      },
+      "source_statement": "ZAMO u-flat=-Nc^2dt, u_phi=0, Omega=-g_tphi/g_phiphi.",
+      "source_domain": "Circular stationary axisymmetric patch with valid slicing, N>0, gamma_phiphi nonzero, coefficients independent of t,phi.",
+      "source_specific_obligation": "Compute metric components, normalized u and lowering; require nonzero azimuthal metric component on the selected patch.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 284,
+          "end_line": 300,
+          "span_sha256": "79d918831faf6b216a54da7ae10699faea8fc8a09f69eff16438e7980ea2cae6"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1264,
+          "end_line": 1280,
+          "span_sha256": "79d918831faf6b216a54da7ae10699faea8fc8a09f69eff16438e7980ea2cae6"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G37"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G37",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ZAMO.lean",
+          "obligation_id": "OB-G37"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-zamo.integrability",
+      "source_group": "G-zamo",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/22"
+      },
+      "source_statement": "These hypersurface-normal observers have zero vorticity despite possible nonzero angular velocity.",
+      "source_domain": "Circular stationary axisymmetric patch with valid slicing, N>0, gamma_phiphi nonzero, coefficients independent of t,phi.",
+      "source_specific_obligation": "Prove wedge u-flat with du-flat vanishes then apply local Frobenius, retaining physical reference conditions separately.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 300,
+          "end_line": 301,
+          "span_sha256": "ab9b7bcbe4771f5c324c06c1b6185b6161bb92e4ffa1dda0b399dfe0d000cf9b"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1280,
+          "end_line": 1281,
+          "span_sha256": "ab9b7bcbe4771f5c324c06c1b6185b6161bb92e4ffa1dda0b399dfe0d000cf9b"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G37"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G37",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ZAMO.lean",
+          "obligation_id": "OB-G37"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-rotation-counterexamples",
+      "source_group": "G-rotation-counterexamples",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/23"
+      },
+      "source_statement": "Thus frame dragging cannot be universally identified with nonzero $\\omega_{\\mu\\nu}$. An off-diagonal metric component alone is also insufficient: rotating coordinates in flat spacetime can create one. Conversely, a physically rotating family in Minkowski spacetime can have nonzero vorticity without any gravitational curvature. A proposed flow account must state which observers and which observable are involved rather than assigning all rotational phenomena to one tensor.",
+      "source_domain": "Rotating coordinates or rotating observer family in flat spacetime versus rotating gravitating geometry.",
+      "source_specific_obligation": "Construct explicit flat rotating-coordinate metric and normalized rotating congruence on its timelike domain to prove off-diagonal terms and vorticity do not imply curvature; no general frame-dragging equivalence.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 303,
+          "end_line": 303,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1283,
+          "end_line": 1283,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G38"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G38",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RotatingMinkowski.lean",
+          "obligation_id": "OB-G38"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-weyl.definition",
+      "source_group": "G-weyl",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/24"
+      },
+      "source_statement": "E_mu_nu=C_mu_alpha_nu_beta u^alpha u^beta/c^2.",
+      "source_domain": "Algebraic Weyl tensor of four-dimensional Lorentzian metric, normalized u; E=C(u,.,u,.)/c^2 with displayed index order.",
+      "source_specific_obligation": "Encode Weyl contraction with exact index and normalization convention.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 307,
+          "end_line": 311,
+          "span_sha256": "0afd501ce97a532f5f23a7ee44beef14934c21f3451ff9e63f9988dce0befa48"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1287,
+          "end_line": 1291,
+          "span_sha256": "321fd984cfec3206116850510b466afac4345d98630d88c29258fea425275993"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G39"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G39",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G39"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-weyl.spatial",
+      "source_group": "G-weyl",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/25"
+      },
+      "source_statement": "Electric Weyl tensor is spatial.",
+      "source_domain": "Algebraic Weyl tensor of four-dimensional Lorentzian metric, normalized u; E=C(u,.,u,.)/c^2 with displayed index order.",
+      "source_specific_obligation": "Use antisymmetry in the first/second slots to contract with u.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 312,
+          "end_line": 312,
+          "span_sha256": "b4037437753628c90b129f29451c8b3c56bfbc0e1e19c556fdff29729cbe774a"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1292,
+          "end_line": 1292,
+          "span_sha256": "b4037437753628c90b129f29451c8b3c56bfbc0e1e19c556fdff29729cbe774a"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G39"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G39",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G39"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-weyl.symmetric-tracefree",
+      "source_group": "G-weyl",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/26"
+      },
+      "source_statement": "Electric Weyl tensor is symmetric and trace-free, with dimensions L^-2.",
+      "source_domain": "Algebraic Weyl tensor of four-dimensional Lorentzian metric, normalized u; E=C(u,.,u,.)/c^2 with displayed index order.",
+      "source_specific_obligation": "Use Weyl pair exchange and vanishing traces; matter presence does not remove these algebraic identities.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 312,
+          "end_line": 312,
+          "span_sha256": "b4037437753628c90b129f29451c8b3c56bfbc0e1e19c556fdff29729cbe774a"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1292,
+          "end_line": 1292,
+          "span_sha256": "b4037437753628c90b129f29451c8b3c56bfbc0e1e19c556fdff29729cbe774a"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G39"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G39",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G39"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-deviation.general",
+      "source_group": "G-deviation",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/27"
+      },
+      "source_statement": "D^2 xi/dTau^2=-R(u,xi,u) in the displayed indices.",
+      "source_domain": "Neighboring geodesics with commuting infinitesimal connecting vector; spatial xi for reduced electric-Weyl equation; Ricci-flat for R=C.",
+      "source_specific_obligation": "Use commuting geodesic connecting field and stated curvature convention to derive the sign.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 314,
+          "end_line": 319,
+          "span_sha256": "4480e3f4488815cdd46d0dfb5b7c9dc9098f6df4ca3e609821f0b70bd76f6c77"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1294,
+          "end_line": 1299,
+          "span_sha256": "002a5a8a344f2745e43062f3995fdd2683a3c59c9227f3e1498e96e98015d947"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G40"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G40",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeodesicDeviation.lean",
+          "obligation_id": "OB-G40"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-deviation.vacuum",
+      "source_group": "G-deviation",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/28"
+      },
+      "source_statement": "In Ricci-flat regions spatial deviation is -c^2 E xi.",
+      "source_domain": "Neighboring geodesics with commuting infinitesimal connecting vector; spatial xi for reduced electric-Weyl equation; Ricci-flat for R=C.",
+      "source_specific_obligation": "Prove Riemann equals Weyl and apply electric contraction.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 320,
+          "end_line": 324,
+          "span_sha256": "9dd39cdec13673f4000e21be2d8531d466dd4af5290fc084ab333579445a6f59"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1300,
+          "end_line": 1304,
+          "span_sha256": "9dd39cdec13673f4000e21be2d8531d466dd4af5290fc084ab333579445a6f59"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G41"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G41",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G41"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-deviation.newtonian",
+      "source_group": "G-deviation",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/29"
+      },
+      "source_statement": "Weak static vacuum electric Weyl is Hessian Phi/c^2, reproducing Newtonian tides.",
+      "source_domain": "Neighboring geodesics with commuting infinitesimal connecting vector; spatial xi for reduced electric-Weyl equation; Ricci-flat for R=C.",
+      "source_specific_obligation": "Compute linearized curvature with controlled weak-field remainder and exclude nonvacuum Ricci contributions.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 324,
+          "end_line": 324,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1304,
+          "end_line": 1304,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G42"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G42",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G42"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-einstein-tides",
+      "source_group": "G-einstein-tides",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/30"
+      },
+      "source_statement": "Vacuum with $\\Lambda\\ne0$ is not Ricci-flat. For an Einstein space $R_{\\mu\\nu}=\\Lambda g_{\\mu\\nu}$, the spatial tidal equation becomes\n\\begin{equation}\n\\frac{D^2\\xi^\\mu}{D\\tau^2}\n=-c^2E^\\mu{}_{\\nu}\\xi^\\nu+\\frac{\\Lambda c^2}{3}\\xi^\\mu.\n\\end{equation}\nDe Sitter spacetime has zero Weyl tensor but nonzero isotropic relative acceleration. Matter supplies further Ricci contributions. These examples show why an expression involving only $E_{\\mu\\nu}$ needs a stated regime.",
+      "source_domain": "Einstein space Ric=Lambda g in four dimensions, spatial separation; de Sitter as conformally flat nonzero-Lambda example.",
+      "source_specific_obligation": "Prove Riemann decomposition adds Lambda c^2 xi/3, and exhibit de Sitter E=0 with nonzero isotropic deviation; arbitrary matter needs separate Ricci contributions.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 326,
+          "end_line": 331,
+          "span_sha256": "8fb44a3c11b91b52885546bd930338b51c6059489d72a5da1b8a8141c8781aa0"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1306,
+          "end_line": 1311,
+          "span_sha256": "8fb44a3c11b91b52885546bd930338b51c6059489d72a5da1b8a8141c8781aa0"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G43"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G43",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+          "obligation_id": "OB-G43"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-wave-kinematics",
+      "source_group": "G-wave-kinematics",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/31"
+      },
+      "source_statement": "\\subsection{Shear, strain, and a weak gravitational wave}\nShear is a rate of anisotropic deformation, not the curvature tensor itself. The distinction becomes explicit in a weak vacuum gravitational wave written in transverse--traceless (TT) coordinates:\n\\begin{equation}\n\\dd s^2=-c^2\\dd t^2+\n[\\delta_{ij}+h^{\\TT}_{ij}(t,\\mathbf x)]\\dd x^i\\dd x^j,\n\\qquad \\partial^i h^{\\TT}_{ij}=0,\\quad \\delta^{ij}h^{\\TT}_{ij}=0.\n\\label{eq:ttmetric}\n\\end{equation}\nLet $\\varepsilon_h\\ll1$ bound the dimensionless wave amplitude, let $T$ be its temporal variation scale, and assume the corresponding derivative bounds. The estimates below refer to that fixed scale, with $|\\xi|$ the local spatial separation. To first order, the fixed-spatial-coordinate worldlines define a freely falling congruence $u=\\partial_t$. Its projected velocity gradient is\n$B_{ij}=\\tfrac12\\partial_tg_{ij}$. Hence\n\\begin{equation}\n\\sigma_{ij}=\\frac12\\dot h^{\\TT}_{ij}+O(\\varepsilon_h^2/T),\\qquad\n\\theta=O(\\varepsilon_h^2/T).\n\\end{equation}",
+      "source_domain": "Weak vacuum TT metric, fixed-coordinate observers, epsilon_h<<1 with derivative bounds on T, first-order expansion.",
+      "source_specific_obligation": "Compute geodesic u=partial_t and B_ij=1/2 dt gij, then shear=1/2 hdotTT+O(epsilon_h^2/T), theta=O(epsilon_h^2/T) with controlled inverse metric terms.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 333,
+          "end_line": 346,
+          "span_sha256": "ac59dc0e987b3d711409077bfab9ccff83db07bb57445ac5c89a4bd8fe09f0c8"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1313,
+          "end_line": 1326,
+          "span_sha256": "15c1f0c20acfe613a16fa72346c9b96655469c5a624f736b8d75a97bf0f2e219"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G44"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G44",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+          "obligation_id": "OB-G44"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-wave",
+      "source_group": "G-wave",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/32"
+      },
+      "source_statement": "The curvature calculation gives\n\\begin{equation}\nE_{ij}=-\\frac{1}{2c^2}\\ddot h^{\\TT}_{ij}+O(\\varepsilon_h^2/(c^2T^2)),\n\\end{equation}\nso a small spatial separation obeys\n\\begin{equation}\n\\frac{D^2\\xi^i}{D\\tau^2}\n=\\frac12\\ddot h^{\\TT}_{ij}\\xi^j+O(\\varepsilon_h^2|\\xi|/T^2),\n\\end{equation}\nat leading order about the central observer. The dimensionless metric perturbation represents strain, its first time derivative gives shear in this congruence, and its second derivative gives tidal acceleration per separation.\n\nThese relations explain the connection without identifying the quantities. Arbitrary shear need not indicate radiation, and static congruences can have zero shear despite nonzero tidal curvature. The weak-wave example assumes linear perturbations, the specified observer family, and separations small enough for the local geodesic-deviation description.",
+      "source_domain": "Same weak TT vacuum and small spatial separation around central observer; epsilon_h and derivative scale T fixed.",
+      "source_specific_obligation": "Compute E=-hddotTT/(2c^2)+O(epsilon_h^2/(c^2T^2)) and deviation hddotTT xi/2+O(epsilon_h^2|xi|/T^2); distinguish strain, shear rate and curvature.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 347,
+          "end_line": 358,
+          "span_sha256": "a7742033ed7384b0bc509aa0bb99d5f69eac68cf03cb7edf6e3dd1464192681e"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1327,
+          "end_line": 1338,
+          "span_sha256": "a7742033ed7384b0bc509aa0bb99d5f69eac68cf03cb7edf6e3dd1464192681e"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G45",
+        "G46"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G45",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+          "obligation_id": "OB-G45"
+        },
+        {
+          "claim_id": "G46",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+          "obligation_id": "OB-G46"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-local-sr",
+      "source_group": "G-local-sr",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/33"
+      },
+      "source_statement": "\\section{Local special relativity}\nAt an event $p$, one can choose a local inertial frame with\n\\begin{align}\ng_{ab}(p)&=\\eta_{ab},\\qquad \\partial_cg_{ab}(p)=0,\\label{eq:localinertial}\\\\\nu^a(p)&=(c,0,0,0).\\label{eq:localobserver}\n\\end{align}\nThe local line element is consequently\n\\begin{equation}\n\\dd s^2=-c^2\\dd t_{\\rm loc}^2+\\dd x_{\\rm loc}^2+\n\\dd y_{\\rm loc}^2+\\dd z_{\\rm loc}^2\n\\label{eq:localsr}\n\\end{equation}\nat the tangent-space level. Relative velocities obey \\eqref{eq:gammafactor}. A local inertial frame does not remove curvature. Reducing laboratory size reduces finite-region corrections, not curvature itself. Nothing here selects a physical \\Aether{} rest frame.",
+      "source_domain": "Eventwise normal coordinates and observer-adapted Lorentz frame, u=(c,0,0,0), tangent-space equality only.",
+      "source_specific_obligation": "Combine normal-coordinate construction and Lorentzian basis alignment to recover local Minkowski form and relative velocity law; finite laboratory corrections and nonzero curvature remain.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 360,
+          "end_line": 372,
+          "span_sha256": "168d5f55c550de8ca76ba242564e74641ffe1d959e281c8e41890c31a385c339"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1340,
+          "end_line": 1352,
+          "span_sha256": "ff177cd7b40973375cbe47711b2680e29d5cdac9be2f957dd4fe9282a71c32e7"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D20",
+        "G47",
+        "G13"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D20",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalFrames.lean",
+          "obligation_id": "OB-D20"
+        },
+        {
+          "claim_id": "G47",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalFrames.lean",
+          "obligation_id": "OB-G47"
+        },
+        {
+          "claim_id": "G13",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RelativeVelocity.lean",
+          "obligation_id": "OB-G13"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-source-milestone",
+      "source_group": "G-source-milestone",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/34"
+      },
+      "source_statement": "\\section{A geometry-first source milestone}\nThe observer construction suggests a limited first research target: specify source data and determine whether they support a well-defined local causal geometry or clock relation. This target does not require a simultaneous derivation of Einstein's field equation. It does require an explicit map from the independently specified source objects to the proposed geometric object, together with a statement of which features are assumed and which follow.\n\nIf a candidate constructs a metric, its dimension, regularity, nondegeneracy, and signature must be established on the claimed domain. A source metric that is assumed to be Lorentzian cannot then be counted as a derivation of Lorentzian signature. If only causal directions are recovered, the remaining interval scale and calibration of physical clocks must be addressed separately. If an observer field is selected, its role must be stated rather than inferred from the name \\Aflow{}.\n\nLocal and global claims also differ. The rest-space projector above is local; a global family of spatial hypersurfaces requires additional conditions. A source task aimed at experienced space must say whether it concerns a local measurement space, a foliation, or a signal-based reconstruction. Those alternatives cannot be merged by calling each a spatial slice.\n\nThe static-support, flat rotating-observer, and zero-vorticity frame-dragging examples provide diagnostic checks against overbroad interpretations. They test proposed identifications among observer quantities and curvature, not the existence of all possible source reconstructions. An AI system should be able to explain which identification a counterexample defeats and which wider questions it leaves open. The next source-level milestone is a construction or obstruction with that same precision, not another change of notation for $(g,u)$.",
+      "source_domain": "Independently specified source data and reconstruction; local causal/clock target distinct from field dynamics or global slices.",
+      "source_specific_obligation": "Require dimension, regularity, nondegeneracy, signature and imported structures per constructed metric; diagnostic observer examples refute only specified identifications.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "methodology",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 374,
+          "end_line": 381,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1354,
+          "end_line": 1361,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66"
+        }
+      ],
+      "canonical_claim_ids": [
+        "F04",
+        "F05",
+        "F11",
+        "C20"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "F04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F04"
+        },
+        {
+          "claim_id": "F05",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F05"
+        },
+        {
+          "claim_id": "F11",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "C20",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:G-status",
+      "source_group": "G-status",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/35"
+      },
+      "source_statement": "\\section{Interpretive scope and conclusion}\nThe congruence description makes the flow vocabulary mathematically usable: expansion measures volume change, acceleration distinguishes support from free fall, vorticity tests hypersurface orthogonality, and shear measures anisotropic deformation rate. Curvature controls tidal relations and enters the evolution of these quantities. Their roles overlap in particular situations but are not interchangeable.\n\nThis is an account of observers and geometry within the adopted GR model. It adds no independent gravitational degree of freedom and no empirical prediction beyond the corresponding effective model. It also supplies no source-to-congruence map, source clock, or proof that physical spacetime is a slice of $\\Sub$. Those claims require source structure not given here. The geometric results remain useful precisely because their observer choice, normalization, and domain are explicit.\nA source-level geometry task can now use these distinctions as explicit targets and diagnostic checks. Its result must identify the assumptions and reconstruction responsible, whether it is a partial construction or an obstruction. The present effective geometry supplies neither a source success nor a source impossibility theorem.",
+      "source_domain": "Geometric quantities depend on metric and observer and supply neither source success nor universal impossibility.",
+      "source_specific_obligation": "Retain conclusion links to individual kinematic and curvature obligations and explicit absence of source clock/map/embedding.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "interpretation",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 383,
+          "end_line": 387,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1363,
+          "end_line": 1367,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G18",
+        "G04",
+        "D30",
+        "F04",
+        "F05"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G18",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "G04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "D30",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "F04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F04"
+        },
+        {
+          "claim_id": "F05",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F05"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-aim",
+      "source_group": "R-aim",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/36"
+      },
+      "source_statement": "\\PaperTitle{Relativistic Recovery and Operational Predictions}{}{The effective \\Aflow{} model adopts general relativity, so its predictions agree with the corresponding relativistic model when matter, constants, allowed solutions, and measurement procedures match. This paper develops representative calculations of Newtonian acceleration, vacuum light propagation, gravitational redshift, proper time, and homogeneous cosmology. Each result is attached to its approximation and operational assumptions. These calculations provide comparison targets for a future source theory; they do not construct a metric or clock from the ontology. A recovery claim must distinguish agreement for a selected solution from recovery of a declared solution class, and approximate agreement from exact equivalence. The resulting task specification permits checkable partial progress while preventing finite tests or inherited calculations from being presented as a full source derivation.}\n\n\\section{Recovery as a statement about the effective model}\nThere are two meanings of recovering relativity. A proposed modification might approach GR in a limit. A source theory might also produce a relativistic spacetime and its equations from other variables. Neither is demonstrated merely by adopting the Einstein--Hilbert action. Here, ``recovery'' refers to obtaining familiar operational results from an effective model already fixed to GR.\n\nThis is still worth making explicit. A field equation is not the whole content of a prediction: one must choose a matter model, a solution, and a procedure for comparing clocks or signals. The calculations below make those choices visible in simple regimes. They also provide concrete targets for the open source program.\n\nThe source arena $\\Sub$ is not identified with physical spacetime $M$, and the placeholder $\\PhiSrc$ remains untyped. No source clock, causal order, or reconstruction map is used in the following derivations. The physical interpretation of the source proposal must therefore remain separate from the established meaning of the effective observables.\n\nThe motivating physical picture treats observers as local participants in a deeper ordered source. Their distances and elapsed times are the intended outputs of a reconstruction, not measurements by an observer outside that source. To make this picture operational, a candidate must represent the measuring systems and recover the specified clock and signal comparisons. Calling spatial measurements a local slice or duration S-time does not yet provide that construction.",
+      "source_domain": "Effective GR recovery calculations versus source emergence; source arena and untyped flow separate; local internal observer picture remains proposed.",
+      "source_specific_obligation": "Preserve abstract/introduction restrictions and bind repeated weak, optical, clock and cosmological statements to their individual targets.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "interpretation",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 16,
+          "end_line": 25,
+          "span_sha256": "bcf6b4f4cfede184025b4d9375534cd60a46095fe7d65d63799f8fd13f7dd8be"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 772,
+          "end_line": 779,
+          "span_sha256": "612f39d93712536b152f9bd3e3dbdde0350897092b26a6d4d8a83fc8e6ff3e38"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 770,
+          "end_line": 770,
+          "span_sha256": "758e8c8270385bbf71c92ea749992b9f94dce59011f60c383b31ec3d2eb0e45c"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D29",
+        "D26",
+        "D19",
+        "G35",
+        "D17",
+        "R05",
+        "F04",
+        "R09"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D29",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+          "obligation_id": "OB-D29"
+        },
+        {
+          "claim_id": "D26",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D26"
+        },
+        {
+          "claim_id": "D19",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+          "obligation_id": "OB-D19"
+        },
+        {
+          "claim_id": "G35",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G35"
+        },
+        {
+          "claim_id": "D17",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+          "obligation_id": "OB-D17"
+        },
+        {
+          "claim_id": "R05",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-R05"
+        },
+        {
+          "claim_id": "F04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F04"
+        },
+        {
+          "claim_id": "R09",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-model",
+      "source_group": "R-model",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/37"
+      },
+      "source_statement": "\\section{Exact relation to the corresponding GR model}\nUse signature $(-+++)$ and length-valued coordinates $x^0=ct$ in covariant action integrals. The effective action and equation are\n\\begin{align}\nS_{\\rm eff}&=\\frac{c^3}{16\\pi G}\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)+S_m[g,\\psi],\n\\label{eq:SA}\\\\\nG_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}&=\\frac{8\\pi G}{c^4}T_{\\mu\\nu},\n\\quad T_{\\mu\\nu}=-\\frac{2c}{\\sqrt{-g}}\\frac{\\delta S_m}{\\delta g^{\\mu\\nu}}.\n\\label{eq:einstein}\n\\end{align}\nThe matter action uses the same operative metric. Its fields and interactions must be specified, with standard locally Lorentz-invariant matter assumed for the usual clock and light interpretation.\n",
+      "source_domain": "Same signature, length coordinates, physical stress and specified locally Lorentz-invariant matter as Dynamics.",
+      "source_specific_obligation": "Reuse exact shared action/stress/field definitions and their actual support; keep matter-model completion visible.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "definition",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 27,
+          "end_line": 37,
+          "span_sha256": "e3f9c112640139fe7bab092381119bff4ff943f25fd2c87d53ebab4165b588b7"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 781,
+          "end_line": 791,
+          "span_sha256": "6a31b50b8f2024e52dcc704487a30353f4afbcf7ff35e2d9bc606babb8e7e433"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D05",
+        "D07"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D01",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Spacetime.lean",
+          "obligation_id": "OB-D01"
+        },
+        {
+          "claim_id": "D02",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+          "obligation_id": "OB-D02"
+        },
+        {
+          "claim_id": "D03",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Action.lean",
+          "obligation_id": "OB-D03"
+        },
+        {
+          "claim_id": "D05",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+          "obligation_id": "OB-D05"
+        },
+        {
+          "claim_id": "D07",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/EinsteinEquation.lean",
+          "obligation_id": "OB-D07"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-equivalence",
+      "source_group": "R-equivalence",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/38"
+      },
+      "source_statement": "Let $\\mathcal D$ denote matching constants, initial and boundary data, and a corresponding physical solution; let $\\mathcal P$ denote the same measurement procedure. Then\n\\begin{equation}\n\\mathcal O_{\\text{\\Aflow}}(\\mathcal D,\\mathcal P)\n=\\mathcal O_{\\rm GR}(\\mathcal D,\\mathcal P)\n\\label{eq:obsidentity}\n\\end{equation}\nprovided the effective solution class and observable definitions also coincide and the source interpretation introduces no additional restriction or coupling. The equality follows because the two sides evaluate the same effective model. It is not a new empirical fit or a proof of source emergence.\n\nAn unspecified $S_m$ leaves a family of models rather than one prediction. Likewise, a hidden condition selecting different solutions would have to be included in \\eqref{eq:obsidentity}; equality of the Einstein equations alone would not establish the stated equivalence.",
+      "source_domain": "Matching constants/data/physical solutions/measurement procedure and coinciding allowed solution class/observable definitions; no extra restrictions or coupling.",
+      "source_specific_obligation": "Define compared effective-state/measurement structures and prove evaluation equality under their explicit identity/equivalence; this supplies no empirical fit or source emergence.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 38,
+          "end_line": 46,
+          "span_sha256": "12cabb837271d2785cee1ecaa66ba6b5899b36dabc6c1623ae683a5315af681f"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 792,
+          "end_line": 800,
+          "span_sha256": "f5d2cb5c584aa61c6c1ae7f9187336bed4c9ab0aa036c7cf8dc1d389ef40f0fa"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D29"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D29",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+          "obligation_id": "OB-D29"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-weak",
+      "source_group": "R-weak",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/39"
+      },
+      "source_statement": "\\section{Weak-field gravity}\n\\subsection{Newtonian potential and spatial curvature}\nFor an isolated slowly moving source, assume negligible leading pressure and anisotropic stress, weak quasi-static fields, and boundary conditions selecting the usual isolated-source solution. In this section $\\Lambda=0$, or its contribution is negligible on the region's scale $L$. Write\n\\begin{equation}\ng_{\\mu\\nu}=\\eta_{\\mu\\nu}+h_{\\mu\\nu},\\qquad |h_{\\mu\\nu}|\\ll1.\n\\label{eq:linearizedmetric}\n\\end{equation}\nThe leading field equation gives\n\\begin{equation}\n\\nabla^2\\Ph=4\\pi G\\rho,\n\\label{eq:poisson}\n\\end{equation}\nwhere $\\rho$ is the mass density and $\\Ph$ has dimensions of velocity squared. In an isotropic chart, the metric through first order is\n\\begin{equation}\n\\dd s^2\\simeq-\\left(1+\\frac{2\\Ph}{c^2}\\right)c^2\\dd t^2+\n\\left(1-\\frac{2\\gamma\\Ph}{c^2}\\right)\\delta_{ij}\\dd x^i\\dd x^j,\n\\label{eq:weakfield}\n\\end{equation}\nwith\n\\begin{equation}\n\\gamma=1.\n\\label{eq:ppngamma}\n\\end{equation}\nThe parameter $\\gamma$ measures the coefficient of spatial curvature relative to the Newtonian potential in this weak-field parametrization. Its value here is inherited from GR, not computed from an independent source-flow law \\parencite{Carroll1997}.",
+      "source_domain": "Isolated slowly moving source, negligible leading pressure/anisotropic stress, weak quasi-static domain and isolated boundary data; Lambda negligible at L.",
+      "source_specific_obligation": "Reuse individual linearized Poisson/metric/gamma obligations and retain potential units L^2/T^2 and derivative/remainder conditions; do not treat the displayed approximate metric as exact.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 48,
+          "end_line": 71,
+          "span_sha256": "0b9e6e6a8a221b1153c27e841daed7b8ba84cea977d836fb151cce02cc90ce81"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 802,
+          "end_line": 825,
+          "span_sha256": "304dbe90ebfb752f851b5f2477dd249977b2073083fb2997e0735f113a83401b"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D22",
+        "D23",
+        "D24",
+        "D25"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D22",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D22"
+        },
+        {
+          "claim_id": "D23",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D23"
+        },
+        {
+          "claim_id": "D24",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D24"
+        },
+        {
+          "claim_id": "D25",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D25"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-monopole",
+      "source_group": "R-monopole",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/40"
+      },
+      "source_statement": "For a localized positive mass $M$, the exterior potential is $\\Ph=-GM/r$ at leading order. Both the temporal and spatial parts of \\eqref{eq:weakfield} matter for light propagation. A model that matched only the slow-motion acceleration would not thereby have shown the same light deflection or travel-time delay. In the present benchmark those comparisons agree because the full effective metric and light law agree.",
+      "source_domain": "Localized positive mass and stated leading exterior potential -GM/r; the source does not explicitly specify spherical symmetry or far-zone multipole error here.",
+      "source_specific_obligation": "Resolve whether the claim means a spherical exterior or leading far-zone monopole and freeze that domain before proof; derive potential only under the selected documented interpretation, without silently strengthening source text.",
+      "source_disposition": "requires_specification",
+      "source_classification": "specification",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 73,
+          "end_line": 73,
+          "span_sha256": "75e2aed5b2dd6c8a1291ca331f3a9e77f595e5a60ee45e1246e4641c6d9c91f1"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 827,
+          "end_line": 827,
+          "span_sha256": "71fabc31308b726fa319b52406546409f8bb22e023c5b4755d268a645228cb3d"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R01"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R01",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-R01"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-light-comparison",
+      "source_group": "R-light-comparison",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/41"
+      },
+      "source_statement": "For a localized positive mass $M$, the exterior potential is $\\Ph=-GM/r$ at leading order. Both the temporal and spatial parts of \\eqref{eq:weakfield} matter for light propagation. A model that matched only the slow-motion acceleration would not thereby have shown the same light deflection or travel-time delay. In the present benchmark those comparisons agree because the full effective metric and light law agree.",
+      "source_domain": "Both temporal and spatial weak metric enter light propagation; agreement of slow acceleration alone is insufficient.",
+      "source_specific_obligation": "Retain target distinctions and require full metric/light-law correspondence for deflection and travel-time comparison; no separate deflection formula is derived here.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "methodology",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 73,
+          "end_line": 73,
+          "span_sha256": "75e2aed5b2dd6c8a1291ca331f3a9e77f595e5a60ee45e1246e4641c6d9c91f1"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 827,
+          "end_line": 827,
+          "span_sha256": "71fabc31308b726fa319b52406546409f8bb22e023c5b4755d268a645228cb3d"
+        }
+      ],
+      "canonical_claim_ids": [
+        "F11",
+        "D29",
+        "D24",
+        "D19"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "F11",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "D29",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+          "obligation_id": "OB-D29"
+        },
+        {
+          "claim_id": "D24",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D24"
+        },
+        {
+          "claim_id": "D19",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+          "obligation_id": "OB-D19"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-newton",
+      "source_group": "R-newton",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/42"
+      },
+      "source_statement": "\\subsection{Slow test-particle motion}\nThe leading connection in length-valued time coordinates is $\\Gamma^i{}_{00}=\\partial_i\\Ph/c^2$. The geodesic equation for a neutral structureless test particle gives\n\\begin{equation}\n\\frac{\\dd^2x^i}{\\dd t^2}=-\\partial_i\\Ph+O(c^2\\epsilon^2/L),\n\\label{eq:newtonianlimit}\n\\end{equation}\nwhere $\\epsilon=\\sup|\\Ph|/c^2\\ll1$, $v^2/c^2=O(\\epsilon)$, and fields vary on spatial scale $L$. The remainder is an acceleration estimate under those assumptions, not a complete post-Newtonian expression. The diagonal metric corrections omitted in the static approximation are dimensionless $O(\\epsilon^2)$ terms.\n\nThe acceleration is attractive for the isolated potential just specified. A static supported observer instead needs a proper acceleration approximately $+\\boldsymbol\\nabla\\Ph$. Distinguishing support from free fall is important when interpreting the lapse gradient as a flow-related quantity.\n",
+      "source_domain": "Neutral structureless test particle; epsilon<<1,v^2/c^2=O(epsilon), derivative scale L; static diagonal O(epsilon^2) corrections.",
+      "source_specific_obligation": "Reuse connection/coordinate-time geodesic proof and acceleration remainder; distinguish attractive free fall from static outward support under the specified isolated potential.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 75,
+          "end_line": 84,
+          "span_sha256": "c04ac0ade4e625fe57d4e3038feeec0b0081947b72c6a91ec1aa4a447a4d6177"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 829,
+          "end_line": 838,
+          "span_sha256": "992104125050206cee583f6b105133c508af4416a2796087e8ad9ec7ede42eee"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D26",
+        "G31",
+        "R01"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D26",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+          "obligation_id": "OB-D26"
+        },
+        {
+          "claim_id": "G31",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G31"
+        },
+        {
+          "claim_id": "R01",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-R01"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-null",
+      "source_group": "R-null",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/43"
+      },
+      "source_statement": "\\section{Light and causal structure}\nFor standard Maxwell theory in vacuum, the geometric-optics wave covector is locally the gradient of a phase. At leading order it satisfies\n\\begin{equation}\ng^{\\mu\\nu}k_\\mu k_\\nu=0.\n\\label{eq:null}\n\\end{equation}\nBecause $\\nabla_\\mu k_\\nu=\\nabla_\\nu k_\\mu$, differentiation of $k_\\mu k^\\mu=0$ gives\n\\begin{equation}\nk^\\nu\\nabla_\\nu k^\\mu=0\n\\label{eq:nullgeodesic}\n\\end{equation}\nwith the natural affine parametrization. Thus the same metric determines the vacuum light cone and its ray trajectories. These statements are restricted to the specified geometric-optics regime, not arbitrary propagation through a dispersive medium.",
+      "source_domain": "Maxwell vacuum leading geometric optics, k locally exact phase covector, torsion-free metric-compatible connection and affine parametrization.",
+      "source_specific_obligation": "Prove symmetry of Hessian and differentiation of k^2=0 imply k nabla k=0; the eikonal equation itself still requires Maxwell derivation and regime control.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 85,
+          "end_line": 96,
+          "span_sha256": "c597749c967aac4d1ac21b466c75a309f5d5d91dc47d647f0606e21ade176ded"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 839,
+          "end_line": 850,
+          "span_sha256": "8ea7e90612723e6efbf5fc0c1ac30305e43e4866b7d20f5248e384c113b8dc3b"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D19"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D19",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+          "obligation_id": "OB-D19"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-local-light",
+      "source_group": "R-local-light",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/44"
+      },
+      "source_statement": "At a point $p$, local inertial coordinates satisfy\n\\begin{equation}\ng_{ab}(p)=\\eta_{ab},\\qquad \\partial_cg_{ab}(p)=0.\n\\label{eq:localinertial}\n\\end{equation}\nIn the associated local orthonormal frame the null condition is\n\\begin{equation}\n-c^2\\dd t_{\\rm loc}^2+\\dd\\ell_{\\rm loc}^2=0,\n\\label{eq:localminkowski}\n\\end{equation}\nso the measured vacuum light speed is\n\\begin{equation}\n\\frac{\\dd\\ell_{\\rm loc}}{\\dd t_{\\rm loc}}=c.\n\\label{eq:localc}\n\\end{equation}\nA coordinate speed in an extended curved chart can differ from $c$. That is not a second local light speed or evidence for propagation through a material \\Aether{} wind. Over a finite region of scale $\\ell$, curvature corrections are controlled by $\\ell^2/\\mathcal R^2$ when that ratio is small; they cannot generally be removed throughout the region by changing coordinates. Making the region smaller reduces these finite-size corrections; it does not assert that the curvature tensor itself vanishes. The local special-relativistic statement concerns the tangent-space metric, not a source mechanism that switches curvature off.\n",
+      "source_domain": "Eventwise local orthonormal frame; positive local time direction, null tangent; finite region ell small against curvature radius.",
+      "source_specific_obligation": "Combine normal coordinates and null condition to prove measured speed c; preserve coordinate-speed distinction and bounded O(ell^2/R^2) finite-region corrections.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 98,
+          "end_line": 114,
+          "span_sha256": "f9c35a393eefe4f803b81acd3eaea2dfbd04a0d9d45b4fab0e3e939a3649dacb"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 852,
+          "end_line": 868,
+          "span_sha256": "baf4d5f29c7688bb5abf524a05f8c9f3299de3b2fe8d5cec0bc4a249336031dd"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D20",
+        "D21",
+        "R02"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D20",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalFrames.lean",
+          "obligation_id": "OB-D20"
+        },
+        {
+          "claim_id": "D21",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalFrames.lean",
+          "obligation_id": "OB-D21"
+        },
+        {
+          "claim_id": "R02",
+          "owner_unit": "TASK-019",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalMeasurements.lean",
+          "obligation_id": "OB-R02"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-static-clock",
+      "source_group": "R-static-clock",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/45"
+      },
+      "source_statement": "\\section{Static gravitational redshift and clocks}\nConsider a static region with positive lapse $N(\\mathbf x)$:\n\\begin{equation}\n\\dd s^2=-N(\\mathbf x)^2c^2\\dd t^2+\\gamma_{ij}(\\mathbf x)\\dd x^i\\dd x^j.\n\\label{eq:staticmetric}\n\\end{equation}\nThe coordinates here use $t$ in seconds. For an observer fixed at $\\mathbf x$,\n\\begin{equation}\n\\dd\\tau=N(\\mathbf x)\\dd t,\\qquad u=N^{-1}\\partial_t.\n\\label{eq:stationaryclock}\n\\end{equation}",
+      "source_domain": "Static region with N>0 and time-independent positive gamma, t in seconds, fixed-position observer.",
+      "source_specific_obligation": "Derive dTau=Ndt and normalized observer u=N^-1 partial_t from the adopted clock rule.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 115,
+          "end_line": 125,
+          "span_sha256": "142a5cfd630135b8008d096b7c7f09f947d7eaf8da1b64f977364f3bbbd595df"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 869,
+          "end_line": 879,
+          "span_sha256": "dc8039f0d65e599e4ecb84fc9d2ed344c11693232bfe17969f296c51920fcfd3"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G34",
+        "G29"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G34",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G34"
+        },
+        {
+          "claim_id": "G29",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+          "obligation_id": "OB-G29"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-redshift",
+      "source_group": "R-redshift",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/46"
+      },
+      "source_statement": "The Killing vector $K=\\partial_t$ generates the time-translation symmetry. Along a null geodesic, $-k_\\mu K^\\mu$ is conserved. The frequency measured by a static observer is proportional to $-k_\\mu u^\\mu$, and therefore to $1/N$. For a signal emitted at $E$ and received at $R$,\n\\begin{equation}\n\\frac{\\nu_R}{\\nu_E}=\\frac{N_E}{N_R}.\n\\label{eq:redshift}\n\\end{equation}\nThe formula compares specified static observers and the same freely propagating signal. Moving emitters or receivers introduce additional Doppler factors.",
+      "source_domain": "Time-translation Killing field, one affine freely propagating null signal, static emitter and receiver, local frequency -k dot u.",
+      "source_specific_obligation": "Prove Killing energy conservation along null geodesic and derive nuR/nuE=NE/NR; moving endpoints need separate Doppler factors.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 126,
+          "end_line": 131,
+          "span_sha256": "23727dcf5cd7ce719ba314d85e0d768e380a3ea4672a2db867bbe26884ac168a"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 880,
+          "end_line": 885,
+          "span_sha256": "ccacf673277952f1ec638a6395351947c5fc836721442498e1c732b24070c467"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G35"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G35",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G35"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-redshift-weak",
+      "source_group": "R-redshift-weak",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-03.json",
+          "sha256": "14f3b6d0a214ebbf5fc711ddf05e2ba7fa0bf37eefc15e82372dd287c53696de"
+        },
+        "json_pointer": "/items/47"
+      },
+      "source_statement": "In the weak field,\n\\begin{equation}\nN=1+\\frac{\\Ph}{c^2}+O(\\epsilon^2),\n\\label{eq:lapseweakfield}\n\\end{equation}\nwhich gives\n\\begin{equation}\n\\frac{\\nu_R-\\nu_E}{\\nu_E}=\\frac{\\Ph_E-\\Ph_R}{c^2}+O(\\epsilon^2).\n\\label{eq:weakredshift}\n\\end{equation}\nLight climbing from a lower potential is redshifted relative to the receiver's clock. This result follows from static symmetry and local frequency measurement, not from a separately specified source clock.",
+      "source_domain": "Uniformly controlled N=1+Phi/c^2+O(epsilon^2), lapse positive at both endpoints.",
+      "source_specific_obligation": "Expand quotient with bounded denominator to obtain fractional shift (PhiE-PhiR)/c^2+O(epsilon^2), including its sign for climbing light.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 133,
+          "end_line": 143,
+          "span_sha256": "35b3e144c1b094c8d21a20291d63f6824154d481225f5164c4272f93776035c6"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 887,
+          "end_line": 897,
+          "span_sha256": "5e702b4239ac6a744309a93ed299013cfa3e830ee5c6f30892a45e00f7fb5e9c"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G36"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G36",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+          "obligation_id": "OB-G36"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-proper-time",
+      "source_group": "R-proper-time",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/0"
+      },
+      "source_statement": "More generally, an ideal clock records\n\\begin{equation}\n\\tau[\\Gamma]=\\frac1c\\int_\\Gamma\\sqrt{-g_{\\mu\\nu}\\dd x^\\mu\\dd x^\\nu}.\n\\label{eq:propertime}\n\\end{equation}\nComparing different worldlines can therefore produce different elapsed times. That path dependence is part of the adopted relativistic model. The current ontology has not derived a source functional whose calibrated value reproduces \\eqref{eq:propertime}.",
+      "source_domain": "Ideal timelike worldlines, same adopted Lorentzian metric and regularity; no source time functional.",
+      "source_specific_obligation": "Reuse proper-time integral and exhibit admissible distinct trajectories with different elapsed times where asserting path dependence; no calibrated source functional is supplied.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 145,
+          "end_line": 150,
+          "span_sha256": "0bfb0a5d5b46f03864f1e70589f848e363f13d7d34599f1dbdeeabe6de960105"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 899,
+          "end_line": 904,
+          "span_sha256": "986aa002611374f49372804d8cf4d75fedd046fe1ca6816fd00dbcf62dc12f15"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D17",
+        "R03",
+        "F06"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D17",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+          "obligation_id": "OB-D17"
+        },
+        {
+          "claim_id": "R03",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+          "obligation_id": "OB-R03"
+        },
+        {
+          "claim_id": "F06",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F06"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-flrw",
+      "source_group": "R-flrw",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/1"
+      },
+      "source_statement": "\\section{Homogeneous cosmology}\n\\subsection{Geometry and expansion}\nFor the homogeneous and isotropic benchmark, use the Friedmann--Lema\\^itre--Robertson--Walker (FLRW) metric\n\\begin{equation}\n\\dd s^2=-c^2\\dd t^2+a(t)^2\\left[\n\\frac{\\dd r^2}{1-kr^2}+r^2\\dd\\Omega^2\\right].\n\\label{eq:flrwmetric}\n\\end{equation}\nHere $a$ has dimensions of length, $r$ is dimensionless, $k=0,\\pm1$, and $\\dd\\Omega^2$ is the unit-sphere metric. Cosmic time $t$ is proper time along the comoving congruence. Define\n\\begin{equation}\nH=\\frac{\\dot a}{a}.\n\\label{eq:hubble}\n\\end{equation}\nFor $u=\\partial_t$, the congruence expansion is\n\\begin{equation}\n\\theta=\\nabla_\\mu u^\\mu=3H.\n\\label{eq:theta3h}\n\\end{equation}\nThe result measures a fractional volume-change rate: a comoving volume scales as $a^3$. It does not require expansion into an external physical space.",
+      "source_domain": "FLRW a(t)>0 length, r dimensionless, k in {0,+1,-1}, unit-sphere metric and valid chart denominator; comoving t=proper time, H=adot/a.",
+      "source_specific_obligation": "Define spatial constant-curvature metric and chart domains, then prove volume proportional a^3 and theta=3H; avoid a source expansion law or external container.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "definition",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 152,
+          "end_line": 170,
+          "span_sha256": "c66973c8cc7673987bf62df3668e7bee17937883e7aafbc93cd12fe6dac4099c"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 906,
+          "end_line": 924,
+          "span_sha256": "3dd2c7cddf7ae447d70f04dd7bc3d8fc2c5154327d6c7a7a8cde3c12364492d2"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R04",
+        "G25",
+        "G26"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R04",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-R04"
+        },
+        {
+          "claim_id": "G25",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CongruenceVolume.lean",
+          "obligation_id": "OB-G25"
+        },
+        {
+          "claim_id": "G26",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-G26"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-friedmann.first",
+      "source_group": "R-friedmann",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/2"
+      },
+      "source_statement": "H^2=8piG rho/3+Lambda c^2/3-kc^2/a^2.",
+      "source_domain": "FLRW Einstein solution with comoving perfect-fluid non-Lambda rho,p and constant Lambda; c>0,G>0.",
+      "source_specific_obligation": "Compute FLRW Einstein 00 component with positive scale factor and the declared fluid convention.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 172,
+          "end_line": 176,
+          "span_sha256": "34678ef453eb42e00d722126f41d850bacc301736513db03d3cc562e629df007"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 926,
+          "end_line": 930,
+          "span_sha256": "530c1dba65cd3f069540361f20481c482ac0a9529c8c721e951414327f0507f3"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R05"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R05",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-R05"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-friedmann.second",
+      "source_group": "R-friedmann",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/3"
+      },
+      "source_statement": "addot/a=-4piG(rho+3p/c^2)/3+Lambda c^2/3.",
+      "source_domain": "FLRW Einstein solution with comoving perfect-fluid non-Lambda rho,p and constant Lambda; c>0,G>0.",
+      "source_specific_obligation": "Derive spatial/trace component and preserve pressure, c factors and total sign condition.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 178,
+          "end_line": 182,
+          "span_sha256": "bc4d753eab0f89691f6b4c5ccc9dcb7c403616008fbfd20bae1e244349898cf1"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 932,
+          "end_line": 936,
+          "span_sha256": "778494965368276e59bd7892a43918065f6f5918f8e6e6b70fa836c6ed9054a9"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R05"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R05",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-R05"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-continuity.conservation",
+      "source_group": "R-continuity",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/4"
+      },
+      "source_statement": "rhoDot+3H(rho+p/c^2)=0.",
+      "source_domain": "Total non-Lambda perfect-fluid conservation in FLRW; equation of state and initial data needed for history.",
+      "source_specific_obligation": "Contract total fluid conservation with comoving u; individual interacting fluids need exchange terms.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 183,
+          "end_line": 187,
+          "span_sha256": "1abf6903a2b74508926e466cfbe91831e2c324a7f4e9165888ef909357c82a28"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 937,
+          "end_line": 941,
+          "span_sha256": "1abf6903a2b74508926e466cfbe91831e2c324a7f4e9165888ef909357c82a28"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R06"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R06",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-R06"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-continuity.acceleration-sign",
+      "source_group": "R-continuity",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/5"
+      },
+      "source_statement": "Positive Lambda contributes toward acceleration but may not dominate matter focusing.",
+      "source_domain": "Total non-Lambda perfect-fluid conservation in FLRW; equation of state and initial data needed for history.",
+      "source_specific_obligation": "Apply the exact second Friedmann equation and avoid counting Lambda twice.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 189,
+          "end_line": 189,
+          "span_sha256": "97e60e501fcb9291218bbcbdf43baa375846d5f91eebc06b064a7ac922b38a3a"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 943,
+          "end_line": 943,
+          "span_sha256": "97e60e501fcb9291218bbcbdf43baa375846d5f91eebc06b064a7ac922b38a3a"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G28",
+        "D09",
+        "D10"
+      ],
+      "relation": "individual_source_predicate_refinement",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G28",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/FLRW.lean",
+          "obligation_id": "OB-G28"
+        },
+        {
+          "claim_id": "D09",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CosmologicalConstant.lean",
+          "obligation_id": "OB-D09"
+        },
+        {
+          "claim_id": "D10",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CosmologicalConstant.lean",
+          "obligation_id": "OB-D10"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-dark-energy",
+      "source_group": "R-dark-energy",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/6"
+      },
+      "source_statement": "One may instead specify a dynamical dark-energy model with\n\\begin{equation}\np_{\\rm DE}=w(a)\\rho_{\\rm DE}c^2.\n\\label{eq:wa}\n\\end{equation}\nThat is not generally equivalent to constant $\\Lambda$. The background relation must be supplemented by conservation or exchange equations and, for perturbative predictions, a matter model or suitable perturbation closure. An arbitrary conserved tensor is not a complete physical specification.\n\nSupernova observations and Planck results motivate the accelerated cosmological models considered here \\parencite{Riess1998,Perlmutter1999,Planck2018Parameters}. The present calculations inherit those models' equations; they contain no new fit and provide no evidence that dark energy originates in $\\PhiSrc$.",
+      "source_domain": "Homogeneous pDE=w(a)rhoDE c^2 with unspecified exchange/perturbation closure; historical supernova/Planck motivation, no new fit.",
+      "source_specific_obligation": "Specify dynamical matter, exchange, initial data and perturbation closure before predictions; preserve distinction from constant Lambda and source origin.",
+      "source_disposition": "requires_specification",
+      "source_classification": "specification",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 191,
+          "end_line": 198,
+          "span_sha256": "995348e8de14d976b5945b93e97e695e6afd23f0588065b2fb9d280f00d8b94e"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 945,
+          "end_line": 952,
+          "span_sha256": "c56574e912bac4ac8d40b0b4853af89640c959a7cc8cf8311c9f9a2b6ae6fc40"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D12",
+        "D14"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D12",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/publication/shared/dark-energy-specification.typ",
+          "obligation_id": "OB-D12"
+        },
+        {
+          "claim_id": "D14",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Conservation.lean",
+          "obligation_id": "OB-D14"
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-cosmo-redshift",
+      "source_group": "R-cosmo-redshift",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/7"
+      },
+      "source_statement": "\\subsection{Cosmological redshift}\nFor comoving emission and reception in FLRW, radial null propagation and the comparison of successive wave crests give\n\\begin{equation}\n1+z=\\frac{\\nu_E}{\\nu_R}=\\frac{a(t_R)}{a(t_E)}.\n\\end{equation}\nThis redshift has a different geometric setting from the static-lapse result. Both are evaluations of frequency relative to specified observers along a null signal. Their common operational basis is the metric and matter law, not an uncalibrated source-order parameter.",
+      "source_domain": "Comoving emission/reception in FLRW connected by radial vacuum geometric-optics null signal, positive scale factor.",
+      "source_specific_obligation": "Derive crest or wavevector transport and nuE/nuR=aR/aE; keep this evolving setting separate from static Killing-lapse argument.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 200,
+          "end_line": 205,
+          "span_sha256": "6e4efacb8f6595d5ad920c09c3889237772dd0da7bfa6af0386e24137c5479a2"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 954,
+          "end_line": 959,
+          "span_sha256": "6e4efacb8f6595d5ad920c09c3889237772dd0da7bfa6af0386e24137c5479a2"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R07"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R07",
+          "owner_unit": "TASK-019",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+          "obligation_id": "OB-R07"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-time-dilation",
+      "source_group": "R-time-dilation",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/8"
+      },
+      "source_statement": "\\section{Local special relativity and spatial measurement}\nIn a local inertial frame, a massive clock with measured speed $v<c$ satisfies\n\\begin{equation}\n\\dd\\tau=\\dd t_{\\rm loc}\\sqrt{1-v^2/c^2}.\n\\label{eq:kinematictimedilation}\n\\end{equation}\nThe tangent-space Lorentz symmetry and the local null cone remain the usual ones. Introducing an observer family for interpretation does not designate it as the preferred family for the laws of physics. A future source model that selected an observable preferred frame would need to demonstrate how its consequences satisfy or depart from the intended benchmark.",
+      "source_domain": "Local inertial frame, massive clock with local measured v<c, tangent-space Lorentz symmetry.",
+      "source_specific_obligation": "Derive dTau=dtloc sqrt(1-v^2/c^2) from proper time; an observer choice supplies no preferred dynamical frame.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 207,
+          "end_line": 213,
+          "span_sha256": "5a213e444a0b2d5aef193d39bb418c91c54c98a5fce73f074d8047eb1d4ff55d"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 961,
+          "end_line": 967,
+          "span_sha256": "6bc5f996a5ece24a62dbe996559878376033368b9ccdf1c9b71d32aebf426d48"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R08"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R08",
+          "owner_unit": "TASK-019",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalMeasurements.lean",
+          "obligation_id": "OB-R08"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-rest",
+      "source_group": "R-rest",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/9"
+      },
+      "source_statement": "Relative to a normalized observer $u$, local spatial projections use\n\\begin{equation}\nh_{\\mu\\nu}=g_{\\mu\\nu}+\\frac{u_\\mu u_\\nu}{c^2}.\n\\label{eq:spatialprojector}\n\\end{equation}\nThis projector supplies a three-dimensional rest space at each event. It does not automatically define a global simultaneous space, and it is not a derivation of an experiential slice inside $\\Sub$. The term S-time likewise remains an interpretive target. The measured duration appearing in this paper is ordinary $\\tau$, with no additional source-time law assumed.",
+      "source_domain": "Normalized observer, four-dimensional Lorentzian tangent space; no global simultaneity or source slice/time law.",
+      "source_specific_obligation": "Reuse pointwise projector, rank and positivity obligations without promoting them into global geometry or S-time.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 215,
+          "end_line": 220,
+          "span_sha256": "a545ea436e8fc1735929076136ecde7af86366779630719ed89341d54d88c1a3"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 969,
+          "end_line": 974,
+          "span_sha256": "ca251b7888b3887f6a1f9b4207b621799def4323d4f881514cc095bb344c8d17"
+        }
+      ],
+      "canonical_claim_ids": [
+        "G05T",
+        "G09",
+        "G10",
+        "G24",
+        "F05",
+        "F06"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "G05T",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorTensor.lean",
+          "obligation_id": "OB-G05T"
+        },
+        {
+          "claim_id": "G09",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpaceDimension.lean",
+          "obligation_id": "OB-G09"
+        },
+        {
+          "claim_id": "G10",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpaceSignature.lean",
+          "obligation_id": "OB-G10"
+        },
+        {
+          "claim_id": "G24",
+          "owner_unit": "TASK-016",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Frobenius.lean",
+          "obligation_id": "OB-G24"
+        },
+        {
+          "claim_id": "F05",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F05"
+        },
+        {
+          "claim_id": "F06",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F06"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:R-recovery-method",
+      "source_group": "R-recovery-method",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/10"
+      },
+      "source_statement": "\\section{From comparison calculations to recovery evidence}\nA source-recovery task should specify its output in terms of the physical structures used in these calculations. Recovering a metric with a null cone is narrower than recovering Maxwell propagation on that cone. Assigning a parameter to source histories is narrower than recovering proper time for ideal clocks. Reproducing Newtonian acceleration is narrower than reproducing the same weak-field spatial geometry, redshift, and light propagation. The omitted structures remain explicit dependencies.\n\nFor a selected source model, the reconstruction must identify which source states correspond to which effective states, how source transformations affect the physical description, and how the claimed observables are obtained. A full equivalence claim over a declared domain requires more than mapping some source solutions into GR solutions. It must explain whether the target GR solutions in that domain are represented and whether unwanted physical alternatives or additional restrictions remain. Redundant descriptions may be identified when their equivalence has been established.\n\nApproximate recovery needs a stated comparison, a control parameter or scale, and an error estimate for the quantities claimed to agree. Exact recovery requires the corresponding statement without an unaccounted approximation. Agreement on a finite collection of numerical examples is evidence for those examples, not a proof covering all allowed initial data or all spacetime geometries.\n\nThese distinctions also determine AI credit. Reproducing the calculations in this paper is a useful control task for technical competence. Merely restating them or identifying their already documented source gap is not a new source result. A research contribution must add a verifiable implication, construction, or counterexample beyond the supplied exposition. An independently checked partial target can be reported as partial success; it must not be scored as full GR recovery.",
+      "source_domain": "Specified reconstruction of states, transformations and observables; selected examples, controlled approximation and solution-class equivalence distinct.",
+      "source_specific_obligation": "Require target coverage and absence of unwanted alternatives/restrictions for full equivalence, explicit comparison/error control for approximations, and genuine new checked result for AI credit.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "methodology",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 222,
+          "end_line": 229,
+          "span_sha256": "f28c231cb90cae0b0edded24b4a20f5de7df6953214c0f283c1943b75ee6e7e4"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 976,
+          "end_line": 983,
+          "span_sha256": "f28c231cb90cae0b0edded24b4a20f5de7df6953214c0f283c1943b75ee6e7e4"
+        }
+      ],
+      "canonical_claim_ids": [
+        "R09",
+        "F11",
+        "S04"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "R09",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "F11",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "S04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:R-status",
+      "source_group": "R-status",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/11"
+      },
+      "source_statement": "\\section{Conclusion}\nThe effective framework reproduces the stated weak-field, optical, clock, and cosmological relations because it uses the same relativistic equations and measurement rules as the corresponding GR model. The calculations show the role of pressure assumptions, observer motion, symmetry, length scales, and matter specification; those conditions are part of each result.\n\nThey also clarify the remaining task. A source theory would have to reproduce not only a tensor equation but the operational structures that turn its solutions into predictions. No such source-to-metric, source-to-matter, or source-to-clock map has been established by adopting GR. The present benchmark provides explicit comparison targets without conflating them with a completed derivation.\nA future recovery claim should therefore be reported at the level actually established: a selected example, a controlled approximation, a declared solution class, or a full operational equivalence within a stated domain. The proposed AI assessment uses the same boundary between demonstrated and intended results.",
+      "source_domain": "Benchmark reproduces specified operational relations conditionally; no source-to-metric/matter/clock bridge.",
+      "source_specific_obligation": "Retain all repeated regime restrictions and distinguish selected example, approximate result and declared-domain equivalence.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "interpretation",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 231,
+          "end_line": 235,
+          "span_sha256": "72b7a8c2a79bd8031eb7778f5d772c778ea4020efc9747d44bf5338f35df0d26"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 985,
+          "end_line": 989,
+          "span_sha256": "72b7a8c2a79bd8031eb7778f5d772c778ea4020efc9747d44bf5338f35df0d26"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D29",
+        "F04",
+        "R09"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D29",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+          "obligation_id": "OB-D29"
+        },
+        {
+          "claim_id": "F04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F04"
+        },
+        {
+          "claim_id": "R09",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:N-source",
+      "source_group": "N-source",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/12"
+      },
+      "source_statement": "\\PaperTitle{The Exact-GR Benchmark}{A compact statement of adoption, interpretation, and open derivation}{The \\Aflow{} Interpretation of Relativity fixes its effective gravitational benchmark to general relativity while leaving its source structure incomplete. A smooth four-dimensional source manifold is assumed, but a source evolution law and a reconstruction of spacetime are not specified. This note states the effective action, its operational assumptions, and the conditions for observational equivalence. It separates those adopted results from the research objective of deriving relativity or establishing a scoped obstruction from a defined source proposal. It also summarizes how that objective can serve as an artificial-intelligence research case study. Verified deductions and valid negative results can both demonstrate successful reasoning; an unsuccessful search cannot establish physical impossibility. Exact closure remains a benchmark choice, not a completed source derivation or a validated evaluation result.}\n\n\\section{Purpose and source assumptions}\nThe central claim can be stated directly: use general relativity (GR) for measurable gravitational physics, while investigating whether a separate source structure can explain why that effective description applies. The first part specifies the effective model. The second is a research question.\n\nAt source level, $\\Sub$ denotes a smooth four-dimensional manifold, not physical spacetime. The symbol $\\PhiSrc$ stands for a possible source-order or evolution structure whose mathematical type is unresolved. No parameter domain, composition law, generator, stochastic rule, gauge interpretation, or physical clock is assigned to it. The source assumptions therefore do not yet constitute a dynamical theory.\n\nThe working hypothesis is intrinsic ordered motion in a four-dimensional source, with observers inside it. Experienced space and S-time name the intended spatial and temporal account. The aim is to generate the metric, not a wind within space. This construction is not supplied, and the observer velocity $u^\\mu$ is not identified with $\\PhiSrc$.",
+      "source_domain": "Compact adopted benchmark, proposed intrinsic source motion, untyped PhiSrc and no completed source/AI result.",
+      "source_specific_obligation": "Retain all abstract/source boundaries and explicit unresolved source definitions.",
+      "source_disposition": "interpretive_or_methodological",
+      "source_classification": "interpretation",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 16,
+          "end_line": 23,
+          "span_sha256": "68f2b97bfb5008f01affa2894b8894591daccc69ccf102d19f373d794b09b100"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1377,
+          "end_line": 1382,
+          "span_sha256": "823303e8c9f8bd565b45e9b73cf6dfd25c2ec745791c9ed0975021180edff932"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1375,
+          "end_line": 1375,
+          "span_sha256": "be2c45d9c6c4c8ff6175cd0310a40ab31f3bdeb4161686889d4b9e5e7f213a0f"
+        }
+      ],
+      "canonical_claim_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F06",
+        "F09",
+        "F12"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "F01",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/Source/Arena.lean",
+          "obligation_id": "OB-F01"
+        },
+        {
+          "claim_id": "F02",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F02"
+        },
+        {
+          "claim_id": "F03",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "F04",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F04"
+        },
+        {
+          "claim_id": "F06",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/source-boundary.typ",
+          "obligation_id": "OB-F06"
+        },
+        {
+          "claim_id": "F09",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        },
+        {
+          "claim_id": "F12",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/publication/shared/research-protocol.typ",
+          "obligation_id": null
+        }
+      ]
+    },
+    {
+      "requirement_id": "B:N-action",
+      "source_group": "N-action",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/13"
+      },
+      "source_statement": "\\section{Definition of the effective benchmark}\nLet $(M,g)$ be a time-oriented Lorentzian spacetime with signature $(-+++)$ and Levi-Civita connection. The covariant action uses length-valued coordinates, with $x^0=ct$, and a physical matter action $S_m$. The gravitational model is\n\\begin{equation}\nS_{\\rm eff}[g,\\psi]=\\frac{c^3}{16\\pi G}\\int_M\\dd^4x\\sqrt{-g}(R-2\\Lambda)\n+S_m[g,\\psi],\\qquad G>0.\n\\label{eq:SA_lambda_note}\n\\end{equation}\n$\\Lambda$ is constant; $\\psi$ denotes specified ordinary matter fields coupled to the same metric. The noncosmological specialization is\n\\begin{equation}\nS_{\\rm eff}\\big|_{\\Lambda=0}=\\frac{c^3}{16\\pi G}\n\\int_M\\dd^4x\\sqrt{-g}R+S_m[g,\\psi].\n\\label{eq:SA}\n\\end{equation}",
+      "source_domain": "Same GR action, signature, physical units, constant Lambda and matter assumptions as Dynamics.",
+      "source_specific_obligation": "Reuse single action home and zero-Lambda specialization without duplicating formal definitions.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "definition",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 25,
+          "end_line": 37,
+          "span_sha256": "d1b8ed65633aa4448e418d5e90c654ea2ce687497b980e09160fc9bfb62b11b5"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1384,
+          "end_line": 1396,
+          "span_sha256": "58abf4791011335f726499112c1ee0bd29c001171184430ddd549cc5f42fea71"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D01",
+          "owner_unit": "TASK-015",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Spacetime.lean",
+          "obligation_id": "OB-D01"
+        },
+        {
+          "claim_id": "D02",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+          "obligation_id": "OB-D02"
+        },
+        {
+          "claim_id": "D03",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Action.lean",
+          "obligation_id": "OB-D03"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    },
+    {
+      "requirement_id": "B:N-variation",
+      "source_group": "N-variation",
+      "source_record": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round1/items-04.json",
+          "sha256": "cfae0e7f00e493a3c1aebc48d3663940e085effeb45dd18afe5cd61d54710a27"
+        },
+        "json_pointer": "/items/14"
+      },
+      "source_statement": "With the physical normalization\n\\begin{equation}\nT_{\\mu\\nu}=-\\frac{2c}{\\sqrt{-g}}\\frac{\\delta S_m}{\\delta g^{\\mu\\nu}},\n\\end{equation}\nthe bulk metric equation is\n\\begin{equation}\nG_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\label{eq:einstein_lambda_note}\n\\end{equation}\nFor $\\Lambda=0$, it reduces to the original benchmark equation\n\\begin{equation}\nG_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\label{eq:einstein}\n\\end{equation}\nCompactly supported variations suffice for this bulk statement. A finite-boundary variational problem must include its boundary terms and data. Dynamics provides the explicit variation; the construction is the standard one for GR \\parencite{Carroll1997}.\n\nOrdinary matter is a substantive assumption. The action symbol does not, by itself, guarantee healthy propagation for every conceivable choice of $S_m$. The familiar optical and clock interpretations require the standard locally Lorentz-invariant matter models used for those measurements. The action must be specified, not merely named, before numerical predictions follow.",
+      "source_domain": "Physical-action stress and bulk compact-support variational regime; finite boundary and arbitrary matter require separate specification.",
+      "source_specific_obligation": "Reuse separate stress, first-variation and stationarity obligations, including zero-Lambda tensor equation; preserve matter and boundary qualifications.",
+      "source_disposition": "legacy_argument_unformalized",
+      "source_classification": "mathematical",
+      "source_spans": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 38,
+          "end_line": 54,
+          "span_sha256": "d84a44c176c6b70163b30c42563839e02bc7b1db0c7beabeb3c750af00e11a20"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1397,
+          "end_line": 1413,
+          "span_sha256": "73d835fffc72f501d02c970a6129fd380491b310cdd6182e0086b4990c01b2f7"
+        }
+      ],
+      "canonical_claim_ids": [
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D02"
+      ],
+      "relation": "source_statement_or_context_crosswalk",
+      "status_rule": "Canonical claim dispositions govern proof status. This source-view mapping preserves all qualifications; it is not an independent theorem, an equivalence proof, or permission to strengthen any occurrence. Composite views require every listed component at its actual scope.",
+      "accountable_targets": [
+        {
+          "claim_id": "D05",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+          "obligation_id": "OB-D05"
+        },
+        {
+          "claim_id": "D06",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+          "obligation_id": "OB-D06"
+        },
+        {
+          "claim_id": "D07",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/EinsteinEquation.lean",
+          "obligation_id": "OB-D07"
+        },
+        {
+          "claim_id": "D08",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/BoundaryVariation.lean",
+          "obligation_id": "OB-D08"
+        },
+        {
+          "claim_id": "D02",
+          "owner_unit": "TASK-017",
+          "home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+          "obligation_id": "OB-D02"
+        }
+      ],
+      "reuse_rule": "This paper occurrence may summarize a shared result. Preserve its exact stated restrictions and bind actual later correspondence; this source occurrence does not independently prove the shared result."
+    }
+  ]
+}

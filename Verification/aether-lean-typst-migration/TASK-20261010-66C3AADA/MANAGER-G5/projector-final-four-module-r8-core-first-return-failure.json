@@ -1,0 +1,20 @@
+{
+  "kind": "actual_manager_saved_evidence_inspector_returns",
+  "returns": [
+    {
+      "chunk_id": "0a89bb",
+      "wall_time_seconds": 1.002724875,
+      "session_id": 33226,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "2f7cf5",
+      "wall_time_seconds": 0.000010833,
+      "exit_code": 1,
+      "original_token_count": 492,
+      "output": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_four_module_r8_core.py\", line 143, in <module>\n    profile = load(resources['profile'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_four_module_r8_core.py\", line 37, in load\n    walk(value)\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_four_module_r8_core.py\", line 28, in walk\n    walk(item)\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_four_module_r8_core.py\", line 28, in walk\n    walk(item)\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_four_module_r8_core.py\", line 24, in walk\n    assert ref(value['path']) == value, value\n           ^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/operate.py\", line 9, in ref\n    return {'path':str(p.relative_to(ROOT)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n                       ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 682, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '/usr/bin/sandbox-exec' is not in the subpath of '/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow'\n"
+    }
+  ],
+  "classification": "Read-only inspection caller path handling: approved absolute sandbox executable is outside ROOT; no worker or validator failure, no canonical mutation."
+}

@@ -1,0 +1,21 @@
+--- 
++++ 
+@@ -55,6 +55,9 @@
+   for cid,binding in pkt['claim_leaf_bindings'].items():
+    selected=pointer(read(binding['leaf']),binding['json_pointer']);assert selected==r[cid];bindings+=1
+   for row in pkt['owned_obligation_resolution']:
++   prior=next(x for x in old['owned_obligation_resolution'] if x['claim_id']==row['claim_id'])
++   assert {k:v for k,v in row.items() if k!='row'}=={k:v for k,v in prior.items() if k!='row'}
++   assert pointer(read(row['row']['leaf']),row['row']['json_pointer'])==r[row['claim_id']]
+    assert row['claim_id'] in pkt['home_owner_claims'];owners+=1
+   for mirror in pkt['dependency_reuse']:
+    c=r[mirror['claim_id']];assert mirror['home']==c['proposed_home'] and mirror['responsible_unit']==c['responsible_later_unit'] and mirror['disposition']==c['disposition'];mirrors+=1
+@@ -73,7 +76,7 @@
+ assert 'previously blocked COMPLETE export and' in indices['A']['remaining']
+ assert 'Both original Foundations representative COMPLETE exports already succeeded' in indices['B']['remaining']
+ # Finite map substitutions, proposed only.
+-pre=readp(BASE/'corpus-round5-map-preimage.json');assert ref(ROOT/'Research/lean-migration-map.json')==ref(BASE/'corpus-round5-map-preimage.json')|{'path':'Research/lean-migration-map.json'}
++pre=readp(BASE/'corpus-reader-round5-map-preimage.json');assert ref(ROOT/'Research/lean-migration-map.json')==ref(BASE/'corpus-reader-round5-map-preimage.json')|{'path':'Research/lean-migration-map.json'}
+ a=readp(W/'G5-CORPUS-A/round5/implementation-contract-current.json')
+ b=readp(W/'G5-CORPUS-B/round5/map-integration-proposal-v2.json');aux=readp(W/'G5-CORPUS-B/round5/map-integration-auxiliary-proposal-v2.json')
+ assert len(a['data_reference_replacements'])==13 and len(a['document_updates'])==9

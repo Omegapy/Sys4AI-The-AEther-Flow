@@ -1,0 +1,20 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capture_corpus_reader_round5_native_settings.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/capture_corpus_reader_round5_correction1_native_settings.py
+@@ -15,7 +15,7 @@
+ assert o['writer'] == '/root/migration_manager_g5' and o['generation'] == 5
+ assert o['subtasks']['CORPUS-INVENTORY']['round'] == 5
+ assert a['state'] == 'completed' and a['observations']
+-roster_ref = ref(BASE / ('corpus-' + slot + '-reader-round5-native-roster.json'))
++roster_ref = ref(BASE / ('corpus-' + slot + '-reader-round5-correction1-native-roster.json'))
+ roster = json.loads((ROOT / roster_ref['path']).read_bytes())
+ assert roster['receipt']['tool'] == 'collaboration.list_agents'
+ entries = roster['receipt']['result']['agents']
+@@ -68,7 +68,7 @@
+     'scope': 'Read-only exact native metadata, current config override checks and genuine retained completion. No rollout content, current candidate content or new terminal inference from roster omission.'
+ }
+ assert ref(TASKDIR / 'task.json') == task_before
+-path = BASE / ('corpus-' + slot + '-reader-round5-current-native-settings.json')
++path = BASE / ('corpus-' + slot + '-reader-round5-correction1-current-native-settings.json')
+ with path.open('x') as stream:
+     json.dump(value, stream, indent=2)
+     stream.write('\n')

@@ -1,0 +1,574 @@
+{
+  "status": "passed_pure_helper_only",
+  "test_count": 60,
+  "tests": [
+    {
+      "case": "empty_dict",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "empty_list",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "trailing_lf": true
+    },
+    {
+      "case": "scalar_values_unicode_controls",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 98,
+      "sha256": "43bd38cb4e8f38bea6ed0ad64e83a1d573a091dc9baf5be1979b5d95c699ee78",
+      "trailing_lf": true
+    },
+    {
+      "case": "tuple_uses_original",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 15,
+      "sha256": "9005b81a4d4ce5ed05ad0ba57852428bcb9542b15f988fd2bf4112fa5cd92930",
+      "trailing_lf": true
+    },
+    {
+      "case": "non_string_json_key_uses_original",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 28,
+      "sha256": "3165c85ef87aac3a702659e96e804c19ee631d1ccfa174a770f457fa161918fb",
+      "trailing_lf": true
+    },
+    {
+      "case": "unsupported_key_original_error",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "error",
+      "error_type": "TypeError",
+      "message": "keys must be str, int, float, bool or None, not tuple"
+    },
+    {
+      "case": "unsupported_value_original_error",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "error",
+      "error_type": "TypeError",
+      "message": "Object of type set is not JSON serializable"
+    },
+    {
+      "case": "dict_subclass",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 29,
+      "sha256": "b1ac4fae9d1e6b3a66d7f8bba58bc755727fc1522ed7cf4591688bb046b3846f",
+      "trailing_lf": true
+    },
+    {
+      "case": "list_subclass",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 31,
+      "sha256": "09f5bf4f01f561440e6d76078d5eaf13b18d4307c3a7b52da7028e734380fbca",
+      "trailing_lf": true
+    },
+    {
+      "case": "str_subclass",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 15,
+      "sha256": "1dda2f88084b9b5e11f41beae0e10d4bff49f2a7168de622ac838663e1569b7a",
+      "trailing_lf": true
+    },
+    {
+      "case": "int_subclass",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 13,
+      "sha256": "5e36b6560513586ced65eca0e8b025fe88edbcab82ba2cb67a5fcb2d7b202383",
+      "trailing_lf": true
+    },
+    {
+      "case": "alias_original_path",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 57,
+      "sha256": "b28e794f039f7334ed4c7dd26ed01de1a71fd23ac26719fe65e8a8c39b9b242d",
+      "trailing_lf": true
+    },
+    {
+      "case": "cycle_original_error",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "error",
+      "error_type": "ValueError",
+      "message": "Circular reference detected"
+    },
+    {
+      "case": "deep_original_path",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 1000093,
+      "sha256": "d53ccd3f9d9ca6f0db448ae805a68efc2438146824752689db4455f703d6d426",
+      "trailing_lf": true
+    },
+    {
+      "case": "recursion_original_error",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "error",
+      "error_type": "RecursionError",
+      "message": "maximum recursion depth exceeded"
+    },
+    {
+      "case": "lone_surrogate_original_utf8_error",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "error",
+      "error_type": "UnicodeEncodeError",
+      "message": "'utf-8' codec can't encode character '\\ud800' in position 10: surrogates not allowed"
+    },
+    {
+      "case": "large_surrogate_original_error_position",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "error",
+      "error_type": "UnicodeEncodeError",
+      "message": "'utf-8' codec can't encode character '\\ud800' in position 1000023: surrogates not allowed"
+    },
+    {
+      "case": "large_integer_original_error",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "error",
+      "error_type": "ValueError",
+      "message": "Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+    },
+    {
+      "case": "ascii_exact_bytes_999999",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 999999,
+      "sha256": "738f78112267ba3775a13a7d488c7dc95f8fe8b60a62dd42d10de38ca2e24cba",
+      "trailing_lf": true
+    },
+    {
+      "case": "utf8_exact_bytes_999999",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 999999,
+      "sha256": "0139710de8733c63461fe821f4cfd9a4ba14db5a60352e0cfa8f81914a35849f",
+      "trailing_lf": true
+    },
+    {
+      "case": "ascii_exact_bytes_1000000",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1000000,
+      "sha256": "a71b318293c7546103afd3895eb65f09d6a826e817251f06338e1eb1724aa3d5",
+      "trailing_lf": true
+    },
+    {
+      "case": "utf8_exact_bytes_1000000",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1000000,
+      "sha256": "92c0b28cfa860fb13de863970d720bd53bcb440664d097c140632ad991c13c33",
+      "trailing_lf": true
+    },
+    {
+      "case": "ascii_exact_bytes_1000001",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1000001,
+      "sha256": "4d3dfeef04eb9bb75c9fb90859cb465af641f72935866d3384e38517fc564d70",
+      "trailing_lf": true
+    },
+    {
+      "case": "utf8_exact_bytes_1000001",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1000001,
+      "sha256": "54c9a5354d19359cb46344740d7f6afd010cb88748782908974a399b6ff9fc07",
+      "trailing_lf": true
+    },
+    {
+      "case": "pretty_boundary_compact_below_999999",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 999999,
+      "sha256": "09631e8a2dfebde9e685e86351e5c23b3474b3004dc6eaab75853d68ad75e864",
+      "trailing_lf": true
+    },
+    {
+      "case": "pretty_boundary_compact_below_1000000",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1000000,
+      "sha256": "0653f678703c023ef7a49933b89469263c8b49707c9875afed6786a59c4a3cbd",
+      "trailing_lf": true
+    },
+    {
+      "case": "pretty_boundary_compact_below_1000001",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 999996,
+      "sha256": "4acb2fe0aff9902d15d50c23def0c4fef50a807739e71ea565b920a7973faf55",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_0",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 705,
+      "sha256": "c850dd1a73b3ce08c1634cd990e972ae9b1cf587d5c675d2df342706c82a48ea",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_1",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 4423,
+      "sha256": "7d217f242ba83925bc049566be8624d02dbdebb65835d989e382c09aabc652ee",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_2",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 5,
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_3",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 2228,
+      "sha256": "08e1a748069dd6e0c76448e4ae097ba5e0e06334ea53fe9d1614aef2612d9ec0",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_4",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_5",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_6",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_7",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1718,
+      "sha256": "f6818305565f4e80560850c9a7eee183ebfbc966f149a295e6ac69be73fd5513",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_8",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1819,
+      "sha256": "89e244d18f3a0974944f3b9be4096dd7d4296c9955712f98a152c4e48f01ee44",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_9",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 2076,
+      "sha256": "881b0e503429b97e9a0ae695b86d15bf9a74314f95bc778ca5d6109934469cc0",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_10",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 12,
+      "sha256": "51965d0cdb559293d64a5e70d19025fd32a94959e129df3907e5b641d83f6e36",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_11",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_12",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 371,
+      "sha256": "5c1864b0634c601aa86f1cc3de83656888179836a6514ec238faad7de2125123",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_13",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_14",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 4788,
+      "sha256": "7810a843b79a507eea5b2b19936b3a233e245f9d8296d9e6ab4cf945155f2393",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_15",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_16",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 9,
+      "sha256": "93a632246f28a39eedc6577fda8be826f662ca408592e96b1b2b26b4256eea3d",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_17",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 2081,
+      "sha256": "077812cddf1fc7fbf3bf3486cfd6da3476f0e4b87956b28e2909654d91f6ff7e",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_18",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 2913,
+      "sha256": "80c6c6cce102c429ead6d5ae71fbc783d58e43eb5170f26456a183dbc4556120",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_19",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 2682,
+      "sha256": "5549b055c4bf90005a800e5f7359d671dce595cfac54aa15ac3a5e2c35e6b22c",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_20",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 6,
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_21",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 10,
+      "sha256": "f790e3875c9845c23e1f2f6463ba972ceca3fa4dc4c6c7af15db1fbe2c8ec640",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_22",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_23",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 960,
+      "sha256": "819c9bfa2d9306a86072da4bb7865084d839f5b800a7b907ea08c2dba9c477c0",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_24",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_25",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_26",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 4727,
+      "sha256": "044242ac86464da5e98dd7a1cf8de660df2fabdb72beb1d89125431f95da54ef",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_27",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 12,
+      "sha256": "5595b56ebb338db1342aad9cb5cad09fd7b1e579cf7395775898b7626518e277",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_28",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1288,
+      "sha256": "65204ce89d75e1d2a1b787bc471e782deb07e27f58064eb73b2b510c5f85bbec",
+      "trailing_lf": true
+    },
+    {
+      "case": "deterministic_tree_29",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 1785,
+      "sha256": "976df904fb09bc60b6ec4ebbaa0f6a303b55b4128f02d933112ed5bb8a60fdd9",
+      "trailing_lf": true
+    },
+    {
+      "case": "low_recursion_headroom_original_path",
+      "equal": true,
+      "fast_path_eligible": false,
+      "outcome": "ok",
+      "bytes": 1000009,
+      "sha256": "4db8d895757db94578fd1a6a98ddf1222987c4aed9fa929e8f56e4688123c6c2",
+      "trailing_lf": true
+    },
+    {
+      "case": "stateful_subclass_serialization_count",
+      "equal": true,
+      "calls_each": 2
+    },
+    {
+      "case": "current_task_opaque_bytes",
+      "equal": true,
+      "fast_path_eligible": true,
+      "outcome": "ok",
+      "bytes": 5432526,
+      "sha256": "7c313ca60d4e4171cbac2deb2f3f43dcc184576755c7bac2c098ad37a31ff167",
+      "trailing_lf": true
+    }
+  ],
+  "manifest": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/task-encoding-performance-r1381-v1/manifest.json",
+    "sha256": "90b2e218ac35d1ad2e8e632089a3ab3d13747664d0f3e2afb1d7eeb55144db2b",
+    "bytes": 2251
+  },
+  "test_source": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/task-encoding-performance-r1381-v1/check_encoding.py",
+    "sha256": "9150d4d8c27c7fcd4c0cedf5b9d4870e64b71cf355260226728e542632476425",
+    "bytes": 8119
+  },
+  "exact_unchanged_other_module_ast": true,
+  "current_task_bytes_exact": true,
+  "timings_seconds": {
+    "old": [
+      0.08195212506689131,
+      0.08501404104754329,
+      0.08540633413940668,
+      0.08656391594558954,
+      0.08603683300316334
+    ],
+    "new": [
+      0.03869512490928173,
+      0.04244466684758663,
+      0.043180582812055945,
+      0.04232237511314452,
+      0.04173712502233684
+    ]
+  },
+  "median_seconds": {
+    "old": 0.08540633413940668,
+    "new": 0.04232237511314452
+  },
+  "inputs_preserved": true,
+  "limitations": [
+    "Only extracted pure formatting functions executed; no installed-module monkeypatch/import.",
+    "No Task, guard, validation, semantic, producer or native invocation.",
+    "No installed/canonical source change and no scientific coverage claim.",
+    "Whole-guard timing and supported publication are separate pending work."
+  ]
+}

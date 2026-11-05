@@ -1,0 +1,35 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/verify_projector_reader_r9.pre-actual-final-schema.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/verify_projector_reader_r9.py
+@@ -36,8 +36,8 @@
+ assert terminal['all_owned_handles_stopped'] and terminal['owner_observed_final_writer_exit']['exit_code'] == 0
+ assert terminal['handoff'] == tr
+ assert i['manager_native_or_semantic_reruns'] == 0
+-assert r['all_native_processes_terminal'] and not r['remaining_native_processes']
+-assert not r['forbidden_pure_entry_attempts']
++assert r['all_owned_operations_terminal'] and not r['remaining_native_processes']
++assert not r['native_and_process_entry_attempts']
+ # Actual current manager inspection must bind all twelve complete associations and distinguish
+ # retained observations from genuinely new invocations; no automatic native campaign.
+ assert i['native_association_count'] == 12 and i['qualification_reruns'] == 0
+@@ -97,8 +97,8 @@
+ assert registered_result['sha256'] == tr['sha256']
+ assert (ROOT/registered_result['path']).read_bytes() == (ROOT/tr['path']).read_bytes()
+ checks = [ir, i['core_inspection'], i['terminal'], tr, t['result'], r['positive_formal'],
+-          r['positive_publication'], r['final_positive_reopen'], r['independent_scientific_review'],
+-          r['independent_nonvacuity_review'], *r['negatives'], r['restoration_and_preservation'],
++          r['positive_publication'], r['final_positive'], r['scientific_review'],
++          r['nonvacuity_review'], *r['negatives'], r['restoration'],
+           r['resources'], r['lineage'], i['current_board_digest']]
+ assert all(ref(x['path']) == x and (ROOT / x['path']).stat().st_size <= 250000 for x in checks)
+ event_one('projector-r9-final-result', 'result.record', {
+@@ -119,8 +119,8 @@
+     'positive c and normalization; current A/B, mapped passes and accepted SEN selection remain exact.',
+     'Genuine same designated RB current integrated admission independently reviewed the current integrated source, '
+     'exports, full helper/import/axiom closure and concrete admissible model. Its exact scientific '
+-    'and nonvacuity leaves ' + r['independent_scientific_review']['sha256'] + ' / '
+-    + r['independent_nonvacuity_review']['sha256'] + ' label adopted-GR pointwise local algebra, with '
++    'and nonvacuity leaves ' + r['scientific_review']['sha256'] + ' / '
++    + r['nonvacuity_review']['sha256'] + ' label adopted-GR pointwise local algebra, with '
+     'recovery_claim=false. No source recovery, global foliation, universal dimension, positive-definite '
+     'rest metric or dynamics claim is introduced. Original six functions and historical timing/first-'
+     'assessment attribution remain preserved; the genuine current publication reader verifies the leaves.',

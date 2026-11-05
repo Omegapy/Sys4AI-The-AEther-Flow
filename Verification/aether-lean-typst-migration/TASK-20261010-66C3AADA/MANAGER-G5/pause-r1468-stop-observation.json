@@ -1,0 +1,71 @@
+{
+  "reason": "Human explicitly requested come to a graceful stop. No implementation, target input commit, worker wake or revalidation until explicit resume.",
+  "actual_native_roster": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5",
+          "agent_status": "running"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/delivery_consumer",
+          "agent_status": "completed"
+        },
+        {
+          "agent_name": "/root/migration_manager_g5/projector_targets",
+          "agent_status": "pending_init"
+        }
+      ]
+    },
+    "projection": "Actual name/status only; consumer final prose omitted."
+  },
+  "target_interruption": {
+    "manager_tool": "collaboration.interrupt_agent",
+    "actual_return": {
+      "previous_status": "pending_init"
+    },
+    "root_observation": "Root separately reported its earlier actual interrupt with previous_status pending_init.",
+    "latest_state": "pending_init",
+    "limit": "Uninitialized transport state is preserved, not relabeled fresh completion/revocation. No R11 assignment.inputs, followup, read/admission, release, helper or native operation was issued or observed."
+  },
+  "target_stop_steering": "Human stop relayed by actual non-waking native send_message after interruption; no response or work requested.",
+  "manager_live_exec_handles": [],
+  "bounded_process_observation": {
+    "tool_chunk": "9b2b11",
+    "known_manager_helper_matches": [],
+    "scope": "Exact named recent helper check only; not whole-host process census."
+  },
+  "canonical_nonmanager_unresolved": [],
+  "completed_evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-integration-terminal.json",
+      "sha256": "2d60222df3dc376285b75ee72664e421ee8052e1a49677fa1c21c61f01e19576"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-integration-terminal.json",
+      "sha256": "2391de7e5e548de868f992992e1548aafff77c691452ec052012eade8e5810be"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/consumer-reader-r7-integration-terminal.json",
+      "sha256": "4bda8b166afd8a11a7c367f7eb05ff8efdc968f2716d06432ca053428c23670a"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-consumer-r7-plan-terminal.json",
+      "sha256": "21a64f48c066af6adaa411842f8d98703be081bd74cd6ed5f029eac152ca7600"
+    }
+  ],
+  "uncommitted_target_packet": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/target-reader-r11-input-packet.json",
+    "sha256": "71299e7fd33de9d6e78c22cee22062c193cf2c4317e444cae9b6819bf3a98547"
+  },
+  "committed_definition": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/target-reader-r11-revise-terminal.json",
+    "sha256": "62fe7099f68da1f01d28f7c6c0615c8b8430ee1f7b4c5c5193fcf4a132bd5b36"
+  },
+  "prior_model_capacity_errors": "Root reported two model-capacity errors before this same-model stop-only recovery; no model/settings change or implementation followed."
+}

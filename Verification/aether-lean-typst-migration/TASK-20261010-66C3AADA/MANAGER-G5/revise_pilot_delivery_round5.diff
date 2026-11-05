@@ -1,0 +1,74 @@
+--- revise_pilot_delivery_round4.py
++++ revise_pilot_delivery_round5.py
+@@ -3,11 +3,11 @@
+ import datetime, sqlite3, tomllib
+ 
+ s = state()
+-assert s['revision'] == 1157 and s['orchestration']['writer'] == '/root/migration_manager_g5'
+-prepared = json.loads((BASE / 'pilot-delivery-round4-prepared.json').read_bytes())
++assert s['revision'] == 1322 and s['orchestration']['writer'] == '/root/migration_manager_g5'
++prepared = json.loads((BASE / 'pilot-delivery-round5-prepared.json').read_bytes())
+ old = s['orchestration']['subtasks']['PILOT-DELIVERY']
+ a = s['orchestration']['assignments']['G5-PILOT-DELIVERY']
+-assert old['round'] == 3 and a['state'] == 'completed'
++assert old['round'] == 4 and a['state'] == 'completed'
+ assert a['native_id'] == '/root/migration_manager_g5/pilot_delivery'
+ assert {k:v for k,v in old['baseline'].items() if k != 'inputs'} == {k:v for k,v in prepared['baseline'].items() if k != 'inputs'}
+ assert len(prepared['baseline']['criteria']) == 6 and len(prepared['fit']['writes']) == 2
+@@ -16,7 +16,7 @@
+ assert len(saved) == 1 and isinstance(saved[0]['agent_status'], dict) and 'completed' in saved[0]['agent_status']
+ for r in retained['changes']:
+     assert ref(r['path']) == r
+-roster_ref = ref(BASE / 'pilot-delivery-round4-current-native-roster.json')
++roster_ref = ref(BASE / 'pilot-delivery-round5-current-native-roster.json')
+ roster = json.loads((ROOT / roster_ref['path']).read_bytes())
+ age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(roster['observed_at'])).total_seconds()
+ assert 0 <= age <= 180
+@@ -57,13 +57,13 @@
+     return ref(p)
+ 
+ 
+-settings_ref = keep('pilot-delivery-round4-current-native-settings.json', {
+-    'task_revision': 1157, 'same_native': a['native_id'], 'current_native_rows': rows,
++settings_ref = keep('pilot-delivery-round5-current-native-settings.json', {
++    'task_revision': 1322, 'same_native': a['native_id'], 'current_native_rows': rows,
+     'current_model': 'gpt-6-astra', 'current_effort': 'xhigh',
+     'safe_config_sha256': hashlib.sha256(raw).hexdigest(), 'overrides': False,
+     'current_roster': roster_ref, 'retained_actual_pilot_completion': retained,
+     'capacity': 4, 'observed_active': 2, 'available_slots': 2,
+-    'role': prepared['role'], 'role_reads': 'Both complete files freshly read in d2f811; exact current catalog and hashes checked. Generic accountable source/correspondence/native delivery fit, no new scientific argument or independent self-review.',
++    'role': prepared['role'], 'role_reads': 'Both complete files freshly read in be8a81; exact current catalog and hashes checked. Generic accountable source/correspondence/native delivery fit, no new scientific argument or independent self-review.',
+     'canonical_settings': a['settings'],
+     'inheritance': 'Actual current native equality and original parent/path retained. Historical high descriptions remain historical; actual current xhigh is observed, not inferred from global defaults. No model/effort mutation, replacement or override.',
+     'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat()})
+@@ -72,21 +72,21 @@
+ for scope in prepared['fit']['writes']:
+     argv.extend(['--scope', scope])
+ outcome = subprocess.run(argv, capture_output=True, text=True)
+-awareness = keep('pilot-delivery-round4-current-awareness.json', {
++awareness = keep('pilot-delivery-round5-current-awareness.json', {
+     'argv': argv, 'returncode': outcome.returncode, 'stdout': outcome.stdout, 'stderr': outcome.stderr})
+ assert outcome.returncode == 0 and json.loads(outcome.stdout)['curator_awareness']['state'] == 'clear'
+-req = keep('pilot-delivery-round4-definition-request.json', {
+-    'label': 'pilot-delivery-round4-definition', 'kind': 'subtask.revise',
++req = keep('pilot-delivery-round5-definition-request.json', {
++    'label': 'pilot-delivery-round5-definition', 'kind': 'subtask.revise',
+     'data': {'subtask_id': 'PILOT-DELIVERY', 'baseline': prepared['baseline'],
+-             'reason': 'Genuine current PROJECTOR R7 verification, Native R10/Target R9 and renewed delivery dependencies require affected original012/013 result/correspondence/native delivery successors. Preserve completed R3 and all earlier history, same generic owner/two roots/six criteria and full scope.'},
+-    'summary': 'Freeze the same pilot R4 affected current-evidence successor after actual original009 verification and original012 activation.',
++             'reason': 'Genuine current PROJECTOR R8 verification, Native R12/Target R10 and renewed delivery dependencies require affected original012/013 result/correspondence/native delivery successors. Preserve completed R4 and all earlier history, same generic owner/two roots/six criteria and full scope.'},
++    'summary': 'Freeze the same pilot R5 affected current-evidence successor after actual original009 verification and original012 activation.',
+     'evidence': [prepared['contract']['path'] + ' SHA256 ' + prepared['contract']['sha256'],
+                  settings_ref['path'] + ' SHA256 ' + settings_ref['sha256'],
+                  awareness['path'] + ' SHA256 ' + awareness['sha256'],
+-                 'Actual verification1157 and Plan366; all62 selected current sources and10 Research preimages bound.'],
+-    'current_summary': 'Original009 current R7 evidence verified; original012 current narrative/correspondence work then separately013 delivery remain. Original014 corpus links, sealed015 Foundations and all33 requirements/34 units/nine papers remain.',
+-    'next_step': 'Send exact material R4 packet to the same stopped pilot, commit assignment.inputs before followup, then fresh reads/current checkpoints/new original012 release.'})
+-assert state()['revision'] == 1157
++                 'Actual verification1322 and Plan438; all62 selected current sources and10 Research preimages bound.'],
++    'current_summary': 'Original009 current R8 evidence verified; original012 current narrative/correspondence work then separately013 delivery remain. Original014 corpus links, sealed015 Foundations and all33 requirements/34 units/nine papers remain.',
++    'next_step': 'Send exact material R5 packet to the same stopped pilot, commit assignment.inputs before followup, then fresh reads/current checkpoints/new original012 release.'})
++assert state()['revision'] == 1322
+ completed = subprocess.run([PYTHON, '-B', '-u', str(BASE / 'native_reader_event.py'),
+                             str(ROOT / req['path'])], cwd=ROOT)
+ raise SystemExit(completed.returncode)

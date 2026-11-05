@@ -1,0 +1,11 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_rb_reader_r9.before-final-schema.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_final_rb_reader_r9.py
+@@ -79,7 +79,7 @@
+         with p.open('rb') as f:
+             for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+         assert h.hexdigest()==r['sha256'],r;total+=p.stat().st_size
+-    assert review['handoff']['all_owned_handles_terminal'] and review['handoff']['active_handles']==[] and not review['handoff']['original_TASK_009_complete'] and not review['handoff']['whole_plan_complete']
++    assert review['handoff']['all_owned_handles_terminal'] and review['handoff']['active_handles']==[] and review['handoff']['original_TASK_009_lifecycle']=='Completed historical lifecycle; current affected acceptance and original015/full plan duties remain separate.' and not review['handoff']['whole_plan_complete']
+     assert ref(TASKDIR/'task.json')==initial_task and initial_task['sha256']==review['owner']['admission']['sha256']
+     inventory_path=BASE/'projector-final-RB-reader-round9-reference-inventory.json'
+     with inventory_path.open('x') as f:json.dump({'references':list(refs.values()),'count':len(refs),'bytes':total,'scope':'Complete exact final inspection reference inventory; every listed file was hashed above.'},f,indent=2);f.write('\n')

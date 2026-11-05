@@ -1,0 +1,45 @@
+--- prepare_corpus_inventory_round4-before-common-reader.py
++++ prepare_corpus_inventory_round4.py
+@@ -21,7 +21,23 @@
+  with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+  return ref(p)
+ instructions=ref(BASE/'corpus-inventory-round4-conditional-instructions.md')
+-assert instructions['sha256']=='fdbc35cf58f4805a28af69e213bb74f137976cf018cae609239dc1e99ae81015'
++assert instructions['sha256']=='c91da59e60c97411c408617c729a2e070388dc7bb110c859c64443e6e00c2fe0'
++common_ref=ref(BASE/'corpus-round4-common-reader/common-observation.json')
++common=json.loads((ROOT/common_ref['path']).read_bytes())
++assert common['status']=='actual_common_public_research_observation_passed'
++assert common['binding']['assignment']=='MANAGER-G5' and common['binding']['actor']=='/root/migration_manager_g5'
++for r in common['evidence']:assert ref(r['path'])==r,r
++observed=json.loads((ROOT/common['result']['path']).read_bytes())
++assert observed['status']=='passed' and observed['exit_code']==0
++assert observed['operation']=='records_v2.validate'
++assert observed['arguments']==['Research/Problems/observer-rest-projector/research-manifest.json']
++assert observed['result']['status']=='valid_source_linked_records' and observed['result']['documents']==2
++assert observed['pre_identity_check']==observed['post_identity_check']
++terminal=json.loads((ROOT/common['terminal']['path']).read_bytes())
++assert terminal['actual_terminal']['exit_code']==0 and 'session_id' not in terminal['actual_terminal']
++assert terminal['actual_returns'][-1]==terminal['actual_terminal']
++assert common['root_manifest']==ref('Research/Problems/observer-rest-projector/research-manifest.json')
++for r in common['current_reuse_bindings']:assert ref(r['path'])==r,r
+ old_ref=ref(BASE/'inputs-G5-CORPUS-round3.json');assert old_ref['sha256']=='ba3ef80e3299c0473ac6ac97a5052b17e158c25ee724ef55d64f0690c6e37bc1'
+ old=json.loads((ROOT/old_ref['path']).read_bytes());assert len(old['selected_inputs'])==80
+ assert old['original_unit']['acceptance_criteria']==units['TASK-014']['acceptance_criteria']
+@@ -45,7 +61,7 @@
+ contract=json.loads((BASE/'contract-G5-PILOT-DELIVERY-round5.json').read_bytes())
+ assert ref(BASE/'contract-G5-PILOT-DELIVERY-round5.json')['sha256']=='4b6f03a2c1255e422ba98cef0be6f7d25159eb98273cef3025a516336b39acbc'
+ assert len(contract['sources'])==62
+-selected=[instructions,old['source_navigation'],map_ref];dispositions=[]
++selected=[instructions,old['source_navigation'],map_ref,common_ref];dispositions=[]
+ for index,r in enumerate(old['selected_inputs']):
+  if index==0:
+   dispositions.append({'prior':r,'current':instructions,'reason':'Current original014 instructions replace prior round3 release; full scope, prior incidents and remaining duties retained.'});continue
+@@ -76,7 +92,7 @@
+ selected=list({r['path']:r for r in selected}.values());assert len(selected)<=150
+ for r in selected:assert ref(r['path'])==r,r
+ context=keep('corpus-plan-context-round4.json',{'plan_id':plan['plan_id'],'revision':plan['revision'],'unit':units['TASK-014'],'requirements':[r for r in plan['requirements'] if r['requirement_id'] in units['TASK-014']['requirement_ids']],'scope':'Current original014 after genuine original013; all33requirements/34units/ninepapers retained.'})
+-packet=keep('inputs-G5-CORPUS-round4.json',{'original_unit':units['TASK-014'],'selected_inputs':selected,'source_navigation':old['source_navigation'],'plan_context':context,'prerequisite_verification':pilot,'current_projector_verification':projector,'instructions':(ROOT/instructions['path']).read_text(),'disposition_vocabulary':old['disposition_vocabulary'],'historical_predecessor':old_ref,'prior_input_dispositions':dispositions,'map_preimage':{'original':map_ref,'preserved':ref(map_copy)},'scope':'Complete original014 current applicability and exact affected successors. Prior corpusR3/current map, all three distinct R2/R3 exposure incidents/unknowns and audited dispositions remain history. No new initial-independence or later mathematics/publication completion claim.'})
++packet=keep('inputs-G5-CORPUS-round4.json',{'original_unit':units['TASK-014'],'selected_inputs':selected,'source_navigation':old['source_navigation'],'plan_context':context,'prerequisite_verification':pilot,'current_projector_verification':projector,'common_public_research_observation':common_ref,'instructions':(ROOT/instructions['path']).read_text(),'disposition_vocabulary':old['disposition_vocabulary'],'historical_predecessor':old_ref,'prior_input_dispositions':dispositions,'map_preimage':{'original':map_ref,'preserved':ref(map_copy)},'scope':'Complete original014 current applicability and exact affected successors. Prior corpusR3/current map, all three distinct R2/R3 exposure incidents/unknowns and audited dispositions remain history. No new initial-independence or later mathematics/publication completion claim.'})
+ baseline=copy.deepcopy(st['baseline']);baseline['inputs']=[packet if r==old_ref else context if r==old['plan_context'] else r for r in baseline['inputs']]
+ assert packet in baseline['inputs'] and context in baseline['inputs']
+ assert {k:v for k,v in baseline.items() if k!='inputs'}=={k:v for k,v in st['baseline'].items() if k!='inputs'}

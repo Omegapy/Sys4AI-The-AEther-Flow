@@ -1,0 +1,15 @@
+--- inspect_projector_final_four_module_r8_core-before-external-profile-path.py
++++ inspect_projector_final_four_module_r8_core.py
+@@ -21,7 +21,11 @@
+         if set(value) == {'path', 'sha256'}:
+             key = (value['path'], value['sha256'])
+             if key not in seen:
+-                assert ref(value['path']) == value, value
++                if Path(value['path']).is_absolute():
++                    assert value == {'path': '/usr/bin/sandbox-exec', 'sha256': 'abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a'}, value
++                    assert hashlib.sha256(Path(value['path']).read_bytes()).hexdigest() == value['sha256'], value
++                else:
++                    assert ref(value['path']) == value, value
+                 seen[key] = value
+         else:
+             for item in value.values():

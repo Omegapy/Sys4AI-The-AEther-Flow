@@ -1,0 +1,15 @@
+--- installed/.agents/skills/agent-task/scripts/orchestration_state.py
++++ proposed/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -68,8 +68,11 @@
+          'ORCH_FIELDS', 'Missing or unsupported orchestration fields: ' + ', '.join(sorted(set(value) ^ set(required))))
+ 
+ 
++_TEXT_C0 = re.compile(r'[\x00-\x08\x0b-\x1f]')
++
++
+ def text(value, nullable=False):
+-    need((nullable and value is None) or (isinstance(value, str) and value.strip() and len(value) <= 20000 and not any(ord(c) < 32 and c not in '\n\t' for c in value)), 'ORCH_TEXT', 'Expected bounded nonblank text.')
++    need((nullable and value is None) or (isinstance(value, str) and value.strip() and len(value) <= 20000 and (not _TEXT_C0.search(value) if type(value) is str else not any(ord(c) < 32 and c not in '\n\t' for c in value))), 'ORCH_TEXT', 'Expected bounded nonblank text.')
+ 
+ 
+ def ident(value):

@@ -1,0 +1,37 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_foundations_integrated_rb_stage1.pre-admission-envelope.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_foundations_integrated_rb_stage1.py
+@@ -19,6 +19,10 @@
+     return list(out.values())
+ 
+ s=state();task_ref=ref(TASKDIR/'task.json');assert s['revision']==1427
++snapshot=BASE/'foundations-RB-integrated-stage1-construction-task-r1427.json'
++with snapshot.open('xb') as stream:stream.write((TASKDIR/'task.json').read_bytes())
++assert ref(snapshot)['sha256']==task_ref['sha256']
++construction_snapshot=ref(snapshot)
+ o=s['orchestration'];st=o['subtasks']['FOUNDATIONS'];a=o['assignments']['G5-FOUNDATIONS-RB']
+ assert o['writer']=='/root/migration_manager_g5' and o['stage']=='active' and o['generation']==5
+ assert a['state']=='completed' and a['native_id']=='/root/migration_manager_g5/foundations_rb'
+@@ -67,7 +71,7 @@
+ cfg=pathlib.Path('/Users/alex.omegapy/.codex/config.toml').read_bytes();config=tomllib.loads(cfg.decode());agents=config.get('agents',{})
+ assert agents.get('default_subagent_model') is None and agents.get('default_subagent_reasoning_effort') is None
+ assert not any(isinstance(v,dict) and v.get('config_file') for v in agents.values()) and not (ROOT/'.codex/config.toml').exists()
+-settings_ref=keep('foundations-RB-integrated-stage1-settings.json',{'observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rows':rows,'actual_model':'gpt-6-astra','actual_effort':'xhigh','config_sha256':hashlib.sha256(cfg).hexdigest(),'subagent_overrides':False,'global_default_context_only':{'model':config.get('model'),'effort':config.get('model_reasoning_effort')},'retained_stop':{'source_task':task_ref,'assignment':a['assignment_id'],'receipt_tool':'collaboration.list_agents','native_id':a['native_id'],'status':'completed','meaning':'Exact original canonical completed observation, not an omission-based stop inference.'},'continuation':'Same original native via followup_task without model or effort override; verify actual post-followup metadata before substantive release.'})
++settings_ref=keep('foundations-RB-integrated-stage1-settings.json',{'observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rows':rows,'actual_model':'gpt-6-astra','actual_effort':'xhigh','config_sha256':hashlib.sha256(cfg).hexdigest(),'subagent_overrides':False,'global_default_context_only':{'model':config.get('model'),'effort':config.get('model_reasoning_effort')},'retained_stop':{'source_task':construction_snapshot,'assignment':a['assignment_id'],'receipt_tool':'collaboration.list_agents','native_id':a['native_id'],'status':'completed','meaning':'Exact original canonical completed observation, not an omission-based stop inference.'},'continuation':'Same original native via followup_task without model or effort override; verify actual post-followup metadata before substantive release.'})
+ 
+ work=str((TASKDIR/'artifacts/orchestration/work/G5-FOUNDATIONS-RB').relative_to(ROOT))
+ assert a['fit']['writes']==[work]
+@@ -88,11 +92,12 @@
+        result_ref,registration['owned_result'],registration['inspection'],registration_ref,terminal_ref,inspection['terminal'],
+        result['contract'],result['release'],result['declaration_mapping'],result['logic_typed'],result['logic_separate_review_context'],result['decomposition_typed_refusal'],
+        *result['sources'],result['delivery']['manifest'],result['delivery']['accepted_draft'],result['delivery']['layout_review'],
+-       inspection['all_page_review'],inspection['producer_task_history']['immutable_identical_snapshot'],
++       inspection['all_page_review'],
+        ref(BASE/'foundations-target-r1-manager-adoption.json'),ref(BASE/'foundations-target-r1-mixed-statement-disposition.json'),
+        conditional_ref,instructions_ref]
+ extra=unique(extra)
+-for rr in [*st['baseline']['inputs'],*extra]:assert ref(rr['path'])==rr
++for rr in [*st['baseline']['inputs'],*extra]:
++    assert ref(rr['path'])==rr and (ROOT/rr['path']).stat().st_size<=250000
+ contract=copy.deepcopy(old_contract)
+ contract.update(role=role,baseline=baseline_ref('FOUNDATIONS'),inputs=st['baseline']['inputs'],additional_context=extra,
+     round=3,objective='Genuine distinct current integrated first-stage Foundations review with eligible Logic leaves and explicit Decomposition typed gap.',

@@ -1,0 +1,26 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_consumer_four_module_r6.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_consumer_four_module_r6_resumed.py
+@@ -13,8 +13,13 @@
+ s=state();o=s['orchestration'];assert s['revision']==args.task_revision and o['writer']=='/root/migration_manager_g5' and o['generation']==5 and o['stage']=='active'
+ aid='G5-DELIVERY-CHECK';sid='DELIVERY-CHECK';a=o['assignments'][aid];st=o['subtasks'][sid]
+ assert a['state']=='completed' and a['native_id']=='/root/migration_manager_g5/delivery_consumer' and st['round']==5
+-plan=json.loads((ROOT/'Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json').read_bytes());assert plan['revision']==423 and next(x for x in plan['tasks'] if x['task_id']=='TASK-011')['status']=='in_progress'
++plan=json.loads((ROOT/'Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json').read_bytes());assert plan['revision']==427 and next(x for x in plan['tasks'] if x['task_id']=='TASK-011')['status']=='in_progress'
+ assert len(plan['requirements'])==33 and len(plan['tasks'])==34
++preserved_plan=json.loads((BASE/'paused-plan-r425.json').read_bytes());assert plan['requirements']==preserved_plan['requirements']
++for old,new in zip(preserved_plan['tasks'],plan['tasks']):
++ for k in ['task_id','title','description','requirements','depends_on','acceptance_criteria','verification_steps','target_artifacts']:assert old.get(k)==new.get(k),(old['task_id'],k)
++terminal=json.loads((BASE/'delivery-four-module-r9-integration-terminal.json').read_bytes());assert terminal['actual_terminal']['exit_code']==0 and terminal['task_revision']==1264
++
+ upstream=[];verified={}
+ for dep in [*st['baseline']['dependencies'],'NATIVE-DELIVERY']:
+  v=owner.verified_current(o,dep,s,ROOT,TASKDIR);verified[dep]=v;upstream.extend(artifact_ref(x) for x in v['artifacts']);upstream.extend(v['inspection'])
+@@ -37,7 +42,7 @@
+ for rr in sources:assert ref(rr['path'])==rr and (ROOT/rr['path']).stat().st_size<=250000
+ conditional=(BASE/'consumer-four-module-r6-conditional-instructions.md').read_text();parts=conditional.split('\n\n');assert parts[1].startswith('This is preparation only')
+ parts[0]='# Current same independent engineering consumer, round 6'
+-parts[1]='This is the actual same-owner independent consumer R6 handoff at Task'+str(s['revision'])+' / Plan423, after actual current NATIVE R12, PUBLICATION R7 and stopped/verified NATIVE-DELIVERY R9. The SAME G5-DELIVERY-CHECK / delivery_consumer retains its original role/native identity/inherited settings, all three criteria and sole original own evidence root. Original011 remains active until this distinct consumer is genuinely verified. First followup is required-reading only; exact acknowledgement, committed reads, genuine current admission/checkpoints and NEW release precede native work. All33 requirements/34 units/nine papers/six Foundations functions and sealed partials remain.'
++parts[1]='This is the actual same-owner independent consumer R6 handoff at Task'+str(s['revision'])+' / Plan427, after actual current NATIVE R12, PUBLICATION R7 and stopped/verified NATIVE-DELIVERY R9. The SAME G5-DELIVERY-CHECK / delivery_consumer retains its original role/native identity/inherited settings, all three criteria and sole original own evidence root. Original011 remains active until this distinct consumer is genuinely verified. First followup is required-reading only; exact acknowledgement, committed reads, genuine current admission/checkpoints and NEW release precede native work. All33 requirements/34 units/nine papers/six Foundations functions and sealed partials remain.'
+ instructions='\n\n'.join(parts)
+ ip=BASE/'consumer-four-module-r6-instructions.md'
+ with ip.open('x') as stream:stream.write(instructions)

@@ -1,0 +1,26 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_common_reader_round5.pre-bounded-reference-inventory.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_corpus_common_reader_round5.py
+@@ -26,6 +26,10 @@
+ assert o['assignments']['G5-PILOT-DELIVERY']['state']=='completed'
+ pilot=exact(b['pilot_inspection'])
+ assert pilot['status']=='six_criterion_pilot_inspection_passed_pending_canonical_verification'
++pilot_inventory_ref=pilot['reference_check']['inventory']
++pilot_inventory=exact(pilot_inventory_ref)
++assert pilot_inventory['count']==pilot['reference_check']['unique_refs']==len(pilot_inventory['references'])
++assert pilot_inventory['bytes']==pilot['reference_check']['bytes']
+ projector=exact(b['projector_core_inspection'])
+ assert projector['current_pure_acceptance_observed'] and projector['resource_limits_preserved']
+ projector_inventory=exact(projector['reference_inventory'])
+@@ -96,10 +100,10 @@
+ 
+ # Preserve complete already-inspected reference identities, including their
+ # exact historical leaves. These are integrity inputs, not fresh proof credit.
+-rows = pilot['reference_check']['refs'] + projector_inventory['references']
++rows = pilot_inventory['references'] + projector_inventory['references']
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics').glob('*.py'))]
+ rows += [ref(p) for p in sorted((ROOT / 'tools/physics/schema').glob('*.json'))]
+-rows += [b['pilot_inspection'],b['projector_core_inspection'],b['projector_inventory'],b['research_root']] + b['completion_evidence']
++rows += [b['pilot_inspection'],pilot_inventory_ref,b['projector_core_inspection'],b['projector_inventory'],b['research_root']] + b['completion_evidence']
+ unique = {}
+ for row in rows:
+     assert set(row) == {'path', 'sha256'}

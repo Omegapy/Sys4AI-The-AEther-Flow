@@ -1,0 +1,35 @@
+--- prepare_foundations_round3-before-predecessor-binding.py
++++ prepare_foundations_round3.py
+@@ -12,6 +12,10 @@
+ assert s['status'] == 'open' and o['stage'] == 'active'
+ assert o['writer'] == '/root/migration_manager_g5' and o['generation'] == 5
+ old_subtask = o['subtasks'][SID]
++prior_baseline = baseline_ref(SID)
++assert prior_baseline['sha256'] == old_subtask['digest']
++assert ref(prior_baseline['path']) == prior_baseline
++assert json.loads((ROOT / prior_baseline['path']).read_bytes()) == old_subtask['baseline']
+ assert old_subtask['round'] == 2 and old_subtask['baseline']['category'] == 'extra-complex'
+ assert len(old_subtask['baseline']['slots']) == 6
+ for aid in ('G5-FOUNDATIONS-A', 'G5-FOUNDATIONS-B'):
+@@ -70,7 +74,11 @@
+ 
+ instructions = ref(BASE / 'foundations-instructions-round3-preparation.md')
+ assert instructions['sha256'] == '6c6c514d29444603863875b1383a2813b76b5d4549b5ecb4c6edc15cac55f72d'
+-old_packet_ref = ref(BASE / 'inputs-G5-FOUNDATIONS-round2.json')
++old_packet_path = str((BASE / 'inputs-G5-FOUNDATIONS-round2.json').relative_to(ROOT))
++recorded_packets = [r for r in old_subtask['baseline']['inputs'] if r['path'] == old_packet_path]
++assert len(recorded_packets) == 1
++old_packet_ref = recorded_packets[0]
++assert ref(old_packet_path) == old_packet_ref
+ old_packet = json.loads((ROOT / old_packet_ref['path']).read_bytes())
+ corpus = json.loads((BASE / 'inputs-G5-CORPUS-round4.json').read_bytes())
+ nt = json.loads((ROOT / artifact_ref('G5-NATIVE-R12-RESULT')['path']).read_bytes())
+@@ -198,7 +206,7 @@
+     k: v for k, v in old_subtask['baseline'].items() if k != 'inputs'}
+ prepared = keep('foundations-definition-prepared-round3.json', {
+     'subtask_id': SID, 'baseline': baseline, 'packet': packet,
+-    'prior_baseline': baseline_ref(SID), 'map': map_ref, 'selected_inventory': index_ref,
++    'prior_baseline': prior_baseline, 'map': map_ref, 'selected_inventory': index_ref,
+     'scope': 'Current common materials only. No Task revision, native continuation, current role/settings/capacity claim or substantive release. Retained actual same-owner stops, fresh scoped awareness/catalog/read/input/checkpoint gates remain separate.'})
+ assert state()['revision'] == s['revision']
+ assert ref(plan_path) == plan_ref

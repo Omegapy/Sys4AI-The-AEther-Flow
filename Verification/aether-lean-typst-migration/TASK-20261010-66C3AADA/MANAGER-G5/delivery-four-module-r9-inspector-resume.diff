@@ -1,0 +1,57 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_delivery_four_module_r9_final.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_delivery_four_module_r9_final_resumed.py
+@@ -1,7 +1,12 @@
+ """Inspect actual immutable delivery return without producer or native replay."""
+ from team import *
+ import ast
+-s=state();assert s['revision']==1254
++s=state();assert s['revision']==1260
++sys.path.insert(0,str(ROOT/'tools/physics'));import source_records as source;import records_v2
++sys.path.insert(0,str(ROOT/'.agents/skills/collaborate/scripts'));from collaboration_task import Context
++ctx=Context(ROOT,str((TASKDIR/'task.json').relative_to(ROOT)),'MANAGER-G5','/root/migration_manager_g5','EXEC-LEAN-TYPST-20261010',5,artifact_ref('G5-POLICY-NATIVE-DELIVERY'));ctx.current()
++assert ctx.manager and ctx.task['revision']==1260
++current_task=ref(TASKDIR/'task.json')
+ w=BASE.parent/'work/G5-NATIVE-DELIVERY/round9'
+ def read(p):return json.loads(p.read_bytes())
+ r=read(w/'result.json');p=read(w/'preservation.json');leaf=read(w/'result-leaf.json');terminal=read(w/'final-outer-terminal.json')
+@@ -17,8 +22,14 @@
+ assert terminal['actual_result_writer']=={'chunk':'6ba827','exit_code':0,'pid':2485}
+ assert terminal['receipt_writer_pid']==2504 and terminal['known_live_exec_handles']==[] and terminal['remaining_native_processes']==[] and terminal['unknown_descendants'] is False
+ assert r['terminal']['known_exec_handles']==[] and r['terminal']['remaining_native_processes']==[] and r['terminal']['unknown_descendants'] is False
+-assert (TASKDIR/'task.json').read_bytes()==(ROOT/r['owner']['admission']['path']).read_bytes()
+-adm=read(w/'final-current-admission.json');assert adm['status']=='passed' and adm['current_revision']==1254 and adm['current_task']==ref(TASKDIR/'task.json')
++assert a['state']=='completed'
++retained=source.task_record(r['owner']['binding'],r['owner']['admission']);assert retained['revision']==1254
++assert source.retained_scope(r['owner']['binding'],r['owner']['admission'])==w.parent
++records_v2.owner(r['owner'],writer_paths=[r['profile']['path'],r['qualification']['path']])
++assert retained['orchestration']['assignments']['G5-NATIVE-DELIVERY']['baseline']==st['digest']
++adm=read(w/'final-current-admission.json');assert adm['status']=='passed' and adm['current_revision']==1254
++assert adm['snapshot']==r['owner']['admission'] and adm['current_task']=={'path':str((TASKDIR/'task.json').relative_to(ROOT)),'sha256':r['owner']['admission']['sha256']}
++assert ref(r['owner']['admission']['path'])==r['owner']['admission']
+ page=read(BASE/'delivery-four-module-r9-native-page-inspection.json')
+ assert page['status']=='passed' and page['pages']==r['pages'] and page['pdf']==r['pdf'] and page['inspection']==r['inspection']
+ assert page['source_delta']==r['source_delta']
+@@ -67,11 +78,20 @@
+ for pagevalue in pages:
+     for x in pagevalue['items']:
+         assert read(ROOT/x['source']['path'])['payload']==x['message'];collect(x['source'])
+-for rr in refs.values():assert ref(rr['path'])==rr,rr
+-native={'native_id':a['native_id'],'receipt':{'tool':'collaboration.list_agents','result':{'agents':[{'agent_name':a['native_id'],'agent_status':'completed'}]}},'observed_by':'/root/migration_manager_g5','observation':'Direct narrow collaboration.list_agents after actual addressed owner final reports same native completed. Initial earlier roster was running and is not used as completion. No private Foundations roster or body inspected.','actual_writer_return_attribution':{'pid':2485,'chunk_id':'6ba827','exit_code':0,'source':'Actual addressed owner message, exact later terminal record, and completed native final'},'actual_receipt_writer_return_attribution':{'pid':2504,'chunk_id':'96f32b','exit_code':0,'source':'Actual addressed owner message before completed native final'},'terminal_record':ref(w/'final-outer-terminal.json'),'result':ref(w/'result.json'),'known_handles':[]}
++historical_reference_dispositions=[]
++for key,rr in list(refs.items()):
++ if rr==adm['current_task']:
++  historical_reference_dispositions.append({'original':rr,'preserved':r['owner']['admission'],'meaning':'Exact producerTask1254 bytes already verified through the real retained owner APIs; not a current lease.'})
++  del refs[key];collect(r['owner']['admission'])
++ else:assert ref(rr['path'])==rr,rr
++stop=read(BASE/'pause-r1254-terminal-observation.json');stopowner=next(x for x in stop['owners'] if x['assignment']=='G5-NATIVE-DELIVERY')
++assert stopowner['receipt']==a['observations'][-1]['receipt']
++ctx.current();assert current_task==ref(TASKDIR/'task.json')
++native={'native_id':a['native_id'],'receipt':{'tool':'collaboration.list_agents','result':{'agents':[{'agent_name':a['native_id'],'agent_status':'completed'}]}},'observed_by':'/root/migration_manager_g5','observation':'Retained actual narrow collaboration.list_agents completion and addressed writer receipts were recorded in pause-r1254-terminal-observation and canonically reconciled1256; exact receipt equals current assignment history. No fresh roster/terminal or current worker lease is claimed.','actual_writer_return_attribution':{'pid':2485,'chunk_id':'6ba827','exit_code':0,'source':'Actual addressed owner message, exact later terminal record, and completed native final'},'actual_receipt_writer_return_attribution':{'pid':2504,'chunk_id':'96f32b','exit_code':0,'source':'Actual addressed owner message before completed native final'},'retained_stop':ref(BASE/'pause-r1254-terminal-observation.json'),'terminal_record':ref(w/'final-outer-terminal.json'),'result':ref(w/'result.json'),'known_handles':[]}
+ np=BASE/'delivery-four-module-r9-final-native-observation.json'
+ with np.open('x') as f:json.dump(native,f,indent=2);f.write('\n')
+-v={'status':'passed','task_revision':1254,'baseline':st['digest'],'round':9,'result':ref(w/'result.json'),'leaf':ref(w/'result-leaf.json'),'native_observation':ref(np),'criteria':r['four_criteria'],'source_delta':r['source_delta'],'old_profile_files_preserved':83,'new_profile_files':21,'reference_count':len(refs),'reference_bytes':sum((ROOT/x['path']).stat().st_size for x in refs.values()),'references':list(refs.values()),'mismatches':[],'page_native_inspection':ref(BASE/'delivery-four-module-r9-native-page-inspection.json'),'inspection':'Complete all non-inventory result fields, four criteria, guide, final terminal/12 helper records, actual native records/policies, current readers and exact source comparisons reviewed. Full result display bf981b was truncated; complete non-inventory fields recovered6fe41c. All reference inventories machine rehashed; no independent prose read of every transitive historical record claimed. Read-only probe e74963 assumed an absent file-inventory.json after reading the three actual final files; actual result.files is the authoritative89-reference inventory, no worker replay.','limits':r['limitations'],'remaining':r['remaining_owners'],'plan_gate':'Original011 remains active until the distinct current consumer exercises the new combined runtime.'}
++v={'status':'passed','task_revision':1260,'current_manager_task_observation':{'task_path':current_task['path'],'observed_sha256':current_task['sha256'],'revision':1260,'basis':'Actual current collaboration Context/current checks; this observation is not a future worker input or lease.'},'producer_admission_revision':1254,'historical_reference_dispositions':historical_reference_dispositions,'baseline':st['digest'],'round':9,'result':ref(w/'result.json'),'leaf':ref(w/'result-leaf.json'),'native_observation':ref(np),'criteria':r['four_criteria'],'source_delta':r['source_delta'],'old_profile_files_preserved':83,'new_profile_files':21,'reference_count':len(refs),'reference_bytes':sum((ROOT/x['path']).stat().st_size for x in refs.values()),'references':list(refs.values()),'mismatches':[],'page_native_inspection':ref(BASE/'delivery-four-module-r9-native-page-inspection.json'),'inspection':'Complete all non-inventory result fields, four criteria, guide, final terminal/12 helper records, actual native records/policies, current readers and exact source comparisons reviewed. Full result display bf981b was truncated; complete non-inventory fields recovered6fe41c. All reference inventories machine rehashed; no independent prose read of every transitive historical record claimed. Read-only probe e74963 assumed an absent file-inventory.json after reading the three actual final files; actual result.files is the authoritative89-reference inventory, no worker replay.','limits':r['limitations'],'remaining':r['remaining_owners'],'plan_gate':'Original011 remains active until the distinct current consumer exercises the new combined runtime.'}
++assert len(r['files'])==89
+ out=BASE/'delivery-four-module-r9-final-manager-inspection.json'
+ with out.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+ print(json.dumps({'inspection':ref(out),'native_observation':ref(np),'references':len(refs),'bytes':v['reference_bytes']}),flush=True)

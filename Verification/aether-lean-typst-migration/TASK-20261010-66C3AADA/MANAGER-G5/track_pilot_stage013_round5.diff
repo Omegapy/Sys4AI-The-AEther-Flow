@@ -1,0 +1,67 @@
+--- track_pilot_stage013_round4.py
++++ track_pilot_stage013_round5.py
+@@ -6,33 +6,36 @@
+ 
+ parser = argparse.ArgumentParser()
+ parser.add_argument('--inspection-sha256', required=True)
++parser.add_argument('--task-revision', required=True, type=int)
++parser.add_argument('--plan-revision', required=True, type=int)
++parser.add_argument('--plan-sha256', required=True)
+ args = parser.parse_args()
+ s = state()
+-assert s['revision'] == 1167 and s['status'] == 'open'
+-integration_terminal = json.loads((BASE / 'pilot-stage013-integration-terminal-round4.json').read_bytes())
++assert s['revision'] == args.task_revision and s['status'] == 'open'
++integration_terminal = json.loads((BASE / 'pilot-stage013-integration-terminal-round5.json').read_bytes())
+ assert integration_terminal['actual_terminal']['exit_code'] == 0 and 'session_id' not in integration_terminal['actual_terminal']
+ assert integration_terminal['revision_after'] == s['revision']
+ assert s['orchestration']['assignments']['G5-PILOT-DELIVERY']['state'] == 'completed'
+ subtask = s['orchestration']['subtasks']['PILOT-DELIVERY']
+-assert subtask['round'] == 4
++assert subtask['round'] == 5
+ sys.path.insert(0, str(ROOT / '.agents/skills/agent-task/scripts'))
+ import orchestration_state as owner
+ verified = owner.verified_current(s['orchestration'], 'PILOT-DELIVERY', s, ROOT, TASKDIR)
+-assert verified['result_id'] == 'G5-RESULT-PILOT-DELIVERY-R4'
++assert verified['result_id'] == 'G5-RESULT-PILOT-DELIVERY-R5'
+ assert verified['round'] == subtask['round'] and verified['baseline'] == subtask['digest']
+-assert set(verified['artifacts']) == {'G5-PILOT-DELIVERY-R4-RESULT',
+-                                    'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R4'}
+-inspection = ref(BASE / 'pilot-stage013-manager-inspection-round4.json')
++assert set(verified['artifacts']) == {'G5-PILOT-DELIVERY-R5-RESULT',
++                                    'G5-PILOT-DELIVERY-FINAL-SNAPSHOT-R5'}
++inspection = ref(BASE / 'pilot-stage013-manager-inspection-round5.json')
+ assert inspection['sha256'] == args.inspection_sha256
+ observed = json.loads((ROOT / inspection['path']).read_bytes())
+-artifact = artifact_ref('G5-PILOT-DELIVERY-R4-RESULT')
++artifact = artifact_ref('G5-PILOT-DELIVERY-R5-RESULT')
+ assert observed['handoff']['sha256'] == artifact['sha256']
+ assert (ROOT / observed['handoff']['path']).read_bytes() == (ROOT / artifact['path']).read_bytes()
+ assert inspection in verified['inspection']
+ h = json.loads((ROOT / artifact['path']).read_bytes())
+ assert h['all_six_criteria_supported'] is True
+ assert [c['criterion'] for c in h['criteria']] == subtask['baseline']['criteria']
+-assessment = json.loads((BASE / 'pilot-r4-final-manager-assessment.json').read_bytes())
++assessment = json.loads((BASE / 'pilot-r5-final-manager-assessment.json').read_bytes())
+ assert assessment['eligible'] and not assessment['pending']
+ sequence = 0
+ 
+@@ -44,7 +47,7 @@
+     start = time.monotonic()
+     result = subprocess.run(argv, input=json.dumps(payload) if payload is not None else None,
+                             capture_output=True, text=True)
+-    path = BASE / ('pilot-r4-013-plan-' + str(sequence).zfill(2) + '-' + label + '.json')
++    path = BASE / ('pilot-r5-013-plan-' + str(sequence).zfill(2) + '-' + label + '.json')
+     with path.open('x') as stream:
+         json.dump({'argv': argv, 'payload': payload, 'returncode': result.returncode,
+                    'seconds': time.monotonic() - start, 'stdout': result.stdout,
+@@ -73,7 +76,8 @@
+ 
+ initial = call_exact('initial', ['show', PLAN])
+ plan = initial['data']['canonical']
+-assert plan['revision'] == 371 and plan['status'] == 'in_progress'
++assert plan['revision'] == args.plan_revision and plan['status'] == 'in_progress'
++assert initial['plan']['sha256'] == args.plan_sha256
+ units = {row['task_id']: row for row in plan['tasks']}
+ unit = units['TASK-013']
+ assert unit['status'] == 'in_progress'

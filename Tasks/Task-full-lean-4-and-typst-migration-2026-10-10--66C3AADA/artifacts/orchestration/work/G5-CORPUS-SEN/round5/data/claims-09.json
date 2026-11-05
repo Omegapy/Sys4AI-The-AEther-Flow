@@ -1,0 +1,2965 @@
+{
+  "claims": [
+    {
+      "claim_id": "G32",
+      "kind": "definition",
+      "statement": "Locally measured static acceleration magnitude is sqrt(gamma^ij a_i a_j).",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static observer spatial positive metric and physical acceleration covector.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G32",
+        "missing": "Define positive spatial norm and prove index-raising/magnitude correspondence; preserve proper versus coordinate acceleration.",
+        "status": "open",
+        "target": "Locally measured static acceleration magnitude is sqrt(gamma^ij a_i a_j)."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticObservers.lean",
+      "dependencies": [
+        "G10",
+        "G30"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 243,
+          "end_line": 248,
+          "span_sha256": "f5527dcda88fe3e9596485b9e71870b7959b0c0dc271daf134529e2e0cc56a67",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1223,
+          "end_line": 1228,
+          "span_sha256": "41aa2ebadadbb6a34b1510303c2e756555163398318049399aff98f9b14f2341",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G32",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static observer spatial positive metric and physical acceleration covector.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static observer spatial positive metric and physical acceleration covector.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G10",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G30",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/1"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/3"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-static-weak",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/4"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G33",
+      "kind": "derivation",
+      "statement": "For diagnostic lapse N(x)>0 with flat spatial metric, a^x=c^2 Nprime/N and div a=Ricci(u,u)=c^2 Ndoubleprime/N; the Raychaudhuri terms cancel.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. N twice differentiable on an open positive-lapse region; no field-equation/matter solution claim.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G33",
+        "missing": "Calculate Christoffel/curvature/divergence components and show equality/cancellation; separately prove linear lapse flatness despite possible acceleration.",
+        "status": "open",
+        "target": "For diagnostic lapse N(x)>0 with flat spatial metric, a^x=c^2 Nprime/N and div a=Ricci(u,u)=c^2 Ndoubleprime/N; the Raychaudhuri terms cancel."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticDiagnostic.lean",
+      "dependencies": [
+        "G02",
+        "G21",
+        "G30"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 250,
+          "end_line": 261,
+          "span_sha256": "a06c36054fc5f205d16da7838d9e1ac211be1465209e165ff0a4def509ae522c",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 248,
+          "end_line": 248,
+          "span_sha256": "e4a4d29ed8e6a0142977f26b53176a7f1eb92d84dc97b4debf687f4f87dd6d59",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 374,
+          "end_line": 381,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1230,
+          "end_line": 1241,
+          "span_sha256": "d87829c401ec108078ac68e03e68a742160cb2c3dc26f030dad305fe3570d71b",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1228,
+          "end_line": 1228,
+          "span_sha256": "e4a4d29ed8e6a0142977f26b53176a7f1eb92d84dc97b4debf687f4f87dd6d59",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1354,
+          "end_line": 1361,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G33",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. N twice differentiable on an open positive-lapse region; no field-equation/matter solution claim.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. N twice differentiable on an open positive-lapse region; no field-equation/matter solution claim.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G02",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G21",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G30",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/2"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/4"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-static-diagnostic.acceleration",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/5"
+        },
+        {
+          "id": "B:G-static-diagnostic.divergence",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/6"
+        },
+        {
+          "id": "B:G-static-diagnostic.ricci",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/7"
+        },
+        {
+          "id": "B:S-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G34",
+      "kind": "mathematical_consequence",
+      "statement": "For static fixed-position clocks, d tau=N dt and u=N^-1 partial_t.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Positive lapse, future time orientation, ideal clocks.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G34",
+        "missing": "Evaluate the proper-time metric expression on fixed-position worldlines and choose positive square root.",
+        "status": "open",
+        "target": "For static fixed-position clocks, d tau=N dt and u=N^-1 partial_t."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+      "dependencies": [
+        "D17",
+        "G29"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 263,
+          "end_line": 268,
+          "span_sha256": "922e2cbde8b13cdf69ccdbec9dd1ba8e6e3adf211a5b25218d7f9941b2523b40",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-relativistic-recovery",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 115,
+          "end_line": 131,
+          "span_sha256": "5f0a28d8eefd9611d511f5c67cfc84bc4761ed07c329c8127842e27e5c26d5fa",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 869,
+          "end_line": 885,
+          "span_sha256": "fa61dcfc6a06d56ea51dea4f60502f19eeff5c41ea2ac2f878a0df97761c139a",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1243,
+          "end_line": 1248,
+          "span_sha256": "0c0da4b18ff399083b37bbc479b005c062c6bca293e7434778bc6f16dcb040ab",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G34",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Positive lapse, future time orientation, ideal clocks.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Positive lapse, future time orientation, ideal clocks.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "D17",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G29",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/3"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/5"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-static-clock",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:R-static-clock",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/33"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G35",
+      "kind": "derivation",
+      "statement": "Killing energy is constant along the same freely propagating null ray; static frequency is proportional to 1/N and nu_R/nu_E=N_E/N_R.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static emitter/receiver, affine null geodesic, Killing K=partial_t, nonzero positive signal frequency.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G35",
+        "missing": "Prove Killing contraction conservation along a geodesic, observer frequency relation and ratio cancellation; moving endpoints require Doppler factors.",
+        "status": "open",
+        "target": "Killing energy is constant along the same freely propagating null ray; static frequency is proportional to 1/N and nu_R/nu_E=N_E/N_R."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+      "dependencies": [
+        "D19",
+        "G34"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 269,
+          "end_line": 273,
+          "span_sha256": "a1a1f14b95f658bd7e59111c8fbbee4b8d4de34cd9edbb223026b10d223e24b0",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-foundations",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+            "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+          },
+          "start_line": 124,
+          "end_line": 129,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-relativistic-recovery",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 16,
+          "end_line": 16,
+          "span_sha256": "ab53e912e34a743aaec3bff674764d97ae271bb9e1583e30cc829405f6f902f8",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-relativistic-recovery",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 115,
+          "end_line": 131,
+          "span_sha256": "5f0a28d8eefd9611d511f5c67cfc84bc4761ed07c329c8127842e27e5c26d5fa",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-relativistic-recovery",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 231,
+          "end_line": 235,
+          "span_sha256": "72b7a8c2a79bd8031eb7778f5d772c778ea4020efc9747d44bf5338f35df0d26",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 67,
+          "end_line": 67,
+          "span_sha256": "3b678272fe029976361549d442ea385bbb97131621efba0674008a328ccd7728",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 303,
+          "end_line": 308,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 770,
+          "end_line": 770,
+          "span_sha256": "758e8c8270385bbf71c92ea749992b9f94dce59011f60c383b31ec3d2eb0e45c",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 869,
+          "end_line": 885,
+          "span_sha256": "fa61dcfc6a06d56ea51dea4f60502f19eeff5c41ea2ac2f878a0df97761c139a",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 985,
+          "end_line": 989,
+          "span_sha256": "72b7a8c2a79bd8031eb7778f5d772c778ea4020efc9747d44bf5338f35df0d26",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1249,
+          "end_line": 1253,
+          "span_sha256": "1de0f580f8ba7909b933277c26440fb4a4bee052faef6b946e8bb7ed534b8d37",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1569,
+          "end_line": 1569,
+          "span_sha256": "3b678272fe029976361549d442ea385bbb97131621efba0674008a328ccd7728",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G35",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static emitter/receiver, affine null geodesic, Killing K=partial_t, nonzero positive signal frequency.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static emitter/receiver, affine null geodesic, Killing K=partial_t, nonzero positive signal frequency.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "D19",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G34",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/4"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/6"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-static-clock",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:R-aim",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/24"
+        },
+        {
+          "id": "B:R-redshift",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/34"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G36",
+      "kind": "approximation",
+      "statement": "Static weak redshift is (nu_R-nu_E)/nu_E=(Phi_E-Phi_R)/c^2+O(epsilon^2).",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Both endpoint lapses positive and weak, same static signal, uniform epsilon bound.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G36",
+        "missing": "Expand the lapse ratio with a denominator bounded away from zero and explicit remainder; retain sign and endpoint ordering.",
+        "status": "open",
+        "target": "Static weak redshift is (nu_R-nu_E)/nu_E=(Phi_E-Phi_R)/c^2+O(epsilon^2)."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/StaticRedshift.lean",
+      "dependencies": [
+        "G35",
+        "G31"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 274,
+          "end_line": 279,
+          "span_sha256": "086d2ce2bfdb208b16825563071e9280ad7182c9ca0c461bae42f76d1a609b13",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-foundations",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+            "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+          },
+          "start_line": 124,
+          "end_line": 129,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-relativistic-recovery",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 133,
+          "end_line": 143,
+          "span_sha256": "35b3e144c1b094c8d21a20291d63f6824154d481225f5164c4272f93776035c6",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 303,
+          "end_line": 308,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 887,
+          "end_line": 897,
+          "span_sha256": "5e702b4239ac6a744309a93ed299013cfa3e830ee5c6f30892a45e00f7fb5e9c",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1254,
+          "end_line": 1259,
+          "span_sha256": "4ddf7e8ad58fbbd9ea3481e861009e6dc00f9fb5a247d595fce286dcab6a06ee",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G36",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Both endpoint lapses positive and weak, same static signal, uniform epsilon bound.",
+        "equality_or_approximation": "approximate/asymptotic",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Both endpoint lapses positive and weak, same static signal, uniform epsilon bound.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G35",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G31",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/5"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/7"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-static-clock",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:R-redshift-weak",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G37",
+      "kind": "derivation",
+      "statement": "In the stated stationary axisymmetric slicing, ZAMO u=N^-1(partial_t+Omega_Z partial_phi) has u_flat=-N c^2 dt, u_phi=0 and Omega_Z=-g_tphi/g_phiphi; vorticity vanishes.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Circular stationary-axisymmetric metric, N>0, g_phiphi nonzero on valid meridional coordinate region; reference/asymptotic conditions explicit.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G37",
+        "missing": "Compute metric dual and normalization, wedge u_flat with d u_flat, then G24. Distinguish nonzero coordinate rotation from a measured frame-dragging effect.",
+        "status": "open",
+        "target": "In the stated stationary axisymmetric slicing, ZAMO u=N^-1(partial_t+Omega_Z partial_phi) has u_flat=-N c^2 dt, u_phi=0 and Omega_Z=-g_tphi/g_phiphi; vorticity vanishes."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ZAMO.lean",
+      "dependencies": [
+        "G24",
+        "G03"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 281,
+          "end_line": 303,
+          "span_sha256": "f26954de2126c2f30d190a8a605d60f4e64be2ad26f4aab713fbeb0d7c7c4d74",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 16,
+          "end_line": 16,
+          "span_sha256": "eaf9160a28292d19bb48b70b4f7e5596b4db7cae6edc4157742dfa282a095879",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 303,
+          "end_line": 303,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 374,
+          "end_line": 381,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-note",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 123,
+          "end_line": 123,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 69,
+          "end_line": 69,
+          "span_sha256": "a5aa18863d8348aeb6c1ff3848d28f0acbdb2a61908a2de3d756cf6dceecdee2",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 78,
+          "end_line": 78,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 109,
+          "end_line": 109,
+          "span_sha256": "8ca3eeb6d9190191a8cb3744b194e60931c59b29456357a3936731bc6e658208",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1261,
+          "end_line": 1283,
+          "span_sha256": "f26954de2126c2f30d190a8a605d60f4e64be2ad26f4aab713fbeb0d7c7c4d74",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 996,
+          "end_line": 996,
+          "span_sha256": "9a374bbdeff56d65c58ab89275a19b6117f647d8fbd4ef4d43bf39e90604ea95",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1283,
+          "end_line": 1283,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1354,
+          "end_line": 1361,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1482,
+          "end_line": 1482,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1571,
+          "end_line": 1571,
+          "span_sha256": "a5aa18863d8348aeb6c1ff3848d28f0acbdb2a61908a2de3d756cf6dceecdee2",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1580,
+          "end_line": 1580,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1706,
+          "end_line": 1706,
+          "span_sha256": "8ca3eeb6d9190191a8cb3744b194e60931c59b29456357a3936731bc6e658208",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G37",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Circular stationary-axisymmetric metric, N>0, g_phiphi nonzero on valid meridional coordinate region; reference/asymptotic conditions explicit.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Circular stationary-axisymmetric metric, N>0, g_phiphi nonzero on valid meridional coordinate region; reference/asymptotic conditions explicit.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G24",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G03",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/6"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/8"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-aim",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+            "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+          },
+          "json_pointer": "/source_requirements/26"
+        },
+        {
+          "id": "B:G-zamo.algebra",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/9"
+        },
+        {
+          "id": "B:G-zamo.integrability",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/10"
+        },
+        {
+          "id": "B:N-diagnostics",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:O-geometry",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/19"
+        },
+        {
+          "id": "B:S-rotation",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/34"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G38",
+      "kind": "mathematical_consequence",
+      "statement": "Off-diagonal metric components can occur in flat rotating coordinates, and rotating Minkowski observers can have nonzero vorticity with zero curvature.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Explicit local rotating chart/congruence inside its timelike domain; not all coordinate angular velocities are physical frame dragging.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G38",
+        "missing": "Provide the actual flat-coordinate transformation and normalized rotating observer example, compute curvature/vorticity and identify the valid radius/domain.",
+        "status": "open",
+        "target": "Off-diagonal metric components can occur in flat rotating coordinates, and rotating Minkowski observers can have nonzero vorticity with zero curvature."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RotatingMinkowski.lean",
+      "dependencies": [
+        "G15",
+        "G02"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 303,
+          "end_line": 303,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-foundations",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+            "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+          },
+          "start_line": 124,
+          "end_line": 129,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 374,
+          "end_line": 381,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-note",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 123,
+          "end_line": 123,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 78,
+          "end_line": 78,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 109,
+          "end_line": 109,
+          "span_sha256": "8ca3eeb6d9190191a8cb3744b194e60931c59b29456357a3936731bc6e658208",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 303,
+          "end_line": 308,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1283,
+          "end_line": 1283,
+          "span_sha256": "09ec7af8b11d1d11a6bd4065c1f0710bf6d24b3db5c03324643badb3903136fb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1354,
+          "end_line": 1361,
+          "span_sha256": "b60d2596213f4ea0adef924758c64cbac939d38ee8382199552994152fcc1b66",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1482,
+          "end_line": 1482,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1580,
+          "end_line": 1580,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1706,
+          "end_line": 1706,
+          "span_sha256": "8ca3eeb6d9190191a8cb3744b194e60931c59b29456357a3936731bc6e658208",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G38",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Explicit local rotating chart/congruence inside its timelike domain; not all coordinate angular velocities are physical frame dragging.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Explicit local rotating chart/congruence inside its timelike domain; not all coordinate angular velocities are physical frame dragging.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G15",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G02",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/7"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-4.json",
+          "sha256": "53ce85d3a21cb3a390f8090f8d2633912f6a4f5c5ed2e650bf9257b8f28d7652"
+        },
+        "json_pointer": "/claims/9"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-rotation-counterexamples",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/11"
+        },
+        {
+          "id": "B:N-diagnostics",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:O-geometry",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/19"
+        },
+        {
+          "id": "B:S-rotation",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/34"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G39",
+      "kind": "definition",
+      "statement": "E_mn=C_m a n b u^a u^b/c^2 is the electric Weyl tensor; algebraic Weyl symmetries make it spatial, symmetric and trace-free.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four-dimensional Weyl tensor and normalized observer; no Ricci-flat premise for the algebraic properties.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G39",
+        "missing": "Encode Weyl identities and prove the three contractions/symmetry; verify orthonormal dimension L^-2.",
+        "status": "open",
+        "target": "E_mn=C_m a n b u^a u^b/c^2 is the electric Weyl tensor; algebraic Weyl symmetries make it spatial, symmetric and trace-free."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+      "dependencies": [
+        "G02",
+        "G03"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 305,
+          "end_line": 312,
+          "span_sha256": "227caff0836574598399d6a6181a7f8955707499fb792d853cf28eb77b26dadb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 16,
+          "end_line": 16,
+          "span_sha256": "eaf9160a28292d19bb48b70b4f7e5596b4db7cae6edc4157742dfa282a095879",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 331,
+          "end_line": 331,
+          "span_sha256": "7d4fa8f6127fa348f956268f0c6961a80b228bfa67570cf8c40a8917792440c9",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 356,
+          "end_line": 358,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 383,
+          "end_line": 387,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-note",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 123,
+          "end_line": 123,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 78,
+          "end_line": 78,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 111,
+          "end_line": 111,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1285,
+          "end_line": 1292,
+          "span_sha256": "6fb4e94f7dabf6a725928611021819120f0bbcc962d494c1616c5d88eefd7cdb",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 996,
+          "end_line": 996,
+          "span_sha256": "9a374bbdeff56d65c58ab89275a19b6117f647d8fbd4ef4d43bf39e90604ea95",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1311,
+          "end_line": 1311,
+          "span_sha256": "7d4fa8f6127fa348f956268f0c6961a80b228bfa67570cf8c40a8917792440c9",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1336,
+          "end_line": 1338,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1363,
+          "end_line": 1367,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1482,
+          "end_line": 1482,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1580,
+          "end_line": 1580,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1708,
+          "end_line": 1708,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G39",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four-dimensional Weyl tensor and normalized observer; no Ricci-flat premise for the algebraic properties.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four-dimensional Weyl tensor and normalized observer; no Ricci-flat premise for the algebraic properties.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G02",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G03",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/8"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/0"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-aim",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+            "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+          },
+          "json_pointer": "/source_requirements/26"
+        },
+        {
+          "id": "B:G-weyl.definition",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/12"
+        },
+        {
+          "id": "B:G-weyl.spatial",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/13"
+        },
+        {
+          "id": "B:G-weyl.symmetric-tracefree",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/14"
+        },
+        {
+          "id": "B:N-diagnostics",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:O-geometry",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/19"
+        },
+        {
+          "id": "B:S-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G40",
+      "kind": "derivation",
+      "statement": "Geodesic deviation is D^2 xi^mu/Dtau^2=-R^mu_(alpha nu beta)u^alpha xi^nu u^beta.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Geodesic congruence, infinitesimal connecting xi with [u,xi]=0; stated curvature convention.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G40",
+        "missing": "Prove deviation from commuting vector fields and curvature identity, with correct index/sign ordering; finite separation requires approximation.",
+        "status": "open",
+        "target": "Geodesic deviation is D^2 xi^mu/Dtau^2=-R^mu_(alpha nu beta)u^alpha xi^nu u^beta."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeodesicDeviation.lean",
+      "dependencies": [
+        "G02",
+        "D18"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 314,
+          "end_line": 319,
+          "span_sha256": "4480e3f4488815cdd46d0dfb5b7c9dc9098f6df4ca3e609821f0b70bd76f6c77",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1294,
+          "end_line": 1299,
+          "span_sha256": "002a5a8a344f2745e43062f3995fdd2683a3c59c9227f3e1498e96e98015d947",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G40",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Geodesic congruence, infinitesimal connecting xi with [u,xi]=0; stated curvature convention.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Geodesic congruence, infinitesimal connecting xi with [u,xi]=0; stated curvature convention.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G02",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "D18",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-4.json",
+          "sha256": "5770ee9b8a44cbbb91d2bf920780ae60e4bb6dd8f62de613c09211247e23b65d"
+        },
+        "json_pointer": "/claims/9"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/1"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-deviation.general",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/15"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G41",
+      "kind": "mathematical_consequence",
+      "statement": "In a Ricci-flat region and for spatial xi, geodesic deviation is -c^2 E^mu_nu xi^nu.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Ricci=0, not merely vacuum with nonzero Lambda.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G41",
+        "missing": "Prove Riemann equals Weyl under Ricci-flatness and contract G40; retain the c^2 conversion.",
+        "status": "open",
+        "target": "In a Ricci-flat region and for spatial xi, geodesic deviation is -c^2 E^mu_nu xi^nu."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+      "dependencies": [
+        "G39",
+        "G40"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 320,
+          "end_line": 324,
+          "span_sha256": "9dd39cdec13673f4000e21be2d8531d466dd4af5290fc084ab333579445a6f59",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 324,
+          "end_line": 324,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1300,
+          "end_line": 1304,
+          "span_sha256": "9dd39cdec13673f4000e21be2d8531d466dd4af5290fc084ab333579445a6f59",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1304,
+          "end_line": 1304,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G41",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Ricci=0, not merely vacuum with nonzero Lambda.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Ricci=0, not merely vacuum with nonzero Lambda.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G39",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G40",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/0"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/2"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-deviation.vacuum",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/16"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G42",
+      "kind": "approximation",
+      "statement": "Weak static vacuum E_ij is approximately partial_i partial_j Phi/c^2 and relative acceleration is minus the Hessian of Phi times separation.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. D22 weak static vacuum and local infinitesimal separation with controlled derivatives.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G42",
+        "missing": "Compute leading curvature/Hessian from the weak metric and bound the differentiated remainder; no exact equality beyond the selected order.",
+        "status": "open",
+        "target": "Weak static vacuum E_ij is approximately partial_i partial_j Phi/c^2 and relative acceleration is minus the Hessian of Phi times separation."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+      "dependencies": [
+        "G41",
+        "D24"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 324,
+          "end_line": 324,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1304,
+          "end_line": 1304,
+          "span_sha256": "4b3b38408589d09a9c18aa32440ee2af027c026e9c7d274e3dd4411b29713c98",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G42",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. D22 weak static vacuum and local infinitesimal separation with controlled derivatives.",
+        "equality_or_approximation": "approximate/asymptotic",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. D22 weak static vacuum and local infinitesimal separation with controlled derivatives.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G41",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "D24",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/1"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/3"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-deviation.newtonian",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/17"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G43",
+      "kind": "mathematical_consequence",
+      "statement": "For Einstein space Ricci=Lambda g, tidal acceleration is -c^2 E xi+Lambda c^2 xi/3; de Sitter has E=0 with nonzero isotropic tides.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four dimensions, Einstein-space curvature decomposition, spatial infinitesimal xi.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G43",
+        "missing": "Prove the Ricci/Weyl decomposition coefficient and give a defined de Sitter constant-curvature example; matter Ricci terms remain separate.",
+        "status": "open",
+        "target": "For Einstein space Ricci=Lambda g, tidal acceleration is -c^2 E xi+Lambda c^2 xi/3; de Sitter has E=0 with nonzero isotropic tides."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeylTides.lean",
+      "dependencies": [
+        "G39",
+        "G40"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 326,
+          "end_line": 331,
+          "span_sha256": "8fb44a3c11b91b52885546bd930338b51c6059489d72a5da1b8a8141c8781aa0",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 331,
+          "end_line": 331,
+          "span_sha256": "7d4fa8f6127fa348f956268f0c6961a80b228bfa67570cf8c40a8917792440c9",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1306,
+          "end_line": 1311,
+          "span_sha256": "8fb44a3c11b91b52885546bd930338b51c6059489d72a5da1b8a8141c8781aa0",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1311,
+          "end_line": 1311,
+          "span_sha256": "7d4fa8f6127fa348f956268f0c6961a80b228bfa67570cf8c40a8917792440c9",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G43",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four dimensions, Einstein-space curvature decomposition, spatial infinitesimal xi.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Four dimensions, Einstein-space curvature decomposition, spatial infinitesimal xi.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G39",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G40",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/2"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/4"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-einstein-tides",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/18"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G44",
+      "kind": "approximation",
+      "statement": "A weak vacuum TT metric with freely falling fixed-coordinate observers gives sigma_ij=hdotTT_ij/2+O(eps_h^2/T) and theta=O(eps_h^2/T).",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Linear perturbation, TT spatial transverse/trace-free conditions, eps_h<<1 and fixed temporal derivative scale T.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G44",
+        "missing": "Compute projected B_ij=partial_t g_ij/2 and its trace-free split with uniform perturbative/derivative bounds; preserve specified congruence.",
+        "status": "open",
+        "target": "A weak vacuum TT metric with freely falling fixed-coordinate observers gives sigma_ij=hdotTT_ij/2+O(eps_h^2/T) and theta=O(eps_h^2/T)."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+      "dependencies": [
+        "G15"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 333,
+          "end_line": 346,
+          "span_sha256": "ac59dc0e987b3d711409077bfab9ccff83db07bb57445ac5c89a4bd8fe09f0c8",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 356,
+          "end_line": 358,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 111,
+          "end_line": 111,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1313,
+          "end_line": 1326,
+          "span_sha256": "15c1f0c20acfe613a16fa72346c9b96655469c5a624f736b8d75a97bf0f2e219",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1336,
+          "end_line": 1338,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1708,
+          "end_line": 1708,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G44",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Linear perturbation, TT spatial transverse/trace-free conditions, eps_h<<1 and fixed temporal derivative scale T.",
+        "equality_or_approximation": "approximate/asymptotic",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Linear perturbation, TT spatial transverse/trace-free conditions, eps_h<<1 and fixed temporal derivative scale T.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G15",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/3"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/5"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-wave-kinematics",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/19"
+        },
+        {
+          "id": "B:S-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G45",
+      "kind": "approximation",
+      "statement": "Weak vacuum TT electric Weyl is E_ij=-hddotTT_ij/(2c^2)+O(eps_h^2/(c^2 T^2)).",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44 regime plus vacuum field equation/curvature control.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G45",
+        "missing": "Compute Riemann and Weyl at first order under TT conditions, retain sign and differentiated error bound.",
+        "status": "open",
+        "target": "Weak vacuum TT electric Weyl is E_ij=-hddotTT_ij/(2c^2)+O(eps_h^2/(c^2 T^2))."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+      "dependencies": [
+        "G39",
+        "G44"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 347,
+          "end_line": 350,
+          "span_sha256": "d9da2790a3e31334fde1a6abaea07c5487a7a36846b4e3deaa24a6d89d9e611d",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 356,
+          "end_line": 358,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 111,
+          "end_line": 111,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1327,
+          "end_line": 1330,
+          "span_sha256": "d9da2790a3e31334fde1a6abaea07c5487a7a36846b4e3deaa24a6d89d9e611d",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1336,
+          "end_line": 1338,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1708,
+          "end_line": 1708,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G45",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44 regime plus vacuum field equation/curvature control.",
+        "equality_or_approximation": "approximate/asymptotic",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44 regime plus vacuum field equation/curvature control.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G39",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G44",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/4"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/6"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/20"
+        },
+        {
+          "id": "B:S-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G46",
+      "kind": "approximation",
+      "statement": "Local tidal acceleration is hddotTT_ij xi^j/2+O(eps_h^2 |xi|/T^2); strain, shear and tides involve zero, one and two time derivatives respectively.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44/G45 regime and separation small enough for local geodesic deviation.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G46",
+        "missing": "Combine G41/G45 with separation norm estimates; do not treat arbitrary shear as radiation or infer no tides from zero shear.",
+        "status": "open",
+        "target": "Local tidal acceleration is hddotTT_ij xi^j/2+O(eps_h^2 |xi|/T^2); strain, shear and tides involve zero, one and two time derivatives respectively."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakWave.lean",
+      "dependencies": [
+        "G41",
+        "G45"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 351,
+          "end_line": 358,
+          "span_sha256": "8bf1803a01f583eeb976eb798a92400dd59d89c6b4f3a42bb6631dd5c755dffd",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-foundations",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex",
+            "sha256": "4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513"
+          },
+          "start_line": 124,
+          "end_line": 129,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 16,
+          "end_line": 16,
+          "span_sha256": "eaf9160a28292d19bb48b70b4f7e5596b4db7cae6edc4157742dfa282a095879",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 356,
+          "end_line": 358,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 383,
+          "end_line": 387,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-note",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex",
+            "sha256": "0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1"
+          },
+          "start_line": 123,
+          "end_line": 123,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 69,
+          "end_line": 69,
+          "span_sha256": "a5aa18863d8348aeb6c1ff3848d28f0acbdb2a61908a2de3d756cf6dceecdee2",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-sequence-overview",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex",
+            "sha256": "2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d"
+          },
+          "start_line": 78,
+          "end_line": 78,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-exact-closure-flagship-article",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex",
+            "sha256": "d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb"
+          },
+          "start_line": 111,
+          "end_line": 111,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 303,
+          "end_line": 308,
+          "span_sha256": "0bfad743833c1dd6a8d59bf20834a869f57cc8b7f441b80aa6e69b8b154d87c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1331,
+          "end_line": 1338,
+          "span_sha256": "8bf1803a01f583eeb976eb798a92400dd59d89c6b4f3a42bb6631dd5c755dffd",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 996,
+          "end_line": 996,
+          "span_sha256": "9a374bbdeff56d65c58ab89275a19b6117f647d8fbd4ef4d43bf39e90604ea95",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1336,
+          "end_line": 1338,
+          "span_sha256": "4cbb22e1003aa30f3a027a41e93ee23feeddfd928543827cdc2eb3dcbcbbc018",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1363,
+          "end_line": 1367,
+          "span_sha256": "b112cfd688a79fc485a73fac181c2a30ff194447ab3334b61e99991feb33ee46",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1482,
+          "end_line": 1482,
+          "span_sha256": "9884c7367dde2f577614bcb91e274224f4885e3d61eb05bc7153cdf5533137dc",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1571,
+          "end_line": 1571,
+          "span_sha256": "a5aa18863d8348aeb6c1ff3848d28f0acbdb2a61908a2de3d756cf6dceecdee2",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1580,
+          "end_line": 1580,
+          "span_sha256": "7c42b74d2c7dc31acec08c08eea0cb74d60379354bd2faa0d2d1a6dae94e2daf",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1708,
+          "end_line": 1708,
+          "span_sha256": "2ca9bbc229fe05320333995d0c052e2930751a03093cf8956d0e2fddf8586326",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G46",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44/G45 regime and separation small enough for local geodesic deviation.",
+        "equality_or_approximation": "approximate/asymptotic",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44/G45 regime and separation small enough for local geodesic deviation.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "G41",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G45",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/5"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/7"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-aim",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+            "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+          },
+          "json_pointer": "/source_requirements/26"
+        },
+        {
+          "id": "B:G-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/20"
+        },
+        {
+          "id": "B:N-diagnostics",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/8"
+        },
+        {
+          "id": "B:O-geometry",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/19"
+        },
+        {
+          "id": "B:S-wave",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/35"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G47",
+      "kind": "mathematical_consequence",
+      "statement": "A local inertial frame can align the observer to u=(c,0,0,0), giving the Minkowski tangent metric and usual relative velocity law.",
+      "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. At one event, normalized future timelike observer.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "legacy_argument_unformalized",
+      "disposition_basis": "Exact supplied source and present evidence; the individual remaining obligation is stated below.",
+      "obligation": {
+        "id": "OB-G47",
+        "missing": "Construct a Lorentz-orthonormal frame adapted to u and relate to the normal-coordinate frame; preserve remaining curvature and finite-region limits.",
+        "status": "open",
+        "target": "A local inertial frame can align the observer to u=(c,0,0,0), giving the Minkowski tangent metric and usual relative velocity law."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/LocalFrames.lean",
+      "dependencies": [
+        "D20",
+        "G10",
+        "G13"
+      ],
+      "occurrences": [
+        {
+          "document_id": "aether-flow-geometry",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+            "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+          },
+          "start_line": 360,
+          "end_line": 372,
+          "span_sha256": "168d5f55c550de8ca76ba242564e74641ffe1d959e281c8e41890c31a385c339",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "aether-flow-ontology",
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_ontology.tex",
+            "sha256": "80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf"
+          },
+          "start_line": 1340,
+          "end_line": 1352,
+          "span_sha256": "ff177cd7b40973375cbe47711b2680e29d5cdac9be2f957dd4fe9282a71c32e7",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [],
+      "source_to_GR_recovery": false,
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G47",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. At one event, normalized future timelike observer.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. At one event, normalized future timelike observer.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "TASK-016",
+      "dependency_edges": [
+        {
+          "claim_id": "D20",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G10",
+          "kind": "proof_support"
+        },
+        {
+          "claim_id": "G13",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/6"
+      },
+      "inventory_version": "G5-CORPUS-SEN-r1",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/8"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:G-local-sr",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/21"
+        },
+        {
+          "id": "B:N-local",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/2"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties."
+    },
+    {
+      "claim_id": "G48",
+      "kind": "mathematical_consequence",
+      "statement": "The real product-space form g(x,y)=-x1 y1+x2 y2 with c=1,u=(1,0) is admissible and fixes the nonzero vector (0,1).",
+      "domain_and_assumptions": "V=R x R and the displayed bilinear form; exact pointwise example, no physical spacetime interpretation or universal dimension claim.",
+      "precision_and_scope": "Exact source claim unless the statement/conditions explicitly specify approximation, diagnostic example or proposal. Source origin and benchmark origin remain separate.",
+      "disposition": "formal_statement_only",
+      "disposition_basis": "Retain A formal_statement_only as the support-record category, with B witness caution: existing helper equalities and reviewed nonzero vector support the two targets but carry no separate selected theorem acceptance. No new proof obligation is assigned to a retained read-only owner.",
+      "obligation": {
+        "id": "OB-G48",
+        "missing": "Reuse the existing exact admissible model evidence for G06/G07. A separate first-class witness theorem claim would need its own selected export/target correspondence; no new proof run is requested by this inventory.",
+        "status": "retained_evidence",
+        "target": "The real product-space form g(x,y)=-x1 y1+x2 y2 with c=1,u=(1,0) is admissible and fixes the nonzero vector (0,1)."
+      },
+      "proposed_home": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+      "dependencies": [
+        "G05"
+      ],
+      "occurrences": [
+        {
+          "document_id": "observer-rest-projector-pilot",
+          "source": {
+            "path": "Research/Problems/observer-rest-projector/exposition.typ",
+            "sha256": "6b3049f704dcb0c695da929dc4d17fc870cd06beeed573b7e9d9486cf096d69a"
+          },
+          "start_line": 68,
+          "end_line": 80,
+          "span_sha256": "f72372e8c200753a89aa98e453b4a38b04d8505ff3897b248c28a54f41c8b02e",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "observer-rest-projector-pilot",
+          "source": {
+            "path": "Research/Problems/observer-rest-projector/exposition.typ",
+            "sha256": "6b3049f704dcb0c695da929dc4d17fc870cd06beeed573b7e9d9486cf096d69a"
+          },
+          "start_line": 1,
+          "end_line": 19,
+          "span_sha256": "a6557118390342a656e902ef88c502993f8c3176546bb5b8d226eb306e6a2c51",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        },
+        {
+          "document_id": "observer-rest-projector-pilot",
+          "source": {
+            "path": "Research/Problems/observer-rest-projector/exposition.typ",
+            "sha256": "6b3049f704dcb0c695da929dc4d17fc870cd06beeed573b7e9d9486cf096d69a"
+          },
+          "start_line": 82,
+          "end_line": 91,
+          "span_sha256": "95fadf97d6f11174925b647bb28656265f31edd4b654fd732a94a574c5b7b9c3",
+          "relation": "retained_exact_source_mapping; direct assertion versus contextual reuse must be read from the cited passage"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+          "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/nonvacuity_review.json",
+          "sha256": "414d583fd64e699101d7d79c03ef5cbd702bf703af8ad70a82f37736c12274aa"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-IMPL/native-positive-current-r9-check/formal-check.json",
+          "sha256": "d8d9218edf2cb6e1d67cc1e3ae20ead66b81b6643afa28e032088f063baca147"
+        }
+      ],
+      "source_to_GR_recovery": false,
+      "formal_scope_limit": "Formal admissibility and fixed-vector equalities are support for the two selected identities. Nonzero-vector meaning has current attributable scientific review; no universal image theorem is exported.",
+      "result_identity": {
+        "inventory_version": "G5-CORPUS-A-r1v2",
+        "id": "G48",
+        "authority": "proposed migration-map row; existing canonical result identities remain separately retained"
+      },
+      "semantic_dimensions": {
+        "quantifiers": "See exact statement and every source occurrence; no source quantifier is dropped.",
+        "premises_and_domain": "V=R x R and the displayed bilinear form; exact pointwise example, no physical spacetime interpretation or universal dimension claim.",
+        "equality_or_approximation": "exact or explicitly classified non-formal source assertion",
+        "locality_dimensions_solution_class": "V=R x R and the displayed bilinear form; exact pointwise example, no physical spacetime interpretation or universal dimension claim.",
+        "repeated_claims": "Exact occurrence versions are preserved. Per-occurrence relation distinguishes direct statements from contextual reuse; a contextual span is not an assertion of a stronger predicate.",
+        "dimensional_type_check": "No new dimensional kernel evidence is claimed; physical units remain explicit source conventions."
+      },
+      "responsible_later_unit": "retained-pilot-read-only",
+      "dependency_edges": [
+        {
+          "claim_id": "G05",
+          "kind": "proof_support"
+        }
+      ],
+      "predecessor_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round1/claims-G-5.json",
+          "sha256": "a0b98d8ebe9131ae0f44081eb5ba8b99d5569901984c344a0872aae7d8705e7b"
+        },
+        "json_pointer": "/claims/7"
+      },
+      "inventory_version": "G5-CORPUS-SEN-round5",
+      "producer_assignment": "G5-CORPUS-SEN",
+      "originating_A_row": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/claims-G-5.json",
+          "sha256": "de242aa96303159464775d3d96000f06abcc3d469afddcad38f93c810c4c6cc2"
+        },
+        "json_pointer": "/claims/9"
+      },
+      "retained_A_row_version": "G5-CORPUS-A-r1v2",
+      "source_requirement_refs": [
+        {
+          "id": "B:P-summary",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+            "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+          },
+          "json_pointer": "/source_requirements/12"
+        },
+        {
+          "id": "B:P-witness",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+            "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+          },
+          "json_pointer": "/source_requirements/16"
+        },
+        {
+          "id": "B:P-limits",
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+            "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+          },
+          "json_pointer": "/source_requirements/17"
+        }
+      ],
+      "semantic_rule": "The canonical statement, domain and individual obligation are read together with every linked source qualification. Source occurrences are exact provenance; contextual mentions do not assert stronger predicates. Exact target approval and correspondence remain later owner duties.",
+      "primary_current_pilot_source": [
+        {
+          "source": {
+            "path": "Research/Problems/observer-rest-projector/exposition.typ",
+            "sha256": "6b3049f704dcb0c695da929dc4d17fc870cd06beeed573b7e9d9486cf096d69a"
+          },
+          "start_line": 68,
+          "end_line": 80,
+          "span_sha256": "f72372e8c200753a89aa98e453b4a38b04d8505ff3897b248c28a54f41c8b02e"
+        }
+      ],
+      "pilot_boundary": "Only G06/G07 are retained accepted target exports. G05 is an unconditioned typed map definition; theorem hypotheses are separate. G48 retains helper/witness and scientific nonzero-vector evidence, not another accepted target theorem. No future import enters either protected Lean file.",
+      "evidence_successor_of": {
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-09.json",
+          "sha256": "dc5e90f18ca2c9ac84a9265cdbae7e2326525e99344fb62829781beed5679023"
+        },
+        "json_pointer": "/claims/16"
+      },
+      "refresh_scope": "Senior reconciliation of both current candidates. Complete current result projection retains actual dependencies, including an empty list. Evidence and producer fields only; scientific meaning, source qualifications, dispositions, homes, owners and individual obligations remain unchanged.",
+      "historical_accepted_candidate_lineage": {
+        "A": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round2/data/claims-09.json",
+            "sha256": "64591720601029d723c327b4c28d0b1c873931787784621e952189dc07c78007"
+          },
+          "json_pointer": "/claims/16"
+        },
+        "B": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round2/data/claims-09.json",
+            "sha256": "97c801dd2b922a05ff7307cf269c0c01fc8c53af0830472c2af0f09d0fa467ed"
+          },
+          "json_pointer": "/claims/16"
+        }
+      },
+      "round3_accepted_candidate_lineage": {
+        "A": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round3/data/claims-09.json",
+            "sha256": "dc0c679df1be15c15bba544551d4227c625f7b5f5cea1ca4ac3895495321b45b"
+          },
+          "json_pointer": "/claims/16"
+        },
+        "B": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round3/data/claims-09.json",
+            "sha256": "030783358d2de3a8eefd16578014b0f858e5c3c5987f898dfb3a9ecfe4c23f9f"
+          },
+          "json_pointer": "/claims/16"
+        }
+      },
+      "round4_accepted_candidate_lineage": {
+        "A": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round4/data/claims-09.json",
+            "sha256": "16d79c53dc02619a64de13edcdc8bf05803c119b27e2d394716367e98b4121b4"
+          },
+          "json_pointer": "/claims/16"
+        },
+        "B": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round4/data/claims-09.json",
+            "sha256": "b2bef1c1c3254ae5ebe10cb02e45968ffcb725137705b5a23d05432da7338942"
+          },
+          "json_pointer": "/claims/16"
+        }
+      },
+      "current_candidate_lineage": {
+        "A": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/round5/data/claims-09.json",
+            "sha256": "a41dcef3fe68eb4dd709a20f05872704e76988b1be98380bbd1ae025b5d3508b"
+          },
+          "json_pointer": "/claims/16"
+        },
+        "B": {
+          "leaf": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-B/round5/data/claims-09.json",
+            "sha256": "83b6d39d9c5e358a33bca47af96fc6090c632ff4a288856b3bff8e6481622662"
+          },
+          "json_pointer": "/claims/16"
+        }
+      }
+    }
+  ]
+}

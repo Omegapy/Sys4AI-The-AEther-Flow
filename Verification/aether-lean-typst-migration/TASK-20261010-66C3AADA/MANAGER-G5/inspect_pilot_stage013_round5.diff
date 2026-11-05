@@ -1,0 +1,94 @@
+--- inspect_pilot_stage013_round4.py
++++ inspect_pilot_stage013_round5.py
+@@ -9,29 +9,29 @@
+     parser.add_argument('--handoff-sha256', required=True)
+     parser.add_argument('--terminal-observation', required=True)
+     args = parser.parse_args()
+-    q = ROOT / ('Verification/aether-lean-typst-migration/' + TASK + '/work/G5-PILOT-DELIVERY/round4')
++    q = ROOT / ('Verification/aether-lean-typst-migration/' + TASK + '/work/G5-PILOT-DELIVERY/round5')
+     stage = q / 'stage013'
+     research_root = ROOT / 'Research/Problems/observer-rest-projector'
+     read = lambda p: json.loads(p.read_bytes())
+     reference = lambda p: ref(str(p.relative_to(ROOT)))
+     s = state()
+-    assert s['revision'] == 1162 and s['status'] == 'open'
++    assert s['revision'] == 1327 and s['status'] == 'open'
+     assert s['orchestration']['writer'] == '/root/migration_manager_g5'
+     assert s['orchestration']['generation'] == 5 and s['orchestration']['stage'] == 'active'
+     assignment = s['orchestration']['assignments']['G5-PILOT-DELIVERY']
+-    assert assignment['state'] == 'active' and assignment['round'] == 4
++    assert assignment['state'] == 'active' and assignment['round'] == 5
+     handoff_ref = reference(stage / 'handoff.json')
+     assert handoff_ref['sha256'] == args.handoff_sha256
+     h = read(ROOT / handoff_ref['path'])
+     assert h['status'] == 'current_pilot_delivery_complete_for_manager_verification'
+     assert h['all_six_criteria_supported'] is True
+     assert h['native_id'] == assignment['native_id'] == '/root/migration_manager_g5/pilot_delivery'
+-    assert h['assignment_id'] == 'G5-PILOT-DELIVERY' and h['round'] == 4 and h['generation'] == 5
++    assert h['assignment_id'] == 'G5-PILOT-DELIVERY' and h['round'] == 5 and h['generation'] == 5
+     criteria = s['orchestration']['subtasks']['PILOT-DELIVERY']['baseline']['criteria']
+     assert len(criteria) == 6 and [row['criterion'] for row in h['criteria']] == criteria
+     assert all(row['status'] == 'supported_for_manager_verification' for row in h['criteria'])
+     contract = read(ROOT / h['contract']['path'])
+-    assert h['contract']['sha256'] == 'cc59af4e575589ae1565c4bfadc610abeabf45a06b7559a0d5ca780695ef99f0'
++    assert h['contract']['sha256'] == '4b6f03a2c1255e422ba98cef0be6f7d25159eb98273cef3025a516336b39acbc'
+     assert contract['criteria'] == criteria
+     terminal_ref = ref(args.terminal_observation)
+     terminal = read(ROOT / terminal_ref['path'])
+@@ -66,7 +66,7 @@
+     assert binding['status'] == 'current_after_genuine_scientific_promotion_and_public_freshness'
+     assert reference(TASKDIR / 'task.json')['sha256'] == reference(stage / 'admission.json')['sha256']
+     assert h['documents'] == binding['documents']
+-    page_inspection = read(BASE / 'pilot-stage013-manager-page-observations-round4.json')
++    page_inspection = read(BASE / 'pilot-stage013-manager-page-observations-round5.json')
+     assert page_inspection['candidate'] == build['result']['record']
+     assert h['native_operation_counts'] == binding['native_operation_counts'] == page_inspection['native_operation_counts']
+     assert sum(h['native_operation_counts'].values()) == 6
+@@ -121,7 +121,7 @@
+     for obj in (handoff_for_refs, binding_for_refs, freshness, promotion, linked, pointer,
+                 manifest, accepted, research, contract['sources'], terminal_ref):
+         collect(obj)
+-    collect(reference(BASE / 'pilot-stage013-manager-page-observations-round4.json'))
++    collect(reference(BASE / 'pilot-stage013-manager-page-observations-round5.json'))
+     for document in h['documents']:
+         detail = read(ROOT / document['detail']['path'])
+         collect(detail)
+@@ -133,7 +133,7 @@
+             assert not run['errors'] and not run['stderr']
+             collect(run)
+     preserved = read(stage / 'preservation-before.json')
+-    assert len(preserved['old_own_files']) == 431 and len(preserved['research_preimages']) == 10
++    assert len(preserved['old_own_files']) == 599 and len(preserved['research_preimages']) == 10
+     collect(preserved['old_own_files'])
+     for row in preserved['research_preimages']:
+         assert row['original']['sha256'] == row['preserved']['sha256']
+@@ -153,7 +153,7 @@
+     for name, observation in shell['operations'].items():
+         assert observation['returns'] and observation['terminal'] == observation['returns'][-1]
+         assert observation['terminal']['exit_code'] == 0 and 'session_id' not in observation['terminal']
+-    assert shell['operations']['build']['session_id'] == 91313
++    assert shell['operations']['build']['session_id'] == 1223
+     for name, observation in shell['operations'].items():
+         assert observation['command'].strip()
+         if observation['session_id'] is not None:
+@@ -167,17 +167,17 @@
+     inspection = {
+         'status': 'six_criterion_pilot_inspection_passed_pending_canonical_verification',
+         'handoff': handoff_ref, 'actual_terminal_observation': terminal_ref,
+-        'task_revision_at_inspection': 1162, 'criteria': h['criteria'],
++        'task_revision_at_inspection': 1327, 'criteria': h['criteria'],
+         'reference_check': {'unique_refs': len(refs), 'bytes': total, 'mismatches': [], 'refs': list(refs.values())},
+         'historical_reference_bindings': list(historical.values()),
+         'scope': 'Exact packet, accepted edition, linkage, source/label/process evidence and preserved predecessors. No repeated full scientific validator, native build, proof or qualification execution.',
+         'current_pointer': reference(stage / 'delivery/current.json'),
+         'research_manifest': h['current_research_manifest'],
+         'timing': h['timing'],
+-        'source_and_page_inspection': reference(BASE / 'pilot-stage013-manager-page-observations-round4.json'),
++        'source_and_page_inspection': reference(BASE / 'pilot-stage013-manager-page-observations-round5.json'),
+         'remaining_scope': 'Original012/013 pilot criteria only. All 33 requirements, 34 units and nine papers remain the full scope. Original014 and later units are not completed by this result.',
+     }
+-    output = BASE / 'pilot-stage013-manager-inspection-round4.json'
++    output = BASE / 'pilot-stage013-manager-inspection-round5.json'
+     with output.open('x') as stream:
+         json.dump(inspection, stream, indent=2)
+         stream.write('\n')

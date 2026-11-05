@@ -1,0 +1,61 @@
+{
+  "status": "read_only_argument_value_comparison",
+  "rows": [
+    {
+      "spec": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-RA-round3-reserve-request.json",
+        "sha256": "b805af72e172aa7404789be773f5fd4ed19896576b7e07f93bc4bfbf122e28e5"
+      },
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-foundations-RA-round3-reserve-execution.json",
+        "sha256": "b1f31d8527baa1fdda245da841d44adbabab4ec779f89f754ede2a979d11d415"
+      },
+      "revision": 1385,
+      "kind": "assignment.reserve",
+      "selected_paths": [],
+      "normalized_argument_bytes": 7853,
+      "actual_exit": 2,
+      "actual_guard_seconds": null,
+      "errors": [
+        {
+          "code": "guard_timeout",
+          "message": "The shared semantic evaluation budget expired; no action was dispatched. Resolve the expensive input or retry with a smaller selected graph. [condition=guard_timeout; action=urn:sys4ai:ontology:action:task:response_transaction; source=reference-assets/ONTOLOGY-depo/actions/contracts-v1.json@1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275]",
+          "limit_seconds": 5,
+          "elapsed_seconds": 5.0774,
+          "action_id": "urn:sys4ai:ontology:action:task:response_transaction",
+          "contract": {
+            "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
+            "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/foundations-round3-G5-FOUNDATIONS-B-candidate-after-encoding-request.json",
+        "sha256": "2076967c5255970797e5a26c86b2088921d0f4560ff7dd333b4198d49ddcf341"
+      },
+      "execution": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-reader-stage-foundations-round3-G5-FOUNDATIONS-B-candidate-after-encoding-execution.json",
+        "sha256": "060c32208a5a81b02721e2b65eb0df5c61c4ab54080205f8e72478fc6bdb1e0b"
+      },
+      "revision": 1384,
+      "kind": "candidate.record",
+      "selected_paths": [],
+      "normalized_argument_bytes": 2374,
+      "actual_exit": 0,
+      "actual_guard_seconds": 4.7233,
+      "errors": []
+    }
+  ],
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "511a9dd57d1c72185345f8599f47296502c95168880c5a415e23fe17c3ead52f"
+  },
+  "source": {
+    "path": ".agents/skills/ontology/scripts/ontology_guards.py",
+    "sha256": "8788af189da2a0bad97f527ebc4b913b0dfcd1f45bf5f6be7df7273126bc7199"
+  },
+  "provenance": "Reconstructed argument values from exact retained request and unchanged native_reader_event constructor. Original one-use payload consumed; no reread, recreation or dispatch claimed.",
+  "limitations": "No snapshot/semantic validation/timing/owner mutation. Does not prove transient load or guarantee a future event."
+}

@@ -1,0 +1,11 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_positive_reader_r9.before-checkpoint-shape.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_projector_positive_reader_r9.py
+@@ -41,7 +41,7 @@
+   checkpoint_rows.append(rr)
+ assert len(checkpoint_rows)==12 and not r['read_receipts_required'] and not r['shared_posts']
+ for row in r['actual_checkpoint_content']:
+- ev=load(row['command_envelope']);assert json.loads(ev['stdout'])==row['decoded_actual_stdout']
++ ev=load(row['envelope']);assert json.loads(ev['stdout'])==row['decoded_actual_stdout']
+ comparison=load(r['comparison']);lower=load(r['lower_checks']);extra.extend([comparison,lower])
+ assert comparison['status']=='passed' and comparison['declarations']==6667 and comparison['trusted_declarations']==6658
+ assert len(comparison['owned_declarations'])==12 and len(comparison['new_authenticated_local_declarations'])==10

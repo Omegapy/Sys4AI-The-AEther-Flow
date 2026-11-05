@@ -1,0 +1,39 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_delivery_four_module_r9_resume.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/integrate_delivery_four_module_r9_resume_tail.py
+@@ -21,19 +21,15 @@
+  p=BASE/n
+  with p.open('x') as f:json.dump(v,f,indent=2);f.write('\n')
+  return ref(p)
+-ack=collab('G5-POLICY-NATIVE-DELIVERY','acknowledge',{'operation_id':'delivery_four_module_r9_manager_read','mid':r['collaboration']['notice']['message_id'],'state':'acknowledged','evidence':'Manager read the exact notice, complete current qualification/pure outcomes, four-criterion handoff and guide; directly viewed its exact sole page and verified all selected references, original profiles and actual stopped-owner return. This is an attributed read, not independent consumer acceptance.'})
+-keep('delivery-four-module-r9-manager-read-receipt.json',ack)
+-items=[];offset=0;pages=[]
+-while True:
+- d=collab('G5-POLICY-NATIVE-DELIVERY','digest',extra=('--items','20','--offset',str(offset)))
+- pages.append(keep('delivery-four-module-r9-final-manager-digest-'+str(offset)+'.json',d));items.extend(d['items'])
+- if d['remaining']==0:break
+- assert d['returned']>0;offset+=d['returned'];assert offset<40
+-assert len(items)==9 and len({x['message']['message_id'] for x in items})==9
+-keep('delivery-four-module-r9-final-manager-digest-complete.json',{'kind':'manager_aggregate_of_actual_digest_pages','items':items,'returned':len(items),'remaining':0,'actual_pages':pages})
++assert state()['revision']==1260
++failure=json.loads((BASE/'delivery-four-module-r9-integration-caller-failure.json').read_bytes());assert failure['task_before_and_after']==ref(TASKDIR/'task.json')
++aggregate=json.loads((BASE/'delivery-four-module-r9-final-manager-digest-complete.json').read_bytes());assert aggregate['kind']=='manager_aggregate_of_actual_digest_pages'
++items=aggregate['items'];pages=aggregate['actual_pages'];assert aggregate['remaining']==0 and aggregate['returned']==len(items)==9
++for rr in pages:
++ assert ref(rr['path'])==rr
++actual_items=[x for rr in pages for x in json.loads((ROOT/rr['path']).read_bytes())['items']];assert actual_items==items
+ for x in items:assert ref(x['source']['path'])==x['source'] and json.loads((ROOT/x['source']['path']).read_bytes())['payload']==x['message']
+-snap=collab('G5-POLICY-NATIVE-DELIVERY','snapshot',{'operation_id':'delivery_four_module_r9_final','selected_ids':[x['message']['message_id'] for x in items]})
+-keep('delivery-four-module-r9-final-snapshot-receipt.json',snap)
++snap=json.loads((BASE/'delivery-four-module-r9-final-snapshot-receipt.json').read_bytes())
+ sp=BASE/'boards/NATIVE-DELIVERY/collaboration/snapshots/delivery_four_module_r9_final.json';assert ref(sp)==snap
+ reasons={
+  'native_delivery_dependency_round4':'Historical dependency notice remains attributable; subsequent native/PDF owners adopted the supported changes. Current R9 reopens only the affected PDF source/profile chain; no old pass is relabeled.',
+@@ -56,7 +52,7 @@
+  ('artifact','artifact.register',{'artifact_id':'G5-NATIVE-DELIVERY-R9-RESULT','assignment_id':'G5-NATIVE-DELIVERY','source_path':ref(w/'result-leaf.json')['path']}),
+  ('snapshot','artifact.register',{'artifact_id':'G5-NATIVE-DELIVERY-R9-SNAPSHOT','assignment_id':'MANAGER-G5','source_path':ref(sp)['path']}),
+  ('result','result.record',{'result_id':'G5-RESULT-NATIVE-DELIVERY-R9','assignment_id':'G5-NATIVE-DELIVERY','baseline':baseline,'round':9,'acceptance_id':None,'artifact_ids':['G5-NATIVE-DELIVERY-R9-RESULT'],'changes':[ref('tools/physics/native_pdf.py'),*r['new_profile_files']],'checks':[inspection,i['native_observation'],r['operations'],r['preservation'],r['qualification'],r['current_reader'],r['all_page_observation']],'limitations':r['limitations']+['Original 011 remains active pending genuine same distinct consumer current-runtime integration.']}),
+- ('verify','subtask.verify',{'subtask_id':'NATIVE-DELIVERY','baseline':baseline,'round':9,'result_id':'G5-RESULT-NATIVE-DELIVERY-R9','acceptance_id':None,'artifacts':['G5-NATIVE-DELIVERY-R9-RESULT','G5-NATIVE-DELIVERY-R9-SNAPSHOT'],'criteria':[{'criterion':x['criterion'],'evidence':x['evidence']} for x in r['four_criteria']],'inspection':[inspection,i['page_native_inspection'],i['native_observation']]})]
++ ('verify','subtask.verify',{'subtask_id':'NATIVE-DELIVERY','baseline':baseline,'round':9,'result_id':'G5-RESULT-NATIVE-DELIVERY-R9','acceptance_id':None,'artifacts':['G5-NATIVE-DELIVERY-R9-RESULT','G5-NATIVE-DELIVERY-R9-SNAPSHOT'],'criteria':[{'criterion':x['criterion'],'evidence':x['evidence_scope']+' Exact evidence: '+ '; '.join(rr['path']+' SHA256 '+rr['sha256'] for rr in x['evidence'])} for x in r['four_criteria']],'inspection':[inspection,i['page_native_inspection'],i['native_observation']]})]
+ def evidence_only(v):
+  if isinstance(v,dict):
+   if isinstance(v.get('path'),str) and isinstance(v.get('sha256'),str):return {k:v[k] for k in ['path','sha256']}

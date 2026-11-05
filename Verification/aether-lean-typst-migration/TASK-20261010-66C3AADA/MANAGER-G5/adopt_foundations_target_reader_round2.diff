@@ -1,0 +1,131 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/adopt_foundations_targets_round1.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/adopt_foundations_target_reader_round2.py
+@@ -41,11 +41,10 @@
+ assembly_ref = inspection['assembly']
+ assert assembly_ref['sha256'] == sys.argv[4]
+ assembly = load(assembly_ref)
+-assert assembly['kind'] == 'manager_corrected_finite_eligible_foundations_target_assembly'
+-assert assembly['worker_assembly'] == inspection['worker_assembly']
+-assert assembly['manager_assembly_disposition'] == inspection['manager_assembly_disposition']
+-exact(assembly['manager_assembly_disposition'])
+-assert assembly['no_canonical_changes_or_approvals']
++assert assembly['kind'] == 'current_R13_two_component_independent_target_assembly'
++assert assembly['no_current_manager_approval_or_integrated_proof_acceptance']
++exact(inspection['registry_addendum'])
++exact(inspection['canonical_logic_support'])
+ assert [row['component'] for row in assembly['components']] == ['logic', 'decomposition']
+ assert inspection['eligible_components'] == ['logic', 'decomposition']
+ assert inspection['environment_and_closure_checks_passed']
+@@ -59,14 +58,17 @@
+ assert o['stage'] == 'active' and o['writer'] == '/root/migration_manager_g5'
+ assert o['execution_id'] == 'EXEC-LEAN-TYPST-20261010' and o['generation'] == 5
+ provider = task_provider()
+-accepted = provider.orch.acceptance_current(
+-    o, 'G5-ACCEPTANCE-FOUNDATIONS-R3', s, ROOT, TASKDIR)
++provider.orch.current_subtask(o, 'FOUNDATIONS-TARGETS', s, ROOT, TASKDIR)
++# R3 remains exact specification provenance; it is not a current upstream lease.
++accepted = o['acceptances']['G5-ACCEPTANCE-FOUNDATIONS-R3']
+ assert accepted['synthesis_id'] == 'G5-SYNTHESIS-FOUNDATIONS-R3'
++selected_contract = {'path': 'Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-FOUNDATIONS-SEN/round3/implementer-contract-selected.json', 'sha256': '6740fd956445c3641ede691b2d7b99d326c039f8c2e2fb82b54734223f091a93'}
++assert selected_contract in accepted['inspection']; exact(selected_contract)
+ target_owner = o['assignments']['G5-FOUNDATIONS-TARGETS']
+ assert target_owner['state'] == 'completed'
+ assert target_owner['native_id'] == '/root/migration_manager_g5/foundations_targets'
+ assert target_owner['baseline'] == inspection['assignment_baseline']
+-assert target_owner['round'] == 1 and target_owner['observations']
++assert target_owner['round'] == 2 and target_owner['observations']
+ assert target_owner['context'] == inspection['assignment_context']
+ for reference in target_owner['context']:
+     exact(reference)
+@@ -94,7 +96,7 @@
+ raw_task = (TASKDIR / 'task.json').read_bytes()
+ assert json.loads(raw_task) == s
+ task_hash = hashlib.sha256(raw_task).hexdigest()
+-admission_path = BASE / ('foundations-target-r1-manager-admission-' + task_hash + '.json')
++admission_path = BASE / ('foundations-target-reader-r2-manager-admission-' + task_hash + '.json')
+ if admission_path.exists():
+     assert not admission_path.is_symlink() and admission_path.read_bytes() == raw_task
+ else:
+@@ -130,7 +132,7 @@
+     'model. The real two-dimensional projector witness supports dimension-free ordered '
+     'bilinear algebra, not rank three, a four-dimensional GR model or source recovery.',
+     'Arena retains its actual 4 GiB complete-export refusal. Signature retains its '
+-    'actual 8 MiB strict-line refusal despite complete output production. Their source '
++    'actual R2 8 MiB strict-line refusal after one bounded source correction and complete output production. Their source '
+     'and mathematical obligations remain individually recorded; no target approval '
+     'for either is issued here.',
+     'All eleven components, fifteen original source homes, 63 selected claims, '
+@@ -139,7 +141,7 @@
+     'The native ceiling remains decimal 2,000,000,000 bytes, with unchanged '
+     '4 GiB/300 second/16 process/64 KiB diagnostic/4096 entry protections and '
+     'separate 128 MiB PDF bounds. Pinned kernel replay is not an independent verifier.',
+-    'Later operative predecessor imports require genuinely independent target-owned '
++    'Current R13 preparation retains exact prior template/witness native runs and actual new reader observations. Historical R3 public acceptance remains pending genuine renewal. Later operative predecessor imports require genuinely independent target-owned '
+     'support records from exact already accepted canonical sources. The same '
+     'implementer root cannot remain writable over imported earlier evidence. '
+     'Retain earlier acceptance separately and exclude predecessor homes from later grants.',
+@@ -157,7 +159,7 @@
+     assert review['native_inventory'] == component['native_inventory']
+     review.update(owner=owner, decision='approved')
+     review['limitations'] = list(review['limitations']) + limitations
+-    review_ref = write('foundations-' + name + '-trust-review-r1.json', review,
++    review_ref = write('foundations-' + name + '-trust-review-reader-r2.json', review,
+                        ('formal', 'trust_review'))
+     records.manager_owner(owner, record=review_ref)
+ 
+@@ -167,13 +169,13 @@
+     assert policy['forbidden'] == ['sorryAx'] and policy['native_trust'] == 'forbidden'
+     assert policy['trusted_execution_closure'] == component['environment']
+     policy['review'] = review_ref
+-    policy_ref = write('foundations-' + name + '-axiom-policy-r1.json', policy,
++    policy_ref = write('foundations-' + name + '-axiom-policy-reader-r2.json', policy,
+                        ('records', 'axiom_policy'))
+ 
+     independent_rows = load(component['typed_inventory'])['declarations']
+     for proposal_ref in component['manager_target_proposals']:
+         proposal = load(proposal_ref)
+-        assert proposal['no_approval_or_formal_check_created']
++        assert proposal['proof_use'] in ('theorem_only', 'definition_statement_comparison_only_never_a_proof_target')
+         target = copy.deepcopy(proposal['fixed_fields'])
+         assert 'trust_policy' not in target
+         assert target['environment_closure'] == component['environment']
+@@ -195,9 +197,9 @@
+             assert sum(row['declaration_kind'] == 'theorem' for row in expected_rows) == 8
+         assert sorted(target['declarations'], key=lambda row: row['declaration']) == sorted(
+             expected_rows, key=lambda row: row['declaration'])
+-        assert target['target_id'] == 'foundations-' + name + '-' + suffix + '-r1'
++        assert target['target_id'] == 'foundations-' + name + '-' + suffix + '-reader-r2'
+         target['trust_policy'] = policy_ref
+-        target_ref = write('foundations-' + name + '-' + suffix + '-frozen-target-r1.json',
++        target_ref = write('foundations-' + name + '-' + suffix + '-frozen-target-reader-r2.json',
+                            target, ('records', 'frozen_target'))
+         records.target(target_ref)
+         evidence = component['operative_seeds']
+@@ -212,7 +214,7 @@
+             formal._exclude_trusted_writes({'fit': {'writes': grants}}, preliminary_closure)
+         approval = {'schema_version': 2, 'target': target_ref, 'owner': owner,
+                     'decision': 'approved', 'evidence': evidence, 'limitations': limitations}
+-        approval_ref = write('foundations-' + name + '-' + suffix + '-target-approval-r1.json',
++        approval_ref = write('foundations-' + name + '-' + suffix + '-target-approval-reader-r2.json',
+                              approval, ('records', 'target_approval'))
+         records.manager_owner(owner, record=approval_ref)
+         closure = formal._trusted_references([
+@@ -241,13 +243,16 @@
+     'assembly': assembly_ref, 'manager_inspection': inspection_ref,
+     'decisions': decisions, 'prescribed_future_write_exclusions': future_grants,
+     'actual_current_candidate_grants': actual_candidate_grants,
+-    'staged_predecessors': assembly['staged_predecessors'],
++    'prepared_canonical_logic_support': inspection['canonical_logic_support'],
++    'registry_applicability_addendum': inspection['registry_addendum'],
++    'historical_selected_specification': selected_contract,
++    'historical_acceptance_not_current_lease': accepted,
+     'native_calls': 0, 'seconds': time.monotonic() - started,
+     'limitations': limitations, 'source': ref(pathlib.Path(__file__)),
+     'outer_terminal': 'External actual tool terminal is required.',
+     'created_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ }
+-destination = BASE / 'foundations-target-r1-manager-adoption.json'
++destination = BASE / 'foundations-target-reader-r2-manager-adoption.json'
+ with destination.open('x') as stream:
+     json.dump(result, stream, indent=2)
+     stream.write('\n')

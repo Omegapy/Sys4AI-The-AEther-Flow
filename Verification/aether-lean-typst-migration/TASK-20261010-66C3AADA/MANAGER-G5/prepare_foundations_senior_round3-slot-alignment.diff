@@ -1,0 +1,29 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_foundations_senior_round3-before-slot-alignment.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/prepare_foundations_senior_round3.py
+@@ -20,7 +20,7 @@
+     assert st['round'] == 3 and st['baseline']['category'] == 'extra-complex'
+     assert len(st['baseline']['slots']) == 6 and len(st['baseline']['criteria']) == 3
+     assert aid not in o['assignments'], 'An existing assignment/native requires its supported continuation, never replacement.'
+-    slot = next(x for x in st['baseline']['slots'] if x['slot'] == 'SENIOR')
++    slot = next(x for x in st['baseline']['slots'] if x['slot'] == 'SEN')
+     assert slot['function'] == 'senior'
+     cids = owner.candidate_set(o, sid, s, ROOT, TASKDIR)
+     assert set(cids) == {'G5-CANDIDATE-FOUNDATIONS-A-R3', 'G5-CANDIDATE-FOUNDATIONS-B-R3'}
+@@ -149,7 +149,7 @@
+                    'and actual process/writer terminal handoff. Independent targets and later integrated scientific/nonvacuity/formal acceptance remain separate.')
+     stop = 'Complete current coherent synthesis and real terminal handoff, or an exact material conflict requiring the originating owner; optional expansion is not a stopping prerequisite.'
+     contract = dict(task_id=TASK, execution_id='EXEC-LEAN-TYPST-20261010', generation=5,
+-        assignment_id=aid, subtask=sid, slot='SENIOR', function='senior', round=3, role=role,
++        assignment_id=aid, subtask=sid, slot='SEN', function='senior', round=3, role=role,
+         baseline=baseline_ref(sid), inputs=bl['inputs'], additional_context=extra, objective=bl['objective'],
+         perspective=slot['perspective'], reads=reads, writes=[work], protected=bl['protected'], criteria=bl['criteria'],
+         deliverable=deliverable, stop=stop,
+@@ -175,7 +175,7 @@
+         stop=stop, rationale=role_read['fit_rationale'])
+     runtime = dict(tools=['spawn_agent', 'list_agents', 'send_message', 'followup_task', 'interrupt_agent'], depth=3,
+                    available_slots=roster['available_slots'], evidence=[settings_ref, roster_ref, retained_ref, catalog_ref, role_read_ref])
+-    data = dict(assignment_id=aid, subtask_id=sid, slot='SENIOR', role=role, fit=fit,
++    data = dict(assignment_id=aid, subtask_id=sid, slot='SEN', role=role, fit=fit,
+                 runtime=runtime, settings=o['settings'], context=all_context)
+     owner.validate_event_data('assignment.reserve', data)
+     prepared = keep(prefix + 'reservation-prepared.json', dict(kind='assignment.reserve', data=data, contract=contract_ref,

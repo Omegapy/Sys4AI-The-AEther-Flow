@@ -1,0 +1,83 @@
+[
+  {
+    "case": "regular-and-hidden",
+    "equal": true,
+    "outcome": {
+      "kind": "returned",
+      "value": {
+        "tree": null,
+        "tree/.sys4ai/visible": "d25a40aa4f234dff3cf60d2afe65a6596d7232e6603ef7cf36984836fd6046aa",
+        "tree/nested/leaf.txt": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb"
+      }
+    }
+  },
+  {
+    "case": "missing-top",
+    "equal": true,
+    "outcome": {
+      "kind": "returned",
+      "value": {
+        "missing": null
+      }
+    }
+  },
+  {
+    "case": "leaf-symlink",
+    "equal": true,
+    "outcome": {
+      "kind": "error",
+      "type": "GuardError",
+      "code": "guard_scope",
+      "text": "Guard paths cannot traverse symbolic links. [condition=guard_scope]",
+      "details": {
+        "path": "tree/link"
+      }
+    }
+  },
+  {
+    "case": "fifo",
+    "equal": true,
+    "outcome": {
+      "kind": "error",
+      "type": "GuardError",
+      "code": "guard_scope",
+      "text": "Target inventory contains an unsupported file type. [condition=guard_scope]",
+      "details": {}
+    }
+  },
+  {
+    "case": "parent-symlink-after-open",
+    "equal": true,
+    "outcome": {
+      "kind": "error",
+      "type": "GuardError",
+      "code": "guard_scope",
+      "text": "Guard paths cannot traverse symbolic links. [condition=guard_scope]",
+      "details": {
+        "path": "tree/nested/leaf.txt"
+      }
+    }
+  },
+  {
+    "case": "parent-inode-after-open",
+    "equal": true,
+    "outcome": {
+      "kind": "error",
+      "type": "GuardError",
+      "code": "guard_stale",
+      "text": "Selected guard ancestor changed during hashing. [condition=guard_stale]",
+      "details": {}
+    }
+  },
+  {
+    "case": "leaf-replaced-after-open",
+    "equal": true,
+    "outcome": {
+      "kind": "error",
+      "type": "GuardError",
+      "code": "guard_stale",
+      "text": "Selected guard input changed during hashing. [condition=guard_stale]",
+      "details": {}
+    }
+  }
+]

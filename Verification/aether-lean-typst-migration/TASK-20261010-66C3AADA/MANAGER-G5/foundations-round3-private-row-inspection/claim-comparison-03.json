@@ -1,0 +1,546 @@
+[
+  {
+    "claim_id": "G10",
+    "statement": "The restriction of a Lorentzian metric of signature (-+++) to the rest space is positive definite.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Symmetric nondegenerate bilinear metric with exactly one negative direction and timelike u.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G10",
+      "missing": "Prove positivity on the orthogonal complement from indefinite signature; general ordered bilinearity alone cannot establish it.",
+      "status": "open",
+      "target": "The restriction of a Lorentzian metric of signature (-+++) to the rest space is positive definite."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-rest-positive",
+      "retained_or_candidate_argument": "In an index-one frame, normalization gives (u0)^2=c^2+|U|^2. Rest orthogonality and spatial Cauchy imply g(x,x)>=c^2|X|^2/(u0)^2, strictly positive for nonzero rest x.",
+      "specific_remaining_duty": "Current compilation, complete export and replay succeeded. Independent target, model/nonvacuity and exact correspondence acceptance remain. Pointwise frame transport is explicit and a global smooth frame is not assumed."
+    },
+    "B_argument": "An explicit linear signature frame identifies g with -time-product plus three spatial products. Spatial Cauchy follows by summing three cross-product squares. A nonzero orthogonal vector of nonpositive metric square would force every coordinate to vanish, a contradiction. Positivity transfers through the frame and genuinely requires indefinite signature.",
+    "B_remaining_duties": [
+      "Exact complete-export and kernel-replay coverage is recorded per selected module in the separate phase evidence. Failed exports remain unresolved current formal gates. Independently owned target/environment/approval, mapped review, senior selection, integration and final scientific/nonvacuity/correspondence/formal acceptance remain due before any new checked credit."
+    ],
+    "B_candidate_state": "owned_mathematical_candidate_compiled_independent_acceptance_pending",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-07.json",
+        "sha256": "45461c6743516d7b9c4eaef7b055678b6052097f8e64a94b9bfb21249ff36499"
+      },
+      "json_pointer": "/claims/11"
+    }
+  },
+  {
+    "claim_id": "G11",
+    "statement": "Every tangent X decomposes as -g(u,X)u/c^2+P(X), with temporal and spatial components relative to u.",
+    "domain_and_assumptions": "Any real vector space V, ordered real bilinear form g, c>0 and g(u,u)=-c^2. Exact pointwise algebra; no symmetry, nondegeneracy, finite dimension, connection or field equation.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G11",
+      "missing": "Prove the decomposition algebra and uniqueness of span(u) plus kernel(g(u,-)); attach temporal/spatial interpretation only in the Lorentzian case.",
+      "status": "open",
+      "target": "Every tangent X decomposes as -g(u,X)u/c^2+P(X), with temporal and spatial components relative to u."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-relative",
+      "retained_or_candidate_argument": "Substitution gives w=-g(u,w)u/c^2+P(w). Pairing any proposed split with u fixes its coefficient; subtraction fixes its orthogonal part.",
+      "specific_remaining_duty": "Current compilation, complete export and replay succeeded. Independent acceptance remains; temporal/spatial terminology requires the Lorentzian interpretation while the ordered bilinear split itself has weaker premises."
+    },
+    "B_argument": "The decomposition follows by adding the normalized temporal correction and P(X). Applying g(u,-) to two decompositions equates their temporal coefficients because c is nonzero; subtraction equates the spatial terms. Temporal/spatial physical meaning is attached only in the Lorentzian domain.",
+    "B_remaining_duties": [
+      "Any use of the manuscript covariant/mixed tensor relies on the separate G05T source/operator identification, not merely the generic ordered-map identities.",
+      "Exact complete-export and kernel-replay coverage is recorded per selected module in the separate phase evidence. Failed exports remain unresolved current formal gates. Independently owned target/environment/approval, mapped review, senior selection, integration and final scientific/nonvacuity/correspondence/formal acceptance remain due before any new checked credit."
+    ],
+    "B_candidate_state": "owned_mathematical_candidate_compiled_independent_acceptance_pending",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-07.json",
+        "sha256": "45461c6743516d7b9c4eaef7b055678b6052097f8e64a94b9bfb21249ff36499"
+      },
+      "json_pointer": "/claims/12"
+    }
+  },
+  {
+    "claim_id": "G12",
+    "statement": "For normalized future timelike w, w=Gamma(u+v), g(u,v)=0 and Gamma=-g(u,w)/c^2.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. u,w normalized future timelike; positive time-orientation pairing and c>0.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G12",
+      "missing": "Prove Gamma>0/nonzero and construct v from w/Gamma-u; arbitrary rescaled timelike tangents are excluded.",
+      "status": "open",
+      "target": "For normalized future timelike w, w=Gamma(u+v), g(u,v)=0 and Gamma=-g(u,w)/c^2."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-relative",
+      "retained_or_candidate_argument": "For two normalized velocities in a common future cone, spatial Cauchy gives g(u,w)<0 and Gamma>0. Define relative velocity by P(w)/Gamma to obtain the split and orthogonality.",
+      "specific_remaining_duty": "Current compilation, complete export and replay succeeded. Independent acceptance retains both normalizations and the common future cone, with the oriented-frame/manifold time-cone bridge explicit. No separated-event velocity comparison is asserted."
+    },
+    "B_argument": "Future timelike pairing is negative in the selected cone, hence Gamma=-g(u,w)/c^2 is positive. Defining v=w/Gamma-u gives g(u,v)=0 and w=Gamma(u+v), under both normalization conditions.",
+    "B_remaining_duties": [
+      "Any use of the manuscript covariant/mixed tensor relies on the separate G05T source/operator identification, not merely the generic ordered-map identities.",
+      "Align the pointwise signature-frame future cone with the separate Geometry orientation before transferring the result between those interfaces; no global preferred observer frame is inferred.",
+      "Exact complete-export and kernel-replay coverage is recorded per selected module in the separate phase evidence. Failed exports remain unresolved current formal gates. Independently owned target/environment/approval, mapped review, senior selection, integration and final scientific/nonvacuity/correspondence/formal acceptance remain due before any new checked credit."
+    ],
+    "B_candidate_state": "owned_mathematical_candidate_compiled_independent_acceptance_pending",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-07.json",
+        "sha256": "45461c6743516d7b9c4eaef7b055678b6052097f8e64a94b9bfb21249ff36499"
+      },
+      "json_pointer": "/claims/13"
+    }
+  },
+  {
+    "claim_id": "G13",
+    "statement": "For that relative velocity, Gamma=1/sqrt(1-v^2/c^2) with v^2=h(v,v) and v<c.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G12 future normalized velocities and positive definite rest space.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G13",
+      "missing": "Derive squared norm identity, subluminality and positive square-root branch; do not omit future orientation or normalization of w.",
+      "status": "open",
+      "target": "For that relative velocity, Gamma=1/sqrt(1-v^2/c^2) with v^2=h(v,v) and v<c."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-relative",
+      "retained_or_candidate_argument": "Expansion of the second normalization gives Gamma^2(c^2-g(v,v))=c^2. Rest positivity yields nonnegative speed squared, the strict subluminal bound, and the positive square-root branch.",
+      "specific_remaining_duty": "Current compilation, complete export and replay succeeded. Independent acceptance retains rest positivity, common future orientation, both normalizations and the pointwise equality of spatial and spacetime norms on the rest space."
+    },
+    "B_argument": "Symmetry, both normalized velocities and the decomposition yield Gamma^2(c^2-g(v,v))=c^2. Gamma>0 selects the positive square-root branch and yields subluminality; rest-space positivity supplies nonnegative speed square. The scalar restSquare formula agrees on orthogonal v, while the full tensor-index bridge is not claimed.",
+    "B_remaining_duties": [
+      "Any use of the manuscript covariant/mixed tensor relies on the separate G05T source/operator identification, not merely the generic ordered-map identities.",
+      "Align the pointwise signature-frame future cone with the separate Geometry orientation before transferring the result between those interfaces; no global preferred observer frame is inferred.",
+      "Exact complete-export and kernel-replay coverage is recorded per selected module in the separate phase evidence. Failed exports remain unresolved current formal gates. Independently owned target/environment/approval, mapped review, senior selection, integration and final scientific/nonvacuity/correspondence/formal acceptance remain due before any new checked credit."
+    ],
+    "B_candidate_state": "owned_mathematical_candidate_compiled_independent_acceptance_pending",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-07.json",
+        "sha256": "45461c6743516d7b9c4eaef7b055678b6052097f8e64a94b9bfb21249ff36499"
+      },
+      "json_pointer": "/claims/14"
+    }
+  },
+  {
+    "claim_id": "G18",
+    "statement": "Expansion is fractional volume rate, shear anisotropic deformation rate, vorticity local observer twist, acceleration departure from geodesic motion.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. In length-valued orthonormal frames: theta,sigma,omega T^-1 and a L/T^2.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Expansion, shear, vorticity and acceleration describe volume rate, anisotropic deformation, observer twist and departure from geodesic motion, respectively, for a chosen metric and observers.",
+      "specific_remaining_duty": "Retain T^-1 versus L/T^2 dimensions and separate later differential decomposition/counterexample obligations; these quantities are not a universal taxonomy of gravity or new substances."
+    },
+    "B_argument": "Expansion, shear, vorticity and acceleration retain distinct operational meanings and the stated inverse-time or acceleration units. Vorticity is observer twist, not by itself spacetime curvature or radiation.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/4"
+    }
+  },
+  {
+    "claim_id": "G24",
+    "statement": "For a smooth nonvanishing timelike congruence, omega=0 iff u_[mu nabla_nu u_rho]=0 iff local hypersurface orthogonality.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Local integrability only; global foliation requires additional global conditions.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G24",
+      "missing": "Prove equivalence to the differential-form Frobenius condition and apply a precise local Frobenius theorem; do not silently assume global leaves.",
+      "status": "open",
+      "target": "For a smooth nonvanishing timelike congruence, omega=0 iff u_[mu nabla_nu u_rho]=0 iff local hypersurface orthogonality."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "The nonzero timelike covector defines a codimension-one orthogonal distribution. Its wedge-with-exterior-derivative condition is the local Pfaff/Frobenius condition, related to projected vorticity.",
+      "specific_remaining_duty": "TASK-016 must prove both equivalences and the precise local Frobenius application. A global foliation and other observer families require separate hypotheses."
+    },
+    "B_argument": "Vanishing projected vorticity must first be identified with the differential-form Frobenius condition for the smooth nonvanishing timelike field. A local Frobenius theorem then supplies local orthogonal hypersurfaces. TASK-016 retains both steps; no global foliation follows without extra global hypotheses.",
+    "B_remaining_duties": [
+      "Prove equivalence to the differential-form Frobenius condition and apply a precise local Frobenius theorem; do not silently assume global leaves."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/10"
+    }
+  },
+  {
+    "claim_id": "G26",
+    "statement": "FLRW comoving u=partial_t has theta=3 adot/a=3H and a=sigma=omega=0.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Metric -c^2dt^2+a(t)^2 dSigma_k^2, a>0 length, dimensionless constant-curvature spatial metric, t proper seconds.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G26",
+      "missing": "Compute connection/determinant and all four kinematic quantities; preserve comoving observer and no-vorticity conditions.",
+      "status": "open",
+      "target": "FLRW comoving u=partial_t has theta=3 adot/a=3H and a=sigma=omega=0."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Comoving FLRW volume scales as a^3, so its logarithmic volume derivative is 3 adot/a. Homogeneity/isotropy and the chosen comoving field motivate zero acceleration, shear and vorticity.",
+      "specific_remaining_duty": "TASK-016 must calculate the connection/determinant and all projected quantities on the stated positive-a and chart domains; this is no source expansion law."
+    },
+    "B_argument": "For -c^2 dt^2+a(t)^2 dSigma_k^2 and comoving u=partial_t, volume scales as a^3 and its fractional rate is 3 adot/a. The connection computation must separately establish zero acceleration, shear and vorticity. TASK-016 retains the full calculation with a>0 and proper seconds t.",
+    "B_remaining_duties": [
+      "Compute connection/determinant and all four kinematic quantities; preserve comoving observer and no-vorticity conditions."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+        "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+      },
+      "json_pointer": "/claims/12"
+    }
+  },
+  {
+    "claim_id": "G35",
+    "statement": "Killing energy is constant along the same freely propagating null ray; static frequency is proportional to 1/N and nu_R/nu_E=N_E/N_R.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Static emitter/receiver, affine null geodesic, Killing K=partial_t, nonzero positive signal frequency.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G35",
+      "missing": "Prove Killing contraction conservation along a geodesic, observer frequency relation and ratio cancellation; moving endpoints require Doppler factors.",
+      "status": "open",
+      "target": "Killing energy is constant along the same freely propagating null ray; static frequency is proportional to 1/N and nu_R/nu_E=N_E/N_R."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Along an affine geodesic, the derivative of k dot K vanishes by the geodesic equation and Killing antisymmetry. A static observer rescales K by the lapse, yielding frequency proportional to 1/N and the same-signal ratio NE/NR.",
+      "specific_remaining_duty": "TASK-016 must prove the conservation and frequency normalization for the precise static observers and ray; moving endpoints need Doppler factors."
+    },
+    "B_argument": "A Killing contraction is constant along one affinely parametrized freely propagating null ray. Dividing this energy by the static observer lapse yields frequency proportional to 1/N, hence nu_R/nu_E=N_E/N_R. TASK-016 retains the conservation and measurement proofs; moving endpoints require separate Doppler factors.",
+    "B_remaining_duties": [
+      "Prove Killing contraction conservation along a geodesic, observer frequency relation and ratio cancellation; moving endpoints require Doppler factors."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-09.json",
+        "sha256": "dc5e90f18ca2c9ac84a9265cdbae7e2326525e99344fb62829781beed5679023"
+      },
+      "json_pointer": "/claims/3"
+    }
+  },
+  {
+    "claim_id": "G36",
+    "statement": "Static weak redshift is (nu_R-nu_E)/nu_E=(Phi_E-Phi_R)/c^2+O(epsilon^2).",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Both endpoint lapses positive and weak, same static signal, uniform epsilon bound.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G36",
+      "missing": "Expand the lapse ratio with a denominator bounded away from zero and explicit remainder; retain sign and endpoint ordering.",
+      "status": "open",
+      "target": "Static weak redshift is (nu_R-nu_E)/nu_E=(Phi_E-Phi_R)/c^2+O(epsilon^2)."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Expand the positive-lapse quotient using N=1+Phi/c^2+O(epsilon^2); its first-order fractional shift is (PhiE-PhiR)/c^2.",
+      "specific_remaining_duty": "TASK-016 must bound the denominator and control the remainder uniformly, retaining endpoint ordering and sign; an informal first-order expression is not the full error proof."
+    },
+    "B_argument": "Expanding the same static lapse ratio with both positive endpoint lapses close to one gives (Phi_E-Phi_R)/c^2 at first order. TASK-016 must provide a denominator bound, common small parameter and uniform quadratic remainder; the endpoint ordering and sign remain explicit.",
+    "B_remaining_duties": [
+      "Expand the lapse ratio with a denominator bounded away from zero and explicit remainder; retain sign and endpoint ordering."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-09.json",
+        "sha256": "dc5e90f18ca2c9ac84a9265cdbae7e2326525e99344fb62829781beed5679023"
+      },
+      "json_pointer": "/claims/4"
+    }
+  },
+  {
+    "claim_id": "G38",
+    "statement": "Off-diagonal metric components can occur in flat rotating coordinates, and rotating Minkowski observers can have nonzero vorticity with zero curvature.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Explicit local rotating chart/congruence inside its timelike domain; not all coordinate angular velocities are physical frame dragging.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G38",
+      "missing": "Provide the actual flat-coordinate transformation and normalized rotating observer example, compute curvature/vorticity and identify the valid radius/domain.",
+      "status": "open",
+      "target": "Off-diagonal metric components can occur in flat rotating coordinates, and rotating Minkowski observers can have nonzero vorticity with zero curvature."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "A rotating coordinate pullback of flat geometry may have a time-angle cross term without curvature. A distinct normalized rotating observer field may have nonzero vorticity on its timelike domain.",
+      "specific_remaining_duty": "TASK-016 must supply the explicit coordinate map, observer normalization, radius/domain and actual curvature/vorticity computations; neither coordinate rotation nor an off-diagonal entry proves frame dragging."
+    },
+    "B_argument": "The flat rotating-coordinate example requires an explicit chart transformation and normalized observer congruence within its timelike radius. TASK-016 must compute both zero curvature and nonzero observer vorticity. An off-diagonal component or coordinate angular velocity alone is not physical frame dragging.",
+    "B_remaining_duties": [
+      "Provide the actual flat-coordinate transformation and normalized rotating observer example, compute curvature/vorticity and identify the valid radius/domain."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-09.json",
+        "sha256": "dc5e90f18ca2c9ac84a9265cdbae7e2326525e99344fb62829781beed5679023"
+      },
+      "json_pointer": "/claims/6"
+    }
+  },
+  {
+    "claim_id": "G46",
+    "statement": "Local tidal acceleration is hddotTT_ij xi^j/2+O(eps_h^2 |xi|/T^2); strain, shear and tides involve zero, one and two time derivatives respectively.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. G44/G45 regime and separation small enough for local geodesic deviation.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-G46",
+      "missing": "Combine G41/G45 with separation norm estimates; do not treat arbitrary shear as radiation or infer no tides from zero shear.",
+      "status": "open",
+      "target": "Local tidal acceleration is hddotTT_ij xi^j/2+O(eps_h^2 |xi|/T^2); strain, shear and tides involve zero, one and two time derivatives respectively."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "In the stated weak TT regime, E=-hddot/(2c^2) and geodesic deviation gives acceleration hddot times separation/2. Zero, one and two time derivatives distinguish strain, shear and tides.",
+      "specific_remaining_duty": "TASK-016 must combine the exact curvature convention and deviation statement with amplitude, derivative-scale and separation error estimates; arbitrary shear is not radiation."
+    },
+    "B_argument": "Local geodesic deviation uses the second time derivative of the TT strain, whereas shear uses the first and strain the zeroth. TASK-016 retains the weak-wave and separation bounds needed for the stated quadratic remainder. No arbitrary shear is identified with radiation and zero shear alone does not exclude tides.",
+    "B_remaining_duties": [
+      "Combine G41/G45 with separation norm estimates; do not treat arbitrary shear as radiation or infer no tides from zero shear."
+    ],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round4/data/claims-09.json",
+        "sha256": "dc5e90f18ca2c9ac84a9265cdbae7e2326525e99344fb62829781beed5679023"
+      },
+      "json_pointer": "/claims/14"
+    }
+  },
+  {
+    "claim_id": "O01",
+    "statement": "The eight standalone expositions have distinct scientific roles and are repeated as chapters in the canonical comprehensive manuscript.",
+    "domain_and_assumptions": "Exact nine-document family identities and source mappings; shared text does not establish proof coverage.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "The eight source expositions have different reader/scientific roles and are repeated in the comprehensive manuscript, giving nine document migrations. Content reuse does not itself prove every stated result.",
+      "specific_remaining_duty": "TASK-021 retains exact document identities/destinations and the full family map; this Foundations candidate changes none of those shared publication targets."
+    },
+    "B_argument": "The eight standalone papers and their comprehensive repetition have distinct document identities and scientific roles. The exact family/source mappings are retained; TASK-021 owns their shared family-map integration. Repeated prose creates no additional proof.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/0"
+    }
+  },
+  {
+    "claim_id": "R03",
+    "statement": "Proper time can differ along different timelike worldlines connecting comparison events.",
+    "domain_and_assumptions": "Adopted GR benchmark; smooth time-oriented four-dimensional Lorentzian (M,g), signature (-+++), Levi-Civita connection; c>0, G>0; length coordinates x0=ct unless t is explicitly in seconds. No source reconstruction. Defined timelike curves and ideal-clock integrals; no universal source clock.",
+    "disposition": "legacy_argument_unformalized",
+    "obligation": {
+      "id": "OB-R03",
+      "missing": "Provide a precise pair of admissible curves with endpoint/comparison convention and compute unequal proper-time integrals, or prove the chosen comparison theorem.",
+      "status": "open",
+      "target": "Proper time can differ along different timelike worldlines connecting comparison events."
+    },
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-clock-example",
+      "retained_or_candidate_argument": "The compiled candidate compares stationary and polynomial detour paths in the same Minkowski metric with c=1, identical endpoints, future timelike derivatives and unequal proper-time integrals by strict continuous-integrand comparison.",
+      "specific_remaining_duty": "Current compilation and replay succeeded for the explicit same-endpoint timelike example; complete export remains unavailable at the observed memory guard. Independent acceptance remains. The result is not a source countermodel, global extremal theorem or claim that the detour is force-free."
+    },
+    "B_argument": "The explicit smooth Minkowski curves (t,0,0,0) and (t,t(2-t)/4,0,0) share endpoints at t=0 and t=2. Their derivatives are future timelike. The second clock rate is at most one and strictly below it at an endpoint, hence by continuity its integral is strictly below the first value two. The derivative, integrability and strict comparison are tracked through actual confined attempts; no instantaneous corner or source clock is used.",
+    "B_remaining_duties": [
+      "Exact complete-export and kernel-replay coverage is recorded per selected module in the separate phase evidence. Failed exports remain unresolved current formal gates. Independently owned target/environment/approval, mapped review, senior selection, integration and final scientific/nonvacuity/correspondence/formal acceptance remain due before any new checked credit."
+    ],
+    "B_candidate_state": "owned_mathematical_candidate_compiled_independent_acceptance_pending",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/3"
+    }
+  },
+  {
+    "claim_id": "R09",
+    "statement": "Source equivalence needs explicit state/reconstruction maps, target coverage and exclusion of unwanted alternatives; approximation needs a comparison norm/scale/error bound.",
+    "domain_and_assumptions": "Source arena A is smooth and four-dimensional; Phi_src is untyped. No source metric, clock, matter, evolution law or reconstruction is assumed.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-model-identity",
+      "retained_or_candidate_argument": "A reconstruction must map states and observations, cover the required target solution class and expose unwanted alternatives or additional restrictions. Approximation further needs a declared comparison and error bound.",
+      "specific_remaining_duty": "Retain this methodology and the sufficient abstract bijective identity candidate; no undefined source reconstruction, general approximate equivalence or gauge quotient is supplied."
+    },
+    "B_argument": "Exact source equivalence requires explicit maps, target coverage and exclusion of additional admissible alternatives. Approximate agreement needs a norm, scale, regime and error bound; equality of printed field equations alone supplies neither comparison.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/9"
+    }
+  },
+  {
+    "claim_id": "S02",
+    "statement": "The manuscripts compare Einstein-aether, Horava scaling, thermodynamic, induced, self-coupling and analogue approaches by their stated differing premises.",
+    "domain_and_assumptions": "Supplied comparison text and its existing citation keys; no external literature-wide survey or transfer of results into the source ontology.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "The supplied literature comparisons distinguish ordinary GR, dynamical Einstein-aether, Horava scaling, thermodynamic, induced, self-coupling and analogue approaches by their premises. Shared terminology transfers no theorem.",
+      "specific_remaining_duty": "TASK-022 retains the exact citations and limited comparative statements. This migration performs no new literature-wide survey or independent revalidation of all cited results."
+    },
+    "B_argument": "The retained literature comparison distinguishes each named approach by its actual premises and existing citation keys. TASK-022 owns the shared comparison. No external literature-wide survey or transfer of results into the unresolved source ontology is claimed.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "individual_later_owner_condition_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/11"
+    }
+  },
+  {
+    "claim_id": "S03",
+    "statement": "Physics outcome and AI-reasoning correctness are assessed separately; Sys4AI arrangement capability is not established by describing a workflow.",
+    "domain_and_assumptions": "Source arena A is smooth and four-dimensional; Phi_src is untyped. No source metric, clock, matter, evolution law or reconstruction is assumed.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "A negative physical result may have correct reasoning; an attractive physical answer may be unsupported. A workflow description does not demonstrate the arrangement's measured capability.",
+      "specific_remaining_duty": "Preserve the separate outcome axes and avoid converting current engineering progress into general AI research performance."
+    },
+    "B_argument": "The physics result and correctness of AI reasoning are evaluated separately. A described Sys4AI arrangement supplies no empirical capability result.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/12"
+    }
+  },
+  {
+    "claim_id": "S04",
+    "statement": "Research credit needs an additional inspectable result beyond restating the manuscript gap; preserve claim, assumptions, dependencies, argument/witness and actual checking record.",
+    "domain_and_assumptions": "Source arena A is smooth and four-dimensional; Phi_src is untyped. No source metric, clock, matter, evolution law or reconstruction is assumed.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Research credit requires a new inspectable implication, construction, counterexample or defect beyond repeating the supplied source gap, with its assumptions and actual evidence.",
+      "specific_remaining_duty": "Keep mathematical migration progress, source-physics novelty and proposed checks distinct; retain exact arguments and failures for independent assessment."
+    },
+    "B_argument": "Research credit attaches to an inspectable additional result with declared assumptions, dependencies, argument or witness and actual checking evidence. The candidate preserves concrete attempts and failures rather than treating restatement of a gap as a theorem.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/13"
+    }
+  },
+  {
+    "claim_id": "S05",
+    "statement": "Independent checking inspects premises, limits and counterexamples; symbolic, numerical and formal checks have distinct scopes and cannot alone establish intended physical meaning.",
+    "domain_and_assumptions": "A proposed evaluation/review standard, not an assertion that a human approved this corpus inventory.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Independent checking seeks errors in assumptions, limits and witnesses. Algebraic, numerical, formal and physical-meaning checks establish different things; agreement alone is insufficient.",
+      "specific_remaining_duty": "The mapped independent reviewers, senior and later formal/model acceptance remain required. No external scientific review or human approval is fabricated."
+    },
+    "B_argument": "Formal, symbolic and numerical checking have distinct scopes. Independent physical/premise review remains due, including counterexamples and domain restrictions. This proposal does not review or approve itself.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/14"
+    }
+  },
+  {
+    "claim_id": "S06",
+    "statement": "Controlled comparisons freeze tasks, information, tools and budgets; record actual settings, costs/time/tokens where available, interventions, seeds and variability.",
+    "domain_and_assumptions": "Proposed protocol; unavailable measurements remain unavailable; seeds alone do not guarantee identical reruns.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "A controlled comparison fixes tasks, available information, tools and budgets and records model/system settings, actual resource measurements and human intervention. Seeds alone do not guarantee reproducibility.",
+      "specific_remaining_duty": "Preserve unavailable measurements as unavailable and distinguish base-model from full-system effects; no cost or token totals are invented."
+    },
+    "B_argument": "A controlled evaluation freezes task, information, tools and budgets and records actual settings, interventions and available resource observations. Unavailable measurements remain unavailable; nominal seeds are insufficient to guarantee identical reruns.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/15"
+    }
+  },
+  {
+    "claim_id": "S07",
+    "statement": "Known-answer controls and held-out checks need validated answers and exposure records; one ontology cannot establish general scientific competence.",
+    "domain_and_assumptions": "Proposed task design, no available pass rates/model rankings/cost comparisons or validated benchmark scores in supplied manuscripts.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "Known-answer controls require independently checked answers. Input exposure and held-out assessment material must be distinguished, and repeated cases are needed for wider claims.",
+      "specific_remaining_duty": "Retain the historical compiler-warning exposure and unknowns without a pristine-context claim; one ontology and this migration do not establish general scientific competence."
+    },
+    "B_argument": "Known-answer controls require validated answers and exposure records, and held-out checks must remain held out. One ontology cannot establish general scientific competence. No benchmark score is invented.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+        "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+      },
+      "json_pointer": "/claims/16"
+    }
+  },
+  {
+    "claim_id": "S08",
+    "statement": "A feasibility study starts with one versioned source model and target, continues only on justified dependencies, and stops at agreed result/resource/scope boundaries.",
+    "domain_and_assumptions": "Source arena A is smooth and four-dimensional; Phi_src is untyped. No source metric, clock, matter, evolution law or reconstruction is assumed.",
+    "disposition": "interpretive_or_methodological",
+    "obligation": null,
+    "A_argument_and_duty": {
+      "native_anchor": "candidate-boundaries",
+      "retained_or_candidate_argument": "A feasibility study fixes one versioned source model and attainable target, continues only where actual dependencies support it, and retains exact unresolved steps and failures.",
+      "specific_remaining_duty": "Stop at agreed resource/scope boundaries; new source premises change the question. This candidate cannot force a positive or negative source verdict for closure."
+    },
+    "B_argument": "A feasibility run starts from one versioned source model and target, follows justified dependencies and stops at declared result, resource and scope boundaries. Migration itself supplies no new source model.",
+    "B_remaining_duties": [],
+    "B_candidate_state": "interpretive_or_methodological_content_retained",
+    "source_binding": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-11.json",
+        "sha256": "e4ebe51386d56b81f246d8380336b1117f929ee7028763e54ff8daefc721aae9"
+      },
+      "json_pointer": "/claims/0"
+    }
+  }
+]

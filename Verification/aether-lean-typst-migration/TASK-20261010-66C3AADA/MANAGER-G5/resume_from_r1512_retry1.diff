@@ -1,0 +1,32 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/resume_from_r1512.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/resume_from_r1512_retry1.py
+@@ -18,16 +18,16 @@
+  'next_step':'Resume same SEN with unchanged exact inputs and committed1508 reads, then current admission/start/interface checkpoints and NEW release; finish outstanding synthesis before genuine acceptance and separate implementation/review gates.',
+  'blockers':[],'open_questions':[],'relevant_files':[]}
+ cmd=[PYTHON,'-B',str(ROOT/'.agents/skills/agent-task/scripts/task_state.py'),'--project-root',str(ROOT),'--format','json']
+-run('resume-r1512-execution-exec.json',cmd+['orchestrate',TASK,'--expected-revision','1512'],{'event':{'event_id':'G5-1513','actor':o['writer'],'execution_id':o['execution_id'],'generation':5,'kind':'execution.resume','data':{'settings':o['settings'],'reason':reason}},'response':response})
++run('resume-r1512-retry1-execution-exec.json',cmd+['orchestrate',TASK,'--expected-revision','1512'],{'event':{'event_id':'G5-1513','actor':o['writer'],'execution_id':o['execution_id'],'generation':5,'kind':'execution.resume','data':{'settings':o['settings'],'reason':reason}},'response':response})
+ assert state()['revision']==1513;print(json.dumps({'operation':'execution.resume','revision':1513}),flush=True)
+-run('resume-r1512-task-exec.json',cmd+['record-response',TASK,'--expected-revision','1513'],dict(response,actor=o['writer'],execution_id=o['execution_id'],generation=5,status_after='open',status_reason=reason))
++run('resume-r1512-retry1-task-exec.json',cmd+['record-response',TASK,'--expected-revision','1513'],dict(response,actor=o['writer'],execution_id=o['execution_id'],generation=5,status_after='open',status_reason=reason))
+ assert state()['revision']==1514;print(json.dumps({'operation':'Task open','revision':1514}),flush=True)
+-current=run('resume-r1512-plan-before.json',CMD+['show',PLAN]);m=current['plan'];before=current['data']['canonical']
++current=run('resume-r1512-retry1-plan-before.json',CMD+['show',PLAN]);m=current['plan'];before=current['data']['canonical']
+ assert m['revision']==470 and m['plan_status']=='paused' and m['sha256']==cp['plan']['current']['sha256']
+-run('resume-r1512-plan-exec.json',CMD+['set-status',PLAN,'--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--status','in_progress','--reason',reason,'--confirmed'])
+-current=run('resume-r1512-plan-after-status.json',CMD+['show',PLAN]);m=current['plan']
+-run('resume-r1512-unit-exec.json',CMD+['update-task',PLAN,'TASK-015','--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--input','-'],{'patch':{'status':'in_progress','pause_reason':None},'summary':'Resume original015 while affected projector/scientific dependencies are renewed; retain all completed evidence, individual obligations and full later scope.','authority_basis':AUTH})
+-run('resume-r1512-task-validation.json',cmd+['validate',TASK]);run('resume-r1512-plan-validation.json',CMD+['validate',PLAN])
++run('resume-r1512-retry1-plan-exec.json',CMD+['set-status',PLAN,'--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--status','in_progress','--reason',reason,'--confirmed'])
++current=run('resume-r1512-retry1-plan-after-status.json',CMD+['show',PLAN]);m=current['plan']
++run('resume-r1512-retry1-unit-exec.json',CMD+['update-task',PLAN,'TASK-015','--expect-revision',str(m['revision']),'--expect-sha256',m['sha256'],'--input','-'],{'patch':{'status':'in_progress','pause_reason':None},'summary':'Resume original015 while affected projector/scientific dependencies are renewed; retain all completed evidence, individual obligations and full later scope.','authority_basis':AUTH})
++run('resume-r1512-retry1-task-validation.json',cmd+['validate',TASK]);run('resume-r1512-retry1-plan-validation.json',CMD+['validate',PLAN])
+ s=state();p=json.loads((ROOT/cp['plan']['current']['path']).read_bytes())
+ assert s['revision']==1514 and s['status']=='open' and s['orchestration']['stage']=='active'
+ assert p['revision']==472 and p['status']=='in_progress' and len(p['requirements'])==33 and len(p['tasks'])==34
+@@ -36,4 +36,4 @@
+  for k in ('task_id','title','action','requirement_ids','dependencies','design_basis','acceptance_criteria','verification_steps','target_artifacts','phase_id','parallel_group','risks'):assert old[k]==new[k],(old['task_id'],k)
+ out={'task':ref(TASKDIR/'task.json'),'task_revision':s['revision'],'task_status':s['status'],'stage':s['orchestration']['stage'],'writer':s['orchestration']['writer'],'generation':5,'plan':ref(cp['plan']['current']['path']),'plan_revision':p['revision'],'plan_status':p['status'],'unit015':next(t['status'] for t in p['tasks'] if t['task_id']=='TASK-015'),'preflight':pre,'workers':'Same SEN remains canonically completed round9 with actual stopped native receipt and partial work; assignment.resume and new admission/release remain pending.','root_session':'Rootd65307 return collection retained; no duplicate.','native_goal':'Root directly reports active; no G5 goal mutation.','next':'Commit same-SEN assignment.resume for exact unchanged inputs, then same-native followup, current admission/checkpoints and NEW substantive release; no repeated native qualification.'}
+ assert out['unit015']=='in_progress'
+-print(json.dumps({'outcome':keep('resume-r1512-outcome.json',out),**out}),flush=True)
++print(json.dumps({'outcome':keep('resume-r1512-retry1-outcome.json',out),**out}),flush=True)

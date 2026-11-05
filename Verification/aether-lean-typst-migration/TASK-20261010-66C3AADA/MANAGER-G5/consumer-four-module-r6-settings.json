@@ -1,0 +1,72 @@
+{
+  "at": "2026-10-25T18:20:39.725329+00:00",
+  "method": "Read-only exact native registry metadata/parent links; no rollout payloads or peer finals",
+  "rows": [
+    {
+      "id": "01a12668-55c4-7ab3-a040-31cc870dd8b3",
+      "source": "vscode",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a12735-fd3b-72c0-9878-0ae247bda68b",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12668-55c4-7ab3-a040-31cc870dd8b3\",\"depth\":1,\"agent_path\":\"/root/migration_manager_g5\",\"agent_nickname\":\"Tesla\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    },
+    {
+      "id": "01a13653-44ec-7301-9e6d-889d49469be6",
+      "source": "{\"subagent\":{\"thread_spawn\":{\"parent_thread_id\":\"01a12735-fd3b-72c0-9878-0ae247bda68b\",\"depth\":2,\"agent_path\":\"/root/migration_manager_g5/delivery_consumer\",\"agent_nickname\":\"Carson\",\"agent_role\":null}}}",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "xhigh"
+    }
+  ],
+  "native_equality": true,
+  "effective_model": "gpt-6-astra",
+  "effective_effort": "xhigh",
+  "config_sha256": "a9eed9a47c0f02c40d6c468f4c9da7c2f032abb029a5f8fcd1c215cc93822d72",
+  "global_default": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh"
+  },
+  "agent_overrides": {},
+  "project_override": false,
+  "mutation": false,
+  "retained_actual_completion": {
+    "changes": [
+      {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-DELIVERY-CHECK/round5/result-leaf.json",
+        "sha256": "06ea77011913dd06321d582d5afad193654ace34871c5d4c2bb2b3ba441d2207"
+      }
+    ],
+    "receipt": {
+      "result": {
+        "agents": [
+          {
+            "agent_name": "/root/migration_manager_g5/delivery_consumer",
+            "agent_status": "completed"
+          }
+        ]
+      },
+      "tool": "collaboration.list_agents"
+    }
+  },
+  "retained_stop_evidence": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/consumer-runtime-r5-final-native-observation.json",
+    "sha256": "9e1b5bb46bef66e094376882e02578feeeb7eef52df7abf7fde2b5e904730f81"
+  },
+  "actual_narrow_roster": {
+    "tool": "collaboration.list_agents",
+    "arguments": {
+      "path_prefix": "/root/migration_manager_g5/delivery_consumer"
+    },
+    "result": {
+      "agents": []
+    }
+  },
+  "roster_limit": "Current omission is not terminal evidence; retained actual R5 completed/stop receipt exactly matches latest canonical observation.",
+  "capacity": 4,
+  "available_slots": 2,
+  "capacity_basis": "Root and same manager active. Delivery R9 actual completed and canonically reconciled; all other workers terminal with no additional wake. Foundations remains sealed/stopped.",
+  "role_pair_full_read": "Complete current physics-delivery-engineer pair read in this preflight tool call; same exact pair hashes as current canonical assignment and fresh catalog."
+}

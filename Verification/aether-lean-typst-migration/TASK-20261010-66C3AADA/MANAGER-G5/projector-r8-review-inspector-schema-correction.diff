@@ -1,0 +1,21 @@
+--- inspect_projector_reviews_four_module_r8-v2.py
++++ inspect_projector_reviews_four_module_r8-v3.py
+@@ -48,7 +48,7 @@
+   assert fresh.get('native_calls',fresh.get('native_calls_during_final_read'))==0
+   assert fresh.get('process_entry_attempts',fresh.get('entry_attempts'))==[]
+   auditref=r['pure_evidence_audit'] if tag=='RA' else r['operational_audit']['report'];audit=load(auditref['path'])
+-  assert audit['status']=='passed' and audit['native_calls']==0 and audit['native_entry_attempts']==0
++  assert audit['status']=='passed' and audit['native_calls']==0 and audit['native_entry_attempts']==[]
+   extra=[a,c,detail,inspection,manifest,fresh,audit,layout,load(r['contract']['path']),load(r['first_assessment']['path'])]
+   native=[]
+   for op in ['compile_run','query_run','pdf_run']:
+@@ -64,7 +64,8 @@
+    ckrefs=r['collaboration_checkpoints'];checkpoint_summary=[]
+    for k in ckrefs:
+     kobj=load(k['path']);extra.append(kobj)
+-    for v in kobj['results']:
++    checkpoint_refs=kobj['results'] if 'results' in kobj else kobj['digest_pages']+[kobj['pending']]
++    for v in checkpoint_refs:
+      child=load(v['path']);extra.append(child);assert child['exit_code']==0 and child['child_terminal_reaped'];z=json.loads(child['stdout']);assert not z.get('items',z.get('requests',[])) and z.get('remaining',0)==0;checkpoint_summary.append({'reference':v,'exit_code':0,'empty':True})
+   else:
+    assert terms['active_handles']==[] and terms['all_prior_helpers_terminal'];checkpoint_summary=[]

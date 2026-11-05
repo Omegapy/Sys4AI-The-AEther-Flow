@@ -1,0 +1,23 @@
+{
+  "kind": "manager_pending_payload_caller_failure",
+  "actual_tool": {
+    "chunk_id": "324b2b",
+    "exit_code": 1,
+    "output": "AssertionError at inline line16 after pending subprocess"
+  },
+  "original_payload": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-IMPL-reader-round5-manager-pending-payload.json",
+    "sha256": "185c9108e16c069ea268dd31d87b5a8b7e249aa58a1587868c5c84a92b7456d2"
+  },
+  "boundary": "Initial digest returned success and completed before pending call; its in-memory output and pending raw return were not saved by that failed inline caller, so neither is claimed as retained current evidence. No canonical or worker work was dispatched. Exact original payload remains.",
+  "source_diagnosis": "collaborate.py pending branch accesses supplied[recipient]; original supplied subtask/limit and omitted recipient. Actual child stdout/stderr was not retained, so no invented returned error label.",
+  "source_reads": [
+    "5f0336",
+    "82cde3"
+  ],
+  "correction": "Use exact existing public recipient/operation_id shape and save every raw child outcome before assertions. Complete current digest is re-observed for retained evidence.",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "e1511238675918a419d85640848aea8e05e63c04e047a21d25a2b9a7fff1fb24"
+  }
+}

@@ -1,0 +1,11 @@
+--- inspect_corpus_impl_round4_reads-before-write-shape.py
++++ inspect_corpus_impl_round4_reads.py
+@@ -37,7 +37,7 @@
+ assert obs['task_revision'] == s['revision'] and obs['task_sha256'] == ref(TASKDIR / 'task.json')['sha256']
+ for key in ('assignment_id','native_id','state','function','round','baseline','acceptance_id','settings','role'):
+     assert obs['own_fields'][key] == a[key], key
+-assert obs['writes'] == a['fit']['writes'] == c['scope']
++assert obs['writes'] == a['fit']['writes'] == c['writes']
+ assert obs['context_matches_prepared'] and obs['acceptance_matches_capture1368']
+ coverage = v['current_worker_context_coverage']
+ assert [two(r['reference']) for r in coverage] == a['context']

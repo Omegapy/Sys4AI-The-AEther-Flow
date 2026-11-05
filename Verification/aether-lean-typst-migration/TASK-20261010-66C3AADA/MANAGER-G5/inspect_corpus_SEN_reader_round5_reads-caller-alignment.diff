@@ -1,0 +1,20 @@
+--- Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_corpus_SEN_reader_round5_reads-before-caller-alignment.py
++++ Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/inspect_corpus_SEN_reader_round5_reads.py
+@@ -33,7 +33,7 @@
+ assert projection=={k:a[k] for k in projection}
+ assert a['context']==prepared['context']
+ assert ack['native_id']==a['native_id'] and c['role']==a['role']
+-assert two(ack['baseline'])==c['baseline'] and two(ack['common_packet'])==c['inputs']
++assert two(ack['baseline'])==c['baseline'] and two(ack['common_packet']) in c['inputs']
+ assert ack['scope_understood']['criteria']==c['criteria']
+ assert ack['scope_understood']['writes']==c['writes']
+ assert ack['actual_settings']['model']=='gpt-6-astra' and ack['actual_settings']['effort']=='xhigh' and not ack['actual_settings']['overrides']
+@@ -51,7 +51,7 @@
+ paths=fresh_paths|{r['path'] for r in ack['retained_exact_full_reads']+ack['retained_historical_reads']}
+ paths|={r['reference']['path'] for r in ack['fresh_field_composed_reads']+ack['fresh_exact_embedded_reads']}
+ # The selected canonical prior synthesis is the exact owned, personally authored artifact.
+-canonical=artifact_ref(s,'G5-CORPUS-SEN-R4-SYNTHESIS')
++canonical=artifact_ref('G5-CORPUS-SEN-R4-SYNTHESIS')
+ assert (ROOT/canonical['path']).read_bytes()==(W/'round4/synthesis.json').read_bytes()
+ paths.add(canonical['path'])
+ assert set(c['required_reads'])<=paths
