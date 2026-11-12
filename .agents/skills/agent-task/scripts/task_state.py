@@ -125,7 +125,7 @@ TASK_ENCODING_CUTOVER_BYTES = 1_000_000
 # Exact selected-project maintenance input; no caller-controlled capacity flag.
 CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
 CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
-MIGRATION_CAPACITY_POLICY_SHA256 = "427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320"
+MIGRATION_CAPACITY_POLICY_SHA256 = "93ee94c274820fc0c9b5bd5821bfe1145e2228596552daa1ab396626a573d86c"
 MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 MAX_RESPONSE_BYTES = 250_000
 MAX_NAME = 300
@@ -519,6 +519,53 @@ def capacity_digest(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def _capacity_successor(extension: dict[str, Any], entry: dict[str, Any], revision: int) -> bool:
+    """Admit only the exact reviewed replacement and its bounded successor."""
+    selected = entry.get("successor")
+    if selected is None:
+        return False
+    if (extension.get("version") != 1
+            or extension.get("generation") != selected["generation"]
+            or extension.get("bootstrap") != selected["bootstrap"]
+            or revision <= selected["predecessor_revision"]):
+        return False
+    events = extension["events"]
+    boundary = selected["event_count"]
+    if len(events) <= boundary or capacity_digest(events[:boundary]) != selected["event_prefix_sha256"]:
+        return False
+    replacement = events[boundary]
+    if not isinstance(replacement, dict):
+        return False
+    event = {key: value for key, value in replacement.items() if key not in ("revision", "sha256")}
+    if (replacement.get("revision") != selected["predecessor_revision"] + 1
+            or replacement.get("event_id") != selected["replacement_event_id"]
+            or replacement.get("sha256") != selected["replacement_event_sha256"]
+            or capacity_digest(event) != selected["replacement_event_sha256"]):
+        return False
+    stage = extension.get("stage")
+    writer = extension.get("writer")
+    manager_id = extension.get("manager_id")
+    assignments = extension.get("assignments")
+    if not isinstance(assignments, dict):
+        return False
+    if manager_id is None:
+        return (revision == selected["predecessor_revision"] + 1
+                and stage == "stopped" and writer == selected["bootstrap"]
+                and all(isinstance(a, dict) and a.get("state") == "revoked" for a in assignments.values()))
+    if manager_id != selected["manager_id"]:
+        return False
+    assignment = assignments.get(manager_id)
+    if not isinstance(assignment, dict) or assignment.get("generation") != selected["generation"]:
+        return False
+    if stage == "reserved":
+        return writer == selected["bootstrap"] and assignment.get("native_id") is None
+    if assignment.get("native_id") != selected["writer"]:
+        return False
+    if stage == "receipt_recorded":
+        return writer == selected["bootstrap"]
+    return writer == selected["writer"]
+
+
 def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
     entry = capacity_policy(folder)
     if entry is None:
@@ -530,17 +577,39 @@ def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
     events = extension.get("events", [])
     if (state.get("task_id") != entry["task_id"]
             or type(revision) is not int or revision < entry["admitted_revision"]
-            or any(extension.get(key) != entry[key] for key in ("writer", "execution_id", "generation", "manager_id"))
+            or extension.get("execution_id") != entry["execution_id"]
             or capacity_digest({key: state.get(key) for key in entry["identity_fields"]}) != entry["identity_sha256"]
             or not isinstance(events, list) or len(events) < entry["events_count"]
             or capacity_digest(events[:entry["events_count"]]) != entry["events_sha256"]
-            or capacity_digest(extension.get("history")) != entry["history_sha256"]):
+            or capacity_digest(extension.get("history")) != entry["history_sha256"]
+            or (any(extension.get(key) != entry[key] for key in ("writer", "generation", "manager_id"))
+                and not _capacity_successor(extension, entry, revision))):
         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_ANCESTRY", "Task differs from the admitted identity, writer, generation or history.")
     if revision == entry["admitted_revision"]:
         raw = task_json_encoding(canonical_state(state))
         if hashlib.sha256(raw.encode("utf-8")).hexdigest() != entry["admitted_sha256"]:
             raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The admitted Task revision differs from its exact preimage.")
     return entry["state_max_bytes"]
+
+
+def retained_task_verifications(state: dict[str, Any], folder: Path):
+    """Read the reviewed predecessor once for a selected successor operation."""
+    if state.get("schema_version") != 2:
+        return None
+    entry = capacity_policy(folder)
+    selected = entry.get("successor") if entry else None
+    if not selected or state["orchestration"]["generation"] != selected["generation"]:
+        return None
+    source = selected["predecessor"]
+    snapshot = orchestration_call(orch.confined, folder.parent.parent, source["path"])
+    check_regular_file(snapshot, "retained verification source")
+    with snapshot.open("rb") as handle:
+        raw = handle.read(entry["state_max_bytes"] + 1)
+    if len(raw) > entry["state_max_bytes"] or hashlib.sha256(raw).hexdigest() != source["sha256"]:
+        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The retained verification source changed after review.")
+    predecessor, _ = decode_json_file(raw, snapshot, "retained verification source")
+    state_capacity(predecessor, folder)
+    return predecessor, frozenset(selected["retained_subtasks"])
 
 
 def _plain_encoding_tree(value: Any) -> bool:
@@ -670,19 +739,50 @@ def atomic_write_json(path: Path, value: dict[str, Any]) -> None:
     atomic_write_text(path, json_text(value))
 
 
-def intent_capacity(value: dict[str, Any], folder: Path | None) -> int:
+def _capacity_intent_owner(value: dict[str, Any], extension: dict[str, Any], entry: dict[str, Any]) -> bool:
+    selected = entry.get("successor")
+    if not selected or extension.get("generation") != selected["generation"]:
+        return value.get("actor") == entry["writer"] and value.get("generation") == entry["generation"]
+    if value["expected_revision"] == selected["predecessor_revision"]:
+        return (value.get("actor") == selected["bootstrap"]
+                and value.get("generation") == entry["generation"]
+                and value.get("command") == "orchestrate"
+                and value.get("event_id") == selected["replacement_event_id"]
+                and value.get("event_sha256") == selected["replacement_event_sha256"]
+                and value.get("pre_state_sha256") == selected["predecessor"]["sha256"])
+    if value.get("generation") != selected["generation"]:
+        return False
+    if value.get("actor") == extension["writer"]:
+        return True
+    # The ordinary activation transaction starts under the bootstrap actor and
+    # commits the writer handoff in its post-state.
+    last = extension["events"][-1]
+    return (isinstance(last, dict)
+            and value.get("actor") == selected["bootstrap"] == last.get("actor")
+            and value.get("command") == "orchestrate"
+            and last.get("kind") == "manager.activate"
+            and last.get("revision") == value["expected_revision"] + 1
+            and last.get("generation") == selected["generation"]
+            and last.get("event_id") == value.get("event_id")
+            and last.get("sha256") == value.get("event_sha256")
+            and capacity_digest({key: item for key, item in last.items() if key not in ("revision", "sha256")}) == last.get("sha256"))
+
+
+def intent_capacity(value: dict[str, Any], folder: Path | None = None) -> int:
     entry = capacity_policy(folder)
     if entry is None or value.get("task_id") != entry["task_id"]:
         return MAX_JSON_BYTES
     planned = value.get("planned_state")
     if (value.get("schema_version") != 2 or not isinstance(planned, dict)
-            or any(value.get(key) != entry[bound] for key, bound in (("actor", "writer"), ("execution_id", "execution_id"), ("generation", "generation")))
+            or value.get("execution_id") != entry["execution_id"]
             or type(value.get("expected_revision")) is not int
             or value["expected_revision"] < entry["admitted_revision"]
             or planned.get("revision") != value["expected_revision"] + 1
             or (value["expected_revision"] == entry["admitted_revision"] and value.get("pre_state_sha256") != entry["admitted_sha256"])):
         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent differs from the selected Task owner or admitted revision.")
     state_capacity(planned, folder)
+    if not _capacity_intent_owner(value, planned["orchestration"], entry):
+        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent differs from the selected Task owner or reviewed handoff.")
     if hashlib.sha256(task_json_text(planned, folder).encode("utf-8")).hexdigest() != value.get("post_state_sha256"):
         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent post-state digest differs from the selected encoding.")
     return entry["intent_max_bytes"]
@@ -2275,7 +2375,8 @@ def response_transaction(
                     target = choose_status(command, payload, state)
                     validate_transition_authority(command, payload, state, target)
                     if command != "orchestrate":
-                        reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
+                        with orch.using_retained_verifications(retained_task_verifications(state, folder)):
+                            reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
                 timestamp = now_local()
                 updated = apply_state_updates(state, payload, target, timestamp)
                 if reopened_orchestration is not None:
@@ -2284,7 +2385,8 @@ def response_transaction(
                     updated.update(schema_version=2, orchestration=orch.empty())
                     artifact_writes = [{"path": "artifacts/orchestration/legacy-v1-" + payload["legacy_sha256"] + ".json", "content": original_bytes}]
                 elif event is not None:
-                    updated["orchestration"], artifact_writes = orchestration_call(orch.apply, state, event, project_root, folder, list(catalog["states"].values()))
+                    with orch.using_retained_verifications(retained_task_verifications(state, folder)):
+                        updated["orchestration"], artifact_writes = orchestration_call(orch.apply, state, event, project_root, folder, list(catalog["states"].values()))
                     # Typed events may not smuggle a lifecycle transition through response.status_after.
                     if target != state["status"]:
                         raise TaskError(EXIT_INVALID, "ORCH_EVENT_LIFECYCLE", "Record the typed event first; use the separately gated lifecycle command.")

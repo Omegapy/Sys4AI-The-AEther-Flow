@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 40, in failure
+    function()
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 167, in <lambda>
+    failure(lambda: native_read(new, task, binding), "ORCH_EVIDENCE_CHANGED")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 90, in native_read
+    return source_records.admitted_scope(binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/tools/physics/source_records.py", line 217, in admitted_scope
+    (owner.orch.versioned(check) if owner._collaboration_profile == 'current' else check)(task)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 47, in wrapped
+    return function(value, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/collaboration_task.py", line 60, in read
+    return function(task, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/tools/physics/source_records.py", line 214, in check
+    owner.orch.current_subtask(o, a['subtask_id'], current, ROOT, folder)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 555, in wrapped
+    value = function(o, sid, task, root, folder,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 578, in current_subtask
+    verified_current(o, dep, task, root, folder)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 1167, in verified_current
+    for aid in verification['artifacts']: evidence_current(o, aid, folder)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 529, in evidence_current
+    need(sha(p.read_bytes()) == a['sha256'], 'ORCH_ARTIFACT_CHANGED', 'Referenced immutable artifact bytes changed.')
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/agent-task/scripts/orchestration_state.py", line 63, in need
+    raise OrchestrationError(code, message)
+sys4ai_orchestration_state.OrchestrationError: Referenced immutable artifact bytes changed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 209, in <module>
+    print(json.dumps(run(), indent=2))
+                     ^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 167, in run
+    failure(lambda: native_read(new, task, binding), "ORCH_EVIDENCE_CHANGED")
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retained-consumer-r1608/check_readers.py", line 43, in failure
+    assert observed == expected, (type(exc).__name__, observed, expected)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('OrchestrationError', 'ORCH_ARTIFACT_CHANGED', 'ORCH_EVIDENCE_CHANGED')

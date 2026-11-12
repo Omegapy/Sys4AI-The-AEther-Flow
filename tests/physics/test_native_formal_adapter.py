@@ -152,14 +152,18 @@ class TrustedReferenceRecognition(unittest.TestCase):
 
 class SelectedOutputLimits(unittest.TestCase):
     @contextmanager
-    def profile(self, limit):
-        # Isolated current-runner fixtures, not published or qualified profiles.
-        # Keep the historical R10 profile byte-exact and validate the real gate.
+    def profile(self, limit, *, memory=None):
+        # Use the exact selected four-module fixture without changing its bytes.
         from run_confined import NATIVE_DEFAULTS
-        profile=load_json(reference(load_json(WORK/'round10/profile.json')))
+        profile=load_json(reference({
+            'path':'control_records/physics/native-profiles/human-authorized-four-module-v1-r12.json',
+            'sha256':'8984d585eaf3725d9da7b77a6faabba61f2ba5c363a3a4af81985e130ff96a01',
+        }))
         profile['runner']=native_ref(ROOT/'tools/physics/run_confined.py')
         profile['purpose']='initial_qualification'
         profile['limits']=dict(NATIVE_DEFAULTS,staging_output_bytes=limit)
+        if memory is not None:
+            profile['limits']['observed_rss_bytes']=memory
         with tempfile.TemporaryDirectory(prefix='selected-output-',dir=WORK) as temporary:
             yield formal_check._write_once(Path(temporary)/'profile.json',profile)
 
@@ -175,6 +179,20 @@ class SelectedOutputLimits(unittest.TestCase):
     def test_profile_above_authorized_ceiling_is_rejected(self):
         from run_confined import native_profile
         with self.profile(2_000_000_001) as ref:
+            with self.assertRaisesRegex(RecordError,'native_limit_ceiling'):native_profile(ref)
+
+    def test_selected_memory_ceiling_preserves_native_default(self):
+        from run_confined import native_profile,NATIVE_DEFAULTS,NATIVE_MAXIMA
+        self.assertEqual(NATIVE_DEFAULTS['observed_rss_bytes'],4 << 30)
+        self.assertEqual(NATIVE_MAXIMA['observed_rss_bytes'],8 << 30)
+        for memory in (4 << 30,8 << 30):
+            with self.subTest(memory=memory),self.profile(2_000_000_000,memory=memory) as ref:
+                limits=dict(NATIVE_DEFAULTS,staging_output_bytes=2_000_000_000,observed_rss_bytes=memory)
+                self.assertEqual(native_profile(ref)['limits'],limits)
+
+    def test_profile_above_authorized_memory_ceiling_is_rejected(self):
+        from run_confined import native_profile
+        with self.profile(2_000_000_000,memory=(8 << 30)+1) as ref:
             with self.assertRaisesRegex(RecordError,'native_limit_ceiling'):native_profile(ref)
 
     def test_raw_reader_uses_selected_profile_before_opening_output(self):

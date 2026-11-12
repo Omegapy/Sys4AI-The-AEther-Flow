@@ -1,0 +1,550 @@
+--- a/.agents/skills/agent-task/scripts/task_state.py
++++ b/.agents/skills/agent-task/scripts/task_state.py
+@@ -125,7 +125,7 @@
+ # Exact selected-project maintenance input; no caller-controlled capacity flag.
+ CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+ CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+-MIGRATION_CAPACITY_POLICY_SHA256 = "427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320"
++MIGRATION_CAPACITY_POLICY_SHA256 = "0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b"
+ MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+@@ -519,6 +519,53 @@
+     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+ 
+ 
++def _capacity_successor(extension: dict[str, Any], entry: dict[str, Any], revision: int) -> bool:
++    """Admit only the exact reviewed replacement and its bounded successor."""
++    selected = entry.get("successor")
++    if selected is None:
++        return False
++    if (extension.get("version") != 1
++            or extension.get("generation") != selected["generation"]
++            or extension.get("bootstrap") != selected["bootstrap"]
++            or revision <= selected["predecessor_revision"]):
++        return False
++    events = extension["events"]
++    boundary = selected["event_count"]
++    if len(events) <= boundary or capacity_digest(events[:boundary]) != selected["event_prefix_sha256"]:
++        return False
++    replacement = events[boundary]
++    if not isinstance(replacement, dict):
++        return False
++    event = {key: value for key, value in replacement.items() if key not in ("revision", "sha256")}
++    if (replacement.get("revision") != selected["predecessor_revision"] + 1
++            or replacement.get("event_id") != selected["replacement_event_id"]
++            or replacement.get("sha256") != selected["replacement_event_sha256"]
++            or capacity_digest(event) != selected["replacement_event_sha256"]):
++        return False
++    stage = extension.get("stage")
++    writer = extension.get("writer")
++    manager_id = extension.get("manager_id")
++    assignments = extension.get("assignments")
++    if not isinstance(assignments, dict):
++        return False
++    if manager_id is None:
++        return (revision == selected["predecessor_revision"] + 1
++                and stage == "stopped" and writer == selected["bootstrap"]
++                and all(isinstance(a, dict) and a.get("state") == "revoked" for a in assignments.values()))
++    if manager_id != selected["manager_id"]:
++        return False
++    assignment = assignments.get(manager_id)
++    if not isinstance(assignment, dict) or assignment.get("generation") != selected["generation"]:
++        return False
++    if stage == "reserved":
++        return writer == selected["bootstrap"] and assignment.get("native_id") is None
++    if assignment.get("native_id") != selected["writer"]:
++        return False
++    if stage == "receipt_recorded":
++        return writer == selected["bootstrap"]
++    return writer == selected["writer"]
++
++
+ def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
+     entry = capacity_policy(folder)
+     if entry is None:
+@@ -530,17 +577,39 @@
+     events = extension.get("events", [])
+     if (state.get("task_id") != entry["task_id"]
+             or type(revision) is not int or revision < entry["admitted_revision"]
+-            or any(extension.get(key) != entry[key] for key in ("writer", "execution_id", "generation", "manager_id"))
++            or extension.get("execution_id") != entry["execution_id"]
+             or capacity_digest({key: state.get(key) for key in entry["identity_fields"]}) != entry["identity_sha256"]
+             or not isinstance(events, list) or len(events) < entry["events_count"]
+             or capacity_digest(events[:entry["events_count"]]) != entry["events_sha256"]
+-            or capacity_digest(extension.get("history")) != entry["history_sha256"]):
++            or capacity_digest(extension.get("history")) != entry["history_sha256"]
++            or (any(extension.get(key) != entry[key] for key in ("writer", "generation", "manager_id"))
++                and not _capacity_successor(extension, entry, revision))):
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_ANCESTRY", "Task differs from the admitted identity, writer, generation or history.")
+     if revision == entry["admitted_revision"]:
+         raw = task_json_encoding(canonical_state(state))
+         if hashlib.sha256(raw.encode("utf-8")).hexdigest() != entry["admitted_sha256"]:
+             raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The admitted Task revision differs from its exact preimage.")
+     return entry["state_max_bytes"]
++
++
++def retained_task_verifications(state: dict[str, Any], folder: Path):
++    """Read the reviewed predecessor once for a selected successor operation."""
++    if state.get("schema_version") != 2:
++        return None
++    entry = capacity_policy(folder)
++    selected = entry.get("successor") if entry else None
++    if not selected or state["orchestration"]["generation"] != selected["generation"]:
++        return None
++    source = selected["predecessor"]
++    snapshot = orchestration_call(orch.confined, folder.parent.parent, source["path"])
++    check_regular_file(snapshot, "retained verification source")
++    with snapshot.open("rb") as handle:
++        raw = handle.read(entry["state_max_bytes"] + 1)
++    if len(raw) > entry["state_max_bytes"] or hashlib.sha256(raw).hexdigest() != source["sha256"]:
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The retained verification source changed after review.")
++    predecessor, _ = decode_json_file(raw, snapshot, "retained verification source")
++    state_capacity(predecessor, folder)
++    return predecessor, frozenset(selected["retained_subtasks"])
+ 
+ 
+ def _plain_encoding_tree(value: Any) -> bool:
+@@ -670,19 +739,50 @@
+     atomic_write_text(path, json_text(value))
+ 
+ 
+-def intent_capacity(value: dict[str, Any], folder: Path | None) -> int:
++def _capacity_intent_owner(value: dict[str, Any], extension: dict[str, Any], entry: dict[str, Any]) -> bool:
++    selected = entry.get("successor")
++    if not selected or extension.get("generation") != selected["generation"]:
++        return value.get("actor") == entry["writer"] and value.get("generation") == entry["generation"]
++    if value["expected_revision"] == selected["predecessor_revision"]:
++        return (value.get("actor") == selected["bootstrap"]
++                and value.get("generation") == entry["generation"]
++                and value.get("command") == "orchestrate"
++                and value.get("event_id") == selected["replacement_event_id"]
++                and value.get("event_sha256") == selected["replacement_event_sha256"]
++                and value.get("pre_state_sha256") == selected["predecessor"]["sha256"])
++    if value.get("generation") != selected["generation"]:
++        return False
++    if value.get("actor") == extension["writer"]:
++        return True
++    # The ordinary activation transaction starts under the bootstrap actor and
++    # commits the writer handoff in its post-state.
++    last = extension["events"][-1]
++    return (isinstance(last, dict)
++            and value.get("actor") == selected["bootstrap"] == last.get("actor")
++            and value.get("command") == "orchestrate"
++            and last.get("kind") == "manager.activate"
++            and last.get("revision") == value["expected_revision"] + 1
++            and last.get("generation") == selected["generation"]
++            and last.get("event_id") == value.get("event_id")
++            and last.get("sha256") == value.get("event_sha256")
++            and capacity_digest({key: item for key, item in last.items() if key not in ("revision", "sha256")}) == last.get("sha256"))
++
++
++def intent_capacity(value: dict[str, Any], folder: Path | None = None) -> int:
+     entry = capacity_policy(folder)
+     if entry is None or value.get("task_id") != entry["task_id"]:
+         return MAX_JSON_BYTES
+     planned = value.get("planned_state")
+     if (value.get("schema_version") != 2 or not isinstance(planned, dict)
+-            or any(value.get(key) != entry[bound] for key, bound in (("actor", "writer"), ("execution_id", "execution_id"), ("generation", "generation")))
++            or value.get("execution_id") != entry["execution_id"]
+             or type(value.get("expected_revision")) is not int
+             or value["expected_revision"] < entry["admitted_revision"]
+             or planned.get("revision") != value["expected_revision"] + 1
+             or (value["expected_revision"] == entry["admitted_revision"] and value.get("pre_state_sha256") != entry["admitted_sha256"])):
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent differs from the selected Task owner or admitted revision.")
+     state_capacity(planned, folder)
++    if not _capacity_intent_owner(value, planned["orchestration"], entry):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent differs from the selected Task owner or reviewed handoff.")
+     if hashlib.sha256(task_json_text(planned, folder).encode("utf-8")).hexdigest() != value.get("post_state_sha256"):
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_INTENT", "Intent post-state digest differs from the selected encoding.")
+     return entry["intent_max_bytes"]
+@@ -2275,7 +2375,8 @@
+                     target = choose_status(command, payload, state)
+                     validate_transition_authority(command, payload, state, target)
+                     if command != "orchestrate":
+-                        reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
++                        with orch.using_retained_verifications(retained_task_verifications(state, folder)):
++                            reopened_orchestration = orchestration_call(orch.lifecycle, state, payload, command, target, project_root, folder)
+                 timestamp = now_local()
+                 updated = apply_state_updates(state, payload, target, timestamp)
+                 if reopened_orchestration is not None:
+@@ -2284,7 +2385,8 @@
+                     updated.update(schema_version=2, orchestration=orch.empty())
+                     artifact_writes = [{"path": "artifacts/orchestration/legacy-v1-" + payload["legacy_sha256"] + ".json", "content": original_bytes}]
+                 elif event is not None:
+-                    updated["orchestration"], artifact_writes = orchestration_call(orch.apply, state, event, project_root, folder, list(catalog["states"].values()))
++                    with orch.using_retained_verifications(retained_task_verifications(state, folder)):
++                        updated["orchestration"], artifact_writes = orchestration_call(orch.apply, state, event, project_root, folder, list(catalog["states"].values()))
+                     # Typed events may not smuggle a lifecycle transition through response.status_after.
+                     if target != state["status"]:
+                         raise TaskError(EXIT_INVALID, "ORCH_EVENT_LIFECYCLE", "Record the typed event first; use the separately gated lifecycle command.")
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -6,6 +6,7 @@
+ from __future__ import annotations
+ 
+ import copy
++from contextlib import contextmanager
+ from contextvars import ContextVar
+ from functools import wraps
+ import hashlib
+@@ -1113,12 +1114,60 @@
+     return syn
+ 
+ 
++_retained_verifications = ContextVar('orchestration_retained_verifications', default=None)
++
++
++@contextmanager
++def using_retained_verifications(source):
++    """Use an owner-selected immutable predecessor within one operation."""
++    token = _retained_verifications.set(None if source is None else (source, {}))
++    try:
++        yield
++    finally:
++        _retained_verifications.reset(token)
++
++
++def _retained_verification(o, sid, task, root, folder, subtask):
++    context = _retained_verifications.get()
++    if context is None:
++        return None
++    (predecessor, permitted), checked = context
++    prior = predecessor['orchestration']
++    if (sid not in permitted
++            or task['task_id'] != predecessor['task_id']
++            or o['version'] != 1
++            or prior['version'] != 1
++            or o['generation'] != prior['generation'] + 1
++            or o['execution_id'] != prior['execution_id']
++            or subtask != prior['subtasks'].get(sid)):
++        return None
++    for event in o['events'][len(prior['events']):]:
++        if event['generation'] != o['generation']:
++            continue
++        if event['kind'] == 'result.record':
++            assignment = o['results'][event['data']['result_id']]['assignment_id']
++        elif event['kind'] == 'acceptance.record':
++            accepted = o['acceptances'][event['data']['acceptance_id']]
++            assignment = o['syntheses'][accepted['synthesis_id']]['assignment_id']
++        else:
++            continue
++        if o['assignments'][assignment]['subtask_id'] == sid:
++            return None
++    key = (sid, root, folder)
++    if key not in checked:
++        checked[key] = verified_current(prior, sid, predecessor, root, folder)
++    return checked[key]
++
++
+ def verified_current(o, sid, task, root, folder):
+     st = current_subtask(o, sid, task, root, folder)
+     need(st['verified'] and st['verified'][-1]['baseline'] == st['digest'] and st['verified'][-1]['round'] == st['round'], 'ORCH_COMPLETION', 'Subtask verification is stale or absent.')
+     verification = st['verified'][-1]
+     evidence_list(verification['inspection'], root, True)
+     for aid in verification['artifacts']: evidence_current(o, aid, folder)
++    retained = _retained_verification(o, sid, task, root, folder, st)
++    if retained is not None:
++        return retained
+     if verification['result_id'] is not None:
+         current = [v for v in event_records(o, 'result.record', 'result_id', 'results') if o['assignments'][v['assignment_id']]['subtask_id'] == sid and v['baseline'] == st['digest'] and v['round'] == st['round']]
+         need(current and current[-1]['result_id'] == verification['result_id'], 'ORCH_VERIFICATION_STALE', 'The current delivered result has not been directly verified.')
+--- a/.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json
++++ b/.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json
+@@ -29,7 +29,39 @@
+       "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "state_max_bytes": 8000000,
+       "intent_max_bytes": 9000000,
+-      "encoding_cutover_bytes": 1000000
++      "encoding_cutover_bytes": 1000000,
++      "successor": {
++        "generation": 6,
++        "manager_id": "MANAGER-G6",
++        "writer": "/root/migration_manager_g6",
++        "bootstrap": "/root",
++        "predecessor_revision": 1603,
++        "predecessor": {
++          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/paused-task-r1603.json",
++          "sha256": "92309501b19189bf2bffd44c7b63c6fb9b43b49b9e26bcb73a296c309f147631"
++        },
++        "event_count": 1570,
++        "event_prefix_sha256": "79f50d34629977c0ba76b6064be62f104766bf20dd85cad9fb1207f460b99ba9",
++        "replacement_event_id": "ROOT-G6-SETTINGS-REPLACE-R1603",
++        "replacement_event_sha256": "105c31c6a985a23769e687cba7972d27ae9824c788452bd019e71a83c64de0c3",
++        "retained_subtasks": [
++          "BASELINE",
++          "CORPUS-INVENTORY",
++          "DELIVERY-CHECK",
++          "FORMAT-POLICY",
++          "FOUNDATIONS-TARGETS",
++          "INTERFACES",
++          "NATIVE-DELIVERY",
++          "NATIVE-TRUST",
++          "PILOT-DELIVERY",
++          "PROJECTOR",
++          "PROJECTOR-TARGETS",
++          "PUBLICATION-INPUTS",
++          "RECORDS-ADMISSION",
++          "ROLE-CUTOVER-PREP",
++          "RUNTIME"
++        ]
++      }
+     }
+   ]
+ }
+--- a/.agents/skills/collaborate/scripts/collaboration_task.py
++++ b/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -11,7 +11,7 @@
+ _TASK_MODULES = {}
+ _TASK_LOCK = Lock()
+ # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
+-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'a46dffeb070615b7d16f55ad1b85560f00e7b3e0b67fe6b61a6be77ddca9c26e', '.agents/skills/agent-task/scripts/orchestration_state.py': '45630fce7fb75ff23719e9120dda5ae8b1ed3ea41b22cb45b233f61b74bd4a70', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': '427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
++OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'd91d031c1a5717e35b2bd9255ab32144ff846dea0b6a46b56d4d5303e7457fd2', '.agents/skills/agent-task/scripts/orchestration_state.py': '8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': '0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+ 
+ 
+--- a/.agents/skills/collaborate/scripts/collaboration_install.py
++++ b/.agents/skills/collaborate/scripts/collaboration_install.py
+@@ -9,7 +9,7 @@
+ OWNER_MARKER = '<!-- sys4ai:collaboration-owner-gates-v1 -->'
+ PACKAGE = '.agents/skills/collaborate'
+ # Fixed reviewed provider declaration, independent of selected-project code.
+-PROFILES_SHA256 = '1c24b75d3efaf8227beeefcbcc8ce5dc28e631c6a7780e63297ede59a045f98e'
++PROFILES_SHA256 = 'b30779e30d4fa403f07df9c502432e61d63f94ed25ae8363226445b0f3570ec9'
+ REQUIRED_FILES = (
+     'SKILL.md', 'README.md',
+     'references/collaboration-contract.md', 'references/commands.md',
+--- a/.agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ b/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -108,11 +108,11 @@
+         ".agents/skills/agent-task/assets/INDEX.md.template": "b8e2c15a4b93115f021474e1eb7bd808c044deda81eedc7d5c58ba0d7050256b",
+         ".agents/skills/agent-task/assets/TASK.md.template": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+         ".agents/skills/agent-task/assets/Task-Response.md.template": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+-        ".agents/skills/agent-task/scripts/orchestration_state.py": "45630fce7fb75ff23719e9120dda5ae8b1ed3ea41b22cb45b233f61b74bd4a70",
+-        ".agents/skills/agent-task/scripts/task_state.py": "a46dffeb070615b7d16f55ad1b85560f00e7b3e0b67fe6b61a6be77ddca9c26e",
++        ".agents/skills/agent-task/scripts/orchestration_state.py": "8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096",
++        ".agents/skills/agent-task/scripts/task_state.py": "d91d031c1a5717e35b2bd9255ab32144ff846dea0b6a46b56d4d5303e7457fd2",
+         ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
+         ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967",
+-        ".agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json": "427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320"
++        ".agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json": "0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b"
+       }
+     },
+     "trd": {
+--- a/.agents/skills/agent-task/references/task-system-contract.md
++++ b/.agents/skills/agent-task/references/task-system-contract.md
+@@ -217,6 +217,21 @@
+ This numeric bound is not a guarantee that future full-guard timing or all
+ remaining work will fit; actual finite owner/compatibility evidence governs.
+ No automatic later increase or history deletion is permitted.
++
++### Selected migration settings handoff at revision 1603
++
++The reviewed successor policy retains the original selected Task, exact
++ancestry, and 8,000,000-byte state and 9,000,000-byte intent ceilings. It
++admits the exact reviewed replacement event and the generation 6 manager
++handoff through the existing Task transitions. The original guard,
++bootstrap, role, native receipt and lifecycle checks still apply.
++
++The existing verification gate may recheck selected completed subtasks
++against the exact frozen predecessor and the live evidence. The recorded
++verification remains attributable to the original producer. Changed
++baselines, superseding current work and stale evidence require their usual
++checks. Current candidate, review and implementation producer gates remain
++bound to the current generation.
+ 
+ Schema version 1 contains these fields in this order:
+ 
+--- /dev/null
++++ b/control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-adapters.json
+@@ -0,0 +1,139 @@
++{
++  "families": {
++    "memory": [
++      {
++        "operations": [
++          "capture",
++          "set_capture"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_capture.py",
++        "sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7"
++      },
++      {
++        "operations": [
++          "recover_reindex",
++          "reindex"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_maintenance.py",
++        "sha256": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073"
++      },
++      {
++        "operations": [
++          "propose"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_publish.py",
++        "sha256": "220ec1bba34ab08e360a21f68cbdd6dffd096a10d5f73c1c349cbe3c1a22ead5"
++      },
++      {
++        "operations": [
++          "recover",
++          "transact"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_recovery.py",
++        "sha256": "4a288ac8aaa33e1055f0ef878e90726df6d808385781c9f6a7b0e76be8ae2005"
++      }
++    ],
++    "ontology": [
++      {
++        "operations": [
++          "integration_preview",
++          "integration_publish",
++          "integration_recover",
++          "preview",
++          "publish",
++          "recover"
++        ],
++        "path": ".agents/skills/ontology/scripts/ontology_publication.py",
++        "sha256": "98edba94ccab38da7a4c7e3549e44fd91c479616829da5ad04ecb9d7d8a3da8d"
++      }
++    ],
++    "plan": [
++      {
++        "operations": [
++          "handle_create",
++          "handle_rebuild_projections",
++          "handle_reconcile",
++          "handle_record_evidence",
++          "handle_reindex",
++          "handle_set_status",
++          "handle_update",
++          "handle_update_phase",
++          "handle_update_task",
++          "mutate_existing_plan"
++        ],
++        "path": ".agents/skills/to-implementation-plan/scripts/plan_state.py",
++        "sha256": "d0ea23250a69f820c3b82afb2f70b7ed2b9cbb4fad746033ed0fb14794336c26"
++      }
++    ],
++    "role": [
++      {
++        "operations": [
++          "case_rename_apply",
++          "create_role",
++          "publish_index",
++          "reindex",
++          "transition_apply"
++        ],
++        "path": ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
++        "sha256": "b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2"
++      }
++    ],
++    "setup": [
++      {
++        "operations": [
++          "run_initialization",
++          "run_module_adoption"
++        ],
++        "path": ".agents/skills/init-new-project/scripts/init_new_project.py",
++        "sha256": "2d67f77c4cfcf2c7ee5b6919f1655c53febf85ec5d2f6445e6acfe9d397647f1"
++      },
++      {
++        "operations": [
++          "configure_profile"
++        ],
++        "path": ".agents/skills/ontology/scripts/ontology_profiles.py",
++        "sha256": "ac208672f4a9ae996fb92f505e5827db5303a5cfe2b3d0d2494935b3a4626d2b"
++      }
++    ],
++    "task": [
++      {
++        "operations": [
++          "command_new",
++          "command_rebuild",
++          "command_reconcile",
++          "reconcile_lock",
++          "reconcile_redaction_intent",
++          "reconcile_response_redaction",
++          "reconcile_transaction",
++          "response_transaction"
++        ],
++        "path": ".agents/skills/agent-task/scripts/task_state.py",
++        "sha256": "d91d031c1a5717e35b2bd9255ab32144ff846dea0b6a46b56d4d5303e7457fd2"
++      }
++    ],
++    "template": [
++      {
++        "operations": [
++          "recover",
++          "update"
++        ],
++        "path": "tools/template_update.py",
++        "sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723"
++      }
++    ],
++    "trd": [
++      {
++        "operations": [
++          "create",
++          "migrate",
++          "reindex",
++          "set_status",
++          "update"
++        ],
++        "path": ".agents/skills/to-trd/scripts/trd.py",
++        "sha256": "f159f371862161e84f5586651fcb3dca2c1cc2d49f41d5434136ff7c809409ce"
++      }
++    ]
++  },
++  "schema_version": 1
++}
+--- /dev/null
++++ b/control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-bootstrap.json
+@@ -0,0 +1,29 @@
++{
++  "adapters": {
++    "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-adapters.json",
++    "sha256": "4c78a9b69eebc9def909df704ed834da2f3b4a141eab8a0378d5be2b31246855"
++  },
++  "contract": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
++    "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
++  },
++  "engine": {
++    "path": ".agents/skills/ontology/scripts/ontology_guards.py",
++    "sha256": "a89991cc355af60a8d87f4dcffff4ddb6de5123507416b0e7b7ada4c8e9f382e"
++  },
++  "operation_id": "ONTGUARD-AETHER-SETTINGS-R1603-G6",
++  "repair": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/repair-v1.json",
++    "sha256": "474fee61f03a089af6f4d79bc2ed3d17d0240dba056a2f346372534b61e42a65"
++  },
++  "schema_version": 1,
++  "setup": {
++    "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
++    "sha256": "1cd332edc0775021f58df4bb493a34d4caaf4f71a904bcf2acb21adefbafacbf"
++  },
++  "status": "verified",
++  "verification": {
++    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/DIRECTOR-SETTINGS-r1603/candidate-check-result.json",
++    "sha256": "b8dbe03e444442ad27eef8fd485e12eaeeb1850bdfd5ed5056e7802d88760015"
++  }
++}
+--- a/ontology-advanced.yaml
++++ b/ontology-advanced.yaml
+@@ -4,12 +4,12 @@
+   "profiles": {
+     "guards": {
+       "adapters": {
+-        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1484-FINAL-G5-adapters.json",
+-        "sha256": "e27aa3ea957c78c0a770a1a77a81708e4aa8649e34c43a7fe6b8d286634ec658"
++        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-adapters.json",
++        "sha256": "4c78a9b69eebc9def909df704ed834da2f3b4a141eab8a0378d5be2b31246855"
+       },
+       "bootstrap": {
+-        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-PATH-WALK-R1543-G5-bootstrap.json",
+-        "sha256": "828c326ed56c603238d9325eb5e88e0a603078bea221610fd7f571ae5c44751c"
++        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-bootstrap.json",
++        "sha256": "c7f62858dbd907d24977ad2609bc758f36e48f05eb54b761c2f5b16249cb8a29"
+       },
+       "contract": {
+         "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",

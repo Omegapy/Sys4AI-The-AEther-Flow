@@ -1,0 +1,61 @@
+{
+  "status": "staged_candidate_only",
+  "at": "2026-11-12T02:24:11.170183+00:00",
+  "direct_user_authority": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/native-proof-memory-8gib-user-authority.json",
+    "sha256": "c144b6606d5732c1a31ba1186011acecdc3e9d7d54c0661ebbc7f5684fd9f74d"
+  },
+  "precedent": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-output-r11-instructions.md",
+    "sha256": "e3f577c65e2d5c340ffb9e0282b63be4d0a962b65273653d9f733a5a5bdf1890"
+  },
+  "files": {
+    "tools/physics/run_confined.py": {
+      "preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/run_confined.preimage.py",
+        "sha256": "0dba0538bdb50df4ba1aa1e88701f3bf259282caa74a764889bbf53be6141ceb"
+      },
+      "candidate": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/run_confined.py",
+        "sha256": "d34c8670dda179182f788e5e7eb747dab363ed71e37850da03976939234b9e19"
+      }
+    },
+    "tests/physics/test_native_formal_adapter.py": {
+      "preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/test_native_formal_adapter.preimage.py",
+        "sha256": "40e954446bd4a04074e1f8625e3ebecaeadbc1e1d59fde0e41293c274ae5d818"
+      },
+      "candidate": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/test_native_formal_adapter.py",
+        "sha256": "c85e4a4bbde14602e984998878224667298041eae888bb751ff40642a564f988"
+      }
+    },
+    "tools/physics/native_pdf.py": {
+      "preimage": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/native_pdf.preimage.py",
+        "sha256": "27e221eb24ba51d00be2e1dc16863e79ec2001c8db969e5a3c931e7bd0fe6b1a"
+      },
+      "candidate": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/native_pdf.py",
+        "sha256": "50389b404201c910c3b2acd3de13e20e899ca88da75d75c8278e941df121d24f"
+      }
+    }
+  },
+  "diff": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/changes.diff",
+    "sha256": "4ba6f93bec964533aaf67f15be23789cdf21d3ce223b52c6328e4187e7929baa"
+  },
+  "proof_native_limits": {
+    "total_seconds": 300,
+    "observed_rss_bytes": 8589934592,
+    "staging_output_bytes": 2000000000,
+    "diagnostic_bytes": 65536,
+    "observed_processes": 16,
+    "staging_entries": 4096
+  },
+  "proof_python_memory_bytes": 8589934592,
+  "native_delivery_memory_bytes": 4294967296,
+  "pdf_memory_bytes": 4294967296,
+  "existing_test_preimage_observation": "The four output-limit tests reach the old R10 runtime selection and fail native_runtime_selection against the installed R12 four-module selection. The candidate uses the exact current R12 fixture, exercises the original assertions and adds the memory boundaries.",
+  "ownership": "Runner and affected tests belong to the native confinement owner. The single PDF runner pin belongs to the existing delivery owner. Adopt only after exact review and supported native admissions."
+}

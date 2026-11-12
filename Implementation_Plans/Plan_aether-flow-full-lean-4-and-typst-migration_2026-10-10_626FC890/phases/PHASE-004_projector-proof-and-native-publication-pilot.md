@@ -7,7 +7,7 @@
 | Plan | `PLAN-20261010-626FC890` |
 | Phase status | `completed` |
 | Depends on | PHASE-003 |
-| Canonical revision | 478 |
+| Canonical revision | 485 |
 
 ## Objective
 

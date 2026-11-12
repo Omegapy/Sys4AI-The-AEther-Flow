@@ -8,12 +8,12 @@
 | --- | --- |
 | Plan ID | `PLAN-20261010-626FC890` |
 | Status | `paused` |
-| Status reason | Human explicitly requested: come to a graceful stop, and then git add, commit, push. Stop implementation and worker progression. Root separately owns the requested Git publication after verified quiescence. |
-| Revision | 478 |
+| Status reason | The user explicitly requested a graceful stop, then Git add, commit and push after verified quiescence. |
+| Revision | 485 |
 | Created | 2026-10-10T12:09:22.067239Z |
-| Updated | 2026-11-05T05:51:18.365147Z |
+| Updated | 2026-11-12T13:14:14.091672Z |
 | Initial record IDs | SRC-001, SRC-002, SRC-003, SRC-004, SRC-005, SRC-006, SRC-007, SRC-008, SRC-009, SRC-010, SRC-011, SRC-012, SRC-013, SRC-014, SRC-015, SRC-016, SRC-017, SRC-018, SRC-019, SRC-020, SRC-021, SRC-022, SRC-023, SRC-024, SRC-025, SRC-026, SRC-027, SRC-028, SRC-029, SRC-030, SRC-031, SRC-032, SRC-033, SRC-034, SRC-035, SRC-036, SRC-037, SRC-038, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034 |
-| Canonical SHA-256 | `0a952f9dbd7785d1d10b03024c9a4a96aa839a7f13b9e3a803eced64f6b6d07d` |
+| Canonical SHA-256 | `22a85ee5fa48f25d4fd7565bcde5520c5c63bf4d6aab92cd88d0dbada1901d3a` |
 | Managed directory | `Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890` |
 
 ## Objective
@@ -265,8 +265,8 @@ Inspected: 2026-10-10T05:55:56.252808-06:00
 
 | Field | Value |
 | --- | --- |
-| Checked revision | 478 |
-| Checked at | 2026-11-05T05:51:18.365147Z |
+| Checked revision | 485 |
+| Checked at | 2026-11-12T13:14:14.091672Z |
 | Result | `pass` |
 
 | Finding | Severity | Status | Code | Targets | Message |
@@ -755,3 +755,10 @@ Inspected: 2026-10-10T05:55:56.252808-06:00
 | 476 | 2026-11-05T04:10:23.039046Z | `TO-IP-007` | PLAN-20261010-626FC890, TASK-014, EVID-212 | completed -> completed | Append actual current R5 corpus observations to completed original014; no lifecycle replay. | Explicit user implementation and continuation of PLAN-20261010-626FC890; exact MANAGER-G5 delegation authorizes plan-helper tracking of observed current evidence, with immutable approved requirements retained. |
 | 477 | 2026-11-05T05:50:57.419333Z | `TO-IP-006` | PLAN-20261010-626FC890, TASK-015 | in_progress -> paused | Explicit human stop after current Corpus R5 and independent Targets R2 verification; preserve R4 read-only partials, all original scope and actual completed evidence. | Explicit user implementation and continuation of PLAN-20261010-626FC890; exact MANAGER-G5 delegation authorizes plan-helper tracking of observed current evidence, with immutable approved requirements retained. |
 | 478 | 2026-11-05T05:51:18.365147Z | `TO-IP-008` | PLAN-20261010-626FC890 | in_progress -> paused | Human explicitly requested: come to a graceful stop, and then git add, commit, push. Stop implementation and worker progression. Root separately owns the requested Git publication after verified quiescence. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
+| 479 | 2026-11-11T18:27:05.548085Z | `TO-IP-008` | PLAN-20261010-626FC890 | paused -> in_progress | The user resumed the original migration after the exact r1603 and r1605 recoveries. The sole confirmed generation 6 manager resumes the paused Plan using the selected gpt-6.1-sol/max settings. The complete original scope and prior evidence are retained. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
+| 480 | 2026-11-11T18:27:25.758592Z | `TO-IP-006` | PLAN-20261010-626FC890, TASK-015 | paused -> in_progress | Resume original TASK-015 from the preserved Foundations checkpoint with current generation 6 admissions. | The user resumed the original migration after the exact r1603 and r1605 recoveries. The sole confirmed generation 6 manager resumes the paused Plan using the selected gpt-6.1-sol/max settings. The complete original scope and prior evidence are retained. Canonical Task r1608 is open under /root/migration_manager_g6. |
+| 481 | 2026-11-12T11:59:26.755404Z | `TO-IP-007` | PLAN-20261010-626FC890, TASK-015, EVID-213 | in_progress -> in_progress | Record exact current Foundations formal, source correspondence and qualified native draft verification. | The user explicitly authorized and resumed the original full migration. The confirmed generation 6 manager records actual TASK-015 verification through the selected managed Plan owner. |
+| 482 | 2026-11-12T11:59:43.712172Z | `TO-IP-006` | PLAN-20261010-626FC890, TASK-015 | in_progress -> completed | Complete original TASK-015 after exact current formal, correspondence, and qualified draft evidence and verification. | The user explicitly authorized and resumed the original full migration. The confirmed generation 6 manager records actual TASK-015 verification through the selected managed Plan owner. |
+| 483 | 2026-11-12T12:05:33.378810Z | `TO-IP-006` | PLAN-20261010-626FC890, TASK-016 | planned -> in_progress | Start original TASK-016 Geometry after verified TASK-015 completion. | The user explicitly authorized and resumed the full original migration. The confirmed generation 6 Task manager is starting its next dependency-ready original plan unit through the selected managed Plan owner. |
+| 484 | 2026-11-12T13:13:55.872586Z | `TO-IP-006` | PLAN-20261010-626FC890, TASK-016 | in_progress -> paused | Pause original TASK-016 at the complete independent solver handoffs before mapped review. | The current user explicitly requested the graceful pause. The confirmed generation 6 manager records it through the selected managed Plan owner. |
+| 485 | 2026-11-12T13:14:14.091672Z | `TO-IP-008` | PLAN-20261010-626FC890 | in_progress -> paused | The user explicitly requested a graceful stop, then Git add, commit and push after verified quiescence. | Current explicit confirmed lifecycle instruction for the exact plan revision. |

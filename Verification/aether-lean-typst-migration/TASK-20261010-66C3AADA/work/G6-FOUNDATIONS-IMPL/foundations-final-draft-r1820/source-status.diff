@@ -1,0 +1,100 @@
+--- aether-flow-ontology/publication/aether_flow_foundations.typ
++++ aether-flow-ontology/publication/aether_flow_foundations.typ
+@@ -12,7 +12,7 @@
+   ],
+ )
+ 
+-*Research draft for implementation review.* Current Lean evidence covers the retained ordered projector results and eight abstract logical theorems. Four logical definitions have current statement correspondence. The accompanying claim map records the remaining formal, model, and specification duties.
++*Research draft for implementation review.* Current Lean proof checks cover eight abstract Logic theorems, nine conditional ModelIdentity theorems, and six ordered rest-space theorems. Four Logic definitions and two ModelIdentity inductive declarations have separate statement checks. The accompanying claim map records the remaining formal, model, and specification duties.
+ 
+ = The question and the present answer <foundations-question>
+ 
+@@ -68,7 +68,7 @@
+ 
+ $ h_(mu nu) = g_(mu nu) + (u_mu u_nu) / c^2. $ <eq-foundations-rest-tensor>
+ 
+-Raising the first index gives the mixed projector $h_nu^mu=delta_nu^mu+frac(u^mu u_nu, c^2)$. It acts on a tangent vector $X$ by $X + g(u,X) u / c^2$. Its image is the kernel of $g(u,-)$. The normalization makes $g(u,-)$ nonzero, so rank-nullity gives an image of dimension three. The signature $(-+++)$ gives a positive-definite spatial restriction there. This is a local statement about the adopted GR tangent space @EllisVanElst1999. The retained ordered algebra checks concern orthogonality and idempotence. The tensor correspondence and the dimension and signature hypotheses have separate evidence.
++Raising the first index gives the mixed projector $h_nu^mu=delta_nu^mu+frac(u^mu u_nu, c^2)$. It acts on a tangent vector $X$ by $X + g(u,X) u / c^2$. Its image is the kernel of $g(u,-)$. The normalization makes $g(u,-)$ nonzero, so rank-nullity gives an image of dimension three. The signature $(-+++)$ gives a positive-definite spatial restriction there. This is a local statement about the adopted GR tangent space @EllisVanElst1999. The current ordered algebra checks cover orthogonality, idempotence, and decomposition within their stated pointwise bilinear premises. The tensor correspondence and the dimension and signature hypotheses have separate evidence.
+ 
+ A rest space gives local spatial directions. A spacelike hypersurface organizes events when the orthogonal planes are integrable. A visual scene is reconstructed from signals and can contain events that were not simultaneous in the rest frame. The source package gives no construction of any of these objects in #Sub.
+ 
+@@ -84,7 +84,7 @@
+ 
+ $ tau[Gamma] = 1/c integral_Gamma sqrt(-g_(mu nu) upright(d) x^mu upright(d) x^nu). $ <eq-foundations-proper-time>
+ 
+-In parameter form, the integrand is $c^(-1) sqrt(-g_(mu nu) dot(x)^mu dot(x)^nu)$ on the timelike segment, with $c>0$. The scalar substitution used here takes the squared metric speed to be represented by a function $q$ continuous on the whole real line. For a change $t=f(s)$, assume that $f$ has an ambient derivative at every point of the closed interval between the parameter endpoints and that $f'$ is continuous and positive there. Given the scalar transformed speed $(f'(s))^2 q(f(s))$, substitution gives the same proper time over the interval with endpoints $f(a)$ and $f(b)$, in the same order as the original endpoints $a$ and $b$. The geometric chain rule, joining piecewise intervals and inverse-clock regularity require separate checks. This is a calculation within the adopted GR clock prescription @Carroll1997. A source interpretation would require a reconstruction that gives the same clock readings and their trajectory dependence.
++In parameter form, the integrand is $c^(-1) sqrt(-g_(mu nu) dot(x)^mu dot(x)^nu)$ on the timelike segment, with $c>0$. The scalar substitution used here takes the squared metric speed to be represented by a function $q$ continuous on the whole real line. For a change $t=f(s)$, assume that $f$ has an ambient derivative at every point of the closed interval between the parameter endpoints and that $f'$ is continuous and positive there. Given the scalar transformed speed $(f'(s))^2 q(f(s))$, substitution gives the same proper time over the interval with endpoints $f(a)$ and $f(b)$, in the same order as the original endpoints $a$ and $b$. The tangent chain rule on this domain has current Lean compilation and replay evidence. Complete formal export, general piecewise assembly, and inverse-clock regularity require separate checks. This is a calculation within the adopted GR clock prescription @Carroll1997. A source interpretation would require a reconstruction that gives the same clock readings and their trajectory dependence.
+ 
+ = The adopted relativistic benchmark <foundations-benchmark>
+ 
+@@ -171,9 +171,8 @@
+ = Mathematical scope and proof obligations <foundations-mathematical-notes>
+ 
+ This appendix makes the mathematical steps and their premises explicit. The
+-candidate Lean declarations and their execution records accompany the editable
+-draft. The two retained ordered-projector checks concern orthogonality and
+-idempotence. The eight abstract Logic theorems also have current proof evidence. Other formal statements have candidate evidence or individual duties.
++evidence section below records the current theorem and statement checks.
++Candidate declarations and execution records accompany the remaining proof duties.
+ 
+ == The four-dimensional source clause <foundations-arena-witness>
+ 
+@@ -228,7 +227,7 @@
+ field $Y(x)=x$, the derivative is the identity and $D_X Y=X$.
+ The coordinate formula gives the Lie bracket by subtraction and metric
+ compatibility by the product rule with constant metric coefficients.
+-The corrected Lean candidate compiled and replayed the open-coordinate regularity test. Its complete export reached the retained 4 GiB memory ceiling. A full flat witness still needs the tangent-bundle identification, covariant derivative laws, torsion and metric compatibility inside the same structure. General indefinite Levi-Civita existence and regularity remain separate duties. A benchmark state carries its geometry, matter and data. Admissibility retains the selected equations, initial and boundary conditions, domain and measurement rule. A fixed geometry can describe a restricted model family.
++The corrected Lean candidate compiled and replayed the open-coordinate regularity test. An earlier complete export stopped at its 4 GiB memory ceiling. A full flat witness still needs the tangent-bundle identification, covariant derivative laws, torsion and metric compatibility inside the same structure. General indefinite Levi-Civita existence and regularity remain separate duties. A benchmark state carries its geometry, matter and data. Admissibility retains the selected equations, initial and boundary conditions, domain and measurement rule. A fixed geometry can describe a restricted model family.
+ 
+ The orientation test uses the declared timelike orientation at the point.
+ Rest-space positivity uses a compatible Lorentz frame, timelikeness,
+@@ -248,10 +247,10 @@
+ is $f'(s) L(f(s))$. Integrating over the oriented interval from $a$ to $b$
+ then gives the same integral from $f(a)$ to $f(b)$.
+ 
+-Connecting the transformed scalar speed to a manifold curve requires its
+-geometric chain rule and the metric pairing. Assembly across piecewise joins,
+-integrability on the required intervals and regularity of the inverse clock
+-are separate obligations.
++For the manifold curve, the compiled and replayed candidate obtains the
++transformed scalar speed by the tangent chain rule and metric pairing under
++the stated continuity and interval-integrability premises. General assembly
++across piecewise joins and regularity of the inverse clock remain open.
+ 
+ On a timelike segment with an invertible local proper-time parameter, the
+ proper-time velocity is $u = dot(x)/L$. Positivity of $L$ preserves future
+@@ -366,8 +365,13 @@
+ that returns the original state label, the matched observations are $0$ in
+ both presentations at $d_0$ and $1$ in both at $d_1$. The example checks
+ parameter-dependent admissibility and conditional comparison of effective
+-models. The integrated parameterized candidate compiled, replayed and passed complete export and strict reading with the selected independent Logic support. The originating Logic theorems were accepted separately. The integrated ModelIdentity targets and scientific and nonvacuity judgments remain for their respective owners.
+-A physical source reconstruction would require its own state correspondence.
++models. Nine ModelIdentity theorems have current proof checks for transport
++along a supplied state equivalence. The Model and ParameterBundle inductive
++declarations have separate statement checks. An independent finite witness
++gives matched observations 5 and 13 in its two settings. The source example
++above gives 0 and 1. A physical source comparison still requires a
++correspondence between actual models, matter, admissible states, data, and
++the meaning of the probes.
+ 
+ For a declared class $C$ and a target predicate $P$, a witness $s$
+ with $s in C$ and false $P(s)$ refutes the statement that every member
+@@ -388,11 +392,13 @@
+ 
+ = Evidence for the selected implementation <foundations-synthesis-status>
+ 
+-The existing checked result covers ordered orthogonality and idempotence, G06 and G07. Dimension and trace also require a linear presentation of the same map, a surjective covector and the stated dimension. Signature and relative motion require the declared Lorentz frame and normalization premises. The finite examples exercise their own assumptions.
+-
+-Eight abstract Logic theorems check compatibility, entailment, counterexamples, and obstruction under the stated predicates. Four logical definitions have separate statement correspondence. The Boolean example exercises the abstract premises. The Decomposition public check reached its time limit, and its four theorem results remain pending.
+-
+-The scalar clock proof uses positive parameter derivative, continuity on its declared domain and interval substitution. Its geometric use needs the curve derivative and metric pairing on each segment. The piecewise clock example supplies an explicit comparison with the same endpoints. Joining a general path and differentiating an inverse clock need separate regularity evidence.
++The checked ordered projector identities G06 and G07 establish orthogonality and idempotence for the stated real bilinear form, positive scale, and normalization. For G11, the decomposition formula holds for the ordered map as defined. Fixation assumes the given vector is orthogonal. Image/kernel equality uses positive scale and normalization, and uniqueness uses these premises for decompositions with orthogonal spatial components. An independent two-dimensional real witness satisfies the generic premises. Dimension and trace also require a linear presentation of the same map, a surjective covector, and the stated dimension. Signature and relative motion require the declared Lorentz frame and normalization premises. The Geometry tensor correspondence, global slicing, and source recovery retain separate duties.
++
++Eight abstract Logic theorems check compatibility, entailment, counterexamples, and obstruction under the stated predicates. Four logical definitions have separate statement correspondence. The Boolean example exercises the abstract premises.
++
++The scalar clock argument uses positive parameter derivative, continuity on its declared domain, and interval substitution. The geometric candidate connects the derivative and metric pairing on each segment. The piecewise example compares clocks with the same endpoints. Joining a general path and differentiating an inverse clock need separate regularity evidence.
++
++The current Arena and ProperTime complete exports stopped at the 2,000,000,000-byte output limit. A shared Mathlib row and a separate ProperTime row exceed the 8,388,608-byte strict-reader limit. The claim map retains individual checks for the arena predicate, its Euclidean witness, the general timelike clock prescription, and the flat-model clock comparison.
+ 
+ For new integrated statements, independent owners check the exact statement, assumptions, a suitable witness and the allowed dependency closure. Compilation, complete export, strict reading and kernel replay give distinct observations. The draft leaves precise individual duties where proof, model or library evidence remains open.
+ 

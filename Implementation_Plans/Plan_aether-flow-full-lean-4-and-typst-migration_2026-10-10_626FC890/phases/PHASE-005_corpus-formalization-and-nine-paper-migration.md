@@ -7,7 +7,7 @@
 | Plan | `PLAN-20261010-626FC890` |
 | Phase status | `paused` |
 | Depends on | PHASE-004 |
-| Canonical revision | 478 |
+| Canonical revision | 485 |
 
 ## Objective
 
@@ -47,8 +47,8 @@ Migrate the complete established scientific family with individual proof disposi
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
 | `TASK-014` | Freeze corpus claims and shared formal homes | `completed` | REQ-003, REQ-004, REQ-005, REQ-010, REQ-015, REQ-018, REQ-019 | TASK-013 | None |
-| `TASK-015` | Migrate Foundations | `paused` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-014 | None |
-| `TASK-016` | Migrate Geometry | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015 | None |
+| `TASK-015` | Migrate Foundations | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-014 | None |
+| `TASK-016` | Migrate Geometry | `paused` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015 | None |
 | `TASK-017` | Migrate Dynamics | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016 | None |
 | `TASK-018` | Migrate Consistency | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-016, TASK-017 | None |
 | `TASK-019` | Migrate Relativistic Recovery | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017 | None |
@@ -114,15 +114,15 @@ Migrate the Foundations paper as one coherent formal-result and native-expositio
 
 | Field | Value |
 | --- | --- |
-| Status | `paused` |
-| State reason | Human explicitly requested: come to a graceful stop, and then git add, commit, push. Stop implementation and worker progression. Root separately owns the requested Git publication after verified quiescence. |
+| Status | `completed` |
+| State reason | None |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
 | Design basis | None |
 | Target artifacts | aether-flow-ontology/publication/aether_flow_foundations.typ, aether-flow-ontology/lean/AEtherFlow/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-014 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-12T11:59:43.711135Z |
 
 ### Risks
 
@@ -144,7 +144,7 @@ Migrate the Foundations paper as one coherent formal-result and native-expositio
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-213` | 2026-11-12T11:59:26.753202Z | inspection | passed | runtime_observed | agent | sha256:2f34245306d413bbdde217c7ea04c7aff74e24501773663fad7a53ecc1f58b9d | Exact criteria: Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder. \| Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review. \| Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented. Planned verification: Compare complete native content and dispositions with the exact original and frozen paper packet. \| Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence. \| Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings. | The exact frozen paper packet and current sidecar preserve all 63 selected claim rows, 41 owned homes, 21 duty records, 83 local original occurrences and 33 stable current Typst labels. Actual installed public checks accepted eight Logic, nine conditional ModelIdentity, two ordered Projector and four scoped Decomposition theorems. Six separately checked declarations have statement correspondence. Current individual obligations retain exact arguments and observed bounds, including the four Arena and ProperTime resource dispositions, D29 physical correspondence, and separate Geometry tensor correspondence. The independently attributed scientific and nonvacuity reviews bind exact statements, models and premises. Current source and correspondence review preserves original scientific roles, assumptions, equations, fragments and bibliography. The installed native draft build and its exact reopened source, label, citation and PDF evidence passed for 10 pages. The final all-page family review remains assigned to TASK-030 by the original plan. The exact accepted solver/reviewer/senior chain and separate originating implementer preserve one canonical home per shared definition and add no source law. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/foundations-final-manager-verification-r1820.json SHA-256 9fd31a2d0976f3307e4a68e533c13a1e1cbe3a41f891e7865b9c64940324d699; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 a67187aa9e2f7b935947bd1453065b461b77211a6ddb465acc2d972c8cd17e09 |
 
 ## TASK-016 - Migrate Geometry
 
@@ -152,8 +152,8 @@ Migrate the Geometry paper as one coherent formal-result and native-exposition u
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
-| State reason | None |
+| Status | `paused` |
+| State reason | The user explicitly requested a graceful stop, then Git add, commit and push after verified quiescence. |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
 | Design basis | None |

@@ -1,0 +1,217 @@
+--- a/.agents/skills/agent-task/scripts/task_state.py
++++ b/.agents/skills/agent-task/scripts/task_state.py
+@@ -125,8 +125,7 @@
+ # Exact selected-project maintenance input; no caller-controlled capacity flag.
+ CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+ CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+-MIGRATION_CAPACITY_POLICY_SHA256 = "0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b"
+-MIGRATION_CAPACITY_SUCCESSOR_SHA256 = "e0aa05b15f78c71798c7ac35012e452ebc8fd5da1b9bf37c683ca70b4f4d5c94"
++MIGRATION_CAPACITY_POLICY_SHA256 = "e0aa05b15f78c71798c7ac35012e452ebc8fd5da1b9bf37c683ca70b4f4d5c94"
+ MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+@@ -501,10 +500,7 @@
+     check_regular_file(path, "Task capacity policy")
+     with path.open("rb") as handle:
+         raw = handle.read(16_385)
+-    accepted = {expected}
+-    if task_id == "TASK-20261010-66C3AADA":
+-        accepted.add(MIGRATION_CAPACITY_SUCCESSOR_SHA256)
+-    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() not in accepted:
++    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != expected:
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
+     policy = json.loads(raw)
+     entries = [entry for entry in policy["exceptions"] if entry["task_id"] == task_id]
+--- /dev/null
++++ b/control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6-adapters.json
+@@ -0,0 +1,139 @@
++{
++  "families": {
++    "memory": [
++      {
++        "operations": [
++          "capture",
++          "set_capture"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_capture.py",
++        "sha256": "bfc1a0845bee2f375ed1ba21ec7bf84048e1f92c9445d7c2aa692eae00f39eb7"
++      },
++      {
++        "operations": [
++          "recover_reindex",
++          "reindex"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_maintenance.py",
++        "sha256": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073"
++      },
++      {
++        "operations": [
++          "propose"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_publish.py",
++        "sha256": "220ec1bba34ab08e360a21f68cbdd6dffd096a10d5f73c1c349cbe3c1a22ead5"
++      },
++      {
++        "operations": [
++          "recover",
++          "transact"
++        ],
++        "path": ".agents/skills/memory/scripts/memory_recovery.py",
++        "sha256": "4a288ac8aaa33e1055f0ef878e90726df6d808385781c9f6a7b0e76be8ae2005"
++      }
++    ],
++    "ontology": [
++      {
++        "operations": [
++          "integration_preview",
++          "integration_publish",
++          "integration_recover",
++          "preview",
++          "publish",
++          "recover"
++        ],
++        "path": ".agents/skills/ontology/scripts/ontology_publication.py",
++        "sha256": "98edba94ccab38da7a4c7e3549e44fd91c479616829da5ad04ecb9d7d8a3da8d"
++      }
++    ],
++    "plan": [
++      {
++        "operations": [
++          "handle_create",
++          "handle_rebuild_projections",
++          "handle_reconcile",
++          "handle_record_evidence",
++          "handle_reindex",
++          "handle_set_status",
++          "handle_update",
++          "handle_update_phase",
++          "handle_update_task",
++          "mutate_existing_plan"
++        ],
++        "path": ".agents/skills/to-implementation-plan/scripts/plan_state.py",
++        "sha256": "d0ea23250a69f820c3b82afb2f70b7ed2b9cbb4fad746033ed0fb14794336c26"
++      }
++    ],
++    "role": [
++      {
++        "operations": [
++          "case_rename_apply",
++          "create_role",
++          "publish_index",
++          "reindex",
++          "transition_apply"
++        ],
++        "path": ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
++        "sha256": "b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2"
++      }
++    ],
++    "setup": [
++      {
++        "operations": [
++          "run_initialization",
++          "run_module_adoption"
++        ],
++        "path": ".agents/skills/init-new-project/scripts/init_new_project.py",
++        "sha256": "2d67f77c4cfcf2c7ee5b6919f1655c53febf85ec5d2f6445e6acfe9d397647f1"
++      },
++      {
++        "operations": [
++          "configure_profile"
++        ],
++        "path": ".agents/skills/ontology/scripts/ontology_profiles.py",
++        "sha256": "ac208672f4a9ae996fb92f505e5827db5303a5cfe2b3d0d2494935b3a4626d2b"
++      }
++    ],
++    "task": [
++      {
++        "operations": [
++          "command_new",
++          "command_rebuild",
++          "command_reconcile",
++          "reconcile_lock",
++          "reconcile_redaction_intent",
++          "reconcile_response_redaction",
++          "reconcile_transaction",
++          "response_transaction"
++        ],
++        "path": ".agents/skills/agent-task/scripts/task_state.py",
++        "sha256": "9ecfb205f8b4e6563dae06b1e4cb32dcc863334563b39232249fb44394fda17c"
++      }
++    ],
++    "template": [
++      {
++        "operations": [
++          "recover",
++          "update"
++        ],
++        "path": "tools/template_update.py",
++        "sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723"
++      }
++    ],
++    "trd": [
++      {
++        "operations": [
++          "create",
++          "migrate",
++          "reindex",
++          "set_status",
++          "update"
++        ],
++        "path": ".agents/skills/to-trd/scripts/trd.py",
++        "sha256": "f159f371862161e84f5586651fcb3dca2c1cc2d49f41d5434136ff7c809409ce"
++      }
++    ]
++  },
++  "schema_version": 1
++}
+--- /dev/null
++++ b/control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6-bootstrap.json
+@@ -0,0 +1,29 @@
++{
++  "adapters": {
++    "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6-adapters.json",
++    "sha256": "8261862f39a917c5180f9fd7a8ff7790b20f1001675411be5c5fc9a5718eafe6"
++  },
++  "contract": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
++    "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
++  },
++  "engine": {
++    "path": ".agents/skills/ontology/scripts/ontology_guards.py",
++    "sha256": "8fede0a5153a859ac2371ddab0e7453f0ce72330428c3ff8cdd44c540b980ecd"
++  },
++  "operation_id": "ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6",
++  "repair": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/repair-v1.json",
++    "sha256": "474fee61f03a089af6f4d79bc2ed3d17d0240dba056a2f346372534b61e42a65"
++  },
++  "schema_version": 1,
++  "setup": {
++    "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
++    "sha256": "1cd332edc0775021f58df4bb493a34d4caaf4f71a904bcf2acb21adefbafacbf"
++  },
++  "status": "verified",
++  "verification": {
++    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/task-capacity-r1751/guard-verification-input.json",
++    "sha256": "baba6948855adba7a0901f8f4930197221542e3358d0a41f2ac6cb592b67000e"
++  }
++}
+--- a/ontology-advanced.yaml
++++ b/ontology-advanced.yaml
+@@ -4,12 +4,12 @@
+   "profiles": {
+     "guards": {
+       "adapters": {
+-        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-BRIDGE-G6-adapters.json",
+-        "sha256": "699d7121edc83b9c16a0ac7e3913b333d56d9e47065368c2563a75736b9318d2"
++        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6-adapters.json",
++        "sha256": "8261862f39a917c5180f9fd7a8ff7790b20f1001675411be5c5fc9a5718eafe6"
+       },
+       "bootstrap": {
+-        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-BRIDGE-G6-bootstrap.json",
+-        "sha256": "bd8d320059f393cd801eac71b1aeab7f91c90d2d4e9dd64a44b26b35b6ad8c66"
++        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-CAPACITY-R1751-FINAL-G6-bootstrap.json",
++        "sha256": "3ca24eb34bdb0d1a34b3716a00de082bea6401b8faf4043bf75cbc3bc270ebb4"
+       },
+       "contract": {
+         "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",

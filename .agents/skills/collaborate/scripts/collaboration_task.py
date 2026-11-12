@@ -4,6 +4,8 @@ import importlib.util
 import builtins
 import types
 import json
+from collections import OrderedDict
+from functools import wraps
 from pathlib import Path
 from threading import Lock
 from collaboration_store import CollaborationError, digest, exact, identifier, parts, read_bytes, reference, require
@@ -11,7 +13,7 @@ from collaboration_store import CollaborationError, digest, exact, identifier, p
 _TASK_MODULES = {}
 _TASK_LOCK = Lock()
 # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'a46dffeb070615b7d16f55ad1b85560f00e7b3e0b67fe6b61a6be77ddca9c26e', '.agents/skills/agent-task/scripts/orchestration_state.py': '45630fce7fb75ff23719e9120dda5ae8b1ed3ea41b22cb45b233f61b74bd4a70', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': '427dbf0dfaf3e99f5a16cde9a58dd74a0a9a0bc621476527f0c77bc94316b320'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '01ee98200eec6113dd194c07fe307a51a82b34a7e5f98b79f9f210e61b253fa2', '.agents/skills/agent-task/scripts/orchestration_state.py': '8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': '93ee94c274820fc0c9b5bd5821bfe1145e2228596552daa1ab396626a573d86c'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
 OWNER_PROFILE = OWNER_PROFILES['current']['files']
 
 
@@ -29,6 +31,91 @@ def provider_profile(root):
 
 def provider_buffers(root):
     return provider_profile(root)[1]
+
+
+class _CurrentOrchestrationRead:
+    """Bind the installed owner's selected predecessor to one current read."""
+
+    def __init__(self, owner, root):
+        self._owner = owner
+        self._root = Path(root).absolute()
+
+    def __getattr__(self, name):
+        return getattr(self._owner.orch, name)
+
+    def versioned(self, function):
+        owner = self._owner
+        folder = self._root / 'Tasks' / owner.MIGRATION_CAPACITY_TASK_FOLDER
+
+        @wraps(function)
+        def read(task, *args, **kwargs):
+            if task.get('schema_version') != 2 or task.get('folder_name') != folder.name:
+                return function(task, *args, **kwargs)
+            try:
+                selected = owner.retained_task_verifications(task, folder)
+            except owner.TaskError as exc:
+                raise owner.orch.OrchestrationError(exc.code, exc.message) from exc
+            if selected is None:
+                return function(task, *args, **kwargs)
+            with owner.orch.using_retained_verifications(selected):
+                return function(task, *args, **kwargs)
+
+        return owner.orch.versioned(read)
+
+
+class _CurrentTaskRead:
+    """Keep the frozen provider unmodified and bind its orchestration reads."""
+
+    def __init__(self, owner, root):
+        self._owner = owner
+        self.orch = _CurrentOrchestrationRead(owner, root)
+        self._shape_folder = Path(root).absolute() / 'Tasks' / owner.MIGRATION_CAPACITY_TASK_FOLDER
+        self._shape_successes = OrderedDict()
+        self._shape_lock = Lock()
+
+    def validate_state_shape(self, state, folder, raw_text):
+        validate = self._owner.validate_state_shape
+        if (Path(folder).absolute() != self._shape_folder or type(raw_text) is not str
+                or len(raw_text) <= self._owner.MAX_JSON_BYTES or type(state) is not dict
+                or state.get('schema_version') != 2 or type(state.get('orchestration')) is not dict
+                or state['orchestration'].get('version') != 1):
+            return validate(state, folder, raw_text)
+        # Only the exact ordinary compact JSON tree can reuse a successful
+        # shape result. The consumers still reopen current and retained bytes.
+        if not self._owner._plain_encoding_tree(state):
+            return validate(state, folder, raw_text)
+        try:
+            compact = json.dumps(state, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n'
+            raw_bytes = raw_text.encode('utf-8') if compact == raw_text else None
+        except (TypeError, ValueError, OverflowError, RecursionError, UnicodeError):
+            return validate(state, folder, raw_text)
+        if raw_bytes is None:
+            return validate(state, folder, raw_text)
+        key = digest(raw_bytes)
+
+        with self._shape_lock:
+            known = key in self._shape_successes
+            if known:
+                self._shape_successes.move_to_end(key)
+        if known:
+            # Reopen the pinned policy and project/path identity on every hit.
+            # Identical state bytes retain the ancestry already checked by the
+            # owner for this same selected policy.
+            policy = self._owner.capacity_policy(folder)
+            if policy is not None and len(raw_bytes) <= policy['state_max_bytes']:
+                return []
+            return validate(state, folder, raw_text)
+        issues = validate(state, folder, raw_text)
+        if not issues:
+            with self._shape_lock:
+                self._shape_successes[key] = None
+                self._shape_successes.move_to_end(key)
+                if len(self._shape_successes) > 16:
+                    self._shape_successes.popitem(last=False)
+        return issues
+
+    def __getattr__(self, name):
+        return getattr(self._owner, name)
 
 
 def task_module(root):
@@ -62,7 +149,7 @@ def task_module(root):
             spec.loader.exec_module(loaded)
             loaded._collaboration_profile = profile_name
             owner_interface(loaded)
-            _TASK_MODULES[key] = loaded
+            _TASK_MODULES[key] = _CurrentTaskRead(loaded, root) if profile_name == 'current' else loaded
         return _TASK_MODULES[key]
 
 
@@ -79,6 +166,8 @@ def owner_interface(owner):
     require(profile in OWNER_PROFILES, 'COLLAB_OWNER_UNSUPPORTED')
     if profile == 'current':
         require(callable(getattr(orch, 'versioned', None)), 'COLLAB_OWNER_UNSUPPORTED')
+        require(callable(getattr(owner, 'retained_task_verifications', None))
+                and callable(getattr(orch, 'using_retained_verifications', None)), 'COLLAB_OWNER_UNSUPPORTED')
     error_type = getattr(orch, 'OrchestrationError', None)
     require(isinstance(error_type, type) and issubclass(error_type, Exception), 'COLLAB_OWNER_UNSUPPORTED')
     return orch
@@ -172,7 +261,15 @@ class Context:
         require(self.scope(raw, 'writes'), 'COLLAB_SCOPE')
         require(not any(raw == p or raw.startswith(p.rstrip('/') + '/') for p in ['AGENTS.md','ROLE.md','SOUL.md','SPECS.md','Roles','Tasks/INDEX.md',self.task_path]), 'COLLAB_SCOPE')
         if self.a['subtask_id']:
+            own_candidate_board = (
+                self.a['function'] in ('solver', 'reviewer', 'senior')
+                and (raw == self.namespace or raw.startswith(self.namespace + '/'))
+            )
             for p in self.o['subtasks'][self.a['subtask_id']]['baseline']['protected']:
+                # The policy already binds candidate boards to their fixed
+                # assignment work roots. Keep every narrower protection.
+                if p == 'Tasks' and own_candidate_board:
+                    continue
                 require(raw != p and not raw.startswith(p.rstrip('/') + '/'), 'COLLAB_SCOPE')
 
     def _policy(self):

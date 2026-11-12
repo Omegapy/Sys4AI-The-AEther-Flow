@@ -1,0 +1,11 @@
+# Current Foundations complete-export retry
+
+The original implementer owns the same current task under its selected role and exact input binding. Begin substantive work only after exact current reads, actual current and retained admission, both starting collaboration checkpoints and a separate current release. All writes in this phase stay in the original implementer evidence directory.
+
+Use the exact qualified 8 GiB native profile and bound the separate Python structural proof checks at 8 GiB and 300 seconds. Preserve all other limits, including the complete native exporter, kernel replay, 8 MiB raw-line limit, diagnostic and storage bounds. Record the actual observed selected limits and native and Python resource outcomes. Use fresh immutable tags and retain the exact earlier 4 GiB refusals.
+
+First reopen the exact prior ProperTime v4 source and export request. Refresh only the exact Signature and Spacetime compile prerequisites needed to build the same module with the new profile. Compile ProperTime, run the actual complete export with its original ordered declaration request and preserve the full terminal outcome. Run strict reading if complete export passes. Run the current qualified kernel replay for the exact current candidate where it supplies a necessary gate. Candidate-only imports stay identified as provisional evidence. If practical within this scope, perform the corresponding exact Arena candidate path, which has no project imports. Do not repeat unaffected native operations merely to generate extra receipts.
+
+The former 4 GiB refusal and the observed 8 GiB result must be attributable to the same exact scientific source and scoped request. Preserve all current Lean and Typst sources and canonical outputs byte-for-byte. Retain the actual reason for any refusal, with its precise affected obligations. An actual export or strict read establishes candidate evidence only. Independent frozen target, witness, scientific and nonvacuity judgments and current public proof gates remain separate.
+
+Return exact source and new dependency references, actual resource and terminal receipts for each attempt, final collaboration outcomes and all writes stopped. The separate delivery owner handles the PDF runtime. Keep every original Foundations claim and other work unit in scope.

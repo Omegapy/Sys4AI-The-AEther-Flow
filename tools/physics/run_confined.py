@@ -666,9 +666,10 @@ NATIVE_SELECTION = {'path': 'control_records/physics/runtime-selection-four-modu
 NATIVE_DEFAULTS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
                  'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
                  'observed_processes': 16, 'staging_entries': 4096}
-# An explicitly selected immutable profile may use the human-authorized
-# 2,000,000,000-byte ceiling. The conservative default remains 128 MiB.
-NATIVE_MAXIMA = dict(NATIVE_DEFAULTS, staging_output_bytes=2_000_000_000)
+# Explicit profiles may select the authorized 8 GiB RSS and 2,000,000,000-byte
+# staging ceilings. Default limits remain 4 GiB RSS and 128 MiB staging.
+NATIVE_MAXIMA = dict(NATIVE_DEFAULTS, observed_rss_bytes=8 << 30,
+                     staging_output_bytes=2_000_000_000)
 NATIVE_SYSTEM_READS = ['/System/Library', '/usr/lib', '/dev/null', '/dev/random', '/dev/urandom']
 NATIVE_RUN_KEYS = 'schema_version kind profile qualification tool argv requested_arguments module_paths environment inputs staging cwd policy policy_sha256 status exit_code elapsed_seconds terminal_reaped descendants_terminal descendant_inventory_unknown observed_processes remaining_processes killed peak_sampled_rss_bytes peak_sampled_processes peak_sampled_staging_bytes stop_reason errors limits stdout stderr'
 

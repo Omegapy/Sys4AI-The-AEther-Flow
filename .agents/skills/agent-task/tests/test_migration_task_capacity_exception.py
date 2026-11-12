@@ -99,9 +99,9 @@ class MigrationCapacityTests(unittest.TestCase):
         return owner.canonical_state(state)
 
     def test_selected_and_default_state_bounds(self):
-        state = self.padded_state(self.descendant(), 8000000)
+        state = self.padded_state(self.descendant(), 10000000)
         raw = owner.task_json_text(state, self.folder).encode()
-        self.assertEqual(len(raw), 8000000)
+        self.assertEqual(len(raw), 10000000)
         self.assertEqual(owner.validate_state_shape(state, self.folder, raw.decode()), [])
         (self.folder / 'task.json').write_bytes(raw)
         self.assertEqual(owner.read_task_json(self.folder)[0], state)
@@ -122,9 +122,9 @@ class MigrationCapacityTests(unittest.TestCase):
 
     def test_selected_and_default_intent_bounds_and_reader(self):
         intent = self.intent()
-        intent['response_content'] = 'x' * (9000000 - len(owner.transaction_intent_text(intent, self.folder).encode()))
+        intent['response_content'] = 'x' * (11000000 - len(owner.transaction_intent_text(intent, self.folder).encode()))
         raw = owner.transaction_intent_text(intent, self.folder).encode()
-        self.assertEqual(len(raw), 9000000)
+        self.assertEqual(len(raw), 11000000)
         tmp = self.root / 'Tasks/.tmp'
         tmp.mkdir()
         path = tmp / ('TXN-' + 'a' * 32 + '.json')

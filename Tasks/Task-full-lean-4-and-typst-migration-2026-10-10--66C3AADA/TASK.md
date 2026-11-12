@@ -1,4 +1,4 @@
-<!-- Generated from task.json revision 1603. Do not edit directly. -->
+<!-- Generated from task.json revision 1838. Do not edit directly. -->
 
 # Task: Full Lean 4 and Typst migration
 
@@ -9,9 +9,9 @@
 | Task ID | TASK-20261010-66C3AADA |
 | Status | paused |
 | Created | 2026-10-10T09:23:37-06:00 |
-| Updated | 2026-11-04T22:51:44-07:00 |
+| Updated | 2026-11-12T06:13:14-07:00 |
 | Parent | None |
-| Revision | 1603 |
+| Revision | 1838 |
 
 ## Description
 
@@ -27,7 +27,7 @@ Implement the complete approved Lean 4 formal-research and native Typst publicat
 
 ## Current summary
 
-Same MANAGER-G5 generation5 paused. Fourteen units complete, original015 paused, nineteen planned. Current Foundations R4 review/acceptance/implementation and all later scientific/publication duties remain.
+Generation 6 stopped after both initial independent Geometry solvers returned.
 
 ## Blockers
 
@@ -39,17 +39,17 @@ None
 
 ## Next step
 
-On explicit implementation resume, reopen exact handoff/current Task/Plan/identity/role/settings and genuinely affected inputs. Use same-manager execution.resume, Task open and Plan/TASK015 resume. If exact R4 inputs remain unchanged, assignment.resume SAME A/B, retain sealed ACK/partial read evidence and finish only missing manager read inspections/commits, fresh current admission/start/interface checkpoints and NEW substantive releases. Preserve current candidate seals, original six-function mapped review/senior/separate implementation, all individual unresolved duties and full33/34/ninepapers. Both representative COMPLETE exports already succeeded; do not repeat unchanged native work. Root Git publication does not resume implementation.
+Await explicit user continuation from the saved Geometry checkpoint before recording the sealed candidates and releasing mapped review.
 
 ## Latest Task Response
 
-[RESP-1602](responses/Task-Response-1602-2026-11-04T22-51-44-07-00.md)
+[RESP-1837](responses/Task-Response-1837-2026-11-12T06-13-14-07-00.md)
 
 ## Orchestration
 
-Execution: EXEC-LEAN-TYPST-20261010; generation: 5; stage: stopped.
-Writer: /root/migration_manager_g5; manager assignment: MANAGER-G5.
-Subtasks: 17; artifacts: 448; accepted solutions: 17.
+Execution: EXEC-LEAN-TYPST-20261010; generation: 6; stage: stopped.
+Writer: /root/migration_manager_g6; manager assignment: MANAGER-G6.
+Subtasks: 22; artifacts: 508; accepted solutions: 18.
 - G4-BASE: worker, revoked, native /root/migration_manager_g4/baseline_revalidation.
 - G4-FORMAT: worker, revoked, native /root/migration_manager_g4/format_revalidation.
 - G4-IF-A: solver, revoked, native /root/migration_manager_g4/interfaces_a.
@@ -60,45 +60,57 @@ Subtasks: 17; artifacts: 448; accepted solutions: 17.
 - G4-IF-SEN: senior, revoked, native /root/migration_manager_g4/interfaces_senior.
 - G4-RECORDS: worker, revoked, native /root/migration_manager_g4/records_revalidation.
 - G4-RUNTIME: worker, revoked, native /root/migration_manager_g4/runtime_revalidation.
-- G5-BASE: worker, completed, native /root/migration_manager_g5/baseline_revalidation.
-- G5-CAPACITY: worker, completed, native /root/migration_manager_g5/capacity_stage.
-- G5-CORPUS-A: solver, completed, native /root/migration_manager_g5/corpus_a.
-- G5-CORPUS-B: solver, completed, native /root/migration_manager_g5/corpus_b.
-- G5-CORPUS-IMPL: implementer, completed, native /root/migration_manager_g5/corpus_impl.
-- G5-CORPUS-RA: reviewer, completed, native /root/migration_manager_g5/corpus_ra.
-- G5-CORPUS-RB: reviewer, completed, native /root/migration_manager_g5/corpus_rb.
-- G5-CORPUS-SEN: senior, completed, native /root/migration_manager_g5/corpus_senior.
-- G5-DELIVERY-CHECK: worker, completed, native /root/migration_manager_g5/delivery_consumer.
-- G5-FORMAT: worker, completed, native /root/migration_manager_g5/format_revalidation.
-- G5-FOUNDATIONS-A: solver, completed, native /root/migration_manager_g5/foundations_a.
-- G5-FOUNDATIONS-B: solver, completed, native /root/migration_manager_g5/foundations_b.
-- G5-FOUNDATIONS-IMPL: implementer, completed, native /root/migration_manager_g5/foundations_impl.
-- G5-FOUNDATIONS-RA: reviewer, completed, native /root/migration_manager_g5/foundations_ra.
-- G5-FOUNDATIONS-RB: reviewer, completed, native /root/migration_manager_g5/foundations_rb.
-- G5-FOUNDATIONS-SEN: senior, completed, native /root/migration_manager_g5/foundations_senior.
-- G5-FOUNDATIONS-TARGETS: worker, completed, native /root/migration_manager_g5/foundations_targets.
-- G5-IF-A: solver, completed, native /root/migration_manager_g5/interfaces_a.
-- G5-IF-B: solver, completed, native /root/migration_manager_g5/interfaces_b.
-- G5-IF-IMPL: implementer, completed, native /root/migration_manager_g5/interfaces_implementation.
-- G5-IF-RA: reviewer, completed, native /root/migration_manager_g5/interfaces_review_a.
-- G5-IF-RB: reviewer, completed, native /root/migration_manager_g5/interfaces_review_b.
-- G5-IF-SEN: senior, completed, native /root/migration_manager_g5/interfaces_senior.
-- G5-NATIVE: worker, completed, native /root/migration_manager_g5/native_trust.
-- G5-NATIVE-DELIVERY: worker, completed, native /root/migration_manager_g5/native_delivery.
-- G5-PILOT-DELIVERY: worker, completed, native /root/migration_manager_g5/pilot_delivery.
-- G5-PROJECTOR-A: solver, completed, native /root/migration_manager_g5/projector_a.
-- G5-PROJECTOR-B: solver, completed, native /root/migration_manager_g5/projector_b.
-- G5-PROJECTOR-IMPL: implementer, completed, native /root/migration_manager_g5/projector_impl.
-- G5-PROJECTOR-RA: reviewer, completed, native /root/migration_manager_g5/projector_ra.
-- G5-PROJECTOR-RB: reviewer, completed, native /root/migration_manager_g5/projector_rb.
+- G5-BASE: worker, revoked, native /root/migration_manager_g5/baseline_revalidation.
+- G5-CAPACITY: worker, revoked, native /root/migration_manager_g5/capacity_stage.
+- G5-CORPUS-A: solver, revoked, native /root/migration_manager_g5/corpus_a.
+- G5-CORPUS-B: solver, revoked, native /root/migration_manager_g5/corpus_b.
+- G5-CORPUS-IMPL: implementer, revoked, native /root/migration_manager_g5/corpus_impl.
+- G5-CORPUS-RA: reviewer, revoked, native /root/migration_manager_g5/corpus_ra.
+- G5-CORPUS-RB: reviewer, revoked, native /root/migration_manager_g5/corpus_rb.
+- G5-CORPUS-SEN: senior, revoked, native /root/migration_manager_g5/corpus_senior.
+- G5-DELIVERY-CHECK: worker, revoked, native /root/migration_manager_g5/delivery_consumer.
+- G5-FORMAT: worker, revoked, native /root/migration_manager_g5/format_revalidation.
+- G5-FOUNDATIONS-A: solver, revoked, native /root/migration_manager_g5/foundations_a.
+- G5-FOUNDATIONS-B: solver, revoked, native /root/migration_manager_g5/foundations_b.
+- G5-FOUNDATIONS-IMPL: implementer, revoked, native /root/migration_manager_g5/foundations_impl.
+- G5-FOUNDATIONS-RA: reviewer, revoked, native /root/migration_manager_g5/foundations_ra.
+- G5-FOUNDATIONS-RB: reviewer, revoked, native /root/migration_manager_g5/foundations_rb.
+- G5-FOUNDATIONS-SEN: senior, revoked, native /root/migration_manager_g5/foundations_senior.
+- G5-FOUNDATIONS-TARGETS: worker, revoked, native /root/migration_manager_g5/foundations_targets.
+- G5-IF-A: solver, revoked, native /root/migration_manager_g5/interfaces_a.
+- G5-IF-B: solver, revoked, native /root/migration_manager_g5/interfaces_b.
+- G5-IF-IMPL: implementer, revoked, native /root/migration_manager_g5/interfaces_implementation.
+- G5-IF-RA: reviewer, revoked, native /root/migration_manager_g5/interfaces_review_a.
+- G5-IF-RB: reviewer, revoked, native /root/migration_manager_g5/interfaces_review_b.
+- G5-IF-SEN: senior, revoked, native /root/migration_manager_g5/interfaces_senior.
+- G5-NATIVE: worker, revoked, native /root/migration_manager_g5/native_trust.
+- G5-NATIVE-DELIVERY: worker, revoked, native /root/migration_manager_g5/native_delivery.
+- G5-PILOT-DELIVERY: worker, revoked, native /root/migration_manager_g5/pilot_delivery.
+- G5-PROJECTOR-A: solver, revoked, native /root/migration_manager_g5/projector_a.
+- G5-PROJECTOR-B: solver, revoked, native /root/migration_manager_g5/projector_b.
+- G5-PROJECTOR-IMPL: implementer, revoked, native /root/migration_manager_g5/projector_impl.
+- G5-PROJECTOR-RA: reviewer, revoked, native /root/migration_manager_g5/projector_ra.
+- G5-PROJECTOR-RB: reviewer, revoked, native /root/migration_manager_g5/projector_rb.
 - G5-PROJECTOR-REVIEW-A: reviewer, revoked, native /root/migration_manager_g5/projector_review_a.
 - G5-PROJECTOR-REVIEW-B: reviewer, revoked, native /root/migration_manager_g5/projector_review_b.
-- G5-PROJECTOR-SEN: senior, completed, native /root/migration_manager_g5/projector_senior.
-- G5-PROJECTOR-TARGETS: worker, completed, native /root/migration_manager_g5/projector_targets.
-- G5-PUBLICATION-INPUTS: worker, completed, native /root/migration_manager_g5/publication_inputs.
-- G5-RECORDS: worker, completed, native /root/migration_manager_g5/records_revalidation.
-- G5-ROLE: worker, completed, native /root/migration_manager_g5/role_revalidation.
-- G5-RUNTIME: worker, completed, native /root/migration_manager_g5/runtime_revalidation.
+- G5-PROJECTOR-SEN: senior, revoked, native /root/migration_manager_g5/projector_senior.
+- G5-PROJECTOR-TARGETS: worker, revoked, native /root/migration_manager_g5/projector_targets.
+- G5-PUBLICATION-INPUTS: worker, revoked, native /root/migration_manager_g5/publication_inputs.
+- G5-RECORDS: worker, revoked, native /root/migration_manager_g5/records_revalidation.
+- G5-ROLE: worker, revoked, native /root/migration_manager_g5/role_revalidation.
+- G5-RUNTIME: worker, revoked, native /root/migration_manager_g5/runtime_revalidation.
+- G6-FOUNDATIONS-A: solver, completed, native /root/migration_manager_g6/foundations_a.
+- G6-FOUNDATIONS-B: solver, completed, native /root/migration_manager_g6/foundations_b.
+- G6-FOUNDATIONS-IMPL: implementer, completed, native /root/migration_manager_g6/foundations_impl.
+- G6-FOUNDATIONS-INTEGRATION-TARGETS: worker, completed, native /root/migration_manager_g6/foundations_integration_targets.
+- G6-FOUNDATIONS-RA: reviewer, completed, native /root/migration_manager_g6/foundations_ra.
+- G6-FOUNDATIONS-RB: reviewer, completed, native /root/migration_manager_g6/foundations_rb.
+- G6-FOUNDATIONS-SEN: senior, completed, native /root/migration_manager_g6/foundations_sen.
+- G6-GEOMETRY-A: solver, completed, native /root/migration_manager_g6/geometry_a.
+- G6-GEOMETRY-B: solver, completed, native /root/migration_manager_g6/geometry_b.
+- G6-NATIVE-PROOF-MEMORY: worker, completed, native /root/migration_manager_g6/native_proof_memory.
+- G6-PDF-RUNNER-PIN: worker, completed, native /root/migration_manager_g6/pdf_runner_pin.
+- G6-PDF-RUNTIME: worker, completed, native /root/migration_manager_g6/pdf_runtime.
 - IF-A: solver, revoked, native /root/migration_manager_g3/interface_a.
 - IF-B: solver, revoked, native /root/migration_manager_g3/interface_b.
 - IF-IMPL: implementer, revoked, native /root/migration_manager_g3/interface_implementer.
@@ -110,7 +122,8 @@ Subtasks: 17; artifacts: 448; accepted solutions: 17.
 - MANAGER-G2: manager, revoked, native /root/migration_manager_g2.
 - MANAGER-G3: manager, revoked, native /root/migration_manager_g3.
 - MANAGER-G4: manager, revoked, native /root/migration_manager_g4.
-- MANAGER-G5: manager, active, native /root/migration_manager_g5.
+- MANAGER-G5: manager, revoked, native /root/migration_manager_g5.
+- MANAGER-G6: manager, active, native /root/migration_manager_g6.
 - POLICY: worker, revoked, native /root/migration_manager_g3/format_policy.
 - RECORDS: worker, revoked, native /root/migration_manager_g3/records_implementation.
 - REVALIDATE: worker, revoked, native /root/migration_manager_g3/revalidate.

@@ -1,0 +1,78 @@
+--- a/.agents/skills/ontology/scripts/ontology_guards.py
++++ b/.agents/skills/ontology/scripts/ontology_guards.py
+@@ -410,20 +410,22 @@
+             if work.exists() or work.is_symlink():
+                 checked_path(root, work.relative_to(root).as_posix())
+                 work_roots[work.relative_to(root).as_posix()] = (False, marker(work, membership=True))
+-            registered_paths = None
++            registered_work_prefixes = None
++            work_prefix_depth = len(work.parts) + 1
+             for aid in state['orchestration']['assignments']:
+                 prefix = work / aid
+                 if not prefix.exists() and not prefix.is_symlink():
+                     continue
+                 checked_path(root, prefix.relative_to(root).as_posix())
+                 boundary = marker(prefix)
+-                if registered_paths is None:
+-                    # Paths belong to this already validated canonical record.
+-                    # Resolve once per snapshot, then check every work boundary.
+-                    registered_paths = [checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
+-                        for artifact in state['orchestration']['artifacts'].values()]
+-                for registered in registered_paths:
+-                    fail(not registered.is_relative_to(prefix), 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
++                if registered_work_prefixes is None:
++                    # Check every registered path at the same boundary as
++                    # before. Each producer root has the same component depth.
++                    registered_work_prefixes = set()
++                    for artifact in state['orchestration']['artifacts'].values():
++                        registered = checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
++                        registered_work_prefixes.add(registered.parts[:work_prefix_depth])
++                fail(prefix.parts not in registered_work_prefixes, 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
+                 work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
+ 
+     def add(relative, value):
+--- /dev/null
++++ b/control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-ANCESTRY-R1605-G6-bootstrap.json
+@@ -0,0 +1,29 @@
++{
++  "adapters": {
++    "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-adapters.json",
++    "sha256": "4c78a9b69eebc9def909df704ed834da2f3b4a141eab8a0378d5be2b31246855"
++  },
++  "contract": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",
++    "sha256": "1d7c133b1ad5e3c150c6364529ff9b9731bb68974b9b234c0b71d3b03c318275"
++  },
++  "engine": {
++    "path": ".agents/skills/ontology/scripts/ontology_guards.py",
++    "sha256": "8fede0a5153a859ac2371ddab0e7453f0ce72330428c3ff8cdd44c540b980ecd"
++  },
++  "operation_id": "ONTGUARD-AETHER-ANCESTRY-R1605-G6",
++  "repair": {
++    "path": "reference-assets/ONTOLOGY-depo/actions/repair-v1.json",
++    "sha256": "474fee61f03a089af6f4d79bc2ed3d17d0240dba056a2f346372534b61e42a65"
++  },
++  "schema_version": 1,
++  "setup": {
++    "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
++    "sha256": "1cd332edc0775021f58df4bb493a34d4caaf4f71a904bcf2acb21adefbafacbf"
++  },
++  "status": "verified",
++  "verification": {
++    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/guard-ancestry-r1605/ancestry-check-result.json",
++    "sha256": "e14fddf14058aa5739f8031f77bd6ca3ae9b95e36e40284b1e2c4c20f7ec5a9c"
++  }
++}
+--- a/ontology-advanced.yaml
++++ b/ontology-advanced.yaml
+@@ -8,8 +8,8 @@
+         "sha256": "4c78a9b69eebc9def909df704ed834da2f3b4a141eab8a0378d5be2b31246855"
+       },
+       "bootstrap": {
+-        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-SETTINGS-R1603-G6-bootstrap.json",
+-        "sha256": "c7f62858dbd907d24977ad2609bc758f36e48f05eb54b761c2f5b16249cb8a29"
++        "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-ANCESTRY-R1605-G6-bootstrap.json",
++        "sha256": "f969e671a2dc70b0a8d83041da7edebbf69643e8aa9b1429151f64e5265d0b4c"
+       },
+       "contract": {
+         "path": "reference-assets/ONTOLOGY-depo/actions/contracts-v1.json",

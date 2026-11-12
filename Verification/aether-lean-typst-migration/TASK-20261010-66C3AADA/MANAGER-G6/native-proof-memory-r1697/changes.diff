@@ -1,0 +1,73 @@
+--- a/tools/physics/run_confined.py
++++ b/tools/physics/run_confined.py
+@@ -666,9 +666,10 @@
+ NATIVE_DEFAULTS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
+                  'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
+                  'observed_processes': 16, 'staging_entries': 4096}
+-# An explicitly selected immutable profile may use the human-authorized
+-# 2,000,000,000-byte ceiling. The conservative default remains 128 MiB.
+-NATIVE_MAXIMA = dict(NATIVE_DEFAULTS, staging_output_bytes=2_000_000_000)
++# Explicit profiles may select the authorized 8 GiB RSS and 2,000,000,000-byte
++# staging ceilings. Default limits remain 4 GiB RSS and 128 MiB staging.
++NATIVE_MAXIMA = dict(NATIVE_DEFAULTS, observed_rss_bytes=8 << 30,
++                     staging_output_bytes=2_000_000_000)
+ NATIVE_SYSTEM_READS = ['/System/Library', '/usr/lib', '/dev/null', '/dev/random', '/dev/urandom']
+ NATIVE_RUN_KEYS = 'schema_version kind profile qualification tool argv requested_arguments module_paths environment inputs staging cwd policy policy_sha256 status exit_code elapsed_seconds terminal_reaped descendants_terminal descendant_inventory_unknown observed_processes remaining_processes killed peak_sampled_rss_bytes peak_sampled_processes peak_sampled_staging_bytes stop_reason errors limits stdout stderr'
+ 
+--- a/tests/physics/test_native_formal_adapter.py
++++ b/tests/physics/test_native_formal_adapter.py
+@@ -152,14 +152,18 @@
+ 
+ class SelectedOutputLimits(unittest.TestCase):
+     @contextmanager
+-    def profile(self, limit):
+-        # Isolated current-runner fixtures, not published or qualified profiles.
+-        # Keep the historical R10 profile byte-exact and validate the real gate.
++    def profile(self, limit, *, memory=None):
++        # Use the exact selected four-module fixture without changing its bytes.
+         from run_confined import NATIVE_DEFAULTS
+-        profile=load_json(reference(load_json(WORK/'round10/profile.json')))
++        profile=load_json(reference({
++            'path':'control_records/physics/native-profiles/human-authorized-four-module-v1-r12.json',
++            'sha256':'8984d585eaf3725d9da7b77a6faabba61f2ba5c363a3a4af81985e130ff96a01',
++        }))
+         profile['runner']=native_ref(ROOT/'tools/physics/run_confined.py')
+         profile['purpose']='initial_qualification'
+         profile['limits']=dict(NATIVE_DEFAULTS,staging_output_bytes=limit)
++        if memory is not None:
++            profile['limits']['observed_rss_bytes']=memory
+         with tempfile.TemporaryDirectory(prefix='selected-output-',dir=WORK) as temporary:
+             yield formal_check._write_once(Path(temporary)/'profile.json',profile)
+ 
+@@ -175,6 +179,20 @@
+     def test_profile_above_authorized_ceiling_is_rejected(self):
+         from run_confined import native_profile
+         with self.profile(2_000_000_001) as ref:
++            with self.assertRaisesRegex(RecordError,'native_limit_ceiling'):native_profile(ref)
++
++    def test_selected_memory_ceiling_preserves_native_default(self):
++        from run_confined import native_profile,NATIVE_DEFAULTS,NATIVE_MAXIMA
++        self.assertEqual(NATIVE_DEFAULTS['observed_rss_bytes'],4 << 30)
++        self.assertEqual(NATIVE_MAXIMA['observed_rss_bytes'],8 << 30)
++        for memory in (4 << 30,8 << 30):
++            with self.subTest(memory=memory),self.profile(2_000_000_000,memory=memory) as ref:
++                limits=dict(NATIVE_DEFAULTS,staging_output_bytes=2_000_000_000,observed_rss_bytes=memory)
++                self.assertEqual(native_profile(ref)['limits'],limits)
++
++    def test_profile_above_authorized_memory_ceiling_is_rejected(self):
++        from run_confined import native_profile
++        with self.profile(2_000_000_000,memory=(8 << 30)+1) as ref:
+             with self.assertRaisesRegex(RecordError,'native_limit_ceiling'):native_profile(ref)
+ 
+     def test_raw_reader_uses_selected_profile_before_opening_output(self):
+--- a/tools/physics/native_pdf.py
++++ b/tools/physics/native_pdf.py
+@@ -17,7 +17,7 @@
+ SELECTION = {'path': 'control_records/physics/runtime-selection-four-module-r7.json',
+              'sha256': 'b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3'}
+ RUNNER = {'path': 'tools/physics/run_confined.py',
+-          'sha256': '0dba0538bdb50df4ba1aa1e88701f3bf259282caa74a764889bbf53be6141ceb'}
++          'sha256': 'd34c8670dda179182f788e5e7eb747dab363ed71e37850da03976939234b9e19'}
+ LIMITS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
+           'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
+           'observed_processes': 1, 'staging_entries': 4096}

@@ -1,0 +1,63 @@
+{
+  "status": "tool_failure",
+  "at": "2026-11-12T04:08:18.922324+00:00",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "44ab84defa1c7cc2e1f22d08a4b11705d58d2484f5821af46300f90064c5b60e"
+  },
+  "supervisor_pid": 93573,
+  "command": [
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+    "-B",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_foundations_logic_r1726.py",
+    "1730",
+    "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/foundations-logic-independent-stopped-inspection-r1726.json",
+    "01b1f169010c66c89a4dd08bb6ae6d930b81efca97904237f017f49788820ad1"
+  ],
+  "script": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_foundations_logic_r1726.py",
+    "sha256": "73fc41240a9620b9178b93bcb4bdacd0edacae7fa2a65d3faf96e574b7b3ef3e"
+  },
+  "elapsed_seconds": 44.57348054199247,
+  "profile": {
+    "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+    "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+  },
+  "limits": {
+    "diagnostic_bytes": 65536,
+    "observed_processes": 16,
+    "observed_rss_bytes": 8589934592,
+    "staging_entries": 4096,
+    "staging_output_bytes": 2000000000,
+    "total_seconds": 300
+  },
+  "observation": {
+    "status": "tool_failure",
+    "exit_code": 1,
+    "terminal_reaped": true,
+    "descendants_terminal": true,
+    "descendant_inventory_unknown": false,
+    "observed_processes": [
+      {
+        "pid": 93574,
+        "ppid": 93573,
+        "pgid": 93574,
+        "start": [
+          1794456454,
+          346069
+        ],
+        "state": 2,
+        "rss": 704512
+      }
+    ],
+    "remaining_processes": [],
+    "killed": [],
+    "peak_sampled_rss_bytes": 746684416,
+    "peak_sampled_processes": 1,
+    "peak_sampled_staging_bytes": 0,
+    "stop_reason": null,
+    "errors": [],
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_foundations_logic_r1726.py\", line 205, in <module>\n    main()\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_foundations_logic_r1726.py\", line 178, in main\n    protected = formal._trusted_references([target_ref, review_ref, *seeds])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/tools/physics/formal_check.py\", line 159, in _trusted_references\n    require(name not in seen or seen[name]==ref,'formal_trusted_closure_version')\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/tools/physics/source_records.py\", line 26, in require\n    raise RecordError(code)\nsource_records.RecordError: formal_trusted_closure_version\n"
+  }
+}

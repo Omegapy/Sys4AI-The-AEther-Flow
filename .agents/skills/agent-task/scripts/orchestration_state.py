@@ -6,6 +6,7 @@ Receipts are evidence supplied by the coordinator, not OS authentication.
 from __future__ import annotations
 
 import copy
+from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
 import hashlib
@@ -1113,12 +1114,60 @@ def acceptance_current(o, aid, task, root, folder):
     return syn
 
 
+_retained_verifications = ContextVar('orchestration_retained_verifications', default=None)
+
+
+@contextmanager
+def using_retained_verifications(source):
+    """Use an owner-selected immutable predecessor within one operation."""
+    token = _retained_verifications.set(None if source is None else (source, {}))
+    try:
+        yield
+    finally:
+        _retained_verifications.reset(token)
+
+
+def _retained_verification(o, sid, task, root, folder, subtask):
+    context = _retained_verifications.get()
+    if context is None:
+        return None
+    (predecessor, permitted), checked = context
+    prior = predecessor['orchestration']
+    if (sid not in permitted
+            or task['task_id'] != predecessor['task_id']
+            or o['version'] != 1
+            or prior['version'] != 1
+            or o['generation'] != prior['generation'] + 1
+            or o['execution_id'] != prior['execution_id']
+            or subtask != prior['subtasks'].get(sid)):
+        return None
+    for event in o['events'][len(prior['events']):]:
+        if event['generation'] != o['generation']:
+            continue
+        if event['kind'] == 'result.record':
+            assignment = o['results'][event['data']['result_id']]['assignment_id']
+        elif event['kind'] == 'acceptance.record':
+            accepted = o['acceptances'][event['data']['acceptance_id']]
+            assignment = o['syntheses'][accepted['synthesis_id']]['assignment_id']
+        else:
+            continue
+        if o['assignments'][assignment]['subtask_id'] == sid:
+            return None
+    key = (sid, root, folder)
+    if key not in checked:
+        checked[key] = verified_current(prior, sid, predecessor, root, folder)
+    return checked[key]
+
+
 def verified_current(o, sid, task, root, folder):
     st = current_subtask(o, sid, task, root, folder)
     need(st['verified'] and st['verified'][-1]['baseline'] == st['digest'] and st['verified'][-1]['round'] == st['round'], 'ORCH_COMPLETION', 'Subtask verification is stale or absent.')
     verification = st['verified'][-1]
     evidence_list(verification['inspection'], root, True)
     for aid in verification['artifacts']: evidence_current(o, aid, folder)
+    retained = _retained_verification(o, sid, task, root, folder, st)
+    if retained is not None:
+        return retained
     if verification['result_id'] is not None:
         current = [v for v in event_records(o, 'result.record', 'result_id', 'results') if o['assignments'][v['assignment_id']]['subtask_id'] == sid and v['baseline'] == st['digest'] and v['round'] == st['round']]
         need(current and current[-1]['result_id'] == verification['result_id'], 'ORCH_VERIFICATION_STALE', 'The current delivered result has not been directly verified.')

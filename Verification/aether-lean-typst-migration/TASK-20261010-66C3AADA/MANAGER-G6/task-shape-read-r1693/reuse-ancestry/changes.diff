@@ -1,0 +1,61 @@
+--- a/.agents/skills/collaborate/scripts/collaboration_task.py
++++ b/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -4,6 +4,7 @@
+ import builtins
+ import types
+ import json
++from collections import OrderedDict
+ from functools import wraps
+ from pathlib import Path
+ from threading import Lock
+@@ -68,6 +69,50 @@
+     def __init__(self, owner, root):
+         self._owner = owner
+         self.orch = _CurrentOrchestrationRead(owner, root)
++        self._shape_folder = Path(root).absolute() / 'Tasks' / owner.MIGRATION_CAPACITY_TASK_FOLDER
++        self._shape_successes = OrderedDict()
++        self._shape_lock = Lock()
++
++    def validate_state_shape(self, state, folder, raw_text):
++        validate = self._owner.validate_state_shape
++        if (Path(folder).absolute() != self._shape_folder or type(raw_text) is not str
++                or len(raw_text) <= self._owner.MAX_JSON_BYTES or type(state) is not dict
++                or state.get('schema_version') != 2 or type(state.get('orchestration')) is not dict
++                or state['orchestration'].get('version') != 1):
++            return validate(state, folder, raw_text)
++        # Only the exact ordinary compact JSON tree can reuse a successful
++        # shape result. The consumers still reopen current and retained bytes.
++        if not self._owner._plain_encoding_tree(state):
++            return validate(state, folder, raw_text)
++        try:
++            compact = json.dumps(state, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n'
++            raw_bytes = raw_text.encode('utf-8') if compact == raw_text else None
++        except (TypeError, ValueError, OverflowError, RecursionError, UnicodeError):
++            return validate(state, folder, raw_text)
++        if raw_bytes is None:
++            return validate(state, folder, raw_text)
++        key = digest(raw_bytes)
++
++        with self._shape_lock:
++            known = key in self._shape_successes
++            if known:
++                self._shape_successes.move_to_end(key)
++        if known:
++            # Reopen the pinned policy and project/path identity on every hit.
++            # Identical state bytes retain the ancestry already checked by the
++            # owner for this same selected policy.
++            policy = self._owner.capacity_policy(folder)
++            if policy is not None and len(raw_bytes) <= policy['state_max_bytes']:
++                return []
++            return validate(state, folder, raw_text)
++        issues = validate(state, folder, raw_text)
++        if not issues:
++            with self._shape_lock:
++                self._shape_successes[key] = None
++                self._shape_successes.move_to_end(key)
++                if len(self._shape_successes) > 16:
++                    self._shape_successes.popitem(last=False)
++        return issues
+ 
+     def __getattr__(self, name):
+         return getattr(self._owner, name)

@@ -1,0 +1,59 @@
+{
+  "status": "tool_failure",
+  "at": "2026-11-12T09:59:12.751830+00:00",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "bca2cd1132c330b2f185c1ab9efcbc42f43d0c53d164184ae3f167e36039579b"
+  },
+  "inspection": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-proof-memory-r1697/foundations-independent-decomposition-stopped-inspection-r1792.json",
+    "sha256": "76dc5da8967c7b1fb3c8404bf50f6d081bd407591aba2c064623eb9d4f24106d"
+  },
+  "script": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_current_foundations_decomposition_target.py",
+    "sha256": "e8b369c794812905b6a23321d3fa099a334048ed6b74dbb7464f78053f5cae4b"
+  },
+  "elapsed_seconds": 39.9293654159992,
+  "supervisor_pid": 5279,
+  "observations": {
+    "status": "tool_failure",
+    "exit_code": 1,
+    "terminal_reaped": true,
+    "descendants_terminal": true,
+    "descendant_inventory_unknown": false,
+    "observed_processes": [
+      {
+        "pid": 5281,
+        "ppid": 5279,
+        "pgid": 5281,
+        "start": [
+          1794477512,
+          819874
+        ],
+        "state": 2,
+        "rss": 688128
+      }
+    ],
+    "remaining_processes": [],
+    "killed": [],
+    "peak_sampled_rss_bytes": 627310592,
+    "peak_sampled_processes": 1,
+    "peak_sampled_staging_bytes": 0,
+    "stop_reason": null,
+    "errors": [],
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_current_foundations_decomposition_target.py\", line 199, in <module>\n    (adopt if args.worker else supervise)(args.revision,exact(args.inspection_path,args.inspection_sha256))\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/adopt_current_foundations_decomposition_target.py\", line 72, in adopt\n    assert wexport['request']['selected']==load(preflight['original_three_name_witness_query'])\n                                                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'original_three_name_witness_query'\n"
+  },
+  "profile": {
+    "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+    "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+  },
+  "limits": {
+    "diagnostic_bytes": 65536,
+    "observed_processes": 16,
+    "observed_rss_bytes": 8589934592,
+    "staging_entries": 4096,
+    "staging_output_bytes": 2000000000,
+    "total_seconds": 300
+  }
+}

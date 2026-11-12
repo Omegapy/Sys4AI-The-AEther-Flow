@@ -410,20 +410,22 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
             if work.exists() or work.is_symlink():
                 checked_path(root, work.relative_to(root).as_posix())
                 work_roots[work.relative_to(root).as_posix()] = (False, marker(work, membership=True))
-            registered_paths = None
+            registered_work_prefixes = None
+            work_prefix_depth = len(work.parts) + 1
             for aid in state['orchestration']['assignments']:
                 prefix = work / aid
                 if not prefix.exists() and not prefix.is_symlink():
                     continue
                 checked_path(root, prefix.relative_to(root).as_posix())
                 boundary = marker(prefix)
-                if registered_paths is None:
-                    # Paths belong to this already validated canonical record.
-                    # Resolve once per snapshot, then check every work boundary.
-                    registered_paths = [checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
-                        for artifact in state['orchestration']['artifacts'].values()]
-                for registered in registered_paths:
-                    fail(not registered.is_relative_to(prefix), 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
+                if registered_work_prefixes is None:
+                    # Check every registered path at the same boundary as
+                    # before. Each producer root has the same component depth.
+                    registered_work_prefixes = set()
+                    for artifact in state['orchestration']['artifacts'].values():
+                        registered = checked_path(root, (folder / artifact['path']).relative_to(root).as_posix())
+                        registered_work_prefixes.add(registered.parts[:work_prefix_depth])
+                fail(prefix.parts not in registered_work_prefixes, 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
                 work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
 
     def add(relative, value):

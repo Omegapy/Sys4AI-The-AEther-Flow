@@ -218,6 +218,31 @@ This numeric bound is not a guarantee that future full-guard timing or all
 remaining work will fit; actual finite owner/compatibility evidence governs.
 No automatic later increase or history deletion is permitted.
 
+### Selected migration settings handoff at revision 1603
+
+The reviewed successor policy retains the original selected Task, exact
+ancestry, and 8,000,000-byte state and 9,000,000-byte intent ceilings. It
+admits the exact reviewed replacement event and the generation 6 manager
+handoff through the existing Task transitions. The original guard,
+bootstrap, role, native receipt and lifecycle checks still apply.
+
+The existing verification gate may recheck selected completed subtasks
+against the exact frozen predecessor and the live evidence. The recorded
+verification remains attributable to the original producer. Changed
+baselines, superseding current work and stale evidence require their usual
+checks. Current candidate, review and implementation producer gates remain
+bound to the current generation.
+
+### Selected migration capacity extension for the measured intermediate workload
+
+The exact reviewed successor for `TASK-20261010-66C3AADA` permits
+10,000,000 canonical state bytes and 11,000,000 intent bytes. The original
+admitted revision and exact generation 6 replacement event, predecessor,
+complete event prefix, history, project, execution, writer and manager remain
+bound. The canonical encoding threshold and ordinary Task, response, request
+and guard limits retain their existing values. This selection preserves all
+recorded events and admissions.
+
 Schema version 1 contains these fields in this order:
 
 ```json

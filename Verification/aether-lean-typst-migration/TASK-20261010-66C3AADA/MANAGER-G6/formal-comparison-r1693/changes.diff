@@ -1,0 +1,51 @@
+--- a/tools/physics/formal_check.py
++++ b/tools/physics/formal_check.py
+@@ -569,7 +569,7 @@
+     return value,trusted,serializer
+ 
+ 
+-def _statement(statement,reads=None,*,environment=None,exports=None):
++def _statement(statement,reads=None,*,environment=None,exports=None,compared_environment=None):
+     records.shape(statement,'locator');require(statement['kind']=='lean_declaration' and statement['export'] is not None,'formal_statement_export_missing')
+     target=records.target(statement['target'],reads)
+     exported=records.leaf(statement['export'],'declaration_export',reads);_exact(exported,reads)
+@@ -595,7 +595,16 @@
+     require(baseline['compile']==env[0]['trusted_module'] and baseline['code']==target['exporter']
+             and baseline['profile']==env[0]['profile'] and baseline['qualification']==env[0]['qualification'],'formal_statement_trusted_context')
+     theorem_targets={r['declaration'] for r in target['declarations'] if r['declaration_kind']=='theorem'}
+-    _compare_environment(actual_header,rows,frozen_header,frozen,theorem_targets)
++    same_environment=False
++    if compared_environment is not None:
++        checked_header,checked_rows,checked_frozen_header,checked_frozen,checked_targets=compared_environment
++        # Each export was reauthenticated above. Reuse only the comparison
++        # of the same validated pair for the same headers and theorem set.
++        same_environment=(rows is checked_rows and frozen is checked_frozen
++                          and actual_header==checked_header and frozen_header==checked_frozen_header
++                          and theorem_targets==checked_targets)
++    if not same_environment:
++        _compare_environment(actual_header,rows,frozen_header,frozen,theorem_targets)
+     if expected is not None:
+         require(expected['declaration_kind']==row['kind'] and expected['elaborated_type']==exported['elaborated_type']
+                 and expected['serializer']==exported['serializer'],'formal_frozen_target_changed')
+@@ -643,7 +652,9 @@
+     require(candidate['code']==baseline['code']==target['exporter'] and replay['code']==target['rechecker'],'formal_verifier_chain')
+     selected={d['declaration']:d for d in target['declarations']}
+     require(len(selected)==len(target['declarations']) and set(selected)<=set(actual),'formal_target_names')
+-    _compare_environment(actual_header,actual,frozen_header,frozen,set(selected))
++    theorem_targets=frozenset(selected)
++    _compare_environment(actual_header,actual,frozen_header,frozen,theorem_targets)
++    compared_environment=(actual_header,actual,frozen_header,frozen,theorem_targets)
+     for name,row in actual.items():
+         require(not row['unsafe'] and not row['partial'],'formal_unsafe_or_partial_dependency')
+         if name in selected:
+@@ -679,7 +690,9 @@
+     for ref in value['exports']:
+         e=records.leaf(ref,'declaration_export',reads)
+         locator={k:e[k] for k in ('source','module','declaration','declaration_kind','target')};locator.update(kind='lean_declaration',export=ref)
+-        _statement(locator,reads,environment=(env,trusted,serializer),exports=exports);exported_names.add(e['declaration'])
++        _statement(locator,reads,environment=(env,trusted,serializer),exports=exports,
++                   compared_environment=compared_environment)
++        exported_names.add(e['declaration'])
+         require(e['run']==closure['candidate_export'],'formal_export_wrong_run')
+     require(exported_names==set(selected),'formal_exported_names')
+     model=_leaf(target['source_model'],'source_model',reads);_exact(model,reads)

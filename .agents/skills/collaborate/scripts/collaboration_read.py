@@ -42,7 +42,7 @@ class Board:
                 return 'independent'
         return rule['phase']
 
-    def _shape(self, p, aid):
+    def _shape(self, p, aid, *, persisted=False):
         exact(p, MESSAGE_FIELDS)
         require(type(p['version']) is int and p['version'] == 1, 'COLLAB_VERSION')
         require(p['project'] == str(self.c.root) and p['task'] == self.c.task['task_id'], 'COLLAB_BINDING')
@@ -75,8 +75,18 @@ class Board:
         if p['visibility']=='operational' and (rule['independent_first_pass'] or rule['reviewer_first_pass']):
             require(p['type'] in ('note','question','blocker','help-request','change-notice') and p['title'] in ('Source unavailable','Tool unavailable','Clarification requested') and p['body']=='Operational notice; ask the current manager for the permitted clarification.' and p['requested_response']=='Manager: assess the exact frozen source or tool issue at the next active checkpoint.', 'COLLAB_OPERATIONAL')
             require(re.fullmatch(r'notice[0-9]{1,8}',p['operation_id']) and p['thread_id']=='operations' and p['reply_to'] is None and p['supersedes'] is None and p['limitations']==[] and not p['material'],'COLLAB_OPERATIONAL')
-            inputs=self.c.o['subtasks'][p['subtask']]['baseline']['inputs']
-            require(all(r in inputs for r in p['targets']+p['evidence']),'COLLAB_OPERATIONAL')
+            subtask = self.c.o['subtasks'][p['subtask']]
+            input_sets = [subtask['baseline']['inputs']]
+            current_binding = (self.c.o['execution_id'], self.c.o['generation'], self.c.policy_ref['sha256'])
+            if persisted and (p['execution'], p['generation'], p['policy_sha256']) == current_binding:
+                # Retained messages may refer to one earlier exact freeze
+                # under this policy. A new post still uses current inputs.
+                for version in subtask['versions']:
+                    historical = version['baseline']['inputs']
+                    if self.c.policy_ref in historical:
+                        input_sets.append(historical)
+            refs = p['targets'] + p['evidence']
+            require(any(all(r in inputs for r in refs) for inputs in input_sets), 'COLLAB_OPERATIONAL')
         private_check(p)
 
     def _visible(self, p):
@@ -115,7 +125,7 @@ class Board:
             try: self.c.call('producer', aid)
             except CollaborationError: continue
             for p, ref in records(self.c.root, ns + '/messages', self.limit):
-                self._shape(p, aid)
+                self._shape(p, aid, persisted=True)
                 if self._visible(p):
                     out.append({'message':p,'source':ref})
         return sorted(out, key=lambda x: x['message']['message_id'])

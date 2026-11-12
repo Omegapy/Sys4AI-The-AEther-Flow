@@ -1,0 +1,95 @@
+--- a/.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json
++++ b/.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json
+@@ -27,8 +27,8 @@
+       "events_count": 265,
+       "events_sha256": "e88d9362dd0d3b2cd2c88a6c635fd8e6e494abbdb6e20297129ea69b6a80590b",
+       "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+-      "state_max_bytes": 8000000,
+-      "intent_max_bytes": 9000000,
++      "state_max_bytes": 14000000,
++      "intent_max_bytes": 15000000,
+       "encoding_cutover_bytes": 1000000,
+       "successor": {
+         "generation": 6,
+--- a/.agents/skills/collaborate/scripts/collaboration_task.py
++++ b/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -13,7 +13,7 @@
+ _TASK_MODULES = {}
+ _TASK_LOCK = Lock()
+ # Exact reviewed read-owner profile. Unknown/custom editions are never imported.
+-OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'd91d031c1a5717e35b2bd9255ab32144ff846dea0b6a46b56d4d5303e7457fd2', '.agents/skills/agent-task/scripts/orchestration_state.py': '8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': '0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
++OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '9ecfb205f8b4e6563dae06b1e4cb32dcc863334563b39232249fb44394fda17c', '.agents/skills/agent-task/scripts/orchestration_state.py': '8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096', '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2', '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967', '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': 'e0aa05b15f78c71798c7ac35012e452ebc8fd5da1b9bf37c683ca70b4f4d5c94'}, 'versions': [1, 2]}, 'depot-v1': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'b53bca05601b742b28bd9d8f87c4dcee0bb22500f210b21666a508e45440d604', '.agents/skills/agent-task/scripts/orchestration_state.py': '9e2ad68ec90980c736ec5fc6bb1396aff0ea98e90918a20f3adc75b685546368', '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': 'b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2'}, 'versions': [1]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+ 
+ 
+--- a/.agents/skills/collaborate/scripts/collaboration_install.py
++++ b/.agents/skills/collaborate/scripts/collaboration_install.py
+@@ -9,7 +9,7 @@
+ OWNER_MARKER = '<!-- sys4ai:collaboration-owner-gates-v1 -->'
+ PACKAGE = '.agents/skills/collaborate'
+ # Fixed reviewed provider declaration, independent of selected-project code.
+-PROFILES_SHA256 = 'b30779e30d4fa403f07df9c502432e61d63f94ed25ae8363226445b0f3570ec9'
++PROFILES_SHA256 = '4a57a2f32e6d9e893d47f5405e72ac09755183e222e2d7f20a703e2a336bc149'
+ REQUIRED_FILES = (
+     'SKILL.md', 'README.md',
+     'references/collaboration-contract.md', 'references/commands.md',
+--- a/.agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ b/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -109,10 +109,10 @@
+         ".agents/skills/agent-task/assets/TASK.md.template": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+         ".agents/skills/agent-task/assets/Task-Response.md.template": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+         ".agents/skills/agent-task/scripts/orchestration_state.py": "8e58122ccb272cefc482a427ed441265966a63c804295e289c2518f8f60fd096",
+-        ".agents/skills/agent-task/scripts/task_state.py": "d91d031c1a5717e35b2bd9255ab32144ff846dea0b6a46b56d4d5303e7457fd2",
++        ".agents/skills/agent-task/scripts/task_state.py": "9ecfb205f8b4e6563dae06b1e4cb32dcc863334563b39232249fb44394fda17c",
+         ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
+         ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967",
+-        ".agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json": "0d5904a3716c05cf3bb94564402df750773fee4ebc4400ae8729d33c5730849b"
++        ".agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json": "e0aa05b15f78c71798c7ac35012e452ebc8fd5da1b9bf37c683ca70b4f4d5c94"
+       }
+     },
+     "trd": {
+--- a/.agents/skills/agent-task/references/task-system-contract.md
++++ b/.agents/skills/agent-task/references/task-system-contract.md
+@@ -232,6 +232,16 @@
+ baselines, superseding current work and stale evidence require their usual
+ checks. Current candidate, review and implementation producer gates remain
+ bound to the current generation.
++
++### Selected migration capacity extension after the revision 1751 estimate
++
++The exact reviewed successor for `TASK-20261010-66C3AADA` permits
++14,000,000 canonical state bytes and 15,000,000 intent bytes. The original
++admitted revision and exact generation 6 replacement event, predecessor,
++complete event prefix, history, project, execution, writer and manager remain
++bound. The canonical encoding threshold and ordinary Task, response, request
++and guard limits retain their existing values. This selection preserves all
++recorded events and admissions.
+ 
+ Schema version 1 contains these fields in this order:
+ 
+--- a/.agents/skills/agent-task/tests/test_migration_task_capacity_exception.py
++++ b/.agents/skills/agent-task/tests/test_migration_task_capacity_exception.py
+@@ -99,9 +99,9 @@
+         return owner.canonical_state(state)
+ 
+     def test_selected_and_default_state_bounds(self):
+-        state = self.padded_state(self.descendant(), 8000000)
++        state = self.padded_state(self.descendant(), 14000000)
+         raw = owner.task_json_text(state, self.folder).encode()
+-        self.assertEqual(len(raw), 8000000)
++        self.assertEqual(len(raw), 14000000)
+         self.assertEqual(owner.validate_state_shape(state, self.folder, raw.decode()), [])
+         (self.folder / 'task.json').write_bytes(raw)
+         self.assertEqual(owner.read_task_json(self.folder)[0], state)
+@@ -122,9 +122,9 @@
+ 
+     def test_selected_and_default_intent_bounds_and_reader(self):
+         intent = self.intent()
+-        intent['response_content'] = 'x' * (9000000 - len(owner.transaction_intent_text(intent, self.folder).encode()))
++        intent['response_content'] = 'x' * (15000000 - len(owner.transaction_intent_text(intent, self.folder).encode()))
+         raw = owner.transaction_intent_text(intent, self.folder).encode()
+-        self.assertEqual(len(raw), 9000000)
++        self.assertEqual(len(raw), 15000000)
+         tmp = self.root / 'Tasks/.tmp'
+         tmp.mkdir()
+         path = tmp / ('TXN-' + 'a' * 32 + '.json')

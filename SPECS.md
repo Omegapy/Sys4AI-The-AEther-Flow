@@ -31,6 +31,22 @@ research-mode, target and handoff boundaries. Preserve the physical source
 ontology, separately adopted GR benchmark and Sys4AI ontology software as three
 distinct concepts. No operational configuration may silently add physical laws.
 
+## Model and reasoning selection
+
+The model and reasoning level the user selects in the current Codex chat govern
+the Project Director, Task manager and all role-based agents. Before starting or
+resuming a Task, verify that the host uses both selected values and that the team
+matches through direct observation or verified native inheritance. Saved
+receipts record the settings used for that work.
+
+When the selection changes, stop dependent dispatch, reconcile existing owners
+and preserve their checkpoint. Reuse the existing team when its effective
+settings match and the continuation checks pass. If the saved team cannot run
+with the selected settings, use the Task owner's authorized manager replacement
+and handoff procedure to bind the next generation to both selected values.
+Retain the same Task scope, evidence, required roles and review gates. Report any
+runtime or recovery blocker against the user's current selection.
+
 ## Delivery and verification boundaries
 
 Scientific authoring requires the complete regular communication parent followed

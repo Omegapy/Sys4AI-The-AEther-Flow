@@ -1,0 +1,117 @@
+{
+  "claim_counts": {
+    "selected": 63,
+    "owned": 41,
+    "duty_records": 21,
+    "local_occurrences": 83,
+    "labels": 33
+  },
+  "current_theorems": 23,
+  "statement_only_declarations": 6,
+  "exact_proof_records": {
+    "F10": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1744-logic-theorems-public-proof/formal-check.json",
+      "sha256": "16987584ebdc66b03a27a48dc142d608283079e3997de0317cf50dbd740aafe9"
+    },
+    "D29": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1780-model-identity-public/formal-check.json",
+      "sha256": "ad88ba4810d834dcbfef5932202dd6d988f74ddca443d50a9d0eb762255c190e"
+    },
+    "G06": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1803-ordered-projector-public/formal-check.json",
+      "sha256": "2c65553f015762608dcdf1c1653927019d8ff513db61e6e51ff4ceddfe22782d"
+    },
+    "G07": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1803-ordered-projector-public/formal-check.json",
+      "sha256": "2c65553f015762608dcdf1c1653927019d8ff513db61e6e51ff4ceddfe22782d"
+    },
+    "G11": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1820-decomposition-public/formal-check.json",
+      "sha256": "d28fd7024a5c25f3af55bec18fa550f8565751c66f48525f9e11fc9ec052fa28"
+    }
+  },
+  "draft_pdf": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/delivery/attempts/9f55f858cf4645178c4bf1256c118a48/documents/aether-flow-foundations/document.pdf",
+    "sha256": "7702ad8e50e10345c71fce5461daca14b374839fe5bfab56345624b16b73f313"
+  },
+  "draft_page_count": 10,
+  "source_delta": "--- exact-preimage\n+++ current-Foundations\n@@ -12,7 +12,7 @@\n   ],\n )\n \n-*Research draft for implementation review.* Current Lean evidence covers the retained ordered projector results and eight abstract logical theorems. Four logical definitions have current statement correspondence. The accompanying claim map records the remaining formal, model, and specification duties.\n+*Research draft for implementation review.* Current Lean proof checks cover eight abstract Logic theorems, nine conditional ModelIdentity theorems, and six ordered rest-space theorems. Four Logic definitions and two ModelIdentity inductive declarations have separate statement checks. The accompanying claim map records the remaining formal, model, and specification duties.\n \n = The question and the present answer <foundations-question>\n \n@@ -68,7 +68,7 @@\n \n $ h_(mu nu) = g_(mu nu) + (u_mu u_nu) / c^2. $ <eq-foundations-rest-tensor>\n \n-Raising the first index gives the mixed projector $h_nu^mu=delta_nu^mu+frac(u^mu u_nu, c^2)$. It acts on a tangent vector $X$ by $X + g(u,X) u / c^2$. Its image is the kernel of $g(u,-)$. The normalization makes $g(u,-)$ nonzero, so rank-nullity gives an image of dimension three. The signature $(-+++)$ gives a positive-definite spatial restriction there. This is a local statement about the adopted GR tangent space @EllisVanElst1999. The retained ordered algebra checks concern orthogonality and idempotence. The tensor correspondence and the dimension and signature hypotheses have separate evidence.\n+Raising the first index gives the mixed projector $h_nu^mu=delta_nu^mu+frac(u^mu u_nu, c^2)$. It acts on a tangent vector $X$ by $X + g(u,X) u / c^2$. Its image is the kernel of $g(u,-)$. The normalization makes $g(u,-)$ nonzero, so rank-nullity gives an image of dimension three. The signature $(-+++)$ gives a positive-definite spatial restriction there. This is a local statement about the adopted GR tangent space @EllisVanElst1999. The current ordered algebra checks cover orthogonality, idempotence, and decomposition within their stated pointwise bilinear premises. The tensor correspondence and the dimension and signature hypotheses have separate evidence.\n \n A rest space gives local spatial directions. A spacelike hypersurface organizes events when the orthogonal planes are integrable. A visual scene is reconstructed from signals and can contain events that were not simultaneous in the rest frame. The source package gives no construction of any of these objects in #Sub.\n \n@@ -84,7 +84,7 @@\n \n $ tau[Gamma] = 1/c integral_Gamma sqrt(-g_(mu nu) upright(d) x^mu upright(d) x^nu). $ <eq-foundations-proper-time>\n \n-In parameter form, the integrand is $c^(-1) sqrt(-g_(mu nu) dot(x)^mu dot(x)^nu)$ on the timelike segment, with $c>0$. The scalar substitution used here takes the squared metric speed to be represented by a function $q$ continuous on the whole real line. For a change $t=f(s)$, assume that $f$ has an ambient derivative at every point of the closed interval between the parameter endpoints and that $f'$ is continuous and positive there. Given the scalar transformed speed $(f'(s))^2 q(f(s))$, substitution gives the same proper time over the interval with endpoints $f(a)$ and $f(b)$, in the same order as the original endpoints $a$ and $b$. The geometric chain rule, joining piecewise intervals and inverse-clock regularity require separate checks. This is a calculation within the adopted GR clock prescription @Carroll1997. A source interpretation would require a reconstruction that gives the same clock readings and their trajectory dependence.\n+In parameter form, the integrand is $c^(-1) sqrt(-g_(mu nu) dot(x)^mu dot(x)^nu)$ on the timelike segment, with $c>0$. The scalar substitution used here takes the squared metric speed to be represented by a function $q$ continuous on the whole real line. For a change $t=f(s)$, assume that $f$ has an ambient derivative at every point of the closed interval between the parameter endpoints and that $f'$ is continuous and positive there. Given the scalar transformed speed $(f'(s))^2 q(f(s))$, substitution gives the same proper time over the interval with endpoints $f(a)$ and $f(b)$, in the same order as the original endpoints $a$ and $b$. The tangent chain rule on this domain has current Lean compilation and replay evidence. Complete formal export, general piecewise assembly, and inverse-clock regularity require separate checks. This is a calculation within the adopted GR clock prescription @Carroll1997. A source interpretation would require a reconstruction that gives the same clock readings and their trajectory dependence.\n \n = The adopted relativistic benchmark <foundations-benchmark>\n \n@@ -171,9 +171,8 @@\n = Mathematical scope and proof obligations <foundations-mathematical-notes>\n \n This appendix makes the mathematical steps and their premises explicit. The\n-candidate Lean declarations and their execution records accompany the editable\n-draft. The two retained ordered-projector checks concern orthogonality and\n-idempotence. The eight abstract Logic theorems also have current proof evidence. Other formal statements have candidate evidence or individual duties.\n+evidence section below records the current theorem and statement checks.\n+Candidate declarations and execution records accompany the remaining proof duties.\n \n == The four-dimensional source clause <foundations-arena-witness>\n \n@@ -228,7 +227,7 @@\n field $Y(x)=x$, the derivative is the identity and $D_X Y=X$.\n The coordinate formula gives the Lie bracket by subtraction and metric\n compatibility by the product rule with constant metric coefficients.\n-The corrected Lean candidate compiled and replayed the open-coordinate regularity test. Its complete export reached the retained 4 GiB memory ceiling. A full flat witness still needs the tangent-bundle identification, covariant derivative laws, torsion and metric compatibility inside the same structure. General indefinite Levi-Civita existence and regularity remain separate duties. A benchmark state carries its geometry, matter and data. Admissibility retains the selected equations, initial and boundary conditions, domain and measurement rule. A fixed geometry can describe a restricted model family.\n+The corrected Lean candidate compiled and replayed the open-coordinate regularity test. An earlier complete export stopped at its 4 GiB memory ceiling. A full flat witness still needs the tangent-bundle identification, covariant derivative laws, torsion and metric compatibility inside the same structure. General indefinite Levi-Civita existence and regularity remain separate duties. A benchmark state carries its geometry, matter and data. Admissibility retains the selected equations, initial and boundary conditions, domain and measurement rule. A fixed geometry can describe a restricted model family.\n \n The orientation test uses the declared timelike orientation at the point.\n Rest-space positivity uses a compatible Lorentz frame, timelikeness,\n@@ -248,10 +247,10 @@\n is $f'(s) L(f(s))$. Integrating over the oriented interval from $a$ to $b$\n then gives the same integral from $f(a)$ to $f(b)$.\n \n-Connecting the transformed scalar speed to a manifold curve requires its\n-geometric chain rule and the metric pairing. Assembly across piecewise joins,\n-integrability on the required intervals and regularity of the inverse clock\n-are separate obligations.\n+For the manifold curve, the compiled and replayed candidate obtains the\n+transformed scalar speed by the tangent chain rule and metric pairing under\n+the stated continuity and interval-integrability premises. General assembly\n+across piecewise joins and regularity of the inverse clock remain open.\n \n On a timelike segment with an invertible local proper-time parameter, the\n proper-time velocity is $u = dot(x)/L$. Positivity of $L$ preserves future\n@@ -366,8 +365,13 @@\n that returns the original state label, the matched observations are $0$ in\n both presentations at $d_0$ and $1$ in both at $d_1$. The example checks\n parameter-dependent admissibility and conditional comparison of effective\n-models. The integrated parameterized candidate compiled, replayed and passed complete export and strict reading with the selected independent Logic support. The originating Logic theorems were accepted separately. The integrated ModelIdentity targets and scientific and nonvacuity judgments remain for their respective owners.\n-A physical source reconstruction would require its own state correspondence.\n+models. Nine ModelIdentity theorems have current proof checks for transport\n+along a supplied state equivalence. The Model and ParameterBundle inductive\n+declarations have separate statement checks. An independent finite witness\n+gives matched observations 5 and 13 in its two settings. The source example\n+above gives 0 and 1. A physical source comparison still requires a\n+correspondence between actual models, matter, admissible states, data, and\n+the meaning of the probes.\n \n For a declared class $C$ and a target predicate $P$, a witness $s$\n with $s in C$ and false $P(s)$ refutes the statement that every member\n@@ -388,11 +392,13 @@\n \n = Evidence for the selected implementation <foundations-synthesis-status>\n \n-The existing checked result covers ordered orthogonality and idempotence, G06 and G07. Dimension and trace also require a linear presentation of the same map, a surjective covector and the stated dimension. Signature and relative motion require the declared Lorentz frame and normalization premises. The finite examples exercise their own assumptions.\n-\n-Eight abstract Logic theorems check compatibility, entailment, counterexamples, and obstruction under the stated predicates. Four logical definitions have separate statement correspondence. The Boolean example exercises the abstract premises. The Decomposition public check reached its time limit, and its four theorem results remain pending.\n-\n-The scalar clock proof uses positive parameter derivative, continuity on its declared domain and interval substitution. Its geometric use needs the curve derivative and metric pairing on each segment. The piecewise clock example supplies an explicit comparison with the same endpoints. Joining a general path and differentiating an inverse clock need separate regularity evidence.\n+The checked ordered projector identities G06 and G07 establish orthogonality and idempotence for the stated real bilinear form, positive scale, and normalization. For G11, the decomposition formula holds for the ordered map as defined. Fixation assumes the given vector is orthogonal. Image/kernel equality uses positive scale and normalization, and uniqueness uses these premises for decompositions with orthogonal spatial components. An independent two-dimensional real witness satisfies the generic premises. Dimension and trace also require a linear presentation of the same map, a surjective covector, and the stated dimension. Signature and relative motion require the declared Lorentz frame and normalization premises. The Geometry tensor correspondence, global slicing, and source recovery retain separate duties.\n+\n+Eight abstract Logic theorems check compatibility, entailment, counterexamples, and obstruction under the stated predicates. Four logical definitions have separate statement correspondence. The Boolean example exercises the abstract premises.\n+\n+The scalar clock argument uses positive parameter derivative, continuity on its declared domain, and interval substitution. The geometric candidate connects the derivative and metric pairing on each segment. The piecewise example compares clocks with the same endpoints. Joining a general path and differentiating an inverse clock need separate regularity evidence.\n+\n+The current Arena and ProperTime complete exports stopped at the 2,000,000,000-byte output limit. A shared Mathlib row and a separate ProperTime row exceed the 8,388,608-byte strict-reader limit. The claim map retains individual checks for the arena predicate, its Euclidean witness, the general timelike clock prescription, and the flat-model clock comparison.\n \n For new integrated statements, independent owners check the exact statement, assumptions, a suitable witness and the allowed dependency closure. Compilation, complete export, strict reading and kernel replay give distinct observations. The draft leaves precise individual duties where proof, model or library evidence remains open.\n \n",
+  "composition": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/composition-v2.json",
+    "sha256": "f45f531622e5043ac027a9c8d9bad972a9f19d349023c1de64e692383e91e998"
+  },
+  "label_inventory": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/label-inventory.json",
+    "sha256": "021190c920b30e0a39cd225632756f316475109983a6e989f6a48ec317ffff9f"
+  },
+  "claim_correspondence": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-index.json",
+    "sha256": "66ea0ee74153be3d19836a5a5dbe45cbe9bb569b4fbe72370d8c10c66053e4e0"
+  },
+  "claim_correspondence_shards": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-01.json",
+      "sha256": "0b2d60d4abcc0e8e1cc031c0186000e7b229de672a4c714d2084a74ee1704b06"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-02.json",
+      "sha256": "1bf02c43ae51582f4aa6384bcb7b7fdb2164b48c747873f82279902a1d2ebf30"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-03.json",
+      "sha256": "641c92e8a0835f692810946ff64a3a393edcf33db515d010386e517edcaeceba"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-04.json",
+      "sha256": "4c4b21975fab9bc3c993aff151ac26971647a7b3b310765aac518180b438d806"
+    }
+  ],
+  "draft_manifest": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/artifact-manifest.json",
+    "sha256": "66dc807ea9489ba02debf9f9bf5daa8cb3ad047335022a822c1f7a9e3cae99c8"
+  },
+  "draft_candidate": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/delivery/attempts/9f55f858cf4645178c4bf1256c118a48/record.json",
+    "sha256": "07a95b95e92ef9e810f7f5d0d65fb6c7afe9269f89632611aaf0958fd30ab7c9"
+  },
+  "at": "2026-11-12T11:50:31.185810+00:00",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "f3866e652c14f377f8af294627f9dd85935de60a250c3191f257b861175a7744"
+  },
+  "release": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/releases/FOUNDATIONS/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820.json",
+    "sha256": "4ccb65c50e5534b4926f18df0ca822cff82d6af3cc341d56b0f52ec910de57ec"
+  },
+  "prepared": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/prepared-draft.json",
+    "sha256": "b090d16eccd307577c7ca4c3a5751d606b6b07b4ae4b1493b53e7fb53eb3b34a"
+  },
+  "current_manuscript": {
+    "path": "aether-flow-ontology/publication/aether_flow_foundations.typ",
+    "sha256": "1bab8d6a2176ca71692b4064aa1c06f623022d983ede43525c68a1d30eeb7e85"
+  },
+  "archived_preimage": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/preimage/aether_flow_foundations.typ",
+    "sha256": "76b85e4ab88d771e113e36f64bc95f6d035232c2de647d7e04afdb2e13107542"
+  },
+  "prepared_source_delta": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/source-status.diff",
+    "sha256": "c33bbf4679256a3d029110849e65bb8aead88a52b873b076de8145df3848dd16"
+  },
+  "actual_build_return": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/actual-build-return.json",
+    "sha256": "e369c91d572bf934593f4227ef95e9d211b779b9278d0a2624e885a94c8525e0"
+  },
+  "attributable_correspondence_review": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/correspondence-review.json",
+    "sha256": "3b864e210b3bc4cea543355a72cf6eeeec1dcb7c03b438af56ccf4e936da9c69"
+  },
+  "status": "passed_exact_current_source_claim_correspondence_and_installed_draft_reopen",
+  "source_correspondence_findings": [
+    "The ten source substitutions describe actual current scope and remaining duties. The original equations, labels, citations, fragment files and source argument are exact.",
+    "ModelIdentity keeps the separate original 0/1 example and independent 5/13 witness. Physical correspondence and the Geometry tensor identity retain their original duties.",
+    "Current Decomposition claims match the independently reviewed pointwise assumptions and four actual accepted declarations. Exact resource-limited individual Arena and ProperTime obligations and retained arguments remain linked."
+  ],
+  "all_page_family_review_plan_unit": "TASK-030"
+}
