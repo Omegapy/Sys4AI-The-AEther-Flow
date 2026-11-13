@@ -1,0 +1,526 @@
+{
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "133c5d6f56264f4b9fb78d2b45add480e93a540b4f1692d33fa531dfd9473d83"
+  },
+  "plan": {
+    "path": "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json",
+    "sha256": "d1fd3a21416fc205cd0799bef08e4b11063b0878fd74cdfdd98f6b3691e0f26f"
+  },
+  "binding": {
+    "task_path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "assignment": "G6-RELATIVISTIC-RB-ISOLATED",
+    "actor": "/root/migration_manager_g6/relativistic_rb_isolated",
+    "execution": "EXEC-LEAN-TYPST-20261010",
+    "generation": 6
+  },
+  "release": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/releases/RELATIVISTIC/G6-RELATIVISTIC-RB-ISOLATED/relativistic-review-scientific-release-r2076.json",
+    "sha256": "118bda7be518c84fd67646a18d07bb59b58ccc172d07f4ae089a81499f3648ce"
+  },
+  "retained_admission": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-retained-task-r2076.json",
+    "sha256": "133c5d6f56264f4b9fb78d2b45add480e93a540b4f1692d33fa531dfd9473d83"
+  },
+  "mapped_candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-RELATIVISTIC-B-R1-CANDIDATE-LEAF.json",
+    "sha256": "c4e94c7e4b2a88f3d4aabc1acf586e7f0e3079ed6d0be0df25399886c02c2479"
+  },
+  "mapped_candidate_id": "G6-CANDIDATE-RELATIVISTIC-B-R2",
+  "outcome": "rejected",
+  "criteria_findings": [
+    {
+      "criterion": "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+      "outcome": "passed",
+      "finding": "The research-draft criterion is met at the allowed incomplete-formalization scope. I reconciled all 51 unique claim rows with their frozen identifiers, statement, assumptions, scopes, exact original occurrences and source requirements. Forty rows retain individually named proof or model obligations with readable arguments, six retain interpretation or methodology, and G05 is definition/statement-level. R02, R07 and R08 have qualified retained compile and fresh replay evidence for exact source/object pairs and individually named remaining duties. Neither module has a current public formal pass. G05T keeps exactly the seven named adopted Lorentzian tensor/operator declarations, the finite-basis inverse-component correspondence and a normalized admissible witness. Both the exact public attempt and isolated comparison-reuse diagnostic reached 300 seconds. The retained candidate support cannot discharge public acceptance or dependent chart/naturality work.\n\nR02 uses c>0, dt>0 and distance≥0 in the orthonormal tangent frame. The null equation equates the squares of distance and c·dt. The common nonnegative branch gives distance=c·dt and hence the measured local speed c. D19 and D20 keep the Maxwell/geometric-optics and frame applicability work separate. The adopted tangent result leaves extended-chart coordinate speeds and finite-region curvature corrections at their own scopes. R08 uses the future time direction, 0≤v=distance/dt<c and nonnegative duration. Squaring gives duration²=dt²(1−v²/c²) and subluminality makes the radicand positive. With normalized future u,w in the adopted Lorentzian tangent space, Γrel=−g(u,w)/c²>0, v⃗=w/Γrel−u is orthogonal to u and h(v⃗,v⃗)=g(v⃗,v⃗). Normalization gives Γrel²(1−v²/c²)=1. The Lean clock lemma begins at scalar tangent measurements and leaves the worldline-to-frame and shared G12/G13 applicability links open at their exact scope.\n\nLocalMeasurements export exited 0 and wrote 402,803,988 bytes, with 11,064 declaration rows. The installed reader refused formal_raw_line_bound. Exactly one row exceeded its 8,388,608-byte cap, clockFromTangent at line 2, 18,938,176 bytes, SHA-256 2e6a17bfebefb00b56eac3929c481a3f337299939f7402bc62039ee8379fcd56. Its body is approximately 18.92 MB while the type is approximately 10 KB. The body directly refers to FieldSimp, Linarith and Ring proof constants and the output lists seven generated clock simp declarations. The complete-module rule applies to both local theorem claims even though the measuredNullSpeed row fits.\n\nA feasible source-local R08 candidate edit is to retain clockFromTangent's exact declaration at lines 25–28 and replace its body at 29–59. Use sq_lt_sq₀ with div_nonneg to get (distance/dt)²<c² and div_lt_iff₀ with pow_pos to establish the radicand. Unfold tangentIntervalSquared in hMetric, negate both sides with congrArg (fun x : ℝ => -x), use neg_add and neg_neg to obtain (c·duration)²=(c·dt)²−distance², and rewrite with mul_pow. Apply congrArg (fun x : ℝ => x/c²) and simplify with sub_div and mul_div_cancel_left₀ using pow_ne_zero 2 hc.ne' to obtain duration²=dt²−distance²/c². Rewrite dt²·((distance/dt)²/c²)=distance²/c² with div_pow, mul_div and mul_div_cancel₀ using pow_ne_zero 2 ht.ne'. Use mul_sub, mul_pow and Real.sq_sqrt, then (sq_eq_sq₀ hDuration (mul_nonneg ht.le (Real.sqrt_nonneg _))).mp. These ordinary lemmas and bounded rewrites avoid the original broad arithmetic normalization on this theorem body, with no extra declaration, hypothesis or trust change. This is a reasoned proposal based on the pinned source and library signatures. Its compiled proof, row size and complete structural read are unresolved until the next admitted run under the existing bounds.\n\nR07 separates the radial integral, its endpoint derivative, and the phase derivative. Lines 20–54 derive arrivalRate=a(arrival emit)/a(emit) from the eventual constancy of the integral via the primitive difference and the chain rule. Lines 58–75 then derive νE/νR from equality of the transported phase and νR>0. The ratio is absent from the hypotheses. Constant a with positive separation and arrival=t+1 supplies an explicit limiting model at lines 77–99. The chart-to-integral correspondence remains prose-level. The exact retained complete-module export was refused, with SIGXFSZ exit −25 after 97.20 s at the 2,000,000,000-byte limit and sampled RSS 6,160,891,904 bytes. The authenticated prefix has 19,483 complete declaration rows and a final truncated row. It already contains 23 complete rows over the 8,388,608-byte line limit, all from imported declarations. For example row 2521, Mathlib.RingTheory.FiniteType's CommRing.orzechProperty, is 291,898,673 bytes with SHA-256 422430d896ff1a43083600cc02ef5fcb5bf3a853240bca2f70b298ab431542ec. The five candidate-owned rows present in the prefix are each below the line limit. Both the incomplete output and the oversized imported dependency rows are distinct unresolved structural obligations. The captured prefix supplies insufficient dependency closure to localize a statement-preserving reduction. A future diagnostic must identify which exact imports arise from the public type and which from proof-body use, including the FTC and interval subtraction at lines 26–40, before choosing a bounded route. An abbreviated export, assumed scale-factor ratio, or different public type would not discharge the selected proof.",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/packet-TASK-019.json",
+          "sha256": "a3ffa1e85a16f889a6ea5d8fdcf6d7135388b2402a6e756177675ed1e26e73c5"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claim-dispositions.json",
+          "sha256": "75e8ddb452651288979e2dd24a1047621deabb60631983b621a3f18a14ebdecd"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-01.json",
+          "sha256": "88a8e2c1b1b8d5f25098115567baaa75d4f46b53305afd5dc718350c193ba3a2"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-02.json",
+          "sha256": "1ac18d632de4395b95418d318a0530fd3f0449de89bf0687c4b115755cbb6282"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-03.json",
+          "sha256": "0b46ae17be7eee88db805b225fe1360d62970886915f296bdd3ca17fb27d7be0"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-04.json",
+          "sha256": "8246bd578cb9dc52f505a7522b55187d660e2b9fa1eee5a6a0218f1fe36b5b09"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-05.json",
+          "sha256": "9e5df517cc3c5a4ad311238f3941e0b54359a9bb7b0c23720add3916ab8d86ec"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-06.json",
+          "sha256": "835ca7c7e37dd876600eb5623fb137e0e86e5597df31cc37e048aae0abc662f4"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-07.json",
+          "sha256": "8e1df0c4d142e24ce4136ff137b15d58d9a1ff2debd14f4a140f1b20096b97aa"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-FOUNDATIONS-IMPL-R6-FINAL-DRAFT.json",
+          "sha256": "a451ff67f15058cacd59682545bf39d361dd05c9ee6b55d49643064f8a0c3254"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-current-formal-dispositions-r1896.json",
+          "sha256": "e1f46d12903ea612855200646416ff4f88d198e756103e75e8586c94fee8549d"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-GEOMETRY-IMPL/round1/G05T-public-check/public-writer-terminal.json",
+          "sha256": "c95c1959a87f89691c9212cb66990d12b1b24aa04e7c69a83a2680f2f296c863"
+        },
+        {
+          "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+          "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/boundary-qualification.json",
+          "sha256": "d78e57a34990cad3e3559cac8c989d2f31209dc428cebb03155c89b46ac71fd3"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/import-qualification.json",
+          "sha256": "b6bb7a0ad7d81501bee55ecbf86a825b96e7e5c5c6b0c769db1194f460b6c289"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v1/AEtherFlow/GRBenchmark/LocalMeasurements.lean",
+          "sha256": "27069d47156d5d4d4cd394c75fb1757d110872a21e5b7568ab68c71e912dd01a"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-v1-LocalMeasurements-compile/execution.json",
+          "sha256": "920dc037f31fae3f1b267390af40011581596822b4762d56d7b1e14edca0132d"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-v1-LocalMeasurements-replay/execution.json",
+          "sha256": "8ea509841d65b50bd8006f4e123cadb9aec6cedd90456167e9d14bedb89c3de3"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v2/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+          "sha256": "13e860fc6f835d125165cf0d7bf51439cbabc5f4c98f7291b942982cceac0328"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-v2-CosmologicalRedshift-compile/execution.json",
+          "sha256": "5f3b90bcd4149e5cb5e6a9eaa0bbe5e15151d7bbdc23aa8f7928a00c424e8a6f"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-v2-CosmologicalRedshift-replay/execution.json",
+          "sha256": "aedb852edb632a8821313710c1a4d3fe17efcc43cca886e2e83f1ec1d442539d"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/export-inspection-CosmologicalRedshift-r2048.json",
+          "sha256": "1d601920ad217915a78a4a960cfec28a64b6d610edfd8a8b5092da4b4fa87471"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/export-inspection-LocalMeasurements-r2048.json",
+          "sha256": "4897a93e9eb1f210aa532cfe82ead5f395acc046f88a1bde61d0798e0bceb11f"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/relativistic-B-manager-export-bound-evidence.json",
+          "sha256": "4817f63ffb5298e2040e139075213262104e4578a9d4b9072dc96c118bd840c5"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-r2048-LocalMeasurements-export/stage/declarations.jsonl",
+          "sha256": "6d50204de8f70fd85fdc871e9549da33439ea120ca05e493af6683e5b1b5002d"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/native-relativistic-b-r2048-CosmologicalRedshift-export/stage/declarations.jsonl",
+          "sha256": "1da3233fb88f16781e2a1d5662b8efa2a701750e69cb66085f12945c0d8160fc"
+        }
+      ]
+    },
+    {
+      "criterion": "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+      "outcome": "rejected",
+      "finding": "I compared the complete frozen TeX with the mapped Typst and visually opened all six pinned renders in order. The 238 original lines, 51 claim occurrences, 44 reuse edges, 22 views, 27 original labeled equations and five exact citation keys resolve. The continuity and cosmological redshift equations that were unlabeled in the original acquire native anchors. The checked label inventory has 54 exact locators. Both original and native source have no figures to carry. The APA bibliography retains source author lists, names and diacritics, titles, years and identifiers, with readable in-text references. The six rendered pages show the expected action and observable identity, weak field and Maxwell limits, the local and static measurements, homogeneous dynamics and null-integral setup, the redshift and massive-clock results, and the conclusions and references. No material clipping, overlapping content, missing glyph or missing reference was observed. The installed owner revalidated the retained compile, exact label query and PDF inspection. The delivery remains an explicitly pending research draft.\n\nThe paper preserves the (-+++) signature, length-valued x⁰=ct in the covariant action, time in seconds where specified, the stress-tensor factor −2c, the weak-field signs and approximation hierarchy, distinct local and extended-coordinate speeds, the static-lapse E/R ordering, FLRW scale-factor and fluid units, the non-Λ matter convention and absence of double counting, and the local observer versus global simultaneity and source-clock limits. The abstract and conclusion limit agreement to the adopted benchmark with matching models, data and measurement. The redshift's proof-to-paper premises still need a correction. In Typst lines 191–202, the literal differential dχ=dr/√(1−kr²) followed by dχ=c·dt/a(t)>0 has the outward sign if r is the radius of eq:flrwmetric. The words 'oriented along the ray' leave the sign change implicit. In the constant-a, k=0 inward example with rE=2, rR=1 and tR>tE, the unsigned-coordinate substitution gives rR−rE<0 while the displayed integral is positive. Define the oriented differential with an explicit fixed branch sign (or explicitly declare an outward-only calculation and extend it), preserving the original arbitrary comoving endpoints connected by a regular radial null branch. The prose phase step also needs its nonzero positive-frequency convention stated where the ratio is taken so the exact Lean hypothesis and paper domain agree.\n\nS02 is family literature-comparison context in this occurrence. Its frozen Relativistic TeX anchor (191–198) discusses dynamical dark energy, supernovae and Planck. The three native pointers (166–187) also concern homogeneous cosmology. The exact same passages support the local D12/D14 duties, but contain none of the six approaches named by S02. The candidate row uses a generic instruction to distinguish direct and contextual reuse. Replace that ambiguity with an explicit context-only relation and locate S02's direct support through the original B:O-related and B:S-related records and the retained TASK-022 home. Preserve this paper's actual citations and scope.",
+      "evidence": [
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+          "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+        },
+        {
+          "path": "Verification/aether-initialization/research-records/original-pdfs/aether-flow-relativistic-recovery.pdf",
+          "sha256": "500f544af75a16d667cf9bd738fe27e342dee7ac6f63aa0a9a9a91da98c52622"
+        },
+        {
+          "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/documents/aether-flow-relativistic-recovery/document.pdf",
+          "sha256": "8948b90f7f9cd4ab237eff3e0d43f401d7a6f897ed628bfd0d55301aca7210fa"
+        },
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+          "sha256": "12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5"
+        },
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/references.bib",
+          "sha256": "7ec27f2077e97eb1cf2648e3714dbe459db956443debbf6c2ad98f027aeb8962"
+        },
+        {
+          "path": "aether-flow-ontology/publication/shared/bibliography.yml",
+          "sha256": "28cb37b30a50ec7a5b78a0d4d0a1acc9850c42697c0949d03cd1f2edbfc97acf"
+        },
+        {
+          "path": "aether-flow-ontology/publication/shared/paper.typ",
+          "sha256": "d21d28d4cb2c8c3b4a9b8462c564e30caf1c6118a3df3ac43afed3aee40339f7"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+          "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+          "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+          "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claim-dispositions.json",
+          "sha256": "75e8ddb452651288979e2dd24a1047621deabb60631983b621a3f18a14ebdecd"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-06.json",
+          "sha256": "835ca7c7e37dd876600eb5623fb137e0e86e5597df31cc37e048aae0abc662f4"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-07.json",
+          "sha256": "8e1df0c4d142e24ce4136ff137b15d58d9a1ff2debd14f4a140f1b20096b97aa"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/source-coverage.json",
+          "sha256": "cfa90d0ffab5f0ba2e678bff8447c9d6836aaa8d983ae336e561c9e2f1c40d10"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/label-inventory.json",
+          "sha256": "3eca8a5b284df5aee661275a403f91e30eb1cd4c4357d9279b805da770700e7f"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/native-labels-verified-r2048.json",
+          "sha256": "95fbec22d304cf2ddcbc0584f670ee8c01538fc2ba518a1c567eed99b2fa889b"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/document.pdf",
+          "sha256": "7111dbed1648bb8bfdae12aed86c07d3486f733c117d8d452ea9c2ab5d0ddeeb"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/record.json",
+          "sha256": "c0a6cade788376afcbc4d2467357527422c71dfc0f4aeabcb08dbe3e5a08bdf5"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/publication-v4/aether_flow_relativistic_recovery.typ",
+          "sha256": "db2a68318f4bcf3e75aaa12c5606aa45c800028e114cc39e68aa1b649442dcf1"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/document.json",
+          "sha256": "622229b7003d5bad135f78feffa291f72d069e5fa265690adc43453c76265fcd"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0001.png",
+          "sha256": "14e62be7e65df9ed54df04aa8c249212837ada85860fa65e24ca98f3f5ae2203"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0002.png",
+          "sha256": "3a70d94d792a35667736513e591e39dc7db6358b7018ef31a67ce108a9fd2c3e"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0003.png",
+          "sha256": "96b7330c81de0cbda7c5ee9f74dbccc5fad1cca1740b3e0c9439df99e223afee"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0004.png",
+          "sha256": "1926f533297a199751e045a1c2ec9d4eb8793c8bc3a1317a2ccbd6e4b4bac123"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0005.png",
+          "sha256": "2d85d1027a0a5783e55c15fc5b30c7335426821c40060a2449a729df8b2a4863"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pages/page-0006.png",
+          "sha256": "e85bba866f3d9e9c0d3ebcef892199e2f8082b095f28477931cfdc8491d478b2"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/compile-run.json",
+          "sha256": "9460c963ffe3e87878a592fb7bd94d23bea80769d052e528b82a0790e16d96ef"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/query-run.json",
+          "sha256": "51dbb70a34c82791d5f5690077ad6b1445c79194a1ba3d1fd3c51ddd339aa431"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/draft-v4-r2048-01/delivery/attempts/a63632137e3748a2a5ba0008ac30d76b/documents/aether-flow-relativistic-recovery/pdf-run.json",
+          "sha256": "c6888270d17d4a058a63fa80476e33ada7fa9e3bb3f5c4ab53ba8ba4f9414a3e"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v2/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+          "sha256": "13e860fc6f835d125165cf0d7bf51439cbabc5f4c98f7291b942982cceac0328"
+        }
+      ]
+    },
+    {
+      "criterion": "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented.",
+      "outcome": "passed",
+      "finding": "All 44 packet reuse edges retain their exact home and responsible unit. The original three owned claims and the candidate's three proposed file targets match the packet. LocalMeasurements holds one tangent interval reused by the two local results. CosmologicalRedshift owns the conditional radial null integral and crest argument. The inherited observer, proper-time, metric, weak-field, geometric-optics and cosmology structures keep their accepted or open authoritative homes. The native paper uses shared notation, template and bibliography. S02 needs the contextual locator clarification recorded in criterion 2 while its one family owner remains unchanged.\n\nThe installed owner resolved the current round-2 extra-complex baseline and mapped candidate. Reviewer slot RB points to solver slot B. The registered artifact path resolved relative to the canonical Task folder to the exact released leaf; hashes agree. The reviewer and mapped solver have distinct native instances and matching observed gpt-6.1-sol/max settings. The current selected policy keeps both independent and reviewer first passes sealed. No other Relativistic candidate or verdict was available in my inherited context or read. The original TeX and mapped Typst explicitly retain the distinction between source arena and physical spacetime, the untyped source-order placeholder, the adopted GR metric and measurement laws, and the unresolved reconstruction maps. Neither proposed module supplies a source law.",
+      "evidence": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/packet-TASK-019.json",
+          "sha256": "a3ffa1e85a16f889a6ea5d8fdcf6d7135388b2402a6e756177675ed1e26e73c5"
+        },
+        {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+          "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claim-dispositions.json",
+          "sha256": "75e8ddb452651288979e2dd24a1047621deabb60631983b621a3f18a14ebdecd"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/source-coverage.json",
+          "sha256": "cfa90d0ffab5f0ba2e678bff8447c9d6836aaa8d983ae336e561c9e2f1c40d10"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/publication-v4/aether_flow_relativistic_recovery.typ",
+          "sha256": "db2a68318f4bcf3e75aaa12c5606aa45c800028e114cc39e68aa1b649442dcf1"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Observer.lean",
+          "sha256": "897f98ae10afcc3d67300859318be93e7bf6c0dfe0772a25311fa0f1d3e5cb06"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+          "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+          "sha256": "aaed4020ce4123129c8f72beaa7094843251e12acdd1b4ad3dc050c5d62cc5c6"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+          "sha256": "d69e0f89135fe1e8e6f3595ef8a4e8b90c714470e61ef3b0d0aa1ce62d36b2ad"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+          "sha256": "931c7a4857985b384a50d460c29fe83a8a6cd6a190d4889cd32f07044ff726bb"
+        },
+        {
+          "path": "aether-flow-ontology/lean/AEtherFlow/Source/Arena.lean",
+          "sha256": "b69e0a769a5a4c2e872f7e0eed031f9c0ec09280f2dd52166687fcd172553038"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v1/AEtherFlow/GRBenchmark/LocalMeasurements.lean",
+          "sha256": "27069d47156d5d4d4cd394c75fb1757d110872a21e5b7568ab68c71e912dd01a"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v2/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+          "sha256": "13e860fc6f835d125165cf0d7bf51439cbabc5f4c98f7291b942982cceac0328"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_c0c0b0a74c10cbf637b0017aedb890085554d983ac6ff6582d46eae2998bdd0c.json",
+          "sha256": "c0c0b0a74c10cbf637b0017aedb890085554d983ac6ff6582d46eae2998bdd0c"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-POLICY-RELATIVISTIC-ISOLATED.json",
+          "sha256": "1443f09b3aeca870b63fa4213c425bf91967eead0ff3d72df4ad74b73c798546"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/G6-RELATIVISTIC-RB-ISOLATED-verified-ready.json",
+          "sha256": "cd4e2cb9e4ba302144f25ae712cf9da8f1373c355787a61a588fa6060e662ced"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/G6-RELATIVISTIC-B-verified-ready.json",
+          "sha256": "79376133f2ba60278e39fe5ff8cb4bc56b1b7f376d778d66ee94cbd920a3ab79"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-review-admission-r2076.json",
+          "sha256": "7c826da85fd6f8a79c8459994d5aaefa96f2cc9d14313bebdb59f0c75c05865f"
+        }
+      ]
+    }
+  ],
+  "first_assessment": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/relativistic-independent-first-assessment-r2076.json",
+    "sha256": "36153aebeda259da5c42e83005835b7a191c7038056df6d6c6daa33d7391ca4a"
+  },
+  "board_checkpoints": {
+    "before_start": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-board-before-start-r2076.json",
+      "sha256": "a7828426ee1230eecc7122e07e86e056fea22b1a1e1fb3d7879a536bf65dfe1c"
+    },
+    "before_shared_interface": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-board-before-shared-interface-r2076.json",
+      "sha256": "a7828426ee1230eecc7122e07e86e056fea22b1a1e1fb3d7879a536bf65dfe1c"
+    },
+    "before_candidate_revision": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-board-before-candidate-revision-r2076.json",
+      "sha256": "a7828426ee1230eecc7122e07e86e056fea22b1a1e1fb3d7879a536bf65dfe1c"
+    },
+    "before_final_handoff": {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/checkpoints/relativistic-board-before-final-handoff-r2076.json",
+      "sha256": "a7828426ee1230eecc7122e07e86e056fea22b1a1e1fb3d7879a536bf65dfe1c"
+    }
+  },
+  "terminal": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-RB-ISOLATED/round1/relativistic-review-terminal-r2076.json",
+    "sha256": "c8cdd2fd8c8dbace2e17146b1ac40ab9b1eaec1416910c269530746d53590e8c"
+  },
+  "required_corrections": [
+    {
+      "scope": "R07 comoving FLRW radial orientation and exact frequency correspondence",
+      "exact_original_anchors": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 154,
+          "end_line": 160,
+          "anchor": "eq:flrwmetric"
+        },
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 200,
+          "end_line": 205,
+          "anchor": "Cosmological redshift"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+            "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+          },
+          "json_pointer": "/source_requirements/43",
+          "anchor": "B:R-cosmo-redshift"
+        }
+      ],
+      "current_source_spans": [
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/publication-v4/aether_flow_relativistic_recovery.typ",
+            "sha256": "db2a68318f4bcf3e75aaa12c5606aa45c800028e114cc39e68aa1b649442dcf1"
+          },
+          "start_line": 152,
+          "end_line": 156,
+          "anchor": "eq:flrwmetric"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/publication-v4/aether_flow_relativistic_recovery.typ",
+            "sha256": "db2a68318f4bcf3e75aaa12c5606aa45c800028e114cc39e68aa1b649442dcf1"
+          },
+          "start_line": 189,
+          "end_line": 211,
+          "anchor": "R-cosmo-redshift"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v2/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+            "sha256": "13e860fc6f835d125165cf0d7bf51439cbabc5f4c98f7291b942982cceac0328"
+          },
+          "start_line": 14,
+          "end_line": 25,
+          "anchor": "radialNullDistance and arrivalRateFromNullIntegral"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/formal-v2/AEtherFlow/GRBenchmark/CosmologicalRedshift.lean",
+            "sha256": "13e860fc6f835d125165cf0d7bf51439cbabc5f4c98f7291b942982cceac0328"
+          },
+          "start_line": 58,
+          "end_line": 75,
+          "anchor": "frequencyRatioFromCrests"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-06.json",
+            "sha256": "835ca7c7e37dd876600eb5623fb137e0e86e5597df31cc37e048aae0abc662f4"
+          },
+          "json_pointer": "/rows/6",
+          "anchor": "R07"
+        }
+      ],
+      "correction": "In the frozen FLRW radial coordinate r, write dr/dt=σ c√(1−kr²)/a(t) for a future-directed radial null ray on a regular monotonic branch, where σ=sign(dr/dt) is fixed on that branch. Define dχ=σ dr/√(1−kr²) with this sign held for the neighboring crests, or give the equivalent absolute comoving separation explicitly. Connect the fixed oriented Δχ and tR>tE to the eventual integral hypothesis. At the phase-derivative step, state the positive received-frequency convention used by the Lean theorem and its nonzero denominator. Preserve the same comoving emitter/receiver, vacuum geometric-optics signal, regular chart, positive scale factor, and differentiable arrival map. Keep the resulting exact ratio instantaneous.",
+      "acceptance_check": "Verify both outward and inward comoving endpoints in a regular radial chart. For a constant scale a0>0 and k=0 with tR−tE=a0|rR−rE|/c, both directions give Δχ=|rR−rE|>0 and νE/νR=1. For positive continuous varying a, the signed relation still gives c/a(tR)·tR'=c/a(tE), and the common phase with positive νR gives νE/νR=a(tR)/a(tE). Reopen the updated exact R07 claim row and native section, check the unchanged formal theorem at its conditional scope, and verify the affected draft and exact labels under the admitted owner. Retain the independent R07 structural-export obligation.",
+      "cross_edition_check": "The signed-coordinate and positive-frequency correspondence check applies across editions that reproduce the directly sourced R07 result. Inspect each occurrence's own coordinate and proof choice. A correct frequency-transport derivation or an already explicitly oriented coordinate can satisfy the same requirement without adopting this wording."
+    },
+    {
+      "scope": "S02 exact Relativistic occurrence relation and shared literature-comparison authority",
+      "exact_original_anchors": [
+        {
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex",
+            "sha256": "95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060"
+          },
+          "start_line": 191,
+          "end_line": 198,
+          "anchor": "Dynamical dark energy"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+            "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+          },
+          "json_pointer": "/claims/11",
+          "anchor": "S02"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/21",
+          "anchor": "B:O-related"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+            "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+          },
+          "json_pointer": "/source_requirements/37",
+          "anchor": "B:S-related"
+        }
+      ],
+      "current_source_spans": [
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/publication-v4/aether_flow_relativistic_recovery.typ",
+            "sha256": "db2a68318f4bcf3e75aaa12c5606aa45c800028e114cc39e68aa1b649442dcf1"
+          },
+          "start_line": 166,
+          "end_line": 187,
+          "anchor": "R-friedmann, R-continuity and R-dark-energy"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/claims-07.json",
+            "sha256": "8e1df0c4d142e24ce4136ff137b15d58d9a1ff2debd14f4a140f1b20096b97aa"
+          },
+          "json_pointer": "/rows/1",
+          "anchor": "S02"
+        },
+        {
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-RELATIVISTIC-B/round1/source-coverage.json",
+            "sha256": "cfa90d0ffab5f0ba2e678bff8447c9d6836aaa8d983ae336e561c9e2f1c40d10"
+          },
+          "json_pointer": "/source_requirements/B:R-dark-energy",
+          "anchor": "B:R-dark-energy"
+        }
+      ],
+      "correction": "Preserve S02 and its exact frozen Relativistic occurrence as family context. Mark that relation explicitly as context only in the S02 row, distinguish the three local native pointers from direct support for the six-framework comparison, and bind the direct comparison through the frozen B:O-related and B:S-related records and TASK-022 home. Retain the actual D12/D14 cosmology support and the five current paper citations.",
+      "acceptance_check": "An exact link walk from the updated S02 row identifies the anchored Relativistic passage as dark-energy context and locates direct evidence for the six-framework comparison in the referenced family sources. Keep the counts 51, 44 and 22, the authoritative S02 home, and the existing paper claims and citations. A generic note that the reader should infer the relation leaves the correction open.",
+      "cross_edition_check": "Check direct-versus-contextual reuse across every edition that carries this frozen S02 mapping. Preserve each edition's own source and role, and only add a direct comparison where that edition's original evidence contains one."
+    }
+  ]
+}

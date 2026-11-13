@@ -1,0 +1,212 @@
+{
+  "kind": "geometry_independent_G05T_target_preparation",
+  "assignment": "G6-GEOMETRY-RA",
+  "native_id": "/root/migration_manager_g6/geometry_ra",
+  "plan": {
+    "path": "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json",
+    "sha256": "358df0f4cce5dde59052aaf7d69caa4b4c9e10355896f44330cffbafbca139c4"
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_6d11ad0c3d2097ce31a8e0218fc4949cdf482c73823beb0aa3e96fb00c5e2877.json",
+    "sha256": "6d11ad0c3d2097ce31a8e0218fc4949cdf482c73823beb0aa3e96fb00c5e2877"
+  },
+  "policy": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-POLICY-GEOMETRY.json",
+    "sha256": "abbee1ca3ff132a531a6b44962bb3c6eb4d42a216860c4cd0f6717692cd10c28"
+  },
+  "memory": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-MEMORY-GEOMETRY.json",
+    "sha256": "01b576903170f3310452a9dd4330ac5aa0bbb34594c6bf0a154308ee430e828a"
+  },
+  "common_packet": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-common-inputs-r1824.json",
+    "sha256": "a5880b15335f371ca49a3a415f1e03ecced611b4bf8e2340a1e491afcf7bfbdf"
+  },
+  "original_source": {
+    "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+    "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+  },
+  "frozen_packet": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/packet-TASK-016.json",
+    "sha256": "f5379f3c7aa2d12c5eb293890b81e6302f4563d464615251b0e7ac912808a4f2"
+  },
+  "original_obligation": {
+    "claim_id": "G05T",
+    "obligation": {
+      "id": "OB-G05T",
+      "missing": "Define the covariant tensor h and prove raising its first index with the inverse metric yields the mixed operator with components delta+u tensor u_flat/c^2. Prove this mixed operator acts on every v as the unchanged ordered P. Use the stated symmetric metric duality to relate h_mn u^n=0 to the ordered orthogonality result, and use the operator identification to transfer idempotence to mixed-tensor composition. Record exact basis/index conventions and source-formula correspondence. No bridge proof or acceptance currently exists in this inventory.",
+      "status": "open",
+      "target": "In the adopted Lorentzian tangent-space setting, identify h_mn=g_mn+u_m u_n/c^2 and h^m_n=delta^m_n+u^m u_n/c^2 with the retained ordered map P(v)=v+g(u,v)u/c^2; establish the corresponding ordered contractions and mixed composition."
+    },
+    "source_requirement_ids": [
+      "B:F-rest",
+      "B:G-projector",
+      "B:R-rest",
+      "B:N-congruence",
+      "B:S-congruence"
+    ],
+    "row": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+        "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+      },
+      "json_pointer": "/claims/6"
+    }
+  },
+  "prior_mapped_review": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-RA-R1-V2-REVIEW-LEAF.json",
+    "sha256": "1b15f81a98344abd4b2733a82ebc1f48d2a596e7616753d3078e2723c3b235ba"
+  },
+  "mapped_candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-A-R1-V2-CANDIDATE-LEAF.json",
+    "sha256": "75f2c1e61b797b62f32edd5428f3d2d0fc7d05a8e9abcbaaca3a6d627c5ead50"
+  },
+  "accepted_synthesis": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-SEN-R1-SYNTHESIS.json",
+    "sha256": "e1c43514d7cf6710300665aaf654c41789cf3b33c7ff71a445aaccf277909632"
+  },
+  "acceptance": "G6-ACCEPTANCE-GEOMETRY-R1",
+  "module": "AEtherFlow.GRBenchmark.RestProjectorTensor",
+  "destination": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestProjectorTensor.lean",
+  "candidate_digest": "108d43dec8b73a37ae2149f437b3ed35ca60a85701d280e6269ce1b33416a689",
+  "semantics": {
+    "covariant_apply": "At one real tangent space with the stated metric, the covariant tensor at ordered arguments x,y is g(x,y)+g(u,x)g(u,y)/c².",
+    "mixed_apply": "For every input y the mixed endomorphism applies as the unchanged ordered P(y)=y+[g(u,y)/c²]u. The existing P definition is a trusted dependency.",
+    "lower_mixed": "For symmetric g, lowering the output of the mixed map against a first-slot test vector x reproduces h(x,y). The basis convention fixes x as the lowered output slot.",
+    "raise_first": "For explicit bijective lowering flat with flat(b)(a)=g(a,b) and symmetric g, apply the inverse to the first-slot covector x↦h(x,y) and obtain the mixed action. Check the finite-basis inverse-metric component formula as a separate correspondence argument.",
+    "mixed_components": "In a single basis, output coordinate i of the image of input basis vector j is δⁱⱼ+uⁱg(u,eⱼ)/c². Fix the covariant and inverse components in that same ordered basis.",
+    "covariant_contract": "For c>0, symmetric g and normalized timelike u, the covariant second-slot contraction h(x,u) vanishes. Relate it to the exact accepted ordered g(u,P(x)) identity.",
+    "mixed_comp": "For c>0 and normalized u, the composition of the mixed map with itself equals the mixed map. Transfer the accepted ordered idempotence through the pointwise identification."
+  },
+  "native": {
+    "proof_profile": {
+      "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+      "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+    },
+    "proof_boundary": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/boundary-qualification.json",
+      "sha256": "d78e57a34990cad3e3559cac8c989d2f31209dc428cebb03155c89b46ac71fd3"
+    },
+    "import_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/import-qualification.json",
+      "sha256": "b6bb7a0ad7d81501bee55ecbf86a825b96e7e5c5c6b0c769db1194f460b6c289"
+    },
+    "proof_limits": {
+      "diagnostic_bytes": 65536,
+      "observed_processes": 16,
+      "observed_rss_bytes": 8589934592,
+      "staging_entries": 4096,
+      "staging_output_bytes": 2000000000,
+      "total_seconds": 300
+    },
+    "delivery_profile": {
+      "path": "control_records/physics/native-delivery-profiles/delivery-g6-proof-memory-v1.json",
+      "sha256": "d2e5ff0f562fad466eaee0c426c9bc087ff649d9af26fdb65d9df5294c9dcfa8"
+    },
+    "pdf_profile": {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1.json",
+      "sha256": "840824d6fe1fc4971d4d3e06e02e8ea45aaee21ad7ff130dcaf00df11d97fb60"
+    },
+    "pdf_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-PDF-RUNNER-PIN/qualification-r1713/qualification.json",
+      "sha256": "7592fb73e25518e1f873475becde45db693b3c07181a452cce6841903e66d3f8"
+    },
+    "pdf_profile_shards": [
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-000.json",
+        "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-001.json",
+        "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-002.json",
+        "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-003.json",
+        "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-004.json",
+        "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-005.json",
+        "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-006.json",
+        "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-007.json",
+        "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-008.json",
+        "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-009.json",
+        "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-010.json",
+        "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-011.json",
+        "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-012.json",
+        "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-013.json",
+        "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-014.json",
+        "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-015.json",
+        "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-016.json",
+        "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-017.json",
+        "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/1-000.json",
+        "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+      }
+    ],
+    "delivery_limits": {
+      "diagnostic_bytes": 65536,
+      "memory_bytes": 4294967296,
+      "processes": 16,
+      "staging_output_bytes": 134217728,
+      "total_milliseconds": 300000
+    }
+  },
+  "trusted_ordered_dependency": {
+    "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+    "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+  },
+  "proof_contract": {
+    "path": "docs/physics-research-records.md",
+    "sha256": "55622ed2ee8c9a0da595f979c1e096e59ab9cd37ae99dc5df27c5a5e2089dc01"
+  },
+  "work": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RA",
+  "target_work": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RA/round1/independent-G05T-target",
+  "handoff": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RA/round1/independent-G05T-target/GEOMETRY-RA-G05T-TARGET-HANDOFF.json",
+  "scope": "Independently derive and seal the exact source-based seven-clause target before consulting B proof bodies. Prepare the separate trusted Lean type carrier, qualified compile/export and replay, exact expected elaborated types and a nonvacuous admissible Lorentz example. Provide the ordered finite-basis inverse-component correspondence or the precise retained open obligation. Use only the fixed reviewer work grant. The manager approves the independent target, and the separate implementer retains the selected candidate source."
+}

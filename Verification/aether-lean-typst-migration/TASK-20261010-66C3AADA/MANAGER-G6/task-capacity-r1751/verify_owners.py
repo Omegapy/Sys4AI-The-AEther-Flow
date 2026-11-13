@@ -107,7 +107,9 @@ def selected_tests(root):
     return rows
 
 
-def isolated_owners(root, manifest):
+def isolated_owners(root, manifest, *, target=None, actor=None, prior_state=8_000_000, current_label='exact_current_r1751'):
+    target = target or TARGET
+    actor = actor or '/root/migration_manager_g6/foundations_integration_targets'
     raw = exact(manifest['retained_task'])
     state = json.loads(raw)
     task = put(root, TASK, raw)
@@ -126,7 +128,7 @@ def isolated_owners(root, manifest):
     predecessor = selected['successor']['predecessor']
     predecessor_raw = exact(predecessor)
     put(root, predecessor['path'], predecessor_raw)
-    formal_scope = root / state['orchestration']['assignments'][TARGET]['fit']['writes'][0]
+    formal_scope = root / state['orchestration']['assignments'][target]['fit']['writes'][0]
     assert formal_scope.is_dir()
 
     owner = load(root / HELPER, 'capacity_final_1751')
@@ -145,11 +147,11 @@ def isolated_owners(root, manifest):
                if name in (HELPER, POLICY, OTHER_POLICY, f'{SKILL}/scripts/orchestration_state.py', f'{SKILL}/scripts/native_observations.py'))
     assert app['files'][HELPER] == manifest['final_helper'] and app['files'][POLICY] == manifest['successor_policy']
 
-    binding = {'task_path': TASK, 'assignment': TARGET, 'actor': '/root/migration_manager_g6/foundations_integration_targets',
+    binding = {'task_path': TASK, 'assignment': target, 'actor': actor,
                'execution': 'EXEC-LEAN-TYPST-20261010', 'generation': 6}
     rows = []
     large, threads = make_larger(owner, state, task.parent, NEW_STATE)
-    for label, material in [('exact_current_r1751', raw), ('same_history_at_selected_ceiling', large)]:
+    for label, material in [(current_label, raw), ('same_history_at_selected_ceiling', large)]:
         task.write_bytes(material)
         start = time.monotonic()
         actual, text = owner.read_task_json(task.parent)
@@ -172,7 +174,7 @@ def isolated_owners(root, manifest):
     assert refusal('JSON_TOO_LARGE', owner.TaskError, owner.read_task_json, task.parent) == 'JSON_TOO_LARGE'
     refusal('bounded_task_size', source.RecordError, source.task_record, binding)
     task.write_bytes(raw)
-    assert bridge.state_capacity(state, task.parent) == 8_000_000
+    assert bridge.state_capacity(state, task.parent) == prior_state
     bridge_path = Path(bridge.__file__).resolve()
     assert sha((bridge_path.parents[1] / 'assets' / Path(POLICY).name).read_bytes()) == OLD_POLICY_SHA
     transition = root / 'bridge-fixture' / SKILL

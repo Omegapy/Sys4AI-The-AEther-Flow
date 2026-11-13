@@ -1,0 +1,80 @@
+{
+  "kind": "exact_geometry_mapped_manuscript_correction",
+  "assignment": "G6-GEOMETRY-B",
+  "native_id": "/root/migration_manager_g6/geometry_b",
+  "execution": "EXEC-LEAN-TYPST-20261010",
+  "generation": 6,
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_6d11ad0c3d2097ce31a8e0218fc4949cdf482c73823beb0aa3e96fb00c5e2877.json",
+    "sha256": "6d11ad0c3d2097ce31a8e0218fc4949cdf482c73823beb0aa3e96fb00c5e2877"
+  },
+  "round": 1,
+  "retained_candidate_id": "G6-CANDIDATE-GEOMETRY-B-R1",
+  "candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-B-R1-CANDIDATE-LEAF.json",
+    "sha256": "8f0dfd7779dd937d2e104d67c240ab852190f58aa8a71d8e03d06d24018b628e"
+  },
+  "review_id": "G6-REVIEW-GEOMETRY-RB-R1",
+  "mapped_review": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-RB-R1-REVIEW-LEAF.json",
+    "sha256": "a003b1c4ec737954a493216c978b277cbe9212eb9358763b14c34a01daba34cc"
+  },
+  "first_assessment": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RB/round1/assessment/GEOMETRY-RB-R1-ASSESSMENT.typ",
+    "sha256": "b64a57e56c5b290d84a6280770008c5f17aa02e1c2f77185b837be4a90c4bc61"
+  },
+  "supplementary_evidence": [],
+  "preimage_source": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-B/round1/publication-r3/aether_flow_geometry.typ",
+    "sha256": "72728ca88c81af1562024dbc08303b80a466de7fab30d465e84e117bc7f2217a"
+  },
+  "preimage_delivery": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-B/round1/delivery/attempts/cf3a28e644d74300aeaf6140376819d3/record.json",
+    "sha256": "2dc85a38677e5ed210223d3f825abf5dbe65d8d4d6e10b20fe7a50aecf76b941"
+  },
+  "required_corrections": [
+    {
+      "candidate_typst": {
+        "end_line": 285,
+        "label": "eq:geometry-einstein-tides",
+        "source": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-B/round1/publication-r3/aether_flow_geometry.typ",
+          "sha256": "72728ca88c81af1562024dbc08303b80a466de7fab30d465e84e117bc7f2217a"
+        },
+        "start_line": 281
+      },
+      "claim_id": "G43",
+      "correction": "State g(u,xi)=0 in the Einstein-space lead-in. State Ricci-flatness as sufficient and require checking the Ricci contribution in other regimes. Rebuild affected native output and refresh its G43 locators. Preserve the individual open curvature decomposition and de Sitter model duty.",
+      "countercheck": "For general xi, the constant-curvature term is Lambda/3 times (c^2 xi + u g(u,xi)). Adding a constant multiple of u to a commuting spatial separation leaves this full curvature contribution invariant and changes the printed expression. Spatially flat FLRW with a proportional to positive t has zero Weyl and zero comoving tides despite nonzero spatial Ricci components.",
+      "frozen_claim": {
+        "json_pointer": "/claims/11",
+        "leaf": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-09.json",
+          "sha256": "bb40b93633cc3aa50131ee3af53dd3f34a19f8a43cb4c90755851ad22934d830"
+        }
+      },
+      "issue": "Einstein-space statement omits the source condition of spatial infinitesimal separation. The adjacent statement makes Ricci-flatness necessary for any Weyl-only tidal formula.",
+      "obligation_id": "OB-G43",
+      "original_tex": {
+        "end_line": 331,
+        "source": {
+          "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex",
+          "sha256": "140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2"
+        },
+        "start_line": 326
+      },
+      "pdf": {
+        "equation": 46,
+        "page": 6,
+        "source": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-B/round1/delivery/attempts/cf3a28e644d74300aeaf6140376819d3/documents/aether-flow-geometry/document.pdf",
+          "sha256": "82365462b3eb12dad93b3c715e4cad42b8c4df9089e65a381d0f7dd41738669a"
+        }
+      }
+    }
+  ],
+  "work": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-B",
+  "allowed_output": "A new immutable correction subtree under the existing producer-owned work root.",
+  "scope": "Correct only the mapped layout and source-correspondence defects, refresh affected correspondence and label locations, and produce a new qualified draft. Preserve original evidence, exact Lean source and proofs, all claim dispositions and publication boundaries.",
+  "verification": "Record exact source delta and unchanged dependencies. Reopen current admitted scope and the registered board, rebuild through existing native delivery, inspect every actual revised page, then preserve final checkpoints and all process terminal evidence. Retain all prior attempts."
+}

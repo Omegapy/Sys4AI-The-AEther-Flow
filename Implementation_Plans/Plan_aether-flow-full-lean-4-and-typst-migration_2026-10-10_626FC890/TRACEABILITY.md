@@ -6,7 +6,7 @@
 | --- | --- |
 | Plan title | Aether Flow full Lean 4 and Typst migration |
 | Plan status | `paused` |
-| Canonical revision | 485 |
+| Canonical revision | 501 |
 | Validation result | `pass` |
 
 ## Source to requirement

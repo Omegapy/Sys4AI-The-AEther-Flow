@@ -1,0 +1,102 @@
+--- a/.agents/skills/ontology/scripts/ontology_guards.py
++++ b/.agents/skills/ontology/scripts/ontology_guards.py
+@@ -302,16 +302,16 @@
+         return self.fd
+ 
+ 
+-def _snapshot(root, paths, *, task_store=False, task_shapes=None):
++def _snapshot(root, paths, *, task_store=False, task_shapes=None, task_inventory=None):
+     parent = _SnapshotParent()
+     try:
+         return _snapshot_read(root, paths, task_store=task_store, parent=parent,
+-                              task_shapes=task_shapes)
++                              task_shapes=task_shapes, task_inventory=task_inventory)
+     finally:
+         parent.close()
+ 
+ 
+-def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None):
++def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None, task_inventory=None):
+     """Bound selected bytes; only internal Task-store discovery prunes work.
+ 
+     Explicit paths are traversed independently, even below a pruned ancestor.
+@@ -530,7 +530,14 @@
+             add(relative, checksum)
+ 
+     for relative in sorted(set(paths)):
+-        visit(checked_path(root, relative), discovery=task_store and relative == 'Tasks', top=True)
++        discover_task = task_store and relative == 'Tasks'
++        visit(checked_path(root, relative), discovery=discover_task, top=True)
++        if discover_task and task_inventory is not None:
++            # Capture the canonical Task inventory before explicitly selected
++            # producer inputs below Tasks are visited. The full context still
++            # binds those extra inputs, and every recheck makes a fresh scan.
++            task_inventory.update((name, value) for name, value in result.items()
++                                  if name == 'Tasks' or name.startswith('Tasks/'))
+     return result
+ 
+ PATH_FIELDS = {"path", "grant_file", "input", "input_file", "source_path", "receipt_path", "file_path", "journal_path"}
+@@ -616,7 +623,7 @@
+     return path, intent
+ 
+ 
+-def _context(root, selected, arguments, *, task_shapes=None):
++def _context(root, selected, arguments, *, task_shapes=None, task_inventory=None):
+     files = {"ontology-advanced.yaml", "ontology.yaml", "AGENTS.md", "SOUL.md", "ROLE.md"}
+     for binding in (selected["contract"], selected["adapters"], selected["bootstrap"]):
+         read_bound(root, binding)
+@@ -666,7 +673,8 @@
+         if (root / relative).exists():
+             files.add(relative)
+     return contract, adapters, {
+-        **_snapshot(root, files, task_store=True, task_shapes=task_shapes),
++        **_snapshot(root, files, task_store=True, task_shapes=task_shapes,
++                    task_inventory=task_inventory),
+         **_external_argument_context(root, arguments),
+     }
+ 
+@@ -878,7 +886,10 @@
+         budget = _GuardBudget(root)
+         fail("_semantic_state" not in arguments, "guard_missing_evidence", "Caller-supplied semantic state is not current owning-helper evidence.", action_id=self.action_id)
+         fail(family in FAMILIES, "guard_unsupported", "Unsupported guarded action family.", action_id=self.action_id)
+-        contract, adapters, self.context = _context(root, self.selected, arguments, task_shapes=self._task_shapes)
++        task_inventory = {} if family == 'task' and self.targets == ('Tasks',) else None
++        contract, adapters, self.context = _context(root, self.selected, arguments,
++                                                    task_shapes=self._task_shapes,
++                                                    task_inventory=task_inventory)
+         bootstrap = json.loads(read_bound(root, self.selected["bootstrap"]))
+         engine = bootstrap["engine"]
+         fail(checked_path(root, engine["path"]).resolve() == Path(__file__).resolve()
+@@ -890,7 +901,8 @@
+              "Action must resolve to exactly one current semantic contract.", action_id=self.action_id)
+         fail(any(operation in item["operations"] for item in adapters["families"][family]), "guard_coverage", "No current adapter binds this operation.", action_id=self.action_id)
+         fail(len(targets) == len(set(targets)), "guard_ambiguous", "Duplicate action targets are ambiguous.", action_id=self.action_id)
+-        self.pre = _snapshot(root, targets, task_store=family == "task", task_shapes=self._task_shapes)
++        self.pre = task_inventory or _snapshot(root, targets, task_store=family == "task",
++                                               task_shapes=self._task_shapes)
+         facts = observed if observed is not None else _direct_facts(root, family, operation, arguments, budget)
+         self.request_sha256 = digest({"arguments": arguments, "observations": facts})
+         self.facts = facts
+@@ -957,7 +969,9 @@
+         fail(profile(self.root) == self.selected, "guard_stale", "Guard profile changed before dispatch.", action_id=self.action_id)
+         fail(hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == ENGINE_SOURCE_SHA256,
+              "guard_stale", "Loaded guard-engine bytes changed after import; the prior decision cannot continue.", action_id=self.action_id)
+-        _, _, current = _context(self.root, self.selected, self.arguments, task_shapes=self._task_shapes)
++        task_inventory = {} if targets and self.family == 'task' and self.targets == ('Tasks',) else None
++        _, _, current = _context(self.root, self.selected, self.arguments,
++                                 task_shapes=self._task_shapes, task_inventory=task_inventory)
+         def retained(values):
+             # An owning transaction checks its selected writes against its own
+             # exact accepted pre/post digests.  Keep every other source bound.
+@@ -974,8 +988,9 @@
+                 self.family == "setup" and self.lock_checked and key == "record")}
+         fail(digest(request_fields(current_arguments)) == digest(request_fields(self.arguments)), "guard_stale", "Action arguments changed before dispatch.", action_id=self.action_id)
+         if targets:
+-            fail(_snapshot(self.root, self.targets, task_store=self.family == "task",
+-                           task_shapes=self._task_shapes) == self.pre,
++            observed = task_inventory or _snapshot(self.root, self.targets, task_store=self.family == "task",
++                                                   task_shapes=self._task_shapes)
++            fail(observed == self.pre,
+                  "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
+ 
+     def finish(self, receipt):

@@ -1,0 +1,146 @@
+--- a/.agents/skills/ontology/scripts/ontology_guards.py
++++ b/.agents/skills/ontology/scripts/ontology_guards.py
+@@ -300,15 +300,16 @@
+         return self.fd
+ 
+ 
+-def _snapshot(root, paths, *, task_store=False):
++def _snapshot(root, paths, *, task_store=False, task_shapes=None):
+     parent = _SnapshotParent()
+     try:
+-        return _snapshot_read(root, paths, task_store=task_store, parent=parent)
++        return _snapshot_read(root, paths, task_store=task_store, parent=parent,
++                              task_shapes=task_shapes)
+     finally:
+         parent.close()
+ 
+ 
+-def _snapshot_read(root, paths, *, task_store=False, parent):
++def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None):
+     """Bound selected bytes; only internal Task-store discovery prunes work.
+ 
+     Explicit paths are traversed independently, even below a pruned ancestor.
+@@ -373,10 +374,31 @@
+         # integrity belongs to the owner's preflight: an in-lock transaction can
+         # temporarily publish a response before committing its matching state.
+         helper = checked_path(root, '.agents/skills/agent-task/scripts/task_state.py')
++        owner_sources = (
++            helper, helper.with_name('orchestration_state.py'),
++            helper.with_name('native_observations.py'),
++            root / '.agents/skills/manage-subagent-roles/scripts/role_catalog.py',
++        )
++
++        def owner_stamp():
++            if task_shapes is None:
++                return None
++            hashes = []
++            for source in owner_sources:
++                cached = Path(importlib.util.cache_from_source(str(source)))
++                if (not source.is_file() or source.is_symlink()
++                        or not cached.is_relative_to(root) or cached.is_symlink()):
++                    return None
++                hashes.append(digest(read_file(source, MAX_BYTES)))
++                hashes.append(digest(read_file(cached, MAX_BYTES)) if cached.is_file() else None)
++            return tuple(hashes)
++
++        before_import = owner_stamp()
+         spec = importlib.util.spec_from_file_location('_guard_task_snapshot_reader', helper)
+         reader = importlib.util.module_from_spec(spec)
+         sys.modules[spec.name] = reader
+         spec.loader.exec_module(reader)
++        owner_identity = before_import if before_import is not None and owner_stamp() == before_import else None
+         ids = set()
+         for folder in members(store):
+             fail(not folder.is_symlink(), 'guard_scope', 'Task authority cannot contain symbolic links.')
+@@ -392,8 +414,22 @@
+             try:
+                 state, text = reader.read_task_json(folder)
+                 fail(digest(text.encode('utf-8')) == checksum, 'guard_stale', 'Parsed Task bytes differ from the selected authority.')
+-                fail(not reader.validate_state_shape(state, folder, text),
+-                     'guard_task_authority', 'Installed Task reader rejected canonical authority.')
++                extension = state.get('orchestration')
++                shape_key = None
++                if (owner_identity is not None and folder.name == getattr(reader, 'MIGRATION_CAPACITY_TASK_FOLDER', None)
++                        and len(raw) > reader.MAX_JSON_BYTES and state.get('schema_version') == 2
++                        and isinstance(extension, dict) and extension.get('version') == 1
++                        and isinstance(extension.get('history'), list)
++                        and all(isinstance(old, dict) and old.get('version') == 1 for old in extension['history'])):
++                    shape_key = (checksum, owner_identity, reader.orch.native)
++                # The owner has just reopened and rechecked the current capacity,
++                # ancestry and bytes. Reuse only its successful pure shape check
++                # for the same Task and exact owner within this decision.
++                if shape_key is None or task_shapes.get(folder) != shape_key:
++                    fail(not reader.validate_state_shape(state, folder, text),
++                         'guard_task_authority', 'Installed Task reader rejected canonical authority.')
++                    if shape_key is not None:
++                        task_shapes[folder] = shape_key
+             except GuardError:
+                 raise
+             except (reader.TaskError, OSError, ValueError, TypeError, KeyError) as exc:
+@@ -565,7 +601,7 @@
+     return path, intent
+ 
+ 
+-def _context(root, selected, arguments):
++def _context(root, selected, arguments, *, task_shapes=None):
+     files = {"ontology-advanced.yaml", "ontology.yaml", "AGENTS.md", "SOUL.md", "ROLE.md"}
+     for binding in (selected["contract"], selected["adapters"], selected["bootstrap"]):
+         read_bound(root, binding)
+@@ -614,7 +650,10 @@
+     for relative in ("ONTOLOGY/modules", "ONTOLOGY/bindings", "ONTOLOGY/extensions", "Tasks", "Roles"):
+         if (root / relative).exists():
+             files.add(relative)
+-    return contract, adapters, {**_snapshot(root, files, task_store=True), **_external_argument_context(root, arguments)}
++    return contract, adapters, {
++        **_snapshot(root, files, task_store=True, task_shapes=task_shapes),
++        **_external_argument_context(root, arguments),
++    }
+ 
+ 
+ def _direct_facts(root, family, operation, arguments, budget):
+@@ -813,6 +852,7 @@
+         self.lock_checked = False
+         self.request_sha256 = digest(arguments)
+         self.pre = self.context = self.backend = None
++        self._task_shapes = {}
+         if self.selected is None:
+             return
+         # These are read-only producer inputs, never an owning Task mutation.
+@@ -823,7 +863,7 @@
+         budget = _GuardBudget(root)
+         fail("_semantic_state" not in arguments, "guard_missing_evidence", "Caller-supplied semantic state is not current owning-helper evidence.", action_id=self.action_id)
+         fail(family in FAMILIES, "guard_unsupported", "Unsupported guarded action family.", action_id=self.action_id)
+-        contract, adapters, self.context = _context(root, self.selected, arguments)
++        contract, adapters, self.context = _context(root, self.selected, arguments, task_shapes=self._task_shapes)
+         bootstrap = json.loads(read_bound(root, self.selected["bootstrap"]))
+         engine = bootstrap["engine"]
+         fail(checked_path(root, engine["path"]).resolve() == Path(__file__).resolve()
+@@ -835,7 +875,7 @@
+              "Action must resolve to exactly one current semantic contract.", action_id=self.action_id)
+         fail(any(operation in item["operations"] for item in adapters["families"][family]), "guard_coverage", "No current adapter binds this operation.", action_id=self.action_id)
+         fail(len(targets) == len(set(targets)), "guard_ambiguous", "Duplicate action targets are ambiguous.", action_id=self.action_id)
+-        self.pre = _snapshot(root, targets, task_store=family == "task")
++        self.pre = _snapshot(root, targets, task_store=family == "task", task_shapes=self._task_shapes)
+         facts = observed if observed is not None else _direct_facts(root, family, operation, arguments, budget)
+         self.request_sha256 = digest({"arguments": arguments, "observations": facts})
+         self.facts = facts
+@@ -902,7 +942,7 @@
+         fail(profile(self.root) == self.selected, "guard_stale", "Guard profile changed before dispatch.", action_id=self.action_id)
+         fail(hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == ENGINE_SOURCE_SHA256,
+              "guard_stale", "Loaded guard-engine bytes changed after import; the prior decision cannot continue.", action_id=self.action_id)
+-        _, _, current = _context(self.root, self.selected, self.arguments)
++        _, _, current = _context(self.root, self.selected, self.arguments, task_shapes=self._task_shapes)
+         def retained(values):
+             # An owning transaction checks its selected writes against its own
+             # exact accepted pre/post digests.  Keep every other source bound.
+@@ -919,7 +959,9 @@
+                 self.family == "setup" and self.lock_checked and key == "record")}
+         fail(digest(request_fields(current_arguments)) == digest(request_fields(self.arguments)), "guard_stale", "Action arguments changed before dispatch.", action_id=self.action_id)
+         if targets:
+-            fail(_snapshot(self.root, self.targets, task_store=self.family == "task") == self.pre, "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
++            fail(_snapshot(self.root, self.targets, task_store=self.family == "task",
++                           task_shapes=self._task_shapes) == self.pre,
++                 "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
+ 
+     def finish(self, receipt):
+         if self.selected is None:

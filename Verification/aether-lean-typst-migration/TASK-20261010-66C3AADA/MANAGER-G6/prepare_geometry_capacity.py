@@ -28,8 +28,8 @@ owners.NEW_STATE, owners.NEW_INTENT = STATE, INTENT
 save = prior.save
 
 
-def stage_sources():
-    forecast = ref(MANAGER / 'geometry-task-capacity-forecast-r1824.json')
+def stage_sources(forecast_path=None, *, scope='Geometry', guard_candidate=None):
+    forecast = ref(forecast_path or MANAGER / 'geometry-task-capacity-forecast-r1824.json')
     sizing = json.loads(exact(forecast))
     assert (sizing['candidate_state_bytes'], sizing['candidate_intent_bytes']) == (STATE, INTENT)
     old_policy = (ROOT / POLICY).read_bytes()
@@ -55,8 +55,8 @@ def stage_sources():
     new_adapter = replace_once(replace_once(old_adapter, old_helper_sha, new_helper_sha), old_policy_sha, new_policy_sha)
     install = replace_once((ROOT / INSTALLER).read_text(), profiles_digest(profiles(old_adapter)), profiles_digest(profiles(new_adapter)))
     app = replace_once(replace_once((ROOT / APP).read_text(), old_helper_sha, new_helper_sha), old_policy_sha, new_policy_sha)
-    doc = replace_once((ROOT / CONTRACT).read_text(), '9,500,000 canonical state bytes and 10,500,000 intent bytes.',
-                       '10,000,000 canonical state bytes and 11,000,000 intent bytes.')
+    doc = replace_once((ROOT / CONTRACT).read_text(), f'{OLD_STATE:,} canonical state bytes and {OLD_INTENT:,} intent bytes.',
+                       f'{STATE:,} canonical state bytes and {INTENT:,} intent bytes.')
     test = (ROOT / TEST).read_text()
     assert test.count(str(OLD_STATE)) == test.count(str(OLD_INTENT)) == 2
     test = test.replace(str(OLD_STATE), str(STATE)).replace(str(OLD_INTENT), str(INTENT))
@@ -79,15 +79,19 @@ def stage_sources():
         for path in support:
             save(edition + '/' + path, (ROOT / path).read_bytes())
     save('bridge/' + POLICY, old_policy)
-    candidate = save('source-candidate.json', encoded({
-        'status': 'staged_selected_Geometry_capacity', 'forecast': forecast, 'changes': changes,
+    material = {
+        'status': f'staged_selected_{scope}_capacity', 'forecast': forecast, 'changes': changes,
         'old_policy': old_policy_sha, 'successor_policy': new_policy_sha, 'final_helper': new_helper_sha,
         'limits': [STATE, INTENT], 'prior_limits': [OLD_STATE, OLD_INTENT],
         'unchanged_guard': ref(ENGINE), 'current_guard_configuration': ref(CONFIG),
         'current_collaboration_installation': ref('control_records/collaboration-installation.json'),
         'formal_consumer': ref('tools/physics/source_records.py'),
         'boundary': 'Staged only. Supported guarded bridge and final pin adoption and an ordinary Director collaboration renewal follow review of exact runtime evidence at a compatible stopped boundary.',
-    }))
+    }
+    if guard_candidate is not None:
+        exact(guard_candidate)
+        material['refined_guard_candidate'] = guard_candidate
+    candidate = save('source-candidate.json', encoded(material))
     print(json.dumps(candidate), flush=True)
 
 
@@ -113,14 +117,6 @@ def bind():
 def test_readers():
     manifest = json.loads((STAGE / 'candidate-manifest.json').read_bytes())
     owners.OLD_POLICY_SHA = manifest['old_policy']
-    # Reuse the prior test with the current ceiling and originating admission.
-    prior_reader = Path(owners.__file__)
-    source = prior_reader.read_text()
-    source = replace_once(source, 'bridge.state_capacity(state, task.parent) == 8_000_000',
-                          'bridge.state_capacity(state, task.parent) == 9_500_000')
-    source = replace_once(source, '/root/migration_manager_g6/foundations_integration_targets', '/root/migration_manager_g6/geometry_a')
-    namespace = dict(vars(owners))
-    exec(compile(source, str(prior_reader), 'exec'), namespace)
     target = 'G6-GEOMETRY-A'
     namespace.update(STAGE=STAGE, NEW_STATE=STATE, NEW_INTENT=INTENT, OLD_POLICY_SHA=manifest['old_policy'], TARGET=target)
     prior_task = json.loads(exact(manifest['retained_task']))
@@ -130,14 +126,15 @@ def test_readers():
     with tempfile.TemporaryDirectory(dir=STAGE, prefix='owner-fixture-') as temporary:
         fixture = Path(temporary).resolve()
         existing = owners.selected_tests(fixture)
-        tested = namespace['isolated_owners'](fixture / 'current', {**manifest, 'retained_task': worker_snapshot})
+        tested = owners.isolated_owners(fixture / 'current', {**manifest, 'retained_task': worker_snapshot},
+                                         target=target, actor='/root/migration_manager_g6/geometry_a', prior_state=OLD_STATE)
     result = save('owner-tests.json', encoded({'manifest': ref(STAGE / 'candidate-manifest.json'), 'existing_tests': existing,
                   'actual_reader_checks': tested, 'exact_active_origin_admission': worker_snapshot,
                   'installed_changes': 0, 'canonical_changes': 0}))
     print(json.dumps(result), flush=True)
 
 
-def stage_guard():
+def stage_guard(scope='GEOMETRY'):
     manifest = json.loads((STAGE / 'candidate-manifest.json').read_bytes())
     tests = ref(STAGE / 'owner-tests.json')
     current = (ROOT / CONFIG).read_bytes()
@@ -148,12 +145,21 @@ def stage_guard():
     old_adapters, old_boot = (json.loads(exact(selected[key])) for key in ('adapters', 'bootstrap'))
     assert old_boot['engine'] == ref(ENGINE)
     old_helper = (ROOT / HELPER).read_bytes()
-    verification = save('guard-verification-input.json', encoded({'actual_owner_tests': tests, 'manifest': ref(STAGE / 'candidate-manifest.json'),
-                        'guard_engine': manifest['unchanged_guard']}))
+    original_engine = manifest['unchanged_guard']
+    new_engine = None
+    if manifest.get('refined_guard_candidate'):
+        refined = json.loads(exact(manifest['refined_guard_candidate']))
+        assert refined['preimage'] == original_engine
+        engine_row, = [row for row in refined['changes'] if row['target'] == ENGINE]
+        assert engine_row['expected_sha256'] == original_engine['sha256']
+        new_engine = engine_row['candidate']
+    selected_engine = {'path': ENGINE, 'sha256': (new_engine or original_engine)['sha256']}
+    verification = save('guard-verification-input.json', encoded({'actual_owner_tests': tests,
+                        'manifest': ref(STAGE / 'candidate-manifest.json'), 'guard_engine': selected_engine}))
     bundles = {}
     helper_before, config_before = old_helper, current
     for name in ('bridge', 'final'):
-        operation = f'ONTGUARD-AETHER-CAPACITY-GEOMETRY-{name.upper()}-G6'
+        operation = f'ONTGUARD-AETHER-CAPACITY-{scope}-{name.upper()}-G6'
         rows = []
 
         def change(path, raw, before):
@@ -165,13 +171,16 @@ def stage_guard():
 
         helper = exact(next(row['candidate'] for row in manifest['changes'] if row['target'] == HELPER and row['edition'] == name))
         change(HELPER, helper, helper_before)
+        if name == 'bridge' and new_engine is not None:
+            assert change(ENGINE, exact(new_engine), exact(original_engine)) == selected_engine
         adapters = json.loads(encoded(old_adapters))
         adapter = [entry for family in adapters['families'].values() for entry in family if entry['path'] == HELPER]
         assert len(adapter) == 1 and adapter[0]['sha256'] == sha(old_helper)
         adapter[0]['sha256'] = sha(helper)
         adapter_ref = change(f'{guard_bundle.CONTROL}/{operation}-adapters.json', guard_bundle.config_bytes(adapters), None)
         bootstrap_ref = change(f'{guard_bundle.CONTROL}/{operation}-bootstrap.json', guard_bundle.config_bytes({
-            **old_boot, 'operation_id': operation, 'adapters': adapter_ref, 'verification': verification}), None)
+            **old_boot, 'operation_id': operation, 'adapters': adapter_ref, 'verification': verification,
+            'engine': selected_engine}), None)
         next_config = json.loads(current)
         next_config['profiles']['guards'].update(adapters=adapter_ref, bootstrap=bootstrap_ref)
         config_bytes = guard_bundle.config_bytes(next_config)

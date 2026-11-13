@@ -1,0 +1,133 @@
+{
+  "status": "both_exact_Dynamics_solvers_reconciled",
+  "task": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "8dde9f9933b471df9f7e43581db4547c06431eab4c7e265d71460e1dafbbcab2"
+  },
+  "plan": {
+    "path": "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json",
+    "sha256": "9c1ff8966b4c30c7fdf0bc3c4351ded023dad5db74b9e90830ba31527a3ca3a2"
+  },
+  "actual_roster": {
+    "observed_at": "2026-11-12T18:09:26.851Z",
+    "native_call_row_sha256": "f16c3a7da93561d2c520e058a79752cbcda5f9bca292b613806387dc635ef502",
+    "native_output_row_sha256": "f9ae6154fc5578ff8723f3289e58d1272e9efd3840bc8069f88e1fb5fcc51375",
+    "receipt": {
+      "tool": "collaboration.list_agents",
+      "result": {
+        "agents": [
+          {
+            "agent_name": "/root",
+            "agent_status": "running"
+          },
+          {
+            "agent_name": "/root/migration_manager_g6",
+            "agent_status": "running"
+          },
+          {
+            "agent_name": "/root/migration_manager_g6/dynamics_a",
+            "agent_status": {
+              "completed": "Dynamics A is sealed and stopped at Task r1909 and Plan r490. The candidate covers all 41 claims. All 12 Lean modules compiled and passed fresh kernel replay. All six pages of the qualified Typst draft were inspected. [Sealed handoff](/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/DYNAMICS-A-R1-HANDOFF.json)\n\nTwo initial compile failures are preserved alongside the passing retries. Independent review and public proof acceptance remain pending. [Terminal evidence](/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/dynamics-terminal-process-evidence.json)"
+            }
+          },
+          {
+            "agent_name": "/root/migration_manager_g6/dynamics_b",
+            "agent_status": {
+              "completed": "Dynamics B is sealed at Task r1909 and Plan r490. The candidate covers 41 claims and 22 owner duties. All 12 Lean modules passed confined compilation and fresh replay, and I inspected all six pages of the qualified Typst draft.\n\nAll 35 native runs stopped. The handoff retains two earlier failed attempts and their successful retries. Independent review and public formal acceptance remain pending. [Dynamics B handoff](/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-B/round1/DYNAMICS-B-R1-HANDOFF.json)"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "solvers": {
+    "A": {
+      "handoff": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/DYNAMICS-A-R1-HANDOFF.json",
+        "sha256": "55f8ecad0658b8976b13de57ad1273c7293dcedc954c90002c3b5e4e0d00ba49"
+      },
+      "terminal": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/dynamics-terminal-process-evidence.json",
+        "sha256": "afcccef953ab2a97d9eb68de9e6eb33100619e9fadf72087abcef5d4ea25ee85"
+      },
+      "release": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/releases/DYNAMICS/G6-DYNAMICS-A/dynamics-scientific-release-r1909.json",
+        "sha256": "2c3c5132af73f27e71442e9fb4ee9f62139c22e7078721c782b8a74b42bc4e04"
+      },
+      "native_stop": {
+        "thread": "01a1d0c7-ba30-7250-906c-3f5e637be4c6",
+        "turn": "01a1d0c7-badc-7a00-8762-4184d4393b06",
+        "terminal": {
+          "at": "2026-11-12T18:08:45.984Z",
+          "sha256": "3298a3bfd3141668c4c89d72bd3486d0daa8b018fea6e39510c999dca852fd25"
+        }
+      },
+      "matching_scoped_processes": [],
+      "checked_process_identities": 45,
+      "checked_terminal_runs": 38,
+      "retained_refusals": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/native-dynamics-a-v1-geodesics-compile/run.json",
+          "sha256": "f7182edbb852287248b8cee9cf1e66f357e908440785d187ee797d9061e88db9"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/native-dynamics-a-v1-weakfield-compile/run.json",
+          "sha256": "c7b799a04e5cafa31724b890d2ddbf35a1ec6edd2dda3b7ded29d57973fc6efe"
+        }
+      ],
+      "coverage": {
+        "claims": 41,
+        "home_owner_claims": 22,
+        "owned_obligations": 22,
+        "dependency_reuse": 18,
+        "source_occurrence_claims": 40,
+        "source_view_ids": 28,
+        "proposed_exclusive_writes": 14
+      }
+    },
+    "B": {
+      "handoff": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-B/round1/DYNAMICS-B-R1-HANDOFF.json",
+        "sha256": "aa902a07ce087f8ad3fe36b845c18bf400a7cdd0a8be0dcf7b2d789e8afc3b30"
+      },
+      "terminal": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-B/round1/terminal-process-observation.json",
+        "sha256": "8a7831147db7a25f824bd0cd6880460890fe6f509a9950307fbf8347fc2c6e71"
+      },
+      "release": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/releases/DYNAMICS/G6-DYNAMICS-B/dynamics-scientific-release-r1909.json",
+        "sha256": "ca94f672f98c0a462a06c3ab0eed2983c0f3b096e8c838e3b2424871b33b6b90"
+      },
+      "native_stop": {
+        "thread": "01a1d0c7-ec11-7463-9055-7d4d6d6d96e5",
+        "turn": "01a1d0c7-ec7f-77c1-925f-074ea46036cb",
+        "terminal": {
+          "at": "2026-11-12T18:01:08.475Z",
+          "sha256": "720163b8cc2386a180ea990b515e6330d935fd2e88e3f8b29e9698edddbae995"
+        }
+      },
+      "matching_scoped_processes": [],
+      "checked_process_identities": 42,
+      "checked_terminal_runs": 35,
+      "retained_refusals": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-B/native-dynamics-b-r1-v1-Action-compile/run.json",
+          "sha256": "f5d07cde563f5098468ad9fec7228d40cb6b7abc337a5fcbe988601a69735cf6"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-B/native-dynamics-b-r1-v3-WeakField-compile/run.json",
+          "sha256": "e7252a8f39d0b1c28e80fa0bc57e201f8639719da1bc5528d3a134ae6c76474f"
+        }
+      ],
+      "coverage": {
+        "claims": 41,
+        "home_owner_claims": 22,
+        "owned_obligations": 22,
+        "dependency_reuse": 18,
+        "source_occurrence_claims": 40,
+        "source_view_ids": 28,
+        "proposed_exclusive_writes": 14
+      }
+    }
+  }
+}

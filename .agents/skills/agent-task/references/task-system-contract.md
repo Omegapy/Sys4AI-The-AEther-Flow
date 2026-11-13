@@ -236,12 +236,23 @@ bound to the current generation.
 ### Selected migration capacity extension for the measured intermediate workload
 
 The exact reviewed successor for `TASK-20261010-66C3AADA` permits
-10,000,000 canonical state bytes and 11,000,000 intent bytes. The original
+14,000,000 canonical state bytes and 15,000,000 intent bytes. The original
 admitted revision and exact generation 6 replacement event, predecessor,
 complete event prefix, history, project, execution, writer and manager remain
 bound. The canonical encoding threshold and ordinary Task, response, request
 and guard limits retain their existing values. This selection preserves all
 recorded events and admissions.
+
+### Selected migration capacity for the remaining plan workload
+
+The next exact reviewed successor for `TASK-20261010-66C3AADA` permits
+24,000,000 canonical state bytes and 25,000,000 transaction intent bytes.
+It retains the complete event prefix, recorded evidence and admissions, and
+the original admitted ancestry, project, execution, writer and manager.
+The enabled ontology guard retains its five-second decision limit,
+10,000-file inventory and 128 MiB byte limit. All general Task and response
+limits, proof and delivery bounds, and other selected Task policies continue
+to apply.
 
 Schema version 1 contains these fields in this order:
 

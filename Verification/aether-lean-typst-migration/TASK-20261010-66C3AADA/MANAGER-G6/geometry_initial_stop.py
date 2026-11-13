@@ -25,8 +25,16 @@ def latest_roster():
         if item.get('type') == 'function_call' and (item.get('namespace'), item.get('name')) == ('collaboration', 'list_agents'):
             calls[key] = checksum
         if item.get('type') == 'function_call_output' and key in calls:
+            try:
+                result = json.loads(item['output'])
+            except (json.JSONDecodeError, TypeError):
+                # A native call can be aborted before dispatch. Only an actual
+                # roster result can support the stopped-state observation.
+                continue
+            if not isinstance(result, dict) or not isinstance(result.get('agents'), list):
+                continue
             latest = {'observed_at': row['timestamp'], 'native_call_row_sha256': calls[key], 'native_output_row_sha256': checksum,
-                      'receipt': {'tool': 'collaboration.list_agents', 'result': json.loads(item['output'])}}
+                      'receipt': {'tool': 'collaboration.list_agents', 'result': result}}
     assert latest is not None
     return latest
 

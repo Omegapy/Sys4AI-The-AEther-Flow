@@ -1,0 +1,1077 @@
+{
+  "kind": "frozen_original_Dynamics_common_inputs",
+  "plan_boundary": {
+    "path": "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json",
+    "sha256": "9c1ff8966b4c30c7fdf0bc3c4351ded023dad5db74b9e90830ba31527a3ca3a2"
+  },
+  "original_unit": {
+    "acceptance_criteria": [
+      "Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder.",
+      "Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review.",
+      "Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented."
+    ],
+    "action": "Migrate the Dynamics paper as one coherent formal-result and native-exposition unit. Formalize its well-specified claims in dependency order and preserve readable individually classified incomplete work. Keep adopted action/field equations, matter/conservation, measurements and weak-field premises distinct from an actual source-dynamics recovery.",
+    "dependencies": [
+      "TASK-015",
+      "TASK-016"
+    ],
+    "design_basis": [],
+    "parallel_group": null,
+    "phase_id": "PHASE-005",
+    "requirement_ids": [
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-010",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016",
+      "REQ-018",
+      "REQ-019"
+    ],
+    "risks": [
+      "If curved-spacetime or approximation support is incomplete, name the exact obligation; do not replace the target with a weaker claim and call it proved."
+    ],
+    "target_artifacts": [
+      "aether-flow-ontology/publication/aether_flow_dynamics.typ",
+      "aether-flow-ontology/lean/AEtherFlow/",
+      "Research/lean-migration-map.json",
+      "Verification/aether-lean-typst-migration/"
+    ],
+    "task_id": "TASK-017",
+    "title": "Migrate Dynamics",
+    "verification_steps": [
+      "Compare complete native content and dispositions with the exact original and frozen paper packet.",
+      "Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence.",
+      "Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings."
+    ]
+  },
+  "requirements": [
+    {
+      "acceptance_criteria": [
+        "Each new formally accepted mathematical claim resolves to a selected Lean declaration and current admitted evidence; comments, prose, a goal definition, an axiom declaration, and a PDF cannot substitute for a proved theorem.",
+        "Draft or incomplete candidate sources remain in granted workspaces outside accepted imports and accepted evidence exports. Existing result registers remain thin locators/status records; memory, ontology, and generated views do not become separately editable proof authorities."
+      ],
+      "dependencies": [
+        "REQ-001"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Give each formally accepted claim one authoritative mathematical source.",
+      "negative_requirements": [
+        "No incomplete candidates in accepted imports or proof exports.",
+        "No duplicate editable proof authorities."
+      ],
+      "outcome": "Make accepted Lean definitions, statements, and proofs authoritative for formal mathematics while keeping human exposition and operational records in their distinct roles.",
+      "requirement_id": "REQ-002",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003"
+      ],
+      "status": "active",
+      "title": "Make Lean the formal authority"
+    },
+    {
+      "acceptance_criteria": [
+        "Relevant formal sources and papers identify origin, assumptions, domain, dimension, conventions, and exact/approximate scope. Existing source assumptions are distinguished from any additional mathematical conditions needed by a selected argument.",
+        "The unresolved source-flow placeholder remains unresolved in source records and exposition; migration does not silently define it as a vector field, metric, clock, order relation, universal time, or evolution equation. Any later authorized open construction has a separate identified source development and explicit added premises; fixed-assumption audits retain their frozen premises."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep a format migration from silently supplying missing physics or importing its target.",
+      "negative_requirements": [
+        "No new source law or mathematical type for unresolved source flow during migration."
+      ],
+      "outcome": "Keep the Æther-Flow source proposal, adopted GR benchmark, source-recovery constructions, scoped countermodels, and Sys4AI software ontology explicitly distinguishable.",
+      "requirement_id": "REQ-003",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve scientific source boundaries"
+    },
+    {
+      "acceptance_criteria": [
+        "Records and exposition distinguish verified derivation, counterexample to entailment, scoped obstruction, and unresolved search, with explicit assumptions and target class. A failed tactic, timeout, exhausted search, or compiler success cannot be promoted into an unsupported scientific outcome.",
+        "Conditional results, benchmark results, interpretation, and unresolved goals are labeled at their actual strength, including in titles, abstracts, captions, and conclusions."
+      ],
+      "dependencies": [
+        "REQ-003"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep useful partial outcomes and negative results scientifically honest.",
+      "negative_requirements": [
+        "No impossibility claim from timeout, failed tactic or unsuccessful search."
+      ],
+      "outcome": "Preserve the meanings of assumptions, definitions, proofs, computations, interpretations, open specifications, and the four existing scientific outcome categories.",
+      "requirement_id": "REQ-004",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve claim categories and scientific outcomes"
+    },
+    {
+      "acceptance_criteria": [
+        "Review identifies physical premises represented by hypotheses, structures, definitions, instances, coercions, and imported benchmark objects; embedding the target in a premise or projecting it from a structure does not earn recovery credit.",
+        "Model existence is supported or explicitly unresolved. An unresolved existence condition prevents an unconditional recovery claim; counterexamples satisfy the hypotheses and violate the conclusion, and obstructions quantify over a declared reconstruction class."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent vacuous or circular proofs from receiving recovery credit.",
+      "negative_requirements": [
+        "No source-to-GR credit for an imported target premise or unsupported existence."
+      ],
+      "outcome": "Require admissible-model support and premise review appropriate to every claimed scientific outcome, independently of Lean compilation and logical-axiom inspection.",
+      "requirement_id": "REQ-005",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-006",
+        "SRC-011",
+        "SRC-028",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Retain nonvacuity and non-circularity checks"
+    },
+    {
+      "acceptance_criteria": [
+        "Every inventory item has exact provenance and one justified disposition: `formalized_checked`, `formalized_conditional`, `formal_statement_only`, `legacy_argument_unformalized`, `interpretive_or_methodological`, `requires_specification`, or `superseded_with_reason`; reviewed successors retain predecessor links.",
+        "A retained unformalized mathematical item identifies its specific missing proof step, specification, model-existence support, or library dependency and keeps its readable argument. A blanket classification of all post-pilot mathematics as unformalized does not satisfy this requirement; equations, code lines, and comments are not inflated proof-coverage counts.",
+        "Interpretation and methodology are not treated as missing theorems. A complete workflow or converted publication family is not reported as full mathematical formalization while any relevant obligations remain open."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-009"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Prevent the pilot or file conversion from masquerading as corpus-wide formalization.",
+      "negative_requirements": [
+        "No blanket post-pilot unformalized disposition merely to avoid formalization."
+      ],
+      "outcome": "Inventory every substantive definition, proposition, derivation, and central claim, and formalize well-specified existing mathematics in dependency order beyond the initial pilot.",
+      "requirement_id": "REQ-010",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-025",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Account for formalization across the corpus"
+    },
+    {
+      "acceptance_criteria": [
+        "Scientific assignments read the complete parent, unchanged specialization with verified digest `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`, the project adapter, and their exact evidence/edit boundary in that order; actual versions and provenance remain attributable.",
+        "The adapter limits old LaTeX-preservation duties to historical input under the explicit format migration and retains scientific integrity, claim strength, citation, explanation, edit-mode, and family-consistency duties. No original skill digest or adoption receipt is forged to conceal the addition."
+      ],
+      "dependencies": [],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Preserve the exact scientific-writing behavior while explicitly adapting format.",
+      "negative_requirements": [
+        "Do not change the pinned physics-writing specialization bytes."
+      ],
+      "outcome": "Retain the complete communication parent and exact installed physics-writing specialization, adding a narrow project adapter for Lean formal sources and native Typst exposition through supported package ownership.",
+      "requirement_id": "REQ-013",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005",
+        "SRC-007"
+      ],
+      "status": "active",
+      "title": "Preserve the writing skills with a format adapter"
+    },
+    {
+      "acceptance_criteria": [
+        "Each central theorem has a readable statement, decisive assumptions, important proof steps or a sufficient proof outline, and supported physical interpretation. Translation packets identify the checked statement, lemma relationships, notation, scope, and relevant documented research decisions; external or numerical evidence is classified separately.",
+        "Tactic transcripts, theorem-name lists, and code dumps do not constitute the paper. Explanatory derivations are supported by actual results or separately checked; failed approaches and research history are included only when documented. Abstracts and conclusions preserve decisive conditions and unresolved limitations."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-013"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Let physics readers understand supported reasoning without reading tactic scripts.",
+      "negative_requirements": [],
+      "outcome": "Produce editable human research accounts that explain the question, assumptions, argument, findings, interpretation, and limits without requiring knowledge of Lean tactics.",
+      "requirement_id": "REQ-014",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-007",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Produce understandable physics exposition"
+    },
+    {
+      "acceptance_criteria": [
+        "Stable claim/result identifiers, Typst labels, formal or other evidence references, and exact review/status records are connected in the existing research register or a minimal document-specific sidecar; duplicate authorities are avoided.",
+        "Checks reject missing links, unknown labels, stale hashes, and incompatible statuses. Attributable review compares quantifiers, premises, domain, equality/approximation, locality, dimensions, solution class, and repeated claims across the abstract, captions, discussion, and conclusion; automated checks do not claim arbitrary semantic equivalence."
+      ],
+      "dependencies": [
+        "REQ-009",
+        "REQ-011",
+        "REQ-012",
+        "REQ-014"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Make the relationship between prose and its exact evidence reviewable.",
+      "negative_requirements": [],
+      "outcome": "Bind every central manuscript claim and displayed result statement to exact formal evidence or an explicitly classified non-formal source, with current correspondence review.",
+      "requirement_id": "REQ-015",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-007",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Make claim correspondence auditable"
+    },
+    {
+      "acceptance_criteria": [
+        "Conditional theorems, unproved formal goals, failed routes, and specification gaps can have native editable exposition and PDFs with visible status and limitations. Such outputs cannot enter the accepted-proof route or imply an unsupported scientific outcome."
+      ],
+      "dependencies": [
+        "REQ-004",
+        "REQ-012",
+        "REQ-014"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Keep unfinished research understandable without inflating its acceptance status.",
+      "negative_requirements": [],
+      "outcome": "Support readable research drafts and incomplete notes separately from accepted-result publication.",
+      "requirement_id": "REQ-016",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-006",
+        "SRC-028",
+        "SRC-029"
+      ],
+      "status": "active",
+      "title": "Retain a truthful route for unfinished research"
+    },
+    {
+      "acceptance_criteria": [
+        "The current authoritative bibliography is compared with the comprehensive embedded source and converted to native data retaining APA formatting, citation identity, author/diacritic/title/date/DOI/URL meaning, and cross-paper references; governance's JSON-subset-of-YAML format remains distinct from publication bibliography data.",
+        "Meaningful macros/labels have traceable native equivalents; source-order symbols remain distinct from observer/target quantities, and signature, index placement, units/constants, measures, and approximation signs retain their meaning. Existing meaningful figures, captions, units, source credit, visible attribution, and intentional metadata choices are preserved; PDF author metadata is not filled from a machine account.",
+        "One-time converters may read historical `.bib` or TeX bytes without invoking TeX/Biber; they are migration aids, not active build dependencies. Unrelated figure replacement and indiscriminate escape removal are excluded."
+      ],
+      "dependencies": [
+        "REQ-003",
+        "REQ-017"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Protect scientific meaning, references, figures and attribution during conversion.",
+      "negative_requirements": [
+        "No fabricated citations, silent notation changes or metadata from the local account."
+      ],
+      "outcome": "Preserve the corpus's scientific content and citation meaning while converting its bibliography, mathematical notation, labels, figures, and attribution to the native publication route.",
+      "requirement_id": "REQ-018",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-007",
+        "SRC-023",
+        "SRC-025",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Preserve references, notation, figures, and attribution"
+    },
+    {
+      "acceptance_criteria": [
+        "The current family covers `aether-flow-ontology`, `aether-flow-consistency`, `aether-flow-dynamics`, `aether-flow-exact-closure-flagship-article`, `aether-flow-exact-closure-note`, `aether-flow-exact-closure-sequence-overview`, `aether-flow-foundations`, `aether-flow-geometry`, and `aether-flow-relativistic-recovery` with their existing `document_id` and `pdf_path` values.",
+        "Explicit mappings identify each paper's native entrypoint, dependencies, formal results/coverage, accepted delivery, original recovery PDF, and last accepted predecessor. Scientific roles and required content remain intact; sharing exposition requires actual agreement of content and assumptions. The old page count is not an acceptance target."
+      ],
+      "dependencies": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018",
+        "REQ-020"
+      ],
+      "disposition": null,
+      "evidence": [],
+      "intent": "Deliver the entire established paper family at stable reader-facing destinations.",
+      "negative_requirements": [],
+      "outcome": "Deliver native non-TeX editable sources and reviewed replacement PDFs for the comprehensive manuscript and all eight standalone manuscripts, preserving stable identities and canonical PDF destinations.",
+      "requirement_id": "REQ-019",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-007",
+        "SRC-011",
+        "SRC-022",
+        "SRC-025",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ],
+      "status": "active",
+      "title": "Migrate the complete nine-paper family"
+    }
+  ],
+  "paper_packet": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/packet-TASK-017.json",
+    "sha256": "827f67ef889b5094510b505e342be79ec3dd993ea6c90fcc9e2f7fef08675b78"
+  },
+  "accepted_corpus_inventory": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/inventory-index.json",
+    "sha256": "66eb7c8389010e9e81519781d21afa50943b599d77d1e5f915b041b13423be00"
+  },
+  "counts": {
+    "claims": 41,
+    "home_owner_claims": 22,
+    "owned_obligations": 22,
+    "dependency_reuse": 18,
+    "source_occurrence_claims": 40,
+    "source_view_ids": 28,
+    "proposed_exclusive_writes": 14
+  },
+  "current_prerequisites": {
+    "FOUNDATIONS": {
+      "result_id": "G6-RESULT-FOUNDATIONS-INTEGRATED-R6",
+      "artifacts": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-FOUNDATIONS-IMPL-R6-FINAL-DRAFT.json",
+          "sha256": "a451ff67f15058cacd59682545bf39d361dd05c9ee6b55d49643064f8a0c3254"
+        }
+      ],
+      "baseline": "d77c548a8865adba8eb82710137eec86fe549003f5182b596b264ec9925a3489"
+    },
+    "GEOMETRY": {
+      "result_id": "G6-RESULT-GEOMETRY-INTEGRATED-R1",
+      "artifacts": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-IMPL-R1-SOURCES.json",
+          "sha256": "41c677ba899ef8c3416a7cd4398b0e96345d05dd7fb7d67e48904ded4a901c47"
+        },
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-IMPL-R1-G05T-PUBLIC-ATTEMPT.json",
+          "sha256": "e945d259ff8d23fa40c77029375fd728802e081b9c7362ee5bc4e60860408b4b"
+        }
+      ],
+      "baseline": "6d11ad0c3d2097ce31a8e0218fc4949cdf482c73823beb0aa3e96fb00c5e2877"
+    },
+    "CORPUS-INVENTORY": {
+      "result_id": "G5-RESULT-CORPUS-R5",
+      "artifacts": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-CORPUS-IMPL-R5-RESULT.json",
+          "sha256": "a4e775cc4fbb0f3d831c4c07c19a384fcb879f492e003c9dce681ec61f695d7f"
+        }
+      ],
+      "baseline": "69ddd43a90a80a577615e34d1784dc47e754292f4799a5709600aaf92d1cb9b8"
+    },
+    "NATIVE-PROOF-MEMORY": {
+      "result_id": "G6-RESULT-NATIVE-PROOF-MEMORY",
+      "artifacts": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-NATIVE-PROOF-MEMORY-QUALIFICATION.json",
+          "sha256": "123ebcadc63a2a9db2ed9134e4787ae430110959690f3f472a5e226dc76cc03b"
+        }
+      ],
+      "baseline": "8feb280ab8c8268d10f30252eaa0faf6791e7346460563f596b98e6df42b4161"
+    },
+    "PDF-RUNNER-PIN-REFRESH": {
+      "result_id": "G6-RESULT-PDF-RUNNER-PIN",
+      "artifacts": [
+        {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-PDF-RUNNER-PIN-QUALIFICATION.json",
+          "sha256": "eee3be70b17f72c40f8e246d055087eb0967ca4cca2d88a31beb60f96ecae3a6"
+        }
+      ],
+      "baseline": "6edd7075c7d8fa90417f895a0bf1fc28e2a8987509ba998b294caca635beecf9"
+    }
+  },
+  "source_and_formal_evidence": [
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/dynamics-frozen-input-inspection-r1896.json",
+      "sha256": "6a8e4dfd6527edd0c2adae817b96041b5b8e228b0f1217c797b4cbb43ec505e0"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/later-paper-input-readiness-r1697.json",
+      "sha256": "b57a4a561b761365eaa85c56e5be6967b7a03c9f5ab1ad7d8668959d8541e56a"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/inventory-index.json",
+      "sha256": "66eb7c8389010e9e81519781d21afa50943b599d77d1e5f915b041b13423be00"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/packet-TASK-017.json",
+      "sha256": "827f67ef889b5094510b505e342be79ec3dd993ea6c90fcc9e2f7fef08675b78"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+      "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e"
+    },
+    {
+      "path": "Verification/aether-initialization/research-records/original-pdfs/aether-flow-dynamics.pdf",
+      "sha256": "dfc00359d40cb7c7292fa788e7646f9142d8e3bc6b7e3ce6438c2b9dec26e839"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_dynamics.pdf",
+      "sha256": "3e6c3627d58557a3eae0e060b01497fb2f0bade08e2a35eba647c991a4ba9fa9"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/manifest-v1.json",
+      "sha256": "645f42b74abf7621c8d6f55c993a874b824c3ffcf250f72ebcec9c4ffcde0bd8"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/accepted-record.json",
+      "sha256": "3bc93aacf08e21f8532a75ac44afe82ac18a7c42b1d30af68919db980e76bf90"
+    },
+    {
+      "path": "Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/documents/aether-flow-dynamics/document.pdf",
+      "sha256": "3e6c3627d58557a3eae0e060b01497fb2f0bade08e2a35eba647c991a4ba9fa9"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex",
+      "sha256": "12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5"
+    },
+    {
+      "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/references.bib",
+      "sha256": "7ec27f2077e97eb1cf2648e3714dbe459db956443debbf6c2ad98f027aeb8962"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-01.json",
+      "sha256": "92949c0978479a668c7f42c478d47231c3d808d9ce355ee90469203aa7f04b9c"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-02.json",
+      "sha256": "c88dc4972729a5ed9874605231c6160e61890d2c2ca9758d925ff0e83bc28cb3"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-03.json",
+      "sha256": "342c15c3d737274822598f5aab6b0caf53d25e3b558132257b8c85bafa8e1bde"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-04.json",
+      "sha256": "2ac67558bbffd1db0cfb0cab7d4286a680c3628df9e00b7b9ded46187b1e3762"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/source-requirements-05.json",
+      "sha256": "1f0c4150d11d9339ef8f5a1055c188a37ff2ec9cc7230f476540c7c1a5a0e7f9"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/crosswalk-01.json",
+      "sha256": "a6885d211efe5244a42ed43953746eadc399d452e5cfe8390bc81972a84f73e5"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/crosswalk-02.json",
+      "sha256": "f0a8626329a80e282ff81ae63ba18b748e4952d16091084a136e705fa8ed94ff"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/shared-homes.json",
+      "sha256": "614331272d1f781c04423b4f55399998403b8485ba05c1398e35cd5058a3a920"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/sections-dynamics.json",
+      "sha256": "83a85f88d65a2373336f96d112467bcfed6a9dd50dad280b86a52b9f564f0f46"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-A/r1v2/data/coverage-D.json",
+      "sha256": "d896794c5582081f5e909890873bd31f83d8f9af12b78ae50e742c4266ae03fa"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-01.json",
+      "sha256": "14fbbeb59bf9d08ca087a7a85a4af4293c3bdd094a8eb35115b9b06498ed3d04"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+      "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-03.json",
+      "sha256": "7aa3d67260713e09abe7301b0b28f82c26853999f13ecfc215999a620a49262a"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-04.json",
+      "sha256": "fa4ad7cfe7dcfd78e2fe82244b2333dd530f0cdacf6693dab0431b09335c9da6"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-05.json",
+      "sha256": "c14aa08186f58c6ff0bad9a199665409dab87def890da93544776937e3b88fd8"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-06.json",
+      "sha256": "aaa4a27799e59667e86cb0f3ccf67815cbedf02fe80626d083033d36bb527c48"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/round5/data/claims-07.json",
+      "sha256": "a04eca4cd81924eaffb144baa58e364bb1ce0a658af3810df265f28f63d3274c"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-08.json",
+      "sha256": "b40dac6f6ec7a9c3562f3dfa96e6ef110a42abdccaf5719fb2f8478eb06b7719"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-10.json",
+      "sha256": "73d0e38a62f76b306b5ceeed499af0b32e0363df8194fcd423aff00c9b2b4f53"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-FOUNDATIONS-IMPL-R6-FINAL-DRAFT.json",
+      "sha256": "a451ff67f15058cacd59682545bf39d361dd05c9ee6b55d49643064f8a0c3254"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-IMPL-R1-SOURCES.json",
+      "sha256": "41c677ba899ef8c3416a7cd4398b0e96345d05dd7fb7d67e48904ded4a901c47"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-GEOMETRY-IMPL-R1-G05T-PUBLIC-ATTEMPT.json",
+      "sha256": "e945d259ff8d23fa40c77029375fd728802e081b9c7362ee5bc4e60860408b4b"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G5-CORPUS-IMPL-R5-RESULT.json",
+      "sha256": "a4e775cc4fbb0f3d831c4c07c19a384fcb879f492e003c9dce681ec61f695d7f"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-NATIVE-PROOF-MEMORY-QUALIFICATION.json",
+      "sha256": "123ebcadc63a2a9db2ed9134e4787ae430110959690f3f472a5e226dc76cc03b"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-PDF-RUNNER-PIN-QUALIFICATION.json",
+      "sha256": "eee3be70b17f72c40f8e246d055087eb0967ca4cca2d88a31beb60f96ecae3a6"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-final-manager-verification-r1896.json",
+      "sha256": "5af478b3a2e6e4c96c9216037553a7c672e2b2c0908c74f14ef2b1f6d44063f9"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-exact-delivery-closure-inspection-r1896.json",
+      "sha256": "08b88c48b5a94e8645437ee8a68b2391013d7a876a67548d864a08381ea3f85b"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-current-formal-dispositions-r1896.json",
+      "sha256": "e1f46d12903ea612855200646416ff4f88d198e756103e75e8586c94fee8549d"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-SEN/round1/proposal-r1875-v2/geometry-claim-dispositions.json",
+      "sha256": "c153157dbd70d26bd70a4fce6fa14d42c38997530df931d5bed9b575ec6ea384"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-G05T-approved-target-r1889-v2/target.json",
+      "sha256": "90a82477f814de99df5b7f4b9b05a12425230aa5d7ab78d95778b30c6d62d27c"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RB/round1/G05T-scientific-nonvacuity-review/scientific_review.json",
+      "sha256": "0a2a38be53fba3e5f8c2e11587cc8b8ef0cb6d4b1183ab3a296658735ed89828"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-GEOMETRY-RB/round1/G05T-scientific-nonvacuity-review/nonvacuity_review.json",
+      "sha256": "ae8b3420f8f2482e663ec147a5d6f23a1f79de6aff7477092d539f0ef486b455"
+    },
+    {
+      "path": "aether-flow-ontology/publication/aether_flow_foundations.typ",
+      "sha256": "1bab8d6a2176ca71692b4064aa1c06f623022d983ede43525c68a1d30eeb7e85"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/foundations-final-draft-r1820/claim-correspondence-index.json",
+      "sha256": "66ea0ee74153be3d19836a5a5dbe45cbe9bb569b4fbe72370d8c10c66053e4e0"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1820-decomposition-public/formal-check.json",
+      "sha256": "d28fd7024a5c25f3af55bec18fa550f8565751c66f48525f9e11fc9ec052fa28"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1744-logic-theorems-public-proof/formal-check.json",
+      "sha256": "16987584ebdc66b03a27a48dc142d608283079e3997de0317cf50dbd740aafe9"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1780-model-identity-public/formal-check.json",
+      "sha256": "ad88ba4810d834dcbfef5932202dd6d988f74ddca443d50a9d0eb762255c190e"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FOUNDATIONS-IMPL/native-foundations-g6-r1803-ordered-projector-public/formal-check.json",
+      "sha256": "2c65553f015762608dcdf1c1653927019d8ff513db61e6e51ff4ceddfe22782d"
+    },
+    {
+      "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+      "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/boundary-qualification.json",
+      "sha256": "d78e57a34990cad3e3559cac8c989d2f31209dc428cebb03155c89b46ac71fd3"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/import-qualification.json",
+      "sha256": "b6bb7a0ad7d81501bee55ecbf86a825b96e7e5c5c6b0c769db1194f460b6c289"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/delivery-g6-proof-memory-v1.json",
+      "sha256": "d2e5ff0f562fad466eaee0c426c9bc087ff649d9af26fdb65d9df5294c9dcfa8"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1.json",
+      "sha256": "840824d6fe1fc4971d4d3e06e02e8ea45aaee21ad7ff130dcaf00df11d97fb60"
+    },
+    {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-PDF-RUNNER-PIN/qualification-r1713/qualification.json",
+      "sha256": "7592fb73e25518e1f873475becde45db693b3c07181a452cce6841903e66d3f8"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-000.json",
+      "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-001.json",
+      "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-002.json",
+      "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-003.json",
+      "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-004.json",
+      "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-005.json",
+      "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-006.json",
+      "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-007.json",
+      "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-008.json",
+      "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-009.json",
+      "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-010.json",
+      "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-011.json",
+      "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-012.json",
+      "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-013.json",
+      "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-014.json",
+      "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-015.json",
+      "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-016.json",
+      "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-017.json",
+      "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+    },
+    {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/1-000.json",
+      "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/README.md",
+      "sha256": "4d4d4425339d63ecadfb0516ed5bf5ac69b42467fb6c0556613aa593a552ef45"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/benchmark-scope.typ",
+      "sha256": "892ef575c6e1850411b9bec9acaac4be7c5a6aaf8a5813f34904fa99d04794fd"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/bibliography.yml",
+      "sha256": "28cb37b30a50ec7a5b78a0d4d0a1acc9850c42697c0949d03cd1f2edbfc97acf"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/notation.typ",
+      "sha256": "3a1515e0f9545e54ddcd91a8685c79647e4fd63284e3f67601bd8b15384753b0"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/paper.typ",
+      "sha256": "d21d28d4cb2c8c3b4a9b8462c564e30caf1c6118a3df3ac43afed3aee40339f7"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/pins.json",
+      "sha256": "d7cfacb398b69d90d82003d299c429b4ad6c5ca9f821d3eec49aa8ca3a38e05c"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/research-protocol.typ",
+      "sha256": "fcdcabd71765ab38e767895e5d288cd10a8cb00db89afcdecc45f875b811dd7f"
+    },
+    {
+      "path": "aether-flow-ontology/publication/shared/source-boundary.typ",
+      "sha256": "88d59f9e2013eea413e9bf7f95cb9e8fbe44e97ceac165e7c004614e0fd0954e"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Spacetime.lean",
+      "sha256": "b4e763596e36ebb93a37d4c4be4c7f4ae10315895d81536ff0502d714ef5c203"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Causality.lean",
+      "sha256": "bb83da40cf631850fdb4e738e756c634793afcac28e8038e1ce478aa7fa7192e"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean",
+      "sha256": "d69e0f89135fe1e8e6f3595ef8a4e8b90c714470e61ef3b0d0aa1ce62d36b2ad"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/Recovery/ModelIdentity.lean",
+      "sha256": "931c7a4857985b384a50d460c29fe83a8a6cd6a190d4889cd32f07044ff726bb"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/Source/Arena.lean",
+      "sha256": "b69e0a769a5a4c2e872f7e0eed031f9c0ec09280f2dd52166687fcd172553038"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Curvature.lean",
+      "sha256": "2262f9ba5605681bcdde9fd23fe128035abfab2fb20eaef759273ef7e08cf4d3"
+    },
+    {
+      "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Kinematics.lean",
+      "sha256": "c2a33d438ad2174bb90d732f35945c1de1f4b5be60415d6536d742df7a2af752"
+    },
+    {
+      "path": "SOUL.md",
+      "sha256": "3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "9d390b0129b1fea65c7dd69b459704bd90a74184cb69b8f43ae1d5cffbcecbb3"
+    },
+    {
+      "path": "ROLE.md",
+      "sha256": "8d7c10f78e4de18ba8cfeaed6e9235a01d2f68f96f4fce180d3582ec07129cd0"
+    },
+    {
+      "path": "SPECS.md",
+      "sha256": "c07cd4a264ac63fa8dbbfe6a65185b5f522a21dc157c8bc9e58963c6eb13eff5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570"
+    },
+    {
+      "path": "project.json",
+      "sha256": "f84bd36c7e7d47aa3a89b3c821b4d2fa5b160a1f22056c51f1c2f894f0bb1313"
+    },
+    {
+      "path": "document-ownership.json",
+      "sha256": "b246ced88a9490456531e55ca57be0000b7a6d617ab3ee7c9a848c1e850325b5"
+    },
+    {
+      "path": "Policies/physics-research.md",
+      "sha256": "64010e8b7acf3ee05b391a6f4deb3ed154b029483126479dc745b86534516df8"
+    },
+    {
+      "path": "Policies/physics-publication.md",
+      "sha256": "a44de00cadee5453922e4ef51a5f8ad3f0674a5fa8cde26f47e870a531e21c11"
+    },
+    {
+      "path": ".agents/skills/communication/SKILL.md",
+      "sha256": "fa5ee878c52ed0cb4fbf1affd147fb6a41eb6b4cb519b81382c8618d3308167c"
+    },
+    {
+      "path": ".agents/skills/communication-physics-writing/SKILL.md",
+      "sha256": "867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87"
+    },
+    {
+      "path": ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+      "sha256": "6f6b86430d2aaf1718f521007f85ecd907df32ed26dc9291438ee1a02b66522a"
+    },
+    {
+      "path": ".agents/skills/collaborate/SKILL.md",
+      "sha256": "a539c9faaa7365d25e391213287a4a9aa90ce118716051b2f69d0844ee3d945a"
+    }
+  ],
+  "native": {
+    "proof_profile": {
+      "path": "control_records/physics/native-profiles/human-authorized-proof-8gib-v1-g6.json",
+      "sha256": "2ebfeda886e1d2125753601d709de64875e09f0515a9fed541712e04e55c879d"
+    },
+    "proof_boundary": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/boundary-qualification.json",
+      "sha256": "d78e57a34990cad3e3559cac8c989d2f31209dc428cebb03155c89b46ac71fd3"
+    },
+    "import_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-NATIVE-PROOF-MEMORY/qualification-r1704/import-qualification.json",
+      "sha256": "b6bb7a0ad7d81501bee55ecbf86a825b96e7e5c5c6b0c769db1194f460b6c289"
+    },
+    "proof_limits": {
+      "diagnostic_bytes": 65536,
+      "observed_processes": 16,
+      "observed_rss_bytes": 8589934592,
+      "staging_entries": 4096,
+      "staging_output_bytes": 2000000000,
+      "total_seconds": 300
+    },
+    "delivery_profile": {
+      "path": "control_records/physics/native-delivery-profiles/delivery-g6-proof-memory-v1.json",
+      "sha256": "d2e5ff0f562fad466eaee0c426c9bc087ff649d9af26fdb65d9df5294c9dcfa8"
+    },
+    "pdf_profile": {
+      "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1.json",
+      "sha256": "840824d6fe1fc4971d4d3e06e02e8ea45aaee21ad7ff130dcaf00df11d97fb60"
+    },
+    "pdf_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-PDF-RUNNER-PIN/qualification-r1713/qualification.json",
+      "sha256": "7592fb73e25518e1f873475becde45db693b3c07181a452cce6841903e66d3f8"
+    },
+    "pdf_profile_shards": [
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-000.json",
+        "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-001.json",
+        "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-002.json",
+        "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-003.json",
+        "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-004.json",
+        "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-005.json",
+        "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-006.json",
+        "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-007.json",
+        "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-008.json",
+        "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-009.json",
+        "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-010.json",
+        "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-011.json",
+        "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-012.json",
+        "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-013.json",
+        "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-014.json",
+        "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-015.json",
+        "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-016.json",
+        "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/0-017.json",
+        "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/pdf-delivery-g6-proof-memory-v1-runtime/1-000.json",
+        "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+      }
+    ],
+    "delivery_limits": {
+      "diagnostic_bytes": 65536,
+      "memory_bytes": 4294967296,
+      "processes": 16,
+      "staging_output_bytes": 134217728,
+      "total_milliseconds": 300000
+    }
+  },
+  "proposed_exclusive_writes": [
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Action.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/BoundaryVariation.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Conservation.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/CosmologicalConstant.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/EinsteinEquation.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Geodesics.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/GeometricOptics.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Matter.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MetricVariation.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/PerfectFluid.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/Units.lean",
+    "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/WeakField.lean",
+    "aether-flow-ontology/publication/aether_flow_dynamics.typ",
+    "aether-flow-ontology/publication/shared/dark-energy-specification.typ"
+  ],
+  "matter_interface": {
+    "claim": {
+      "leaf": {
+        "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-CORPUS-SEN/r1/data/claims-02.json",
+        "sha256": "7a79fb145e7b45fe46c4704e578faef1aef5090d1602c228ba6b02a112ab0258"
+      },
+      "json_pointer": "/claims/6"
+    },
+    "obligation": {
+      "id": "OB-D02",
+      "missing": "Encode a parameterized benchmark matter interface without a universal health assertion; for each selected prediction specify the actual matter action/equations, characteristics, stability, interactions and solution domain. Prove only the explicitly selected conditional target. Unchosen matter remains a parameter. This preserves both A OB-D02 and B D-matter-scope.",
+      "status": "open",
+      "target": "Ordinary matter means specified locally Lorentz-invariant matter laws; metric-only coupling alone does not prove healthy propagation or absence of preferred structure."
+    }
+  },
+  "current_Geometry_scope": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/geometry-current-formal-dispositions-r1896.json",
+    "sha256": "e1f46d12903ea612855200646416ff4f88d198e756103e75e8586c94fee8549d"
+  },
+  "scientific_duties": [
+    "Cover all 41 selected claims and 22 home obligations using exact source correspondence, defined assumptions, native proof support for well-specified mathematics or a precise retained individual duty and readable argument.",
+    "Keep the adopted action, metric variation and boundary conditions, field equations, conservation and matter coupling distinct from a source-dynamics derivation. Retain the exact metric, curvature, sign, unit and matter assumptions.",
+    "D02 requires a parameterized locally Lorentz-invariant matter interface. Healthy propagation, characteristics, stability, interactions and prediction domain require a specified matter model. Reopen exact current prerequisite scope; an absent later definition or a local candidate supplies only its recorded support.",
+    "Preserve the measured observer relations, geometric-optics regime, weak-field limits and separate dark-energy specification from the original source. Keep each asserted recovery tied to its actual specified source structure.",
+    "Port the complete exact native Dynamics content with stable labels, citations and source scopes. Inspect a current qualified draft. The final all-page family review and canonical PDF cutover belong to TASK-030 and TASK-031.",
+    "Use actual current qualified Lean checks for each new formal claim. Retain individual defined mathematical and scientific duties and exact attempt/refusal evidence without treating compilation or replay alone as public theorem acceptance."
+  ]
+}

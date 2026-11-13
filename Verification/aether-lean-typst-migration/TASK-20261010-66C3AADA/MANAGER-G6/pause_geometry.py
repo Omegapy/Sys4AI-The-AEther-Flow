@@ -20,11 +20,11 @@ NEXT = 'Await explicit user continuation from the saved Geometry checkpoint befo
 STOP = MANAGER / 'geometry-solver-stop-inspection-r1833.json'
 
 
-def exact_command(label, command, payload=None):
+def exact_command(label, command, payload=None, *, scope='geometry'):
     attempt = 1
-    while (MANAGER / f'pause-geometry-{label}-attempt{attempt}-stdout.json').exists():
+    while (MANAGER / f'pause-{scope}-{label}-attempt{attempt}-stdout.json').exists():
         attempt += 1
-    prefix = f'pause-geometry-{label}-attempt{attempt}'
+    prefix = f'pause-{scope}-{label}-attempt{attempt}'
     request = keep(prefix + '-request.json', encoded({'argv': command, 'payload': payload}))
     run = subprocess.run(command, cwd=ROOT, input=None if payload is None else encoded(payload), capture_output=True, check=False)
     stdout = keep(prefix + '-stdout.json', run.stdout)

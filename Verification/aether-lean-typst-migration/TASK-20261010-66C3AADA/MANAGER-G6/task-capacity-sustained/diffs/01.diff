@@ -1,0 +1,22 @@
+--- a/.agents/skills/agent-task/scripts/task_state.py
++++ b/.agents/skills/agent-task/scripts/task_state.py
+@@ -126,6 +126,7 @@
+ CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
+ CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+ MIGRATION_CAPACITY_POLICY_SHA256 = "93ee94c274820fc0c9b5bd5821bfe1145e2228596552daa1ab396626a573d86c"
++MIGRATION_CAPACITY_SUCCESSOR_SHA256 = "e0aa05b15f78c71798c7ac35012e452ebc8fd5da1b9bf37c683ca70b4f4d5c94"
+ MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+@@ -500,7 +501,10 @@
+     check_regular_file(path, "Task capacity policy")
+     with path.open("rb") as handle:
+         raw = handle.read(16_385)
+-    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() != expected:
++    accepted = {expected}
++    if task_id == "TASK-20261010-66C3AADA":
++        accepted.add(MIGRATION_CAPACITY_SUCCESSOR_SHA256)
++    if len(raw) > 16_384 or hashlib.sha256(raw).hexdigest() not in accepted:
+         raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_POLICY", "Task capacity policy is not the exact reviewed input.")
+     policy = json.loads(raw)
+     entries = [entry for entry in policy["exceptions"] if entry["task_id"] == task_id]

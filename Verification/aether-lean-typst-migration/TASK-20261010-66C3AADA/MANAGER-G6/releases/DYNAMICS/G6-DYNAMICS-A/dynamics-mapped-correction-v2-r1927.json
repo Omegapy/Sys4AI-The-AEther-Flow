@@ -1,0 +1,129 @@
+{
+  "kind": "exact_Dynamics_mapped_correction",
+  "slot": "A",
+  "assignment": "G6-DYNAMICS-A",
+  "native_id": "/root/migration_manager_g6/dynamics_a",
+  "task_before_binding": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json",
+    "sha256": "5c07b1d2b15351fdeafb36827921ca613bb87f54b87095b7400c65ad008d9a4f"
+  },
+  "plan": {
+    "path": "Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/plan.json",
+    "sha256": "9c1ff8966b4c30c7fdf0bc3c4351ded023dad5db74b9e90830ba31527a3ca3a2"
+  },
+  "baseline": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/baseline_fa42a151614bcadbffc19b88181778da273ed5754920415aa1186ec16ba0ca77.json",
+    "sha256": "fa42a151614bcadbffc19b88181778da273ed5754920415aa1186ec16ba0ca77"
+  },
+  "round": 1,
+  "supersedes": "G6-CANDIDATE-DYNAMICS-A-R1",
+  "candidate": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-DYNAMICS-A-R1-CANDIDATE-LEAF.json",
+    "sha256": "55f8ecad0658b8976b13de57ad1273c7293dcedc954c90002c3b5e4e0d00ba49"
+  },
+  "mapped_review": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-DYNAMICS-RA-R1-REVIEW-LEAF.json",
+    "sha256": "2f46c14fb93dc9c670f3d5d30f9b92af7c09f985934d945b75ad38675361ae1f"
+  },
+  "review_id": "G6-REVIEW-DYNAMICS-RA-R1",
+  "first_assessment": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-RA/round1/dynamics-ra-first-assessment.json",
+    "sha256": "22c5d8aa39f4d8e70cce233fa4fc3780b26df53ebbc44f1a04eefef2a2af3940"
+  },
+  "required_corrections": [
+    {
+      "affected_obligations": [
+        "OB-D22",
+        "OB-D24",
+        "OB-D26"
+      ],
+      "candidate_pages": [
+        4,
+        5
+      ],
+      "candidate_spans": [
+        {
+          "end_line": 151,
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/publication-v4/aether_flow_dynamics.typ",
+            "sha256": "d76c1c9a6b4a7768e7a3a0ec09c7992f8ee5036153bca6666e55f16b79447a4d"
+          },
+          "span_sha256": "2265811c9c36783a773175bfdba6bd15148959797604ec63b1b537e4dcc94153",
+          "start_line": 143
+        },
+        {
+          "end_line": 166,
+          "source": {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/publication-v4/aether_flow_dynamics.typ",
+            "sha256": "d76c1c9a6b4a7768e7a3a0ec09c7992f8ee5036153bca6666e55f16b79447a4d"
+          },
+          "span_sha256": "7d8d5d783f701f21a472f4c2d832ae6e8484115d6d5d4d78a2853d6b8783dc0d",
+          "start_line": 153
+        }
+      ],
+      "derivation": "With signature (-,+,+,+) and x⁰=ct, the adopted equation trace-reverses to R₀₀=κ(T₀₀−g₀₀T/2)+Λg₀₀. For a static leading-order dust limit this gives ∇²Φ/c²≈4πGρ/c²−Λ. The local isotropic Λ contribution ΦΛ=−Λc²r²/6 gives a metric correction of order |Λ|L² and acceleration of order c²|Λ|L at r of order L. Choosing |Λ|L²=ε^(3/2) satisfies the stated relative negligibility. Each Λ contribution then exceeds the printed quadratic scale by a factor of order ε^(−1/2). The section uses the decaying matter-source potential, so the omitted contribution is material.",
+      "finding": "The weak-field paragraph permits a cosmological term merely negligible relative to ε, then gives quadratic static metric and acceleration remainders across that same regime.",
+      "lean_relation": "The qualified acceleration_remainder theorem combines two externally supplied error budgets by the triangle inequality. The analytic construction and those uniform bounds remain open.",
+      "lean_support": {
+        "end_line": 130,
+        "source": {
+          "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/lean-v3/AEtherFlow/GRBenchmark/WeakField.lean",
+          "sha256": "11d8285a307d243e3a9e906c6ba5be5901d808e6b2b03414f41df9e0d02d934e"
+        },
+        "span_sha256": "13f7ffdef4fc3ca2fc2c96e5f5c54a0be8625c6624e75595a048c48a41a163f9",
+        "start_line": 115
+      },
+      "original_spans": [
+        {
+          "end_line": 175,
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+            "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e"
+          },
+          "span_sha256": "ce141edc01c9b99b24c9398cb13a40afb6defdb52c7d597baf233200feaf3bd8",
+          "start_line": 164
+        },
+        {
+          "end_line": 200,
+          "source": {
+            "path": "aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex",
+            "sha256": "78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e"
+          },
+          "span_sha256": "85e6666668780dbfe011b2e2b15c0c8511e868bfdde7a140fc0d891c024198df",
+          "start_line": 177
+        }
+      ],
+      "preserve_leading_scope": [
+        "OB-D23",
+        "OB-D25"
+      ],
+      "required_correction": "Retain the source wording and references in the correspondence. In the native manuscript and affected duty notes, distinguish the leading Λ-negligible result from the quadratic estimates. Restrict those estimates to Λ=0 or an explicit quadratic bound on |Λ|L² together with the required uniform metric derivative and motion bounds, or display the separate Λ remainder. Preserve the leading Poisson and γ=1 scopes and the unresolved analytic obligation. Reopen the exact revised draft and affected claim links."
+    }
+  ],
+  "source_preimage": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/publication-v4/aether_flow_dynamics.typ",
+    "sha256": "d76c1c9a6b4a7768e7a3a0ec09c7992f8ee5036153bca6666e55f16b79447a4d"
+  },
+  "draft_preimage": {
+    "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/draft-v4/delivery/attempts/45c198e9241340d79c9b0e78a01d3544/record.json",
+    "sha256": "e20d396799af660cef4f98752a84d55b3f7aee62a9efbc8c56f51513a0203a9f"
+  },
+  "retained_formal_evidence": [
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/formal-runs-v1.json",
+      "sha256": "182ced79d2aef33f98957c9c8f9d492abbd0429f3da797622a082b76bffeeaf5"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/formal-runs-v2.json",
+      "sha256": "bfbb0ed55698f5bb0f8714724b6b7ff71e7f8c78ba33906b30ba2bffe71657c3"
+    },
+    {
+      "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/formal-runs-v3.json",
+      "sha256": "c5262791af67c66d4210d534829789def9df9566554d0ba452f8673ed9c256f5"
+    }
+  ],
+  "source_scope": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A",
+  "evidence_scope": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/mapped-correction-v2",
+  "handoff": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-A/round1/mapped-correction-v2/DYNAMICS-A-R1-V2-HANDOFF.json",
+  "verification": "Retain all earlier exact attempts, mathematical arguments, complete claim coverage, selected Lean files and actual run evidence. Correct only the mapped native source and affected correspondence, build through installed qualified delivery, inspect all actual revised pages and record exact bounded terminal evidence."
+}

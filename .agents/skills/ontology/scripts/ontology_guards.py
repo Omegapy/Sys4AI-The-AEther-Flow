@@ -27,6 +27,8 @@ BASE = "urn:sys4ai:ontology:action:"
 FAMILIES = {"ontology", "memory", "task", "trd", "plan", "role", "template", "setup"}
 MAX_FILES = 10000
 MAX_BYTES = 128 * 1024 * 1024
+MIGRATION_SHAPE_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+OWNER_STAMP_BYTES = 1 << 20
 ENGINE_SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 CAPABILITIES = {
     "ontology": "OntologyPublication", "memory": "MemoryMaintenance",
@@ -300,15 +302,16 @@ class _SnapshotParent:
         return self.fd
 
 
-def _snapshot(root, paths, *, task_store=False):
+def _snapshot(root, paths, *, task_store=False, task_shapes=None, final_task=None):
     parent = _SnapshotParent()
     try:
-        return _snapshot_read(root, paths, task_store=task_store, parent=parent)
+        return _snapshot_read(root, paths, task_store=task_store, parent=parent,
+                              task_shapes=task_shapes, final_task=final_task)
     finally:
         parent.close()
 
 
-def _snapshot_read(root, paths, *, task_store=False, parent):
+def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None, final_task=None):
     """Bound selected bytes; only internal Task-store discovery prunes work.
 
     Explicit paths are traversed independently, even below a pruned ancestor.
@@ -318,6 +321,8 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
     result, count, visited = {}, 0, set()
     root = Path(root)
     work_roots, authority = {}, {}
+    task_inventory, before_task = final_task if final_task is not None else (None, None)
+    explicit_sizes = {}
 
     def identity(st):
         return (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
@@ -366,17 +371,53 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
                 value['members'].append([item.name, 'directory' if stat.S_ISDIR(mode) else 'file'])
         return value
 
-    if task_store and 'Tasks' in paths and (root / 'Tasks').exists():
+    def classify_tasks(selected):
+        nonlocal count
+        if not selected or not (root / 'Tasks').exists():
+            return
         store = checked_path(root, 'Tasks')
         fail(store.is_dir(), 'guard_scope', 'Canonical Task store is not a directory.')
         # Read canonical authority with its installed owner. Full response-folder
         # integrity belongs to the owner's preflight: an in-lock transaction can
         # temporarily publish a response before committing its matching state.
         helper = checked_path(root, '.agents/skills/agent-task/scripts/task_state.py')
+        reuse_folder = store / MIGRATION_SHAPE_FOLDER
+        owner_sources = (
+            helper, helper.with_name('orchestration_state.py'),
+            helper.with_name('native_observations.py'),
+            root / '.agents/skills/manage-subagent-roles/scripts/role_catalog.py',
+        )
+
+        def owner_stamp():
+            if task_shapes is None or not reuse_folder.is_dir() or reuse_folder.is_symlink():
+                return None
+            hashes = []
+            remaining = OWNER_STAMP_BYTES
+            try:
+                for source in owner_sources:
+                    cached = Path(importlib.util.cache_from_source(str(source)))
+                    if (not source.is_file() or source.is_symlink()
+                            or not cached.is_relative_to(root) or cached.is_symlink()):
+                        return None
+                    for path in (source, cached if cached.is_file() else None):
+                        if path is None:
+                            hashes.append(None)
+                            continue
+                        raw = read_file(path, remaining)
+                        remaining -= len(raw)
+                        hashes.append(digest(raw))
+            except (GuardError, OSError):
+                # Missing optional observations leave the installed owner's
+                # full shape check and the normal snapshot checks in charge.
+                return None
+            return tuple(hashes)
+
+        before_import = owner_stamp()
         spec = importlib.util.spec_from_file_location('_guard_task_snapshot_reader', helper)
         reader = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = reader
         spec.loader.exec_module(reader)
+        owner_identity = before_import if before_import is not None and owner_stamp() == before_import else None
         ids = set()
         for folder in members(store):
             fail(not folder.is_symlink(), 'guard_scope', 'Task authority cannot contain symbolic links.')
@@ -387,23 +428,43 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
             canonical = checked_path(root, folder.relative_to(root).as_posix() + '/task.json')
             fail(canonical.is_file(), 'guard_scope', 'Canonical Task authority is missing.')
             fail(len(authority) < MAX_FILES, 'guard_resource_limit', 'Task authority entry bound exceeded.')
-            raw = read_file(canonical, MAX_BYTES - count)
+            relative = canonical.relative_to(root).as_posix()
+            prior_size = explicit_sizes.get(relative, 0)
+            raw = read_file(canonical, MAX_BYTES - count + prior_size)
             checksum = digest(raw)
+            if relative in result:
+                fail(result[relative] == checksum and prior_size == len(raw), 'guard_stale',
+                     'An explicit Task source changed before canonical classification.')
             try:
                 state, text = reader.read_task_json(folder)
                 fail(digest(text.encode('utf-8')) == checksum, 'guard_stale', 'Parsed Task bytes differ from the selected authority.')
-                fail(not reader.validate_state_shape(state, folder, text),
-                     'guard_task_authority', 'Installed Task reader rejected canonical authority.')
+                extension = state.get('orchestration')
+                shape_key = None
+                if (owner_identity is not None and folder == reuse_folder
+                        and folder.name == getattr(reader, 'MIGRATION_CAPACITY_TASK_FOLDER', None)
+                        and len(raw) > reader.MAX_JSON_BYTES and state.get('schema_version') == 2
+                        and isinstance(extension, dict) and extension.get('version') == 1
+                        and isinstance(extension.get('history'), list)
+                        and all(isinstance(old, dict) and old.get('version') == 1 for old in extension['history'])):
+                    shape_key = (checksum, owner_identity, reader.orch.native)
+                # The owner has just reopened and rechecked the current capacity,
+                # ancestry and bytes. Reuse only its successful pure shape check
+                # for the same Task and exact owner within this decision.
+                if shape_key is None or task_shapes.get(folder) != shape_key:
+                    fail(not reader.validate_state_shape(state, folder, text),
+                         'guard_task_authority', 'Installed Task reader rejected canonical authority.')
+                    if shape_key is not None:
+                        task_shapes[folder] = shape_key
             except GuardError:
                 raise
             except (reader.TaskError, OSError, ValueError, TypeError, KeyError) as exc:
                 raise GuardError('guard_task_authority', 'Installed Task reader rejected canonical authority.',
                                  {'failure_type': type(exc).__name__}) from exc
-            fail(digest(read_file(canonical, MAX_BYTES - count)) == checksum, 'guard_stale', 'Task authority changed during classification.')
+            fail(digest(read_file(canonical, MAX_BYTES - count + prior_size)) == checksum, 'guard_stale', 'Task authority changed during classification.')
             fail(state['task_id'] not in ids, 'guard_ambiguous', 'Duplicate canonical Task identity.')
             ids.add(state['task_id'])
-            authority[canonical.relative_to(root).as_posix()] = (checksum, len(raw))
-            count += len(raw)
+            authority[relative] = (checksum, len(raw))
+            count += len(raw) - prior_size
             if state['schema_version'] != 2:
                 continue
             work = folder / 'artifacts/orchestration/work'
@@ -428,9 +489,17 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
                 fail(prefix.parts not in registered_work_prefixes, 'guard_scope', 'Registered artifacts cannot be hidden in producer work.')
                 work_roots[prefix.relative_to(root).as_posix()] = (True, boundary)
 
-    def add(relative, value):
+    def add(relative, value, discovery):
         if relative not in result:
             fail(len(result) < MAX_FILES, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
+        if discovery and task_inventory is not None:
+            fail(relative not in result or result[relative] == value, 'guard_stale',
+                 'An explicit Task source changed before canonical traversal.')
+            task_inventory[relative] = value
+            # A standalone target binds absence. Context omits a Task root
+            # that did not exist when its path selection was assembled.
+            if relative == 'Tasks' and relative not in paths:
+                return
         result[relative] = value
 
     def visit(path, *, discovery=False, top=False):
@@ -447,18 +516,18 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
             observed = path.lstat()
         except FileNotFoundError:
             fail(top, 'guard_stale', 'Guard membership changed during traversal.')
-            add(relative, None)
+            add(relative, None, discovery)
             return
         fail(not stat.S_ISLNK(observed.st_mode), 'guard_scope', 'Target inventory contains a symbolic link.')
         if stat.S_ISDIR(observed.st_mode):
             if discovery and relative in work_roots:
                 prune, expected = work_roots[relative]
                 fail(marker(path, membership=not prune) == expected, 'guard_stale', 'Work boundary changed during classification.')
-                add(relative, expected)
+                add(relative, expected, discovery)
                 if prune:
                     return
             elif top:
-                add(relative, None)
+                add(relative, None, discovery)
             before = (observed.st_dev, observed.st_ino, observed.st_mtime_ns, observed.st_ctime_ns)
             for item in members(path):
                 visit(item, discovery=discovery)
@@ -467,19 +536,41 @@ def _snapshot_read(root, paths, *, task_store=False, parent):
                  'guard_stale', 'Guard directory identity changed during traversal.')
         else:
             fail(stat.S_ISREG(observed.st_mode), 'guard_scope', 'Target inventory contains an unsupported file type.')
-            # A selected leaf is charged once even when also discovered above.
-            if relative in result:
+            # A selected leaf is charged once. At the final Task boundary it
+            # is reopened even if earlier read as an explicit context source.
+            if relative in result and (task_inventory is None or not discovery):
                 return
             precharged = authority.get(relative)
-            raw = read_file(path, MAX_BYTES - count + (precharged[1] if precharged else 0))
+            prior_size = explicit_sizes.get(relative, 0)
+            raw = read_file(path, MAX_BYTES - count + (precharged[1] if precharged else prior_size))
             checksum = digest(raw)
             fail(precharged is None or precharged == (checksum, len(raw)), 'guard_stale', 'Task authority changed after classification.')
             if precharged is None:
-                count += len(raw)
-            add(relative, checksum)
+                count += len(raw) - prior_size
+            if task_inventory is not None and not discovery:
+                explicit_sizes[relative] = len(raw)
+            add(relative, checksum, discovery)
 
-    for relative in sorted(set(paths)):
-        visit(checked_path(root, relative), discovery=task_store and relative == 'Tasks', top=True)
+    selected_paths = sorted(set(paths))
+    if task_inventory is None:
+        classify_tasks(task_store and 'Tasks' in paths)
+        for relative in selected_paths:
+            visit(checked_path(root, relative), discovery=task_store and relative == 'Tasks', top=True)
+    else:
+        # Explicit paths, including alternate spellings under Tasks, are
+        # context only until independently reached by canonical discovery.
+        for relative in selected_paths:
+            if relative != 'Tasks':
+                visit(checked_path(root, relative), top=True)
+        before_task()
+        task_root = checked_path(root, 'Tasks')
+        missing_context = 'Tasks' not in selected_paths
+        fail(not missing_context or not task_root.exists(), 'guard_stale',
+             'Canonical Task root appeared during the final target check.')
+        classify_tasks(True)
+        visit(task_root, discovery=True, top=True)
+        fail(not missing_context or len(task_inventory) == 1 and not task_root.exists(), 'guard_stale',
+             'Canonical Task root appeared during the final target check.')
     return result
 
 PATH_FIELDS = {"path", "grant_file", "input", "input_file", "source_path", "receipt_path", "file_path", "journal_path"}
@@ -565,7 +656,7 @@ def _accepted_publication(root, arguments):
     return path, intent
 
 
-def _context(root, selected, arguments):
+def _context(root, selected, arguments, *, task_shapes=None, final_task=None):
     files = {"ontology-advanced.yaml", "ontology.yaml", "AGENTS.md", "SOUL.md", "ROLE.md"}
     for binding in (selected["contract"], selected["adapters"], selected["bootstrap"]):
         read_bound(root, binding)
@@ -614,7 +705,20 @@ def _context(root, selected, arguments):
     for relative in ("ONTOLOGY/modules", "ONTOLOGY/bindings", "ONTOLOGY/extensions", "Tasks", "Roles"):
         if (root / relative).exists():
             files.add(relative)
-    return contract, adapters, {**_snapshot(root, files, task_store=True), **_external_argument_context(root, arguments)}
+    external = {}
+    if final_task is not None:
+        task_inventory, before_task = final_task
+
+        def finish_other_inputs():
+            external.update(_external_argument_context(root, arguments))
+            before_task(contract, adapters)
+
+        snapshot = _snapshot(root, files, task_store=True, task_shapes=task_shapes,
+                             final_task=(task_inventory, finish_other_inputs))
+    else:
+        snapshot = _snapshot(root, files, task_store=True, task_shapes=task_shapes)
+        external = _external_argument_context(root, arguments)
+    return contract, adapters, {**snapshot, **external}
 
 
 def _direct_facts(root, family, operation, arguments, budget):
@@ -813,6 +917,7 @@ class Decision:
         self.lock_checked = False
         self.request_sha256 = digest(arguments)
         self.pre = self.context = self.backend = None
+        self._task_shapes = {}
         if self.selected is None:
             return
         # These are read-only producer inputs, never an owning Task mutation.
@@ -823,19 +928,32 @@ class Decision:
         budget = _GuardBudget(root)
         fail("_semantic_state" not in arguments, "guard_missing_evidence", "Caller-supplied semantic state is not current owning-helper evidence.", action_id=self.action_id)
         fail(family in FAMILIES, "guard_unsupported", "Unsupported guarded action family.", action_id=self.action_id)
-        contract, adapters, self.context = _context(root, self.selected, arguments)
-        bootstrap = json.loads(read_bound(root, self.selected["bootstrap"]))
-        engine = bootstrap["engine"]
-        fail(checked_path(root, engine["path"]).resolve() == Path(__file__).resolve()
-             and engine["sha256"] == ENGINE_SOURCE_SHA256,
-             "guard_stale", "Loaded guard engine is not the selected project's exact installed engine.", action_id=self.action_id)
-        definitions = contract.get("actions", []) + contract.get("optional_actions", [])
-        matches = [item for item in definitions if item.get("family") == family and item.get("operation") == operation]
-        fail(len(matches) == 1, "guard_ambiguous" if len(matches) > 1 else "guard_unsupported",
-             "Action must resolve to exactly one current semantic contract.", action_id=self.action_id)
-        fail(any(operation in item["operations"] for item in adapters["families"][family]), "guard_coverage", "No current adapter binds this operation.", action_id=self.action_id)
-        fail(len(targets) == len(set(targets)), "guard_ambiguous", "Duplicate action targets are ambiguous.", action_id=self.action_id)
-        self.pre = _snapshot(root, targets, task_store=family == "task")
+        matches = []
+
+        def check_action(contract, adapters):
+            nonlocal matches
+            bootstrap = json.loads(read_bound(root, self.selected["bootstrap"]))
+            engine = bootstrap["engine"]
+            fail(checked_path(root, engine["path"]).resolve() == Path(__file__).resolve()
+                 and engine["sha256"] == ENGINE_SOURCE_SHA256,
+                 "guard_stale", "Loaded guard engine is not the selected project's exact installed engine.", action_id=self.action_id)
+            definitions = contract.get("actions", []) + contract.get("optional_actions", [])
+            matches = [item for item in definitions if item.get("family") == family and item.get("operation") == operation]
+            fail(len(matches) == 1, "guard_ambiguous" if len(matches) > 1 else "guard_unsupported",
+                 "Action must resolve to exactly one current semantic contract.", action_id=self.action_id)
+            fail(any(operation in item["operations"] for item in adapters["families"][family]), "guard_coverage", "No current adapter binds this operation.", action_id=self.action_id)
+            fail(len(targets) == len(set(targets)), "guard_ambiguous", "Duplicate action targets are ambiguous.", action_id=self.action_id)
+
+        if family == 'task' and self.targets == ('Tasks',):
+            task_inventory = {}
+            contract, adapters, self.context = _context(root, self.selected, arguments, task_shapes=self._task_shapes,
+                                                        final_task=(task_inventory, check_action))
+        else:
+            task_inventory = None
+            contract, adapters, self.context = _context(root, self.selected, arguments, task_shapes=self._task_shapes)
+            check_action(contract, adapters)
+        self.pre = task_inventory or _snapshot(root, targets, task_store=family == 'task',
+                                               task_shapes=self._task_shapes)
         facts = observed if observed is not None else _direct_facts(root, family, operation, arguments, budget)
         self.request_sha256 = digest({"arguments": arguments, "observations": facts})
         self.facts = facts
@@ -902,7 +1020,23 @@ class Decision:
         fail(profile(self.root) == self.selected, "guard_stale", "Guard profile changed before dispatch.", action_id=self.action_id)
         fail(hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == ENGINE_SOURCE_SHA256,
              "guard_stale", "Loaded guard-engine bytes changed after import; the prior decision cannot continue.", action_id=self.action_id)
-        _, _, current = _context(self.root, self.selected, self.arguments)
+        def check_request(_contract=None, _adapters=None):
+            current_arguments = normalize(self.live_arguments) if self.live_arguments is not None else self.arguments
+
+            def request_fields(values):
+                # Setup's record is its mutable owned transaction state, not a
+                # new request; its original bytes stay in the snapshots.
+                return {key: value for key, value in values.items() if not (
+                    self.family == "setup" and self.lock_checked and key == "record")}
+
+            fail(digest(request_fields(current_arguments)) == digest(request_fields(self.arguments)),
+                 "guard_stale", "Action arguments changed before dispatch.", action_id=self.action_id)
+
+        task_inventory = {} if targets and self.family == 'task' and self.targets == ('Tasks',) else None
+        final_task = (task_inventory, check_request) if task_inventory is not None else None
+        _, _, current = _context(self.root, self.selected, self.arguments, task_shapes=self._task_shapes,
+                                 final_task=final_task)
+
         def retained(values):
             # An owning transaction checks its selected writes against its own
             # exact accepted pre/post digests.  Keep every other source bound.
@@ -911,15 +1045,13 @@ class Decision:
             return {key: value for key, value in values.items() if key != own_new_intent and (targets or key in self.explicit_work_inputs or not any(
                 key == target or key.startswith(target.rstrip("/") + "/") for target in self.targets))}
         fail(retained(current) == retained(self.context), "guard_stale", "Ontology, rules, source or authority context changed before dispatch.", action_id=self.action_id)
-        current_arguments = normalize(self.live_arguments) if self.live_arguments is not None else self.arguments
-        def request_fields(values):
-            # Setup's record is its mutable owned transaction state, not a new
-            # request; its original bytes stay in the target/receipt snapshots.
-            return {key: value for key, value in values.items() if not (
-                self.family == "setup" and self.lock_checked and key == "record")}
-        fail(digest(request_fields(current_arguments)) == digest(request_fields(self.arguments)), "guard_stale", "Action arguments changed before dispatch.", action_id=self.action_id)
+        if task_inventory is None:
+            check_request()
         if targets:
-            fail(_snapshot(self.root, self.targets, task_store=self.family == "task") == self.pre, "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
+            observed = task_inventory or _snapshot(self.root, self.targets, task_store=self.family == 'task',
+                                                   task_shapes=self._task_shapes)
+            fail(observed == self.pre,
+                 "guard_stale", "Action target changed before its owning lock was acquired.", action_id=self.action_id)
 
     def finish(self, receipt):
         if self.selected is None:

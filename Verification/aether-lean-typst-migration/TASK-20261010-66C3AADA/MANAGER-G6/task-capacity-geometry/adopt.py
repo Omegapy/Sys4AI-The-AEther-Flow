@@ -25,6 +25,10 @@ POLICY = f'.agents/skills/agent-task/assets/task-capacity-{TASK_ID}.json'
 INSTALLATION = 'control_records/collaboration-installation.json'
 REVIEW = STAGE.parents[1] / 'bootstrap-g6/task-capacity-geometry-r1833-director-review.json'
 REVIEW_SHA = '12669b0a9714b0985fd6b2e2f46eae4c7d111dbc2d7fdb49349de3ba6ada2f37'
+REVIEW_REVISION = 1833
+REVIEW_DECISION = 'reviewed_for_ordinary_selected_capacity_adoption_at_compatible_stopped_boundary'
+LIMITS = [10_000_000, 11_000_000]
+COMPLETED = {'G6-GEOMETRY-A', 'G6-GEOMETRY-B'}
 
 
 def ref(path):
@@ -65,24 +69,36 @@ def publish_companion(row):
     return installed
 
 
-def main(boundary, native):
+def main(boundary, native, *, verified_closure=('TASK-017', 17), documentation=None):
     review_ref = ref(REVIEW)
     assert review_ref['sha256'] == REVIEW_SHA
     review = json.loads(bound(review_ref).read_bytes())
-    assert review['actor'] == '/root' and review['generation'] == 6 and review['task_revision'] == 1833
-    assert review['decision'] == 'reviewed_for_ordinary_selected_capacity_adoption_at_compatible_stopped_boundary'
-    for name, checksum in review['source_refs'].items():
-        bound({'path': name, 'sha256': checksum})
     manifest_ref, bundle_ref = (ref(STAGE / name) for name in ('candidate-manifest.json', 'guard-bundle.json'))
-    assert all(review['source_refs'][item['path']] == item['sha256'] for item in (manifest_ref, bundle_ref))
+    if documentation is None:
+        assert review['actor'] == '/root' and review['generation'] == 6 and review['task_revision'] == REVIEW_REVISION
+        assert review['decision'] == REVIEW_DECISION
+        for name, checksum in review['source_refs'].items():
+            bound({'path': name, 'sha256': checksum})
+        assert all(review['source_refs'][item['path']] == item['sha256'] for item in (manifest_ref, bundle_ref))
+    else:
+        assert review['status'] == 'exact_staged_successor_review_passed_at_current_preimages'
+        assert review['live_authority_writes'] == 0 and review['capacity'] == dict(zip(('state', 'intent'), LIMITS, strict=True))
+        for item in review['reviewed_files'].values():
+            bound(item)
+        assert all(review['reviewed_files'][Path(item['path']).name] == item for item in (manifest_ref, bundle_ref, documentation))
     manifest, bundle = (json.loads(bound(item).read_bytes()) for item in (manifest_ref, bundle_ref))
-    assert bundle['manifest'] == manifest_ref and manifest['revision'] == review['task_revision']
-    assert manifest['limits'] == [10_000_000, 11_000_000]
+    assert bundle['manifest'] == manifest_ref and manifest['revision'] == REVIEW_REVISION
+    assert manifest['limits'] == LIMITS
     current = json.loads(bound(boundary).read_bytes())
     task_ref, plan_ref = current['task'], current['plan']
-    assert plan_ref == bundle['plan_boundary'] and current['revision'] >= manifest['revision']
+    assert current['revision'] >= manifest['revision']
+    if plan_ref != bundle['plan_boundary']:
+        completion = json.loads(bound(current['verified_plan_closure']).read_bytes())
+        assert completion['plan'] == plan_ref and completion['task'] == task_ref
+        assert completion['task_revision'] == current['revision'] and completion['unit'] == verified_closure[0]
+        assert completion['units_complete'] == verified_closure[1] and completion['units_total'] == 34
     assert current['compatible_stopped'] is True
-    assert set(current['completed']) == {'G6-GEOMETRY-A', 'G6-GEOMETRY-B'}
+    assert set(current['completed']) == COMPLETED
     for reference in current['completed'].values():
         bound(reference)
     assert native['actor_id'] == ACTOR and native['actor_kind'] == 'manager'
@@ -94,6 +110,17 @@ def main(boundary, native):
 
     bridge, final = (bundle['editions'][name] for name in ('bridge', 'final'))
     companions = bundle['companions']
+    if documentation is not None:
+        edition = json.loads(bound(documentation).read_bytes())
+        assert edition['tested_manifest'] == manifest_ref and edition['historical_14M_15M_section_retained']
+        prior, replacement = edition['base_companion'], edition['replacement']
+        assert edition['all_non_documentation_companions_unchanged'] and review['documentation_override'] == replacement
+        assert prior in companions and all(prior[key] == replacement[key] for key in ('target', 'preimage', 'edition'))
+        assert prior['target'] == '.agents/skills/agent-task/references/task-system-contract.md'
+        bound(prior['candidate'])
+        bound(prior['diff'])
+        companions = [replacement if row == prior else row for row in companions]
+        assert next(row['sha256'] for row in bridge['changes'] if row['path'].endswith('/ontology_guards.py')) == review['guard_engine_sha256']
     selected = next(row for row in companions if row['target'] == POLICY)
     guard_rows = bridge['changes'] + final['changes']
     derived = [f'{CONTROL}{edition["operation_id"]}-{label}.json' for edition in (bridge, final) for label in ('intent', 'receipt')]
@@ -181,7 +208,12 @@ def main(boundary, native):
         current_authority()
         for name, checksum in postimages.items():
             assert current_digest(name) == checksum, name
-        for item in (manifest['unchanged_guard'], manifest['formal_consumer'], prior_installation):
+        engine_preimage = manifest['unchanged_guard']
+        if engine_preimage['path'] in postimages:
+            archived, = [row['preimage'] for row in guard_rows if row['path'] == engine_preimage['path']]
+            assert archived['sha256'] == engine_preimage['sha256']
+            engine_preimage = archived
+        for item in (engine_preimage, manifest['formal_consumer'], prior_installation):
             bound(item)
         result = {'status': 'manager_adoption_complete_director_renewal_pending', 'task': task_ref, 'plan': plan_ref,
                   'stopped_boundary': boundary, 'manifest': manifest_ref, 'review': review_ref, 'bundle': bundle_ref,
@@ -189,6 +221,8 @@ def main(boundary, native):
                   'postimages': [ref(name) for name in sorted(postimages)], 'collaboration_installation_pre_renewal': prior_installation,
                   'selected_limits': {'state_bytes': policy['state_max_bytes'], 'intent_bytes': policy['intent_max_bytes']},
                   'seconds': time.monotonic() - start}
+        if documentation is not None:
+            result['documentation_edition'] = documentation
         print(json.dumps(save('manager-adoption-result.json', result)), flush=True)
     except BaseException as exc:
         error = {'status': 'ordinary_adoption_refused', 'phase': phase, 'error': str(exc), 'type': type(exc).__name__,
