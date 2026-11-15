@@ -374,6 +374,14 @@ reader using the exact archive of their original runner, adapter and execution
 records. The reader also verifies the original technical transition and its
 qualification under the runner named in that transition.
 
+A fresh clone can verify those records on the qualified Darwin host with the
+pinned runtime installed and the Git LFS exports materialized. The reader checks
+files in the clone and reconstructs the command, environment and sandbox policy
+in the original recorded coordinates for exact comparison. For these verified
+historical executions at a different checkout path, it accepts owner-writable
+Git checkout modes for object views and checks their exact contents and
+membership. Current object views require read-only files and directories.
+
 The selected nine-document Typst delivery reopens through
 `validate_delivery.freshness` with `status: historical`. The reader checks the
 original native runner and PDF adapter, the accepted candidate's PDFs, every

@@ -10,10 +10,12 @@ import copy
 from collections.abc import Mapping
 from contextlib import contextmanager
 import json
+import os
 import re
 import stat
 from contextvars import ContextVar
 from pathlib import Path
+from types import FunctionType
 from source_records import (ROOT, RecordError, require, reference, load_json, sha,
                             local_path, admitted_scope, retained_scope)
 import records_v2 as records
@@ -43,6 +45,9 @@ _RETAINED_ARTIFACT_SHA256='e3a31a3033447e289e9893482a8880824b6d57d8809f41641e4c6
 RETAINED_EVIDENCE='Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/'
 RETAINED_INVENTORY={'path': RETAINED_EVIDENCE+'final-foundations-retained-formal-inventory.json',
                     'sha256':'cb3b7699a44353a6a14d7b3a352601b77094934d978acef23cb4ebb5f0bb3562'}
+_RETAINED_ROOT = Path('/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow')
+_POLICY_HEADER = '(version 1)(deny default)(deny file-link file-clone)(allow sysctl-read)'
+_POLICY_STRING = re.compile(r'"(?:\\.|[^"\\])*"')
 
 
 def _live_code():
@@ -186,8 +191,87 @@ def _check_mechanism_inventory(inventory_ref, inventory, reads):
             _formal_reference(item, reads)
 
 
+def _recorded_path(path):
+    """Render a checkout path in the selected archive's coordinate system."""
+    value, root = str(path), str(ROOT)
+    if value == root or value.startswith(root + '/'):
+        return str(_RETAINED_ROOT) + value[len(root):]
+    return value
+
+
+def _using_retained_observation():
+    return _retained_proof.get() is not None or _retained_transition_profile.get() is not None
+
+
+def _observation_path(path):
+    if _using_retained_observation():
+        return _recorded_path(path)
+    return str(path)
+
+
+def _ancestor_rules(root):
+    return ''.join('(allow file-read-metadata (literal ' + json.dumps(str(parent)) + '))'
+                   for parent in sorted(root.parents))
+
+
+def _retained_native_context(profile, tool, arguments, files, staging, paths, cwd):
+    from run_confined import native_context
+
+    # The native builder validates the request and reads this checkout, including
+    # the Lake configuration. The recorded request arguments are already in the
+    # archive's coordinates, including any path lists supplied by Lean callers.
+    command, environment, policy = native_context(profile, tool, arguments, files, staging, paths, cwd)
+    prefix = _POLICY_HEADER + _ancestor_rules(ROOT)
+    require(policy.startswith(prefix), 'formal_retained_policy_shape')
+    policy = _POLICY_HEADER + _ancestor_rules(_RETAINED_ROOT) + _POLICY_STRING.sub(
+        lambda token: json.dumps(_recorded_path(json.loads(token[0]))), policy[len(prefix):])
+
+    # Typst inserts options immediately after its subcommand. The other tools
+    # use the original arguments as an intact suffix.
+    request_suffix = len(arguments)
+    if tool == 'typst' and arguments[0] != '--version':
+        request_suffix -= 1
+    generated_end = len(command) - request_suffix
+    command[2] = policy
+    command[3:generated_end] = [_recorded_path(value) for value in command[3:generated_end]]
+
+    lean_paths = [*paths, *(ROOT / value for value in profile['lean_paths'])]
+    require(environment['LEAN_PATH'] == os.pathsep.join(map(str, lean_paths)),
+            'formal_retained_path_environment')
+    environment = {key: _recorded_path(value) for key, value in environment.items()}
+    environment['LEAN_PATH'] = os.pathsep.join(map(_recorded_path, lean_paths))
+    return command, environment, policy
+
+
+def _with_native_reader(validator, **reader):
+    # Reuse the installed runner's strict read-side checks with a private
+    # dependency binding. The installed runner's globals stay untouched.
+    bound = FunctionType(validator.__code__, {**validator.__globals__, **reader},
+                         validator.__name__, validator.__defaults__, validator.__closure__)
+    bound.__kwdefaults__ = validator.__kwdefaults__
+    return bound
+
+
+def _retained_observation(row, profile, runner, *, reads=None, scope=None):
+    from run_confined import _observation_context
+
+    observe = _observation_context
+    if ROOT != _RETAINED_ROOT:
+        observe = _with_native_reader(observe, native_context=_retained_native_context)
+    return observe(row, profile, runner, reads=reads, scope=scope)
+
+
+def _retained_qualification(qualification, profile, runner):
+    from run_confined import _validate_qualification
+
+    validate = _validate_qualification
+    if ROOT != _RETAINED_ROOT:
+        validate = _with_native_reader(validate, _observation_context=_retained_observation)
+    return validate(qualification, profile, runner)
+
+
 def _transition():
-    from run_confined import _validate_profile,_validate_qualification
+    from run_confined import _validate_profile
 
     reference(RETAINED_INVENTORY)
     snapshot = _retained_task()
@@ -203,7 +287,7 @@ def _transition():
     profile=_validate_profile(value['native_profile'],PRE_CLEANUP_RUNNER)
     require(profile['limits']['total_seconds']==300 and profile['limits']['observed_rss_bytes']==8<<30,
             'formal_retained_successor_limits')
-    qualification=_validate_qualification(value['native_qualification'],value['native_profile'],PRE_CLEANUP_RUNNER)
+    qualification=_retained_qualification(value['native_qualification'],value['native_profile'],PRE_CLEANUP_RUNNER)
     require(qualification['owner']['binding']['assignment']==RETAINED_ASSIGNMENT,'formal_retained_qualification_owner')
     token=_retained_transition_profile.set((value['native_profile'],value['native_qualification']))
     try:
@@ -276,7 +360,7 @@ def _profile(profile):
 
 
 def _qualification(qualification, profile):
-    from run_confined import validate_native_qualification,_validate_qualification
+    from run_confined import validate_native_qualification
     proof=_retained_proof.get()
     runner=_profile_runner(profile)
     if runner is None:
@@ -284,15 +368,15 @@ def _qualification(qualification, profile):
     transition=_retained_transition_profile.get()
     allowed=[transition[1]] if transition is not None else proof[0]['qualifications']
     require(qualification in allowed,'formal_retained_qualification')
-    return _validate_qualification(qualification,profile,runner)
+    return _retained_qualification(qualification,profile,runner)
 
 
 def _observation_context(row,profile,*,reads=None,scope=None):
-    from run_confined import native_observation_context,_observation_context as observe
+    from run_confined import native_observation_context
     runner=_profile_runner(profile)
     if runner is None:
         return native_observation_context(row,profile,reads=reads,scope=scope)
-    return observe(row,profile,runner,reads=reads,scope=scope)
+    return _retained_observation(row,profile,runner,reads=reads,scope=scope)
 
 
 def _shape(value,kind):
@@ -341,8 +425,9 @@ def _view_sources(compilations,profile,reads=None):
     return sorted(entries,key=lambda e:e['relative'])
 
 
-def _object_view(ref,compilation_refs,compilations,profile,owner,staging,reads=None):
+def _object_view(ref,compilation_refs,compilations,profile,owner,staging,reads=None,*,retained=False):
     """Pure mapping and byte validation; never creates or repairs a view."""
+    checkout = retained and ROOT != _RETAINED_ROOT
     value=_leaf(ref,'object_view',reads);_exact(value,reads);_,scope=_owned(ref,value)
     require(value['owner']==owner and value['compilations']==list(compilation_refs),'formal_view_owner_or_compilations')
     require(len({records.identity(r) for r in compilation_refs})==len(compilation_refs),'formal_view_compilation_collision')
@@ -362,8 +447,14 @@ def _object_view(ref,compilation_refs,compilations,profile,owner,staging,reads=N
     actual_files=set();actual_directories={root}
     for path in [root,*root.rglob('*')]:
         path=local_path(path)
-        require(not stat.S_IMODE(path.stat().st_mode)&0o222,'formal_view_not_readonly')
-        if path.is_dir():actual_directories.add(path)
+        st_mode = path.stat().st_mode
+        directory = stat.S_ISDIR(st_mode)
+        mode = stat.S_IMODE(st_mode)
+        checkout_mode = 0o755 if directory else 0o644
+        # Git can restore the owner write bit on an otherwise exact view.
+        require(not mode & 0o222 or (checkout and not mode & ~checkout_mode),
+                'formal_view_not_readonly')
+        if directory:actual_directories.add(path)
         else:
             require(path in copies,'formal_view_extra_file');actual_files.add(path)
     require(actual_files==set(copies) and actual_directories==directories,'formal_view_incomplete_or_extra_directory')
@@ -477,7 +568,7 @@ def _native_observation(ref,profile,reads=None):
             and row['peak_sampled_processes']<=selected['limits']['observed_processes']
             and row['peak_sampled_staging_bytes']<=selected['limits']['staging_output_bytes'],'formal_resource_exceeded')
     require(set(row['environment'])=={'PATH','HOME','TMPDIR','LANG','LEAN_SYSROOT','LEAN_PATH','XDG_CACHE_HOME','XDG_DATA_HOME'},'formal_environment_fields')
-    require(row['argv'] and row['argv'][0]==str(ROOT/selected['tools'][row['tool']]['path']),'formal_executable_identity')
+    require(row['argv'] and row['argv'][0]==_observation_path(ROOT/selected['tools'][row['tool']]['path']),'formal_executable_identity')
     require(len(row['stdout'].encode())<=selected['limits']['diagnostic_bytes'] and
             len(row['stderr'].encode())<=selected['limits']['diagnostic_bytes'],'formal_diagnostic_bound')
     for item in row['inputs']: reference(item,reads)
@@ -529,7 +620,8 @@ def _execution_body(ref,reads=None,*,qualified=True):
         view_refs=value['imports'] if compiled is None else [value['compile'],*value['imports']]
         view_compilations=imported if compiled is None else [compiled,*imported]
         view,resolved_objects=_object_view(value['object_view'],view_refs,view_compilations,
-                                          value['profile'],value['owner'],ROOT/row['staging'],reads)
+                                          value['profile'],value['owner'],ROOT/row['staging'],reads,
+                                          retained=_using_retained_observation())
         resolved_roots=[view['root']]
     else:
         # Retained pre-view execution leaves preserve their exact original route.
@@ -545,7 +637,8 @@ def _execution_body(ref,reads=None,*,qualified=True):
         require(value['code']==load_json(reference(value['toolchain']))['lean']['binary'],'formal_compiler_identity')
         source=reference(value['sources'][0],reads); source_root=local_path(ROOT/request['source_root'])
         require(source==source_root.joinpath(*module.split('.')).with_suffix('.lean'),'formal_module_source_association')
-        require(row['tool']=='lean' and row['argv'][1:]==['-R',str(source_root),'-o',str(expected),str(source)],'formal_compile_command')
+        require(row['tool']=='lean' and row['argv'][1:]==['-R',_observation_path(source_root),'-o',
+                _observation_path(expected),_observation_path(source)],'formal_compile_command')
         require(all(p.is_relative_to(ROOT/row['staging']) for p in objects),'formal_compile_output_scope')
     elif value['phase']=='export':
         require(row['tool']=='lean' and value['output'] is not None and request['selected'],'formal_export_run')
@@ -554,20 +647,22 @@ def _execution_body(ref,reads=None,*,qualified=True):
         require(request['query'] is not None and load_json(reference(request['query'],reads))==request['selected'], 'formal_query_binding')
         qualification_only=request.get('qualification_only',False)
         require(not qualification_only or value['qualification'] is None,'formal_qualified_probe_mode')
-        require(row['argv'][1:]==['--run',str(code),*(['--qualification-only'] if qualification_only else []),module,str(reference(value['output'],reads)),
-                                  ':'.join(str(ROOT/p) for p in request['search_roots']),str(reference(request['query'],reads))], 'formal_export_command')
+        require(row['argv'][1:]==['--run',_observation_path(code),*(['--qualification-only'] if qualification_only else []),
+                module,_observation_path(reference(value['output'],reads)),
+                ':'.join(_observation_path(ROOT/p) for p in request['search_roots']),
+                _observation_path(reference(request['query'],reads))], 'formal_export_command')
         require(request['query'] in row['inputs'],'formal_query_not_declared')
         expected_roots=[*resolved_roots,*_profile(value['profile'])['lean_paths']]
         require(request['search_roots']==expected_roots and row['inputs']==[value['code'],*resolved_objects,request['query']],'formal_export_declared_closure')
         # Candidate object roots are introduced by trusted main after frontend startup.
-        require(all(str(ROOT/p) not in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_export_startup_shadow')
+        require(all(_observation_path(ROOT/p) not in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_export_startup_shadow')
         require(row['module_paths']==[],'formal_export_startup_paths')
     else:
         require('qualification_only' not in request,'formal_replay_probe_mode')
         runtime=load_json(reference(value['toolchain']))
         require(value['code']==runtime['lean']['rechecker'] and row['tool']=='leanchecker'
                 and row['argv'][1:]==['--fresh',module] and value['output'] is None,'formal_replay_command')
-        require(all(str(ROOT/p) in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_replay_search_root')
+        require(all(_observation_path(ROOT/p) in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_replay_search_root')
         require(row['module_paths']==request['search_roots'],'formal_replay_module_paths')
         require(request['search_roots']==resolved_roots and row['inputs']==resolved_objects,'formal_replay_declared_closure')
     return value,row,assignment
@@ -813,7 +908,7 @@ def _import_qualification(ref,environment,reads=None):
     require(q['markers']==['CANDIDATE_INITIALIZER_EXECUTED','CANDIDATE_EXTENSION_INITIALIZED','CANDIDATE_EXTENSION_IMPORTED']
             and all(m in control['stdout']+control['stderr'] for m in q['markers']), 'formal_import_control_missing')
     require(all(m not in exported['stdout']+exported['stderr']+replayed['stdout']+replayed['stderr'] for m in q['markers']), 'formal_candidate_code_executed')
-    require(exported['tool']=='lean' and exported['argv'][1:3]==['--run',str(reference(q['exporter']))]
+    require(exported['tool']=='lean' and exported['argv'][1:3]==['--run',_observation_path(reference(q['exporter']))]
             and replayed['tool']=='leanchecker' and replayed['argv'][1]=='--fresh','formal_import_qualification_route')
     with reference(export_package['output'],reads).open('rb') as stream:
         header=json.loads(stream.readline(RAW_LINE_BYTES+1))
