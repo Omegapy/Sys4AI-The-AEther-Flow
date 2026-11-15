@@ -58,7 +58,7 @@ function walk(root, relative = '', result = []) {
 function runtime(root) {
   const pkg = JSON.parse(regular(path.join(root, 'package.json')).toString('utf8'));
   const actualNode = process.versions.node;
-  const npm = spawnSync('npm', ['--version'], { cwd: root, encoding: 'utf8', timeout: 10000, maxBuffer: 1024, shell: false });
+  const npm = spawnSync('npm', ['--version'], { cwd: root, encoding: 'utf8', timeout: 60_000, maxBuffer: 1024, shell: false });
   requireThat(npm.status === 0 && !npm.error, 'npm version unavailable');
   const actualNpm = npm.stdout.trim();
   requireThat(actualNode === '25.9.0' && pkg.engines.node === actualNode && pkg.packageManager === `npm@${actualNpm}` && /^\d+\.\d+\.\d+$/.test(actualNpm), 'toolchain version mismatch');
@@ -310,7 +310,7 @@ export function publishRuntime(root) {
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     const python = process.env.EXPLORER_PYTHON || 'python3';
     const payload = { stage: fs.realpathSync(stage), destination: dest, helper: path.resolve(root, '../scripts/ontology_explorer_assets.py'), helper_sha256: inputs.record.files.find(f => f.path === '$tooling/ontology_explorer_assets.py').sha256, schema: inputs.schema_sha256, old_manifest_sha256: oldHash };
-    const result = spawnSync(python, ['-I', '-B', '-c', PUBLISH_PYTHON], { input: JSON.stringify(payload), encoding: 'utf8', shell: false, timeout: 30000, maxBuffer: 65536, env: { PATH: process.env.PATH, PYTHONDONTWRITEBYTECODE: '1' } });
+    const result = spawnSync(python, ['-I', '-B', '-c', PUBLISH_PYTHON], { input: JSON.stringify(payload), encoding: 'utf8', shell: false, timeout: 60_000, maxBuffer: 65536, env: { PATH: process.env.PATH, PYTHONDONTWRITEBYTECODE: '1' } });
     requireThat(!result.error && result.status === 0, `package validation/publication failed: ${result.stderr?.slice(-3000) || result.error?.message || result.status}`);
     return JSON.parse(result.stdout);
   } finally { fs.rmSync(stage, { recursive: true, force: true }); }

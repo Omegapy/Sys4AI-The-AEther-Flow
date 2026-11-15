@@ -99,7 +99,7 @@ def certify(root):
             except socket.timeout: network_observed=False
             require(sentinel.read_text()=='unselected probe sentinel','probe_failure','Protected sentinel was modified.')
         finally: listener.close()
-    observations['memory']=run_worker(python,'probe_memory',{},limits(overrides={'query_seconds':5}))
+    observations['memory']=run_worker(python,'probe_memory',{},bound)
     observations['timeout']=run_worker(python,'probe_timeout',{},limits(overrides={'query_seconds':1}))
     cancel=threading.Event(); timer=threading.Timer(.2,cancel.set); timer.start()
     observations['cancel']=run_worker(python,'probe_timeout',{},bound,cancel=cancel); timer.join()
@@ -135,11 +135,15 @@ def setup_profile(root,profile='standards',*,provision=False,certification=True)
     require(not env.is_symlink(),'unsafe_symlink','Selected runtime cannot be a symlink.')
     if provision:
         commands=[]
-        if not env.exists(): commands.append([sys.executable,'-m','venv',str(env)])
-        commands.extend([[str(env/'bin/python'),'-m','pip','install','--only-binary=:all:','--require-hashes','-r',str(PACKAGE/'requirements-standards.txt')],
-                         [str(env/'bin/python'),'-m','pip','check']])
-        for command in commands:
-            completed=subprocess.run(command,capture_output=True,text=True)
+        if not env.exists():
+            commands.append(([sys.executable,'-m','venv',str(env)], 120))
+        commands.extend([([str(env/'bin/python'),'-m','pip','install','--only-binary=:all:','--require-hashes','-r',str(PACKAGE/'requirements-standards.txt')], 600),
+                         ([str(env/'bin/python'),'-m','pip','check'], 60)])
+        for command, timeout in commands:
+            try:
+                completed=subprocess.run(command,capture_output=True,text=True,timeout=timeout)
+            except subprocess.TimeoutExpired as exc:
+                raise OntologyError('profile_setup_timeout','Selected standards setup exceeded its process deadline.') from exc
             require(completed.returncode==0,'profile_setup_failure','Selected standards setup failed: '+(completed.stderr or completed.stdout)[-800:])
     result = certify(root) if certification else {'status':'installed','fingerprint':fingerprint(root),'enabled':False}
     from ontology_health import maintenance_status

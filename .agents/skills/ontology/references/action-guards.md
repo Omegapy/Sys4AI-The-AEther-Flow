@@ -51,7 +51,7 @@ contract path/hash, backend status, and safe finding identifiers. Raw arguments
 and RDF values are not included in that text; structured details remain separate.
 
 One monotonic deadline covers the complete semantic decision, with a maximum
-of five seconds or the lower selected `guard_seconds` value. Candidate RDF
+of 60 seconds or the lower selected `guard_seconds` value. Candidate RDF
 projection, selected-shape validation, formal inference, and action SHACL share
 the same cancellation object and remaining worker limits. The existing worker
 supervisor cancels running processes at expiry; no late result can dispatch the

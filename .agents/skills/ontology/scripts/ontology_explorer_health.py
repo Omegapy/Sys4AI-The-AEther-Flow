@@ -37,7 +37,8 @@ def inspect(package,assets,root,url=None):
             result['unavailable']=True;result['endpoint']={'status':'unavailable'}
     worker=transport.PipeWorker(package,root,os.urandom(16).hex(),time.monotonic(),os.urandom(32))
     try:
-        deadline=time.monotonic()+5;worker.start(deadline,initial=True);ready=worker.wait_ready(deadline)
+        deadline=time.monotonic()+transport.PROCESS_TIMEOUT_SECONDS
+        worker.start(deadline,initial=True);ready=worker.wait_ready(deadline)
         result.update(configured=True,readable=True,stale=ready['stale'])
         result['local']={'status':'readable','project_id':ready['project'],'root_scope_id':ready['root_scope_id']}
         receipt=result.pop('_receipt',None)
@@ -54,8 +55,8 @@ def inspect(package,assets,root,url=None):
 
 
 def probe(port):
-    """Two-second absolute budget includes connect, all headers and the body."""
-    deadline=time.monotonic()+2
+    """The absolute budget includes connect, all headers and the body."""
+    deadline=time.monotonic()+transport.PROCESS_TIMEOUT_SECONDS
     connection=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
     def remaining():
         value=deadline-time.monotonic()

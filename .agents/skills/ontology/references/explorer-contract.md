@@ -89,10 +89,10 @@ These are release policy limits, not measured performance guarantees. Tighter ca
 | Persistent view cache | At most one current and one retiring immutable view, 32 MiB serialized/accounted data per view; source bodies excluded |
 | Worker RSS / supervisor RSS | 256 MiB / 64 MiB operational ceilings with 50 ms observation interval on the selected supported host; exceed -> terminate read worker/reject new work safely |
 | Live HTTP sockets / active read requests | 8 / 2; at most one worker job running and one bounded waiting request; no unlimited thread creation/queue |
-| Body/header read / full accepted request | 2 seconds / 5 seconds absolute monotonic deadline, including queue, source validation, retries and serialization |
-| Response write / total connection lifetime | 2 seconds / 10 seconds; disconnect cancels queued work |
+| Body/header read / full accepted request | 2 seconds / 60-second absolute monotonic deadline, including queue, source validation, retries and serialization |
+| Response write / total connection lifetime | 2 seconds / 62 seconds. Disconnect cancels queued work. |
 | Runtime assets / manifest | 64 entries, 8 MiB per file, 16 MiB aggregate; manifest 128 KiB, all no-follow checked |
-| Materialization attempts | Initial attempt plus at most two retries within the same 5-second deadline; no sleep-based retry loop |
+| Materialization attempts | Initial attempt plus at most two retries within the same 60-second deadline |
 | Bootstrap / cursor lifetimes | 60 / 300 seconds absolute monotonic deadlines; reader sessions persist until explicit close or service stop |
 | Live bootstraps / sessions | 4 / 8 per service; expired bootstrap entries pruned on bounded request/startup activity |
 | Client source cache / inactive read cache | One open source page in memory; 8 entry sections and 2 search pages, combined 256 KiB; evict least-recently-used closed pages first |
@@ -170,7 +170,7 @@ Optional configuration `limits` has no keys beyond this table. An omitted key ta
 | page_items | 100 | 1..100 |
 | response_bytes | 32000 | 1024..32000 |
 | request_bytes | 8192 | 1024..16384 |
-| request_seconds | 5 | 1..5 |
+| request_seconds | 60 | 1..60 |
 | source_excerpt_bytes | 8192 | 256..8192 |
 | initial_nodes / initial_edges | 25 / 50 | 1..100 / 1..200 |
 | display_nodes / display_edges | 100 / 200 | 1..100 / 1..200 |
@@ -182,7 +182,7 @@ Optional configuration `limits` has no keys beyond this table. An omitted key ta
 | sessions | 8 | 1..8 |
 | cursor_seconds | 300 | 1..300 |
 
-`EffectivePolicy` is a closed object with every configuration key above (one key per slash-separated name), using their computed integer values, plus these required fixed/derived keys: `request_line_bytes:2048`, `header_bytes:8192`, `header_count:32`, `json_depth:16`, `container_members:256`, `query_codepoints:4096`, `visited_nodes:min(100,canonical.max_limit)`, `depth:1`, `scan_candidates:100000`, `incident_candidates:10000`, `single_file_bytes:2000000`, `source_references:1024`, `cached_views:2`, `worker_rss_bytes:268435456`, `supervisor_rss_bytes:67108864`, `rss_poll_ms:50`, `worker_restart_seconds:30`, `http_sockets:8`, `active_requests:2`, `queued_jobs:1`, `body_seconds:2`, `write_seconds:2`, `connection_seconds:10`, `asset_files:64`, `asset_file_bytes:8388608`, `asset_total_bytes:16777216`, `asset_manifest_bytes:131072`, `history_states:50`, `client_model_bytes:2097152`, `layout_ms:300`, `materialization_retries:2`, `bootstrap_seconds:60`, `bootstraps:4`, `client_cache_bytes:262144`, `client_entry_sections:8`, `client_search_pages:2`, `default_page_items:min(canonical.default_limit,page_items)`. `page_items`, `response_bytes`, `visited_nodes` and initial map values are additionally limited by the canonical retrieval configuration; `initial_edges` is a display target, not permission to exceed page_items. `effective_policy_sha256` hashes this exact object. All later requests bind its digest via scope/cursor, so lowering a policy cannot silently reinterpret a continuation. `source_files` limits distinct source paths, while `source_references` limits distinct full reference tuples; both also obey selected_files/selected_input_bytes.
+`EffectivePolicy` is a closed object with every configuration key above (one key per slash-separated name), using their computed integer values, plus these required fixed/derived keys: `request_line_bytes:2048`, `header_bytes:8192`, `header_count:32`, `json_depth:16`, `container_members:256`, `query_codepoints:4096`, `visited_nodes:min(100,canonical.max_limit)`, `depth:1`, `scan_candidates:100000`, `incident_candidates:10000`, `single_file_bytes:2000000`, `source_references:1024`, `cached_views:2`, `worker_rss_bytes:268435456`, `supervisor_rss_bytes:67108864`, `rss_poll_ms:50`, `worker_restart_seconds:30`, `http_sockets:8`, `active_requests:2`, `queued_jobs:1`, `body_seconds:2`, `write_seconds:2`, `connection_seconds:62`, `asset_files:64`, `asset_file_bytes:8388608`, `asset_total_bytes:16777216`, `asset_manifest_bytes:131072`, `history_states:50`, `client_model_bytes:2097152`, `layout_ms:300`, `materialization_retries:2`, `bootstrap_seconds:60`, `bootstraps:4`, `client_cache_bytes:262144`, `client_entry_sections:8`, `client_search_pages:2`, `default_page_items:min(canonical.default_limit,page_items)`. `page_items`, `response_bytes`, `visited_nodes` and initial map values are additionally limited by the canonical retrieval configuration; `initial_edges` is a display target, not permission to exceed page_items. `effective_policy_sha256` hashes this exact object. All later requests bind its digest via scope/cursor, so lowering a policy cannot silently reinterpret a continuation. `source_files` limits distinct source paths, while `source_references` limits distinct full reference tuples; both also obey selected_files/selected_input_bytes.
 
 Common read request is exactly `{schema_version:1, request_id:RequestId, code_epoch:Digest, snapshot:Digest|null, params:OperationParams}`. `code_epoch` comes from the authenticated session handshake. The path selects the operation; the body contains no operation/root/authority selector. `context` alone permits snapshot null; all other operations require Digest. All six paths are exact POSTs at `/api/explorer/v1/context`, `/search`, `/entry`, `/relationships`, `/neighborhood`, `/source`, with no query string.
 

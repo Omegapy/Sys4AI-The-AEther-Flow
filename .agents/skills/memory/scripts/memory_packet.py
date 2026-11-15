@@ -27,7 +27,7 @@ def _task(root, task_path):
     _require(helper.is_file(), "task_helper_unavailable", "The owning Agent Task helper is required for packet validation.")
     raw, owner = task_bytes(root, task_path)
     run = subprocess.run([sys.executable, str(helper), "--project-root", str(root), "show", p.parts[1]],
-                         text=True, capture_output=True, timeout=30,
+                         text=True, capture_output=True, timeout=60,
                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     try:
         value = json.loads(run.stdout)

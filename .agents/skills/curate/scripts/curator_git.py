@@ -20,7 +20,7 @@ def _path(raw):
 
 
 class LocalGit:
-    def __init__(self, root, executable, executable_sha256, *, max_bytes=1000000, max_seconds=10):
+    def __init__(self, root, executable, executable_sha256, *, max_bytes=1000000, max_seconds=60):
         self.root, self.executable = Path(root), Path(executable)
         require(self.root.is_absolute() and str(self.root.resolve()) == str(self.root) and self.root.is_dir(),
                 'repository_unavailable', 'Exact selected repository root is unavailable.')
@@ -43,6 +43,17 @@ class LocalGit:
         self._git_dir = Path(os.fsdecode(git_dir)).resolve()
         info = self._git_dir.stat(); self._git_dir_identity = (info.st_dev, info.st_ino)
         self.repository_id = 'git-' + digest([str(self.root), self._root_identity, str(common_path), self._common_identity])
+
+    def _stop(self, process):
+        if process.poll() is None:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            try:
+                process.wait(timeout=self.max_seconds)
+            except subprocess.TimeoutExpired as exc:
+                raise PolicyError('git_cleanup_timeout', 'The owned Git process did not exit after cancellation.') from exc
 
     def _run(self, *arguments, allowed=(0,)):
         require(self.root.is_dir() and (self.root.stat().st_dev, self.root.stat().st_ino) == self._root_identity,
@@ -84,9 +95,10 @@ class LocalGit:
         except subprocess.TimeoutExpired as exc:
             raise PolicyError('git_timeout', 'Git observation exceeded its time bound.') from exc
         finally:
-            if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGKILL); proc.wait()
-            selector.close(); proc.stdout.close(); proc.stderr.close()
+            try:
+                self._stop(proc)
+            finally:
+                selector.close(); proc.stdout.close(); proc.stderr.close()
 
     def head(self):
         code, branch = self._run('symbolic-ref', '--quiet', 'HEAD', allowed=(0, 1))
@@ -176,9 +188,10 @@ class LocalGit:
             except subprocess.TimeoutExpired as error:
                 raise PolicyError('git_timeout', 'Metadata observation exceeded its shared time bound.') from error
             finally:
-                if process.poll() is None:
-                    os.killpg(process.pid, signal.SIGKILL); process.wait()
-                selector.close(); process.stdout.close(); process.stderr.close()
+                try:
+                    self._stop(process)
+                finally:
+                    selector.close(); process.stdout.close(); process.stderr.close()
 
         first = stream(True); second = stream(False)
         require({key: value for key,value in first.items() if key != 'changes'} == {key: value for key,value in second.items() if key != 'changes'},

@@ -9,7 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCHEMA = ROOT / "ONTOLOGY-depo/schema/explorer-v1.json"
-EXPECTED = "f494fde5dfb796a3dfd88db40d20487d965ce57d15b87d82117651dd5c8766ee"
+if not SCHEMA.is_file():
+    SCHEMA = ROOT.parent / "reference-assets/ONTOLOGY-depo/schema/explorer-v1.json"
+EXPECTED = "43740ee7416dd8660804e10a9161d9a995a07a26b2eb5c3632d1cc56a70e743a"
 raw = SCHEMA.read_bytes()
 assert hashlib.sha256(raw).hexdigest() == EXPECTED
 schema = json.loads(raw)

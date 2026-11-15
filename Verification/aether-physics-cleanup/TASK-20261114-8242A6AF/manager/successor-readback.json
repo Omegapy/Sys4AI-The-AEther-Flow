@@ -1,0 +1,342 @@
+{
+  "exact_patch": {
+    "patch": {
+      "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+      "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+    },
+    "archives": {
+      "run_confined.py": {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+        "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+      },
+      "native_pdf.py": {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+        "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+      }
+    },
+    "live": {
+      "run_confined.py": {
+        "path": "tools/physics/run_confined.py",
+        "sha256": "ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae"
+      },
+      "native_pdf.py": {
+        "path": "tools/physics/native_pdf.py",
+        "sha256": "d035660db8d935dd83e86eefe0a0f750ce6de15660aa16c6d879b8ad95d25911"
+      }
+    },
+    "cleanup_seconds": 60,
+    "reverse_patch_check": true
+  },
+  "successor": {
+    "delivery_runtime": {
+      "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+      "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+    },
+    "docs": {
+      "path": "docs/sys4ai-runtime.md",
+      "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7"
+    },
+    "binding": {
+      "task_path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/task.json",
+      "assignment": "physics-cleanup-manager",
+      "actor": "/root/physics_cleanup_manager",
+      "execution": "EXEC-20261114-PHYSICS-CLEANUP",
+      "generation": 1
+    },
+    "native_limits": {
+      "diagnostic_bytes": 65536,
+      "observed_processes": 16,
+      "observed_rss_bytes": 8589934592,
+      "staging_entries": 4096,
+      "staging_output_bytes": 2000000000,
+      "total_seconds": 300
+    },
+    "pdf_limits": {
+      "diagnostic_bytes": 65536,
+      "observed_processes": 1,
+      "observed_rss_bytes": 4294967296,
+      "staging_entries": 4096,
+      "staging_output_bytes": 134217728,
+      "total_seconds": 300
+    },
+    "native": {
+      "profile": {
+        "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+        "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+      },
+      "qualification": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/boundary-qualification.json",
+        "sha256": "ccbed3875be58c8df75a7196f1b394b929d7b1b3b082d453b1b3d4f4d65314e5"
+      },
+      "owner": {
+        "admission": {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/formal-admission-566f8240b25ffb41b221626fbdd3b6af3b1a52612be13916570e931ded39fbcf.json",
+          "sha256": "566f8240b25ffb41b221626fbdd3b6af3b1a52612be13916570e931ded39fbcf"
+        },
+        "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "binding": {
+          "actor": "/root/physics_cleanup_manager/qualify_native_runner",
+          "assignment": "physics-cleanup-worker",
+          "execution": "EXEC-20261114-PHYSICS-CLEANUP",
+          "generation": 1,
+          "task_path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/task.json"
+        }
+      },
+      "cases": {
+        "lake_boundary": {
+          "status": "passed",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 2,
+          "elapsed_seconds": 0.8089309160131961,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/lake_boundary-run.json",
+            "sha256": "d1d565ac2f2b024399a9d94cacd6c9160aa6e17d335cc4fc6b95565aa1bba26e"
+          }
+        },
+        "lake_cancel": {
+          "status": "cancelled",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 2,
+          "elapsed_seconds": 2.087531166966073,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/lake_cancel-run.json",
+            "sha256": "959fd82f6664a78983f1b3d5848bd572b6b2eba34ab93bc21eeab1125560cce9"
+          }
+        },
+        "lean_boundary": {
+          "status": "passed",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.847125833039172,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/lean_boundary-run.json",
+            "sha256": "a77b3e40e266a88147a0ddf35a86063b4f50d722f756189fd8bada2f26c9752f"
+          }
+        },
+        "lean_cancel": {
+          "status": "cancelled",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 2.0976879589725286,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/lean_cancel-run.json",
+            "sha256": "8e287b54959bfd2a27935c561d59fd12180d62cb055f602eb649dfe60efa271c"
+          }
+        },
+        "typst_cancel": {
+          "status": "cancelled",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.0929755829856731,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/typst_cancel-run.json",
+            "sha256": "f3c84ff8a7a4582ee0cead752c5f0a7eabd08855269ef224dd8f84804c647211"
+          }
+        },
+        "typst_offline_attempt": {
+          "status": "tool_failure",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.029556541005149484,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/typst_offline_attempt-run.json",
+            "sha256": "275ccf5c8b26f5201a8f6837a0e6f45e37138463b960c2be6f2ce5a9a968da60"
+          }
+        },
+        "typst_read": {
+          "status": "tool_failure",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.045182792004197836,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/typst_read-run.json",
+            "sha256": "f6b35edd0db11fdf586e6114d18c55d537e4d322f82072bcd3f69087699be5b9"
+          }
+        },
+        "typst_version": {
+          "status": "passed",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.028376374975778162,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/typst_version-run.json",
+            "sha256": "64d6f4c3cea694b98f33bc35dc3878facc9eef47458adb8299d3ffe3dfcb883f"
+          }
+        }
+      }
+    },
+    "pdf": {
+      "profile": {
+        "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+        "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+      },
+      "qualification": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-qualification.json",
+        "sha256": "88597cec6c5e053369533447e9a5e941fd69ba514e88b5dd8e4720cdcf4ccd38"
+      },
+      "owner": {
+        "admission": {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/formal-admission-566f8240b25ffb41b221626fbdd3b6af3b1a52612be13916570e931ded39fbcf.json",
+          "sha256": "566f8240b25ffb41b221626fbdd3b6af3b1a52612be13916570e931ded39fbcf"
+        },
+        "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "binding": {
+          "actor": "/root/physics_cleanup_manager/qualify_native_runner",
+          "assignment": "physics-cleanup-worker",
+          "execution": "EXEC-20261114-PHYSICS-CLEANUP",
+          "generation": 1,
+          "task_path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/task.json"
+        }
+      },
+      "cases": {
+        "boundary": {
+          "status": "passed",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.07318633398972452,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-boundary-run.json",
+            "sha256": "0c4fc87728c87161c7611ad35f4acd7773282ec83fbf284b3252d9946d54455c"
+          }
+        },
+        "cancel": {
+          "status": "cancelled",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.366688999987673,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-cancel-run.json",
+            "sha256": "3688726b9243437947540129f6a89b7fae9c34a16d95099ad768fc8763d5018b"
+          }
+        },
+        "inspect": {
+          "status": "passed",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.20093466696562245,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-inspect-run.json",
+            "sha256": "7ab6a00f2cdf59a0811b7eb549dd492098328f24126569297f12138730fd18f4"
+          }
+        },
+        "timeout": {
+          "status": "timeout",
+          "terminal_reaped": true,
+          "descendants_terminal": true,
+          "observed_processes": 1,
+          "elapsed_seconds": 0.3412360419752076,
+          "record": {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-timeout-run.json",
+            "sha256": "c6b56375b2ca4b92952615186c71f72455f7f58bf41b572b4cefbdf4d5f29e19"
+          }
+        }
+      }
+    }
+  },
+  "predecessor_runtime": {
+    "error": "native_owner_changed",
+    "exception": "RecordError",
+    "elapsed_seconds": 0.0014744999934919178
+  },
+  "formal_provenance": {
+    "inventory": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-foundations-retained-formal-inventory.json",
+      "sha256": "cb3b7699a44353a6a14d7b3a352601b77094934d978acef23cb4ebb5f0bb3562"
+    },
+    "exact_receipts": 10,
+    "exact_exports": 29,
+    "live_transition": {
+      "error": "Inspected evidence bytes changed: tools/physics/run_confined.py",
+      "exception": "OrchestrationError",
+      "elapsed_seconds": 0.720609207986854
+    }
+  },
+  "archived_family": {
+    "family": {
+      "path": "Research/manuscript-family.json",
+      "sha256": "f889af8143febfb4508de9225152c2b9541dba11ca8e6ac45539ecba771eb4c1"
+    },
+    "manifest": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/notation-selective-rebuild/artifact-manifest.json",
+      "sha256": "3b082c8ef6ab288b5e86fec2c621ce65287b45bf57f935f864b1ffef0058072d"
+    },
+    "accepted_record": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/notation-corrected-delivery/editions/9ccec5b0dfac406baae629b1d5855334/accepted.json",
+      "sha256": "a487d655c7fbd4344341e18eee2a9047724bcc37f421ef979ccb688fa4108fc5"
+    },
+    "candidate": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/notation-corrected-delivery/attempts/6773034e6dc140e1ad2c3468f442c2b6/record.json",
+      "sha256": "22e925ebb9ca700a7a695ffee4b084ad123dba6eb7194aacb84572615b3b811f"
+    },
+    "page_review": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/promote-corrected-family/LAYOUT-REVIEW.json",
+      "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+    },
+    "recorded_runtime": {
+      "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+      "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+    },
+    "canonical_pdfs_reopened": 9,
+    "recorded_review_and_preview_pages_reopened": 118,
+    "predecessor_observation": {
+      "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/predecessor-family-readback.json",
+      "sha256": "8797ceddbb3b26a81007b1f37a67877392b819742f70c9db05f16cd4a7add9da"
+    },
+    "live_freshness": {
+      "status": "stale_or_blocked",
+      "checkpoint": "final_delivery",
+      "code": "delivery_implementation_changed"
+    }
+  },
+  "retained_companion": {
+    "status": "historical",
+    "checkpoint": "saved_checkpoint",
+    "record": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-RESEARCH-RECORDS-WORKER/companion-delivery/editions/5c6ac07f576a416d8537c28abebc9113/accepted.json",
+      "sha256": "1aa497657beaf58a341351405addc647a265e4349da83cf8b1ab0cee986f4ec3"
+    },
+    "documents": 3,
+    "code": "retained_companion_review_profile",
+    "current_qualification": false,
+    "write_lease": false
+  },
+  "fresh_lean_import": {
+    "qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/import-qualification.json",
+      "sha256": "15bbc0b6fdf432aa3c1c4a763f5e8892d7a46fa9591e8b9c8f06ec8d3a7d3842"
+    },
+    "checks": {
+      "compilation": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/native-native-only-import-probe-v1/execution.json",
+        "sha256": "0671b3045d43c24adcee318466ae2e81e577b42f7198cfcd323e3431e406dedd"
+      },
+      "control_run": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/native-native-only-import-control-v1/execution.json",
+        "sha256": "8f988207dd58fd0a886cdbe54a9dfb2ada908de8c2fb60f990ff48a7f8f03506"
+      },
+      "export_run": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/native-native-only-import-export-v1/execution.json",
+        "sha256": "0a33348049f6d8c6e6245564e1907bbd96a1ad901a7945784421fbbd29cd4ae3"
+      },
+      "replay_run": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/native-native-only-import-replay-v1/execution.json",
+        "sha256": "54e69c7d7e3daa80d40bb6a282fec7c3bc897fc9f1fd966810c8c4ef1038ae51"
+      }
+    },
+    "rechecker": {
+      "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/leanchecker",
+      "sha256": "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+    }
+  }
+}

@@ -4,6 +4,9 @@ import {applyResponse,beginRequest,connectIdentity,createReaderState,failRequest
 import type {ReaderState,Region,StateTransition} from './state';
 import {parseRoute} from './routes';
 
+// Allow the server's 60-second work deadline and time for the response.
+export const READER_REQUEST_TIMEOUT_MS = 75_000;
+
 export interface CapturedFragment {bootstrap:string|null;desired:string;invalid:boolean}
 function safeRoute(value:string):string {
   const project=/^#\/p\/([a-z0-9][a-z0-9-]{0,79})\//u.exec(value)?.[1];
@@ -85,7 +88,7 @@ export class ReadClient {
         const header=decoded.value.operation==='entry'?decoded.value.data.header:null;
         return header&&header.id===id?{kind:'recorded',label:header.label,label_truncated:header.label_truncated}:{kind:'unavailable',code:'invalid_response'};
       }catch{return valid()&&!expired?{kind:'unavailable',code:'read_unavailable'}:canceled();}};
-      try{return await Promise.race([work(),new Promise<CatalogHeader>(resolve=>{timer=setTimeout(()=>{expired=true;controller.abort();resolve(valid()?{kind:'unavailable',code:'deadline_exceeded'}:canceled());},10000);})]);}
+      try{return await Promise.race([work(),new Promise<CatalogHeader>(resolve=>{timer=setTimeout(()=>{expired=true;controller.abort();resolve(valid()?{kind:'unavailable',code:'deadline_exceeded'}:canceled());},READER_REQUEST_TIMEOUT_MS);})]);}
       finally {if(timer!==undefined)clearTimeout(timer);busy=false;if(this.catalogController===controller)this.catalogController=null;}
     }};
   }
@@ -101,7 +104,7 @@ export class ReadClient {
       if(!valid()||!isWire('Id',id))return null;
       const request={schema_version:1,request_id:'discovery-'+(++this.sequence),code_epoch:session.code_epoch,snapshot,params:{id,section,cursor}};
       const scope=scopeForRequest('entry',request);if(!scope)return null;
-      const controller=new AbortController();this.discoveryController=controller;const deadline=setTimeout(()=>controller.abort(),10000);
+      const controller=new AbortController();this.discoveryController=controller;const deadline=setTimeout(()=>controller.abort(),READER_REQUEST_TIMEOUT_MS);
       try {
         const response=await this.post('entry',request,controller.signal,session.csrf);
         const checked=await decodeReadResponse(await boundedBytes(response,context.data.resource_policy.response_bytes),{operation:'entry',request_id:request.request_id,code_epoch:session.code_epoch,service_instance:session.service_instance,session_scope:session.session_scope,project:state.project,snapshot,scope,policy:context.data.resource_policy});
@@ -168,7 +171,7 @@ export class ReadClient {
     for(const region of started.abort)this.controllers.get(region)?.abort();
     this.state=started.state;const ticket=started.ticket,controller=new AbortController();this.controllers.set(operation,controller);this.changed();
     // Browser cancellation is advisory; the ticket remains the admission gate.
-    const deadline=setTimeout(()=>controller.abort(),10000);
+    const deadline=setTimeout(()=>controller.abort(),READER_REQUEST_TIMEOUT_MS);
     try {
       const response=await this.post(operation,request,controller.signal,session.csrf);
       const expectation=operation==='context'?{...ticket.expected,policy:null}:ticket.expected;

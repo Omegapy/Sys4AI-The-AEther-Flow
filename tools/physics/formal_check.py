@@ -17,6 +17,7 @@ from pathlib import Path
 from source_records import (ROOT, RecordError, require, reference, load_json, sha,
                             local_path, admitted_scope, retained_scope)
 import records_v2 as records
+from retained_evidence import PRE_CLEANUP_RUNNER, PREVIOUS_FORMAL_READER, retained_source
 
 SCHEMA_PATH='tools/physics/schema/formal-runtime-v1.json'
 SCHEMA_SHA256='8822fc501eccbd7db18b3cd09f0431c1ac7e9dec414d7a86d403b2e778bf5b1e'
@@ -27,6 +28,7 @@ RAW_LINE_BYTES=8 << 20
 RAW_DECLARATIONS=50000
 _execution_stack=ContextVar('formal_execution_stack',default=())
 _retained_proof=ContextVar('retained_formal_proof',default=None)
+_retained_transition_profile=ContextVar('retained_formal_transition_profile',default=None)
 _FORMAL_SOURCE_SHA256=sha(__file__)
 
 # The actual transition is released as a verified artifact of the selected
@@ -37,6 +39,7 @@ RETAINED_TECHNICAL='NATIVE-CUTOVER-QUALIFICATION'
 RETAINED_ASSIGNMENT='G6-NATIVE-CUTOVER-QUALIFICATION-WORKER'
 RETAINED_RESULT='G6-RESULT-NATIVE-CUTOVER-QUALIFICATION-R2'
 RETAINED_ARTIFACT='G6-NATIVE-CUTOVER-FORMAL-TRANSITION-R2'
+_RETAINED_ARTIFACT_SHA256='e3a31a3033447e289e9893482a8880824b6d57d8809f41641e4c66696c732010'
 RETAINED_EVIDENCE='Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/'
 RETAINED_INVENTORY={'path': RETAINED_EVIDENCE+'final-foundations-retained-formal-inventory.json',
                     'sha256':'cb3b7699a44353a6a14d7b3a352601b77094934d978acef23cb4ebb5f0bb3562'}
@@ -51,27 +54,24 @@ def _live_code():
     return versions
 
 
-def _transition_identity():
+def _retained_task():
     from source_records import task_provider
     provider=task_provider()
     folder=(ROOT/RETAINED_TASK).parent
     state, raw=provider.read_task_json(folder)
     require(not provider.validate_state_shape(state,folder,raw),'formal_retained_task')
-    o=state['orchestration']; source=o['subtasks'].get(RETAINED_TECHNICAL)
+    o=state['orchestration']
     require(state['task_id']=='TASK-20261010-66C3AADA' and o['execution_id']==RETAINED_EXECUTION
-            and o['generation']==6 and o['writer']=='/root/migration_manager_g6', 'formal_retained_task')
-    require(source and source['verified'] and source['baseline']['dependencies']==[], 'formal_retained_technical_scope')
-    result=o['results'].get(RETAINED_RESULT); verification=source['verified'][-1]
-    require(result and result['assignment_id']==RETAINED_ASSIGNMENT and verification['result_id']==RETAINED_RESULT
-            and RETAINED_ARTIFACT in verification['artifacts'] and RETAINED_ARTIFACT in result['artifact_ids'],
-            'formal_retained_technical_result')
-    # The zero-science-dependency technical result has no reason to call back
-    # into this reader. Use the installed ordinary current-result validator.
-    provider.orch.verified_current(o,RETAINED_TECHNICAL,state,ROOT,folder)
-    artifact=provider.orch.evidence_current(o,RETAINED_ARTIFACT,folder)
-    require(artifact['assignment_id']==RETAINED_ASSIGNMENT and artifact['generation']==6
-            and artifact['path']=='artifacts/orchestration/'+RETAINED_ARTIFACT+'.json', 'formal_retained_owner')
-    leaf={'path':(folder/Path(artifact['path'])).relative_to(ROOT).as_posix(),'sha256':artifact['sha256']}
+            and o['version']==1 and o['generation']==6 and o['writer']=='/root/migration_manager_g6',
+            'formal_retained_task')
+    return provider,state,folder
+
+
+def _transition_identity(snapshot=None):
+    provider,state,folder=_retained_task() if snapshot is None else snapshot
+    leaf,result,verification=_mechanism_result(provider,state,folder,RETAINED_TECHNICAL,
+        RETAINED_RESULT,RETAINED_ASSIGNMENT,RETAINED_ARTIFACT)
+    require(leaf['sha256']==_RETAINED_ARTIFACT_SHA256,'formal_retained_owner')
     return leaf,records.identity((result,verification))
 
 
@@ -86,19 +86,52 @@ _MECHANISM_READ_SUBTASK = 'FORMAL-MECHANISM-READER'
 _MECHANISM_READ_OWNER = 'G6-FORMAL-MECHANISM-READER-WORKER'
 _MECHANISM_READ_RESULT = 'G6-RESULT-FORMAL-MECHANISM-READER-R1'
 _MECHANISM_READ_ARTIFACT = 'G6-FORMAL-MECHANISM-READER'
+_MECHANISM_READ_SHA256 = '9dfa477c2c2e1135cf5a47028fee3f9e33b7fb92ca8a8297cacd1a634da8a9ab'
+_TECHNICAL_EVENTS = {
+    RETAINED_TECHNICAL: (
+        '323fb226327f5cc9a5495408ce5c7aaa3d97e7e4d06d2c54c1e5ad317eaa07e2',
+        'd319dc338b1873d67afce55e2829cb29142b4eb156777c9d3a50252861de0eb2',
+    ),
+    'DELIVERY-READER-EDITION': (
+        '26b01ceaaa6eb306a5b25e78cb461f16273f94919700b8103ce2c53cbf76d66c',
+        '0f902c7e3280a4e9e70af66b798013d461eb979eaf325dcbce654b51c776c3ab',
+    ),
+    _MECHANISM_READ_SUBTASK: (
+        '07f679ba3a04242c11ea626a35ef4c1782e540785c53fa6ae6f7cf68926aee8c',
+        '186513df2f458f56fc24f97408de19874981a6255553536e63e4d03bb957d152',
+    ),
+}
 
 
 def _mechanism_result(provider, state, folder, subtask_id, result_id, producer_id, artifact_id):
+    """Reopen the selected technical verification using its original source bytes."""
     o = state['orchestration']
-    subtask = o['subtasks'].get(subtask_id)
+    subtask = provider.orch.current_subtask(o, subtask_id, state, ROOT, folder, dependencies=False)
     result = o['results'].get(result_id)
-    require(subtask and subtask['verified'] and not subtask['baseline']['dependencies'] and result
+    producer = provider.orch.producer(o, producer_id, 'worker')
+    require(subtask['verified'] and not subtask['baseline']['dependencies'] and result
             and result['assignment_id'] == producer_id
-            and o['assignments'][producer_id]['state'] == 'completed'
+            and producer['subtask_id'] == subtask_id and producer['state'] == 'completed'
             and artifact_id in result['artifact_ids'], 'formal_mechanism_read_owner')
-    verification = provider.orch.verified_current(o, subtask_id, state, ROOT, folder)
-    require(verification['result_id'] == result_id and artifact_id in verification['artifacts'],
+    verification = subtask['verified'][-1]
+    require(verification['result_id'] == result_id and artifact_id in verification['artifacts']
+            and result['baseline'] == verification['baseline'] == subtask['digest']
+            and result['round'] == verification['round'] == subtask['round']
+            and result['acceptance_id'] is None and verification['acceptance_id'] is None,
             'formal_mechanism_read_owner')
+    current = [row for row in provider.orch.event_records(o, 'result.record', 'result_id', 'results')
+               if o['assignments'][row['assignment_id']]['subtask_id'] == subtask_id
+               and row['baseline'] == subtask['digest'] and row['round'] == subtask['round']]
+    require(current and current[-1] == result, 'formal_retained_technical_result')
+    for kind, data, digest in zip(('result.record', 'subtask.verify'), (result, verification),
+                                  _TECHNICAL_EVENTS[subtask_id], strict=True):
+        require(any(event['kind'] == kind and event['data'] == data and event['sha256'] == digest
+                    and event['generation'] == o['generation'] and event['execution_id'] == o['execution_id']
+                    for event in o['events']), 'formal_retained_technical_result')
+    for item in (*result['changes'], *result['checks'], *verification['inspection']):
+        retained_source(item)
+    for identifier in set(result['artifact_ids']) | set(verification['artifacts']):
+        provider.orch.evidence_current(o, identifier, folder)
     artifact = provider.orch.evidence_current(o, artifact_id, folder)
     require(artifact['assignment_id'] == producer_id and artifact['generation'] == 6
             and artifact['path'] == 'artifacts/orchestration/' + artifact_id + '.json',
@@ -107,22 +140,15 @@ def _mechanism_result(provider, state, folder, subtask_id, result_id, producer_i
     return exact, result, verification
 
 
-def _mechanism_edition(current_code):
-    from source_records import task_provider
-    provider = task_provider()
-    folder = (ROOT / RETAINED_TASK).parent
-    state, raw = provider.read_task_json(folder)
-    require(not provider.validate_state_shape(state, folder, raw), 'formal_retained_task')
-    o = state['orchestration']
-    require(state['task_id'] == 'TASK-20261010-66C3AADA' and o['execution_id'] == RETAINED_EXECUTION
-            and o['version'] == 1 and o['generation'] == 6 and o['writer'] == '/root/migration_manager_g6',
-            'formal_retained_task')
+def _mechanism_edition(snapshot=None):
+    provider, state, folder = _retained_task() if snapshot is None else snapshot
     delivery, result, verification = _mechanism_result(provider, state, folder, 'DELIVERY-READER-EDITION',
         'G6-RESULT-DELIVERY-READER-EDITION-R1', 'G6-DELIVERY-READER-EDITION-WORKER', 'G6-DELIVERY-READER-EDITION')
     require(delivery == _MECHANISM_DELIVERY_ARTIFACT and _MECHANISM_CURRENT_RECORDS in result['changes'],
             'formal_mechanism_delivery_owner')
     reader, successor, observed = _mechanism_result(provider, state, folder, _MECHANISM_READ_SUBTASK,
         _MECHANISM_READ_RESULT, _MECHANISM_READ_OWNER, _MECHANISM_READ_ARTIFACT)
+    require(reader['sha256'] == _MECHANISM_READ_SHA256, 'formal_mechanism_read_edition')
     value = load_json(reference(reader))
     require(set(value) == {'schema_version', 'kind', 'previous_formal', 'archive', 'installed', 'records_transition'}
             and type(value['schema_version']) is int and value['schema_version'] == 1
@@ -130,7 +156,7 @@ def _mechanism_edition(current_code):
             and value['previous_formal'] == _MECHANISM_PREVIOUS_ADAPTER
             and value['archive'] == _MECHANISM_ADAPTER_ARCHIVE
             and value['records_transition'] == delivery
-            and value['installed'] == current_code[1] and current_code[1] in successor['changes']
+            and value['installed'] == PREVIOUS_FORMAL_READER and PREVIOUS_FORMAL_READER in successor['changes']
             and _MECHANISM_ADAPTER_ARCHIVE in successor['checks'], 'formal_mechanism_read_edition')
     reference(_MECHANISM_ADAPTER_ARCHIVE)
     reference(_MECHANISM_RECORDS_ARCHIVE)
@@ -161,25 +187,30 @@ def _check_mechanism_inventory(inventory_ref, inventory, reads):
 
 
 def _transition():
-    from run_confined import native_profile,validate_native_qualification
+    from run_confined import _validate_profile,_validate_qualification
 
     reference(RETAINED_INVENTORY)
-    leaf, identity = _transition_identity()
+    snapshot = _retained_task()
+    leaf, identity = _transition_identity(snapshot)
     value=load_json(reference(leaf))
     current_code = _live_code()
-    previous_code = [current_code[0], _MECHANISM_PREVIOUS_ADAPTER]
+    previous_code = [PRE_CLEANUP_RUNNER, _MECHANISM_PREVIOUS_ADAPTER]
     require(set(value)=={'schema_version','kind','inventory','implementation','native_profile','native_qualification','import_qualification'}
             and type(value['schema_version']) is int and value['schema_version']==1
             and value['kind']=='retained_native_formal_transition' and value['inventory']==RETAINED_INVENTORY
             and value['implementation']==previous_code, 'formal_retained_edition')
-    mechanism_edition = _mechanism_edition(current_code)
-    profile=native_profile(value['native_profile'])
+    mechanism_edition = _mechanism_edition(snapshot)
+    profile=_validate_profile(value['native_profile'],PRE_CLEANUP_RUNNER)
     require(profile['limits']['total_seconds']==300 and profile['limits']['observed_rss_bytes']==8<<30,
             'formal_retained_successor_limits')
-    qualification=validate_native_qualification(value['native_qualification'],value['native_profile'])
+    qualification=_validate_qualification(value['native_qualification'],value['native_profile'],PRE_CLEANUP_RUNNER)
     require(qualification['owner']['binding']['assignment']==RETAINED_ASSIGNMENT,'formal_retained_qualification_owner')
-    _import_qualification(value['import_qualification'],{'profile':value['native_profile'],
-                          'qualification':value['native_qualification'],'toolchain':profile['selection']})
+    token=_retained_transition_profile.set((value['native_profile'],value['native_qualification']))
+    try:
+        _import_qualification(value['import_qualification'],{'profile':value['native_profile'],
+                              'qualification':value['native_qualification'],'toolchain':profile['selection']})
+    finally:
+        _retained_transition_profile.reset(token)
     require(_live_code()==current_code,'formal_retained_edition')
     return current_code,(leaf,identity),mechanism_edition
 
@@ -200,8 +231,9 @@ def _retained_read(identity, *, statement=False):
         yield
         if proof is not None:
             require(_live_code()==proof[2][0],'formal_retained_edition')
-            require(_transition_identity()==proof[2][1],'formal_retained_technical_result')
-            require(_mechanism_edition(proof[2][0])==proof[2][2],'formal_mechanism_read_edition')
+            snapshot=_retained_task()
+            require(_transition_identity(snapshot)==proof[2][1],'formal_retained_technical_result')
+            require(_mechanism_edition(snapshot)==proof[2][2],'formal_mechanism_read_edition')
             reference(RETAINED_INVENTORY)
             for original in (inventory['operative_runner'],inventory['operative_adapter']):
                 _formal_reference(original)
@@ -225,6 +257,10 @@ def _formal_reference(ref, reads=None):
 
 
 def _profile_runner(profile):
+    transition=_retained_transition_profile.get()
+    if transition is not None:
+        require(profile==transition[0],'formal_retained_profile')
+        return PRE_CLEANUP_RUNNER
     proof=_retained_proof.get()
     if proof is not None:
         require(profile in proof[0]['profiles'],'formal_retained_profile')
@@ -245,7 +281,9 @@ def _qualification(qualification, profile):
     runner=_profile_runner(profile)
     if runner is None:
         return validate_native_qualification(qualification,profile)
-    require(qualification in proof[0]['qualifications'],'formal_retained_qualification')
+    transition=_retained_transition_profile.get()
+    allowed=[transition[1]] if transition is not None else proof[0]['qualifications']
+    require(qualification in allowed,'formal_retained_qualification')
     return _validate_qualification(qualification,profile,runner)
 
 

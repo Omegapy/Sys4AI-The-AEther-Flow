@@ -1,0 +1,2 @@
+import NativeImportProbe
+#check NativeImportProbe.reflexive

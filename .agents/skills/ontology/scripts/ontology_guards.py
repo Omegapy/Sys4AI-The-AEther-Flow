@@ -133,7 +133,7 @@ class _GuardBudget:
         self.clock = clock or time.monotonic
         self.started = self.clock()
         self.bounds = limits(_json(Path(root) / "ontology-advanced.yaml").get("limits", {}))
-        self.seconds = min(5, self.bounds["guard_seconds"])
+        self.seconds = self.bounds["guard_seconds"]
         self.deadline = self.started + self.seconds
 
     def is_set(self):

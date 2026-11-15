@@ -153,7 +153,7 @@ def health(root, config=None, *, level="static"):
         if level == "operational":
             request = {"root": str(root), "operation": "health", "query": "memory health", "mode": "hybrid", "limit": 1,
                        "profile_sha256": certificate["profile_sha256"]}
-            observed = run_worker(root, config, request, timeout_seconds=30)
+            observed = run_worker(root, config, request)
             # Recheck final bytes after a successful representative semantic read.
             _read_certificate(root, config)
             runtime = {"status": "passed", "operation": "bounded_hybrid_read", "dispatch": "not_exercised",

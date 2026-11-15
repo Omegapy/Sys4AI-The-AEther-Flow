@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import unittest
+from unittest.mock import patch
 from test_explorer_service import Harness,OBSERVATIONS
 
 
@@ -75,7 +76,8 @@ class HealthTests(unittest.TestCase):
                     except OSError:pass
                     finally:conn.close();listener.close()
                 thread=threading.Thread(target=peer);thread.start();start=time.monotonic()
-                with self.assertRaises(Exception):health.probe(port)
+                with patch.object(health.transport,'PROCESS_TIMEOUT_SECONDS',2),self.assertRaises(Exception):
+                    health.probe(port)
                 elapsed=time.monotonic()-start;self.assertLess(elapsed,2.5);thread.join(4)
                 OBSERVATIONS.append({'case':'bounded_health_probe','peer_mode':mode,'elapsed_seconds':elapsed,'rejected':True})
         finally:h.close()

@@ -1021,7 +1021,7 @@ def exclusive(lock: Path) -> Iterator[None]:
 
 
 def process(arguments: list[str], cwd: Path, *, json_output: bool = False,
-            timeout: int = 15) -> Any:
+            timeout: int = 60) -> Any:
     environment = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
     result = subprocess.run(arguments, cwd=cwd, env=environment, text=True,
                             capture_output=True, timeout=timeout, check=False)
@@ -1054,7 +1054,7 @@ def repository_observation(destination: Path) -> dict[str, Any]:
         env=environment,
         text=True,
         capture_output=True,
-        timeout=15,
+        timeout=60,
         check=False,
     )
     if result.returncode not in {0, 1}:

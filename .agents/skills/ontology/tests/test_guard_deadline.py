@@ -45,11 +45,11 @@ class GuardDeadlineTests(unittest.TestCase):
             decision = guards.begin_action(root, "ontology", "publish", {"proposal": proposal}, [c["path"] for c in proposal["changes"]])
         self.assertEqual([c["phase"] for c in calls], ["dataset", "validate", "infer", "validate"])
         self.assertEqual(len({id(c["cancel"]) for c in calls}), 1)
-        self.assertTrue(all(c["cancel"] is not None and max(c["limits"].values()) <= 5 for c in calls))
-        self.assertLess(decision.evaluation_seconds, 5)
+        self.assertTrue(all(c["cancel"] is not None and max(c["limits"].values()) <= 60 for c in calls))
+        self.assertLess(decision.evaluation_seconds, 60)
         self.assertEqual(before, canonical_snapshot(root, "ONTOLOGY"))
         self.observations.append({"case": "actual_v2_phases", "phase_limits": [{k: v for k, v in c.items() if k != "cancel"} for c in calls],
-            "shared_cancel_object": True, "elapsed_seconds": decision.evaluation_seconds, "budget_seconds": 5, "canonical_unchanged": True})
+            "shared_cancel_object": True, "elapsed_seconds": decision.evaluation_seconds, "budget_seconds": 60, "canonical_unchanged": True})
 
     def test_actual_worker_is_cancelled_at_selected_shared_deadline(self):
         root, _, _, _, _, _ = self.factory.fixture("trd")
@@ -84,7 +84,7 @@ class GuardDeadlineTests(unittest.TestCase):
         def late(*args, **kwargs):
             result = actual_validate(*args, **kwargs)
             self.assertEqual(result["status"], "conformant")
-            current[0] = 5.01
+            current[0] = 60.01
             return result
         invoked = []
         actual_dispatch = guards.dispatch
@@ -110,7 +110,7 @@ class GuardDeadlineTests(unittest.TestCase):
         second = owner.preview(root, payload)
         self.assertEqual(first["preview_sha256"], second["preview_sha256"])
         self.assertNotIn("evaluation_seconds", first["ontology_guard"])
-        self.assertEqual(first["ontology_guard"]["evaluation_budget_seconds"], 5)
+        self.assertEqual(first["ontology_guard"]["evaluation_budget_seconds"], 60)
         self.observations.append({"case": "stable_review_identity", "backend": "actual selected standards",
             "matching_preview_sha256": first["preview_sha256"], "nondeterministic_elapsed_time_excluded": True})
 

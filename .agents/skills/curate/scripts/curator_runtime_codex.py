@@ -179,10 +179,10 @@ class CodexAdapter:
         require(file_snapshot('/',expected['path'].lstrip('/'),250000000)['sha256']==expected['sha256'],
                 'companion_changed','Pinned standalone companion executable changed.')
 
-    def _process_snapshot(self):
+    def _process_snapshot(self, deadline=None):
         # Only process metadata is read. Arguments/environment are never requested.
         result=subprocess.run(['/bin/ps','-ax','-o','pid=,ppid='],
-            capture_output=True,text=True,timeout=min(2,self._remaining()))
+            capture_output=True,text=True,timeout=self._remaining(deadline))
         require(result.returncode==0 and len(result.stdout)<=2000000,'process_observation_unavailable','Bounded kernel process observation is unavailable.')
         rows={}
         for line in result.stdout.splitlines():
@@ -230,12 +230,12 @@ class CodexAdapter:
         self.companion_identity_uncertain=True
         return None
 
-    def _observe_companion(self, force=False):
+    def _observe_companion(self, force=False, *, deadline=None):
         if not self.companion or not self.process or self.process.poll() is not None:return
         now=time.monotonic()
         if not force and now-self._last_process_poll<0.2:return
         self._last_process_poll=now
-        rows=self._process_snapshot();owned={self.process.pid}
+        rows=self._process_snapshot(deadline);owned={self.process.pid}
         for _ in range(16):
             found={pid for pid,row in rows.items() if row['parent'] in owned}
             if found<=owned:break
@@ -633,10 +633,10 @@ class CodexAdapter:
 
     def close(self, deadline=None):
         if self.process is None: return {'state':'not_started'}
-        deadline = deadline or (time.monotonic() + 10)
+        deadline = deadline if deadline is not None else time.monotonic() + 60
         pid = self.process.pid; result = {'pid':pid,'process_group':pid,'state':'uncertain'}
         try:
-            try:self._observe_companion(force=True)
+            try:self._observe_companion(force=True,deadline=deadline)
             except (PolicyError,OSError,subprocess.TimeoutExpired) as exc:
                 self.companion_identity_uncertain = True
                 result['companion_observation_error']=getattr(exc,'code',type(exc).__name__)

@@ -20,11 +20,12 @@ Task, memory, ontology or content write. It does not start a service or certify
 that a live AI host is available. Existing delivery records remain pending across
 sessions until the current owner records their completed outcome. Startup uses bounded changed-path metadata, including current file metadata and
 committed changes since the queued predecessor. Large status listings are streamed
-and hashed twice within one observation deadline, retaining only the selected
-page. The result reports total rows, remaining coverage and stream bytes separately
-from the retained-page limit; it never sends the full listing to the agent. It is never proof of complete
-source validation or reconciliation. Read further pages with `--path-offset` and
-the exact current `--snapshot`; changed observations require a fresh first page.
+and hashed twice within one shared 60-second scan deadline, retaining only the
+selected page. The scan has its own time allowance separate from the session
+maintenance budget. The result reports total rows, remaining coverage and stream
+bytes alongside the retained-page limit. Read further pages with `--path-offset`
+and the exact current `--snapshot`; changed observations require a fresh first
+page. The result does not establish full source validation or reconciliation.
 
 The live Director acts on eligible pending maintenance in the current session,
 using existing owner APIs. Read-only triage creates no Task. Reuse the current

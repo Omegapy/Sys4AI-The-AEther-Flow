@@ -79,7 +79,7 @@ summary with the same exit contract; JSON is the default.
 Static backend health checks existing profile, certificate, projection, index,
 model bytes and runtime presence without starting the vendor runtime. Explicit
 operational health runs a fixed hybrid read of at most one result in the existing
-local worker, with a 30-second deadline, then rechecks the certificate. It starts
+local worker, with a 60-second deadline, then rechecks the certificate. It starts
 no service, writes no database and installs or downloads nothing. Successful
 semantic retrieval does not establish guarded write-dispatch coverage; the result
 labels that dispatch as unexercised.

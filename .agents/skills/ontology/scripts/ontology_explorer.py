@@ -33,6 +33,7 @@ IDENTITY = 'sys4ai-project-knowledge-explorer'
 API = '/api/explorer/v1/'
 APP_API = '/api/project/v1/'
 APP_IDENTITY = 'sys4ai-project-app'
+PROCESS_TIMEOUT_SECONDS = 60
 APP_CLOSURE = ('project_app', 'project_app_core', 'project_app_work', 'project_app_knowledge',
                'project_app_sources', 'project_app_search', 'project_app_capabilities')
 APP_OPERATIONS = ('context', 'home', 'work', 'task', 'search', 'source', 'health', 'help', 'memory', 'knowledge')
@@ -324,9 +325,15 @@ class PipeWorker:
     def stop(self):
         process, self.process = self.process, None
         if process:
-            if process.poll() is None: process.kill()
-            process.wait(timeout=2)
-            process.stdin.close(); process.stdout.close()
+            try:
+                if process.poll() is None:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                process.wait(timeout=PROCESS_TIMEOUT_SECONDS)
+            finally:
+                process.stdin.close(); process.stdout.close()
         self.buffer.clear(); self.outgoing.clear()
 
 
@@ -405,8 +412,9 @@ class Service:
         self.root_fd = directory(self.root); st = os.fstat(self.root_fd); self.root_identity = (st.st_dev, st.st_ino)
         self.policy = {}; self.last_observation = 0; self.failure = None; self.parent_exhausted = False
         try:
-            self.worker.start(self.started + 5, initial=True)
-            ready = self.worker.wait_ready(self.started + 5)
+            deadline = self.started + PROCESS_TIMEOUT_SECONDS
+            self.worker.start(deadline, initial=True)
+            ready = self.worker.wait_ready(deadline)
             self.policy = ready['policy']; self.project = ready['project']; self.root_scope = ready['root_scope_id']
             self.stale = ready['stale']
             self.listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -790,7 +798,7 @@ class Service:
             elif c.stage=='queued' and now>=c.job['deadline']:
                 self.waiting=None;self.fail(c,'deadline_exceeded')
             elif c.stage=='write' and now-c.sent_at>=2:self.disconnect(c)
-            if not c.closed and now-c.accepted>=10:self.disconnect(c)
+            if not c.closed and now-c.accepted>=self.policy['connection_seconds']:self.disconnect(c)
 
     def serve(self):
         while not self.stopping:

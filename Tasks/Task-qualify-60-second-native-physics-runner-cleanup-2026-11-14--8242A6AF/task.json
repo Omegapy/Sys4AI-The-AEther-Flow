@@ -1,0 +1,2072 @@
+{
+  "schema_version": 2,
+  "task_id": "TASK-20261114-8242A6AF",
+  "name": "Qualify 60-second native physics runner cleanup",
+  "original_name": "Qualify 60-second native physics runner cleanup",
+  "slug": "qualify-60-second-native-physics-runner-cleanup",
+  "folder_name": "Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+  "description": "Apply the exact user-approved cleanup patch to the shared native physics supervisor and its PDF runner hash pin. Produce and reopen fresh Lean, Lake, Typst, and PDF qualification for the installed successor. Preserve existing scientific content, provenance, previous qualification records, ordinary 300-second execution bounds, and confinement checks.",
+  "definition_of_done": [
+    "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+    "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+    "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+    "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable."
+  ],
+  "created_at": "2026-11-14T19:13:04-07:00",
+  "updated_at": "2026-11-14T19:35:43-07:00",
+  "status": "completed",
+  "parent_task_id": null,
+  "revision": 16,
+  "response_count": 15,
+  "last_response": {
+    "response_id": "RESP-0015",
+    "sequence": 15,
+    "created_at": "2026-11-14T19:35:43-07:00",
+    "path": "responses/Task-Response-0015-2026-11-14T19-35-43-07-00.md",
+    "supersedes_response_id": null
+  },
+  "current_summary": "Applied the shared 60-second cleanup deadline, qualified the selected Lean/Lake/Typst and PDF runners, and documented the verified integrated successor.",
+  "next_step": null,
+  "blockers": [],
+  "open_questions": [
+    "The prior formal and accepted-v2 delivery live readers remain pinned to predecessor runner bytes. The preserved records and original evidence remain attributable."
+  ],
+  "thread_refs": [],
+  "orchestration": {
+    "acceptances": {},
+    "artifacts": {
+      "baseline_23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f": {
+        "assignment_id": "physics-cleanup-manager",
+        "generation": 1,
+        "path": "artifacts/orchestration/baseline_23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f.json",
+        "sha256": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "size": 5651
+      },
+      "cleanup-policy-v1": {
+        "assignment_id": "physics-cleanup-manager",
+        "generation": 1,
+        "path": "artifacts/orchestration/cleanup-policy-v1.json",
+        "sha256": "402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f",
+        "size": 1211
+      },
+      "cleanup-reader-scope-disposition-v1": {
+        "assignment_id": "physics-cleanup-manager",
+        "generation": 1,
+        "path": "artifacts/orchestration/cleanup-reader-scope-disposition-v1.json",
+        "sha256": "5346e9bcaf3b51ddc55ea5bcc0c518eec75f9e3c2f5cea5b9ddbec3469952843",
+        "size": 2210
+      },
+      "cleanup-worker-handoff-v1": {
+        "assignment_id": "physics-cleanup-worker",
+        "generation": 1,
+        "path": "artifacts/orchestration/cleanup-worker-handoff-v1.json",
+        "sha256": "3ec0ec75544c95934a07cbd55d1962831818ced1887321517dac6f9012733e8d",
+        "size": 13870
+      }
+    },
+    "assignments": {
+      "physics-cleanup-manager": {
+        "acceptance_id": null,
+        "assignment_id": "physics-cleanup-manager",
+        "baseline": "4945dee71a824f5d0b8fc4e9d481fcee9e427a769e024353b6b7e0eef40cdf30",
+        "context": [
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+            "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+            "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+            "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+            "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+            "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+            "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+          },
+          {
+            "path": "control_records/physics/runtime-selection-four-module-r7.json",
+            "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+          },
+          {
+            "path": "docs/physics-builds-and-recovery.md",
+            "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+            "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+          }
+        ],
+        "fit": {
+          "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+          "capabilities": [
+            "Task ownership",
+            "exclusive canonical writing",
+            "nested delegation",
+            "physics runtime validation"
+          ],
+          "deliverable": "An applied exact patch and independently reopened, exact current runner profiles and qualification evidence with one Task outcome.",
+          "objective": "Apply the user-selected exact cleanup patch and qualify the native Lean, Lake, Typst and PDF runner using current selected runtime and owner procedures.",
+          "rationale": "The valid task-manager pair has the explicit canonical writer, assignment and integration responsibility. No optional Curator controller is selected.",
+          "reads": [
+            "tools/physics",
+            "tests/physics",
+            "Verification",
+            "Tasks",
+            "control_records/physics",
+            "docs",
+            "Policies",
+            "Roles",
+            "MEMORY"
+          ],
+          "risk": "A changed runner hash makes legacy profiles historical. Preserve old evidence and keep current acceptance tied to exact new bytes and real observed confinement, cleanup and delivery.",
+          "skills": [
+            "task",
+            "agent-task",
+            "manage-subagent-roles",
+            "collaborate",
+            "memory"
+          ],
+          "stop": "Stop after durable verified completion or a named irreducible blocker with reconciled owners.",
+          "tools": [
+            "spawn_agent",
+            "list_agents",
+            "send_message",
+            "followup_task",
+            "interrupt_agent",
+            "exec_command"
+          ],
+          "writes": [
+            "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+            "MEMORY",
+            "control_records/memory",
+            ".sys4ai/memory"
+          ]
+        },
+        "function": "manager",
+        "generation": 1,
+        "input_receipt": null,
+        "native_id": "/root/physics_cleanup_manager",
+        "native_receipt": {
+          "result": {
+            "task_name": "/root/physics_cleanup_manager"
+          },
+          "tool": "collaboration.spawn_agent"
+        },
+        "observations": [],
+        "perspective": "Project Director",
+        "role": {
+          "agents_path": "Roles/task-manager/AGENTS.md",
+          "agents_sha256": "e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027",
+          "catalog": {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/role-catalog.json",
+            "sha256": "bf5b8bd1b73994b7c1834ed1ee6474180f674024f64757af71cbf5f0b9b32046"
+          },
+          "name": "task-manager",
+          "role_path": "Roles/task-manager/ROLE.md",
+          "role_sha256": "b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d"
+        },
+        "role_reads": {
+          "agents_sha256": "e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027",
+          "evidence": "Direct native message from /root/physics_cleanup_manager acknowledged both full role files and the exact canonical reservation with source references.",
+          "role_sha256": "b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d"
+        },
+        "round": 0,
+        "runtime": {
+          "available_slots": 3,
+          "depth": 2,
+          "evidence": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            }
+          ],
+          "tools": [
+            "spawn_agent",
+            "list_agents",
+            "send_message",
+            "followup_task",
+            "interrupt_agent"
+          ]
+        },
+        "settings": {
+          "effort": null,
+          "evidence": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            }
+          ],
+          "mode": "verified_inheritance",
+          "model": null
+        },
+        "slot": "manager",
+        "state": "active",
+        "subtask_id": null
+      },
+      "physics-cleanup-worker": {
+        "acceptance_id": null,
+        "assignment_id": "physics-cleanup-worker",
+        "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "context": [
+          {
+            "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/baseline_23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f.json",
+            "sha256": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f"
+          },
+          {
+            "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/cleanup-policy-v1.json",
+            "sha256": "402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+            "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+            "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+            "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+            "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+            "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+            "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+          },
+          {
+            "path": "control_records/physics/runtime-selection-four-module-r7.json",
+            "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+          },
+          {
+            "path": "docs/physics-builds-and-recovery.md",
+            "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+            "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+          },
+          {
+            "path": "control_records/physics/native-profiles/final-native-only-g6-v1.json",
+            "sha256": "39a69167ceaf94f8e32bb50972c2b9a9ad07d414284ffa5b35a3169c2e848245"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-final-native-only-g6-v1.json",
+            "sha256": "428791d427c6507365ace1bc549f4e636e085158d9a332a369e66cfbc87ba621"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/qualify_native_only_v2.py",
+            "sha256": "8234dc532d71a42827f63f2f409625c98a11ce383a3b10d91917a19f92f4e5cf"
+          }
+        ],
+        "fit": {
+          "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+          "capabilities": [
+            "Native confined build execution",
+            "Toolchain and runner qualification",
+            "Exact tool, source and delivery provenance",
+            "Bounded synthetic fixture evidence"
+          ],
+          "deliverable": "Exact handoff with source and profile digests, real owner qualification receipts, integrated successor readback, historical disposition and scoped fixture checks.",
+          "objective": "Apply the exact approved 60-second cleanup patch and requalify the current local Lean, Lake, Typst and PDF runner routes.",
+          "rationale": "The approved exact patch and established actual owner qualification procedures are determined.",
+          "reads": [
+            "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+            "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+            "tools/physics",
+            "tests/physics",
+            "control_records/physics",
+            "docs",
+            "Policies",
+            "Roles",
+            ".agents/skills",
+            "SOUL.md",
+            "SPECS.md",
+            "AGENTS.md",
+            "ROLE.md",
+            "aether-flow-ontology/lean",
+            "aether-flow-ontology/publication",
+            "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA"
+          ],
+          "risk": "Restore exact selected postimages on unrecoverable qualification failure and preserve unrelated changes.",
+          "skills": [
+            "communication",
+            "collaborate"
+          ],
+          "stop": "Stop after verified delivery or an evidenced blocker and safe rollback.",
+          "tools": [
+            "exec_command",
+            "list_agents",
+            "send_message"
+          ],
+          "writes": [
+            "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+            "tools/physics/run_confined.py",
+            "tools/physics/native_pdf.py",
+            "control_records/physics/native-profiles",
+            "control_records/physics/native-delivery-profiles",
+            "docs/sys4ai-runtime.md"
+          ]
+        },
+        "function": "worker",
+        "generation": 1,
+        "input_receipt": null,
+        "native_id": "/root/physics_cleanup_manager/qualify_native_runner",
+        "native_receipt": {
+          "result": {
+            "task_name": "/root/physics_cleanup_manager/qualify_native_runner"
+          },
+          "tool": "collaboration.spawn_agent"
+        },
+        "observations": [
+          {
+            "changes": [
+              {
+                "path": "tools/physics/run_confined.py",
+                "sha256": "ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae"
+              },
+              {
+                "path": "tools/physics/native_pdf.py",
+                "sha256": "d035660db8d935dd83e86eefe0a0f750ce6de15660aa16c6d879b8ad95d25911"
+              },
+              {
+                "path": "docs/sys4ai-runtime.md",
+                "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7"
+              },
+              {
+                "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+                "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+                "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+                "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-000.json",
+                "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-001.json",
+                "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-002.json",
+                "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-003.json",
+                "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-004.json",
+                "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-005.json",
+                "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-006.json",
+                "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-007.json",
+                "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-008.json",
+                "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-009.json",
+                "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-010.json",
+                "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-011.json",
+                "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-012.json",
+                "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-013.json",
+                "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-014.json",
+                "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-015.json",
+                "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-016.json",
+                "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-017.json",
+                "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/1-000.json",
+                "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+              }
+            ],
+            "receipt": {
+              "result": {
+                "agents": [
+                  {
+                    "agent_name": "/root",
+                    "agent_status": "running"
+                  },
+                  {
+                    "agent_name": "/root/physics_cleanup_manager",
+                    "agent_status": "running"
+                  },
+                  {
+                    "agent_name": "/root/physics_cleanup_manager/qualify_native_runner",
+                    "agent_status": "completed"
+                  }
+                ]
+              },
+              "tool": "collaboration.list_agents"
+            }
+          }
+        ],
+        "perspective": "Native build runner and runtime qualification",
+        "role": {
+          "agents_path": "Roles/physics-delivery-engineer/AGENTS.md",
+          "agents_sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+          "catalog": {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-role-catalog.json",
+            "sha256": "bf5b8bd1b73994b7c1834ed1ee6474180f674024f64757af71cbf5f0b9b32046"
+          },
+          "name": "physics-delivery-engineer",
+          "role_path": "Roles/physics-delivery-engineer/ROLE.md",
+          "role_sha256": "56f365d41838d520bf3488c0cc017cf66e986293f473ccc06076e3cacefdfba2"
+        },
+        "role_reads": {
+          "agents_sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+          "evidence": "Direct native message from /root/physics_cleanup_manager/qualify_native_runner verified both entire exact role files, root guidance and policies, installed communication and collaborate, current baseline 23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f and registered collaboration policy 402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f.",
+          "role_sha256": "56f365d41838d520bf3488c0cc017cf66e986293f473ccc06076e3cacefdfba2"
+        },
+        "round": 1,
+        "runtime": {
+          "available_slots": 2,
+          "depth": 2,
+          "evidence": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-launch-capacity.json",
+              "sha256": "fc526fa4dcf3e5d8aeb4533e1351ddb2065cae8ee9389ecf13f69c95f94eebd0"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration-health.json",
+              "sha256": "81e3f37a1537493605db3683f29fffc2c38796959d9f3d04d0a5f71e26337d37"
+            }
+          ],
+          "tools": [
+            "spawn_agent",
+            "list_agents",
+            "send_message",
+            "followup_task",
+            "interrupt_agent"
+          ]
+        },
+        "settings": {
+          "effort": null,
+          "evidence": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            }
+          ],
+          "mode": "verified_inheritance",
+          "model": null
+        },
+        "slot": "native-worker",
+        "state": "completed",
+        "subtask_id": "NATIVE-CLEANUP"
+      }
+    },
+    "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+    "blockers": [],
+    "bootstrap": "/root",
+    "candidates": {},
+    "conflicts": {},
+    "context": [
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+        "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+        "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+        "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+        "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+        "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+        "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+      },
+      {
+        "path": "control_records/physics/runtime-selection-four-module-r7.json",
+        "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+      },
+      {
+        "path": "docs/physics-builds-and-recovery.md",
+        "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+        "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+      }
+    ],
+    "events": [
+      {
+        "actor": "/root",
+        "data": {
+          "assignment_id": "physics-cleanup-manager",
+          "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+          "bootstrap_receipt": {
+            "result": {
+              "agents": [
+                {
+                  "agent_name": "/root",
+                  "agent_status": "running"
+                }
+              ]
+            },
+            "tool": "collaboration.list_agents"
+          },
+          "context": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+              "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+              "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+              "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+              "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+              "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+              "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+            },
+            {
+              "path": "control_records/physics/runtime-selection-four-module-r7.json",
+              "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+            },
+            {
+              "path": "docs/physics-builds-and-recovery.md",
+              "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            }
+          ],
+          "fit": {
+            "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+            "capabilities": [
+              "Task ownership",
+              "exclusive canonical writing",
+              "nested delegation",
+              "physics runtime validation"
+            ],
+            "deliverable": "An applied exact patch and independently reopened, exact current runner profiles and qualification evidence with one Task outcome.",
+            "objective": "Apply the user-selected exact cleanup patch and qualify the native Lean, Lake, Typst and PDF runner using current selected runtime and owner procedures.",
+            "rationale": "The valid task-manager pair has the explicit canonical writer, assignment and integration responsibility. No optional Curator controller is selected.",
+            "reads": [
+              "tools/physics",
+              "tests/physics",
+              "Verification",
+              "Tasks",
+              "control_records/physics",
+              "docs",
+              "Policies",
+              "Roles",
+              "MEMORY"
+            ],
+            "risk": "A changed runner hash makes legacy profiles historical. Preserve old evidence and keep current acceptance tied to exact new bytes and real observed confinement, cleanup and delivery.",
+            "skills": [
+              "task",
+              "agent-task",
+              "manage-subagent-roles",
+              "collaborate",
+              "memory"
+            ],
+            "stop": "Stop after durable verified completion or a named irreducible blocker with reconciled owners.",
+            "tools": [
+              "spawn_agent",
+              "list_agents",
+              "send_message",
+              "followup_task",
+              "interrupt_agent",
+              "exec_command"
+            ],
+            "writes": [
+              "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+              "MEMORY",
+              "control_records/memory",
+              ".sys4ai/memory"
+            ]
+          },
+          "role": {
+            "agents_path": "Roles/task-manager/AGENTS.md",
+            "agents_sha256": "e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027",
+            "catalog": {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/role-catalog.json",
+              "sha256": "bf5b8bd1b73994b7c1834ed1ee6474180f674024f64757af71cbf5f0b9b32046"
+            },
+            "name": "task-manager",
+            "role_path": "Roles/task-manager/ROLE.md",
+            "role_sha256": "b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d"
+          },
+          "runtime": {
+            "available_slots": 3,
+            "depth": 2,
+            "evidence": [
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+                "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+              }
+            ],
+            "tools": [
+              "spawn_agent",
+              "list_agents",
+              "send_message",
+              "followup_task",
+              "interrupt_agent"
+            ]
+          },
+          "settings": {
+            "effort": null,
+            "evidence": [
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+                "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+              }
+            ],
+            "mode": "verified_inheritance",
+            "model": null
+          },
+          "source_refs": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+              "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+              "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+              "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+              "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+              "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+              "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+            },
+            {
+              "path": "control_records/physics/runtime-selection-four-module-r7.json",
+              "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+            },
+            {
+              "path": "docs/physics-builds-and-recovery.md",
+              "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+            }
+          ]
+        },
+        "event_id": "physics-cleanup-reserve-manager",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "manager.reserve",
+        "revision": 2,
+        "sha256": "c06ec63760499f27377eccf0bbe8e2e580894a60c48eacbcb548b4e12ebce9a2"
+      },
+      {
+        "actor": "/root",
+        "data": {
+          "assignment_id": "physics-cleanup-manager",
+          "receipt": {
+            "result": {
+              "task_name": "/root/physics_cleanup_manager"
+            },
+            "tool": "collaboration.spawn_agent"
+          }
+        },
+        "event_id": "physics-cleanup-manager-receipt",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "manager.receipt",
+        "revision": 3,
+        "sha256": "d2bd5dfb4d648d6bfe0bdc865ec184fa944fbc8283badc7e8f9853963b8871ea"
+      },
+      {
+        "actor": "/root",
+        "data": {
+          "assignment_id": "physics-cleanup-manager",
+          "role_reads": {
+            "agents_sha256": "e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027",
+            "evidence": "Direct native message from /root/physics_cleanup_manager acknowledged both full role files and the exact canonical reservation with source references.",
+            "role_sha256": "b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d"
+          }
+        },
+        "event_id": "physics-cleanup-manager-activate",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "manager.activate",
+        "revision": 4,
+        "sha256": "782aacabd40acddd2b31aedefbaae727189628ad354fa379b770ad62dc926f18"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "artifact_id": "cleanup-policy-v1",
+          "assignment_id": "physics-cleanup-manager",
+          "source_path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration-policy.json"
+        },
+        "event_id": "cleanup-collaboration-policy",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "artifact.register",
+        "revision": 5,
+        "sha256": "ddcd72c0e9d2d9cedcfd2a23bcc3cc41f2c66b650ee1506c57bba88695a0fa33"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "baseline": {
+            "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+            "category": "generic",
+            "criteria": [
+              "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+              "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+              "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+              "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable."
+            ],
+            "deliverable": "Exact handoff with source and profile digests, real owner qualification receipts, integrated successor readback, historical disposition and scoped fixture checks.",
+            "dependencies": [],
+            "implementation_required": true,
+            "inputs": [
+              {
+                "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/cleanup-policy-v1.json",
+                "sha256": "402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+                "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+                "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+                "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+                "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+                "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+                "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+              },
+              {
+                "path": "control_records/physics/runtime-selection-four-module-r7.json",
+                "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+              },
+              {
+                "path": "docs/physics-builds-and-recovery.md",
+                "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+                "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+              },
+              {
+                "path": "control_records/physics/native-profiles/final-native-only-g6-v1.json",
+                "sha256": "39a69167ceaf94f8e32bb50972c2b9a9ad07d414284ffa5b35a3169c2e848245"
+              },
+              {
+                "path": "control_records/physics/native-delivery-profiles/pdf-final-native-only-g6-v1.json",
+                "sha256": "428791d427c6507365ace1bc549f4e636e085158d9a332a369e66cfbc87ba621"
+              },
+              {
+                "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/qualify_native_only_v2.py",
+                "sha256": "8234dc532d71a42827f63f2f409625c98a11ce383a3b10d91917a19f92f4e5cf"
+              }
+            ],
+            "objective": "Apply the exact approved 60-second cleanup patch and requalify the current local Lean, Lake, Typst and PDF runner routes.",
+            "protected": [
+              "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+              "Roles",
+              "aether-flow-ontology",
+              "MEMORY",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+              "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA",
+              "control_records/physics/runtime-selection-four-module-r7.json"
+            ],
+            "rationale": "The approved exact patch and established actual owner qualification procedures are determined.",
+            "reads": [
+              "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+              "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+              "tools/physics",
+              "tests/physics",
+              "control_records/physics",
+              "docs",
+              "Policies",
+              "Roles",
+              ".agents/skills",
+              "SOUL.md",
+              "SPECS.md",
+              "AGENTS.md",
+              "ROLE.md",
+              "aether-flow-ontology/lean",
+              "aether-flow-ontology/publication",
+              "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA"
+            ],
+            "requirements": [
+              "R1. Apply the exact two-file patch with one shared absolute cleanup deadline and verify the simulated deadline fixtures.",
+              "R2. Run all owner-required actual Lean, Lake and Typst tool cases against exact current pins and reopen qualification.",
+              "R3. Run all owner-required actual PDF cases, verify cancellation and timeout cleanup, and reopen qualification.",
+              "R4. Reopen the integrated successor, update the current runtime pointer, retain attributable predecessor records, and restore exact preimages on unrecoverable qualification failure."
+            ],
+            "slots": [
+              {
+                "function": "worker",
+                "perspective": "Native build runner and runtime qualification",
+                "slot": "native-worker",
+                "solver_slot": null
+              }
+            ],
+            "stop": "Stop after verified delivery or an evidenced blocker and safe rollback.",
+            "writes": [
+              "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+              "tools/physics/run_confined.py",
+              "tools/physics/native_pdf.py",
+              "control_records/physics/native-profiles",
+              "control_records/physics/native-delivery-profiles",
+              "docs/sys4ai-runtime.md"
+            ]
+          },
+          "subtask_id": "NATIVE-CLEANUP"
+        },
+        "event_id": "cleanup-subtask-defined",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "subtask.define",
+        "revision": 6,
+        "sha256": "a2d144b6c81b831596c0b8cc063900a4d6e88ad4ba692dbe3a3eade76a1ce50f"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "assignment_id": "physics-cleanup-worker",
+          "context": [
+            {
+              "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/baseline_23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f.json",
+              "sha256": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f"
+            },
+            {
+              "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/cleanup-policy-v1.json",
+              "sha256": "402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+              "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+              "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+              "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+              "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+              "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+              "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+            },
+            {
+              "path": "control_records/physics/runtime-selection-four-module-r7.json",
+              "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+            },
+            {
+              "path": "docs/physics-builds-and-recovery.md",
+              "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            },
+            {
+              "path": "control_records/physics/native-profiles/final-native-only-g6-v1.json",
+              "sha256": "39a69167ceaf94f8e32bb50972c2b9a9ad07d414284ffa5b35a3169c2e848245"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-final-native-only-g6-v1.json",
+              "sha256": "428791d427c6507365ace1bc549f4e636e085158d9a332a369e66cfbc87ba621"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/qualify_native_only_v2.py",
+              "sha256": "8234dc532d71a42827f63f2f409625c98a11ce383a3b10d91917a19f92f4e5cf"
+            }
+          ],
+          "fit": {
+            "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+            "capabilities": [
+              "Native confined build execution",
+              "Toolchain and runner qualification",
+              "Exact tool, source and delivery provenance",
+              "Bounded synthetic fixture evidence"
+            ],
+            "deliverable": "Exact handoff with source and profile digests, real owner qualification receipts, integrated successor readback, historical disposition and scoped fixture checks.",
+            "objective": "Apply the exact approved 60-second cleanup patch and requalify the current local Lean, Lake, Typst and PDF runner routes.",
+            "rationale": "The approved exact patch and established actual owner qualification procedures are determined.",
+            "reads": [
+              "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+              "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+              "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+              "tools/physics",
+              "tests/physics",
+              "control_records/physics",
+              "docs",
+              "Policies",
+              "Roles",
+              ".agents/skills",
+              "SOUL.md",
+              "SPECS.md",
+              "AGENTS.md",
+              "ROLE.md",
+              "aether-flow-ontology/lean",
+              "aether-flow-ontology/publication",
+              "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA"
+            ],
+            "risk": "Restore exact selected postimages on unrecoverable qualification failure and preserve unrelated changes.",
+            "skills": [
+              "communication",
+              "collaborate"
+            ],
+            "stop": "Stop after verified delivery or an evidenced blocker and safe rollback.",
+            "tools": [
+              "exec_command",
+              "list_agents",
+              "send_message"
+            ],
+            "writes": [
+              "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+              "tools/physics/run_confined.py",
+              "tools/physics/native_pdf.py",
+              "control_records/physics/native-profiles",
+              "control_records/physics/native-delivery-profiles",
+              "docs/sys4ai-runtime.md"
+            ]
+          },
+          "role": {
+            "agents_path": "Roles/physics-delivery-engineer/AGENTS.md",
+            "agents_sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+            "catalog": {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-role-catalog.json",
+              "sha256": "bf5b8bd1b73994b7c1834ed1ee6474180f674024f64757af71cbf5f0b9b32046"
+            },
+            "name": "physics-delivery-engineer",
+            "role_path": "Roles/physics-delivery-engineer/ROLE.md",
+            "role_sha256": "56f365d41838d520bf3488c0cc017cf66e986293f473ccc06076e3cacefdfba2"
+          },
+          "runtime": {
+            "available_slots": 2,
+            "depth": 2,
+            "evidence": [
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-launch-capacity.json",
+                "sha256": "fc526fa4dcf3e5d8aeb4533e1351ddb2065cae8ee9389ecf13f69c95f94eebd0"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration-health.json",
+                "sha256": "81e3f37a1537493605db3683f29fffc2c38796959d9f3d04d0a5f71e26337d37"
+              }
+            ],
+            "tools": [
+              "spawn_agent",
+              "list_agents",
+              "send_message",
+              "followup_task",
+              "interrupt_agent"
+            ]
+          },
+          "settings": {
+            "effort": null,
+            "evidence": [
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+                "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+              }
+            ],
+            "mode": "verified_inheritance",
+            "model": null
+          },
+          "slot": "native-worker",
+          "subtask_id": "NATIVE-CLEANUP"
+        },
+        "event_id": "cleanup-worker-reserved",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "assignment.reserve",
+        "revision": 7,
+        "sha256": "fbdd7ca56b06b510b44d948294a3a0ea6e1f54d3668e40b0f8b98e5cf58375cd"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "assignment_id": "physics-cleanup-worker",
+          "receipt": {
+            "result": {
+              "task_name": "/root/physics_cleanup_manager/qualify_native_runner"
+            },
+            "tool": "collaboration.spawn_agent"
+          }
+        },
+        "event_id": "cleanup-worker-native-receipt",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "assignment.receipt",
+        "revision": 8,
+        "sha256": "4420f8c95e650f07e6447602597757a19a61add597ed1222de47fae14859d344"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "assignment_id": "physics-cleanup-worker",
+          "role_reads": {
+            "agents_sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+            "evidence": "Direct native message from /root/physics_cleanup_manager/qualify_native_runner verified both entire exact role files, root guidance and policies, installed communication and collaborate, current baseline 23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f and registered collaboration policy 402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f.",
+            "role_sha256": "56f365d41838d520bf3488c0cc017cf66e986293f473ccc06076e3cacefdfba2"
+          }
+        },
+        "event_id": "cleanup-worker-role-reads",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "assignment.reads",
+        "revision": 9,
+        "sha256": "07600ac0856a134905d348bdc7627a3ef6455da187361c0753ce7174c8070392"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "artifact_id": "cleanup-worker-handoff-v1",
+          "assignment_id": "physics-cleanup-worker",
+          "source_path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/HANDOFF.json"
+        },
+        "event_id": "cleanup-worker-handoff-imported",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "artifact.register",
+        "revision": 10,
+        "sha256": "718354ab19dd51b196f313dc963781b236773893fa21feac10137f8313bf3bf0"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "acceptance_id": null,
+          "artifact_ids": [
+            "cleanup-worker-handoff-v1"
+          ],
+          "assignment_id": "physics-cleanup-worker",
+          "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+          "changes": [
+            {
+              "path": "tools/physics/run_confined.py",
+              "sha256": "ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae"
+            },
+            {
+              "path": "tools/physics/native_pdf.py",
+              "sha256": "d035660db8d935dd83e86eefe0a0f750ce6de15660aa16c6d879b8ad95d25911"
+            },
+            {
+              "path": "docs/sys4ai-runtime.md",
+              "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7"
+            },
+            {
+              "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+              "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+              "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+              "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-000.json",
+              "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-001.json",
+              "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-002.json",
+              "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-003.json",
+              "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-004.json",
+              "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-005.json",
+              "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-006.json",
+              "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-007.json",
+              "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-008.json",
+              "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-009.json",
+              "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-010.json",
+              "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-011.json",
+              "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-012.json",
+              "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-013.json",
+              "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-014.json",
+              "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-015.json",
+              "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-016.json",
+              "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-017.json",
+              "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/1-000.json",
+              "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+            }
+          ],
+          "checks": [
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/transaction-prepared.json",
+              "sha256": "9083b32b4abd4fa0be395973baacfce2919495433b33f0bdd857c6376d4f1447"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/predecessor-before.json",
+              "sha256": "4cf5de3aefc1d300776ec244f7bc4901d44faf83e24e0bcc9473fa99a61f74e6"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/predecessor-after.json",
+              "sha256": "55c1ec0edf8fdd9d5c4a6c2514ee8c6df3047ed7e95ee847128dd47441a0c7d6"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/clock-before.json",
+              "sha256": "c18494c77e8c03bf82a81ca32592845677583dc1f8c6f5e58c052ebd518993a6"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/clock-after.json",
+              "sha256": "a2d8eb1171a9d489b303b30ae796412026481133dfc947e0a49ba591b38252c9"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/owner-readback.json",
+              "sha256": "3b1126a5d1cef32df91dbea3df81cdd909437844a583d14433c5f185fb805223"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-result.json",
+              "sha256": "06fe3cf055c1e5bd91eeba2ab4f97cd6844f847e21ab14e9abe39f76822c02e6"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-start.json",
+              "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-shared-interface.json",
+              "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-before-candidate-revision.json",
+              "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-final-handoff.json",
+              "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/boundary-qualification.json",
+              "sha256": "ccbed3875be58c8df75a7196f1b394b929d7b1b3b082d453b1b3d4f4d65314e5"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/import-qualification.json",
+              "sha256": "15bbc0b6fdf432aa3c1c4a763f5e8892d7a46fa9591e8b9c8f06ec8d3a7d3842"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-qualification.json",
+              "sha256": "88597cec6c5e053369533447e9a5e941fd69ba514e88b5dd8e4720cdcf4ccd38"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+              "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+              "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+              "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+            }
+          ],
+          "limitations": [
+            "The 60-second post-signal upper bound was exercised deterministically; actual fixture child processes terminated earlier.",
+            "Qualification is for the selected Darwin arm64 local toolchain and fixture cases.",
+            "Predecessor live formal and accepted-v2 freshness readers reject the changed runner; exact retained proof, paper and review provenance reopens separately."
+          ],
+          "result_id": "cleanup-qualified-runtime",
+          "round": 1
+        },
+        "event_id": "cleanup-result-recorded",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "result.record",
+        "revision": 11,
+        "sha256": "1e7c31b8f19cb9051687f95e3f97987dc3ef4ade1de5a7791cdd625abf336546"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "assignment_id": "physics-cleanup-worker",
+          "changes": [
+            {
+              "path": "tools/physics/run_confined.py",
+              "sha256": "ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae"
+            },
+            {
+              "path": "tools/physics/native_pdf.py",
+              "sha256": "d035660db8d935dd83e86eefe0a0f750ce6de15660aa16c6d879b8ad95d25911"
+            },
+            {
+              "path": "docs/sys4ai-runtime.md",
+              "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7"
+            },
+            {
+              "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+              "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+              "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+              "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-000.json",
+              "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-001.json",
+              "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-002.json",
+              "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-003.json",
+              "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-004.json",
+              "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-005.json",
+              "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-006.json",
+              "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-007.json",
+              "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-008.json",
+              "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-009.json",
+              "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-010.json",
+              "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-011.json",
+              "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-012.json",
+              "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-013.json",
+              "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-014.json",
+              "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-015.json",
+              "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-016.json",
+              "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-017.json",
+              "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/1-000.json",
+              "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+            }
+          ],
+          "receipt": {
+            "result": {
+              "agents": [
+                {
+                  "agent_name": "/root",
+                  "agent_status": "running"
+                },
+                {
+                  "agent_name": "/root/physics_cleanup_manager",
+                  "agent_status": "running"
+                },
+                {
+                  "agent_name": "/root/physics_cleanup_manager/qualify_native_runner",
+                  "agent_status": "completed"
+                }
+              ]
+            },
+            "tool": "collaboration.list_agents"
+          }
+        },
+        "event_id": "cleanup-worker-completed",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "assignment.observe",
+        "revision": 12,
+        "sha256": "1316111fa7135fcedb486452791f6a9125a45f35159baa302c088423f27aef8b"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "acceptance_id": null,
+          "artifacts": [
+            "cleanup-worker-handoff-v1"
+          ],
+          "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+          "criteria": [
+            {
+              "criterion": "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+              "evidence": "Exact approved two-file patch, source digests, updated PDF pin, and deterministic clock checks show 46-second late reap and no additional wait at the 60-second hard cleanup limit."
+            },
+            {
+              "criterion": "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+              "evidence": "The installed native owner reopens eight actual Lean/Lake/Typst cases. A separate fresh Lean compile/import/trusted-export/leanchecker replay fixture qualified."
+            },
+            {
+              "criterion": "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+              "evidence": "The installed PDF owner reopens boundary, timeout, cancellation and rendered inspection; the integrated Typst-to-PDF fixture also rendered successfully."
+            },
+            {
+              "criterion": "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable.",
+              "evidence": "The runtime guide resolves the independently reopened integrated successor. Exact old records, the manuscript family PDFs and recorded page evidence remain attributable. The predecessor formal and v2 delivery live readers fail the exact edition checks and are disclosed separately."
+            }
+          ],
+          "inspection": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+              "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+              "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+              "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/board-material-read.json",
+              "sha256": "f0f346a2bd90a21622845626a5468a6d26c6924bbc2593aff439e382d95b61db"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-completed-roster.json",
+              "sha256": "abb748644e55756df76b898e44aba357d3afd189a0b748b2443ef89b01fe6226"
+            }
+          ],
+          "result_id": "cleanup-qualified-runtime",
+          "round": 1,
+          "subtask_id": "NATIVE-CLEANUP"
+        },
+        "event_id": "cleanup-subtask-verified",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "subtask.verify",
+        "revision": 13,
+        "sha256": "9f5eb6a23d8f76f3febbd30743eb0b42f8a757d1b5c05fc7e961a03adc599c6c"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "artifact_id": "cleanup-reader-scope-disposition-v1",
+          "assignment_id": "physics-cleanup-manager",
+          "source_path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration/snapshots/verified-reader-disposition.json"
+        },
+        "event_id": "cleanup-board-disposition-imported",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "artifact.register",
+        "revision": 14,
+        "sha256": "14da23e72fd5cca164e303e657888452abbee07990cce3737e5d05c254c26dc2"
+      },
+      {
+        "actor": "/root/physics_cleanup_manager",
+        "data": {
+          "criteria": [
+            {
+              "criterion": "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+              "evidence": "Exact approved two-file patch, source digests, updated PDF pin, and deterministic clock checks show 46-second late reap and no additional wait at the 60-second hard cleanup limit."
+            },
+            {
+              "criterion": "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+              "evidence": "The installed native owner reopens eight actual Lean/Lake/Typst cases. A separate fresh Lean compile/import/trusted-export/leanchecker replay fixture qualified."
+            },
+            {
+              "criterion": "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+              "evidence": "The installed PDF owner reopens boundary, timeout, cancellation and rendered inspection; the integrated Typst-to-PDF fixture also rendered successfully."
+            },
+            {
+              "criterion": "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable.",
+              "evidence": "The runtime guide resolves the independently reopened integrated successor. Exact old records, the manuscript family PDFs and recorded page evidence remain attributable. The predecessor formal and v2 delivery live readers fail the exact edition checks and are disclosed separately."
+            }
+          ],
+          "inspection": [
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+              "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+              "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+              "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration/snapshots/verified-reader-disposition.json",
+              "sha256": "5346e9bcaf3b51ddc55ea5bcc0c518eec75f9e3c2f5cea5b9ddbec3469952843"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/memory-checkpoint.json",
+              "sha256": "dd7d58c9951d97b7822a652d5771051babaedc05d47febc561b77445b7a12415"
+            }
+          ],
+          "outcome": "delivered"
+        },
+        "event_id": "cleanup-execution-finished",
+        "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+        "generation": 1,
+        "kind": "execution.finish",
+        "revision": 15,
+        "sha256": "3b52081d5a095ae377666f1e97a1cfb351b16d8cf054a34a67a4729528eac596"
+      }
+    ],
+    "execution_id": "EXEC-20261114-PHYSICS-CLEANUP",
+    "generation": 1,
+    "history": [],
+    "manager_id": "physics-cleanup-manager",
+    "results": {
+      "cleanup-qualified-runtime": {
+        "acceptance_id": null,
+        "artifact_ids": [
+          "cleanup-worker-handoff-v1"
+        ],
+        "assignment_id": "physics-cleanup-worker",
+        "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "changes": [
+          {
+            "path": "tools/physics/run_confined.py",
+            "sha256": "ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae"
+          },
+          {
+            "path": "tools/physics/native_pdf.py",
+            "sha256": "d035660db8d935dd83e86eefe0a0f750ce6de15660aa16c6d879b8ad95d25911"
+          },
+          {
+            "path": "docs/sys4ai-runtime.md",
+            "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7"
+          },
+          {
+            "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+            "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+            "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+            "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-000.json",
+            "sha256": "5df2a6dc5eafb9812ed8d114f49ef0dbdb64cca0392da5e4834b10fa616b9902"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-001.json",
+            "sha256": "5e576e14fd5cdd37f027a2d1d5f7cba323446e7bec5ea39f1057e576890c8be1"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-002.json",
+            "sha256": "ed7c940051daad69abd2102287d255180084c6c181f58f8a0497a98c85459a79"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-003.json",
+            "sha256": "196c013dc7cd9af3d0206a1d8e91f4d21af883ce42fca898a0fced7945d7c135"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-004.json",
+            "sha256": "00dfddce7990e05825d000f239e6b91247720682fa7783a1a9e9511ae55d34f6"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-005.json",
+            "sha256": "a8a1cd295e43260c3bbb79b75e6c58fcbe0bdc8c063ba1c5685c00a5c1dedb35"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-006.json",
+            "sha256": "d19f2bc57c74ab052dcead46b792224993f236dbb62c89676e812daf6158022a"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-007.json",
+            "sha256": "20a01d3d7a0794d5bf7814af73ed5ada3f0f45cd59cd5e47ca8c708e77db51a4"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-008.json",
+            "sha256": "11a2dda819ee3eaf31c7993a5db151e04bd4958d3bc390aa1a3e292bd8a781cb"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-009.json",
+            "sha256": "8b5efd0a6aff8b2f406e698dfab2df2e43718121b6673e220afca7c212937e10"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-010.json",
+            "sha256": "a12e1c2af5521cdb2c463a8060a7d7b6d88f723fcd84de2e277b7b247ae0114d"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-011.json",
+            "sha256": "213ec70c7aff1970af10da3e75090df3197d924ad7848fcde666ffaf6f1fbe88"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-012.json",
+            "sha256": "f512c74c3af4bec51eed1092e74be628d1a99c6716a40fa3b0568a37c93873dc"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-013.json",
+            "sha256": "55a79bc1ed94e0a8eb5c92b931f1466f07f906ca5b979289ed889ee64f99587f"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-014.json",
+            "sha256": "acdf4e1a56c91b3439efcada96c99c25d9ec5292ff3541303f1ac718aea1e5a9"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-015.json",
+            "sha256": "2ef4475b8bfbc74c6b9f24d0cdaae09d3f5c5f74ce6e18844f8367f1af800234"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-016.json",
+            "sha256": "d9663c2909fd2aabd89417f816cc2e5099872ce0121ab0a1cd2f25e9d62ad73a"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/0-017.json",
+            "sha256": "e2958fc9f27d015aba1c58e6ecc46514dd76a5014f762d9c3c47ba5abf1c29f1"
+          },
+          {
+            "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1-runtime/1-000.json",
+            "sha256": "e92900e83793b3afa0b18bac3800e9376ca7f4dd15dea4ac51308bb4160883b7"
+          }
+        ],
+        "checks": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/transaction-prepared.json",
+            "sha256": "9083b32b4abd4fa0be395973baacfce2919495433b33f0bdd857c6376d4f1447"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/predecessor-before.json",
+            "sha256": "4cf5de3aefc1d300776ec244f7bc4901d44faf83e24e0bcc9473fa99a61f74e6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/predecessor-after.json",
+            "sha256": "55c1ec0edf8fdd9d5c4a6c2514ee8c6df3047ed7e95ee847128dd47441a0c7d6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/clock-before.json",
+            "sha256": "c18494c77e8c03bf82a81ca32592845677583dc1f8c6f5e58c052ebd518993a6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/clock-after.json",
+            "sha256": "a2d8eb1171a9d489b303b30ae796412026481133dfc947e0a49ba591b38252c9"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/owner-readback.json",
+            "sha256": "3b1126a5d1cef32df91dbea3df81cdd909437844a583d14433c5f185fb805223"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-result.json",
+            "sha256": "06fe3cf055c1e5bd91eeba2ab4f97cd6844f847e21ab14e9abe39f76822c02e6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-start.json",
+            "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-shared-interface.json",
+            "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-before-candidate-revision.json",
+            "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/collaboration-final-handoff.json",
+            "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/boundary-qualification.json",
+            "sha256": "ccbed3875be58c8df75a7196f1b394b929d7b1b3b082d453b1b3d4f4d65314e5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/import-qualification.json",
+            "sha256": "15bbc0b6fdf432aa3c1c4a763f5e8892d7a46fa9591e8b9c8f06ec8d3a7d3842"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-qualification.json",
+            "sha256": "88597cec6c5e053369533447e9a5e941fd69ba514e88b5dd8e4720cdcf4ccd38"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+            "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+            "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+            "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+          }
+        ],
+        "limitations": [
+          "The 60-second post-signal upper bound was exercised deterministically; actual fixture child processes terminated earlier.",
+          "Qualification is for the selected Darwin arm64 local toolchain and fixture cases.",
+          "Predecessor live formal and accepted-v2 freshness readers reject the changed runner; exact retained proof, paper and review provenance reopens separately."
+        ],
+        "result_id": "cleanup-qualified-runtime",
+        "round": 1
+      }
+    },
+    "reviews": {},
+    "settings": {
+      "effort": null,
+      "evidence": [
+        {
+          "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+          "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+        }
+      ],
+      "mode": "verified_inheritance",
+      "model": null
+    },
+    "source_refs": [
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+        "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+        "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+        "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+        "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+      },
+      {
+        "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+        "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+      },
+      {
+        "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+        "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+      },
+      {
+        "path": "control_records/physics/runtime-selection-four-module-r7.json",
+        "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+      },
+      {
+        "path": "docs/physics-builds-and-recovery.md",
+        "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+      }
+    ],
+    "stage": "finished",
+    "subtasks": {
+      "NATIVE-CLEANUP": {
+        "active_conflicts": [],
+        "baseline": {
+          "authority": "User explicitly invoked Task and approved applying this 60-second cleanup patch and requalifying these local runners. Bounded local delegation and evidence writes are allowed. Preserve scientific sources, unrelated edits, dependencies and existing qualification history.",
+          "category": "generic",
+          "criteria": [
+            "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+            "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+            "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+            "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable."
+          ],
+          "deliverable": "Exact handoff with source and profile digests, real owner qualification receipts, integrated successor readback, historical disposition and scoped fixture checks.",
+          "dependencies": [],
+          "implementation_required": true,
+          "inputs": [
+            {
+              "path": "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/artifacts/orchestration/cleanup-policy-v1.json",
+              "sha256": "402cc96a5990648b14d403110067e636633105317602afe53d7d0ec27218237f"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-watchdog.patch",
+              "sha256": "fd849c563f7fb6f3b245a321b5c8a727e702e699a6dafb97d35a65be76dba3c1"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-smoke.json",
+              "sha256": "516d171cae1626801a9d3a41304060386fe7039ad5e28d2f9aa0ebae0f006ba7"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/physics-cleanup-deadline-fixture.json",
+              "sha256": "28f44caccdeab42a38f9a7582d3746b9d7c02bf12fb8f449068914e9d08c0a5e"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/run_confined.py.preimage",
+              "sha256": "e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native_pdf.py.preimage",
+              "sha256": "1c32d4528260206957b7df3ff8f87dc9bbe7ca4535d641ef713a28813c139905"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json",
+              "sha256": "8f79acd1414218e55cf4ffe0a5bbd72c7c8293f2fb1e5d44e395af505ef91fda"
+            },
+            {
+              "path": "control_records/physics/runtime-selection-four-module-r7.json",
+              "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3"
+            },
+            {
+              "path": "docs/physics-builds-and-recovery.md",
+              "sha256": "4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3"
+            },
+            {
+              "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap/native-settings.json",
+              "sha256": "4c4a73ef65edc575c732a5fe66b62144196b28fe713412d2efbea3d1471b101d"
+            },
+            {
+              "path": "control_records/physics/native-profiles/final-native-only-g6-v1.json",
+              "sha256": "39a69167ceaf94f8e32bb50972c2b9a9ad07d414284ffa5b35a3169c2e848245"
+            },
+            {
+              "path": "control_records/physics/native-delivery-profiles/pdf-final-native-only-g6-v1.json",
+              "sha256": "428791d427c6507365ace1bc549f4e636e085158d9a332a369e66cfbc87ba621"
+            },
+            {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/qualify_native_only_v2.py",
+              "sha256": "8234dc532d71a42827f63f2f409625c98a11ce383a3b10d91917a19f92f4e5cf"
+            }
+          ],
+          "objective": "Apply the exact approved 60-second cleanup patch and requalify the current local Lean, Lake, Typst and PDF runner routes.",
+          "protected": [
+            "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+            "Roles",
+            "aether-flow-ontology",
+            "MEMORY",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+            "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA",
+            "control_records/physics/runtime-selection-four-module-r7.json"
+          ],
+          "rationale": "The approved exact patch and established actual owner qualification procedures are determined.",
+          "reads": [
+            "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager",
+            "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/bootstrap",
+            "Tasks/Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF",
+            "tools/physics",
+            "tests/physics",
+            "control_records/physics",
+            "docs",
+            "Policies",
+            "Roles",
+            ".agents/skills",
+            "SOUL.md",
+            "SPECS.md",
+            "AGENTS.md",
+            "ROLE.md",
+            "aether-flow-ontology/lean",
+            "aether-flow-ontology/publication",
+            "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA"
+          ],
+          "requirements": [
+            "R1. Apply the exact two-file patch with one shared absolute cleanup deadline and verify the simulated deadline fixtures.",
+            "R2. Run all owner-required actual Lean, Lake and Typst tool cases against exact current pins and reopen qualification.",
+            "R3. Run all owner-required actual PDF cases, verify cancellation and timeout cleanup, and reopen qualification.",
+            "R4. Reopen the integrated successor, update the current runtime pointer, retain attributable predecessor records, and restore exact preimages on unrecoverable qualification failure."
+          ],
+          "slots": [
+            {
+              "function": "worker",
+              "perspective": "Native build runner and runtime qualification",
+              "slot": "native-worker",
+              "solver_slot": null
+            }
+          ],
+          "stop": "Stop after verified delivery or an evidenced blocker and safe rollback.",
+          "writes": [
+            "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker",
+            "tools/physics/run_confined.py",
+            "tools/physics/native_pdf.py",
+            "control_records/physics/native-profiles",
+            "control_records/physics/native-delivery-profiles",
+            "docs/sys4ai-runtime.md"
+          ]
+        },
+        "dependency_versions": {},
+        "digest": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+        "round": 1,
+        "task_digest": "4945dee71a824f5d0b8fc4e9d481fcee9e427a769e024353b6b7e0eef40cdf30",
+        "verified": [
+          {
+            "acceptance_id": null,
+            "artifacts": [
+              "cleanup-worker-handoff-v1"
+            ],
+            "baseline": "23c7c06a23c918d1969dabd8154353a321242180ceaef9e968d191e11da8f28f",
+            "criteria": [
+              {
+                "criterion": "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+                "evidence": "Exact approved two-file patch, source digests, updated PDF pin, and deterministic clock checks show 46-second late reap and no additional wait at the 60-second hard cleanup limit."
+              },
+              {
+                "criterion": "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+                "evidence": "The installed native owner reopens eight actual Lean/Lake/Typst cases. A separate fresh Lean compile/import/trusted-export/leanchecker replay fixture qualified."
+              },
+              {
+                "criterion": "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+                "evidence": "The installed PDF owner reopens boundary, timeout, cancellation and rendered inspection; the integrated Typst-to-PDF fixture also rendered successfully."
+              },
+              {
+                "criterion": "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable.",
+                "evidence": "The runtime guide resolves the independently reopened integrated successor. Exact old records, the manuscript family PDFs and recorded page evidence remain attributable. The predecessor formal and v2 delivery live readers fail the exact edition checks and are disclosed separately."
+              }
+            ],
+            "inspection": [
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+                "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+                "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+                "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/board-material-read.json",
+                "sha256": "f0f346a2bd90a21622845626a5468a6d26c6924bbc2593aff439e382d95b61db"
+              },
+              {
+                "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/worker-completed-roster.json",
+                "sha256": "abb748644e55756df76b898e44aba357d3afd189a0b748b2443ef89b01fe6226"
+              }
+            ],
+            "result_id": "cleanup-qualified-runtime",
+            "round": 1,
+            "subtask_id": "NATIVE-CLEANUP"
+          }
+        ],
+        "versions": []
+      }
+    },
+    "syntheses": {},
+    "task_digest": "4945dee71a824f5d0b8fc4e9d481fcee9e427a769e024353b6b7e0eef40cdf30",
+    "verifications": [
+      {
+        "criteria": [
+          {
+            "criterion": "The current native supervisor uses one shared 60-second post-signal cleanup deadline and its PDF adapter pins the exact updated source.",
+            "evidence": "Exact approved two-file patch, source digests, updated PDF pin, and deterministic clock checks show 46-second late reap and no additional wait at the 60-second hard cleanup limit."
+          },
+          {
+            "criterion": "Actual selected Lean, Lake, and Typst boundary and cancellation qualification passes and reopens against the updated supervisor.",
+            "evidence": "The installed native owner reopens eight actual Lean/Lake/Typst cases. A separate fresh Lean compile/import/trusted-export/leanchecker replay fixture qualified."
+          },
+          {
+            "criterion": "Actual selected PDF boundary, inspection, timeout, and cancellation qualification passes and reopens against the updated supervisor and adapter.",
+            "evidence": "The installed PDF owner reopens boundary, timeout, cancellation and rendered inspection; the integrated Typst-to-PDF fixture also rendered successfully."
+          },
+          {
+            "criterion": "Affected current qualification consumers resolve the verified successor and retained historical records remain attributable.",
+            "evidence": "The runtime guide resolves the independently reopened integrated successor. Exact old records, the manuscript family PDFs and recorded page evidence remain attributable. The predecessor formal and v2 delivery live readers fail the exact edition checks and are disclosed separately."
+          }
+        ],
+        "inspection": [
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/successor-readback.json",
+            "sha256": "d4a76d92442393b05d6d84639c9be0a6925a9f748f69e932afcc1d3a25085716"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/reader-scope-disposition.json",
+            "sha256": "9ca4bea69b6b295aa9518d0ffe72ed4a421f7b45fa33c9e50878610b84be062c"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/focused-native-regression.txt",
+            "sha256": "1a186aa14a4299abda0ad03299bd11004b8ee5af88969fb7c67caf8a71c9468f"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/collaboration/snapshots/verified-reader-disposition.json",
+            "sha256": "5346e9bcaf3b51ddc55ea5bcc0c518eec75f9e3c2f5cea5b9ddbec3469952843"
+          },
+          {
+            "path": "Verification/aether-physics-cleanup/TASK-20261114-8242A6AF/manager/memory-checkpoint.json",
+            "sha256": "dd7d58c9951d97b7822a652d5771051babaedc05d47febc561b77445b7a12415"
+          }
+        ],
+        "outcome": "delivered"
+      }
+    ],
+    "version": 1,
+    "writer": "/root/physics_cleanup_manager"
+  }
+}

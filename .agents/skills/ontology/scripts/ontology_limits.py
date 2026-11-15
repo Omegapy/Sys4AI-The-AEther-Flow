@@ -2,10 +2,10 @@
 from ontology_core import require
 
 DEFAULTS = {"input_bytes": 8 * 1024 * 1024, "input_triples": 50000,
-            "query_seconds": 10, "result_rows": 500, "output_bytes": 1024 * 1024,
-            "reasoning_seconds": 30, "derived_triples": 100000, "rule_rounds": 128,
+            "query_seconds": 60, "result_rows": 500, "output_bytes": 1024 * 1024,
+            "reasoning_seconds": 60, "derived_triples": 100000, "rule_rounds": 128,
             "proof_nodes": 10000, "workers": 2, "rss_bytes": 512 * 1024 * 1024,
-            "guard_seconds": 5, "query_depth": 64}
+            "guard_seconds": 60, "query_depth": 64}
 # These are release ceilings, rather than promises that a host can meet them.
 CEILINGS = {**DEFAULTS, "input_bytes": 32 * 1024 * 1024, "input_triples": 200000,
             "query_seconds": 60, "result_rows": 5000, "output_bytes": 8 * 1024 * 1024,

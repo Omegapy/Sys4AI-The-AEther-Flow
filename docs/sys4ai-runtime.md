@@ -222,9 +222,20 @@ order, equations, figures and layout still need visual confirmation. Text recall
 does not establish mathematical understanding, all-page review or global PDF
 body indexing.
 
+## Process watchdogs
+
+Curator's Git reads, setup and recall helpers, the ontology standards
+worker, and the Project app's accepted requests use a 60-second default
+deadline. The Explorer connection can stay open for 62 seconds so the
+service can return a result, and its browser client waits up to 75 seconds.
+Longer build, indexing, and native compiler deadlines reflect their
+workloads. The app's short header and body deadline covers incomplete
+connections. Curator's 30-second maintenance budget applies to the separate
+owner work allowed per session.
+
 ## Qualified Lean and Typst workflow
 
-The [exact selected runtime](../control_records/physics/runtime-selection-four-module-r7.json) pins Lean 4.34.0, mathlib, Typst 0.15.1, font and bibliography assets, and the local PDF route. The [native delivery profile](../control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json) binds native compilation and PDF qualification. Its Lean proof path uses a 300-second deadline, 8 GiB observed RSS ceiling and 2,000,000,000-byte structural export limit. The PDF tooling retains its 4 GiB ceiling and 128 MiB staging limit. The existing guard retains its separately scoped five-second and 128 MiB limits.
+The [exact selected runtime](../control_records/physics/runtime-selection-four-module-r7.json) pins Lean 4.34.0, mathlib, Typst 0.15.1, font and bibliography assets, and the local PDF route. The [native delivery profile](../control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json) binds native compilation and PDF qualification. The shared supervisor allows up to 60 seconds for cleanup after signaling a subprocess. Its Lean proof path uses a 300-second deadline, 8 GiB observed RSS ceiling and 2,000,000,000-byte structural export limit. The PDF tooling retains its 4 GiB ceiling and 128 MiB staging limit. The ontology action guard has a separate 60-second evaluation deadline.
 
 ```sh
 .venv/bin/python -B .agents/skills/memory/scripts/memory.py --project-root "$PWD" search --mode hybrid --limit 10 restProjector_orthogonal

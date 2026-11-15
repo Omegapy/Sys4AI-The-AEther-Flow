@@ -369,6 +369,24 @@ Declared source/fragment/PDF and shared family dependencies must match that
 record. Missing delivery capability fails closed. A retained historical reader
 checks exact evidence without importing or executing a retired TeX runner.
 
+The selected Foundations proofs and declarations reopen through the formal
+reader using the exact archive of their original runner, adapter and execution
+records. The reader also verifies the original technical transition and its
+qualification under the runner named in that transition.
+
+The selected nine-document Typst delivery reopens through
+`validate_delivery.freshness` with `status: historical`. The reader checks the
+original native runner and PDF adapter, the accepted candidate's PDFs, every
+recorded review page, and the published journal. An explicit `record_path` reads
+the retained edition independently of the current publication pointer. A pointer
+read also checks the canonical family and PDF hashes. The command-line
+`--record` option selects the same retained edition. Its JSON reports the
+historical result and its exit status remains a current-readiness check.
+
+Current native production uses its selected [qualified runtime](sys4ai-runtime.md).
+Historical delivery results carry `current_qualification: false` and
+`write_lease: false`.
+
 Preserve `research-manifest-v1.json`, old `research-manifest.json` problem records,
 `results.json`, family inventories and original source/output bytes as history.
 The v1 shape used TeX spans and labels, and the original inventory validator route

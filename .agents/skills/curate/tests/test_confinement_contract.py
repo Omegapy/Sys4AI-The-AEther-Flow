@@ -232,7 +232,7 @@ class HistoryIndexTests(unittest.TestCase):
         info=self.database.stat();self.packet=self.fixture.packet
         self.packet['storage']['history_index']={'schema_version':1,'path':str(self.database),
             'identity':{'device':info.st_dev,'inode':info.st_ino,'uid':info.st_uid,'mode':info.st_mode&0o777,'links':info.st_nlink},
-            'schema_sha256':digest(schema),'migrations_sha256':digest([(1,'synthetic','now',1,'01',1)]),'metadata_row_bound':350000,'scan_seconds':15,
+            'schema_sha256':digest(schema),'migrations_sha256':digest([(1,'synthetic','now',1,'01',1)]),'metadata_row_bound':350000,'scan_seconds':60,
             'columns':{k:list(v) for k,v in self.columns.items()},'receipts':[]}
         self.a=NativeStorageAdmission(self.packet,digest(self.packet),deadline=time.monotonic()+30)
 

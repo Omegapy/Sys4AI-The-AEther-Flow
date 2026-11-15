@@ -42,7 +42,7 @@ except MemoryError as error:
     data = {"root": str(p.root), "project_id": p.project_id, "operation": operation, **arguments}
     try:
         run = subprocess.run([sys.executable, "-B", "-c", code, str(scripts)],
-                             input=json.dumps(data), text=True, capture_output=True, timeout=30,
+                             input=json.dumps(data), text=True, capture_output=True, timeout=60,
                              env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     except (OSError, subprocess.TimeoutExpired) as error:
         return {"status": "unavailable", "results": [], "limitations": [f"Installed memory interface unavailable ({type(error).__name__})."]}

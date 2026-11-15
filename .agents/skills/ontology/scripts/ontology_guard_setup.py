@@ -90,7 +90,7 @@ def _backend(root, shapes, request=None):
         [node, base + "operation", {"value": request["operation"]}],
         [node, base + "requestDigest", {"value": digest(request)}],
         [node, base + "targetDigest", {"value": digest(request.get("changes", []))}]],
-        shapes=shapes, limits={"query_seconds": 5, "reasoning_seconds": 5})
+        shapes=shapes)
     fail(isinstance(result, dict) and result.get("status") == "conformant" and result.get("complete") is True,
          "guard_unavailable", "Guard setup or repair requires the actual available standards validator.", backend=result)
     return result

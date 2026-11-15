@@ -216,7 +216,7 @@ class NativeProtocolTests(unittest.TestCase):
             adapter.companion={'path':'/synthetic/codex-code-mode-host','sha256':'1'*64};adapter._server_identity=root
             adapter._last_process_poll=0;adapter._owned_processes={};adapter.companion_observations={}
             adapter.companion_verified=False;adapter.companion_identity_uncertain=False
-            adapter._process_snapshot=lambda:{5001:{'pid':5001,'parent':5000}}
+            adapter._process_snapshot=lambda deadline=None:{5001:{'pid':5001,'parent':5000}}
             reads={}
             def kernel(pid):
                 reads[pid]=reads.get(pid,0)+1

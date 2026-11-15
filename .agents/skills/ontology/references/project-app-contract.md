@@ -97,7 +97,7 @@ Allowed owning routes are Task `status/list/show/continue`, TRD and plan
 policy. `continue` is a read packet, never a browser resume action. Memory's
 explicit Task/role validator imports are covered by the same reviewed hashes.
 
-Owner processes have a five-second wall deadline, four-second CPU budget,
+Owner processes have a 60-second wall deadline, a 60-second CPU budget,
 two-million-byte output budget and a 512 MiB address-space limit where the
 host supports it. They run Python isolated from ambient import paths, with
 bytecode writing disabled. An audit hook denies writes, subprocess/network

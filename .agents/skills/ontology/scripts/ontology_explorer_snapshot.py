@@ -38,7 +38,7 @@ INTEGRATION_TARGETS = ("ONTOLOGY/modules/project/curator.jsonld", "ONTOLOGY/bind
 DEFAULT_LIMITS = {"selected_files": 512, "selected_input_bytes": 32 * 1024**2,
                   "source_files": 512, "records": 60000, "relationships": 50000,
                   "journal_files": 4096, "journal_bytes": 32 * 1024**2,
-                  "snapshot_bytes": 32 * 1024**2, "request_seconds": 5}
+                  "snapshot_bytes": 32 * 1024**2, "request_seconds": 60}
 MINIMUM_LIMITS = {"relationships": 0, "snapshot_bytes": 1048576, "selected_input_bytes": 1048576, "journal_bytes": 1048576}
 MESSAGES = {
     "snapshot_changed": "Knowledge changed. Refresh the current reading view.",

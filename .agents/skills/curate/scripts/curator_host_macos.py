@@ -161,7 +161,7 @@ class MacOSExecutor:
         require(Path(asset_path)==expected,'host_paths','The owned label fixes its LaunchAgents path.')
         domain='gui/'+str(self.uid);target=domain+'/'+label
         args={'status':['print',target],'load':['bootstrap',domain,str(expected)],'unload':['bootout',target]}[action]
-        result=subprocess.run(['/bin/launchctl',*args],stdin=subprocess.DEVNULL,capture_output=True,timeout=15,check=False)
+        result=subprocess.run(['/bin/launchctl',*args],stdin=subprocess.DEVNULL,capture_output=True,timeout=60,check=False)
         require(len(result.stdout)+len(result.stderr)<=250000,'host_output','Host command output exceeds its bounded observation.')
         output=(result.stdout+result.stderr).decode('utf-8','replace')
         if action=='status':

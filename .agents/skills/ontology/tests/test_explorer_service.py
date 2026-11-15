@@ -20,6 +20,7 @@ import unittest
 
 SCRIPTS=Path(__file__).resolve().parents[1]/'scripts'
 ROOT=SCRIPTS.parents[2]
+CONTRACTS=ROOT/'ONTOLOGY-depo' if ROOT.name!='.agents' else ROOT.parent/'reference-assets/ONTOLOGY-depo'
 OBSERVATIONS=[]
 LIVE_HARNESSES=[]
 
@@ -45,7 +46,7 @@ class Harness:
             shutil.copyfile(SCRIPTS.parent/'explorer'/name,self.explorer/name)
         shutil.copytree(SCRIPTS.parent/'explorer/assets',self.explorer/'assets')
         self.schema=self.base/'ONTOLOGY-depo/schema/explorer-v1.json';self.schema.parent.mkdir(parents=True)
-        shutil.copyfile(ROOT/'ONTOLOGY-depo/schema/explorer-v1.json',self.schema)
+        shutil.copyfile(CONTRACTS/'schema/explorer-v1.json',self.schema)
         support=compile_file('_service_fixture_support',Path(__file__).parent/'explorer_support.py')
         self.fixture=support.make_explorer_project(self.base/'project',identity=identity)
         self.root=self.fixture['root'];self.ids=self.fixture['ids']
@@ -107,6 +108,8 @@ class ServiceTests(unittest.TestCase):
     def test_success_all_operations_and_safe_assets(self):
         h=self.h;s=h.connect();status,headers,raw=h.read(s);self.assertEqual(status,200)
         context=json.loads(raw);snap=context['snapshot'];self.assertEqual(context['data']['service']['identity'],h.module.IDENTITY)
+        policy=context['data']['resource_policy']
+        self.assertEqual(policy['request_seconds'],60);self.assertGreater(policy['connection_seconds'],policy['request_seconds'])
         self.assertEqual(context['code_epoch'],h.package.code_epoch);self.assertEqual(context['session_scope'],s['value']['session_scope'])
         self.assertEqual(context['project']['root_scope_id'],context['data']['root_scope_id'])
         search=dict(query='',category=None,lifecycles=['draft','approved','deprecated'],fact_kinds=['asserted','derived','inferred','external'],sort='label',limit=3,cursor=None)
@@ -170,6 +173,7 @@ class ServiceTests(unittest.TestCase):
         h.service.stopping=True;h.thread.join(8);h.service.close()
         self.assertEqual(h.before,inventory(h.root))
     def test_worker_timeout_discards_preexisting_queue(self):
+        self.h.close();self.h=Harness(limits={'request_seconds':5}).start()
         h=self.h;a=h.connect();b=h.connect();pid=h.service.worker.process.pid
         os.kill(pid,signal.SIGSTOP)
         h.service.worker.last_start-=31

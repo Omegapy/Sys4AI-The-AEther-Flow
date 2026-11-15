@@ -2,12 +2,14 @@
 
 # Tasks
 
-- Generated: 2026-11-14T12:32:05-07:00
+- Generated: 2026-11-15T07:16:31-07:00
 - Integrity: valid
-- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=3, cancelled=0
+- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=5, cancelled=0
 
 | Task ID | Name | Status | Created | Updated | Parent | Latest response | Next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| TASK-20261115-6BB3C85A | Verify retained formal and PDF records against original runner | completed | 2026-11-15T06:48:05-07:00 | 2026-11-15T07:16:26-07:00 | None | [RESP-0015](Task-verify-retained-formal-and-pdf-records-against-original-runn-2026-11-15--6BB3C85A/responses/Task-Response-0015-2026-11-15T07-16-26-07-00.md) | None |
+| TASK-20261114-8242A6AF | Qualify 60-second native physics runner cleanup | completed | 2026-11-14T19:13:04-07:00 | 2026-11-14T19:35:43-07:00 | None | [RESP-0015](Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/responses/Task-Response-0015-2026-11-14T19-35-43-07-00.md) | None |
 | TASK-20261010-66C3AADA | Full Lean 4 and Typst migration | completed | 2026-10-10T09:23:37-06:00 | 2026-11-14T12:31:59-07:00 | None | [RESP-2715](Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/responses/Task-Response-2715-2026-11-14T12-31-59-07-00.md) | None |
 | TASK-20261003-F0EBF352 | Implement Aether Flow complete Sys4AI initialization | completed | 2026-10-03T20:35:15-06:00 | 2026-10-04T00:48:14-06:00 | None | [RESP-0202](Task-implement-aether-flow-complete-sys4ai-initialization-2026-10-03--F0EBF352/responses/Task-Response-0202-2026-10-04T00-48-14-06-00.md) | None |
 | TASK-20261002-B64A749D | Qualify the Aether Flow physics research workflow | completed | 2026-10-02T09:55:17-06:00 | 2026-10-03T02:26:12-06:00 | None | [RESP-0308](Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D/responses/Task-Response-0308-2026-10-03T02-26-12-06-00.md) | None |

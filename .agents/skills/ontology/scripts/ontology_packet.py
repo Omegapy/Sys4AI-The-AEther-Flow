@@ -22,7 +22,7 @@ def _task(root, task_path):
     helper = safe_path(root, ".agents/skills/agent-task/scripts/task_state.py")
     try:
         run = subprocess.run([sys.executable, "-B", str(helper), "--project-root", str(root), "show", path.parts[1]],
-                             capture_output=True, text=True, timeout=30,
+                             capture_output=True, text=True, timeout=60,
                              env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     except (OSError, subprocess.TimeoutExpired) as error:
         raise OntologyError("task_helper_unavailable", "The current Task helper could not inspect ownership.") from error

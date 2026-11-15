@@ -107,6 +107,7 @@ def clear_scratch(path):
 # Profile -> qualification -> run is acyclic. Calibration publishes new leaves.
 NATIVE_SELECTION = {'path': 'control_records/physics/runtime-selection-four-module-r7.json',
                     'sha256': 'b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3'}
+NATIVE_CLEANUP_SECONDS = 60
 NATIVE_DEFAULTS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
                  'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
                  'observed_processes': 16, 'staging_entries': 4096}
@@ -478,7 +479,7 @@ def _supervise_native(command, environment, *, cwd, staging, limits, timeout,
             if process.returncode is not None and any(pid!=process.pid for pid in live): stop=stop or 'surviving_descendants'
             if stop:
                 kill_owned(live)
-                if terminal is None: terminal=time.monotonic()+2
+                if terminal is None: terminal=time.monotonic()+NATIVE_CLEANUP_SECONDS
             for key,_ in selector.select(0.01):
                 chunk=os.read(key.fileobj.fileno(),65536)
                 if not chunk: selector.unregister(key.fileobj); continue
@@ -496,7 +497,9 @@ def _supervise_native(command, environment, *, cwd, staging, limits, timeout,
     finally:
         if process.returncode is None:
             kill_child()
-        try: process.wait(timeout=2)
+        if terminal is None:
+            terminal = time.monotonic() + NATIVE_CLEANUP_SECONDS
+        try: process.wait(timeout=max(0, terminal - time.monotonic()))
         except subprocess.TimeoutExpired: errors.append({'operation':'wait','code':'owned_process_blocked'})
         selector.close(); process.stdout.close(); process.stderr.close()
     try: remaining=observe()

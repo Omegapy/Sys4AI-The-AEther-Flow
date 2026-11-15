@@ -1,4 +1,4 @@
-import {boundedBytes} from './api';
+import {boundedBytes,READER_REQUEST_TIMEOUT_MS} from './api';
 import type {CapturedFragment} from './api';
 import {decodeWire,isWire,utf8Length} from './contracts';
 import type {SessionResponse} from './contracts';
@@ -56,7 +56,7 @@ export class ProjectClient {
   disconnect(message:string):void {this.invalidate();this.session=null;this.message=message;this.changed();}
   private async post(path:string,body:unknown,csrf?:string,maximum=1048576):Promise<{response:Response;bytes:Uint8Array}>{
     const serialized=JSON.stringify(body);if(utf8Length(serialized)>8192)throw new Error('request_too_large');
-    const controller=new AbortController();this.requests.add(controller);const timer=setTimeout(()=>controller.abort(),15000);
+    const controller=new AbortController();this.requests.add(controller);const timer=setTimeout(()=>controller.abort(),READER_REQUEST_TIMEOUT_MS);
     try{const response=await fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal,headers:{'Content-Type':'application/json',...(csrf?{'X-Explorer-CSRF':csrf}:{})},body:serialized});return {response,bytes:await boundedBytes(response,maximum)};}
     finally{clearTimeout(timer);this.requests.delete(controller);}
   }

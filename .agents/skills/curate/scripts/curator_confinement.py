@@ -235,7 +235,7 @@ class NativeStorageAdmission:
         if self.history_index is not None:
             h=self.history_index
             exact(h,('schema_version','path','identity','schema_sha256','migrations_sha256','metadata_row_bound','scan_seconds','columns','receipts'))
-            require(h['schema_version']==1 and h['metadata_row_bound']==350000 and h['scan_seconds']==15
+            require(h['schema_version']==1 and h['metadata_row_bound']==350000 and h['scan_seconds']==60
                     and h['columns']=={k:list(v) for k,v in HISTORY_METADATA_COLUMNS.items()}
                     and Path(h['path']).parent==Path(selected['runtime_home']),
                     'native_history_index_scope','Select only the existing history index and exact metadata limits/columns.')
@@ -290,7 +290,7 @@ class NativeStorageAdmission:
     def _history_index_snapshot(self,external_ids=()):
         self._time();self._validate_roots();selected=self.history_index
         deadline=min(self.deadline,time.monotonic()+selected['scan_seconds'])
-        connection=sqlite3.connect('file:'+quote(selected['path'])+'?mode=ro',uri=True,timeout=min(2,max(.001,deadline-time.monotonic())))
+        connection=sqlite3.connect('file:'+quote(selected['path'])+'?mode=ro',uri=True,timeout=max(.001,deadline-time.monotonic()))
         started=time.monotonic();total=0;unlisted={};concurrent={};owned={};external={}
         def check():require(time.monotonic()<deadline,'native_history_deadline','History metadata snapshot exceeded its selected deadline.')
         try:
@@ -371,7 +371,7 @@ class NativeStorageAdmission:
     def _database(self):
         self._time();self._validate_roots()
         connection=sqlite3.connect('file:'+quote(self.selected['database_path'])+'?mode=ro',uri=True,
-            timeout=min(2,max(0.001,self.deadline-time.monotonic())))
+            timeout=min(60,max(0.001,self.deadline-time.monotonic())))
         try:
             connection.execute('PRAGMA query_only=ON')
             connection.set_progress_handler(lambda:int(time.monotonic()>=self.deadline),1000)

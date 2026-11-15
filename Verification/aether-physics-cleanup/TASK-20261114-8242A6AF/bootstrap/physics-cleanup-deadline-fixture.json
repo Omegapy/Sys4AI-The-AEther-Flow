@@ -1,0 +1,31 @@
+{
+  "fixture_only": true,
+  "clock": "deterministic simulated process",
+  "existing_runner_reaps_after_45_seconds": {
+    "reported_state": "blocked_owned_process",
+    "reaped": false,
+    "first_signal_seconds": 60,
+    "after_signal_seconds": 4,
+    "final_wait_allowance_seconds": [
+      2
+    ]
+  },
+  "candidate_reaps_after_45_seconds": {
+    "reported_state": "timeout",
+    "reaped": true,
+    "first_signal_seconds": 60,
+    "after_signal_seconds": 46,
+    "final_wait_allowance_seconds": [
+      14
+    ]
+  },
+  "candidate_never_reaps": {
+    "reported_state": "blocked_owned_process",
+    "reaped": false,
+    "first_signal_seconds": 60,
+    "after_signal_seconds": 60,
+    "final_wait_allowance_seconds": [
+      0
+    ]
+  }
+}

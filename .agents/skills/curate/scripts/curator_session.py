@@ -82,10 +82,17 @@ def collect(root, *, git_executable=None, now=None, path_offset=0, expected_snap
         require(selected is not None,'git_unavailable','No installed local Git observer is available.')
         executable=Path(selected).resolve(strict=True)
         git=LocalGit(root,executable,content_hash(executable.read_bytes()),
-                     max_bytes=session['bounds']['candidate_bytes'],max_seconds=min(5,session['bounds']['work_seconds']))
-        # Startup needs changed-path metadata. Full content observation remains
-        # the exact operation owner's work and keeps its existing snapshot bounds.
-        observed=git.changed_metadata(limit=session['event_limit'])
+                     max_bytes=session['bounds']['candidate_bytes'])
+        scan_elapsed = 0.0
+
+        def scan_metadata(*, limit, offset=0):
+            nonlocal scan_elapsed
+            scan_started = time.monotonic()
+            metadata = git.changed_metadata(offset=offset, limit=limit)
+            scan_elapsed += time.monotonic() - scan_started
+            return metadata
+
+        observed=scan_metadata(limit=session['event_limit'])
         require(policy['project']['repository_id'] in (None,observed['repository_id']),
                 'session_repository','The selected repository identity differs from the observed repository.')
         queue=DeliveryQueue(root,session['project_id'],observed['repository_id'])
@@ -112,11 +119,11 @@ def collect(root, *, git_executable=None, now=None, path_offset=0, expected_snap
         status_offset=max(0,path_offset-len(committed))
         if len(page)<session['event_limit'] and status_offset<observed['change_count']:
             if status_offset:
-                status_page=git.changed_metadata(offset=status_offset,limit=session['event_limit']-len(page))
+                status_page=scan_metadata(offset=status_offset,limit=session['event_limit']-len(page))
                 require(status_page['snapshot']==observed['snapshot'], 'session_page_changed', 'Refresh changed paths after the observation changes.')
             else:status_page=observed
             page += status_page['changes'][:session['event_limit']-len(page)]
-        require(time.monotonic()-started<=session['bounds']['work_seconds'],
+        require(time.monotonic()-started-scan_elapsed<=session['bounds']['work_seconds'],
                 'session_time_budget','Catch-up exceeded its time budget; pending work is retained.')
         if not matching:
             event=make_event(context,'catch_up','session-'+digest(context),

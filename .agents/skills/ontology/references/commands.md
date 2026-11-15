@@ -43,7 +43,7 @@ An explicit graph selection can produce real missing-field violations when it
 omits required authored metadata. Repeated immutable RDF lists and property
 shapes are shared within a single generation call; no persistent validation cache
 is used and every target/property constraint remains selected. The default
-worker deadline remains 10 seconds, with unchanged finite resource ceilings.
+worker deadline is 60 seconds, within the selected finite resource ceilings.
 
 Generated memory links use sidecar version 2, independent of memory-record v1.
 They bind the current memory configuration, reader helpers and entire selected

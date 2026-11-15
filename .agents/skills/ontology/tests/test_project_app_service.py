@@ -13,13 +13,13 @@ import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_explorer_service import Harness, ROOT, SCRIPTS, inventory
+from test_explorer_service import CONTRACTS, Harness, SCRIPTS, inventory
 
 
 def app_fixture(h, *, ontology=False):
     for p in SCRIPTS.glob('project_app*.py'):shutil.copyfile(p,h.scripts/p.name)
     shutil.copytree(SCRIPTS.parent/'assets/project-app',h.scripts.parent/'assets/project-app')
-    shutil.copyfile(ROOT/'ONTOLOGY-depo/schema/project-app-v1.json',h.schema.with_name('project-app-v1.json'))
+    shutil.copyfile(CONTRACTS/'schema/project-app-v1.json',h.schema.with_name('project-app-v1.json'))
     identity=json.loads((h.root/'ontology.yaml').read_text())['project']
     (h.root/'project.json').write_text(json.dumps({'project_id':identity['id'],'project_name':identity['name'],'purpose':identity['purpose']}))
     shutil.copyfile(SCRIPTS.parent/'assets/project-app/project-app.json',h.root/'project-app.json')

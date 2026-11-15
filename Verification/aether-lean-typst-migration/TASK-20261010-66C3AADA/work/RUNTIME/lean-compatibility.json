@@ -1,0 +1,47 @@
+{
+  "status": "unqualified_compatibility_only",
+  "commands": [
+    {
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lean",
+        "-R",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME",
+        "-o",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/RuntimeCompatibility.olean",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/RuntimeCompatibility.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.1703,
+      "stdout": "RuntimeCompatibility.modelMetric : LinearMap.BilinForm \u211d (Fin 4 \u2192 \u211d)\nRuntimeCompatibility.modelNormalization : (modelMetric modelObserver) modelObserver = -1 ^ 2\nRuntimeCompatibility.orthogonal.{u_1} {V : Type u_1} [AddCommGroup V] [Module \u211d V] (g : LinearMap.BilinForm \u211d V) (u : V)\n  (c : \u211d) (hc : 0 < c) (hn : (g u) u = -c ^ 2) (v : V) : (g u) (projector g u c v) = 0\nRuntimeCompatibility.idempotent.{u_1} {V : Type u_1} [AddCommGroup V] [Module \u211d V] (g : LinearMap.BilinForm \u211d V) (u : V)\n  (c : \u211d) (hc : 0 < c) (hn : (g u) u = -c ^ 2) (v : V) : projector g u c (projector g u c v) = projector g u c v\n'RuntimeCompatibility.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RuntimeCompatibility.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RuntimeCompatibility.modelNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/leanchecker",
+        "--fresh",
+        "RuntimeCompatibility"
+      ],
+      "exit": 0,
+      "seconds": 79.1297,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "LEAN_PATH": [
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/plausible/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/aesop/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/Qq/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/batteries/.lake/build/lib/lean",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/aether-flow-ontology/lean/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "manifest_sha256_before": "63f5213f47f353de9ae13a503ce3bdbea2367e0d3a18dc56cad0bba28bb17e26",
+  "manifest_sha256_after": "63f5213f47f353de9ae13a503ce3bdbea2367e0d3a18dc56cad0bba28bb17e26",
+  "network_commands_used": false,
+  "host_network_confinement_qualified": false,
+  "PATH": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin:/usr/bin:/bin"
+}

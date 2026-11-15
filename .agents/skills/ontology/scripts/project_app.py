@@ -55,7 +55,7 @@ def instance_request(service, body):
     return {**result, 'proof':proof(service.control_secret, result)}
 
 
-def exchange(receipt, package, root, project, *, action='ready'):
+def exchange(receipt, package, root, project, *, action='ready', deadline=None):
     """Authenticate both request and response; a listening port proves nothing."""
     import ontology_explorer as t
     t.need(type(receipt) is dict and receipt.get('service') == t.APP_IDENTITY and
@@ -69,7 +69,8 @@ def exchange(receipt, package, root, project, *, action='ready'):
     signed = {k:receipt[k] for k in ('service_instance','project_id','root_scope_id','code_epoch')}
     signed['nonce'] = t.token(); signed['action'] = action; signed['issued_at'] = int(time.monotonic()*1000)
     raw = t.compact({**signed,'proof':proof(receipt['credential'],signed)})
-    deadline = time.monotonic() + 2
+    if deadline is None:
+        deadline = time.monotonic() + t.PROCESS_TIMEOUT_SECONDS
     connection = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     def remaining():
         left = deadline - time.monotonic(); t.need(left > 0, 'deadline_exceeded'); connection.settimeout(left)
@@ -127,10 +128,10 @@ def reopen(package, root, project, *, action='ready'):
             for entry in entries:
                 if re.fullmatch(r'service-[a-f0-9]{32}\.json',entry.name):
                     t.need(len(names)<16,'resource_limit');names.append(entry.name)
-        deadline=time.monotonic()+3
+        deadline=time.monotonic()+t.PROCESS_TIMEOUT_SECONDS
         for name in sorted(names):
             if time.monotonic()>=deadline:break
-            try:return exchange(read_receipt(directory/name),package,root,project,action=action)
+            try:return exchange(read_receipt(directory/name),package,root,project,action=action,deadline=deadline)
             except (OSError,ValueError,KeyError,TypeError):continue
     finally:os.close(fd)
     return None
@@ -139,8 +140,9 @@ def reopen(package, root, project, *, action='ready'):
 def open_browser(url):
     # The initial supported host is macOS; never run project-discovered code.
     if sys.platform == 'darwin':
+        from ontology_explorer import PROCESS_TIMEOUT_SECONDS
         result=subprocess.run(['/usr/bin/open',url],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
-                              stderr=subprocess.DEVNULL,timeout=5,env={'PATH':'/usr/bin:/bin'})
+                              stderr=subprocess.DEVNULL,timeout=PROCESS_TIMEOUT_SECONDS,env={'PATH':'/usr/bin:/bin'})
         if result.returncode:raise ValueError('browser_unavailable')
     else:
         raise ValueError('browser_unavailable')
@@ -177,7 +179,8 @@ def command(args, package, assets):
         env=t.sanitized_environment(),start_new_session=True,bufsize=0)
     try:
         import select
-        deadline=time.monotonic()+8; output=bytearray()
+        # The supervisor needs time to initialize and report the worker's readiness.
+        deadline=time.monotonic()+t.PROCESS_TIMEOUT_SECONDS+5; output=bytearray()
         while b'\n' not in output:
             left=deadline-time.monotonic();t.need(left>0,'deadline_exceeded')
             ready,_,_=select.select([process.stdout],[],[],min(left,.2))
@@ -197,7 +200,7 @@ def command(args, package, assets):
         # Only our still-owned child handle is eligible for termination.
         if process.poll() is None:process.terminate()
         try:process.wait(timeout=3)
-        except subprocess.TimeoutExpired:process.kill();process.wait(timeout=2)
+        except subprocess.TimeoutExpired:process.kill();process.wait(timeout=t.PROCESS_TIMEOUT_SECONDS)
         raise
     finally:process.stdout.close()
     return 0

@@ -57,6 +57,17 @@ class _Capacity:
         self.descriptors=[]
 
 
+REAP_SECONDS = 60
+
+
+def _terminate(process):
+    if process.poll() is None:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def run_worker(python, operation, payload, bound, *, cancel=None):
     from ontology_core import canonical_bytes
     python = Path(python).absolute()
@@ -80,33 +91,47 @@ def run_worker(python, operation, payload, bound, *, cancel=None):
     command = ['/usr/bin/sandbox-exec', '-p', _sandbox(python, scripts), str(python), '-I', '-S', str(scripts / 'ontology_worker.py'), '--child', str(Path(python).absolute().parents[1])]
     timeout = bound['reasoning_seconds'] if operation in {'infer', 'oracle'} else bound['query_seconds']
     started = time.monotonic(); peak = 0; out = bytearray(); err = bytearray(); stopped = None
-    process = None; killed = False
+    process = sender = None; cleanup_attempted = False
     try:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             cwd='/', env={'PATH': '/usr/bin:/bin', 'LANG': 'en_US.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1'}, start_new_session=True)
         def send():
-            try: process.stdin.write(request); process.stdin.close()
-            except (BrokenPipeError, OSError): pass
+            try:
+                with process.stdin:
+                    process.stdin.write(request)
+            except OSError:
+                pass
         sender = threading.Thread(target=send, daemon=True); sender.start()
         selector = selectors.DefaultSelector()
         for stream, label in ((process.stdout, 'out'), (process.stderr, 'err')):
             os.set_blocking(stream.fileno(), False); selector.register(stream, selectors.EVENT_READ, label)
-        while selector.get_map():
+        while selector.get_map() or process.poll() is None:
             rss = _rss(process.pid)
             if rss: peak = max(peak, rss)
             if cancel is not None and cancel.is_set(): stopped = ('cancelled', 'Request was cancelled.')
             elif time.monotonic() - started > timeout: stopped = ('timeout', 'Worker time budget expired.')
             elif peak > bound['rss_bytes']: stopped = ('memory_limit', 'Worker exceeded its supervised resident-memory budget.')
-            if stopped is not None and process.poll() is None and not killed:
-                os.killpg(process.pid, signal.SIGKILL); killed = True
+            if stopped is not None:
+                break
             for key, _ in selector.select(0.005):
                 chunk = os.read(key.fileobj.fileno(), 65536)
                 if not chunk: selector.unregister(key.fileobj); continue
                 target = out if key.data == 'out' else err
                 maximum = bound['output_bytes'] if key.data == 'out' else 16000
                 target.extend(chunk[:max(0, maximum + 1 - len(target))])
-                if len(target) > maximum: stopped = ('output_limit', 'Worker output exceeded its bounded IPC channel.')
-        process.wait(timeout=1); sender.join(timeout=1)
+                if len(target) > maximum:
+                    stopped = ('output_limit', 'Worker output exceeded its bounded IPC channel.')
+                    break
+            if stopped is not None:
+                break
+        if stopped is not None:
+            _terminate(process)
+        cleanup_attempted = True
+        reap_deadline = time.monotonic() + REAP_SECONDS
+        process.wait(timeout=max(0, reap_deadline - time.monotonic()))
+        sender.join(timeout=max(0, reap_deadline - time.monotonic()))
+        if sender.is_alive():
+            return failure('worker_failure', 'Worker input did not close within the cleanup deadline.')
         observation = {'platform': platform.system(), 'peak_rss_bytes': peak, 'rss_limit_bytes': bound['rss_bytes'],
             'rss_overshoot_bytes': max(0, peak-bound['rss_bytes']), 'elapsed_seconds': round(time.monotonic()-started, 4),
             'exit_code': process.returncode, 'network_allowed': False, 'project_files_readable': False}
@@ -121,12 +146,19 @@ def run_worker(python, operation, payload, bound, *, cancel=None):
     except (OSError, subprocess.SubprocessError) as exc:
         return failure('worker_failure', str(exc)[:500])
     finally:
-        if process is not None and process.poll() is None:
-            if not killed: os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
         if process is not None:
-            for stream in (process.stdin,process.stdout,process.stderr):
-                if stream is not None: stream.close()
+            if not cleanup_attempted and process.poll() is None:
+                _terminate(process)
+                try:
+                    process.wait(timeout=REAP_SECONDS)
+                except subprocess.TimeoutExpired:
+                    pass
+            for stream in (process.stdout, process.stderr):
+                if stream is not None:
+                    stream.close()
+            # Once started, the sender owns the input pipe and its buffer lock.
+            if sender is None or sender.ident is None:
+                process.stdin.close()
         if 'selector' in locals(): selector.close()
         capacity.close()
 

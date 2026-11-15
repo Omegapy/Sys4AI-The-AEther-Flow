@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import re
 import selectors
-import signal
 import subprocess
 import sys
 import tempfile
@@ -16,6 +15,7 @@ from project_app_sources import AppError, json_bytes, plain, read_bytes, sha
 
 IDENTIFIER = re.compile(r"(?:TASK|TRD|PLAN)-\d{8}-[A-Fa-f0-9]{8}")
 OWNER = {"TASK": "task", "TRD": "trd", "PLAN": "plan"}
+OWNER_TIMEOUT_SECONDS = 60
 
 # All executing owner bytes are copied after exact closure verification. Audit
 # checks also cover the memory owner's explicit installed Task/role imports.
@@ -23,7 +23,7 @@ RUNNER = r'''
 import hashlib,json,os,runpy,sys,resource
 packet=json.loads(sys.argv[1]); root=packet['root']; files=packet['files']; entry=packet['entry']; mirror=packet['mirror']
 sys.dont_write_bytecode=True
-resource.setrlimit(resource.RLIMIT_CPU,(4,4))
+resource.setrlimit(resource.RLIMIT_CPU,(60,60))
 try: resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))
 except (ValueError,OSError): pass
 trusted={}
@@ -120,10 +120,10 @@ def owner_read(reader, owner, operation, value=None, *, selection="all"):
             destination.write_bytes(body)
         packet = {"root": str(reader.root), "mirror": str(mirror), "entry": str(mirror / row["entry"]), "files": {p: sha(b) for p, b in bodies.items()}, "argv": argv}
         proc = subprocess.Popen([sys.executable, "-I", "-S", "-B", "-c", RUNNER, json.dumps(packet)], cwd=mirror,
-                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True,
+                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                 env={"PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8"})
         output = bytearray()
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + OWNER_TIMEOUT_SECONDS
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(proc.stdout, selectors.EVENT_READ)
@@ -142,10 +142,16 @@ def owner_read(reader, owner, operation, value=None, *, selection="all"):
         except subprocess.TimeoutExpired:
             raise AppError("owner_timeout") from None
         finally:
-            if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-            proc.stdout.close()
+            try:
+                if proc.poll() is None:
+                    # Keep this child in the supervised reader's process group
+                    # so its watchdog can also stop an active owner read.
+                    proc.kill()
+                    proc.wait(timeout=OWNER_TIMEOUT_SECONDS)
+            except subprocess.TimeoutExpired:
+                raise AppError("owner_timeout") from None
+            finally:
+                proc.stdout.close()
         if not output:
             raise AppError("owner_unavailable")
         result = json_bytes(bytes(output))

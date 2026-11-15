@@ -42,6 +42,22 @@ _RETAINED_REVIEW_MANIFEST = {
     'path': _REVIEW_WORK+'companion-artifact-manifest-v2-r2.json',
     'sha256': 'f736c62a10eebbda3034b4f330e02df8fcb41388147733a68e679b66538d96e3',
 }
+_FAMILY_WORK = ('Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/'
+                'work/G6-FAMILY-DELIVERY-WORKER/')
+_FAMILY_EDITION = _FAMILY_WORK + 'notation-corrected-delivery/'
+_RETAINED_FAMILY = {
+    'path': _FAMILY_EDITION + 'editions/9ccec5b0dfac406baae629b1d5855334/accepted.json',
+    'sha256': 'a487d655c7fbd4344341e18eee2a9047724bcc37f421ef979ccb688fa4108fc5',
+}
+_RETAINED_FAMILY_MANIFEST = {
+    'path': _FAMILY_WORK + 'continuations/notation-selective-rebuild/artifact-manifest.json',
+    'sha256': '3b082c8ef6ab288b5e86fec2c621ce65287b45bf57f935f864b1ffef0058072d',
+}
+_RETAINED_FAMILY_PUBLICATION = {
+    'path': _FAMILY_EDITION + 'publications/5c047709d9fb9183b3d2b5ef80345a068d80eee6ba3e6a88c3053cffac567b75/'
+                              'journal-0021.json',
+    'sha256': '6722acc90087c22f4a874c2c5e5b817d001877fb468e9c2f3f2a57af0567620a',
+}
 
 
 def ref(path):
@@ -93,12 +109,17 @@ def snapshot(binding, destination):
     return durable(destination, text.encode(), maximum=capacity)
 
 
-def runtime(runtime_ref, *, binding=None):
-    from run_confined import native_profile, native_inventory, validate_native_qualification
-    import native_pdf
+def _runtime_record(runtime_ref):
     value = load_json(reference(runtime_ref))
     closed(value, 'schema_version kind native_profile native_qualification pdf_profile pdf_qualification', 'delivery_runtime_shape')
     require(type(value['schema_version']) is int and value['schema_version'] == 1 and value['kind'] == 'native_delivery_runtime', 'delivery_runtime_version')
+    return value
+
+
+def runtime(runtime_ref, *, binding=None):
+    from run_confined import native_profile, native_inventory, validate_native_qualification
+    import native_pdf
+    value = _runtime_record(runtime_ref)
     native_inventory(native_profile(value['native_profile']))
     validate_native_qualification(value['native_qualification'], value['native_profile'], consumer=binding)
     native_pdf.profile(value['pdf_profile'])
@@ -468,16 +489,19 @@ def _declared_context(m, selected):
 
 def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_path=None):
     try:
-        m = load_json(local_path(manifest_path, regular=True)); require(type(m['schema_version']) is int and m['schema_version'] == 2, 'historical_v1_not_current')
+        manifest_ref = ref(manifest_path)
+        m = load_json(reference(manifest_ref)); require(type(m['schema_version']) is int and m['schema_version'] == 2, 'historical_v1_not_current')
         pointer = None
         if record_path is None:
             pointer = load_json(local_path(ROOT / m['delivery_root'] / 'current.json', regular=True))
             closed(pointer, 'state record manifest publication latest_failure', 'delivery_pointer_shape')
-            require(pointer['state'] == 'current' and pointer['manifest'] == ref(manifest_path), 'previous_output_historical')
+            require(pointer['state'] == 'current' and pointer['manifest'] == manifest_ref, 'previous_output_historical')
             record_path = reference(pointer['record'])
         selected_record = ref(record_path)
+        if selected_record['path'] == _RETAINED_FAMILY['path']:
+            return _historical_family(selected_record, manifest_ref, binding, checkpoint, pointer)
         if selected_record == _RETAINED_REVIEW:
-            return _historical_companion_review(selected_record, ref(manifest_path), binding, checkpoint)
+            return _historical_companion_review(selected_record, manifest_ref, binding, checkpoint)
         record, current, scope = _inspect(local_path(record_path, regular=True), checkpoint=checkpoint)
         require(record['owner'] == binding and record['manifest'] == ref(manifest_path), 'delivery_current_binding')
         if pointer and pointer['publication']:
@@ -489,6 +513,202 @@ def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_p
                 'scientific_status': 'Independent accepted-result gates; draft layout delivery establishes no proof.'}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {'status': 'stale_or_blocked', 'checkpoint': checkpoint, 'code': str(exc)}
+
+
+def _historical_runtime(runtime_ref, implementation):
+    """Read predecessor qualification evidence without admitting a producer."""
+    from retained_evidence import PRE_CLEANUP_PDF, PRE_CLEANUP_RUNNER
+    from run_confined import _validate_qualification
+    import native_pdf
+
+    selected = _runtime_record(runtime_ref)
+    require(PRE_CLEANUP_RUNNER in implementation and PRE_CLEANUP_PDF in implementation,
+            'historical_family_implementation')
+    native = _validate_qualification(selected['native_qualification'], selected['native_profile'], PRE_CLEANUP_RUNNER)
+    pdf_profile = load_json(reference(selected['pdf_profile']))
+    require(pdf_profile['runner'] == PRE_CLEANUP_RUNNER and pdf_profile['adapter'] == PRE_CLEANUP_PDF,
+            'historical_pdf_implementation')
+    reference(pdf_profile['selection'])
+    for shard in records.refs(pdf_profile['runtime']):
+        reference(shard)
+    q_path = reference(selected['pdf_qualification'])
+    q = load_json(q_path)
+    closed(q, 'schema_version kind profile owner checks status', 'pdf_qualification_shape')
+    require(type(q['schema_version']) is int and q['schema_version'] == 1 and q['kind'] == 'native_pdf_qualification'
+            and q['status'] == 'passed' and q['profile'] == selected['pdf_profile'] and q['owner'] == native['owner'],
+            'historical_pdf_qualification')
+    q_scope = retained_scope(q['owner']['binding'], q['owner']['admission'])
+    q_owner = records.owner(q['owner'], writer_paths=[selected['pdf_qualification']['path'], selected['pdf_profile']['path']])
+    require(q_path.is_relative_to(q_scope) and 'control_records/physics/native-delivery-profiles' in q_owner['fit']['writes'],
+            'historical_pdf_qualification_owner')
+    cases = {'boundary': ('boundary', 'passed'), 'timeout': ('sleep', 'timeout'),
+             'cancel': ('sleep', 'cancelled'), 'inspect': ('inspect', 'passed')}
+    require(q['checks'].keys() == cases.keys(), 'historical_pdf_qualification_coverage')
+    for name, case in cases.items():
+        path = reference(q['checks'][name])
+        row = load_json(path)
+        require(path.is_relative_to(q_scope) and (row['request']['operation'], row['status']) == case,
+                'historical_pdf_qualification_case')
+        _historical_pdf_observation(row, selected['pdf_profile'], pdf_profile, q_scope, qualification=None)
+        if name == 'boundary':
+            require(json.loads(row['stdout']) == {'read': True, 'write': True, 'network': True,
+                                                  'hardlink': True, 'allowed': True}, 'pdf_boundary_evidence')
+        if name == 'inspect':
+            native_pdf.inspect_result(ROOT / row['staging'], row)
+    return selected, pdf_profile
+
+
+def _historical_pdf_observation(row, profile_ref, profile, scope, *, qualification):
+    import native_pdf
+
+    closed(row, ' '.join(native_pdf.RUN_KEYS), 'pdf_run_shape')
+    stage = local_path(ROOT / row['staging'])
+    cwd = local_path(ROOT / row['cwd'])
+    require(type(row['schema_version']) is int and row['schema_version'] == 1 and row['kind'] == 'native_pdf_run'
+            and row['profile'] == profile_ref and row['qualification'] == qualification
+            and row['limits'] == profile['limits'] and stage.is_relative_to(scope) and stage != scope
+            and cwd.is_relative_to(scope) and row['owner_scope'] == str(scope.relative_to(ROOT)),
+            'historical_pdf_run_binding')
+    command, env, policy = native_pdf.context(profile, row['request'], row['inputs'], stage, cwd)
+    require(row['argv'] == command[3:] and row['environment'] == env and row['policy'] == policy
+            and row['policy_sha256'] == hashlib.sha256(policy.encode()).hexdigest()
+            and row['terminal_reaped'] is True and row['descendants_terminal'] is True
+            and row['descendant_inventory_unknown'] is False and not row['errors'] and not row['remaining_processes']
+            and (row['exit_code'] == 0 if row['status'] == 'passed' else row['exit_code'] != 0 and row['killed']),
+            'historical_pdf_observation')
+
+
+def _historical_family_document(summary, declaration, selected, pdf_profile, scope):
+    import native_pdf
+    from retained_evidence import PRE_CLEANUP_RUNNER
+    from run_confined import _observation_context
+
+    d = _detail(summary)
+    job, source_root = _document_layout(summary, d)
+    require(d['id'] == declaration['id'] and d['document_contract'] == declaration
+            and d['sources'] == [dependency['source'] for dependency in declaration['dependencies']],
+            'historical_family_document')
+    for r in (*d['outputs'], *d['page_previews'], summary['detail'], d['dependencies'], d['inspection']):
+        require(reference(r).is_relative_to(scope), 'delivery_output_scope')
+    staged = _source_bundle(d['source_bundle'], declaration, source_root)
+    for run_name in ('compile_run', 'query_run'):
+        path = reference(d[run_name])
+        row = load_json(path)
+        _observation_context(row, selected['native_profile'], PRE_CLEANUP_RUNNER, scope=scope)
+        require(path.is_relative_to(scope) and row['tool'] == 'typst'
+                and row['qualification'] == selected['native_qualification'] and row['status'] == 'passed'
+                and row['exit_code'] == 0 and row['terminal_reaped'] is True and row['descendants_terminal'] is True
+                and row['descendant_inventory_unknown'] is False and not row['errors'] and not row['remaining_processes']
+                and (row['inputs'] == staged if run_name == 'compile_run' else row['inputs'][:-1] == staged),
+                'historical_family_typst_run')
+    pdf_run = load_json(reference(d['pdf_run']))
+    _historical_pdf_observation(pdf_run, selected['pdf_profile'], pdf_profile, scope,
+                                qualification=selected['pdf_qualification'])
+    require(pdf_run['status'] == 'passed' and pdf_run['staging'] == pdf_run['cwd'] == str((job / 'pages').relative_to(ROOT))
+            and pdf_run['request'] == {'operation': 'inspect', 'pdf': str(ROOT / d['outputs'][0]['path']),
+                                       'protected_read': '', 'protected_write': ''}
+            and pdf_run['inputs'] == d['outputs'], 'pdf_run_binding')
+    inspection = native_pdf.inspect_result(job / 'pages', pdf_run)
+    require(inspection['page_count'] == d['page_count'] and
+            [{'path': str((job / 'pages' / row['file']).relative_to(ROOT)), 'sha256': row['sha256']}
+             for row in inspection['pages']] == d['page_previews'], 'pdf_page_binding')
+
+
+def _historical_family_reuse(record, manifest, scope):
+    accounting = record['accounting']
+    staging = local_path(ROOT / record['staging_root'])
+    require(staging != scope and staging.is_relative_to(scope)
+            and accounting['limit'] == manifest['limits']['staging_output_bytes']
+            and accounting['external_metadata'] == [record['runtime'], *record['implementation']],
+            'historical_family_accounting')
+    previous_path = reference(record['prior_record'])
+    previous = _shape(load_json(previous_path), 'record')
+    require(previous_path.is_relative_to(scope) and previous['state'] == 'accepted'
+            and all(previous[k] == record[k] for k in ('owner', 'runtime', 'implementation'))
+            and retained_scope(previous['owner'], previous['owner_admission']) == scope,
+            'historic_reuse_origin')
+    reused = {row['root']: row for row in accounting['reused_jobs']}
+    jobs = {reference(d['detail']).parent: d for d in record['documents']}
+    outside = {str(path.relative_to(ROOT)): d for path, d in jobs.items() if not path.is_relative_to(staging)}
+    require(len(reused) == len(accounting['reused_jobs']) and reused.keys() == outside.keys(),
+            'reuse_accounting_coverage')
+    for root, summary in outside.items():
+        row = reused[root]
+        require(row['record'] == record['prior_record'] and row['admission'] == previous['owner_admission']
+                and row['review'] == previous['layout_review'] and summary in previous['documents'],
+                'reuse_provenance')
+    candidate = _shape(load_json(reference(previous['candidate'])), 'record')
+    require(candidate['state'] == 'pending_review' and candidate['documents'] == previous['documents'],
+            'historical_family_candidate')
+    validate_review(candidate, load_json(reference(previous['layout_review'])), previous['candidate'])
+
+
+def _historical_family(record_ref, manifest_ref, binding, checkpoint, pointer):
+    from retained_evidence import PRE_CLEANUP_PDF, PRE_CLEANUP_RUNNER, retained_source
+
+    require(record_ref == _RETAINED_FAMILY and manifest_ref == _RETAINED_FAMILY_MANIFEST,
+            'historical_family_selection')
+    require(checkpoint in CHECKPOINTS, 'delivery_checkpoint')
+    path = reference(record_ref)
+    record = _shape(load_json(path), 'record')
+    manifest_path = reference(manifest_ref)
+    m = records.shape(load_json(manifest_path), 'artifact_manifest', artifact=True)
+    require(record['state'] == 'accepted' and record['owner'] == m['owner'] == binding
+            and record['manifest'] == manifest_ref and record['runtime'] == m['runtime_profile'],
+            'historical_family_binding')
+    scope = retained_scope(binding, record['owner_admission'])
+    require(all(p.is_relative_to(scope) for p in (path, manifest_path)), 'historical_family_owner')
+    for item in record['implementation']:
+        retained_source(item)
+    for item in records.refs(m):
+        reference(item)
+    selected, pdf_profile = _historical_runtime(record['runtime'], record['implementation'])
+    candidate_path = reference(record['candidate'])
+    candidate = _shape(load_json(candidate_path), 'record')
+    layout = reference(record['layout_review'])
+    require(candidate_path.is_relative_to(scope) and layout.is_relative_to(scope)
+            and candidate['state'] == 'pending_review'
+            and all(candidate[k] == record[k] for k in
+                    ('documents', 'manifest', 'owner', 'owner_admission', 'runtime', 'implementation',
+                     'staging_root', 'accounting', 'prior_record')),
+            'historical_family_candidate')
+    validate_review(candidate, load_json(layout), record['candidate'])
+    require(len(record['documents']) == len(m['documents']) == 9, 'historical_family_coverage')
+    _historical_family_reuse(record, m, scope)
+    for summary, declaration in zip(record['documents'], m['documents'], strict=True):
+        _historical_family_document(summary, declaration, selected, pdf_profile, scope)
+    _historical_family_publication(record_ref, record, m, scope, pointer)
+    reference(record_ref)
+    reference(manifest_ref)
+    return {'status': 'historical', 'checkpoint': checkpoint, 'record': record_ref,
+            'code': 'retained_family_delivery_profile', 'documents': len(record['documents']),
+            'reviewed_pages': sum(d['page_count'] for d in record['documents']),
+            'runner': PRE_CLEANUP_RUNNER, 'pdf_adapter': PRE_CLEANUP_PDF,
+            'current_qualification': False, 'write_lease': False}
+
+
+def _historical_family_publication(record_ref, record, manifest, scope, pointer):
+    journal = load_json(reference(_RETAINED_FAMILY_PUBLICATION))
+    require(journal['state'] == 'published' and journal['owner'] == record['owner'] and journal['record'] == record_ref,
+            'historical_family_publication')
+    request_path = reference(journal['request'])
+    request = _shape(load_json(request_path), 'publication_request')
+    require(request_path.is_relative_to(scope) and request['record'] == record_ref and request['manifest'] == record['manifest']
+            and journal['family'] == {'path': request['family_path'], 'sha256': request['family_candidate']['sha256']},
+            'historical_family_publication_binding')
+    _family_candidate(request, record, manifest, scope)
+    published = {step['path']: step['candidate_sha256'] for step in journal['steps'] if step['state'] == 'published'}
+    require(len(journal['steps']) == len(published) == 9 and published ==
+            {step['path']: step['candidate_sha256'] for step in request['destinations']},
+            'historical_family_publication_coverage')
+    for step in journal['steps']:
+        reference(step['backup'])
+    if pointer is not None:
+        require(pointer['record'] == record_ref and pointer['publication'] == _RETAINED_FAMILY_PUBLICATION,
+                'historical_family_publication_pointer')
+        reference(journal['family'])
+        for path, digest in published.items():
+            reference({'path': path, 'sha256': digest})
 
 
 def _historical_companion_review(record_ref, manifest_ref, binding, checkpoint):
