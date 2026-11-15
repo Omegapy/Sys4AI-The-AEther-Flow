@@ -2,12 +2,13 @@
 
 # Tasks
 
-- Generated: 2026-11-15T07:16:31-07:00
+- Generated: 2026-11-15T09:51:54-07:00
 - Integrity: valid
-- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=5, cancelled=0
+- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=6, cancelled=0
 
 | Task ID | Name | Status | Created | Updated | Parent | Latest response | Next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| TASK-20261115-2A6A0F5D | Verify retained formal records from relocated clones | completed | 2026-11-15T09:15:56-07:00 | 2026-11-15T09:51:49-07:00 | None | [RESP-0015](Task-verify-retained-formal-records-from-relocated-clones-2026-11-15--2A6A0F5D/responses/Task-Response-0015-2026-11-15T09-51-49-07-00.md) | None |
 | TASK-20261115-6BB3C85A | Verify retained formal and PDF records against original runner | completed | 2026-11-15T06:48:05-07:00 | 2026-11-15T07:16:26-07:00 | None | [RESP-0015](Task-verify-retained-formal-and-pdf-records-against-original-runn-2026-11-15--6BB3C85A/responses/Task-Response-0015-2026-11-15T07-16-26-07-00.md) | None |
 | TASK-20261114-8242A6AF | Qualify 60-second native physics runner cleanup | completed | 2026-11-14T19:13:04-07:00 | 2026-11-14T19:35:43-07:00 | None | [RESP-0015](Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/responses/Task-Response-0015-2026-11-14T19-35-43-07-00.md) | None |
 | TASK-20261010-66C3AADA | Full Lean 4 and Typst migration | completed | 2026-10-10T09:23:37-06:00 | 2026-11-14T12:31:59-07:00 | None | [RESP-2715](Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/responses/Task-Response-2715-2026-11-14T12-31-59-07-00.md) | None |
