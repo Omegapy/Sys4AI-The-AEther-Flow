@@ -62,7 +62,8 @@ def search(reader, query):
             coverage.append({"owner": "knowledge", "status": "unavailable"})
     else:
         coverage.append({"owner": "knowledge", "status": "unavailable"})
-    items = sorted(items, key=lambda row: (row["type"], row["title"].casefold(), row["id"]))
+    items = sorted(items, key=lambda row: (row["type"], not row["id"].lower().endswith(".pdf"),
+                                           row["title"].casefold(), row["id"]))
     partial = any(row["status"] != "ready" for row in coverage) or len(items) > 50
     return {"status": "partial" if partial else "ready", "query": query, "items": items[:50], "coverage": coverage,
             "guidance": "No matches in the supported returned pages." if not items else "Lexical matches from supported owners. Coverage lists unavailable or partial modules."}

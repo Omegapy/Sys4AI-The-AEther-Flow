@@ -36,7 +36,7 @@ def exact_command(label, command, payload=None, *, scope='geometry'):
         print(run.stderr.decode('utf-8', 'replace')[-2000:], flush=True)
         raise SystemExit(run.returncode)
     parsed = json.loads(run.stdout)
-    expected = {'task-pause': 'recorded', 'task-validate': 'valid'}.get(label, 'ok')
+    expected = {'task-pause': 'recorded', 'task-open': 'recorded', 'task-validate': 'valid'}.get(label, 'ok')
     assert parsed['status'] == expected, parsed['status']
     print(json.dumps({'operation': label, 'receipt': observed}), flush=True)
     return observed

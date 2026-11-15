@@ -111,13 +111,26 @@ def collect(inspect_corrections=inspect, *, scope=SID, inspection_name=INSPECTIO
     task = state()
     assert task['status'] == 'open' and task['orchestration']['stage'] == 'active'
     label = scope.title()
+
+    @task_state.orch.versioned
+    def current_set(value):
+        with task_state.orch.using_retained_verifications(task_state.retained_task_verifications(value, TASK_DIR)):
+            return task_state.orch.candidate_set(value['orchestration'], scope, value, ROOT, TASK_DIR)
+
     path = MANAGER / inspection_name
     if not path.exists():
         preserve(inspection_name, inspect_corrections(task))
     inspected = ref(path)
     checked = load(inspected)
     assert checked['plan'] == ref(PLAN)
-    baseline = task['orchestration']['subtasks'][scope]
+    orchestration = task['orchestration']
+    baseline = orchestration['subtasks'][scope]
+    unaffected = set()
+    for cid in current_set(task):
+        candidate = orchestration['candidates'][cid]
+        slot = orchestration['assignments'][candidate['assignment_id']]['slot']
+        if slot not in checked['corrections']:
+            unaffected.add(cid)
     for slot, value in checked['corrections'].items():
         assignment = aid(slot, scope)
         if task['orchestration']['assignments'][assignment]['state'] != 'completed':
@@ -139,20 +152,12 @@ def collect(inspect_corrections=inspect, *, scope=SID, inspection_name=INSPECTIO
         if cid not in task['orchestration']['candidates']:
             data = {'candidate_id': cid, 'assignment_id': assignment, 'artifact_id': artifact_id,
                     'baseline': baseline['digest'], 'round': baseline['round'], 'supersedes': value['supersedes'],
-                    'findings': ('Preserve the exact earlier mapped rejection and its first assessment.' if version == 2
-                                 else 'Preserve the prior exact review and the senior’s source-fidelity findings.'),
+                    'findings': 'Preserve the exact earlier review and its first assessment.',
                     'revalidation': revalidation or 'The same stopped native originator corrected only the mapped manuscript and correspondence findings, retaining exact Lean source and evidence.'}
             task = put(task, 'candidate.record', data, f'Recorded {label} {slot} corrected version against its exact predecessor.',
                        f'Exact v{version} candidate SHA-256 {leaf["sha256"]}.', 'Give each original mapped reviewer only its affected current candidate recheck.')
         registered[slot] = {'candidate_id': cid, 'artifact': leaf, 'previous_candidate': value['previous_candidate']}
-    o = task['orchestration']
-
-    @task_state.orch.versioned
-    def current_set(value):
-        with task_state.orch.using_retained_verifications(task_state.retained_task_verifications(value, TASK_DIR)):
-            return task_state.orch.candidate_set(o, scope, value, ROOT, TASK_DIR)
-
-    expected = {registered[slot]['candidate_id'] if slot in registered else f'G6-CANDIDATE-{scope}-{slot}-R1' for slot in ('A', 'B')}
+    expected = unaffected | {row['candidate_id'] for row in registered.values()}
     assert set(current_set(task)) == expected
     exact = preserve(f'{scope.lower()}-current-corrected-candidate-set-r{task["revision"]}.json', {
         'status': f'complete_current_corrected_{label}_pair_registered', 'task': ref(TASK), 'plan': ref(PLAN),

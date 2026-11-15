@@ -19,8 +19,10 @@ FIXED = 1921
 INSPECTION = f'dynamics-mapped-review-stop-inspection-r{FIXED}.json'
 
 
-def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False, assignment_edition=None, slots=('RA', 'RB')):
+def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False, assignment_edition=None,
+            slots=('RA', 'RB'), terminal_check=None, terminal_receipt=None):
     sys.path.insert(0, str(ROOT / 'tools/physics'))
+    from records_v2 import composition, span
     from run_confined import native_processes
     from source_records import reference, retained_scope
 
@@ -69,6 +71,7 @@ def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False,
         outcome = handoff['outcome']
         findings = handoff['criteria_findings']
         criteria = baseline['baseline']['criteria']
+        external_comparison_spans = []
         assert outcome in ('passed', 'rejected') and len(findings) == len(criteria)
         assert {row['criterion'] for row in findings} == set(criteria)
         if paper_protocol:
@@ -76,11 +79,32 @@ def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False,
             assert (outcome == 'passed') == all(row['outcome'] == 'passed' for row in findings)
             assert set(handoff['board_checkpoints']) == set(details['review_protocol']['checkpoint_fields'])
             if recheck:
-                selected = load(handoff['shared_source_checks'])
+                selected = handoff['shared_source_checks']
+                if set(selected) == {'path', 'sha256'}:
+                    selected = load(selected)
+                assert set(selected) == {'mapped_candidate', 'checks'}
                 assert selected['mapped_candidate'] == mapped['mapped_candidate']
-                assert {row['id'] for row in selected['checks']} == {row['id'] for row in mapped['shared_source_obligations']}
+                checks = selected['checks']
+                expected = {row['id']: row for row in mapped['shared_source_obligations']}
+                assert len(checks) == len(expected) and {row['id'] for row in checks} == expected.keys()
+                candidate = load(mapped['mapped_candidate'])
+                sources = [row['source'] for row in candidate['selected_sources'].values()]
+                reads = o['assignments'][aid(slot, scope, assignment_edition)]['fit']['reads']
+                if scope == 'COMPREHENSIVE-MANUSCRIPT':
+                    current = composition(candidate['current_draft']['composition'], reads)
+                    assert current['entrypoint'] in sources
+                    sources.extend([*current['includes'], *current['bibliography'], *current['templates']])
+                for check in checks:
+                    for item in references(check):
+                        reference(item)
+                    for source_span in check['native_source_spans']:
+                        if source_span['source'] not in sources:
+                            assert scope == 'COMPREHENSIVE-MANUSCRIPT'
+                            assert source_span == expected[check['id']]['shared_owner_span']
+                            external_comparison_spans.append({'requirement': check['id'], 'span': source_span})
+                        span(source_span, reads)
                 if outcome == 'passed':
-                    assert all(row['outcome'] in ('pass', 'passed') for row in selected['checks'])
+                    assert all(row['outcome'] in ('pass', 'passed') for row in checks)
         assert len(handoff['board_checkpoints']) == 4
         for leaf in handoff['board_checkpoints'].values():
             digest = load(leaf) if set(leaf) == {'path', 'sha256'} else leaf
@@ -91,10 +115,20 @@ def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False,
         assert assessment['outcome'] == outcome and assessment['criteria_findings'] == handoff['criteria_findings']
         assert assessment['mapped_candidate'] == handoff['mapped_candidate'] and assessment['task'] == head
         terminal_ref = handoff['terminal']
-        terminal = load(terminal_ref)
+        if set(terminal_ref) == {'path', 'sha256'}:
+            terminal = load(terminal_ref)
+        else:
+            assert terminal_receipt is not None
+            terminal = terminal_ref
+            terminal_ref = terminal_receipt(slot, handoff_ref, terminal, now)
         assert terminal['task'] == head and terminal['plan'] == plan and terminal['binding'] == release['binding']
+        terminal_observation = None
         if paper_protocol:
-            assert terminal['new_native_runs'] in (0, []) and not terminal['current_matching']
+            assert terminal['new_native_runs'] in (0, [])
+            if terminal['current_matching']:
+                assert terminal_check is not None
+                terminal_observation = terminal_check(slot, handoff_ref, terminal_ref, terminal, ready, now)
+                assert terminal_observation
         elif recheck:
             assert not terminal['remaining_processes']
             assert not any(value for key, value in terminal.items() if key in {
@@ -113,6 +147,10 @@ def inspect(task, *, recheck=False, scope=SID, fixed=None, paper_protocol=False,
             reference(leaf)
         reviewers[slot] = {'handoff': handoff_ref, 'terminal': terminal_ref, 'first_assessment': first,
                            'candidate_id': candidate_id, 'outcome': outcome, 'native_stop': stopped, 'retained_admission': own}
+        if external_comparison_spans:
+            reviewers[slot]['external_comparison_spans'] = external_comparison_spans
+        if terminal_observation:
+            reviewers[slot]['independent_terminal_observation'] = terminal_observation
     assert ref(TASK) == head and ref(PLAN) == plan
     return {'status': f'both_exact_{scope.title()}_mapped_reviews_reconciled', 'task': head, 'plan': plan,
             'actual_roster': roster, 'reviewers': reviewers}

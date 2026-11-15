@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SELECTION = {'path': 'control_records/physics/runtime-selection-four-module-r7.json',
              'sha256': 'b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3'}
 RUNNER = {'path': 'tools/physics/run_confined.py',
-          'sha256': 'd34c8670dda179182f788e5e7eb747dab363ed71e37850da03976939234b9e19'}
+          'sha256': 'e1ae6c35d08df2f579f0d5bbab552ee63aaa3d589f58d907af533fd77adb7ef0'}
 LIMITS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
           'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
           'observed_processes': 1, 'staging_entries': 4096}

@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261010-626FC890` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-007 |
-| Canonical revision | 501 |
+| Canonical revision | 584 |
 
 ## Objective
 
@@ -37,8 +37,8 @@ Make completion and remaining science assessable from current evidence.
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-033` | Audit requirements, evidence and preservation | `planned` | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 | TASK-032 | None |
-| `TASK-034` | Deliver the handoff and reconcile tracking state | `planned` | REQ-010, REQ-019, REQ-023, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 | TASK-033 | None |
+| `TASK-033` | Audit requirements, evidence and preservation | `completed` | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 | TASK-032 | None |
+| `TASK-034` | Deliver the handoff and reconcile tracking state | `completed` | REQ-010, REQ-019, REQ-023, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 | TASK-033 | None |
 
 ## TASK-033 - Audit requirements, evidence and preservation
 
@@ -46,7 +46,7 @@ Perform the final forward/reverse audit of all approved requirements, current ev
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 |
@@ -54,7 +54,7 @@ Perform the final forward/reverse audit of all approved requirements, current ev
 | Target artifacts | Verification/aether-lean-typst-migration/, Research/lean-migration-map.json, Research/manuscript-family.json |
 | Dependencies | TASK-032 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T19:08:16.666912Z |
 
 ### Risks
 
@@ -76,7 +76,7 @@ Perform the final forward/reverse audit of all approved requirements, current ev
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-232` | 2026-11-14T19:07:56.926443Z | inspection | passed | runtime_observed | agent | sha256:5e470d4a70f86dc2b649382291af5af069a256a4a4ce4d4e8eaad6ceaaa7c0a0 | Every requirement criterion and planned verification step has exact current passed/failed/blocked/partial/not-exercised disposition; planned expectations are never observed results. \| The complete family, active problem successors, formal coverage and Gates A/B/C agree with actual files and owner evidence. \| Only authorized differences remain; every protected path has an exact affirmative preservation result and unexpected changes block completion. \| Trace all 33 requirements forward to evidence and each changed artifact/task backward to its approved basis. \| Inspect the final TeX audit, gate receipts, page review coverage and individually unresolved science. \| Compare protected originals, completed records, guidance, licenses, pinned core and pre-existing work with the baseline; review the final diff. | Reopened both exact native deliveries, all three gates and the retained formal-reader evidence. The forward audit accounts for every original requirement criterion, with the handoff criteria recorded pending at this checkpoint. The reverse inventory has zero unexplained paths, and all 34 protected locators have affirmative evidence. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-closure-TASK-033.json SHA-256 6db17ec00507ad044f5e659036d1bcfc09cc63f7343c6a91f9b6f67ff019d2fe |
 
 ## TASK-034 - Deliver the handoff and reconcile tracking state
 
@@ -84,7 +84,7 @@ Deliver useful artifacts, actual commands, evidence and limitations; let the con
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-010, REQ-019, REQ-023, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033 |
@@ -92,7 +92,7 @@ Deliver useful artifacts, actual commands, evidence and limitations; let the con
 | Target artifacts | docs/physics-status-and-capabilities.md, docs/physics-builds-and-recovery.md, docs/sys4ai-runtime.md, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-033 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T19:23:57.398822Z |
 
 ### Risks
 
@@ -114,4 +114,4 @@ Deliver useful artifacts, actual commands, evidence and limitations; let the con
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-233` | 2026-11-14T19:12:07.153587Z | inspection | passed | runtime_observed | agent | sha256:d3bde509d25df996d372f2a60173ac25c103039272aa0840e5362530d5e95edd | Handoff separately states workflow migration, nine-paper publication and exact mathematical coverage with actionable remaining proof/specification/model/API/runtime gaps. \| Useful source/PDF/map paths and local commands match installed help and actual observed behavior; verification levels remain honest. \| Task/TRD/plan/Git/distribution remain separate. After current implementation evidence is appended, record a strictly later plan project inspection and affirmative preservation results before any plan-completed transition. \| Reopen current artifacts and verify all handoff links and status claims. \| Compare command documentation with installed interfaces and bounded actual runs; disclose unexercised behavior. \| Record criterion-linked evidence only while the plan is in_progress, append the required later inspection, then use lifecycle gates without inferring execution or external authority. | Reopened the delivered handoff, all nine PDF paths, exact proof dispositions, the observed installed commands, and current forward and reverse evidence. Tracking records retain independent states. The last required plan reinspection occurs after recording this unit and all requirement evidence. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-closure-TASK-034.json SHA-256 2dffadd777c338dfa651d12148400aedc54f5a43db69b6da7ccc71de59eaf586 |

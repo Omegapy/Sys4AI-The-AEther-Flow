@@ -1,4 +1,4 @@
-<!-- Generated from task.json revision 2161. Do not edit directly. -->
+<!-- Generated from task.json revision 2716. Do not edit directly. -->
 
 # Task: Full Lean 4 and Typst migration
 
@@ -7,11 +7,11 @@
 | Field | Value |
 | --- | --- |
 | Task ID | TASK-20261010-66C3AADA |
-| Status | paused |
+| Status | completed |
 | Created | 2026-10-10T09:23:37-06:00 |
-| Updated | 2026-11-12T22:29:00-07:00 |
+| Updated | 2026-11-14T12:31:59-07:00 |
 | Parent | None |
-| Revision | 2161 |
+| Revision | 2716 |
 
 ## Description
 
@@ -27,7 +27,7 @@ Implement the complete approved Lean 4 formal-research and native Typst publicat
 
 ## Current summary
 
-Generation 6 stopped. Original TASK-020 awaits its remaining exact current mapped review and integration.
+Verified the complete local Lean and Typst migration, canonical native family and scoped adopted-GR proof/status.
 
 ## Blockers
 
@@ -39,17 +39,17 @@ None
 
 ## Next step
 
-After explicit continuation, reopen the exact V2 correction evidence at its retained admitted Task. Collect completed corrections, resume any verified partial through its originating solver, and run the mapped current-version reviews.
+None
 
 ## Latest Task Response
 
-[RESP-2160](responses/Task-Response-2160-2026-11-12T22-29-00-07-00.md)
+[RESP-2715](responses/Task-Response-2715-2026-11-14T12-31-59-07-00.md)
 
 ## Orchestration
 
-Execution: EXEC-LEAN-TYPST-20261010; generation: 6; stage: stopped.
+Execution: EXEC-LEAN-TYPST-20261010; generation: 6; stage: finished.
 Writer: /root/migration_manager_g6; manager assignment: MANAGER-G6.
-Subtasks: 26; artifacts: 578; accepted solutions: 22.
+Subtasks: 54; artifacts: 746; accepted solutions: 26.
 - G4-BASE: worker, revoked, native /root/migration_manager_g4/baseline_revalidation.
 - G4-FORMAT: worker, revoked, native /root/migration_manager_g4/format_revalidation.
 - G4-IF-A: solver, revoked, native /root/migration_manager_g4/interfaces_a.
@@ -99,26 +99,57 @@ Subtasks: 26; artifacts: 578; accepted solutions: 22.
 - G5-RECORDS: worker, revoked, native /root/migration_manager_g5/records_revalidation.
 - G5-ROLE: worker, revoked, native /root/migration_manager_g5/role_revalidation.
 - G5-RUNTIME: worker, revoked, native /root/migration_manager_g5/runtime_revalidation.
+- G6-ACTIVE-FORMAT-GUIDANCE-WORKER: worker, completed, native /root/migration_manager_g6/active_format_guidance_worker.
+- G6-CAPACITY-MAINTENANCE-WORKER: worker, completed, native /root/migration_manager_g6/capacity_maintenance_worker.
 - G6-CLOSURE-NOTE-A: solver, completed, native /root/migration_manager_g6/closure_note_a.
 - G6-CLOSURE-NOTE-B: solver, completed, native /root/migration_manager_g6/closure_note_b.
+- G6-CLOSURE-NOTE-IMPL: implementer, completed, native /root/migration_manager_g6/closure_note_impl.
 - G6-CLOSURE-NOTE-RA: reviewer, completed, native /root/migration_manager_g6/closure_note_ra.
 - G6-CLOSURE-NOTE-RB: reviewer, completed, native /root/migration_manager_g6/closure_note_rb.
+- G6-CLOSURE-NOTE-SEN: senior, completed, native /root/migration_manager_g6/closure_note_sen.
+- G6-COMPANION-CORRESPONDENCE-WORKER: worker, completed, native /root/migration_manager_g6/companion_correspondence_worker.
+- G6-COMPANION-DELIVERY-WORKER: worker, completed, native /root/migration_manager_g6/companion_delivery_worker.
+- G6-COMPANION-PAGE-REVIEW-WORKER: worker, completed, native /root/migration_manager_g6/companion_page_review_worker.
+- G6-COMPANION-SOURCE-EDITION-WORKER: worker, completed, native /root/migration_manager_g6/companion_source_edition_worker.
+- G6-COMPREHENSIVE-MANUSCRIPT-A: solver, completed, native /root/migration_manager_g6/comprehensive_manuscript_a.
+- G6-COMPREHENSIVE-MANUSCRIPT-B: solver, completed, native /root/migration_manager_g6/comprehensive_manuscript_b.
+- G6-COMPREHENSIVE-MANUSCRIPT-IMPL: implementer, completed, native /root/migration_manager_g6/comprehensive_manuscript_impl.
+- G6-COMPREHENSIVE-MANUSCRIPT-RA: reviewer, completed, native /root/migration_manager_g6/comprehensive_manuscript_ra.
+- G6-COMPREHENSIVE-MANUSCRIPT-RB: reviewer, completed, native /root/migration_manager_g6/comprehensive_manuscript_rb.
+- G6-COMPREHENSIVE-MANUSCRIPT-SEN: senior, completed, native /root/migration_manager_g6/comprehensive_manuscript_sen.
 - G6-CONSISTENCY-A: solver, completed, native /root/migration_manager_g6/consistency_a.
 - G6-CONSISTENCY-B: solver, completed, native /root/migration_manager_g6/consistency_b.
 - G6-CONSISTENCY-IMPL: implementer, completed, native /root/migration_manager_g6/consistency_impl.
 - G6-CONSISTENCY-RA: reviewer, completed, native /root/migration_manager_g6/consistency_ra.
 - G6-CONSISTENCY-RB: reviewer, completed, native /root/migration_manager_g6/consistency_rb.
 - G6-CONSISTENCY-SEN: senior, completed, native /root/migration_manager_g6/consistency_sen.
+- G6-DELIVERY-READER-EDITION-WORKER: worker, completed, native /root/migration_manager_g6/delivery_reader_edition_worker.
 - G6-DYNAMICS-A: solver, completed, native /root/migration_manager_g6/dynamics_a.
 - G6-DYNAMICS-B: solver, completed, native /root/migration_manager_g6/dynamics_b.
 - G6-DYNAMICS-IMPL: implementer, completed, native /root/migration_manager_g6/dynamics_impl.
 - G6-DYNAMICS-RA: reviewer, completed, native /root/migration_manager_g6/dynamics_ra.
 - G6-DYNAMICS-RB: reviewer, completed, native /root/migration_manager_g6/dynamics_rb.
 - G6-DYNAMICS-SEN: senior, completed, native /root/migration_manager_g6/dynamics_sen.
+- G6-FAMILY-CORRESPONDENCE-WORKER: worker, completed, native /root/migration_manager_g6/family_correspondence_worker.
+- G6-FAMILY-DELIVERY-WORKER: worker, completed, native /root/migration_manager_g6/family_delivery_worker.
+- G6-FAMILY-PAGE-REVIEW-WORKER: worker, completed, native /root/migration_manager_g6/family_page_review_worker.
+- G6-FAMILY-PROBE-WORKER: worker, completed, native /root/migration_manager_g6/family_probe_worker.
+- G6-FAMILY-PUBLICATION-REVIEW-WORKER: worker, completed, native /root/migration_manager_g6/family_publication_review_worker.
+- G6-FINAL-GUIDES-WORKER: worker, completed, native /root/migration_manager_g6/final_guides_worker.
+- G6-FINAL-MIGRATION-MAP-WORKER: worker, completed, native /root/migration_manager_g6/final_migration_map_worker.
+- G6-FINAL-NOTATION-SOURCES-WORKER: worker, completed, native /root/migration_manager_g6/final_notation_sources_worker.
+- G6-FLAGSHIP-ARTICLE-A: solver, completed, native /root/migration_manager_g6/flagship_article_a.
+- G6-FLAGSHIP-ARTICLE-B: solver, completed, native /root/migration_manager_g6/flagship_article_b.
+- G6-FLAGSHIP-ARTICLE-IMPL: implementer, completed, native /root/migration_manager_g6/flagship_article_impl.
+- G6-FLAGSHIP-ARTICLE-RA: reviewer, completed, native /root/migration_manager_g6/flagship_article_ra.
+- G6-FLAGSHIP-ARTICLE-RB: reviewer, completed, native /root/migration_manager_g6/flagship_article_rb.
+- G6-FLAGSHIP-ARTICLE-SEN: senior, completed, native /root/migration_manager_g6/flagship_article_sen.
+- G6-FORMAL-MECHANISM-READER-WORKER: worker, completed, native /root/migration_manager_g6/formal_mechanism_reader_worker_v2.
 - G6-FOUNDATIONS-A: solver, completed, native /root/migration_manager_g6/foundations_a.
 - G6-FOUNDATIONS-B: solver, completed, native /root/migration_manager_g6/foundations_b.
 - G6-FOUNDATIONS-IMPL: implementer, completed, native /root/migration_manager_g6/foundations_impl.
 - G6-FOUNDATIONS-INTEGRATION-TARGETS: worker, completed, native /root/migration_manager_g6/foundations_integration_targets.
+- G6-FOUNDATIONS-NOTATION-CORRESPONDENCE-WORKER: worker, completed, native /root/migration_manager_g6/foundations_notation_correspondence_worker.
 - G6-FOUNDATIONS-RA: reviewer, completed, native /root/migration_manager_g6/foundations_ra.
 - G6-FOUNDATIONS-RB: reviewer, completed, native /root/migration_manager_g6/foundations_rb.
 - G6-FOUNDATIONS-SEN: senior, completed, native /root/migration_manager_g6/foundations_sen.
@@ -128,9 +159,17 @@ Subtasks: 26; artifacts: 578; accepted solutions: 22.
 - G6-GEOMETRY-RA: reviewer, completed, native /root/migration_manager_g6/geometry_ra.
 - G6-GEOMETRY-RB: reviewer, completed, native /root/migration_manager_g6/geometry_rb.
 - G6-GEOMETRY-SEN: senior, completed, native /root/migration_manager_g6/geometry_sen.
+- G6-GOVERNANCE-ADOPTION-WORKER: worker, completed, native /root/migration_manager_g6/governance_adoption_worker.
+- G6-KNOWLEDGE-INTEGRATION-WORKER: worker, completed, native /root/migration_manager_g6/knowledge_integration_worker.
+- G6-MEMORY-FORMATS-WORKER: worker, completed, native /root/migration_manager_g6/memory_formats_worker.
+- G6-NATIVE-CUTOVER-QUALIFICATION-WORKER: worker, completed, native /root/migration_manager_g6/native_cutover_qualification_worker.
 - G6-NATIVE-PROOF-MEMORY: worker, completed, native /root/migration_manager_g6/native_proof_memory.
+- G6-ONTOLOGY-BINDINGS-WORKER: worker, completed, native /root/migration_manager_g6/ontology_bindings_worker.
 - G6-PDF-RUNNER-PIN: worker, completed, native /root/migration_manager_g6/pdf_runner_pin.
 - G6-PDF-RUNTIME: worker, completed, native /root/migration_manager_g6/pdf_runtime.
+- G6-PROJECT-APP-WORKER: worker, completed, native /root/migration_manager_g6/project_app_worker.
+- G6-PUBLICATION-SCOPE-CORRECTION-WORKER: worker, completed, native /root/migration_manager_g6/publication_scope_correction_worker.
+- G6-PUBLICATION-SOURCE-EDITION-WORKER: worker, completed, native /root/migration_manager_g6/publication_source_edition_worker.
 - G6-RELATIVISTIC-A: solver, completed, native /root/migration_manager_g6/relativistic_a.
 - G6-RELATIVISTIC-B: solver, completed, native /root/migration_manager_g6/relativistic_b.
 - G6-RELATIVISTIC-IMPL: implementer, completed, native /root/migration_manager_g6/relativistic_impl.
@@ -139,6 +178,13 @@ Subtasks: 26; artifacts: 578; accepted solutions: 22.
 - G6-RELATIVISTIC-RB: reviewer, revoked, native /root/migration_manager_g6/relativistic_rb.
 - G6-RELATIVISTIC-RB-ISOLATED: reviewer, completed, native /root/migration_manager_g6/relativistic_rb_isolated.
 - G6-RELATIVISTIC-SEN: senior, completed, native /root/migration_manager_g6/relativistic_sen.
+- G6-RESEARCH-RECORDS-WORKER: worker, completed, native /root/migration_manager_g6/research_records_worker.
+- G6-SEQUENCE-OVERVIEW-A: solver, completed, native /root/migration_manager_g6/sequence_overview_a.
+- G6-SEQUENCE-OVERVIEW-B: solver, completed, native /root/migration_manager_g6/sequence_overview_b.
+- G6-SEQUENCE-OVERVIEW-IMPL: implementer, completed, native /root/migration_manager_g6/sequence_overview_impl.
+- G6-SEQUENCE-OVERVIEW-RA: reviewer, completed, native /root/migration_manager_g6/sequence_overview_ra.
+- G6-SEQUENCE-OVERVIEW-RB: reviewer, completed, native /root/migration_manager_g6/sequence_overview_rb.
+- G6-SEQUENCE-OVERVIEW-SEN: senior, completed, native /root/migration_manager_g6/sequence_overview_sen.
 - IF-A: solver, revoked, native /root/migration_manager_g3/interface_a.
 - IF-B: solver, revoked, native /root/migration_manager_g3/interface_b.
 - IF-IMPL: implementer, revoked, native /root/migration_manager_g3/interface_implementer.

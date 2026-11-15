@@ -7,9 +7,13 @@ import re
 import tempfile
 
 from memory_core import MemoryError, load_config
-from memory_paths import corpus_allowed, safe_path, safe_read_bytes
+from memory_paths import corpus_allowed, require, safe_path, safe_read_bytes
+from memory_formal_status import STATUS_PATH, enabled as formal_status_enabled
 
 VERSION = "normalization-1"
+NATIVE_TEXT_BYTES = 250_000
+NATIVE_SEGMENT_BYTES = 16_384
+TYPST_HEADING = re.compile(r"^(={1,6})[ \t]+(.+?)\s*$")
 
 
 def digest(data):
@@ -31,6 +35,38 @@ def _markdown(text, path, sha256):
             segments.append({"text": raw, "locator": f"{path}:{line}", "heading": heading, "line": line})
     return {"kind": "source", "path": path, "sha256": sha256, "source_identity": path,
             "format": "md", "extractor": "markdown-headings-1", "segments": segments, "limitations": []}
+
+
+def _native_text(text, path, sha256, format_):
+    """Bounded text only. Scientific declaration identity comes from owner evidence."""
+    segments, lines = [], []
+    start, count = 1, 0
+    heading = "Source"
+
+    def flush():
+        chunk = "".join(lines)
+        if chunk.strip():
+            segments.append({"text": chunk, "locator": f"{path}:{start}",
+                             "line": start, "heading": heading})
+        lines.clear()
+
+    for number, line in enumerate(text.splitlines(keepends=True), 1):
+        length = len(line.encode("utf-8"))
+        require(length <= NATIVE_SEGMENT_BYTES, "native_line_bound",
+                "Native text has a line above the preview limit; inspect the exact source directly.")
+        match = TYPST_HEADING.match(line) if format_ == "typ" else None
+        if match is not None or count + length > NATIVE_SEGMENT_BYTES:
+            flush()
+            start, count = number, 0
+        if match is not None:
+            heading = match.group(2)[:160]
+        lines.append(line)
+        count += length
+    flush()
+    return {"kind": "source", "path": path, "sha256": sha256, "source_identity": path,
+            "format": format_, "extractor": "native-text-1", "segments": segments,
+            "limitations": ["Text preview. Formal and delivery acceptance require their exact owner evidence."],
+            "applicability": "unverified"}
 
 
 def source_identity(root, path, config):
@@ -59,9 +95,14 @@ def normalize_document(root, path, config=None, *, cached_pdf=True):
     path = str(path)
     if not corpus_allowed(path, config):
         raise MemoryError("excluded_source", "Source is outside the permitted corpus.")
-    data = safe_read_bytes(root, path)
-    sha = digest(data)
+    if path == STATUS_PATH and formal_status_enabled(config):
+        raise MemoryError("data_source", "Formal status is read as owner metadata, not as raw corpus prose.")
     suffix = Path(path).suffix.lower()
+    if suffix in {".lean", ".typ"}:
+        data = safe_read_bytes(root, path, max_bytes=NATIVE_TEXT_BYTES)
+    else:
+        data = safe_read_bytes(root, path)
+    sha = digest(data)
     if suffix == ".pdf":
         from memory_normalize_pdf import normalize
         doc = normalize(data, path, sha)
@@ -72,15 +113,18 @@ def normalize_document(root, path, config=None, *, cached_pdf=True):
             text = data.decode("utf-8")
         except UnicodeDecodeError:
             raise MemoryError("unsupported_encoding", "Text source must be UTF-8.") from None
-        if suffix == ".tex":
+        if suffix in {".lean", ".typ"}:
+            doc = _native_text(text, path, sha, suffix[1:])
+        elif suffix == ".tex":
             from memory_normalize_tex import normalize
+            doc = normalize(text, path, sha)
         elif suffix in {".html", ".htm"}:
             from memory_normalize_html import normalize
+            doc = normalize(text, path, sha)
         elif suffix in {".md", ".markdown"}:
-            normalize = _markdown
+            doc = _markdown(text, path, sha)
         else:
             raise MemoryError("unsupported_format", "Source format is not supported.")
-        doc = normalize(text, path, sha)
     doc["source_identity"] = source_identity(root, path, config)
     return doc
 

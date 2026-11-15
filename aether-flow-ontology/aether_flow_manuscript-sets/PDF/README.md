@@ -19,4 +19,4 @@ The canonical comprehensive PDF is [aether_flow_ontology.pdf](../../aether_flow_
 | [aether_flow_geometry.pdf](aether_flow_geometry.pdf) | Observer geometry and a geometry-first source milestone; local and global limits. |
 | [aether_flow_relativistic_recovery.pdf](aether_flow_relativistic_recovery.pdf) | GR measurement relations and criteria for partial, approximate, or exact source recovery. |
 
-The editable counterparts are in `../TeX/`. These PDFs are compiled from those sources. For mathematical definitions and claims, retain the stated assumptions and validity regime rather than reading a comparison calculation as a completed source derivation.
+The [manuscript family record](../../../Research/manuscript-family.json) identifies the current edition at each stable destination. The editable successors are in [publication](../../publication/). The [original TeX source editions](../TeX/) remain available as history. For mathematical definitions and claims, retain the stated assumptions and validity regime rather than reading a comparison calculation as a completed source derivation.

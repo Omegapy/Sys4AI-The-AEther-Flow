@@ -208,26 +208,38 @@ generation-2 execution origin leaves current applicability unverified. Neither h
 to describe later code.
 
 The app owner runs with `-I -S`, verified helper bytes, bounded execution, denied
-network and denied writes. It imports no arbitrary site packages. Permitted TeX
-is parsed literally; macros and included files are not executed. PDF text comes
-from explicit maintenance in the extraction environment. Isolated lookup accepts
-it only with current project, source, producer and extractor pins plus the exact
-product hash in a completed current-configuration reindex receipt. Missing or
-stale products remain unavailable until an authorized rebuild. Receipt lookup is
-bounded to 200 records and each receipt to 2 MB; exceeding a bound is unavailable,
-not implicit pruning or maintenance.
+network and denied writes. It imports only selected owner modules. The current
+research selection uses Lean declaration and status evidence and bounded Typst
+text. These reads do not execute manuscript or proof code. PDF text comes from
+explicit maintenance in the extraction environment. Lookup requires current
+project, source, producer and extractor pins and an exact product hash in a
+completed current-configuration reindex receipt. It checks at most 200 receipts
+of up to 2 MB each. Missing or stale products remain unavailable until an
+authorized rebuild.
 
 Saved-note coverage is independent of corpus extraction limitations. PDF text
 order, equations, figures and layout still need visual confirmation. Text recall
 does not establish mathematical understanding, all-page review or global PDF
 body indexing.
 
+## Qualified Lean and Typst workflow
+
+The [exact selected runtime](../control_records/physics/runtime-selection-four-module-r7.json) pins Lean 4.34.0, mathlib, Typst 0.15.1, font and bibliography assets, and the local PDF route. The [native delivery profile](../control_records/physics/native-delivery-profiles/delivery-final-native-only-g6-v1.json) binds native compilation and PDF qualification. Its Lean proof path uses a 300-second deadline, 8 GiB observed RSS ceiling and 2,000,000,000-byte structural export limit. The PDF tooling retains its 4 GiB ceiling and 128 MiB staging limit. The existing guard retains its separately scoped five-second and 128 MiB limits.
+
+```sh
+.venv/bin/python -B .agents/skills/memory/scripts/memory.py --project-root "$PWD" search --mode hybrid --limit 10 restProjector_orthogonal
+.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" read urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-rest-projector-assumptions
+.venv/bin/python -I -S -B .agents/skills/ontology/scripts/project_app.py --project-root "$PWD" --open
+```
+
+Use the app's **Close reading session** to revoke the session. The local service stops through **Stop app** or the same launcher with `--stop`. The [active ontology sources](../ONTOLOGY/modules/project/project.jsonld), [formal-status selection](../Research/formal-status.json) and installed memory owner give exact source lineage. The [retired TeX reading guide](../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md) retains the source archive. Current commands produce native output under the qualified owner.
+
 ## External prerequisites and evidence limits
 
 The standards owner requires Darwin `/usr/bin/sandbox-exec`. The reviewed app
 frontend is a separate packaged build; rebuilding it requires the existing
 Node/npm lock and build instructions. Manuscript delivery additionally requires
-the selected TeX/Biber runtime and all-page rendering/review under
+the qualified Typst, native fonts and PDF tools, with all-page rendering and review under
 [the publication policy](../Policies/physics-publication.md). Core environment
 setup installs none of those host tools. Linux, Windows and another Python or
 architecture are not qualified by this host's receipts.

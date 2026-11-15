@@ -16,6 +16,12 @@ import formal_check
 
 WORK=ROOT/'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE'
 
+CURRENT = WORK.parent / 'G6-NATIVE-CUTOVER-QUALIFICATION-WORKER'
+OBSERVATION={'path':str((CURRENT/'qualification-v1/lean_boundary-run.json').relative_to(ROOT)),
+             'sha256':'6eca39910c74c11ccf2668d9d7e21c1428bfa63e54b87f54043a222a0d244e11'}
+IMPORT={'path':str((CURRENT/'qualification-v1/import-qualification.json').relative_to(ROOT)),
+        'sha256':'9bb7b801b4a13a070700f3926571253bf05a6152b736301fe405b9abf435926b'}
+
 class NativeOwnership(unittest.TestCase):
     def test_reused_leader_cannot_adopt_unrelated_children(self):
         original={'pid':12,'ppid':1,'start':[100,2]}
@@ -35,7 +41,7 @@ class NativeOwnership(unittest.TestCase):
 class StoredEvidence(unittest.TestCase):
     def test_actual_observation_rejects_rehashed_policy_and_shadow_environment(self):
         # Retained actual native observation, not a synthetic successful run.
-        row=json.loads((WORK/'round5-probe-lean.json').read_text())
+        row=load_json(reference(OBSERVATION))
         native_observation_context(row,row['profile'])
         for key in ('policy','HOME','LEAN_PATH'):
             changed=copy.deepcopy(row)
@@ -63,14 +69,14 @@ class StoredEvidence(unittest.TestCase):
 class UnifiedObjectView(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        evidence=load_json(WORK/'round5-operational-result.json')
-        cls.profile=evidence['profile'];cls.refs=evidence['compilations'][:2]
+        evidence=load_json(reference(IMPORT))
+        cls.profile=evidence['profile'];cls.refs=[evidence[key] for key in ('compilation','control_run')]
         cls.compilations=[formal_check._execution(r,qualified=False)[0] for r in cls.refs]
         cls.owner=cls.compilations[0]['owner']
 
     @contextmanager
     def view(self):
-        with tempfile.TemporaryDirectory(prefix='r2-object-view-',dir=WORK) as temporary:
+        with tempfile.TemporaryDirectory(prefix='r2-object-view-',dir=CURRENT) as temporary:
             folder=Path(temporary);stage=folder/'stage';stage.mkdir()
             ref,copies,_=formal_check._make_object_view(folder,self.owner,self.refs,self.compilations,self.profile,stage)
             try:yield folder,stage,ref,copies
@@ -112,14 +118,26 @@ class UnifiedObjectView(unittest.TestCase):
             root=ROOT/load_json(reference(ref))['root']
             with self.assertRaisesRegex(RecordError,'formal_view_write_overlap'):self.check(ref,root)
 
-    def test_actual_duplicate_module_and_wrong_filename_rejected(self):
-        duplicate=load_json(WORK/'round5-duplicate-module-ref.json')
-        second=formal_check._execution(duplicate,qualified=False)[0]
+    def test_actual_compilation_duplicate_module_and_wrong_filename_rejected(self):
+        source=self.compilations[0]
         with self.assertRaisesRegex(RecordError,'formal_view_module_collision'):
-            formal_check._view_sources([self.compilations[0],second],self.profile)
-        wrong=copy.deepcopy(self.compilations[0]);wrong['request']['module']='ViewProbe.Wrong'
+            formal_check._view_sources([source,source],self.profile)
+        wrong=copy.deepcopy(source);wrong['request']['module']='ViewProbe.Wrong'
         with self.assertRaisesRegex(RecordError,'formal_view_module_object_mismatch'):
             formal_check._view_sources([wrong],self.profile)
+
+
+class HistoricalEdition(unittest.TestCase):
+    def test_prior_observation_cannot_assert_live_native_runtime(self):
+        row=load_json(WORK/'round5-probe-lean.json')
+        with self.assertRaisesRegex(RecordError,'native_runtime_selection'):
+            native_observation_context(row,row['profile'])
+
+    def test_prior_engineering_objects_are_not_active_qualification(self):
+        evidence=load_json(WORK/'round5-operational-result.json')
+        with self.assertRaisesRegex(RecordError,'formal_toolchain_selection'):
+            formal_check._execution(evidence['compilations'][0],qualified=False)
+
 
 class TrustedReferenceRecognition(unittest.TestCase):
     def test_actual_reference_schema_is_data(self):

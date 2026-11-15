@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from memory_paths import MemoryError, corpus_allowed, require, safe_path, safe_read_bytes
+from memory_paths import MemoryError, corpus_allowed, require, safe_path, safe_read_bytes, tex_sources_allowed
 
 VERSION = 1
 NEUTRAL_SOURCE_TIME = "1970-01-01T00:00:00+00:00"
@@ -19,11 +19,14 @@ def canonical_json(value):
     return (json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
 
-def implementation_inputs():
+def implementation_inputs(config):
     """Only producers of projected identity, text, eligibility and metadata."""
     directory = Path(__file__).resolve().parent
-    names = ("basic_memory_projection.py", "memory_search.py", "memory_normalization.py",
-             "memory_normalize_html.py", "memory_normalize_tex.py", "memory_normalize_pdf.py")
+    names = ["basic_memory_projection.py", "memory_search.py", "memory_normalization.py",
+             "memory_paths.py", "memory_core.py", "memory_formal_status.py", "memory_evidence.py",
+             "memory_normalize_html.py", "memory_normalize_pdf.py"]
+    if tex_sources_allowed(config):
+        names.append("memory_normalize_tex.py")
     return {name: digest((directory / name).read_bytes()) for name in names}
 
 
@@ -82,7 +85,7 @@ def render_projection(root, config, documents):
     manifest = {"schema_version": VERSION, "project_id": config["project"]["id"],
                 "config_sha256": digest(safe_read_bytes(root, "memory.yaml")),
                 "entries": entries, "classification": "rebuildable-projection",
-                "implementation_inputs": implementation_inputs()}
+                "implementation_inputs": implementation_inputs(config)}
     return files, manifest
 
 
@@ -99,9 +102,10 @@ def verify_projection(root, config, manifest=None, *, current_documents=None):
             "projection_config", "Projection configuration is stale.")
     entries = stored.get("entries", [])
     require(isinstance(entries, list), "projection_manifest", "Projection entries must be a list.")
-    require(stored.get("implementation_inputs") == implementation_inputs(), "projection_implementation_changed",
+    producers = implementation_inputs(config)
+    require(stored.get("implementation_inputs") == producers, "projection_implementation_changed",
             "Projection producer versions changed or were not recorded; explicit reindex is required.",
-            {"expected": stored.get("implementation_inputs"), "current": implementation_inputs()})
+            {"expected": stored.get("implementation_inputs"), "current": producers})
     if current_documents is None:
         from memory_search import collect_documents
         current_documents, _ = collect_documents(root, config)

@@ -102,6 +102,10 @@ def owner_read(reader, owner, operation, value=None, *, selection="all"):
             if not isinstance(value, str) or not value.strip() or len(value) > 300 or selection not in ("all", "saved-notes"):
                 raise AppError("invalid_request")
             argv = ["--project-root", str(reader.root), "search", value, "--mode", "lexical", "--limit", "15", "--selection", selection]
+        elif operation == "formal-status":
+            if value is not None:
+                raise AppError("invalid_request")
+            argv = ["--project-root", str(reader.root), "formal-status"]
         else:
             if not isinstance(value, str) or not re.fullmatch(r"MEMORY/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md", value):
                 raise AppError("source_unavailable")

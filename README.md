@@ -45,7 +45,7 @@ The proposed protocol calls for independent checking, recorded sources and assum
 
 ## Reading the manuscripts
 
-The [comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) and its [self-contained TeX source](aether-flow-ontology/aether_flow_ontology.tex) are the **canonical versions**. The eight standalone manuscripts remain available for focused reading and reference. Their source assumptions, outcome categories, and scientific claims are synchronized with the comprehensive document.
+Read the [comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) or its [editable Typst manuscript](aether-flow-ontology/publication/aether_flow_ontology.typ). The [family record](Research/manuscript-family.json) identifies the current delivery and source composition for the comprehensive volume and eight standalone papers. The [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
 
 Start with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence, or the synthesis article for the conceptual argument and AI evaluation design. [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) defines the source proposal. The technical papers supply the adopted GR calculations and their limits.
 

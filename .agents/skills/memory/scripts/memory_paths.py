@@ -157,7 +157,12 @@ def safe_read_bytes(root, rel, *, max_bytes=16_000_000):
 
 EXCLUDED_DIRS = {"projects", "tasks", "roles", "sub-agent-roles", "reference-assets", "memory",
                  ".git", ".hg", ".svn", ".venv", "venv", "node_modules", ".sys4ai", ".agents", ".codex",
-                 "build", "dist", "target", "__pycache__", ".pytest_cache", ".mypy_cache"}
+                 "build", "dist", "target", "__pycache__", ".pytest_cache", ".mypy_cache",
+                 ".lake", "candidates", "staging", "sealed", "historical"}
+
+
+def tex_sources_allowed(config):
+    return config["project"]["id"] != "sys4ai-the-aether-flow"
 
 
 def _glob_match(rel, pattern):
@@ -179,6 +184,8 @@ def corpus_allowed(rel, config):
     if sensitive_path(rel) or any(_fold(p) in EXCLUDED_DIRS or _fold(p).endswith("-depo") or
                                  _fold(p).startswith(".venv") for p in parts):
         return False
+    if PurePosixPath(rel).suffix.casefold() == ".tex" and not tex_sources_allowed(config):
+        return False
     corpus = config["corpus"]
     return any(_glob_match(rel, p) for p in corpus["include"]) and not any(
         _glob_match(rel.casefold(), p.casefold()) for p in corpus["exclude"])
@@ -186,13 +193,24 @@ def corpus_allowed(rel, config):
 
 def iter_corpus(root, config):
     root = project_root(root)
-    found = []
-    # Only permitted top-level source locations are traversed; excluded trees
-    # and their filenames are never returned in retrieval diagnostics.
-    roots = {pattern.split("/", 1)[0] for pattern in config["corpus"]["include"] if "/" in pattern}
+    found = set()
+    includes = config["corpus"]["include"]
+    roots = {pattern.split("/", 1)[0] for pattern in includes if "/" in pattern}
     require(roots <= {"docs", "research", "Research", "aether-flow-ontology"},
             "invalid_corpus", "Unsupported source root.")
-    for dirname in sorted(roots):
+    # Exact selections need no directory discovery. Wildcards retain the
+    # existing confined scan, with build and sealed work absent from descent.
+    wildcard_roots = set()
+    for pattern in includes:
+        if "/" not in pattern:
+            continue
+        if any(char in pattern for char in "*?["):
+            wildcard_roots.add(pattern.split("/", 1)[0])
+        elif corpus_allowed(pattern, config):
+            candidate = safe_path(root, pattern, must_exist=False)
+            if candidate.is_file():
+                found.add(candidate)
+    for dirname in sorted(wildcard_roots):
         base = root / dirname
         if not base.exists() and not base.is_symlink():
             continue
@@ -203,7 +221,9 @@ def iter_corpus(root, config):
             for name in sorted(files):
                 rel = (Path(current) / name).relative_to(root).as_posix()
                 if corpus_allowed(rel, config):
-                    found.append(safe_path(root, rel))
-    if (root / "README.md").exists() and corpus_allowed("README.md", config):
-        found.append(safe_path(root, "README.md"))
+                    found.add(safe_path(root, rel))
+    if corpus_allowed("README.md", config):
+        readme = safe_path(root, "README.md", must_exist=False)
+        if readme.is_file():
+            found.add(readme)
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())

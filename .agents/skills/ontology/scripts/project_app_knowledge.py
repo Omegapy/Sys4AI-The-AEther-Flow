@@ -1,8 +1,72 @@
 """Lazy Knowledge capability and search-first permitted memory reading."""
 from __future__ import annotations
 
-from project_app_sources import AppError, json_bytes, plain, read_bytes
+from project_app_sources import (AppError, FORMAL_STATUS_PATH, PILOT_FORMAL_SOURCE,
+                                 document_bytes, json_bytes, plain, read_bytes, sha)
 from project_app_work import compatibility, owner_read
+
+PILOT_PAPER = "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf"
+PILOT_NARRATIVE = "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ"
+
+
+def _formal_selected(reader):
+    if reader.project_id != "sys4ai-the-aether-flow" or configured(reader, "memory") != "configured":
+        return False
+    try:
+        config = json_bytes(read_bytes(reader.root, "memory.yaml", 65536))
+        included = config["corpus"]["include"]
+        return isinstance(included, list) and FORMAL_STATUS_PATH in included and PILOT_FORMAL_SOURCE in included
+    except (AppError, KeyError, TypeError):
+        return False
+
+
+def formal_status_reference(reader, path):
+    if path != PILOT_PAPER or not _formal_selected(reader):
+        return None
+    return reader.reference("formal-status", FORMAL_STATUS_PATH, "Observer rest projector formal status",
+                            path=FORMAL_STATUS_PATH, status="selected")
+
+
+def formal_status_source(reader, record):
+    config = reader.config()
+    docs = {item["path"]: item for item in config["documents"]}
+    if record["path"] != FORMAL_STATUS_PATH or PILOT_PAPER not in docs or not _formal_selected(reader):
+        raise AppError("source_unavailable")
+    report = owner_read(reader, "memory", "formal-status")
+    status = report.get("status")
+    if status not in ("current", "stale", "unavailable", "historical", "unverified"):
+        raise AppError("owner_unavailable")
+    title = "Observer rest projector formal status"
+    if "source" not in report:
+        return {"status": "partial", "title": title, "path": FORMAL_STATUS_PATH, "freshness": status,
+                "text": "No qualified current formal status observation is available.", "truncated": False}
+    if report["path"] != FORMAL_STATUS_PATH or report["source"]["path"] != PILOT_FORMAL_SOURCE:
+        raise AppError("owner_unavailable")
+    basis = report["local_basis"]
+    summary = [plain(report["freshness_scope"], 500), "Scientific domain: " + plain(report["domain"], 100), ""]
+    for row in report["declarations"]:
+        summary.append(f"{plain(row['name'], 200)} (lines {row['start_line']}–{row['end_line']})")
+        summary.append("Recorded disposition: " + plain(row["disposition"], 80))
+        for name, observation in row["observations"].items():
+            summary.append(f"{name.replace('_', ' ').capitalize()}: {plain(observation['state'], 80)} "
+                           f"({plain(observation['applicability'], 20)} when recorded; "
+                           f"selected basis now {plain(basis[name], 20)}).")
+        summary.append("")
+    summary.extend(plain(item, 500) for item in [*report["assumptions"], *report["limits"]])
+    related = []
+    for path in (PILOT_PAPER, PILOT_NARRATIVE, PILOT_FORMAL_SOURCE):
+        if path not in docs:
+            continue
+        try:
+            data = document_bytes(reader.root, path)
+        except (AppError, UnicodeError):
+            continue
+        related.append(reader.reference("documents", path, docs[path]["title"], path=path,
+                                       sha256=sha(data), status="ready"))
+    text = "\n".join(summary)
+    return {"status": "ready" if status == "current" else "partial", "title": title, "path": FORMAL_STATUS_PATH,
+            "sha256": report["sha256"], "freshness": status, "text": text[:24000], "truncated": len(text) > 24000,
+            "metadata": {"related_sources": related}}
 
 
 def configured(reader, owner):
@@ -54,7 +118,7 @@ def memory(reader, params):
         ref = reader.reference("memory", path, title, path=path, sha256=row.get("sha256"), status="ready", query=query, kind=row.get("kind"), selection=selection)
         items.append({"id": plain(row.get("record_id", row.get("source_identity", path)), 300), "type": "memory" if row.get("kind") == "memory" else "document",
                       "owner": "memory", "title": title, "excerpt": plain(row.get("excerpt", ""), 1500),
-                      "status": plain(row.get("state", "current"), 80), "claim": plain(row.get("claim", {}).get("summary", ""), 1500) if isinstance(row.get("claim"), dict) else plain(row.get("claim", ""), 1500),
+                      "status": plain(row.get("state", row.get("applicability", "current")), 80), "claim": plain(row.get("claim", {}).get("summary", ""), 1500) if isinstance(row.get("claim"), dict) else plain(row.get("claim", ""), 1500),
                       "verified_current": row.get("verified_current") is True, "source": ref})
     return {"status": "partial" if value.get("limitations") else "ready", "items": items,
             "coverage": "Bounded lexical results from eligible saved notes." if selection == "saved-notes" else "Bounded lexical results from the memory owner's permitted corpus.",

@@ -9,7 +9,7 @@ import uuid
 
 from basic_memory_projection import canonical_json, digest, render_projection
 from memory_core import load_config
-from memory_paths import MemoryError, corpus_allowed, project_root, require, safe_path, safe_read_bytes
+from memory_paths import MemoryError, corpus_allowed, project_root, relative_path, require, safe_path, safe_read_bytes
 
 TERMINAL = {"complete", "aborted"}
 
@@ -51,13 +51,41 @@ def _classified(root, config):
                     "unclassified_state", "Index contains unknown or modified content.")
         elif current and kind == "normalized":
             owned = {}
+            retired = set()
             receipts = safe_path(root, config["state"]["maintenance"], must_exist=False, kind="dir")
             if receipts.exists():
                 for receipt in receipts.glob("backend-*.json"):
                     journal = json.loads(safe_read_bytes(root, receipt.relative_to(root).as_posix()))
-                    if journal.get("operation") == "reindex" and journal.get("status") == "complete":
-                        for product in journal.get("normalization", {}).get("products", []):
-                            owned.setdefault(product["path"], set()).add(product["sha256"])
+                    if journal.get("operation") != "reindex" or journal.get("status") != "complete":
+                        continue
+                    products = journal.get("normalization", {}).get("products", [])
+                    for product in products:
+                        owned.setdefault(product["path"], set()).add(product["sha256"])
+                    payload = journal.get("payload", {})
+                    manifest = payload.get("projection_manifest", {})
+                    operation_id = journal.get("operation_id")
+                    if (type(journal.get("schema_version")) is not int or journal["schema_version"] != 1 or
+                            not isinstance(operation_id, str) or
+                            re.fullmatch("[a-f0-9]{32}", operation_id) is None or
+                            receipt.name != f"backend-{operation_id}.json" or
+                            type(payload.get("schema_version")) is not int or payload["schema_version"] != 1 or
+                            payload.get("operation") != "reindex" or
+                            journal.get("payload_sha256") != digest(canonical_json(payload)) or
+                            any(item.get("project_id") != config["project"]["id"]
+                                for item in (journal, payload, manifest))):
+                        continue
+                    if (type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 1
+                            or manifest.get("classification") != "rebuildable-projection"
+                            or not isinstance(manifest.get("entries"), list)):
+                        continue
+                    prior_sources = {(entry["path"], entry["sha256"]) for entry in manifest["entries"]
+                                     if entry.get("kind") == "source"}
+                    # Retain exact older products in place; this classification does not select
+                    # their source or contents for current search or regeneration.
+                    for product in products:
+                        source = product.get("source_path"), product.get("source_sha256")
+                        if source in prior_sources:
+                            retired.add((product["path"], product["sha256"], *source))
             for name in current:
                 require(Path(name).name == name and name.endswith(".json"), "unclassified_state", "Unknown normalization artifact.")
                 product = json.loads(safe_read_bytes(root, rel + "/" + name))
@@ -66,7 +94,7 @@ def _classified(root, config):
                         "unclassified_state", "Sole-copy or unclassified normalization content cannot be replaced.")
                 doc = product["document"]
                 require({"path", "sha256", "source_identity", "extractor", "segments", "kind", "format", "limitations"} <= set(doc)
-                        and isinstance(doc["path"], str) and corpus_allowed(doc["path"], config)
+                        and isinstance(doc["path"], str) and relative_path(doc["path"])
                         and name == digest(doc["path"].encode()) + ".json"
                         and isinstance(doc["sha256"], str) and re.fullmatch("[a-f0-9]{64}", doc["sha256"])
                         and isinstance(doc["extractor"], str) and doc["extractor"]
@@ -75,6 +103,10 @@ def _classified(root, config):
                         and all(isinstance(s, dict) and {"text", "locator", "heading"} <= set(s) for s in doc["segments"])
                         and current[name] in owned.get(rel + "/" + name, set()),
                         "unclassified_state", "Normalization lacks exact path, provenance or completed maintenance ownership.")
+                selected = corpus_allowed(doc["path"], config)
+                historical = (rel + "/" + name, current[name], doc["path"], doc["sha256"])
+                require(selected or (type(product["schema_version"]) is int and historical in retired),
+                        "unclassified_state", "Excluded normalization lacks exact prior project ownership.")
         elif kind == "backend_config":
             require(set(current) <= {"config.json", "certification.json"}, "unclassified_state", "Unknown durable backend configuration must be preserved.")
             if "config.json" in current:

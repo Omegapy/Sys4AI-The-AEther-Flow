@@ -1,0 +1,503 @@
+{
+  "command": [
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+    "-B",
+    ".agents/skills/memory/scripts/memory.py",
+    "--project-root",
+    "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+    "search",
+    "--mode",
+    "hybrid",
+    "--limit",
+    "10",
+    "restProjector_orthogonal"
+  ],
+  "exit": 0,
+  "result": {
+    "historical": false,
+    "limitations": [
+      "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "Research/Problems/observer-rest-projector/migration-v2/incomplete-note.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf: PDF text order, equations, tables and complex layouts require visual confirmation; extracted text is source evidence, not an accepted finding.",
+      "Research/Problems/source-boundary-audit/migration-v2/audit-final.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_consistency.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_dynamics.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_exact_closure_note.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_foundations_final.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_geometry.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_ontology.typ: Text preview. Formal and delivery acceptance require their exact owner evidence.",
+      "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ: Text preview. Formal and delivery acceptance require their exact owner evidence."
+    ],
+    "mode": "hybrid",
+    "mutated": false,
+    "project_id": "sys4ai-the-aether-flow",
+    "results": [
+      {
+        "applicability": "current",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "…pace AEtherFlow.GRBenchmark\nuniverse v\nvariable {V : Type v} [AddCommGroup V] [Module ℝ V]\n\ntheorem restProjector_orthogonal (g : LinearMap.BilinForm ℝ V)\n    (c : ℝ) (u v : V) (hc : 0 < c) (hu : g u u = -(c ^ 2)) :\n    g u (restProjector g c u v) = 0 := by\n  simp only [restProjector, map_add, map_smul, smul_eq_mul, hu]\n  field_simp [ne_of_gt hc]\n  <;> ring\n\ntheorem restProjector_idempotent (g : LinearMap.BilinForm ℝ V)\n    (c : ℝ) (u v : V) (hc : 0 < c) (hu : g u u = -(c ^ 2)) :\n    restProjector g c u (restProjector g c u v) = restProjector g c u v := by\n  calc\n    restProjector g c u (restProjector g c u v) =\n        restProjector g c u v + (g u (restProjector g c u v) / c ^ 2) • u := rfl…",
+        "formal_evidence": {
+          "assumptions": [
+            "V is a real vector space and g is a real bilinear form.",
+            "The observer u and real c satisfy c > 0 and g(u,u) = −c². The pairing keeps u in the first slot."
+          ],
+          "declarations": [
+            {
+              "disposition": "formalized_checked",
+              "end_line": 20,
+              "name": "AEtherFlow.GRBenchmark.restProjector_orthogonal",
+              "observations": {
+                "correspondence": {
+                  "applicability": "current",
+                  "state": "reviewed"
+                },
+                "delivery": {
+                  "applicability": "current",
+                  "state": "accepted_result"
+                },
+                "proof": {
+                  "applicability": "current",
+                  "state": "passed"
+                },
+                "scientific_review": {
+                  "applicability": "current",
+                  "state": "checked_within_stated_scope"
+                },
+                "statement": {
+                  "applicability": "current",
+                  "state": "passed"
+                }
+              },
+              "start_line": 15
+            },
+            {
+              "disposition": "formalized_checked",
+              "end_line": 30,
+              "name": "AEtherFlow.GRBenchmark.restProjector_idempotent",
+              "observations": {
+                "correspondence": {
+                  "applicability": "current",
+                  "state": "reviewed"
+                },
+                "delivery": {
+                  "applicability": "current",
+                  "state": "accepted_result"
+                },
+                "proof": {
+                  "applicability": "current",
+                  "state": "passed"
+                },
+                "scientific_review": {
+                  "applicability": "current",
+                  "state": "checked_within_stated_scope"
+                },
+                "statement": {
+                  "applicability": "current",
+                  "state": "passed"
+                }
+              },
+              "start_line": 22
+            }
+          ],
+          "domain": "adopted_gr_benchmark",
+          "freshness_scope": "Selected local bytes rechecked. Full proof, review and delivery observations were recorded separately by their owners.",
+          "limits": [
+            "The result is pointwise rest-space algebra in the adopted General Relativity benchmark.",
+            "Source-to-spacetime recovery, global slicing and general image dimension remain open.",
+            "The exact accepted local pilot PDF contains 2 independently inspected pages.",
+            "The incomplete example retains its explicitly unresolved research-draft channel."
+          ],
+          "local_basis": {
+            "correspondence": "current",
+            "delivery": "current",
+            "proof": "current",
+            "scientific_review": "current",
+            "statement": "current"
+          },
+          "module": "AEtherFlow.GRBenchmark.RestSpace",
+          "path": "Research/formal-status.json",
+          "selection_sha256": "efdea1d0322a236019c0725b24529fcddaba5259b410ebae601a2287ca95623e",
+          "sha256": "11de877e8a783027a9ac98026739c4e2bfb489a3665dbb25e3e4d2ee05d75e13",
+          "source": {
+            "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+            "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+          },
+          "status": "current"
+        },
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean:1",
+        "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+        "representations": [
+          {
+            "applicability": "current",
+            "locator": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean:1",
+            "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+            "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+          }
+        ],
+        "score": 1.2472170272055905,
+        "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da",
+        "source_identity": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean"
+      },
+      {
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "…on -B .agents/skills/memory/scripts/memory.py --project-root \"$PWD\" search --mode hybrid --limit 10 restProjector_orthogonal\n.venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root \"$PWD\" read urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-rest-projector-assumptions\n.venv/bin/python -I -S -B .agents/skills/ontology/scripts/project_app.py --project-root \"$PWD\" --open\n```\n\nUse the app's **Close reading session** to revoke the session. The local service stops through **Stop app** or the same launcher with `--stop`. The [active ontology sources](../ONTOLOGY/modules/project/project.jsonld), [formal-status selection](../Research/formal-status.json) and installed…",
+        "heading": "Qualified Lean and Typst workflow",
+        "kind": "source",
+        "limitations": [],
+        "line": 225,
+        "locator": "docs/sys4ai-runtime.md:225",
+        "path": "docs/sys4ai-runtime.md",
+        "representations": [
+          {
+            "locator": "docs/sys4ai-runtime.md:225",
+            "path": "docs/sys4ai-runtime.md",
+            "sha256": "7e10e801ee0888e105af01e2262d21ef89c35d982e68e63a7fa62357c6653e19"
+          }
+        ],
+        "score": 0.8752080878023539,
+        "sha256": "7e10e801ee0888e105af01e2262d21ef89c35d982e68e63a7fa62357c6653e19",
+        "source_identity": "docs/sys4ai-runtime.md"
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "// Native migration of the frozen comprehensive source.\n#import \"/aether-flow-ontology/publication/shared/paper.typ\": ink\n#import \"/aether-flow-ontology/publication/shared/notation.typ\": Sub, PhiSrc, Order, Ph, Proj, TT, dd\n#let timedotdot(body) = math.accent(body, \"̈\")\n#let boxed(body) = box(stroke: 0.5pt + ink, inset: (x: 4pt, y: 5pt), math.display(body))\n#let equation-reference(name) = ref(label(name), supplement: none)\n#set document(title: \"Æther-flow Ontology and Relativistic Framework\", description: \"Foundations, effective dynamics, consistency, relativistic predictions, and observer geometry\", author: (), date: none)\n#set text(font: \"Libertinus Serif\", size: 11pt, lang: \"en\", region: …",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/publication/aether_flow_ontology.typ:1",
+        "path": "aether-flow-ontology/publication/aether_flow_ontology.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "aether-flow-ontology/publication/aether_flow_ontology.typ:1",
+            "path": "aether-flow-ontology/publication/aether_flow_ontology.typ",
+            "sha256": "b110a2b580a346d86bfdde8cb3ff5acfb411e372cd7f9cbd59a903ab722a5308"
+          }
+        ],
+        "score": 0.7715908064475272,
+        "sha256": "b110a2b580a346d86bfdde8cb3ff5acfb411e372cd7f9cbd59a903ab722a5308",
+        "source_identity": "aether-flow-ontology/publication/aether_flow_ontology.typ"
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "#import \"/aether-flow-ontology/publication/shared/paper.typ\": paper, references\n#import \"/aether-flow-ontology/publication/shared/notation.typ\": Aether, Aflow\n\n#let boxed(body) = box(stroke: 0.5pt + black, inset: (x: 4pt, y: 6pt), math.display(body))\n#let timedotdot(body) = math.accent(body, \"̈\")\n#let eqref(name) = [(#ref(label(name), supplement: none))]\n\n#show: paper.with(\n  title: \"Observer Congruences and the Geometry of Flow\",\n  short-title: \"Geometry\",\n  abstract: [A timelike observer congruence gives flow language a precise meaning within general relativity. Its expansion, shear, vorticity, and acceleration describe different aspects of neighboring observer motion, not an independently…",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/publication/aether_flow_geometry.typ:1",
+        "path": "aether-flow-ontology/publication/aether_flow_geometry.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "aether-flow-ontology/publication/aether_flow_geometry.typ:1",
+            "path": "aether-flow-ontology/publication/aether_flow_geometry.typ",
+            "sha256": "dd2beff0f8c300dff8c32146f01386a6fb8f5ba5b3b069d7e815965d3dc1d12d"
+          }
+        ],
+        "score": 0.7531015669109138,
+        "sha256": "dd2beff0f8c300dff8c32146f01386a6fb8f5ba5b3b069d7e815965d3dc1d12d",
+        "source_identity": "aether-flow-ontology/publication/aether_flow_geometry.typ"
+      },
+      {
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "Æther-flow and General Relativity\nObserver rest-space projector\nResearch edition · exact pointwise algebra in the adopted GR benchmark\nAbstract\nLet 𝑉 be a real vector space, 𝑔 a real bilinear form, and 𝑐> 0. If 𝑔(𝑢, 𝑢) = −𝑐2, the map 𝑃(𝑣) = 𝑣+\n(𝑔(𝑢,𝑣)\n𝑐2 )𝑢 satisfies 𝑔(𝑢, 𝑃(𝑣)) = 0 and 𝑃(𝑃(𝑣)) = 𝑃(𝑣) for every 𝑣∈𝑉. The first identity follows by \ncancellation using the normalization; the second uses the first. A concrete real product-space example \nsatisfies the hypotheses and has a nonzero fixed vector. The checked result is pointwise algebra within \nthe separately adopted General Relativity (GR) benchmark. It establishes no source-to-spacetime recon­\nstruction, global spatial slicing, or ge…",
+        "heading": "Page 1",
+        "kind": "source",
+        "limitations": [
+          "PDF text order, equations, tables and complex layouts require visual confirmation; extracted text is source evidence, not an accepted finding."
+        ],
+        "locator": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf#page=1",
+        "page": 1,
+        "path": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf",
+        "representations": [
+          {
+            "locator": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf#page=1",
+            "path": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf",
+            "sha256": "dbe2cae02b6712a49497aaff7f0048453cc4de4e1ad8518b20b3058ab87c13e4"
+          }
+        ],
+        "score": 0.7345161058946132,
+        "sha256": "dbe2cae02b6712a49497aaff7f0048453cc4de4e1ad8518b20b3058ab87c13e4",
+        "source_identity": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf"
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "#import \"/aether-flow-ontology/publication/shared/paper.typ\": paper, references\n#import \"/aether-flow-ontology/publication/shared/notation.typ\": Aether, Aflow, TheoryProgram, Sub, PhiSrc\n#import \"shared/source-boundary.typ\": arena-definition, unresolved-flow-definition\n#import \"shared/benchmark-scope.typ\": adopted-spacetime-conventions, clock-coordinate-components\n#import \"shared/research-protocol.typ\": audit-and-construction, outcome-definitions\n\n#show: paper.with(\n  title: \"Ontology: Foundations\",\n  short-title: \"Foundations\",\n  abstract: [\n    The Æther / Æther-flow framework asks whether spatial and temporal relations can be recovered from intrinsic ordered motion in a proposed four-dime…",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/publication/aether_flow_foundations_final.typ:1",
+        "path": "aether-flow-ontology/publication/aether_flow_foundations_final.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "aether-flow-ontology/publication/aether_flow_foundations_final.typ:1",
+            "path": "aether-flow-ontology/publication/aether_flow_foundations_final.typ",
+            "sha256": "2953a979b3a1ddb5c270cf74d50facfc6b36bdf59c600b7a05afea31423afb1a"
+          }
+        ],
+        "score": 0.717123308887949,
+        "sha256": "2953a979b3a1ddb5c270cf74d50facfc6b36bdf59c600b7a05afea31423afb1a",
+        "source_identity": "aether-flow-ontology/publication/aether_flow_foundations_final.typ"
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "#import \"/aether-flow-ontology/publication/shared/paper.typ\": paper, references\n#show: paper.with(\n  title: \"Observer rest-space projector\",\n  subtitle: \"Research edition · exact pointwise algebra in the adopted GR benchmark\",\n  short-title: \"Observer projector\",\n  revision: \"16 October 2026\",\n  abstract: [\n    Let $V$ be a real vector space, $g$ a real bilinear form, and $c > 0$.\n    If $g(u,u) = -c^2$, the map $P(v) = v + (g(u,v)/c^2) u$ satisfies\n    $g(u,P(v)) = 0$ and $P(P(v)) = P(v)$ for every $v in V$.\n    The first identity follows by cancellation using the normalization; the\n    second uses the first. A concrete real product-space example satisfies the\n    hypotheses and has a nonze…",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ:1",
+        "path": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ:1",
+            "path": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ",
+            "sha256": "e90a69477ed98237da02d13263577e24000c9c5258bf0d2888ad1ff4c467ee31"
+          }
+        ],
+        "score": 0.7143231646946333,
+        "sha256": "e90a69477ed98237da02d13263577e24000c9c5258bf0d2888ad1ff4c467ee31",
+        "source_identity": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ"
+      },
+      {
+        "authority": "Source data; inspect current governing sources before acting.",
+        "claim": {
+          "level": "verified_outcome",
+          "summary": "A scoped accepted PDF can deliver both Lean-checked observer-projector identities while keeping the frozen question, formal evidence, reviewed Typst correspondence and delivery version independently traceable."
+        },
+        "confidence": "high",
+        "diagnostics": [],
+        "evidence": {
+          "current_applicability": "current",
+          "diagnostics": [],
+          "durable": true,
+          "historical_support": "supported",
+          "verifications": [
+            {
+              "applicability": "current",
+              "artifacts": [
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca",
+                  "expected_sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca",
+                  "historical_support": "supported",
+                  "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "6780c2dbbacc8e4cd4fe014157b7791febad146ff21b6f3c67da83a53705ead1",
+                  "expected_sha256": "6780c2dbbacc8e4cd4fe014157b7791febad146ff21b6f3c67da83a53705ead1",
+                  "historical_support": "supported",
+                  "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/observer-rest-projector-installed-validation.json",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/observer-rest-projector-installed-validation.json"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "831cb3cb58b16d7ea1cc936ec281bf600184a8acb6d46e3ebe7dd07ee19cdfe0",
+                  "expected_sha256": "831cb3cb58b16d7ea1cc936ec281bf600184a8acb6d46e3ebe7dd07ee19cdfe0",
+                  "historical_support": "supported",
+                  "path": "Research/Problems/observer-rest-projector/migration-v2/research-manifest.json",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Research/Problems/observer-rest-projector/migration-v2/research-manifest.json"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "60fd7f951bed2448c9136ac836734acae6019381b90570c0c784aaf028c0dd0c",
+                  "expected_sha256": "60fd7f951bed2448c9136ac836734acae6019381b90570c0c784aaf028c0dd0c",
+                  "historical_support": "supported",
+                  "path": "Research/Problems/observer-rest-projector/migration-v2/results.json",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Research/Problems/observer-rest-projector/migration-v2/results.json"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "e90a69477ed98237da02d13263577e24000c9c5258bf0d2888ad1ff4c467ee31",
+                  "expected_sha256": "e90a69477ed98237da02d13263577e24000c9c5258bf0d2888ad1ff4c467ee31",
+                  "historical_support": "supported",
+                  "path": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "dbe2cae02b6712a49497aaff7f0048453cc4de4e1ad8518b20b3058ab87c13e4",
+                  "expected_sha256": "dbe2cae02b6712a49497aaff7f0048453cc4de4e1ad8518b20b3058ab87c13e4",
+                  "historical_support": "supported",
+                  "path": "Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da",
+                  "expected_sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da",
+                  "historical_support": "supported",
+                  "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean"
+                },
+                {
+                  "current_applicability": "current",
+                  "current_sha256": "c0a540871c4a6318df20231955062e54406ad2d1c70ba60817bd95ac40f1f990",
+                  "expected_sha256": "c0a540871c4a6318df20231955062e54406ad2d1c70ba60817bd95ac40f1f990",
+                  "historical_support": "supported",
+                  "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/promote-final-companions/LAYOUT-REVIEW.json",
+                  "retained": true,
+                  "retained_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/retained/Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/promote-final-companions/LAYOUT-REVIEW.json"
+                }
+              ],
+              "companion": null,
+              "current_applicability": "current",
+              "diagnostics": [],
+              "durable": true,
+              "historical_support": "supported",
+              "observed_at": "2026-11-14T13:21:35.036882+00:00",
+              "receipt_path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/verification.json",
+              "receipt_sha256": "af7fc080f80b9c54915b62680176b04051468921088a11367a20ecf1bacc504c"
+            }
+          ],
+          "verified_current": true
+        },
+        "excerpt": "Keep the checked observer projector attached to its exact native edition\n## Observation\n\nThe final observer rest-space projector edition links the exact Lean orthogonality and idempotence results to reviewed Typst labels and the native PDF. The installed research v2 reader returned both results with current statement, proof and build status after the exact five-file publication. The incomplete source example and source-boundary audit kept their draft status.\n\n## Applicability\n\nUse the frozen question, admitted proof and typed result as the scientific references. Keep the exact narrative, independent all-page review and stable PDF tied to their own delivery record. When the selected input cha…",
+        "heading": "Keep the checked observer projector attached to its exact native edition",
+        "kind": "memory",
+        "limitations": [
+          "The two identities use pointwise real bilinearity, c > 0, and g(u,u) = −c² in the adopted GR benchmark.",
+          "Source-to-spacetime reconstruction, global slicing, image dimension for arbitrary V and gravitational dynamics remain open.",
+          "The incomplete example and source-boundary audit are private research drafts. This receipt covers local typed validation and delivery."
+        ],
+        "locator": "MEMORY/MEM-20261114-5C8D7D58.md",
+        "path": "MEMORY/MEM-20261114-5C8D7D58.md",
+        "record_id": "MEM-20261114-5C8D7D58",
+        "representations": [
+          {
+            "locator": "MEMORY/MEM-20261114-5C8D7D58.md",
+            "path": "MEMORY/MEM-20261114-5C8D7D58.md",
+            "sha256": "0c3a52f281c8ccb615f3367eee806e1c36626a8dc7d061e7b7754a5fc53d6486"
+          }
+        ],
+        "score": 0.6881172160428246,
+        "sha256": "0c3a52f281c8ccb615f3367eee806e1c36626a8dc7d061e7b7754a5fc53d6486",
+        "source_identity": "MEM-20261114-5C8D7D58",
+        "sources": [
+          {
+            "kind": "verification",
+            "locator": "document",
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-capture/verification.json",
+            "sha256": "af7fc080f80b9c54915b62680176b04051468921088a11367a20ecf1bacc504c"
+          },
+          {
+            "kind": "source",
+            "locator": "lines:93-109",
+            "path": "Research/Problems/observer-rest-projector/migration-v2/exposition-final.typ",
+            "sha256": "e90a69477ed98237da02d13263577e24000c9c5258bf0d2888ad1ff4c467ee31"
+          },
+          {
+            "kind": "source",
+            "locator": "lines:15-30",
+            "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+            "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+          }
+        ],
+        "state": "active",
+        "verified_current": true
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "#import \"/aether-flow-ontology/publication/shared/paper.typ\": paper, references\n#import \"/aether-flow-ontology/publication/shared/notation.typ\": Sub, PhiSrc, dd\n#import \"/aether-flow-ontology/publication/shared/benchmark-scope.typ\": adopted-spacetime-conventions, clock-coordinate-components\n#import \"/aether-flow-ontology/publication/shared/source-boundary.typ\": arena-definition, unresolved-flow-definition\n#import \"/aether-flow-ontology/publication/shared/research-protocol.typ\": audit-and-construction, outcome-definitions\n#import \"/aether-flow-ontology/publication/shared/dark-energy-specification.typ\": dark-energy-specification\n\n#let anchor(name) = [#metadata(name) #label(name)]\n#let display(…",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ:1",
+        "path": "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ:1",
+            "path": "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ",
+            "sha256": "a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269"
+          }
+        ],
+        "score": 0.6798405162513586,
+        "sha256": "a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269",
+        "source_identity": "aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ"
+      },
+      {
+        "applicability": "unverified",
+        "authority": "Source data; inspect current governing sources before acting.",
+        "diagnostics": [],
+        "excerpt": "#import \"/aether-flow-ontology/publication/shared/paper.typ\": paper, references\n#import \"/aether-flow-ontology/publication/shared/notation.typ\": Aether, Aflow, Sub, PhiSrc, Ph, dd\n\n#let eqref(name) = [(#ref(label(name), supplement: none))]\n#let anchor(name) = [#metadata(name) #label(name)]\n#let display(body) = block(breakable: false, above: 0.55em, below: 0.6em, body)\n#let timedotdot(body) = math.accent(body, \"̈\")\n\n#show: paper.with(\n  title: \"Relativistic Recovery and\\nOperational Predictions\",\n  short-title: \"Relativistic recovery\",\n  abstract: [The effective #Aflow model adopts general relativity (GR), so corresponding predictions agree when matter, constants, allowed solutions and measur…",
+        "heading": "Source",
+        "kind": "source",
+        "limitations": [
+          "Text preview. Formal and delivery acceptance require their exact owner evidence."
+        ],
+        "line": 1,
+        "locator": "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ:1",
+        "path": "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ",
+        "representations": [
+          {
+            "applicability": "unverified",
+            "locator": "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ:1",
+            "path": "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ",
+            "sha256": "f803bf1bf88416a388f16cbf12794040d2856ecd1d864eb09a0b97b6260035ce"
+          }
+        ],
+        "score": 0.671408848625374,
+        "sha256": "f803bf1bf88416a388f16cbf12794040d2856ecd1d864eb09a0b97b6260035ce",
+        "source_identity": "aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ"
+      }
+    ],
+    "selection": "all",
+    "status": "ok"
+  },
+  "observed_at": "2026-11-14T18:38:08.308681+00:00",
+  "unchanged_read_inputs": {
+    "memory.yaml": "9730ebb172158e89d4bd4290d8de10bad979b688df30660bda740fead7b812ee",
+    ".sys4ai/memory/backend-config/certification.json": "2d5e2a647366877aafa1195ec02cab92b87bb2661043426ce62500b10a383c9a",
+    ".sys4ai/memory/index/basic-memory.db": "0f31882eec37864e002a275c46a905e720d1dee87c43678400810788d6df28f9",
+    ".sys4ai/memory/projection/manifest.json": "6952fb10a50733b290abf14786d2d6f22a0e8b796f3d2a845bf0858ce28d3d07"
+  },
+  "task_revision": 2704
+}

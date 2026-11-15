@@ -39,7 +39,11 @@ def contract_name(slot, scope=SID, edition=None):
 
 
 def contract(slot, scope=SID, edition=None):
-    return ref(MANAGER / contract_name(slot, scope, edition))
+    name = contract_name(slot, scope, edition)
+    retained = MANAGER / (name.removesuffix('.json') + '-retained-plan.json')
+    if retained.is_file():
+        return ref(retained)
+    return ref(MANAGER / name)
 
 
 def native_font_inputs(common):
@@ -65,10 +69,14 @@ def role_protocol(scope, function, work, release_directory):
     ready.append('shared_import_support_sha256')
     return {
         'ready_fields': ready,
-        'ready_values': ('List the font digests and any fitted mapped-evidence digests in contract order. Candidate, review and selected '
+        'ready_values': ('Use selected_input_count for the number of exact common_packet.source_and_formal_evidence references actually '
+                         'reopened. List font digests and any fitted mapped-evidence digests in contract order. Candidate, review and selected '
                          'source maps use contract keys and digest strings. Include shared_import_support_sha256 when the contract includes '
-                         'shared_import_support. Return your actual native turn settings and identity. '
-                         'Isolated launches include the requested exact context-isolation attestation. Keep bootstrap read-only.'),
+                         'shared_import_support. For mapped_evidence_sha256, use exact_evidence, in exact_evidence order. '
+                         'Return your actual native turn settings and identity. '
+                         'Keep bootstrap read-only.'),
+        'isolated_ready_attestation': {'fork': 'none', 'inherited_parent_history': False,
+                                       'peer_candidate_or_verdict_seen': False, 'prior_project_conversation_visible': False},
         'admission_path': f'{release_directory}/{phase}-owner-admission-r{{revision}}.json',
         'checkpoint_path': f'{work}/round1/checkpoints/{phase}-admission-r{{revision}}.json',
         'checkpoint_fields': ['task', 'plan', 'binding', 'scope', 'retained_admission', 'before_start', 'before_shared_interface'],
@@ -187,6 +195,13 @@ def reserve(reviews=False, *, scope=SID, import_support=None, review_protocol=No
         objective = f'Independently verify the exact mapped {label} candidate against all original criteria.' if reviews else baseline['objective']
         deliverable = ('Immutable independent first assessment, exact candidate-version findings, pass or precise correction, and terminal process evidence.'
                        if reviews else baseline['deliverable'])
+        protocol = role_protocol(scope, function, work, releases)
+        if not reviews and (import_support is not None or scope == 'CLOSURE-NOTE'):
+            protocol['checkpoint_fields'].extend(('shared_owner_evidence', 'verified_owner_evidence_count'))
+            protocol['admission_procedure'].insert(-1, (
+                'When owner admission includes shared_owner_evidence, read its exact reference and every item in its exact_references. '
+                'Bind shared_owner_evidence to that reference and verified_owner_evidence_count to the exact number reopened in the checkpoint.'
+            ))
         exact = preserve(contract_file, {
             'task_id': current['task_id'], 'execution_id': o['execution_id'], 'generation': o['generation'], 'subtask_id': scope,
             'assignment_id': assignment, 'native_id': native, 'slot': slot, 'function': function,
@@ -194,7 +209,7 @@ def reserve(reviews=False, *, scope=SID, import_support=None, review_protocol=No
             'baseline': baseline_ref, 'inputs': baseline['inputs'], 'common_packet': common_ref, 'memory': memory_ref, 'policy': policy_ref,
             'owner_predecessor': predecessor, 'work': work, 'release_directory': releases, 'reads': reads, 'writes': [work],
             'native_font_inputs': font_inputs,
-            'role_protocol': role_protocol(scope, function, work, releases),
+            'role_protocol': protocol,
             **({'procedure': procedure} if procedure is not None else {}),
             **({'native_context': 'isolated_empty_history'} if isolated else {}),
             'protected': baseline['protected'], 'objective': objective, 'perspective': logical['perspective'],
@@ -222,8 +237,8 @@ def reserve(reviews=False, *, scope=SID, import_support=None, review_protocol=No
     print(json.dumps({'contracts': result, 'task': ref(TASK), 'revision': current['revision']}), flush=True)
 
 
-def observe_spawn(slot, *, scope=SID, edition=None):
-    details = load(contract(slot, scope, edition))
+def observe_spawn(slot, *, scope=SID, edition=None, fitted_contract=None):
+    details = load(fitted_contract or contract(slot, scope, edition))
     native = details['native_id']
     short = native.rsplit('/', 1)[-1]
     calls, observed = {}, None
@@ -234,17 +249,19 @@ def observe_spawn(slot, *, scope=SID, edition=None):
             args = json.loads(item['arguments'])
             if args.get('task_name') == short:
                 expected_fork = 'none' if details.get('native_context') == 'isolated_empty_history' or edition == 'ISOLATED' else 'all'
-                assert args.get('fork_turns', 'all') == expected_fork
+                fork = args.get('fork_turns', 'all')
+                assert fork == expected_fork or (fork == 'none' and details['function'] in ('senior', 'implementer'))
                 assert not {'model', 'reasoning_effort'} & set(args)
-                calls[call] = digest
+                calls[call] = (digest, fork)
         if item.get('type') == 'function_call_output' and call in calls:
             try:
                 result = json.loads(item['output'])
             except (json.JSONDecodeError, TypeError):
                 continue
             assert result == {'task_name': native} and observed is None
+            call_digest, fork = calls[call]
             observed = {'receipt': {'tool': 'collaboration.spawn_agent', 'result': result},
-                        'native_call_row_sha256': calls[call], 'native_output_row_sha256': digest}
+                        'native_call_row_sha256': call_digest, 'native_output_row_sha256': digest, 'fork_turns': fork}
     assert observed is not None
     task = state()
     assignment = details['assignment_id']
@@ -255,9 +272,9 @@ def observe_spawn(slot, *, scope=SID, edition=None):
         'Confirm the actual inherited settings and paired role and input reads.')
 
 
-def observe_ready(slot, ack, *, scope=SID, edition=None):
+def observe_ready(slot, ack, *, scope=SID, edition=None, fitted_contract=None):
     task = state()
-    contract_ref = contract(slot, scope, edition)
+    contract_ref = fitted_contract or contract(slot, scope, edition)
     details = load(contract_ref)
     assignment = details['assignment_id']
     current = task['orchestration']['assignments'][assignment]
@@ -265,8 +282,12 @@ def observe_ready(slot, ack, *, scope=SID, edition=None):
     assert ack['native_id'] == current['native_id'] == details['native_id']
     assert ack['contract_sha256'] == contract_ref['sha256'] and ack['read_only'] and not ack['failed_reads']
     assert ack['common_sha256'] == details['common_packet']['sha256']
-    assert all(ack[k + '_sha256'] == details[k]['sha256'] for k in ('baseline', 'memory', 'policy'))
-    assert ack['selected_input_count'] == len(load(details['common_packet'])['source_and_formal_evidence'])
+    required = ('baseline', 'policy') if details['function'] == 'worker' else ('baseline', 'memory', 'policy')
+    assert all(ack[k + '_sha256'] == details[k]['sha256'] for k in required)
+    if details['function'] == 'worker':
+        assert ack['selected_input_count'] == details['exact_input_count']
+    else:
+        assert ack['selected_input_count'] == len(load(details['common_packet'])['source_and_formal_evidence'])
     if 'native_font_inputs' in details:
         assert ack['native_font_inputs_sha256'] == [item['sha256'] for item in details['native_font_inputs']]
     if 'shared_import_support' in details:
@@ -286,14 +307,19 @@ def observe_ready(slot, ack, *, scope=SID, edition=None):
         assert ack['synthesis_sha256'] == details['synthesis']['sha256']
         assert ack['selected_source_digests'] == {path: item['source']['sha256'] for path, item in details['selected_sources'].items()}
     native = inspect_identity(ack)
-    if details.get('native_context') == 'isolated_empty_history' or edition == 'ISOLATED':
+    spawn = list(MANAGER.glob(f'{assignment}-observed-spawn-r*.json'))
+    assert len(spawn) <= 1
+    actual_fork = load(ref(spawn[0])).get('fork_turns') if spawn else None
+    if details.get('native_context') == 'isolated_empty_history' or edition == 'ISOLATED' or actual_fork == 'none':
         from relativistic_review_isolation import verify_isolated_context
         native['isolated_context'] = verify_isolated_context(ack, native)
     exact = preserve(f'{assignment}-verified-ready.json', {'native_ready': ack, 'observed': native})
+    next_step = ('Admit the exact current scoped worker.' if details['function'] == 'worker'
+                 else 'Admit both independent actors on the same fixed current Task and Plan heads.')
     put(task, 'assignment.reads', {'assignment_id': assignment, 'role_reads': {'agents_sha256': ack['agents_sha256'],
         'role_sha256': ack['role_sha256'], 'evidence': f'Exact native settings, paired role reads and identical {scope.title()} input {exact["path"]} SHA-256 {exact["sha256"]}.'}},
         f'Verified the actual {scope.title()} {details["function"]} {slot} role and current-input reads.', f'Actual native and READY evidence SHA-256 {exact["sha256"]}.',
-        'Admit both independent actors on the same fixed current Task and Plan heads.')
+        next_step)
 
 
 def admission(release=False, reviews=False, *, scope_id=SID, unit_id=UNIT, edition=None):

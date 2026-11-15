@@ -251,6 +251,10 @@ def question(value, reads=None, documents=None):
 
 
 def formal(ref, reads=None, *, statement=None):
+    return _formal(ref, reads, statement=statement)
+
+
+def _formal(ref, reads=None, *, statement=None, checks=None):
     value = leaf(ref, 'formal_check', reads)
     exact_refs(value, reads)
     t = target(value['target'], reads)
@@ -281,6 +285,30 @@ def formal(ref, reads=None, *, statement=None):
         require(statement['target'] == value['target'] and statement['export'] in value['exports'],
                 'formal_statement_binding')
         locator(statement, reads, proof=True)
+    if checks is not None:
+        checks.require(ref, reads)
+        return None
+    return _observed_formal(ref, reads)
+
+
+class _FormalReadRequirements:
+    """Collect exact structural proof work for one complete delivery inspection."""
+
+    def __init__(self):
+        self._required = {}
+
+    def require(self, ref, reads):
+        scope = None if reads is None else tuple(reads)
+        self._required.setdefault((ref['path'], ref['sha256'], scope), dict(ref))
+
+    def validate(self):
+        # No earlier successful proof is assumed current. This runs the
+        # complete owner once per exact package and grant in this operation.
+        for (_, _, scope), ref in self._required.items():
+            _observed_formal(ref, scope)
+
+
+def _observed_formal(ref, reads):
     try:
         adapter = importlib.import_module('formal_check')
     except ModuleNotFoundError as exc:
@@ -312,10 +340,29 @@ def formal_statement(statement, reads=None):
     return observed
 
 def current_delivery(delivery, sources, reads=None):
+    return _current_delivery(delivery, sources, reads)
+
+
+def _current_delivery(delivery, sources, reads=None, *, checked=None):
     from source_records import freshness
     shape(delivery,'delivery'); exact_refs(delivery,reads)
     record = load_json(reference(delivery['record'], reads))
-    observed = freshness(reference(delivery['manifest'],reads), record['owner'], checkpoint='final_delivery')
+    manifest = reference(delivery['manifest'], reads)
+    if checked is None:
+        observed = freshness(manifest, record['owner'], checkpoint='final_delivery')
+    else:
+        key = (identity(delivery['manifest']), identity(delivery['record']))
+        if key not in checked:
+            root = safe_relative(load_json(manifest)['delivery_root'])
+            path = local_path(ROOT / root / 'current.json', regular=True)
+            pointer = {'path':str(path.relative_to(ROOT)), 'sha256':sha(path)}
+            observed = freshness(manifest, record['owner'], checkpoint='final_delivery')
+            for ref in (delivery['record'], delivery['manifest'], pointer):
+                reference(ref)
+            checked[key] = (observed, pointer, delivery['manifest'], delivery['record'])
+        else:
+            observed, pointer, _, _ = checked[key]
+            reference(pointer)
     require(observed['status'] == 'current' and
             {k:observed['record'][k] for k in ('path','sha256')} == delivery['record'], 'document_delivery_not_current')
     doc = next((d for d in record['documents'] if d['id'] == delivery['document_id']), None)
@@ -326,6 +373,10 @@ def current_delivery(delivery, sources, reads=None):
 
 
 def correspondence(ref, document, results, reads=None, *, accepted=False):
+    return _correspondence(ref, document, results, reads, accepted=accepted)
+
+
+def _correspondence(ref, document, results, reads=None, *, accepted=False, checks=None):
     value = leaf(ref,'correspondence',reads); exact_refs(value,reads); owner(value['reviewer'])
     require(value['document_id'] == document['document_id'] and value['composition'] == document['composition'],
             'correspondence_document')
@@ -349,7 +400,10 @@ def correspondence(ref, document, results, reads=None, *, accepted=False):
         if row['evidence_kind'] in ('formal','conditional_formal'):
             require(row['result_id'] is not None, 'correspondence_formal_result_required')
             for r in row['evidence']:
-                formal(r, reads, statement=results[row['result_id']]['statement'])
+                if checks is None:
+                    formal(r, reads, statement=results[row['result_id']]['statement'])
+                else:
+                    _formal(r, reads, statement=results[row['result_id']]['statement'], checks=checks)
     if accepted:
         require(value['review_state'] == 'reviewed' and not value['findings'], 'correspondence_review_pending')
         require(set(value['checked_dimensions']) == {'quantifiers','premises','domain','precision','locality',
@@ -360,6 +414,10 @@ def correspondence(ref, document, results, reads=None, *, accepted=False):
 
 
 def result(value, q, doc, reads=None):
+    return _result(value, q, doc, reads)
+
+
+def _result(value, q, doc, reads=None, *, checks=None):
     shape(value,'result'); exact_refs(value,reads)
     statement = value['statement']; locator(statement,reads)
     locator(value['narrative'],reads,document=doc)
@@ -411,12 +469,19 @@ def result(value, q, doc, reads=None):
     if f['statement']['state'] == 'passed':
         require(statement['kind']=='lean_declaration' and f['statement']['evidence'] and
                 f['statement']['applicability']=='current', 'formal_statement_evidence_required')
-        formal_statement(statement,reads)
+        # A joined delivery still checks this exact statement against its
+        # immutable full proof and validates every selected export below.
+        # Keep the ordinary standalone statement observation otherwise.
+        if not proof or checks is None:
+            formal_statement(statement,reads)
     if proof:
         require(statement['kind']=='lean_declaration' and f['admission'] is not None and f['evidence'],
                 'formal_evidence_required')
         require(f['proof']['applicability'] == 'current' and f['statement']['state'] == 'passed', 'formal_applicability')
-        formal(f['admission'],reads,statement=statement)
+        if checks is None:
+            formal(f['admission'],reads,statement=statement)
+        else:
+            _formal(f['admission'],reads,statement=statement,checks=checks)
     else:
         require(f['proof']['applicability'] != 'current', 'unverified_proof_cannot_be_current')
     if status['build'] == 'linked_delivery_owner' or status['visual']['state'] == 'every_page_reviewed':
@@ -424,6 +489,8 @@ def result(value, q, doc, reads=None):
     if status['correspondence']['state'] == 'reviewed':
         require(set((r['path'],r['sha256']) for r in status['correspondence']['evidence']) <=
                 set((r['path'],r['sha256']) for r in doc['correspondence']), 'correspondence_status_binding')
+    if checks is not None:
+        return None
     return {'result_id':value['result_id'],'disposition':disposition,
             'formal_observation':'current' if proof else 'unverified',
             'statement_observation':'current' if f['statement']['state']=='passed' else 'unverified',
@@ -530,7 +597,11 @@ FAMILY_OUTPUTS = {'aether-flow-ontology': 'aether-flow-ontology/aether_flow_onto
 
 
 def validate_family(path):
-    value = shape(load_json(ROOT/safe_relative(str(path))),'family'); exact_refs(value)
+    relative = safe_relative(str(path))
+    path = local_path(ROOT / relative, regular=True)
+    family_ref = {'path':str(relative), 'sha256':sha(path)}
+    value = shape(load_json(reference(family_ref)), 'family'); exact_refs(value)
+    checked = {}
     require(value['schema']=={'path':SCHEMAS['research'][0],'sha256':SCHEMAS['research'][1]}, 'schema_version_changed')
     require(value['root']=='aether-flow-ontology', 'family_root')
     ids, outputs, sources, current = set(),set(),set(),0
@@ -548,7 +619,8 @@ def validate_family(path):
         require(doc['original_source']['path'].endswith('.tex') and doc['original_pdf']['path'].endswith('.pdf'), 'family_original_format')
         if doc['current_delivery']:
             require(doc['current_delivery']['document_id']==doc['document_id'], 'family_delivery_document_id')
-            current_delivery(doc['current_delivery'],[doc['entrypoint']]+doc['fragments']+doc['dependencies'])
+            _current_delivery(doc['current_delivery'], [doc['entrypoint'], *doc['fragments'],
+                              *doc['dependencies']], checked=checked)
             require(sha(local_path(ROOT/doc['pdf_path'],regular=True))==doc['current_delivery']['pdf']['sha256'], 'family_canonical_pdf_binding')
             require(doc['build_status']=='current_compatible_build' and doc['visual_status']=='every_page_reviewed_current', 'family_lifecycle_mismatch')
             current += 1
@@ -556,6 +628,14 @@ def validate_family(path):
             require(doc['build_status']!='current_compatible_build' and doc['visual_status']!='every_page_reviewed_current', 'family_lifecycle_mismatch')
     require(ids==set(FAMILY_OUTPUTS), 'family_source_coverage')
     span(value['overlap']['source'])
+    reference(family_ref)
+    for _, pointer, manifest, record in checked.values():
+        for ref in (pointer, manifest, record):
+            reference(ref)
+    for doc in value['documents']:
+        if doc['current_delivery']:
+            require(sha(local_path(ROOT / doc['pdf_path'], regular=True)) == doc['current_delivery']['pdf']['sha256'],
+                    'family_canonical_pdf_binding')
     return {'status':'valid_current_family_inventory' if current==len(ids) else 'valid_draft_family_inventory',
             'schema_version':2,'documents':len(ids),'current_deliveries':current}
 

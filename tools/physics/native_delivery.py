@@ -20,6 +20,7 @@ from contextvars import ContextVar
 from source_records import (task_record, ROOT, require, reference, local_path, load_json, sha,
                             admitted_scope, retained_scope, task_provider, safe_relative)
 import records_v2 as records
+from validate_delivery import load_manifest
 
 IMPLEMENTATION = ('tools/physics/build.py', 'tools/physics/native_delivery.py',
                   'tools/physics/native_pdf.py', 'tools/physics/run_confined.py',
@@ -30,6 +31,17 @@ CHECKPOINTS = ('saved_checkpoint', 'candidate_submission', 'review_handoff', 'fi
 NON_RENDER = {'formal_evidence', 'correspondence', 'font'}
 LABEL_EXPRESSION = 'json("/query-labels.json").map(name => (label: name, matches: query(label(name)).len()))'
 ACCEPTANCE_STACK = ContextVar('delivery_acceptance_stack', default=())
+_CHECKED_LABELS = ContextVar('delivery_checked_labels', default=None)
+_REVIEW_WORK = ('Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/'
+                'work/G6-RESEARCH-RECORDS-WORKER/')
+_RETAINED_REVIEW = {
+    'path': _REVIEW_WORK+'companion-delivery/editions/5c6ac07f576a416d8537c28abebc9113/accepted.json',
+    'sha256': '1aa497657beaf58a341351405addc647a265e4349da83cf8b1ab0cee986f4ec3',
+}
+_RETAINED_REVIEW_MANIFEST = {
+    'path': _REVIEW_WORK+'companion-artifact-manifest-v2-r2.json',
+    'sha256': 'f736c62a10eebbda3034b4f330e02df8fcb41388147733a68e679b66538d96e3',
+}
 
 
 def ref(path):
@@ -264,8 +276,9 @@ def _accounting(record, m, staging):
 
 def _inspect(path, *, checkpoint='saved_checkpoint', reviewed=True, science=True):
     require(checkpoint in CHECKPOINTS, 'delivery_checkpoint')
+    record_ref = ref(path)
     record, scope = _record(path)
-    m, old_scope = records.artifact_manifest(reference(record['manifest']), record['owner'], writing=False, admission=record['owner_admission'])
+    m, old_scope = load_manifest(reference(record['manifest']), record['owner'], writing=False, admission=record['owner_admission'])
     require(scope == old_scope and record['runtime'] == m['runtime_profile'], 'delivery_owner_or_runtime')
     selected = runtime(record['runtime'])
     require(len(record['documents']) == len(m['documents']) and len({d['id'] for d in record['documents']}) == len(record['documents']), 'delivery_document_coverage')
@@ -293,10 +306,27 @@ def _inspect(path, *, checkpoint='saved_checkpoint', reviewed=True, science=True
         require(candidate['state'] == 'pending_review' and candidate['documents'] == record['documents'] and
                 candidate['manifest'] == record['manifest'] and candidate['owner'] == record['owner'], 'accepted_candidate_binding')
         validate_review(candidate, load_json(reference(record['layout_review'])), record['candidate'])
+    reference(record_ref)
+    reference(record['manifest'])
     if science:
-        for declaration in m['documents']:
-            if declaration['channel'] == 'accepted_result': accepted_document(declaration, ref(path), record['manifest'])
+        _inspect_acceptance(record_ref, record, m)
     return record, m, scope
+
+
+def _inspect_acceptance(record_ref, record, manifest):
+    # The caller completed ordinary runtime, manifest, document/run, label
+    # query, page and staging checks for this precise version right here.
+    token = _CHECKED_LABELS.set((record_ref, record['manifest'], record, manifest))
+    try:
+        checks = records._FormalReadRequirements()
+        for declaration in manifest['documents']:
+            if declaration['channel'] == 'accepted_result':
+                _checked_accepted_document(declaration, record_ref, record['manifest'], checks=checks)
+        checks.validate()
+        reference(record_ref)
+        reference(record['manifest'])
+    finally:
+        _CHECKED_LABELS.reset(token)
 
 
 def validate_review(record, review, candidate_ref):
@@ -312,13 +342,30 @@ def validate_review(record, review, candidate_ref):
 
 def validate_labels(composition_ref, locators, delivery):
     records.shape(delivery, 'delivery')
-    record, m, scope = _inspect(reference(delivery['record']), reviewed=False, science=False)
+    exact = reference(delivery['record'])
+    selected = _CHECKED_LABELS.get()
+    joined = selected is not None and (delivery['record'], delivery['manifest']) == selected[:2]
+    if joined:
+        reference(delivery['manifest'])
+        record, m = selected[2:]
+    else:
+        record, m, _ = _inspect(exact, reviewed=False, science=False)
     require(record['manifest'] == delivery['manifest'], 'label_delivery_manifest')
     d = next((d for d in m['documents'] if d['id'] == delivery['document_id']), None)
     require(d and d['composition'] == composition_ref, 'label_delivery_composition')
     summary = next(x for x in record['documents'] if x['id'] == d['id'])
     require(summary['outputs'][0] == delivery['pdf'], 'label_delivery_pdf')
+    reference(delivery['pdf'])
     inventory = label_inventory(composition_ref)
+    if joined:
+        detail = _detail(summary)
+        query = load_json(reference(detail['query_run']))
+        query_input = query['inputs'][-1]
+        _, source_root = _document_layout(summary, detail)
+        require(reference(query_input) == source_root / 'query-labels.json' and
+                load_json(reference(query_input)) == [row['label'] for row in inventory['labels']],
+                'query_label_input')
+        query_result(query['stdout'], inventory)
     for loc in locators:
         records.locator(loc, document={'document_id': d['id'], 'composition': composition_ref})
         require(loc['kind'] == 'typst_label' and any(r['label'] == loc['label'] and r['span'] == loc['span'] for r in inventory['labels']), 'label_source_inventory')
@@ -327,11 +374,15 @@ def validate_labels(composition_ref, locators, delivery):
 
 def accepted_document(d, record_ref, manifest_ref):
     """Review exact lower-level registers; never require a cyclic final manifest."""
+    return _checked_accepted_document(d, record_ref, manifest_ref)
+
+
+def _checked_accepted_document(d, record_ref, manifest_ref, *, checks=None):
     identity = (record_ref['path'], d['id'])
     require(identity not in ACCEPTANCE_STACK.get(), 'circular_delivery_acceptance')
     token = ACCEPTANCE_STACK.set((*ACCEPTANCE_STACK.get(), identity))
     try:
-        return _accepted_document(d, record_ref, manifest_ref)
+        return _accepted_document(d, record_ref, manifest_ref, checks=checks)
     finally:
         ACCEPTANCE_STACK.reset(token)
 
@@ -343,7 +394,7 @@ def _research_document(declaration, delivery):
             'correspondence': declaration['correspondence_refs'], 'channel': declaration['channel'], 'delivery': delivery}
 
 
-def _accepted_document(d, record_ref, manifest_ref):
+def _accepted_document(d, record_ref, manifest_ref, *, checks=None):
     contexts = []
     for dep in d['dependencies']:
         if dep['role'] != 'formal_evidence' or not dep['source']['path'].endswith('.json'): continue
@@ -386,12 +437,12 @@ def _accepted_document(d, record_ref, manifest_ref):
     current = {k: r for k, r in indexed.items() if r['document_id'] == d['id']}
     require(set(d['result_refs']) == set(current) and current, 'publication_result_register_coverage')
     for identity, result in indexed.items():
-        records.result(result, questions[identity], documents[result['document_id']])
+        records._result(result, questions[identity], documents[result['document_id']], checks=checks)
     records.dependency_graph(list(indexed.values()))
     document = documents[d['id']]
     covered = set()
     for r in d['correspondence_refs']:
-        ids = records.correspondence(r, document, indexed, accepted=True)
+        ids = records._correspondence(r, document, indexed, accepted=True, checks=checks)
         require(not ids & covered, 'publication_duplicate_result'); covered.update(ids)
     require(d['correspondence_refs'] and covered == set(current), 'publication_correspondence_coverage')
     return True
@@ -424,6 +475,9 @@ def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_p
             closed(pointer, 'state record manifest publication latest_failure', 'delivery_pointer_shape')
             require(pointer['state'] == 'current' and pointer['manifest'] == ref(manifest_path), 'previous_output_historical')
             record_path = reference(pointer['record'])
+        selected_record = ref(record_path)
+        if selected_record == _RETAINED_REVIEW:
+            return _historical_companion_review(selected_record, ref(manifest_path), binding, checkpoint)
         record, current, scope = _inspect(local_path(record_path, regular=True), checkpoint=checkpoint)
         require(record['owner'] == binding and record['manifest'] == ref(manifest_path), 'delivery_current_binding')
         if pointer and pointer['publication']:
@@ -435,6 +489,40 @@ def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_p
                 'scientific_status': 'Independent accepted-result gates; draft layout delivery establishes no proof.'}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {'status': 'stale_or_blocked', 'checkpoint': checkpoint, 'code': str(exc)}
+
+
+def _historical_companion_review(record_ref, manifest_ref, binding, checkpoint):
+    """Reopen the released review-channel predecessor without a live tool lease."""
+    require(record_ref == _RETAINED_REVIEW and manifest_ref == _RETAINED_REVIEW_MANIFEST,
+            'historical_companion_selection')
+    require(checkpoint in CHECKPOINTS, 'delivery_checkpoint')
+    stored = reference(record_ref)
+    record = _shape(load_json(stored), 'record')
+    require(record['owner'] == binding and record['state'] == 'accepted' and record['manifest'] == manifest_ref,
+            'historical_companion_owner')
+    scope = retained_scope(binding, record['owner_admission'])
+    require(stored.is_relative_to(scope), 'historical_companion_owner')
+    declarations = records.shape(load_json(reference(manifest_ref)), 'artifact_manifest', artifact=True)
+    require(declarations['owner'] == binding and
+            [d['id'] for d in declarations['documents']] == [d['id'] for d in record['documents']]
+            and len(record['documents']) == 3 and all(d['channel'] == 'research_draft' for d in declarations['documents']),
+            'historical_companion_channel')
+    selected = reference(record['candidate'])
+    candidate = _shape(load_json(selected), 'record')
+    require(selected.is_relative_to(scope) and candidate['state'] == 'pending_review'
+            and all(candidate[k] == record[k] for k in ('documents', 'manifest', 'owner', 'owner_admission', 'runtime', 'implementation')),
+            'historical_companion_candidate')
+    layout = reference(record['layout_review'])
+    require(layout.is_relative_to(scope), 'historical_companion_review')
+    validate_review(candidate, load_json(layout), record['candidate'])
+    for summary, declaration in zip(record['documents'], declarations['documents'], strict=True):
+        require({records.identity(row) for row in summary['sources']} ==
+                {records.identity(row['source']) for row in declaration['dependencies']},
+                'historical_companion_sources')
+        for item in [*summary['sources'], *summary['outputs'], *summary['page_previews'], summary['detail']]:
+            reference(item)
+    return {'status': 'historical', 'checkpoint': checkpoint, 'record': record_ref, 'documents': len(record['documents']),
+            'code': 'retained_companion_review_profile', 'current_qualification': False, 'write_lease': False}
 
 
 def _budget(folder, manifest, limit, *, reserve=0, extra=(), reused=(), folders=()):
@@ -513,7 +601,7 @@ def _reusable_document(prior, declaration, selected, scope, limits):
 def build(manifest_path, binding, *, cancel=None, prior_record_path=None):
     from run_confined import NativeSession
     import native_pdf
-    m, scope = records.artifact_manifest(manifest_path, binding)
+    m, scope = load_manifest(manifest_path, binding)
     selected = runtime(m['runtime_profile'], binding=binding); _limits(m, selected)
     _declared_context(m, selected)
     require(len(m['documents']) <= 200, 'document_count')
@@ -615,17 +703,22 @@ def build(manifest_path, binding, *, cancel=None, prior_record_path=None):
 
 
 def promote(manifest_path, binding, candidate_record, layout_review_path):
-    m, scope = records.artifact_manifest(manifest_path, binding)
+    m, scope = load_manifest(manifest_path, binding)
     candidate_record = local_path(candidate_record, regular=True)
-    record, _, retained = _inspect(candidate_record, checkpoint='candidate_submission', reviewed=False, science=False)
+    candidate_ref = ref(candidate_record)
+    record, inspected, retained = _inspect(candidate_record, checkpoint='candidate_submission', reviewed=False, science=False)
     require(record['owner'] == binding and retained == scope and record['state'] == 'pending_review' and record['manifest'] == ref(manifest_path), 'promotion_owner_or_candidate')
     reviewpath = local_path(layout_review_path, regular=True); require(reviewpath.is_relative_to(scope), 'review_scope')
-    validate_review(record, load_json(reviewpath), ref(candidate_record))
+    reference(candidate_ref)
+    review_ref = ref(reviewpath)
+    validate_review(record, load_json(reference(review_ref)), candidate_ref)
     # Query evidence exists now; accepted-result science/correspondence is separate.
-    for d in m['documents']:
-        if d['channel'] == 'accepted_result': accepted_document(d, ref(candidate_record), record['manifest'])
+    require(m == inspected, 'promotion_manifest_changed')
+    _inspect_acceptance(candidate_ref, record, m)
     admitted_scope(binding)
-    record.update(state='accepted', candidate=ref(candidate_record), layout_review=ref(reviewpath))
+    reference(candidate_ref)
+    reference(review_ref)
+    record.update(state='accepted', candidate=candidate_ref, layout_review=review_ref)
     delivery = local_path(ROOT / m['delivery_root']); edition = delivery / 'editions' / uuid.uuid4().hex
     edition.mkdir(parents=True)
     accepted = save(edition / 'accepted.json', record)
@@ -735,7 +828,7 @@ def _checkpoint(transaction, journal):
 
 
 def publish(manifest_path, binding, request_path):
-    m, scope = records.artifact_manifest(manifest_path, binding)
+    m, scope = load_manifest(manifest_path, binding)
     request_path = local_path(request_path, regular=True); require(request_path.is_relative_to(scope), 'publication_request_scope')
     request = _shape(load_json(request_path), 'publication_request')
     require(request['manifest'] == ref(manifest_path), 'publication_manifest')

@@ -252,11 +252,25 @@ def collect(release_path, inspect_integration=inspect, *, scope=SID, unit_id=UNI
         formal_limit = checked.get('formal_result_limit')
         if formal_limit is None:
             formal_limit = 'Each named proof or correspondence duty retains its exact argument. Formal public acceptance remains unverified.'
+        changed = [*checked['installed_sources'].values(), draft['record']]
+        delivery_limit = f'The integrated {draft["page_count"]}-page research draft enters the original TASK-030 all-page family review and TASK-031 cutover.'
+        if unit_id == 'TASK-023':
+            from paper_evidence import JSON_LIMIT
+            pdf_bytes = (ROOT / draft['pdf']['path']).stat().st_size
+            assert pdf_bytes == checked['draft']['pdf_bytes'] and ref(draft['pdf']['path']) == draft['pdf']
+            if pdf_bytes > JSON_LIMIT:
+                delivery_limit += (
+                    f' The {pdf_bytes}-byte PDF is a qualified staged result. The exact native owner, full PDF and every preview '
+                    'were reopened for this verification. The Typst install and native record are direct Task results. '
+                    'The existing canonical paper was checked byte-identical before cutover.'
+                )
+            else:
+                changed.append(draft['pdf'])
+        else:
+            changed.append(draft['pdf'])
         task = put(task, 'result.record', {'result_id': result_id, 'assignment_id': implementer, 'baseline': s['digest'],
                    'round': s['round'], 'acceptance_id': acceptance_id, 'artifact_ids': [implementation_artifact],
-                   'changes': [*checked['installed_sources'].values(), draft['record'], draft['pdf']], 'checks': evidence,
-                   'limitations': [formal_limit,
-                                   f'The integrated {draft["page_count"]}-page research draft enters the original TASK-030 all-page family review and TASK-031 cutover.']},
+                   'changes': changed, 'checks': evidence, 'limitations': [formal_limit, delivery_limit]},
                    f'Recorded the exact integrated {label} implementation.',
                    f'Current source, formal correspondence and native draft evidence SHA-256 {verified["sha256"]}.',
                    f'Verify all original {unit_id} criteria through the installed Task owner.')

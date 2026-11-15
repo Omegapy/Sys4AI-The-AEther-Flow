@@ -118,7 +118,12 @@ class Fixture:
     def execution(self, ref, reads=None, *, qualified=True):
         self.calls.append((ref['path'], qualified))
         if self.hook: self.hook(ref)
-        return load_json(reference(ref, reads)), {}, {'synthetic': True}
+        run = load_json(reference(ref, reads))
+        if run.get('qualification') is not None:
+            reference(run['qualification'])
+        if run.get('output') is not None:
+            reference(run['output'], reads)
+        return run, {}, {'synthetic': True}
 
     def statement(self):
         e = load_json(reference(self.exports[0]))
@@ -165,8 +170,9 @@ class ParsedExportReuse(unittest.TestCase):
             for _ in range(2):
                 self.assertEqual(formal.validate_record(self.f.record)['status'], 'current')
         self.assertEqual(self.parsed.call_count, 8)  # two rows, two files, two calls
-        self.assertEqual(len(self.f.calls), 16)  # all four executions plus per-statement reads
-        self.assertIsNot(observed[0], observed[6])
+        self.assertEqual(len(self.f.calls), 12)  # four initial and two final executions per public read
+        self.assertEqual(len(observed), 4)
+        self.assertIsNot(observed[0], observed[2])
         self.assertTrue(all(c == {} for c in observed))
 
     def test_public_statement_is_fresh_and_clears_after_failure(self):
@@ -220,6 +226,46 @@ class ParsedExportReuse(unittest.TestCase):
                     self.assertEqual(self.parsed.call_count, count)
                 finally:
                     path.write_bytes(raw); profile_path.write_bytes(profile)
+
+    def test_authenticated_pair_reopens_run_qualification_and_output_with_read_scope(self):
+        cached = {}
+        run, header, rows = formal._raw_export(self.f.candidate, exports=cached)
+        proof = (self.f.candidate, run, header, rows)
+        accepted = formal._used_export(self.f.candidate, None, cached, proof)
+        self.assertIs(accepted[2], rows)
+        with self.assertRaisesRegex(RecordError, 'reference_read_scope'):
+            formal._used_export(self.f.candidate, [], cached, proof)
+        for ref in (run['qualification'], run['output'], self.f.candidate):
+            path = ROOT / ref['path']
+            old = path.read_bytes()
+            try:
+                path.write_bytes(old + b' ')
+                with self.assertRaisesRegex(RecordError, 'changed_reference'):
+                    formal._used_export(self.f.candidate, None, cached, proof)
+            finally:
+                path.write_bytes(old)
+        alternate = self.f.save('alternate-execution', run)
+        checked = formal._used_export(alternate, None, cached, proof)
+        self.assertIsNot(checked[2], rows)
+        self.assertIn((alternate['path'], True), self.f.calls)
+
+    def test_last_execution_recheck_runs_after_protected_scope(self):
+        for which in ('output', 'qualification', 'execution'):
+            with self.subTest(which=which):
+                run = load_json(reference(self.f.candidate))
+                changed = self.f.candidate if which == 'execution' else run[which]
+                path = ROOT / changed['path']
+                before = path.read_bytes()
+
+                def late_change(*args):
+                    path.write_bytes(before + b' ')
+
+                try:
+                    with patch.object(formal, '_exclude_trusted_writes', side_effect=late_change):
+                        with self.assertRaisesRegex(RecordError, 'changed_reference'):
+                            formal.validate_record(self.f.record)
+                finally:
+                    path.write_bytes(before)
 
     def test_changed_request_output_and_foreign_run_do_not_alias(self):
         cache = {}; formal._raw_export(self.f.candidate, exports=cache)

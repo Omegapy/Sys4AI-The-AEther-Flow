@@ -1,6 +1,7 @@
 """One bounded check of actual-shaped inputs and stale-source rejection."""
 import copy
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -18,15 +19,19 @@ from validate_research import RecordError, validate_family
 class ChangedResearchAdapter(unittest.TestCase):
     def test_actual_family_and_stale_source(self):
         manifest = 'Research/manuscript-family.json'
-        current = json.loads((ROOT / manifest).read_text())
-        # This isolated case tests historical recovery, without copying live
-        # current-delivery records or inventing a native owner in the fixture.
+        historical = source_records.reference({
+            'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-qualification/historical-family-validation-projection-v1.json',
+            'sha256': '621996e0f3a6690e9eb182166e53e7be7236034e0ea1c53a6198db49cfe0d768',
+        })
+        current = json.loads(historical.read_text())
+        # The isolated historical inventory keeps the exact archived source
+        # paths. Its canonical PDF is deliberately a different edition.
         for row in current['documents']:
             row['current_delivery'] = None
             row['build_status'] = 'not_built_in_initialization'
             row['visual_status'] = 'not_reviewed_in_initialization'
             row['task_status'] = 'no_target_local_execution_link'
-        evidence = Path(__import__('os').environ['PHYSICS_TEST_WORK'])
+        evidence = Path(os.environ['PHYSICS_TEST_WORK'])
         evidence.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix='stale-source-', dir=evidence) as temporary:
             fixture = Path(temporary)
@@ -37,7 +42,8 @@ class ChangedResearchAdapter(unittest.TestCase):
                     if 'path' in value and 'sha256' in value:
                         dest = fixture / value['path']
                         dest.parent.mkdir(parents=True, exist_ok=True)
-                        dest.write_bytes((ROOT / value['path']).read_bytes())
+                        source = source_records.reference({key: value[key] for key in ('path', 'sha256')})
+                        dest.write_bytes(source.read_bytes())
                     for item in value.values():
                         copy_refs(item)
                 elif isinstance(value, list):
@@ -54,6 +60,7 @@ class ChangedResearchAdapter(unittest.TestCase):
                  patch.object(validate_research, 'ROOT', fixture), \
                  patch.object(validate_research, 'SCHEMA_PATH', fixture / current['schema']['path']):
                 result = validate_family(manifest)
+                self.assertEqual(result['status'], 'valid_historical_family_inventory')
                 self.assertEqual(result['documents'], 9)
                 self.assertEqual(result['current_deliveries'], 0)
                 inconsistent = copy.deepcopy(current)
@@ -73,7 +80,6 @@ class ChangedResearchAdapter(unittest.TestCase):
 class NativeRecords(unittest.TestCase):
     """Bounded native draft checks; these fixtures establish no native admission."""
     def setUp(self):
-        import os
         import records_v2
         self.v = records_v2
         self.temp = tempfile.TemporaryDirectory(dir=os.environ['PHYSICS_TEST_WORK'], prefix='native-records-')
@@ -190,11 +196,15 @@ class NativeRecords(unittest.TestCase):
         ref=self.write(self.base+'/research-manifest.json',manifest)
         # Actual owner admission is exercised separately against the live Task;
         # this fixture isolates every ordinary record branch after that boundary.
-        with patch.object(self.v,'owner',return_value={'fit':{'reads':['Research','Tasks','tools']}}):
-            checked=validate_research.validate([ref['path']])
-            self.assertEqual(checked['status'],'valid_source_linked_records')
-            self.assertEqual(checked['results'][0]['build_observation'],'unavailable')
-            self.assertEqual(checked['results'][0]['formal_observation'],'unverified')
+        task_status = source_records.load_json(self.root / task['path'])
+        with patch.object(self.v, 'owner', return_value={'fit': {'reads': ['Research', 'Tasks', 'tools']}}), \
+             patch.object(self.v, 'task_record', return_value=task_status) as task_read:
+            checked = validate_research.validate([ref['path']])
+        task_read.assert_called_once_with(binding)
+        self.assertEqual(checked['status'], 'valid_source_linked_records')
+        self.assertEqual(checked['results'][0]['build_observation'], 'unavailable')
+        self.assertEqual(checked['results'][0]['formal_observation'], 'unverified')
+        self.assertEqual(checked['results'][0]['task_observation'], task_status)
 
     def lean_statement(self):
         source=self.write(self.base+'/Candidate.lean','-- Synthetic export association fixture; no proof is claimed.\n')
@@ -236,8 +246,11 @@ class NativeRecords(unittest.TestCase):
         changed=copy.deepcopy(self.question);changed['mode']='open_construction'
         with self.assertRaisesRegex(RecordError,'formal_question_mismatch'):
             self.v.result(row,changed,self.doc)
-        with self.assertRaisesRegex(RecordError,'formal_validator_unavailable'):
-            self.v.formal_statement(statement)
+        missing = ModuleNotFoundError(name='formal_check')
+        with patch.object(self.v.importlib, 'import_module', side_effect=missing) as importer:
+            with self.assertRaisesRegex(RecordError, '^formal_validator_unavailable$'):
+                self.v.formal_statement(statement)
+        importer.assert_called_once_with('formal_check')
 
     def test_frozen_packet_context_does_not_upgrade_status(self):
         import research_links

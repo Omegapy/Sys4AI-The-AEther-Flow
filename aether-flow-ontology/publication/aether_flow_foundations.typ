@@ -12,7 +12,7 @@
   ],
 )
 
-*Research draft for implementation review.* Current Lean proof checks cover eight abstract Logic theorems, nine conditional ModelIdentity theorems, and six ordered rest-space theorems. Four Logic definitions and two ModelIdentity inductive declarations have separate statement checks. The accompanying claim map records the remaining formal, model, and specification duties.
+*Research edition.* Current Lean proof checks cover eight abstract Logic theorems, nine conditional ModelIdentity theorems, and six ordered rest-space theorems. Four Logic definitions and two ModelIdentity inductive declarations have separate statement checks. The accompanying claim map records the remaining formal, model, and specification duties.
 
 = The question and the present answer <foundations-question>
 
@@ -400,10 +400,10 @@ The scalar clock argument uses positive parameter derivative, continuity on its 
 
 The current Arena and ProperTime complete exports stopped at the 2,000,000,000-byte output limit. A shared Mathlib row and a separate ProperTime row exceed the 8,388,608-byte strict-reader limit. The claim map retains individual checks for the arena predicate, its Euclidean witness, the general timelike clock prescription, and the flat-model clock comparison.
 
-For new integrated statements, independent owners check the exact statement, assumptions, a suitable witness and the allowed dependency closure. Compilation, complete export, strict reading and kernel replay give distinct observations. The draft leaves precise individual duties where proof, model or library evidence remains open.
+For new integrated statements, independent owners check the exact statement, assumptions, a suitable witness and the allowed dependency closure. Compilation, complete export, strict reading and kernel replay give distinct observations. The claim map records precise individual duties where proof, model or library evidence remains open.
 
 The physical claim and the research method also have separate criteria. Negative kinetic energy, well-posedness, background stability and singularity avoidance answer different questions. Research credit requires a checkable argument or witness beyond identifying the missing premises. A controlled AI evaluation fixes tasks, inputs, tools and budgets and records actual settings, interventions, resource use and variability where observed. Known-answer controls and held-out problems need validated answers and exposure records. One ontology case supplies evidence about the particular investigation.
 
-The accompanying claim map identifies each proof, model or definition duty and links reused statements to their owning papers. A later family publication decision uses the reviewed integrated sources and all nine inspected deliveries.
+The accompanying claim map identifies each proof, model or definition duty and links reused statements to their owning papers. The family record identifies the integrated sources and delivery review for all nine papers.
 
 #references()

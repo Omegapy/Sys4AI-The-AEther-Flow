@@ -12,7 +12,7 @@
 
 #set text(hyphenate: true)
 
-*Migration research draft.* The linked correspondence records the checked mathematical statements and the individual derivation and specification duties.
+*Research edition.* The linked correspondence records the checked mathematical statements and the individual derivation and specification duties.
 
 = The consistency question <consistency-aim>
 Negative kinetic energy, local well-posedness, stability of a particular background and singularity avoidance are different properties of an evolution problem. The effective model here uses the Einstein–Hilbert action with the metric as its gravitational field. The source proposal supplies a smooth four-dimensional arena #Sub and an unresolved source-order placeholder #PhiSrc. Its state space, action and evolution remain to be specified before a source-consistency claim can be checked.

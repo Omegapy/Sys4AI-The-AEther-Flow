@@ -12,8 +12,10 @@ from functools import wraps
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 
@@ -134,6 +136,967 @@ def evidence_list(values, root=None, nonempty=False):
     need(isinstance(values, list) and len(values) <= 200 and (not nonempty or values), 'ORCH_EVIDENCE', 'Expected bounded evidence references.')
     for value in values:
         evidence(value, root)
+
+
+_FAMILY_TASK_ID = 'TASK-20261010-66C3AADA'
+_FAMILY_EXECUTION = 'EXEC-LEAN-TYPST-20261010'
+_FAMILY_TASK_FOLDER = 'Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA'
+_FAMILY_ASSIGNMENT = 'G6-FAMILY-DELIVERY-WORKER'
+_FAMILY_SUBTASK = 'FAMILY-DELIVERY'
+_FAMILY_FILE = 'Research/manuscript-family.json'
+_FAMILY_WORK = f'Verification/aether-lean-typst-migration/{_FAMILY_TASK_ID}/work/{_FAMILY_ASSIGNMENT}/'
+_FAMILY_PDF_LIMIT = 8 * 1024 * 1024
+_FAMILY_PDFS = {
+    'aether-flow-ontology': 'aether-flow-ontology/aether_flow_ontology.pdf',
+    **{f'aether-flow-{name}': f'aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_{name.replace("-", "_")}.pdf'
+       for name in ('consistency', 'dynamics', 'exact-closure-flagship-article', 'exact-closure-note',
+                    'exact-closure-sequence-overview', 'foundations', 'geometry', 'relativistic-recovery')},
+}
+
+
+@contextmanager
+def _open_family_file(root, raw):
+    path = Path(raw)
+    need(not path.is_absolute() and path.parts and '..' not in path.parts and path.as_posix() == raw
+         and '\\' not in raw and not any(ord(char) < 32 for char in raw),
+         'ORCH_PATH', 'Expected a confined publication evidence path.')
+    directory = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(root, directory)
+    try:
+        for part in path.parts[:-1]:
+            need(part in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
+            child = os.open(part, directory, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        need(path.name in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
+        child = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+        os.close(fd)
+        fd = child
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def _family_identity(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_nlink, info.st_mode,
+            info.st_mtime_ns, info.st_ctime_ns)
+
+
+def _read_family_file(root, raw, expected=None, *, pdf=False, mode=None):
+    limit = _FAMILY_PDF_LIMIT if pdf else 250000
+    content = bytearray()
+    hashed = hashlib.sha256()
+    size = 0
+    try:
+        with _open_family_file(root, raw) as fd:
+            before = os.fstat(fd)
+            need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= limit,
+                 'ORCH_FILE', 'Publication evidence must be a bounded unaliased regular file.')
+            if mode is not None:
+                need(type(mode) is int and stat.S_IMODE(before.st_mode) == mode,
+                     'ORCH_FAMILY_PUBLICATION', 'Current publication mode differs from exact preflight: ' + raw)
+            while chunk := os.read(fd, min(65536, limit + 1 - size)):
+                if pdf and size == 0:
+                    need(chunk.startswith(b'%PDF-'), 'ORCH_FILE', 'Selected canonical PDF has an invalid header.')
+                size += len(chunk)
+                need(size <= limit, 'ORCH_FILE', 'Publication evidence exceeded its byte bound.')
+                hashed.update(chunk)
+                if not pdf:
+                    content.extend(chunk)
+            after = os.fstat(fd)
+            with _open_family_file(root, raw) as current:
+                need(size == before.st_size and _family_identity(before) == _family_identity(after)
+                     == _family_identity(os.fstat(current)), 'ORCH_EVIDENCE_CHANGED',
+                     'Publication evidence changed during current-file inspection: ' + raw)
+    except OSError as exc:
+        raise OrchestrationError('ORCH_FILE', 'Cannot open publication evidence: ' + raw) from exc
+    if expected is not None:
+        need(hashed.hexdigest() == expected, 'ORCH_EVIDENCE_CHANGED',
+             'Inspected publication bytes changed: ' + raw)
+    if pdf:
+        need(size > 0, 'ORCH_FILE', 'Selected canonical PDF is empty.')
+        return None
+
+    def unique_pairs(pairs):
+        result = {}
+        for key, item in pairs:
+            need(key not in result, 'ORCH_FAMILY_PUBLICATION', 'Duplicate publication JSON key.')
+            result[key] = item
+        return result
+
+    def reject_nonfinite(_):
+        raise OrchestrationError('ORCH_FAMILY_PUBLICATION', 'Invalid publication JSON number.')
+
+    try:
+        value = json.loads(content, object_pairs_hook=unique_pairs, parse_constant=reject_nonfinite)
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise OrchestrationError('ORCH_FAMILY_PUBLICATION', 'Invalid publication JSON: ' + raw) from exc
+    need(isinstance(value, dict), 'ORCH_FAMILY_PUBLICATION', 'Publication evidence must be one JSON object.')
+    return value
+
+
+def _selected_family_assignment(task, o, assignment, root, folder):
+    return (task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
+            and o.get('version') == 1 and o.get('execution_id') == _FAMILY_EXECUTION and o.get('generation') == 6
+            and assignment.get('assignment_id') == _FAMILY_ASSIGNMENT and assignment.get('subtask_id') == _FAMILY_SUBTASK
+            and assignment.get('generation') == o['generation']
+            and assignment.get('function') in ('worker', 'implementer'))
+
+
+def _family_project(root):
+    project = _read_family_file(root, 'project.json')
+    need(project.get('project_id') == 'sys4ai-the-aether-flow', 'ORCH_FAMILY_PUBLICATION',
+         'Publication project identity differs from the selected Task.')
+
+
+def observed_changes(values, task, o, assignment, root, folder):
+    """Reopen known changed files during an actual stop, including a partial CAS."""
+    if not _selected_family_assignment(task, o, assignment, root, folder):
+        evidence_list(values, root)
+        return
+    evidence_list(values)
+    _family_project(root)
+    for value in values:
+        raw = value['path']
+        if raw in _FAMILY_PDFS.values() and raw in assignment['fit']['writes']:
+            _read_family_file(root, raw, value['sha256'], pdf=True)
+        else:
+            evidence(value, root)
+
+
+def _inspect_family_result(root, folder, o, assignment, result):
+    """Bind the installed delivery owner's complete CAS output to exact current files."""
+    changes = {row['path']: row for row in result['changes']}
+    checks = {row['path']: row for row in result['checks']}
+    fixed = all(path in changes and path in assignment['fit']['writes']
+                for path in (_FAMILY_FILE, *_FAMILY_PDFS.values()))
+    need(fixed and len(changes) == len(result['changes']) and len(checks) == len(result['checks'])
+         and _FAMILY_WORK.rstrip('/') in assignment['fit']['writes'],
+         'ORCH_FAMILY_PUBLICATION', 'Selected delivery requires all nine canonical PDFs, family and exact write grants.')
+    _family_project(root)
+    journals = [raw for raw in checks if raw.startswith(_FAMILY_WORK)
+                and re.fullmatch(r'.+/publications/[0-9a-f]{64}/journal-[0-9]{4}\.json', raw)]
+    need(len(journals) == 1, 'ORCH_FAMILY_PUBLICATION', 'Expected one immutable completed publication journal.')
+    journal_path = journals[0]
+    journal = _read_family_file(root, journal_path, checks[journal_path]['sha256'])
+    keys(journal, ('schema_version', 'state', 'request', 'owner', 'record', 'steps', 'family',
+                   'family_pending', 'family_mode', 'sequence', 'failure'))
+    binding = {'task_path': (folder / 'task.json').relative_to(root).as_posix(),
+               'assignment': assignment['assignment_id'], 'actor': assignment['native_id'],
+               'execution': o['execution_id'], 'generation': o['generation']}
+    transaction = Path(journal_path).parent
+    request_ref = journal['request']
+    accepted_ref = journal['record']
+    for ref in (request_ref, accepted_ref):
+        evidence(ref)
+        need(ref['path'].startswith(_FAMILY_WORK), 'ORCH_FAMILY_PUBLICATION',
+             'Publication request and accepted record must belong to the exact delivery assignment.')
+    need(type(journal['schema_version']) is int and journal['schema_version'] == 1
+         and journal['state'] == 'published' and journal['owner'] == binding and journal['failure'] is None
+         and journal['family_pending'] is None and journal['family'] == changes[_FAMILY_FILE]
+         and type(journal['family_mode']) is int
+         and type(journal['sequence']) is int and journal['sequence'] > 0
+         and transaction.name == request_ref['sha256']
+         and Path(journal_path).name == f'journal-{journal["sequence"]:04}.json',
+         'ORCH_FAMILY_PUBLICATION', 'Publication journal is incomplete or has a different owner, version or request.')
+    request = _read_family_file(root, request_ref['path'], request_ref['sha256'])
+    keys(request, ('schema_version', 'manifest', 'record', 'family_snapshot', 'family_path', 'family_sha256',
+                   'family_candidate', 'family_review', 'destinations'))
+    accepted = _read_family_file(root, accepted_ref['path'], accepted_ref['sha256'])
+    manifest_ref = request['manifest']
+    layout_ref = accepted.get('layout_review')
+    family_review_ref = request['family_review']
+    for ref in (manifest_ref, layout_ref, family_review_ref):
+        evidence(ref)
+        need(ref['path'].startswith(_FAMILY_WORK) and checks.get(ref['path']) == ref,
+             'ORCH_FAMILY_PUBLICATION', 'Result checks must bind the exact manifest and both independent reviews.')
+    pointer_path = (transaction.parent.parent / 'current.json').as_posix()
+    need(pointer_path in checks, 'ORCH_FAMILY_PUBLICATION', 'Missing exact published delivery pointer.')
+    pointer = _read_family_file(root, pointer_path, checks[pointer_path]['sha256'])
+    need(type(request['schema_version']) is int and request['schema_version'] == 1
+         and request['record'] == accepted_ref and request['family_path'] == _FAMILY_FILE
+         and isinstance(request['family_candidate'], dict)
+         and request['family_candidate'].get('sha256') == changes[_FAMILY_FILE]['sha256']
+         and type(accepted.get('schema_version')) is int and accepted['schema_version'] == 1
+         and accepted.get('kind') == 'native_delivery' and accepted.get('state') == 'accepted'
+         and accepted.get('owner') == binding and accepted.get('manifest') == manifest_ref
+         and pointer == {'state': 'current', 'record': accepted_ref, 'manifest': manifest_ref,
+                         'publication': checks[journal_path], 'latest_failure': None},
+         'ORCH_FAMILY_PUBLICATION', 'Request, reviewed delivery and final pointer differ from the exact published edition.')
+    family = _read_family_file(root, _FAMILY_FILE, changes[_FAMILY_FILE]['sha256'], mode=journal['family_mode'])
+    need(type(family.get('schema_version')) is int and family['schema_version'] == 2
+         and family.get('root') == 'aether-flow-ontology', 'ORCH_FAMILY_PUBLICATION',
+         'Expected the current v2 project family.')
+
+    def indexed(rows, field, expected):
+        need(isinstance(rows, list) and len(rows) == len(expected)
+             and all(isinstance(row, dict) and isinstance(row.get(field), str) for row in rows),
+             'ORCH_FAMILY_PUBLICATION', 'Invalid publication member inventory.')
+        result = {row[field]: row for row in rows}
+        need(set(result) == set(expected), 'ORCH_FAMILY_PUBLICATION', 'Incomplete canonical publication member coverage.')
+        return result
+
+    steps = indexed(journal['steps'], 'path', _FAMILY_PDFS.values())
+    destinations = indexed(request['destinations'], 'document_id', _FAMILY_PDFS)
+    published = indexed(family.get('documents'), 'document_id', _FAMILY_PDFS)
+    accepted_documents = indexed(accepted.get('documents'), 'id', _FAMILY_PDFS)
+    for document, raw in _FAMILY_PDFS.items():
+        change = changes[raw]
+        step, destination, member, reviewed = steps[raw], destinations[document], published[document], accepted_documents[document]
+        outputs = reviewed.get('outputs')
+        need(isinstance(outputs, list) and len(outputs) == 1, 'ORCH_FAMILY_PUBLICATION',
+             'Expected one accepted PDF per canonical document.')
+        output = outputs[0]
+        backup = step.get('backup')
+        evidence(output)
+        evidence(backup)
+        need(output['path'].startswith(_FAMILY_WORK) and output['path'].endswith('.pdf')
+             and output['sha256'] == change['sha256'] and member.get('pdf_path') == destination.get('path') == raw
+             and step.get('state') == 'published'
+             and type(step.get('previous_mode')) is int
+             and step.get('expected_sha256') == destination.get('expected_sha256') == backup['sha256']
+             and backup == member.get('accepted_predecessor') and backup['path'].startswith(_FAMILY_WORK)
+             and step.get('candidate_sha256') == destination.get('candidate_sha256') == change['sha256']
+             and member.get('current_delivery') == {'record': accepted_ref, 'manifest': manifest_ref,
+                                                     'document_id': document, 'pdf': output},
+             'ORCH_FAMILY_PUBLICATION', 'Canonical PDF differs from the reviewed request and final family: ' + raw)
+        _read_family_file(root, raw, change['sha256'], pdf=True, mode=step['previous_mode'])
+    return set(_FAMILY_PDFS.values()) | {_FAMILY_FILE}
+
+
+_NATIVE_CUTOVER_EXECUTION = 'EXEC-LEAN-TYPST-20261010'
+_NATIVE_CUTOVER_OWNER = '/root/migration_manager_g6'
+_NATIVE_CUTOVER_TECHNICAL = 'NATIVE-CUTOVER-QUALIFICATION'
+_NATIVE_CUTOVER_ASSIGNMENT = 'G6-NATIVE-CUTOVER-QUALIFICATION-WORKER'
+_NATIVE_CUTOVER_RESULT = 'G6-RESULT-NATIVE-CUTOVER-QUALIFICATION-R2'
+_NATIVE_CUTOVER_ARTIFACT = 'G6-NATIVE-CUTOVER-FORMAL-TRANSITION-R2'
+_NATIVE_CUTOVER_BASE = 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/'
+_NATIVE_CUTOVER_PRIOR = _NATIVE_CUTOVER_BASE + 'MANAGER-G6/retired-tex-source-qualification/'
+_NATIVE_CUTOVER_RESULTS = {
+    'G5-RESULT-NATIVE-R13': ('G5-NATIVE', 'NATIVE-TRUST', 5, 13, '209da72a440a11e5bb88bd2da14039bfdf469274fc4cf9327235014cf77b559f', {
+        'tools/physics/formal_check.py': ('ce97f4c83ede6f427bb01f13e1c94817ef74efa27fc796787bef1fbde440ac17',
+                                        _NATIVE_CUTOVER_PRIOR + 'formal_check.py.original-bytes'),
+    }),
+    'G6-RESULT-NATIVE-PROOF-MEMORY': ('G6-NATIVE-PROOF-MEMORY', 'NATIVE-PROOF-MEMORY', 6, 1, 'ff0155f7b4423b1f46befe73b66d8a7f6e4df33d2f0bc8857ce3d0a7ee1373a1', {
+        'tools/physics/run_confined.py': ('d34c8670dda179182f788e5e7eb747dab363ed71e37850da03976939234b9e19',
+                                       _NATIVE_CUTOVER_PRIOR + 'run_confined.py.original-bytes'),
+        'tests/physics/test_native_formal_adapter.py': ('c85e4a4bbde14602e984998878224667298041eae888bb751ff40642a564f988',
+                                                       _NATIVE_CUTOVER_PRIOR + 'test_native_formal_adapter.reader-r1.original-bytes'),
+    }),
+    'G6-RESULT-PDF-RUNNER-PIN': ('G6-PDF-RUNNER-PIN', 'PDF-RUNNER-PIN-REFRESH', 6, 1, 'ae34e6125ffeb3d2fa36ceea5d5ba16ecada420d2c21ca5f1e1be65df561485a', {
+        'tools/physics/native_pdf.py': ('50389b404201c910c3b2acd3de13e20e899ca88da75d75c8278e941df121d24f',
+                                      _NATIVE_CUTOVER_PRIOR + 'native_pdf.py.original-bytes'),
+    }),
+}
+_native_cutover_task = ContextVar('orchestration_native_cutover_task', default=None)
+
+
+def _native_cutover_changes(result, task, o, assignment, root, folder, nonempty):
+    previous = _NATIVE_CUTOVER_RESULTS.get(result['result_id'])
+    if (previous is None or task.get('task_id') != _FAMILY_TASK_ID or root/'Tasks'/_FAMILY_TASK_FOLDER != folder
+            or o['execution_id'] != _NATIVE_CUTOVER_EXECUTION or o['version'] != 1 or o['generation'] not in (5, 6)):
+        return False
+    producer_id, subtask_id, generation, round_number, event_sha, changed = previous
+    if (result != o['results'].get(result['result_id']) or result['assignment_id'] != producer_id
+            or assignment['subtask_id'] != subtask_id or result['round'] != round_number
+            or not any(row['kind'] == 'result.record' and row['generation'] == generation and
+                       row['execution_id'] == _NATIVE_CUTOVER_EXECUTION and row['data'] == result and row['sha256'] == event_sha
+                       for row in o['events'])):
+        return False
+    current = _native_cutover_task.get() if o['generation'] == 5 else task
+    if current is None:
+        return False
+    authority = current['orchestration']
+    qualified = authority['subtasks'].get(_NATIVE_CUTOVER_TECHNICAL)
+    if qualified is None or not qualified['verified']:
+        return False
+    need(current.get('task_id') == _FAMILY_TASK_ID and authority['writer'] == _NATIVE_CUTOVER_OWNER and authority['generation'] == 6
+         and authority['execution_id'] == _NATIVE_CUTOVER_EXECUTION and qualified['baseline']['dependencies'] == [],
+         'ORCH_NATIVE_CUTOVER', 'Current independent native qualification has the wrong execution or dependencies.')
+    verification = verified_current(authority, _NATIVE_CUTOVER_TECHNICAL, current, root, folder)
+    need(verification['result_id'] == _NATIVE_CUTOVER_RESULT and _NATIVE_CUTOVER_ARTIFACT in verification['artifacts'],
+         'ORCH_NATIVE_CUTOVER', 'Verified technical qualification does not bind the selected transition.')
+    successor = authority['results'][_NATIVE_CUTOVER_RESULT]
+    artifact = evidence_current(authority, _NATIVE_CUTOVER_ARTIFACT, folder)
+    need(_NATIVE_CUTOVER_ARTIFACT in successor['artifact_ids'] and successor['assignment_id'] == _NATIVE_CUTOVER_ASSIGNMENT
+         and artifact['assignment_id'] == _NATIVE_CUTOVER_ASSIGNMENT and artifact['generation'] == 6
+         and artifact['path'] == 'artifacts/orchestration/'+_NATIVE_CUTOVER_ARTIFACT+'.json',
+         'ORCH_NATIVE_CUTOVER', 'The transition artifact is not owned by the verified technical result.')
+    exact = {value['path']: value for value in successor['changes']}
+    need(len(exact) == len(successor['changes']), 'ORCH_NATIVE_CUTOVER', 'Technical result contains repeated change paths.')
+    checked_paths = {
+        'G6-RESULT-NATIVE-PROOF-MEMORY': 'tools/physics/run_confined.py',
+        'G6-RESULT-PDF-RUNNER-PIN': 'tools/physics/native_pdf.py',
+    }
+    checked_path = checked_paths.get(result['result_id'])
+    if checked_path is not None:
+        for item in successor['checks']:
+            if item['path'] == checked_path:
+                need(checked_path not in exact, 'ORCH_NATIVE_CUTOVER', 'Technical result contains repeated runtime paths.')
+                exact[checked_path] = item
+    evidence_list(result['changes'], nonempty=nonempty)
+    for value in result['changes']:
+        entry = changed.get(value['path'])
+        if entry is None or value['sha256'] != entry[0]:
+            evidence(value, root)
+            continue
+        need(value['path'] in exact, 'ORCH_NATIVE_CUTOVER', 'The selected source has no verified live successor.')
+        evidence({'path': entry[1], 'sha256': value['sha256']}, root)
+        selected = _formal_mechanism_current(authority, current, root, folder) if value['path'] == 'tools/physics/formal_check.py' else None
+        if selected is None:
+            evidence(exact[value['path']], root)
+        else:
+            before, current_edition = selected
+            need(exact[value['path']] == before, 'ORCH_MECHANISM_READER', 'R2 formal source differs from the current technical predecessor.')
+            evidence(current_edition, root)
+    return True
+
+
+_PUBLICATION_SOURCE_SUBTASK = 'PUBLICATION-SOURCE-EDITION'
+_PUBLICATION_SOURCE_ASSIGNMENT = 'G6-PUBLICATION-SOURCE-EDITION-WORKER'
+_PUBLICATION_SOURCE_RESULT = 'G6-RESULT-PUBLICATION-SOURCE-EDITION-R1'
+_PUBLICATION_SOURCE_ARTIFACT = 'G6-PUBLICATION-SOURCE-EDITION'
+_PUBLICATION_SOURCE_EDITION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-source-edition/candidate-v2.json', 'sha256': '09f9398d7ab3b6654a9e83338b978fcb4d623795bd8a561abc61fb93214d6921'}
+_PUBLICATION_SOURCE_RESULTS = frozenset((
+    'G6-RESULT-CLOSURE-NOTE-INTEGRATED-R1',
+    'G6-RESULT-COMPREHENSIVE-MANUSCRIPT-INTEGRATED-R1',
+    'G6-RESULT-CONSISTENCY-INTEGRATED-R1',
+    'G6-RESULT-DYNAMICS-INTEGRATED-R1',
+    'G6-RESULT-FLAGSHIP-ARTICLE-INTEGRATED-R1',
+    'G6-RESULT-FOUNDATIONS-INTEGRATED-R6',
+    'G6-RESULT-GEOMETRY-INTEGRATED-R1',
+    'G6-RESULT-RELATIVISTIC-INTEGRATED-R1',
+    'G6-RESULT-SEQUENCE-OVERVIEW-INTEGRATED-R1',
+))
+
+
+_PUBLICATION_SCOPE_EDITION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-source-edition/scope-corrections-v5/candidate.json', 'sha256': 'ecf69518be438ac6a1024b2d26e57394121b43cab2d9dc0daef83b4d89bdee53'}
+_PUBLICATION_SCOPE_PREDECESSOR_EVENT = '9d18051d4bb8aeeea4a14a478b1c991eda794ae6af9a1898aedeb1e7576658d8'
+_PUBLICATION_SCOPE_SUBTASK = 'PUBLICATION-SCOPE-CORRECTION'
+_PUBLICATION_SCOPE_ASSIGNMENT = 'G6-PUBLICATION-SCOPE-CORRECTION-WORKER'
+_PUBLICATION_SCOPE_RESULT = 'G6-RESULT-PUBLICATION-SCOPE-CORRECTION-R1'
+_PUBLICATION_SCOPE_ARTIFACT = 'G6-PUBLICATION-SCOPE-CORRECTION'
+
+
+def _publication_scope_successors(task, o, root, folder):
+    scope = o['subtasks'].get(_PUBLICATION_SCOPE_SUBTASK)
+    if not scope or not scope['verified']:
+        return {}
+    need(task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
+         and o.get('version') == 1 and o.get('execution_id') == _FAMILY_EXECUTION and o.get('generation') == 6
+         and o['writer'] == _NATIVE_CUTOVER_OWNER and scope['round'] == 1 and not scope['baseline']['dependencies'],
+         'ORCH_PUBLICATION_EDITION', 'The selected source-scope correction has the wrong execution or baseline.')
+    verification = verified_current(o, _PUBLICATION_SCOPE_SUBTASK, task, root, folder)
+    result = o['results'].get(_PUBLICATION_SCOPE_RESULT)
+    need(result and verification['result_id'] == _PUBLICATION_SCOPE_RESULT and result['assignment_id'] == _PUBLICATION_SCOPE_ASSIGNMENT
+         and _PUBLICATION_SCOPE_ARTIFACT in verification['artifacts'] and _PUBLICATION_SCOPE_ARTIFACT in result['artifact_ids'],
+         'ORCH_PUBLICATION_EDITION', 'The current scope correction must bind its exact performed result.')
+    producer = o['assignments'][_PUBLICATION_SCOPE_ASSIGNMENT]
+    artifact = evidence_current(o, _PUBLICATION_SCOPE_ARTIFACT, folder)
+    need(producer['subtask_id'] == _PUBLICATION_SCOPE_SUBTASK and producer['function'] == 'worker' and producer['state'] == 'completed'
+         and artifact['assignment_id'] == _PUBLICATION_SCOPE_ASSIGNMENT and artifact['generation'] == 6
+         and artifact['path'] == 'artifacts/orchestration/' + _PUBLICATION_SCOPE_ARTIFACT + '.json',
+         'ORCH_PUBLICATION_EDITION', 'The source-scope artifact requires an exact completed owner.')
+    record = _read_family_file(root, (folder / artifact['path']).relative_to(root).as_posix(), expected=artifact['sha256'])
+    keys(record, ('schema_version', 'kind', 'source_edition', 'independent_review', 'review_findings', 'links'))
+    need(type(record['schema_version']) is int and record['schema_version'] == 1 and
+         record['kind'] == 'reviewed_publication_scope_correction' and record['source_edition'] == _PUBLICATION_SCOPE_EDITION and
+         all(record[field] in result['checks'] for field in ('source_edition', 'independent_review', 'review_findings')),
+         'ORCH_PUBLICATION_EDITION', 'The scope correction requires the exact selection and both attributed reviews.')
+    edition = _read_family_file(root, _PUBLICATION_SCOPE_EDITION['path'], expected=_PUBLICATION_SCOPE_EDITION['sha256'])
+    need(edition['previous_source_edition'] == _PUBLICATION_SOURCE_EDITION,
+         'ORCH_PUBLICATION_EDITION', 'The scope correction follows a different prior publication edition.')
+    prior = _read_family_file(root, _PUBLICATION_SOURCE_EDITION['path'], expected=_PUBLICATION_SOURCE_EDITION['sha256'])
+    prior_choices = {row['path']: row['postimage'] for row in prior['changes']}
+    selected = {row['path']: row for row in edition['changes']}
+    mapped = {}
+    need(len(selected) == len(edition['changes']) == len(record['links']) == 3,
+         'ORCH_PUBLICATION_EDITION', 'The exact scope correction must identify each selected paper once.')
+    for link in record['links']:
+        keys(link, ('path', 'from', 'to', 'changed_lines'))
+        path = link['path']
+        row = selected.get(path)
+        need(row and path not in mapped and link['from'] == row['preimage'] == prior_choices[path]
+             and link['to'] == {'path': path, 'sha256': row['postimage']['sha256']}
+             and link['changed_lines'] == row['changed_lines'] and result['changes'].count(link['to']) == 1,
+             'ORCH_PUBLICATION_EDITION', 'The exact source-scope postimage, preimage and changed lines must match the performed result.')
+        evidence(link['from'], root)
+        evidence(link['to'], root)
+        mapped[path] = link
+    return mapped
+
+
+def _publication_scope_predecessor(result, task, o, assignment, root, folder, nonempty):
+    if (result['result_id'] != _PUBLICATION_SOURCE_RESULT or assignment['assignment_id'] != _PUBLICATION_SOURCE_ASSIGNMENT
+            or assignment['subtask_id'] != _PUBLICATION_SOURCE_SUBTASK or result['round'] != 1
+            or o['results'].get(_PUBLICATION_SOURCE_RESULT) != result
+            or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o.get('version') != 1 or o.get('execution_id') != _FAMILY_EXECUTION or o.get('generation') != 6
+            or o['writer'] != _NATIVE_CUTOVER_OWNER):
+        return False
+    if not any(row['kind'] == 'result.record' and row['generation'] == 6 and row['execution_id'] == _FAMILY_EXECUTION
+               and row['data'] == result and row['sha256'] == _PUBLICATION_SCOPE_PREDECESSOR_EVENT for row in o['events']):
+        return False
+    current = _publication_scope_successors(task, o, root, folder)
+    evidence_list(result['changes'], nonempty=nonempty)
+    for item in result['changes']:
+        link = current.get(item['path'])
+        if link is not None and item['sha256'] == link['from']['sha256']:
+            continue
+        evidence(item, root)
+    return True
+
+
+def _publication_source_changes(result, task, o, assignment, root, folder, nonempty):
+    if (result['result_id'] not in _PUBLICATION_SOURCE_RESULTS or task.get('task_id') != _FAMILY_TASK_ID
+            or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o.get('version') != 1 or o.get('execution_id') != _FAMILY_EXECUTION or o.get('generation') != 6):
+        return False
+    qualified = o['subtasks'].get(_PUBLICATION_SOURCE_SUBTASK)
+    if not qualified or not qualified['verified']:
+        return False
+    edition = _read_family_file(root, _PUBLICATION_SOURCE_EDITION['path'], expected=_PUBLICATION_SOURCE_EDITION['sha256'])
+    expected = {row['result']: row for row in edition['current_exact_owner_result_edges']
+                if row['source']['path'].startswith('aether-flow-ontology/publication/')}
+    need(set(expected) == _PUBLICATION_SOURCE_RESULTS, 'ORCH_PUBLICATION_EDITION', 'The exact source edition must contain all nine original results.')
+    edge = expected[result['result_id']]
+    selected = edge['source']
+    if (o['results'].get(result['result_id']) != result or result['assignment_id'] != edge['assignment']
+            or assignment['subtask_id'] != edge['subtask'] or result['round'] != edge['round']
+            or result['baseline'] != edge['baseline'] or selected not in result['changes']):
+        return False
+    if not any(event['kind'] == 'result.record' and event['generation'] == 6
+               and event['execution_id'] == _FAMILY_EXECUTION and event['data'] == result
+               and event['sha256'] == edge['result_event_sha256']
+               for event in o['events']):
+        return False
+    need(o['writer'] == _NATIVE_CUTOVER_OWNER and qualified['round'] == 1 and qualified['baseline']['dependencies'] == [],
+         'ORCH_PUBLICATION_EDITION', 'The selected editorial successor must be independently performed on the exact execution.')
+    verification = verified_current(o, _PUBLICATION_SOURCE_SUBTASK, task, root, folder)
+    successor = o['results'].get(_PUBLICATION_SOURCE_RESULT)
+    need(successor and successor['assignment_id'] == _PUBLICATION_SOURCE_ASSIGNMENT
+         and verification['result_id'] == _PUBLICATION_SOURCE_RESULT
+         and _PUBLICATION_SOURCE_ARTIFACT in successor['artifact_ids']
+         and _PUBLICATION_SOURCE_ARTIFACT in verification['artifacts'],
+         'ORCH_PUBLICATION_EDITION', 'The verified successor must bind its exact editorial transition.')
+    owner = o['assignments'][_PUBLICATION_SOURCE_ASSIGNMENT]
+    need(owner['function'] == 'worker' and owner['subtask_id'] == _PUBLICATION_SOURCE_SUBTASK and owner['state'] == 'completed',
+         'ORCH_PUBLICATION_EDITION', 'The editorial successor requires the completed current source owner.')
+    transition = evidence_current(o, _PUBLICATION_SOURCE_ARTIFACT, folder)
+    need(transition['assignment_id'] == _PUBLICATION_SOURCE_ASSIGNMENT and transition['generation'] == 6
+         and transition['path'] == 'artifacts/orchestration/' + _PUBLICATION_SOURCE_ARTIFACT + '.json',
+         'ORCH_PUBLICATION_EDITION', 'The editorial transition artifact has the wrong provenance.')
+    record_path = (folder / transition['path']).relative_to(root).as_posix()
+    record = _read_family_file(root, record_path, expected=transition['sha256'])
+    keys(record, ('schema_version', 'kind', 'source_edition', 'independent_review', 'links'))
+    need(type(record['schema_version']) is int and record['schema_version'] == 1
+         and record['kind'] == 'reviewed_publication_source_edition'
+         and record['source_edition'] == _PUBLICATION_SOURCE_EDITION,
+         'ORCH_PUBLICATION_EDITION', 'The editorial transition edition is not the selected reviewed source package.')
+    review = record['independent_review']
+    need(review in successor['checks'], 'ORCH_PUBLICATION_EDITION', 'The verified successor must record its exact independent review.')
+    choices = {row['path']: row for row in edition['changes']}
+    links = record['links']
+    need(isinstance(links, list) and len(links) == len(expected),
+         'ORCH_PUBLICATION_EDITION', 'The source-edition links must cover every selected paper once.')
+    seen, selected_link = set(), None
+    for link in links:
+        keys(link, ('result', 'assignment', 'subtask', 'round', 'baseline', 'result_event_sha256',
+                    'source', 'original', 'successor'))
+        ident(link['result'])
+        item = expected.get(link['result'])
+        need(item and link['result'] not in seen and all(link[key] == value for key, value in item.items()),
+             'ORCH_PUBLICATION_EDITION', 'The editorial transition duplicates or changes a selected previous result.')
+        seen.add(link['result'])
+        pathname = item['source']['path']
+        choice = choices[pathname]
+        installed = {'path': pathname, 'sha256': choice['postimage']['sha256']}
+        need(link['original'] == choice['preimage'] and link['original']['sha256'] == item['source']['sha256']
+             and link['successor'] == installed and successor['changes'].count(installed) == 1
+             and sum(row['path'] == pathname for row in successor['changes']) == 1,
+             'ORCH_PUBLICATION_EDITION', 'Every editorial link requires exact original bytes and one performed current postimage.')
+        if item == edge:
+            selected_link = link
+    need(selected_link is not None, 'ORCH_PUBLICATION_EDITION', 'The exact previous source has no qualified editorial successor.')
+
+    scoped = _publication_scope_successors(task, o, root, folder).get(selected['path'])
+    live = selected_link['successor']
+    if scoped is not None:
+        need(scoped['from']['sha256'] == live['sha256'], 'ORCH_PUBLICATION_EDITION', 'Scope correction does not follow the selected editorial bytes.')
+        live = scoped['to']
+    evidence_list(result['changes'], nonempty=nonempty)
+    for item in result['changes']:
+        if item == selected:
+            evidence(selected_link['original'], root)
+            evidence(live, root)
+        else:
+            evidence(item, root)
+    return True
+
+
+_DELIVERY_READER_SELECTION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/candidate.json', 'sha256': '305fb6d5e1b055a9501b1b784aa7f210c287f73d264615fa61cae66c237c6899'}
+_DELIVERY_READER_UNDERLYING_REVIEW = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/delivery-reader-edition-v3-director-source-review.json', 'sha256': 'ef63f306b8cbcdc19316c55feb43c9f9fe0823c0c78fe2c4974756e64fe3c760'}
+_DELIVERY_READER_RUNTIME_OBSERVATION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/exact-note-current-reader.json', 'sha256': 'fa7969c76563b4f6c6cfdfd31a36aab438f4cd41972c91e4756e229c9738ea97'}
+_DELIVERY_READER_SUBTASK = 'DELIVERY-READER-EDITION'
+_DELIVERY_READER_ASSIGNMENT = 'G6-DELIVERY-READER-EDITION-WORKER'
+_DELIVERY_READER_RESULT = 'G6-RESULT-DELIVERY-READER-EDITION-R1'
+_DELIVERY_READER_ARTIFACT = 'G6-DELIVERY-READER-EDITION'
+_DELIVERY_READER_EDGES = {
+    ('NATIVE-CUTOVER-QUALIFICATION', 'G6-RESULT-NATIVE-CUTOVER-QUALIFICATION-R2'): (
+        6, 2, 'G6-NATIVE-CUTOVER-QUALIFICATION-WORKER',
+        '323fb226327f5cc9a5495408ce5c7aaa3d97e7e4d06d2c54c1e5ad317eaa07e2',
+        'd319dc338b1873d67afce55e2829cb29142b4eb156777c9d3a50252861de0eb2',
+        {'tools/physics/native_delivery.py', 'tools/physics/validate_delivery.py'},
+    ),
+    ('RECORDS-ADMISSION', 'G5-RESULT-RECORDS-CAPACITY'): (
+        5, 4, 'G5-RECORDS',
+        'b9807460e85e2648b174ff42b89afc7686eb7a58b8731a7ec7df20019782d616',
+        '6d7c2be2533f1c49ada9d591aec8314c8bc709c893bcea06749255e712cf5736',
+        {'tools/physics/records_v2.py'},
+    ),
+}
+
+
+def _delivery_reader_references(values, result, task, o, root, folder, *, field, nonempty=False):
+    assignment = o['assignments'].get(result['assignment_id'])
+    sid = assignment['subtask_id'] if assignment is not None else None
+    edge = _DELIVERY_READER_EDGES.get((sid, result['result_id']))
+    if (edge is None or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o['version'] != 1 or o['execution_id'] != _FAMILY_EXECUTION
+            or field not in ({'checks', 'inspection'} if edge[0] == 6 else {'changes'})):
+        evidence_list(values, root, nonempty)
+        return
+    generation, round_number, producer_id, result_sha, verification_sha, paths = edge
+    current = _native_cutover_task.get() if generation == 5 else task
+    if current is None or not current['orchestration']['subtasks'].get(_DELIVERY_READER_SUBTASK, {}).get('verified'):
+        evidence_list(values, root, nonempty)
+        return
+    authority = current['orchestration']
+    technical = authority['subtasks'][_DELIVERY_READER_SUBTASK]
+    need(current.get('task_id') == _FAMILY_TASK_ID and authority['version'] == 1
+         and authority['generation'] == 6 and authority['execution_id'] == _FAMILY_EXECUTION
+         and authority['writer'] == _NATIVE_CUTOVER_OWNER and technical['round'] == 1
+         and technical['baseline']['dependencies'] == [],
+         'ORCH_DELIVERY_READER_EDITION', 'The selected verified delivery reader has the wrong owner or dependencies.')
+    old_verification = o['subtasks'][sid]['verified'][-1]
+    need(o['generation'] == generation and result['round'] == round_number
+         and result['assignment_id'] == producer_id and o['results'].get(result['result_id']) == result
+         and old_verification['result_id'] == result['result_id']
+         and values == (old_verification['inspection'] if field == 'inspection' else result[field]),
+         'ORCH_DELIVERY_READER_EDITION', 'Historical evidence differs from its frozen result or verification.')
+    for kind, data, digest in (('result.record', result, result_sha),
+                              ('subtask.verify', old_verification, verification_sha)):
+        need(any(row['kind'] == kind and row['generation'] == generation and
+                 row['execution_id'] == _FAMILY_EXECUTION and row['data'] == data and row['sha256'] == digest
+                 for row in o['events']),
+             'ORCH_DELIVERY_READER_EDITION', 'No exact selected predecessor event for this evidence.')
+    verified = verified_current(authority, _DELIVERY_READER_SUBTASK, current, root, folder)
+    successor = authority['results'].get(_DELIVERY_READER_RESULT)
+    owned = authority['assignments'].get(_DELIVERY_READER_ASSIGNMENT)
+    registered = evidence_current(authority, _DELIVERY_READER_ARTIFACT, folder)
+    need(successor and owned and owned['state'] == 'completed'
+         and verified['result_id'] == _DELIVERY_READER_RESULT and successor['assignment_id'] == _DELIVERY_READER_ASSIGNMENT
+         and _DELIVERY_READER_ARTIFACT in successor['artifact_ids'] and _DELIVERY_READER_ARTIFACT in verified['artifacts']
+         and registered['assignment_id'] == _DELIVERY_READER_ASSIGNMENT and registered['generation'] == 6
+         and registered['path'] == 'artifacts/orchestration/' + _DELIVERY_READER_ARTIFACT + '.json',
+         'ORCH_DELIVERY_READER_EDITION', 'No exact completed technical reader result.')
+    record = _read_family_file(root, (folder / registered['path']).relative_to(root).as_posix(), registered['sha256'])
+    keys(record, ('schema_version', 'kind', 'selection', 'review', 'staged_observation', 'installed'))
+    need(type(record['schema_version']) is int and record['schema_version'] == 1
+         and record['kind'] == 'verified_delivery_reader_edition' and record['selection'] == _DELIVERY_READER_SELECTION
+         and record['review'] == _DELIVERY_READER_UNDERLYING_REVIEW
+         and record['staged_observation'] == _DELIVERY_READER_RUNTIME_OBSERVATION
+         and all(record[key] in successor['checks'] for key in ('selection', 'review', 'staged_observation')),
+         'ORCH_DELIVERY_READER_EDITION', 'Technical result lacks exact selection, review or staged runtime observation.')
+    selected = _read_family_file(root, _DELIVERY_READER_SELECTION['path'], _DELIVERY_READER_SELECTION['sha256'])
+    expected = set().union(*(entry[5] for entry in _DELIVERY_READER_EDGES.values()))
+    postimages = {row['path']: {'path': row['path'], 'sha256': row['postimage']['sha256']}
+                  for row in selected['files']}
+    need(len(postimages) == len(selected['files']) == len(expected) and set(postimages) == expected
+         and sorted(record['installed'], key=lambda row: row['path']) == sorted(postimages.values(), key=lambda row: row['path'])
+         and all(successor['changes'].count(row) == 1 for row in postimages.values()),
+         'ORCH_DELIVERY_READER_EDITION', 'Exact performed reader postimages differ from the selected scope.')
+    entries = {row['path']: row for row in selected['files']}
+    evidence_list(values, nonempty=nonempty)
+    observed = set()
+    for old in values:
+        path = old['path']
+        row = entries.get(path)
+        if path in paths and row and row['preimage']['sha256'] == old['sha256']:
+            need(path not in observed, 'ORCH_DELIVERY_READER_EDITION', 'An exact prior reader operand occurs twice.')
+            evidence(row['preimage'], root)
+            evidence(row['postimage'], root)
+            evidence(postimages[path], root)
+            observed.add(path)
+        else:
+            evidence(old, root)
+    need(observed == paths, 'ORCH_DELIVERY_READER_EDITION', 'Exact predecessor edition coverage is incomplete.')
+
+
+_FORMAL_MECHANISM_SELECTION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/formal-mechanism-reader-v2/candidate.json', 'sha256': 'b38a29a9bb78042fe853774245f6cdbaa623c88a21f249b6b963e7d6675d7371'}
+_FORMAL_MECHANISM_SOURCE_REVIEW = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/formal-mechanism-reader-v2-independent-source-review.json', 'sha256': '64690a584a127902d6624c9a34858aec77fc109d89125df02341b6753e10ad5c'}
+_FORMAL_MECHANISM_OBSERVATION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/formal-mechanism-reader-v2/scoped-four-proof-runtime.json', 'sha256': '3550f0c9347e74e6aadf56b55dc7231b446abe691bf03ad0ef4d4ec27ca32865'}
+_FORMAL_MECHANISM_SUBTASK = 'FORMAL-MECHANISM-READER'
+_FORMAL_MECHANISM_ASSIGNMENT = 'G6-FORMAL-MECHANISM-READER-WORKER'
+_FORMAL_MECHANISM_RESULT = 'G6-RESULT-FORMAL-MECHANISM-READER-R1'
+_FORMAL_MECHANISM_ARTIFACT = 'G6-FORMAL-MECHANISM-READER'
+
+
+def _formal_mechanism_current(o, task, root, folder):
+    subtask = o['subtasks'].get(_FORMAL_MECHANISM_SUBTASK)
+    if not subtask or not subtask['verified']:
+        return None
+    need(task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
+         and o['version'] == 1 and o['execution_id'] == _FAMILY_EXECUTION and o['generation'] == 6
+         and o['writer'] == _NATIVE_CUTOVER_OWNER and subtask['round'] == 1 and not subtask['baseline']['dependencies'],
+         'ORCH_MECHANISM_READER', 'The selected formal reader must have an independent current technical result.')
+    verified = verified_current(o, _FORMAL_MECHANISM_SUBTASK, task, root, folder)
+    result = o['results'].get(_FORMAL_MECHANISM_RESULT)
+    artifact = evidence_current(o, _FORMAL_MECHANISM_ARTIFACT, folder)
+    need(result and verified['result_id'] == _FORMAL_MECHANISM_RESULT
+         and result['assignment_id'] == _FORMAL_MECHANISM_ASSIGNMENT
+         and o['assignments'][_FORMAL_MECHANISM_ASSIGNMENT]['state'] == 'completed'
+         and _FORMAL_MECHANISM_ARTIFACT in result['artifact_ids'] and _FORMAL_MECHANISM_ARTIFACT in verified['artifacts']
+         and artifact['assignment_id'] == _FORMAL_MECHANISM_ASSIGNMENT and artifact['generation'] == 6
+         and artifact['path'] == 'artifacts/orchestration/' + _FORMAL_MECHANISM_ARTIFACT + '.json'
+         and all(item in result['checks'] for item in (_FORMAL_MECHANISM_SELECTION, _FORMAL_MECHANISM_SOURCE_REVIEW,
+                                                      _FORMAL_MECHANISM_OBSERVATION)),
+         'ORCH_MECHANISM_READER', 'No current exact technical result, review and bounded runtime observation.')
+    selected = _read_family_file(root, _FORMAL_MECHANISM_SELECTION['path'], _FORMAL_MECHANISM_SELECTION['sha256'])
+    path = selected['path']
+    installed = {'path': path, 'sha256': selected['postimage']['sha256']}
+    need(path == 'tools/physics/formal_check.py' and result['changes'].count(installed) == 1,
+         'ORCH_MECHANISM_READER', 'Installed successor differs from the exact selected adapter.')
+    record = _read_family_file(root, (folder / artifact['path']).relative_to(root).as_posix(), artifact['sha256'])
+    before = {'path': path, 'sha256': selected['preimage']['sha256']}
+    need(record == {'schema_version':1, 'kind':'retained_formal_mechanism_reader', 'previous_formal':before,
+                    'archive':selected['preimage'], 'installed':installed,
+                    'records_transition':selected['preceding_current_records_transition']}
+         and type(record['schema_version']) is int and selected['preimage'] in result['checks'],
+         'ORCH_MECHANISM_READER', 'Exact previously qualified formal source or current records edition differs.')
+    for operand in (selected['preimage'], selected['postimage'], installed):
+        evidence(operand, root)
+    return before, installed
+
+
+def _formal_mechanism_previous(result, task, o, assignment, root, folder, nonempty):
+    if (result['result_id'] != _NATIVE_CUTOVER_RESULT or o['results'].get(_NATIVE_CUTOVER_RESULT) != result
+            or result['assignment_id'] != _NATIVE_CUTOVER_ASSIGNMENT or assignment['subtask_id'] != _NATIVE_CUTOVER_TECHNICAL
+            or result['round'] != 2 or o['generation'] != 6 or o['version'] != 1
+            or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o['execution_id'] != _FAMILY_EXECUTION or o['writer'] != _NATIVE_CUTOVER_OWNER):
+        return False
+    verify = o['subtasks'][_NATIVE_CUTOVER_TECHNICAL]['verified']
+    if not verify:
+        return False
+    expected = (('result.record', result, '323fb226327f5cc9a5495408ce5c7aaa3d97e7e4d06d2c54c1e5ad317eaa07e2'),
+                ('subtask.verify', verify[-1], 'd319dc338b1873d67afce55e2829cb29142b4eb156777c9d3a50252861de0eb2'))
+    need(all(any(row['kind'] == kind and row['data'] == data and row['sha256'] == digest
+                 and row['generation'] == 6 and row['execution_id'] == _FAMILY_EXECUTION for row in o['events'])
+             for kind, data, digest in expected), 'ORCH_MECHANISM_READER', 'No exact prior reader and verification events.')
+    selected = _formal_mechanism_current(o, task, root, folder)
+    if selected is None:
+        return False
+    before, _ = selected
+    evidence_list(result['changes'], nonempty=nonempty)
+    need(result['changes'].count(before) == 1, 'ORCH_MECHANISM_READER', 'Prior formal source is not unique.')
+    for operand in result['changes']:
+        if operand != before:
+            evidence(operand, root)
+    return True
+
+
+_COMPANION_TASK_SELECTION = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/active-record-replacements/REQUEST.json', 'sha256': 'bdf68b7ff616d51ad16e56ea1bf650112b61e0c30217f5413a5088b79c6dc42f'}
+_COMPANION_TASK_REVIEW = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-companion-replacements-independent.json', 'sha256': '3cc7a66d9b33991f007ab16ade3460ae55502c96619dc601d9002c15a48cf193'}
+_COMPANION_TASK_PATHS = ['Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf', 'Research/Problems/observer-rest-projector/migration-v2/research-manifest.json', 'Research/Problems/observer-rest-projector/migration-v2/results.json', 'Research/Problems/source-boundary-audit/migration-v2/research-manifest.json', 'Research/Problems/source-boundary-audit/migration-v2/results.json']
+_COMPANION_TASK_PRIOR_EVENTS = [('result.record', 'c16d08b17520e5ca7fb369e2e8a6029340ea2da5eec9b9c092f0a68d2459fb19'), ('subtask.verify', '3adae4afe152095fb575ee3ffd763d838fc96ba48f6b2b00486f38899cf8fe29')]
+
+
+def _companion_result_changes(result, task, o, assignment, root, folder, nonempty):
+    if (result.get('result_id') != 'G6-RESULT-RESEARCH-RECORDS-R1'
+            or result != o['results'].get('G6-RESULT-RESEARCH-RECORDS-R1')
+            or assignment.get('assignment_id') != 'G6-RESEARCH-RECORDS-WORKER'
+            or assignment.get('subtask_id') != 'RESEARCH-RECORDS' or result['round'] != 1
+            or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o['execution_id'] != _FAMILY_EXECUTION or o['version'] != 1 or o['generation'] != 6
+            or o['writer'] != _NATIVE_CUTOVER_OWNER):
+        return False
+    successor = o['subtasks'].get('COMPANION-DELIVERY')
+    if not successor or not successor['verified']:
+        return False
+    need(successor['round'] == 4 and successor['baseline']['dependencies'] ==
+         ['COMPANION-CORRESPONDENCE', 'FORMAL-MECHANISM-READER'],
+         'ORCH_COMPANION_TRANSITION', 'The exact final companion owner and independent inputs are required.')
+    verified = o['subtasks']['RESEARCH-RECORDS']['verified'][-1]
+    need(all(any(e['kind'] == kind and e['data'] == value and e['sha256'] == digest
+                 and e['generation'] == 6 and e['execution_id'] == _FAMILY_EXECUTION for e in o['events'])
+             for (kind, digest), value in zip(_COMPANION_TASK_PRIOR_EVENTS, (result, verified), strict=True)),
+         'ORCH_COMPANION_TRANSITION', 'The immutable source-checked companion predecessor is required.')
+    verification = verified_current(o, 'COMPANION-DELIVERY', task, root, folder)
+    current = o['results'].get('G6-RESULT-COMPANION-DELIVERY-R4')
+    owner = o['assignments']['G6-COMPANION-DELIVERY-WORKER']
+    identity = 'G6-FINAL-COMPANION-TRANSITION'
+    art = evidence_current(o, identity, folder)
+    need(current and verification['result_id'] == current['result_id']
+         and owner['state'] == 'completed' and owner['subtask_id'] == 'COMPANION-DELIVERY'
+         and current['assignment_id'] == 'G6-COMPANION-DELIVERY-WORKER'
+         and art['assignment_id'] == current['assignment_id'] and art['generation'] == 6
+         and art['path'] == 'artifacts/orchestration/' + identity + '.json'
+         and identity in current['artifact_ids'] and identity in verification['artifacts']
+         and _COMPANION_TASK_REVIEW in current['checks'],
+         'ORCH_COMPANION_TRANSITION', 'No completed current exact final companion writer and independent review.')
+    transition = _read_family_file(root, (folder / art['path']).relative_to(root).as_posix(), art['sha256'])
+    planned = _read_family_file(root, _COMPANION_TASK_SELECTION['path'], _COMPANION_TASK_SELECTION['sha256'])
+    replacement = _read_family_file(root, _COMPANION_TASK_REVIEW['path'], _COMPANION_TASK_REVIEW['sha256'])
+    need(transition.get('kind') == 'performed_active_native_companions' and type(transition.get('schema_version')) is int
+         and transition['schema_version'] == 1 and transition['request'] == _COMPANION_TASK_SELECTION
+         and transition['replacement_review'] == _COMPANION_TASK_REVIEW
+         and replacement['status'] == 'exact_final_companion_replacements_reviewed'
+         and replacement['request'] == _COMPANION_TASK_SELECTION and replacement['accepted'] == transition['accepted_record']
+         and transition['accepted_record'] == planned['accepted'] and transition['layout_review'] == planned['layout_review']
+         and replacement['reviewed_layout'] == planned['layout_review']
+         and transition['manifest'] == planned['manifest'], 'ORCH_COMPANION_TRANSITION', 'Incorrect selected companion operation or edition.')
+    before, now = {}, {row['path']: row for row in current['changes']}
+    need(set(now) == set(_COMPANION_TASK_PATHS) and len(current['changes']) == len(now)
+         and transition['installed'] == current['changes'] and len(planned['rows']) == len(now),
+         'ORCH_COMPANION_TRANSITION', 'Only the exact five accepted current companion files can be selected.')
+    for row in planned['rows']:
+        path = row['path']
+        need(path in now and path not in before and path in owner['fit']['writes']
+             and now[path] == {'path': path, 'sha256': row['candidate']['sha256']},
+             'ORCH_COMPANION_TRANSITION', 'Incorrect current companion path or reviewed postimage.')
+        evidence(row['candidate'], root)
+        evidence(row['preimage'], root)
+        need(type(row['mode']) is int and stat.S_IMODE(confined(root, path, must_exist=True).stat().st_mode) == row['mode'],
+             'ORCH_COMPANION_TRANSITION', 'The exact current companion file mode differs from the reviewed version.')
+        before[path] = {'path': path, 'sha256': row['preimage']['sha256']}
+    need(transition['previous'] == [{'path': row['path'], 'archive': row['preimage']} for row in planned['rows']],
+         'ORCH_COMPANION_TRANSITION', 'Missing exact retained former companion bytes.')
+    evidence_list(result['changes'], nonempty=nonempty)
+    need(all(result['changes'].count(ref) == 1 for ref in before.values()),
+         'ORCH_COMPANION_TRANSITION', 'An exact former active companion file is missing or ambiguous.')
+    for item in result['changes']:
+        if item != before.get(item['path']):
+            evidence(item, root)
+    return True
+
+
+_FINAL_SOURCE_EDGES = {'G5-RESULT-CORPUS-R5': {'assignment': 'G5-CORPUS-IMPL',
+                         'events': ['7e58c20df510b677d9ca7c5abd85451fad1180d168accaa8438e6ea9d357783c',
+                                    '6a4c38f00a8ae5dd6bb221d604498000ec6222ba6787ee2930725606ca581e9e'],
+                         'fields': {'changes': ('Research/lean-migration-map.json',),
+                                    'inspection': ('Research/lean-migration-map.json',)},
+                         'generation': 5,
+                         'round': 5,
+                         'subtask': 'CORPUS-INVENTORY',
+                         'successor': 'FINAL-MIGRATION-MAP'},
+ 'G5-RESULT-IF': {'assignment': 'G5-IF-IMPL',
+                  'events': ['f31794ee054e4a420e0462514affbde5981cd98361106094f137ce91636b3c96',
+                             'ffa2b6a875b4d8e1ffee9e59d57a1a57a5118f13ac9d180b2b14e388ca510e85'],
+                  'fields': {'changes': ('docs/physics-builds-and-recovery.md',)},
+                  'generation': 5,
+                  'round': 5,
+                  'subtask': 'INTERFACES',
+                  'successor': 'FINAL-GUIDES'},
+ 'G6-RESULT-ACTIVE-FORMAT-GUIDANCE-R2': {'assignment': 'G6-ACTIVE-FORMAT-GUIDANCE-WORKER',
+                                         'events': ['3874802014e164ae4da6b2d60e641ae705beb2dd437fbf7e16165a4b850a1baa',
+                                                    '537dabc6d5a6d07919a39642d5e42f0ca7acf7632c8674d2d6cf6666d5e831bd'],
+                                         'fields': {'checks': ('docs/physics-status-and-capabilities.md',
+                                                               'docs/sys4ai-runtime.md'),
+                                                    'inspection': ('docs/physics-status-and-capabilities.md',
+                                                                   'docs/sys4ai-runtime.md')},
+                                         'generation': 6,
+                                         'round': 2,
+                                         'subtask': 'ACTIVE-FORMAT-GUIDANCE',
+                                         'successor': 'FINAL-GUIDES'},
+ 'G6-RESULT-MEMORY-FORMATS-R1': {'assignment': 'G6-MEMORY-FORMATS-WORKER',
+                                 'events': ['5831c25249bde936c9c4d9f01ea4df6e3b5efa28c17ba46d9ddb67e23093f55e',
+                                            'b08e8216b6c92135d33bb18547cdf463a93d075e3fb139e5b026f90ed4a18bf8'],
+                                 'fields': {'changes': ('memory.yaml',)},
+                                 'generation': 6,
+                                 'round': 1,
+                                 'subtask': 'MEMORY-FORMATS',
+                                 'successor': 'KNOWLEDGE-INTEGRATION'},
+ 'G6-RESULT-ONTOLOGY-BINDINGS-R1': {'assignment': 'G6-ONTOLOGY-BINDINGS-WORKER',
+                                    'events': ['27d8a5bbb2413e5ee46f7df6e67d860a1c7598539f9ed9bb20347c0e055e03da',
+                                               '94c6c04af99f427f13b8b99bf6620b9ec69f7db1166bbd100234e36bc9528607'],
+                                    'fields': {'changes': ('ontology.yaml',)},
+                                    'generation': 6,
+                                    'round': 1,
+                                    'subtask': 'ONTOLOGY-BINDINGS',
+                                    'successor': 'KNOWLEDGE-INTEGRATION'},
+ 'G6-RESULT-PROJECT-APP-R1': {'assignment': 'G6-PROJECT-APP-WORKER',
+                              'events': ['31cc5e81a519dc7a3bbf208572376061202d25b6fbe548146c0238a9a81a6cde',
+                                         'dca79306eec376b2a045e20dd23a7f7e4fc6f189e055bfd103fcdf8f755798c7'],
+                              'fields': {'changes': ('.agents/skills/ontology/scripts/project_app_knowledge.py',)},
+                              'generation': 6,
+                              'round': 1,
+                              'subtask': 'PROJECT-APP',
+                              'successor': 'KNOWLEDGE-INTEGRATION'}}
+_FINAL_SOURCE_SELECTIONS = {'FINAL-GUIDES': {'dependencies': ['FAMILY-DELIVERY', 'COMPANION-DELIVERY'],
+                  'kind': 'performed_final_source_artifacts',
+                  'review': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-guides-independent-review.json',
+                             'sha256': '51a194bfba54b564a6c88cc1d466d4ac88cfe6695a362e7e1a3b6046c7501cbe'},
+                  'rows': {'docs/physics-builds-and-recovery.md': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/candidate/docs/physics-builds-and-recovery.md',
+                                                                                 'sha256': '4056edf7d5d7c3e9d36dc64473843a0c3f34eac7e81e88cc812d89dca6d75ec3'},
+                                                                   'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/original/docs/physics-builds-and-recovery.md',
+                                                                                'sha256': '31135c7474d93a0791fea1c47b7ae59b4fcf938a4676d18c26b92d0747147beb'}},
+                           'docs/physics-status-and-capabilities.md': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/candidate/docs/physics-status-and-capabilities.md',
+                                                                                     'sha256': '1637d11ad1ba40abde7997a1b6e173dbc71abb2a84cf8202a8b9e11888792caf'},
+                                                                       'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/original/docs/physics-status-and-capabilities.md',
+                                                                                    'sha256': '33175c3604fa7b637fb2c23efe65232d6a9840f711e9baf758a69bba1e6bd2af'}},
+                           'docs/sys4ai-runtime.md': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/candidate/docs/sys4ai-runtime.md',
+                                                                    'sha256': '7e10e801ee0888e105af01e2262d21ef89c35d982e68e63a7fa62357c6653e19'},
+                                                      'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/original/docs/sys4ai-runtime.md',
+                                                                   'sha256': 'a9232ace7618d36e9e79be66a10a6b37ce19d3dea3847cbaa214225e589e3017'}}},
+                  'selection': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json',
+                                'sha256': 'ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990'}},
+ 'FINAL-MIGRATION-MAP': {'dependencies': ['KNOWLEDGE-INTEGRATION'],
+                         'kind': 'performed_final_source_artifacts',
+                         'review': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-map-review.json',
+                                    'sha256': '4a892780541624debed20cd1805ce14bca26f98aaf318293ec218f1a5c691761'},
+                         'rows': {'Research/lean-migration-map.json': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-map/lean-migration-map.json',
+                                                                                     'sha256': '9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86'},
+                                                                       'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-map/original-map.json',
+                                                                                    'sha256': '81cc703cdf8e162f13dc04c9b3d7bbb1266eb75636fcc85592d294f417588a7f'}}},
+                         'selection': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-map/intake.json',
+                                       'sha256': '607c6666122f8acd7e775bde9c9604840863c0bda3d4aa4ee703e5ee3dac4730'}},
+ 'KNOWLEDGE-INTEGRATION': {'dependencies': ['FAMILY-DELIVERY', 'COMPANION-DELIVERY', 'FINAL-GUIDES'],
+                           'kind': 'performed_final_knowledge_sources',
+                           'review': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-knowledge-independent-review.json',
+                                      'sha256': '94fb89af1e419ceb2ff74e2b38640007f53c83d566dea42e21bea6f59f3a2cf2'},
+                           'rows': {'.agents/skills/ontology/scripts/project_app_knowledge.py': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-project-app-home/project_app_knowledge.py',
+                                                                                                               'sha256': '969712628752f925c8ad6ecc21fda871dd7bda857b4a3d78d4ed41b0a49e44fe'},
+                                                                                                 'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/.agents/skills/ontology/scripts/project_app_knowledge.py',
+                                                                                                              'sha256': '0c1ac9e96a9f6bb265340f72b682fbfd14cd6017ddae865db9a5fd55ec2514c6'}},
+                                    'ONTOLOGY/bindings/bindings.jsonld': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-sources/bindings.jsonld',
+                                                                                        'sha256': '7971fda2c7e28b14819633ff6c31b408210fe81c14f7d4c48ac7553a140045ee'},
+                                                                          'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/ONTOLOGY/bindings/bindings.jsonld',
+                                                                                       'sha256': '594d381d60e5cc85a062b850390dfa98e412e6b8c5a3c27257ec7c3dcc00c8f7'}},
+                                    'ONTOLOGY/modules/project/project.jsonld': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-sources/project.jsonld',
+                                                                                              'sha256': '06b65900584ce4de0fe1990021d590693eb19d4a194f8d021747b990004ea64f'},
+                                                                                'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/ONTOLOGY/modules/project/project.jsonld',
+                                                                                             'sha256': 'c9274bc831f97db2798d5e2566470658c1dc9b121cf4d974d5a48c1223fdf885'}},
+                                    'memory.yaml': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-project-app-home/memory.yaml',
+                                                                  'sha256': '9730ebb172158e89d4bd4290d8de10bad979b688df30660bda740fead7b812ee'},
+                                                    'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/memory.yaml',
+                                                                 'sha256': 'efab855f23a332a412fe976e158a675811954149bab6ed2919e7b80d2653c53a'}},
+                                    'ontology.yaml': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-sources/ontology.yaml',
+                                                                    'sha256': 'fb93bb5ff375f206a5a7786e57f4bbe91cb50e83b96b1975d11754e85419892c'},
+                                                      'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/ontology.yaml',
+                                                                   'sha256': 'c34b60bd8f2b6f3332640e2a00c58e835820f0a7cb9040246f9fc4cdd34ae561'}},
+                                    'project-app.json': {'candidate': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-project-app-home/project-app.json',
+                                                                       'sha256': 'ef4bd8646160bcf0a147ffb36aff0e474d1fa2d4f4ae6a47a70df5e1715a1d6d'},
+                                                         'preimage': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/original/project-app.json',
+                                                                      'sha256': 'df5151f7895d6650650660a592ab437e9115ed5eba673d2b8cfe2b945902f1ef'}}},
+                           'selection': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/selected.json',
+                                         'sha256': '891e72bf4054587ee02c56c32061b453e0d91b5ae2be3cd2aab8f0a830ae46e4'}}}
+
+
+def _final_source_references(values, result, task, o, root, folder, *, field, nonempty=False):
+    edge = _FINAL_SOURCE_EDGES.get(result['result_id'])
+    if (edge is None or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
+            or o['version'] != 1 or o['execution_id'] != _FAMILY_EXECUTION or field not in edge['fields']):
+        return False
+    generation, sid, owner = (edge[key] for key in ('generation', 'subtask', 'assignment'))
+    if o['generation'] != generation or result['assignment_id'] != owner:
+        return False
+    pre_owner = o['assignments'].get(owner)
+    if not pre_owner or pre_owner['subtask_id'] != sid or result != o['results'].get(result['result_id']):
+        return False
+    verification = o['subtasks'][sid]['verified'][-1]
+    need(verification['result_id'] == result['result_id'] and result['round'] == edge['round']
+         and values == (verification['inspection'] if field == 'inspection' else result[field]),
+         'ORCH_FINAL_SOURCE_LINEAGE', 'Historical evidence differs from its exact selected result.')
+    for kind, data, digest in zip(('result.record', 'subtask.verify'), (result, verification), edge['events'], strict=True):
+        need(any(event['kind'] == kind and event['data'] == data and event['sha256'] == digest
+                 and event['generation'] == generation and event['execution_id'] == _FAMILY_EXECUTION
+                 for event in o['events']), 'ORCH_FINAL_SOURCE_LINEAGE', 'Exact predecessor event is unavailable.')
+    current = _native_cutover_task.get() if o['generation'] == 5 else task
+    if current is None:
+        return False
+    authority = current['orchestration']
+    successor = edge['successor']
+    st = authority['subtasks'].get(successor)
+    if not st or not st['verified']:
+        return False
+    scoped = _FINAL_SOURCE_SELECTIONS[successor]
+    need(current.get('task_id') == _FAMILY_TASK_ID and authority['version'] == 1 and authority['generation'] == 6
+         and authority['execution_id'] == _FAMILY_EXECUTION and authority['writer'] == _NATIVE_CUTOVER_OWNER
+         and st['round'] == 1 and st['baseline']['dependencies'] == scoped['dependencies'],
+         'ORCH_FINAL_SOURCE_LINEAGE', 'Final source owner has wrong Task, generation or dependencies.')
+    checked = verified_current(authority, successor, current, root, folder)
+    expected_result = 'G6-RESULT-' + successor + '-R1'
+    expected_owner = 'G6-' + successor + '-WORKER'
+    artifact_id = 'G6-' + successor + '-TRANSITION'
+    performed = authority['results'].get(expected_result)
+    producer = authority['assignments'].get(expected_owner)
+    artifact = evidence_current(authority, artifact_id, folder)
+    need(performed and producer and performed['assignment_id'] == expected_owner and checked['result_id'] == expected_result
+         and producer['state'] == 'completed' and producer['function'] == 'worker' and producer['subtask_id'] == successor
+         and artifact_id in checked['artifacts'] and artifact_id in performed['artifact_ids']
+         and artifact['assignment_id'] == expected_owner and artifact['generation'] == 6
+         and artifact['path'] == 'artifacts/orchestration/' + artifact_id + '.json',
+         'ORCH_FINAL_SOURCE_LINEAGE', 'Final source successor is not a verified exact performed owner result.')
+    evidence(scoped['selection'], root)
+    evidence(scoped['review'], root)
+    need(scoped['selection'] in performed['checks'] and scoped['review'] in performed['checks'],
+         'ORCH_FINAL_SOURCE_LINEAGE', 'Final source result must retain exact selection and independent review.')
+    transition = _read_family_file(root, (folder / artifact['path']).relative_to(root).as_posix(), artifact['sha256'])
+    need(type(transition.get('schema_version')) is int and transition['schema_version'] == 1
+         and transition['kind'] == scoped['kind'] and transition['selection'] == scoped['selection']
+         and transition['independent_review'] == scoped['review']
+         and transition.get('scope', successor) == successor,
+         'ORCH_FINAL_SOURCE_LINEAGE', 'Wrong exact confirmed transition scope or review.')
+    installed = {item['path']: item for item in transition['installed']}
+    need(len(installed) == len(transition['installed']) and set(installed) == set(scoped['rows']),
+         'ORCH_FINAL_SOURCE_LINEAGE', 'A confirmed transition must name its exact proposed source paths once.')
+    evidence_list(values, nonempty=nonempty)
+    path_scope = edge['fields'][field]
+    seen = set()
+    for operand in values:
+        path = operand['path']
+        if path not in path_scope:
+            evidence(operand, root)
+            continue
+        row = scoped['rows'][path]
+        live = installed[path]
+        need(path not in seen and operand['sha256'] == row['preimage']['sha256']
+             and live == {'path': path, 'sha256':row['candidate']['sha256']}
+             and performed['changes'].count(live) == 1,
+             'ORCH_FINAL_SOURCE_LINEAGE', 'Final source postimage has no exact original, selected and installed version.')
+        for item in (row['preimage'], row['candidate'], live):
+            evidence(item, root)
+        seen.add(path)
+    need(seen == set(path_scope), 'ORCH_FINAL_SOURCE_LINEAGE', 'Bound historical references are incomplete.')
+    return True
+
+
+def _current_result_references(values, result, task, o, root, folder, *, field, nonempty=False):
+    if not _final_source_references(values, result, task, o, root, folder, field=field, nonempty=nonempty):
+        _delivery_reader_references(values, result, task, o, root, folder, field=field, nonempty=nonempty)
+
+
+def result_changes(result, task, o, assignment, root, folder, nonempty, *, retained=False):
+    if not _selected_family_assignment(task, o, assignment, root, folder):
+        if not retained or not (
+                _companion_result_changes(result, task, o, assignment, root, folder, nonempty)
+                or _formal_mechanism_previous(result, task, o, assignment, root, folder, nonempty)
+                or _native_cutover_changes(result, task, o, assignment, root, folder, nonempty)
+                or _publication_scope_predecessor(result, task, o, assignment, root, folder, nonempty)
+                or _publication_source_changes(result, task, o, assignment, root, folder, nonempty)):
+            if retained:
+                _current_result_references(result['changes'], result, task, o, root, folder,
+                                            field='changes', nonempty=nonempty)
+            else:
+                evidence_list(result['changes'], root, nonempty=nonempty)
+        return
+    evidence_list(result['changes'], nonempty=nonempty)
+    evidence_list(result['checks'], nonempty=True)
+    handled = _inspect_family_result(root, folder, o, assignment, result)
+    for value in result['changes']:
+        if value['path'] not in handled:
+            evidence(value, root)
 
 
 def native_id(value, version=None):
@@ -495,7 +1458,7 @@ def lifecycle(task, payload, command, target, root=None, folder=None):
     if command == 'reopen':
         o = copy.deepcopy(task['orchestration'])
         need(payload.get('actor') == o['bootstrap'] and payload.get('execution_id') == o['execution_id'] and payload.get('generation') == o['generation'] and payload.get('user_authorized') is True, 'ORCH_RECOVERY_OWNER', 'Explicit reopening requires the original bootstrap and current execution binding.')
-        reconcile_observations(o, payload.get('reconciliation'), root)
+        reconcile_observations(o, payload.get('reconciliation'), root, task=task, folder=folder)
         need(not unresolved(o), 'ORCH_STOP_REQUIRED', 'Reconcile every prior native owner before reopening.')
         for a in o['assignments'].values(): a['state'] = 'revoked'
         o.update(writer=o['bootstrap'], stage='finished')
@@ -799,7 +1762,7 @@ def apply(task, event, root, folder, other_tasks=()):
         need(event['execution_id'] == o['execution_id'] and event['generation'] == o['generation'], 'ORCH_STALE_GENERATION', 'Stale execution/generation.')
         if recovering:
             need(event['actor'] == o['bootstrap'] and data['user_authorized'] is True, 'ORCH_RECOVERY_OWNER', 'Recovery requires explicit original-bootstrap authority.')
-            reconcile_observations(o, data['observations'], root)
+            reconcile_observations(o, data['observations'], root, task=task, folder=folder)
             need(not unresolved(o), 'ORCH_RECOVERY_OWNER', 'Unconfirmed owners prevent atomic writer replacement.')
         else:
             need(event['actor'] == o['writer'] and event['actor'] is not None, 'ORCH_WRITER', 'Actor is not the sole canonical writer.')
@@ -887,7 +1850,8 @@ def apply(task, event, root, folder, other_tasks=()):
             need(a['state'] != 'revoked', 'ORCH_REVOKED', 'Revoked ownership cannot be restored by observation or uncertainty; reconcile unexpected native activity as a blocker.')
             if kind == 'assignment.observe':
                 if fork_protocol():need(data['receipt']['kind'] in ('status','interrupt','runtime_release'),'ORCH_NATIVE_PROTOCOL','Wrong observation family.')
-                observed = receipt(data['receipt'], subject=a['native_id']); evidence_list(data['changes'], root)
+                observed = receipt(data['receipt'], subject=a['native_id'])
+                observed_changes(data['changes'], task, o, a, root, folder)
                 need(observed is not None, 'ORCH_NATIVE_UNCONFIRMED', 'Absence from a roster does not prove stopping.')
                 need(observed not in ('running', 'idle') or a['state'] not in ('completed', 'stopped', 'failed'), 'ORCH_RESUME_REQUIRED', 'Returning activity requires explicit assignment.resume with current capacity and scope checks.')
                 a['observations'].append({'receipt': data['receipt'], 'changes': data['changes']})
@@ -990,7 +1954,8 @@ def apply(task, event, root, folder, other_tasks=()):
             else: need(data['acceptance_id'] is None, 'ORCH_GENERIC', 'Generic work has no synthesis acceptance.')
             strings(data['artifact_ids'], True)
             for aid in data['artifact_ids']: need(evidence_current(o, aid, folder)['assignment_id'] == a['assignment_id'], 'ORCH_ARTIFACT_OWNER', 'Deliverable owner differs.')
-            evidence_list(data['changes'], root, s['baseline']['implementation_required']); evidence_list(data['checks'], root, True); strings(data['limitations'])
+            result_changes(data, task, o, a, root, folder, s['baseline']['implementation_required'])
+            evidence_list(data['checks'], root, True); strings(data['limitations'])
             ident(data['result_id']); need(data['result_id'] not in o['results'], 'ORCH_DUPLICATE_RESULT', 'Result ID exists.'); o['results'][data['result_id']] = data
         elif kind == 'subtask.verify':
             s = current_subtask(o, data['subtask_id'], task, root, folder)
@@ -1040,7 +2005,7 @@ def apply(task, event, root, folder, other_tasks=()):
 
 
 @versioned
-def reconcile_observations(o, observations, root):
+def reconcile_observations(o, observations, root, *, task=None, folder=None):
     if fork_protocol():
         current=native._current.get()
         facts=typed_receipt(observations,'reconciliation',subject=current.thread_id if current is not None else None)
@@ -1051,7 +2016,11 @@ def reconcile_observations(o, observations, root):
     for item in observations:
         keys(item, ('assignment_id', 'receipt', 'changes'))
         aid = item['assignment_id']; need(aid in o['assignments'] and aid not in observed_ids, 'ORCH_RECOVERY_OWNER', 'Invalid recovery observation mapping.'); observed_ids.add(aid)
-        a = o['assignments'][aid]; state = receipt(item['receipt'], subject=a['native_id']); evidence_list(item['changes'], root)
+        a = o['assignments'][aid]; state = receipt(item['receipt'], subject=a['native_id'])
+        if task is None:
+            evidence_list(item['changes'], root)
+        else:
+            observed_changes(item['changes'], task, o, a, root, folder)
         need(state in ('completed', 'interrupted', 'failed'), 'ORCH_RECOVERY_OWNER', 'Every native owner must be confirmed stopped, completed or failed.')
         if not fork_protocol() or not any(old['receipt']==item['receipt'] for old in a['observations']):
             a['observations'].append({'receipt': item['receipt'], 'changes': item['changes']})
@@ -1090,8 +2059,8 @@ def result_current(o, result, task, root, folder):
     st = current_subtask(o, a['subtask_id'], task, root, folder)
     need(result['baseline'] == st['digest'] and result['round'] == st['round'], 'ORCH_RESULT_BASELINE', 'Performed result is stale.')
     producer(o, result['assignment_id'])
-    evidence_list(result['changes'], root, st['baseline']['implementation_required'])
-    evidence_list(result['checks'], root, True)
+    result_changes(result, task, o, a, root, folder, st['baseline']['implementation_required'], retained=True)
+    _current_result_references(result['checks'], result, task, o, root, folder, field='checks', nonempty=True)
     for aid in result['artifact_ids']: evidence_current(o, aid, folder)
     if result['acceptance_id']:
         need(result['acceptance_id'] == a['acceptance_id'], 'ORCH_IMPLEMENTATION_TARGET', 'Result target differs from the assigned accepted proposal.')
@@ -1155,7 +2124,11 @@ def _retained_verification(o, sid, task, root, folder, subtask):
             return None
     key = (sid, root, folder)
     if key not in checked:
-        checked[key] = verified_current(prior, sid, predecessor, root, folder)
+        token = _native_cutover_task.set(task)
+        try:
+            checked[key] = verified_current(prior, sid, predecessor, root, folder)
+        finally:
+            _native_cutover_task.reset(token)
     return checked[key]
 
 
@@ -1163,7 +2136,23 @@ def verified_current(o, sid, task, root, folder):
     st = current_subtask(o, sid, task, root, folder)
     need(st['verified'] and st['verified'][-1]['baseline'] == st['digest'] and st['verified'][-1]['round'] == st['round'], 'ORCH_COMPLETION', 'Subtask verification is stale or absent.')
     verification = st['verified'][-1]
-    evidence_list(verification['inspection'], root, True)
+    observed_result = o['results'].get(verification['result_id'])
+    if (observed_result is not None and o['generation'] == 6 and o['version'] == 1
+            and task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
+            and o['execution_id'] == _FAMILY_EXECUTION and o['writer'] == _NATIVE_CUTOVER_OWNER
+            and _FINAL_SOURCE_EDGES.get(observed_result['result_id'], {}).get('generation') == 5):
+        # The selected retained owner performs its full original inspection
+        # under the exact current successor context. Ordinary fallback remains
+        # strict if that historical verification is no longer eligible.
+        retained = _retained_verification(o, sid, task, root, folder, st)
+        if retained is not None:
+            for aid in verification['artifacts']: evidence_current(o, aid, folder)
+            return retained
+    if observed_result is not None:
+        _current_result_references(verification['inspection'], observed_result, task, o, root, folder,
+                                    field='inspection', nonempty=True)
+    else:
+        evidence_list(verification['inspection'], root, True)
     for aid in verification['artifacts']: evidence_current(o, aid, folder)
     retained = _retained_verification(o, sid, task, root, folder, st)
     if retained is not None:

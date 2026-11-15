@@ -13,7 +13,7 @@
 )
 
 #anchor("R-aim")
-*Migration research draft.* The linked claim record documents the scoped Lean checks, their assumptions and the individual open proof and model obligations.
+*Research edition.* The linked claim record documents the scoped Lean checks, their assumptions and the individual open proof and model obligations.
 
 = Recovery as a statement about the effective model
 
@@ -42,7 +42,7 @@ provided the effective solution class and observable definitions also coincide a
 
 == Newtonian potential and spatial curvature <R-weak>
 
-Assume an isolated slowly moving source, negligible leading pressure and anisotropic stress, weak quasi-static fields and boundary data selecting the isolated-source solution. Take $Lambda = 0$ or neglect its contribution at the region's scale $L$. Write
+Assume an isolated slowly moving source, negligible leading pressure and anisotropic stress, weak quasi-static fields and boundary data selecting the isolated-source solution. For the leading matter comparison take $Lambda = 0$, or assume $abs(Lambda) L^2 = o(epsilon)$ locally on scale $L$, with $epsilon = frac(sup |Phi|, c^2)$. Write
 #display[$ g_(mu nu) = eta_(mu nu) + h_(mu nu), quad |h_(mu nu)| << 1. $ <eq:linearizedmetric>]
 The leading field equation gives
 #display[$ nabla^2 Phi = 4 pi G rho, $ <eq:poisson>]
@@ -61,9 +61,9 @@ Both temporal and spatial parts of #eqref("eq:weakfield") enter light propagatio
 
 == Slow test-particle motion <R-newton>
 
-The leading connection in length-valued time coordinates is $Gamma^i_(0 0) = frac(partial_i Phi, c^2)$. The geodesic equation for a neutral structureless test particle gives
+For this estimate use the $Lambda = 0$ branch and let $epsilon = frac(sup |Phi|, c^2) << 1$ with $frac(v^2, c^2) = O(epsilon)$. Assume a uniform first-order metric expansion on scale $L$ with bounded second derivatives in the perturbation parameter of the metric and its $L$-scaled first spatial derivatives. Then the diagonal remainder is $O(epsilon^2)$ and its first spatial derivatives are $O(epsilon^2 slash L)$. The quasi-static time and controlled motion bounds must make both $c^2 Gamma^i_(0 0) - partial_i Phi$ and the sum of the other coordinate-time geodesic terms $O(c^2 epsilon^2 slash L)$. Under these assumptions the leading connection in length-valued time coordinates is $Gamma^i_(0 0) = frac(partial_i Phi, c^2)$. The geodesic equation for a neutral structureless test particle then gives
 #display[$ frac(dd^2 x^i, dd t^2) = -partial_i Phi + O(frac(c^2 epsilon^2, L)), $ <eq:newtonianlimit>]
-where $epsilon = frac(sup |Phi|, c^2) << 1$, $frac(v^2, c^2) = O(epsilon)$, and fields vary on scale $L$. The stated remainder estimates acceleration in that regime. The diagonal metric corrections omitted in the static approximation are dimensionless $O(epsilon^2)$ terms.
+A nonzero $Lambda$ contributes separate scales $abs(Lambda) L^2$ to the metric and $c^2 abs(Lambda) L$ to the acceleration. Absorbing those terms requires independent bounds at the corresponding quadratic orders, including the differentiated metric.
 
 The monopole has $partial_r Phi = frac(G M, r^2) > 0$. Its test-particle free fall $-bold(nabla) Phi$ is inward. Static support has proper acceleration approximately $+bold(nabla) Phi$ and points outward. The lapse gradient distinguishes that support from free fall.
 
@@ -82,7 +82,7 @@ In the associated orthonormal frame the null relation reads
 #display[$ -c^2 (dd t_"loc")^2 + (dd ell_"loc")^2 = 0. $ <eq:localminkowski>]
 Take a future time increment $dd t_"loc" > 0$ and nonnegative spatial length $dd ell_"loc"$. The spatial length is the Euclidean norm of the three spatial increments in that frame. The nonnegative root of the null relation gives $dd ell_"loc" = c dd t_"loc"$ for $c>0$. Thus
 #display[$ frac(dd ell_"loc", dd t_"loc") = c. $ <eq:localc>]
-A coordinate speed in an extended curved chart can differ from this local measurement. The local result uses the tangent-space metric and provides no evidence for a material #Aether wind. Curvature gives finite-region corrections of order $frac(ell^2, cal(R)^2)$ when $ell$ is small compared with curvature scale $cal(R)$. Reducing the region shrinks those corrections while the curvature tensor may remain nonzero.
+A coordinate light speed in an extended curved chart depends on that chart. The local result uses the tangent-space metric and provides no evidence for a material #Aether wind. In a regular local inertial chart, Taylor’s formula bounds the metric remainder by a constant times $ell^2$ on a laboratory of size $ell$ when the second metric derivatives have a uniform bound along its coordinate segments. Writing the bound as $O(ell^2 slash cal(R)^2)$ requires a chart and norm in which those derivatives are uniformly controlled on the scale $cal(R)$. The finite-region metric bound concerns chart components. Comparing finite-laboratory light measurements also requires a specified propagation and measurement procedure.
 
 = Static gravitational redshift and clocks
 
@@ -98,9 +98,9 @@ The Killing vector $K = partial_t$ generates time translations. Along an affinel
 This compares two specified static observers and the same freely propagating signal. Motion of either endpoint introduces Doppler factors.
 
 #anchor("R-redshift-weak")
-In the weak field,
+For the same static signal, assume a common uniform lapse expansion at both endpoints, $abs(Phi_X) slash c^2 = O(epsilon)$ for $X=E,R$, and $N_R ≥ N_(∗) > 0$ for a positive bound independent of $epsilon$. In the $Lambda=0$ branch write
 #display[$ N = 1 + frac(Phi, c^2) + O(epsilon^2), $ <eq:lapseweakfield>]
-which gives
+Divide the two endpoint expansions in #eqref("eq:redshift"). The uniform remainders and the lower bound on the receiver lapse keep the quotient remainder $O(epsilon^2)$, which gives
 #display[$ frac(nu_R - nu_E, nu_E) = frac(Phi_E - Phi_R, c^2) + O(epsilon^2). $ <eq:weakredshift>]
 Light climbing from a lower potential is redshifted relative to the receiver's clock. The result follows from static symmetry and local frequency measurement.
 

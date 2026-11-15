@@ -1,8 +1,10 @@
 """Verify the exact installed Consistency source and qualified integrated draft."""
 
+import base64
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 from collect_consistency_candidates import inspect_claims, run_reference
@@ -14,9 +16,74 @@ from geometry_board import preserve
 from geometry_initial_stop import latest_roster
 from geometry_integration_release import last_stop
 from inspect_geometry_delivery_closure import pointed
+from paper_evidence import bounded_record, installed_correspondence, shard_refs, source_coverage as reopen_coverage
 from prepare_consistency import SID, UNIT
 from prepare_geometry import PLAN, load
 from task_operations import ACTOR, ROOT, TASK, artifact, read, ref
+
+
+def verify_comprehensive_page_observation(draft, visual, previews, head, plan):
+    """Confirm the stopped implementer's rendered inputs directly from the native receipt."""
+    assert draft['all_page_observation']['sha256'] == 'e612949379959bccfd13a1cf505c0f08dd288e5cd9f95a055e8bb3350af3dda6'
+    assert type(visual['pages_inspected']) is int and visual['pages_inspected'] == len(previews) == 63
+    assert type(visual['unresolved_visual_findings']) is int and visual['unresolved_visual_findings'] == 0
+    observed = load(ref(ROOT / 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6'
+                        / 'G6-COMPREHENSIVE-MANUSCRIPT-IMPL-verified-ready.json'))['observed']
+    session, = Path('/Users/alex.omegapy/.codex/sessions').glob(f'????/??/??/{observed["source"]}')
+    page_root, = {str((ROOT / item['path']).parent) for item in previews}
+    expected = dict(enumerate(previews, 1))
+    calls, batches, seen = {}, [], []
+    turn, sealed = None, None
+    with session.open('rb') as stream:
+        for raw in stream:
+            row = json.loads(raw)
+            event = row['payload']
+            if row['type'] == 'turn_context':
+                turn = event['turn_id']
+            if turn != observed['turn_id'] or row['type'] != 'response_item':
+                continue
+            call = event.get('call_id')
+            if event.get('type') == 'custom_tool_call' and event.get('name') == 'exec':
+                code = event['input']
+                checksum = hashlib.sha256(raw).hexdigest()
+                if checksum == 'fea2d9d728b4d5e5f1a4ceebdca21478a880cb95e5356d4754ea9f3b9ac276db':
+                    assert 'all-page-observation.json' in code
+                    sealed = checksum
+                    break
+                if 'tools.view_image' not in code:
+                    continue
+                if not calls:
+                    assert page_root in code and 'store("page_prefix",prefix)' in code
+                else:
+                    assert 'load("page_prefix")' in code
+                pages = [int(x) for x in re.search(r'\[([0-9,]+)\](?:\.map|;)', code)[1].split(',')]
+                calls[call] = (checksum, pages)
+            if event.get('type') != 'custom_tool_call_output' or call not in calls:
+                continue
+            command_digest, pages = calls[call]
+            assert event['internal_chat_message_metadata_passthrough']['turn_id'] == observed['turn_id']
+            title, *rendered = event['output']
+            assert title['type'] == 'input_text' and title['text'].startswith('Script completed\n')
+            for number, label, picture in zip(pages, rendered[::2], rendered[1::2], strict=True):
+                assert label == {'type': 'input_text', 'text': str(number)}
+                assert picture['type'] == 'input_image' and picture['detail'] == 'original'
+                start = 'data:image/png;base64,'
+                assert picture['image_url'].startswith(start)
+                data = base64.b64decode(picture['image_url'].removeprefix(start), validate=True)
+                assert hashlib.sha256(data).hexdigest() == expected[number]['sha256']
+                seen.append(number)
+            batches.append({'call_id': call, 'call_sha256': command_digest,
+                            'output_sha256': hashlib.sha256(raw).hexdigest(), 'pages': pages})
+    assert sealed and seen == list(expected) and len(calls) == len(batches) == 11
+    return preserve('comprehensive-manuscript-integrated-visual-disposition-r2372.json', {
+        'task': head, 'plan': plan, 'record': draft['record'], 'retained_actor_observation': draft['all_page_observation'],
+        'native_thread': observed['thread_id'], 'native_turn': observed['turn_id'],
+        'native_seal_call_sha256': sealed, 'rendered_tool_batches': batches,
+        'pages_inspected': seen, 'unresolved_visual_findings': [],
+        'disposition': 'The sealed producer stored the page total and zero finding count. Independently verified its eleven '
+                       'actual rendered-image results contained every ordered full-size PNG with exactly the current owner hashes. '
+                       'The manager had already inspected every byte-identical selected preview. The original receipt remains exact.',
+    })
 
 
 def inspect_read_scope(head, plan, release_ref, details, handoff, accepted_coverage, stop):
@@ -85,7 +152,7 @@ def inspect_read_scope(head, plan, release_ref, details, handoff, accepted_cover
     })
 
 
-def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read_scope):
+def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read_scope, install_check=None):
     sys.path.insert(0, str(ROOT / 'tools/physics'))
     from native_delivery import _inspect, label_inventory
     from records_v2 import span
@@ -118,13 +185,26 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
     assert intent['binding'] == h['binding'] and intent['acceptance'] == h['acceptance']
     assert intent['task'] == installation['task'] == head and intent['plan'] == installation['plan'] == plan
     assert {row['destination'] for row in intent['destinations']} == set(installed) and len(intent['destinations']) == len(installed)
+    consumed_staging = install_check(h, installation, intent) if install_check else None
     for row in intent['destinations']:
         path = row['destination']
         assert row['preimage'] == {'state': 'absent'} and row['accepted_source'] == proposal['selected_sources'][path]['source']
         assert row['exclusive_staged_file']['sha256'] == installed[path]['sha256']
-        read(row['exclusive_staged_file'])
+        if consumed_staging is None:
+            read(row['exclusive_staged_file'])
+            if unit == 'TASK-023':
+                staged = (ROOT / row['exclusive_staged_file']['path']).stat()
+                current = (ROOT / path).stat()
+                assert staged.st_nlink == current.st_nlink == 1
+                assert (staged.st_dev, staged.st_ino) != (current.st_dev, current.st_ino)
+        else:
+            assert read(row['accepted_source']) == read(installed[path])
     protected = installation['protected_files_reopened']
     assert protected == intent['protected_files'] == h['protected_files_reopened']
+    if isinstance(protected, list):
+        mapping = {item['path']: item for item in protected}
+        assert len(mapping) == len(protected)
+        protected = mapping
     assert {path for path in details['protected'] if (ROOT / path).is_file()} <= set(protected)
     assert paper['source']['path'] in protected and paper['historical_original_pdf']['path'] in protected
     assert paper['canonical_pdf'] in protected
@@ -160,6 +240,9 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
     assert declared['channel'] == 'research_draft' and declared['entrypoint'] == draft['source']['path']
     assert declared['composition'] == draft['composition'] and actual['outputs'][0] == draft['pdf']
     assert actual['id'] == paper['document_id'] and actual['page_count'] == draft['page_count']
+    if consumed_staging is not None:
+        assert read(draft['pdf']) == read(proposal['current_draft']['pdf'])
+    draft_pdf_bytes = (ROOT / draft['pdf']['path']).stat().st_size
     for current, selected in zip(actual['page_previews'], prior['reopened_previews'], strict=True):
         assert read(current) == read(selected)
     old_labels = load(proposal['current_draft']['label_inventory'])
@@ -187,10 +270,21 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
         assert old['label'] == new['label'] and rebound_span(old['span']) == new['span']
     visual = load(draft['all_page_observation'])
     assert visual['record'] == draft['record'] and visual['inspected_previews'] == actual['page_previews']
-    assert visual['pages_inspected'] == list(range(1, draft['page_count'] + 1)) and not visual['unresolved_visual_findings']
-    correspondence = load(h['source_correspondence'])
+    visual_disposition = None
+    if unit == 'TASK-023' and type(visual['pages_inspected']) is int:
+        visual_disposition = verify_comprehensive_page_observation(draft, visual, actual['page_previews'], head, plan)
+    else:
+        assert visual['pages_inspected'] == list(range(1, draft['page_count'] + 1)) and not visual['unresolved_visual_findings']
+    correspondence_ref = h['source_correspondence']
+    correspondence_leaves = []
+    if unit == 'TASK-023':
+        correspondence_leaves = shard_refs(bounded_record(correspondence_ref), key='correspondence_shards')
+        assert correspondence_leaves
+        correspondence = installed_correspondence(correspondence_ref)
+    else:
+        correspondence = load(correspondence_ref)
     assert correspondence['canonical_source'] == draft['source'] and correspondence['accepted_claim_dispositions'] == h['claim_dispositions']
-    assert correspondence['accepted_formal_selection'] == h['formal_selection'] and correspondence['counts'] == common['counts']
+    assert correspondence['accepted_formal_selection'] == h['formal_selection']
     assert correspondence['source_to_GR_recovery'] is False and correspondence['public_formal_acceptance'] == 'unverified'
     accepted_map = load(h['claim_dispositions'])
     assert correspondence['original_equation_labels'] == accepted_map['original_equation_labels']
@@ -231,19 +325,40 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
             assert locator_count == original_counts['current_locators']
         else:
             assert locator_count >= len(rebound)
+    claim_spans = set(verified_spans)
     for label in new_labels['labels']:
         bound = label['span']
         assert bound['source'] in current_inputs
         verified_spans.add(span_key(bound))
     observed_spans = {span_key(row) for row in correspondence['rebound_native_spans']}
-    assert observed_spans == verified_spans and len(observed_spans) == len(correspondence['rebound_native_spans'])
+    assert len(observed_spans) == len(correspondence['rebound_native_spans'])
+    supplemented = None
+    if consumed_staging is not None:
+        assert unit == 'TASK-022' and observed_spans == claim_spans
+        omitted = [row for row in new_labels['labels'] if span_key(row['span']) not in observed_spans]
+        assert [row['label'] for row in omitted] == ['S-source-experience', 'S-checking'] and len(verified_spans) == 47
+        for row in omitted:
+            span(row['span'])
+        supplemented = preserve('flagship-article-installed-view-labels-r2307.json', {
+            'task': head, 'plan': plan, 'retained_correspondence': correspondence_ref,
+            'candidate_label_inventory': proposal['current_draft']['label_inventory'],
+            'installed_label_inventory': draft['label_inventory'], 'installed_draft': draft['record'],
+            'claim_span_count': len(observed_spans), 'total_exact_span_count': len(verified_spans),
+            'independently_rebound_view_labels': omitted,
+        })
+    else:
+        assert observed_spans == verified_spans
     if unit == UNIT:
         assert len(observed_spans) == 64
     for locator in correspondence['rebound_native_spans']:
         assert locator['source'] in current_inputs
         span(locator)
     assert correspondence['declaration_inventory'] == formal['declaration_inventory']
-    declaration_inventory = load(formal['declaration_inventory'])
+    declaration_inventory = formal['declaration_inventory']
+    if set(declaration_inventory) == {'path', 'sha256'}:
+        declaration_inventory = load(declaration_inventory)
+    else:
+        assert unit in ('TASK-021', 'TASK-022', 'TASK-023') and declaration_inventory == {'modules': {}, 'declarations': {}}
     assert declaration_inventory['modules'] == chain
     declarations = declaration_inventory['declarations']
     rebound_declarations = correspondence['rebound_formal_declarations']
@@ -267,7 +382,13 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
         assert pair['public_formal_acceptance'] == 'unverified'
     coverage_ref = accepted_map['source_coverage']
     assert correspondence['accepted_source_coverage_aggregate'] == coverage_ref
-    coverage = load(coverage_ref)
+    coverage_leaves = []
+    if unit == 'TASK-023':
+        coverage_leaves = shard_refs(bounded_record(coverage_ref), key='coverage_shards')
+        assert coverage_leaves
+        coverage = reopen_coverage(coverage_ref)
+    else:
+        coverage = load(coverage_ref)
     assert coverage['source'] == paper['source'] and coverage['native_source'] == proposal['current_draft']['source']
     assert coverage['native_source']['sha256'] == draft['source']['sha256']
     views = coverage['views']
@@ -281,6 +402,14 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
     expected_lines = original_counts.get('original_source_lines', 212 if unit == UNIT else 238)
     expected_runs = original_counts.get('source_line_runs', 50 if unit == UNIT else 42)
     expected_requirements = original_counts.get('source_requirements', 23 if unit == UNIT else 24)
+    if consumed_staging is not None:
+        assert correspondence['counts'] == {
+            **common['counts'], **original_counts, 'native_locators': locator_count,
+            'rebound_native_spans': len(observed_spans), 'rebound_formal_declarations': len(rebound_declarations),
+            'originating_qualified_module_pairs': len(pairs),
+        }
+    else:
+        assert correspondence['counts'] == common['counts']
     assert original_line_count == len(read(paper['source']).splitlines()) == expected_lines
     for item in coverage['line_runs']:
         if 'source' in item:
@@ -293,6 +422,21 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
         span(lines)
         previous_end = lines['end_line']
         covered.update(claims)
+    interpretive_coverage = {}
+    if unit == 'TASK-023':
+        for claim in set(paper['home_owner_claims']) - covered:
+            row = pointed(accepted_map['claim_index'][claim])
+            assert row['home'] == paper['native_entrypoint'] and row['disposition'] == 'interpretive_or_methodological'
+            occurrences = row['original_occurrences']
+            requirements_for_claim = [(identifier, requirement) for identifier, requirement in coverage['source_requirements'].items()
+                                      if claim in requirement['claims']]
+            selected_spans = {(bound['start_line'], bound['end_line'], bound['span_sha256'])
+                              for _, requirement in requirements_for_claim for bound in requirement['source_spans']
+                              if bound['source'] == paper['source']}
+            assert occurrences and all((bound['start_line'], bound['end_line'], bound['span_sha256']) in selected_spans
+                                       for bound in occurrences)
+            interpretive_coverage[claim] = [identifier for identifier, _ in requirements_for_claim]
+            covered.add(claim)
     if unit != UNIT:
         assert not covered & set(coverage.get('contextual_claims_without_local_frozen_occurrence', []))
         for claim in set(paper['claims']) - covered:
@@ -336,21 +480,31 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
             requirements[frozen['requirement_id']] = {'frozen_requirement': item, 'group': group,
                 'claims': frozen['canonical_claim_ids'], 'source_spans': native, 'native_view': view}
     assert len(requirements) == expected_requirements
+    companion_spans = []
     for identifier, row in requirements.items():
         frozen = pointed(row['frozen_requirement'])
         assert identifier == frozen['requirement_id'] and row['group'] == frozen['source_group']
         assert row['claims'] == frozen['canonical_claim_ids'] and set(row['claims']) <= set(paper['claims'])
-        assert row['source_spans'] == [item for item in frozen['source_spans'] if item['source'] == paper['source']]
+        local_spans = [item for item in frozen['source_spans'] if item['source'] == paper['source']]
+        if unit == 'TASK-020' and row['source_spans'] == frozen['source_spans']:
+            companion_spans.extend(item for item in row['source_spans'] if item['source'] != paper['source'])
+        else:
+            assert row['source_spans'] == local_spans
         assert row['native_view'] == views[row['group']]
-        for location in row['source_spans']:
-            assert location['source'] == paper['source']
+        for location in local_spans:
             span(location)
+    for location in companion_spans:
+        span(location)
     source_coverage = preserve(f'{scope.lower()}-integrated-source-coverage-r{task["revision"]}.json', {
         'task': head, 'plan': plan, 'binding': h['binding'], 'accepted_coverage': coverage_ref,
         'integrated_source': draft['source'], 'integrated_correspondence': h['source_correspondence'],
         'claim_map': h['claim_dispositions'], 'line_runs': len(coverage['line_runs']),
         'original_lines': original_line_count, 'covered_claims': sorted(covered),
         'rebound_views': sorted(views), 'frozen_source_requirements': sorted(requirements),
+        **({'exact_coverage_shards': coverage_leaves, 'exact_correspondence_shards': correspondence_leaves}
+           if unit == 'TASK-023' else {}),
+        **({'interpretive_home_requirements': interpretive_coverage} if interpretive_coverage else {}),
+        **({'exact_frozen_companion_spans': companion_spans, 'companion_manuscript_review': 'TASK-023'} if companion_spans else {}),
         'access': 'Manager reopened the accepted coverage, exact fitted claim and installed span and label evidence.',
     })
     for item in references(draft):
@@ -361,7 +515,13 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
     assert terminal['new_lean_runs'] == 0 and terminal['all_native_runs_reaped'] and not terminal['current_matching']
     detail = load(actual['detail'])
     selected_runs = [detail[k] for k in ('compile_run', 'query_run', 'pdf_run')]
-    runs = [run_reference(row) for row in terminal['native_runs']]
+    run_rows = terminal['native_runs']
+    if isinstance(run_rows, dict):
+        assert set(run_rows) == {'compile', 'query', 'pdf'}
+        runs = [run_reference(run_rows[name]) for name in ('compile', 'query', 'pdf')]
+        assert runs == selected_runs
+    else:
+        runs = [run_reference(row) for row in run_rows]
     assert all(item in runs for item in selected_runs)
     identities = set(process_identities(terminal))
     for item in runs:
@@ -388,8 +548,11 @@ def inspect(task, release_ref, *, scope=SID, unit=UNIT, scope_check=inspect_read
             'actual_roster': roster, 'native_stop': stopped, 'installed_sources': installed, 'counts': common['counts'],
             'claim_dispositions': h['claim_dispositions'], 'formal_selection': h['formal_selection'],
             'implementer_read_scope_disposition': scope_disposition,
+            **({'source_staging_disposition': consumed_staging} if consumed_staging else {}),
+            **({'visual_observation_disposition': visual_disposition} if visual_disposition else {}),
+            **({'independent_view_label_rebinding': supplemented} if supplemented else {}),
             'draft': {'current': draft, 'page_previews': actual['page_previews'], 'correspondence': h['source_correspondence'],
-                      'source_coverage_inspection': source_coverage},
+                      'source_coverage_inspection': source_coverage, 'pdf_bytes': draft_pdf_bytes},
             'criteria_observations': [
                 'Verified all 34 frozen claims, 17 exact home duties, 17 reuses and eight qualified Lean compile/fresh replay pairs by installed bytes. Each exact outstanding proof, model or specification obligation retains its argument and scope.',
                 f'Verified all 19 source views, 17 original equation anchors, four original citations, the exact current native label and span bindings, and all {draft["page_count"]} byte-identical revised and integrated page previews.',

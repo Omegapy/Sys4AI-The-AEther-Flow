@@ -241,6 +241,32 @@ locators and exact allowed files. The Project app remains a bounded read-only
 reader with its current source protections, session/Host/Origin checks and paper
 PDFs primary; status projections can live under approved `docs/` paths.
 
+## Read current native evidence
+
+Run from the project root using its prepared Python environment.
+
+```sh
+.venv/bin/python -B tools/physics/validate_research.py --family Research/manuscript-family.json
+.venv/bin/python -B tools/physics/validate_research.py Research/Problems/observer-rest-projector/migration-v2/research-manifest.json
+.venv/bin/python -B tools/physics/validate_delivery.py --binding-json "$binding" --checkpoint final_delivery "$manifest"
+```
+
+The first command reads all nine stable PDF destinations through the versioned family record. The second reads the pilot research record. The third takes the exact owner binding JSON and artifact manifest for a delivery. These operations reopen existing source, proof and delivery evidence without launching Lean or Typst.
+
+The installed `--family` help still describes the historical inventory. The command reads either the current v2 family or a preserved v1 inventory according to the selected file.
+
+Full family reads reopen large retained structural exports. The delivery owner checks the accepted record again before each canonical replacement and records each completed file in the journal. Use the journal to follow a long publication run.
+
+For an admitted delivery assignment, the same owner uses these installed commands at the selected release stages.
+
+```sh
+.venv/bin/python -B tools/physics/build.py build --binding-json "$binding" "$manifest"
+.venv/bin/python -B tools/physics/build.py promote --binding-json "$binding" --candidate-record "$candidate" --layout-review "$review" "$manifest"
+.venv/bin/python -B tools/physics/build.py publish --binding-json "$binding" --publication-request "$request" "$manifest"
+```
+
+Use the immutable request and current same-owner admission to recover an interrupted family publication. The owner reopens its journal and every original and staged hash before continuing.
+
 ## Preserved v1 build and recovery guidance
 
 The [complete pre-migration guide](../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/IF-IMPL/preimages/physics-builds-and-recovery.md)

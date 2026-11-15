@@ -57,14 +57,21 @@ with the exact required digest verified. Each scientific assignment must still
 read both complete skills and record their actual versions.
 Operational documentation may use the installed regular communication skill.
 
-Preserve the canonical comprehensive TeX/PDF pair and eight standalone pairs in
-`aether-flow-ontology/`, including established biblatex/Biber/APA conventions.
-A future qualified build must resolve the authoritative bibliography, verify
-compatible dependencies, retain exact source/output provenance and pass visual
-inspection of every delivered page before promotion. No build compatibility or
-current-PDF claim follows from these instructions. Separately requested
-standalone LaTeX work uses Codex's built-in editor and compiler by default;
-that route and an exported multi-file corpus build have different evidence.
+Use the [native manuscript compositions](aether-flow-ontology/publication/) and
+the [family record](Research/manuscript-family.json) to identify the current
+editable sources and the nine stable canonical PDF destinations. Lean supplies
+formal evidence with explicit statements, scope and available proof checks.
+Typst supplies the readable argument and its author-year citations through the
+authoritative native APA bibliography. Preserve the original TeX and
+bibliography bytes at their historical paths, with original and last accepted
+PDF provenance.
+
+Use the [qualified delivery route](docs/physics-builds-and-recovery.md) for
+build, all-page review, promotion and canonical publication. It binds the
+actual dependencies, outputs and current owner to exact observed evidence.
+The family record states which edition is current at each destination.
+For separately requested standalone LaTeX work, use the editor and compiler
+specified by the publication policy.
 
 [PLAN-20261002-D5C7F0CB](Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
 requires only essential checks and reuse of unchanged evidence. It retains

@@ -1,0 +1,2197 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-14T19:09:02.332965+00:00",
+  "reviewed_by": "Project Director",
+  "criteria": {
+    "REQ-001": [
+      {
+        "criterion": "Selected accepted modules build in the recorded environment using `lean-toolchain`, reviewed Lake configuration, `lake-manifest.json`, and an exact compatible mathlib revision where required; versions are established from actual resolution and execution.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened exact active Lean and Lake declarations, the resolved tool versions and successful offline four-import run. Lake configuration and manifest pin mathlib to 5ed2965256430c3649e86755f9576b54eca72435. The retained owner returned current formal evidence for four proof packages.",
+        "evidence": [
+          {
+            "path": "aether-flow-ontology/lean/lean-toolchain",
+            "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+          },
+          {
+            "path": "aether-flow-ontology/lean/lakefile.toml",
+            "sha256": "1d028064b8877d5ab4f0cf7e60ca3a1af611197317c51fbb7604a1e0dd9b0cc6"
+          },
+          {
+            "path": "aether-flow-ontology/lean/lake-manifest.json",
+            "sha256": "63f5213f47f353de9ae13a503ce3bdbea2367e0d3a18dc56cad0bba28bb17e26"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/actual-versions.json",
+            "sha256": "f69cdcc21ad6a0e6858923fad52199e1e245f1ca6707588c2fda42402ca998c2"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/four-module-adoption-v1/compatibility/observation.json",
+            "sha256": "049178f35d79bb10af142d19c32063b5b4fec886ea87cf901453475028ec0daa"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          }
+        ]
+      },
+      {
+        "criterion": "Shared definitions have one accepted home; routine proof acceptance does not fetch dependencies, run `lake update`, or silently change pins. Downloaded caches alone are not proof evidence, and generated dependency/build trees are distinguished from canonical sources.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Compared the accepted claim map and source homes with the reverse change audit. The selected Lean workspace, imports and mathlib pin agree with the retained offline run.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-four-module-adoption-r8-final-manager-inspection.json",
+            "sha256": "90a288ff7055f6b4d666256901d4a199a0f80a7a634c53f5c326a7154d9210d6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/four-module-adoption-v1/final-runtime-applicability.json",
+            "sha256": "e366256ffbb8e54449aef1564d52f8119058a3de186d40202cb5e94e3034c7d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/migration-diff-rehearsal-r534-v2.json",
+            "sha256": "13da7f995b2aefbe605f8663ad1fc8d496d74ae07e792c054b02d06f20a764d1"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-reverse-audit.json",
+            "sha256": "51b42158b30358952ec7632e7edaf3cb2f89b562e1fea756e6af0d51c18393e5"
+          }
+        ]
+      }
+    ],
+    "REQ-002": [
+      {
+        "criterion": "Each new formally accepted mathematical claim resolves to a selected Lean declaration and current admitted evidence; comments, prose, a goal definition, an axiom declaration, and a PDF cannot substitute for a proved theorem.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The current publications and successor map reopen their accepted formal evidence. The four checked packages cover 23 Lean theorems. Six separately elaborated statements retain statement-only disposition.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-final-manager-inspection.json",
+            "sha256": "1159d0139c1e2486e5555bbd38dd663f059852863aa34a504e0f76ae9b650cd6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      },
+      {
+        "criterion": "Draft or incomplete candidate sources remain in granted workspaces outside accepted imports and accepted evidence exports. Existing result registers remain thin locators/status records; memory, ontology, and generated views do not become separately editable proof authorities.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The retained qualification excludes incomplete imports. The actual isolated projector depends on an intentionally incomplete helper and is rejected for an unapproved axiom. Versioned record, ontology and memory reports preserve separate formal and derived authority.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json",
+            "sha256": "98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375"
+          }
+        ]
+      }
+    ],
+    "REQ-003": [
+      {
+        "criterion": "Relevant formal sources and papers identify origin, assumptions, domain, dimension, conventions, and exact/approximate scope. Existing source assumptions are distinguished from any additional mathematical conditions needed by a selected argument.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "Reopened the accepted family and both problem manifests with the exact claim map. The qualified assumptions, scientific domains, sign and precision conventions agree with their scoped source reviews.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      },
+      {
+        "criterion": "The unresolved source-flow placeholder remains unresolved in source records and exposition; migration does not silently define it as a vector field, metric, clock, order relation, universal time, or evolution equation. Any later authorized open construction has a separate identified source development and explicit added premises; fixed-assumption audits retain their frozen premises.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "Physics policy and the reviewed native text preserve the smooth four-dimensional source arena and the untyped source order. Foundations, Dynamics and Comprehensive leave the laws, target identification and physical admissibility open.",
+        "evidence": [
+          {
+            "path": "Policies/physics-research.md",
+            "sha256": "64010e8b7acf3ee05b391a6f4deb3ed154b029483126479dc745b86534516df8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          }
+        ]
+      }
+    ],
+    "REQ-004": [
+      {
+        "criterion": "Records and exposition distinguish verified derivation, counterexample to entailment, scoped obstruction, and unresolved search, with explicit assumptions and target class. A failed tactic, timeout, exhausted search, or compiler success cannot be promoted into an unsupported scientific outcome.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Versioned owner checks preserve the separate outcome categories. The adopted logical examples retain their own witness or declared class. Current correspondence and registered companion drafts explicitly retain unresolved science and failed public acceptance.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/research-records-manager-verification-r2381.json",
+            "sha256": "a09fdc90e229aca474a5d7dc60b37e345eea579a1a0c09f4cb921a052962ab35"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          }
+        ]
+      },
+      {
+        "criterion": "Conditional results, benchmark results, interpretation, and unresolved goals are labeled at their actual strength, including in titles, abstracts, captions, and conclusions.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The independent source comparison located conditions and scope in abstracts, discussion, repeated claims and conclusions. It kept the positive G assumption for the reduced wave energy, regular quotient conditions for local ADM counting and the required weak-field/control conditions.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          }
+        ]
+      }
+    ],
+    "REQ-005": [
+      {
+        "criterion": "Review identifies physical premises represented by hypotheses, structures, definitions, instances, coercions, and imported benchmark objects; embedding the target in a premise or projecting it from a structure does not earn recovery credit.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "Attributable scientific review checks assumptions, definitions, instances and coercions. Corpus and family reviews keep imported or supplied benchmark structures and model equivalences explicit and limit F10 to abstract predicates.",
+        "evidence": [
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/nonvacuity_review.json",
+            "sha256": "414d583fd64e699101d7d79c03ef5cbd702bf703af8ad70a82f37736c12274aa"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          }
+        ]
+      },
+      {
+        "criterion": "Model existence is supported or explicitly unresolved. An unresolved existence condition prevents an unconditional recovery claim; counterexamples satisfy the hypotheses and violate the conclusion, and obstructions quantify over a declared reconstruction class.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The checked algebra has a concrete real product-space witness. Independent corpus and family reviews maintain the distinction between an admissible abstract counterexample or allowed reconstruction class and unresolved existence of a physical source model.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/nonvacuity_review.json",
+            "sha256": "414d583fd64e699101d7d79c03ef5cbd702bf703af8ad70a82f37736c12274aa"
+          },
+          {
+            "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+            "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          }
+        ]
+      }
+    ],
+    "REQ-006": [
+      {
+        "criterion": "Under explicit real bilinearity, `c > 0`, and normalization `g(u,u) = -c^2`, define `P(v) = v + (g(u,v)/c^2)u` and actually check `g(u,P(v)) = 0` and `P(P(v)) = P(v)` through the accepted Lean path, with an explicit admissible example of the selected model assumptions.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The installed theorem source states both identities under the exact real bilinear, positive c and normalized u premises and contains an admissible concrete example. Reopened exact positive public validation, same-file negative/restoration scope and the current retained formal receipts.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/nonvacuity_review.json",
+            "sha256": "414d583fd64e699101d7d79c03ef5cbd702bf703af8ad70a82f37736c12274aa"
+          },
+          {
+            "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean",
+            "sha256": "f4d497498c00c2e56772f1a985a9ffaaaab91e86010407d07cd21f6ba7f326da"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          }
+        ]
+      },
+      {
+        "criterion": "Formal evidence and exposition identify this as an algebraic result in the adopted GR benchmark. They claim no source-to-spacetime derivation, global hypersurfaces, gravitational dynamics, complete measurement rules, or image dimension without separate proof. The same result is reused for publication and affected knowledge/reader verification.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "The native pilot uses both exact Lean identities under real bilinearity, positive c and the adopted norm premise. The same adopted benchmark is observed in local delivery, memory, ontology and the reader. The source specification and independent geometric and dynamical duties remain open.",
+        "evidence": [
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-lookup.json",
+            "sha256": "ac707ef05a98529f0c3ce312325beeea54ae7134892153ac32f423746f530871"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          }
+        ]
+      }
+    ],
+    "REQ-007": [
+      {
+        "criterion": "A trusted exporter uses the pinned Lean environment/declaration APIs to identify the selected source, module, fully qualified name, declaration kind, complete statement, and relevant dependencies. Missing, empty, wrong-kind, or changed-target results fail acceptance.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The native engineering and owner returns distinguish qualified exporter input, complete selected declaration and wrong-kind or malformed results. Gate A rejected the exact changed target and the installed reader returned current checked declaration identities.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-final-manager-inspection.json",
+            "sha256": "1159d0139c1e2486e5555bbd38dd663f059852863aa34a504e0f76ae9b650cd6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          }
+        ]
+      },
+      {
+        "criterion": "Candidate edits cannot silently alter the frozen target or trusted exporter. A matching name, regex over source text, pretty-printed statement, or statement digest alone is insufficient; review also checks whether notation, coercions, instances, or structure fields changed the intended assumptions or physics.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "An unchanged theorem name does not rescue the changed exact target in the actual causal negative. The scientific review checked definitions, instances and coercions. Engineering evidence separately refuses protected changes and verifies immutable target and trusted inputs.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-final-manager-inspection.json",
+            "sha256": "1159d0139c1e2486e5555bbd38dd663f059852863aa34a504e0f76ae9b650cd6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          }
+        ]
+      }
+    ],
+    "REQ-008": [
+      {
+        "criterion": "The default policy permits `propext`, `Classical.choice`, and `Quot.sound` when used, rejects `sorryAx` and unapproved custom axioms in transitive proof dependencies, and handles any native-evaluation trust mechanism using the actual selected toolchain policy rather than a single historical-name search.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Exact policy permits the three standard axioms, forbids sorryAx and native trust, and binds the selected toolchain mechanism inventory. The actual incomplete-dependency variant failed for formal_unapproved_axiom.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-axiom-policy-runtime-r9.json",
+            "sha256": "f5dd0622f9875f7a60a8d0c32e6b6384876a4ba745c1f0775ec5bd18cd08e2d5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-PROJECTOR-TARGETS/runtime-r9/native-inventory.json",
+            "sha256": "dc27ce9c9c77465f62eff4acad80ba8e8d393c9bf0e6262f183020c30a50d9a4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-final-manager-inspection.json",
+            "sha256": "1159d0139c1e2486e5555bbd38dd663f059852863aa34a504e0f76ae9b650cd6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          }
+        ]
+      },
+      {
+        "criterion": "The pilot uses the stricter route without a native-trust extension. Recorded kernel-recheck evidence names selected modules, trusted dependencies, versions, and limits; unchanged qualified dependency evidence may be reused. Metaprogramming/build-hook/foreign-code additions require review, and deliberate kernel bypass is rejected.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The reviewed pilot takes the strict no-native-trust route and retains genuine compile, trusted closure, exporter and fresh kernel replay associations. Current public rereads and originally observed native work keep separate attribution.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-axiom-policy-runtime-r9.json",
+            "sha256": "f5dd0622f9875f7a60a8d0c32e6b6384876a4ba745c1f0775ec5bd18cd08e2d5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          }
+        ]
+      }
+    ],
+    "REQ-009": [
+      {
+        "criterion": "Evidence identifies source/module/declaration, approved target and source-model version, elaborated statement representation or versioned digest, relevant import/dependency closure, assumption origins, Lean/Lake/mathlib and exporter/verifier versions, actual command/exit/outcome, bounded diagnostics, axiom audit, kernel-recheck scope, model/scientific review references, and current admission owner.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened the current accepted theorem, native qualification and exact technical transition receipts. Current formal references retain source, declaration, frozen environment, actual invocation/replay and independent scientific and nonvacuity evidence.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          }
+        ]
+      },
+      {
+        "criterion": "Evidence reports actual observations and trust limits, preserves reproducible sources, and avoids unnecessary expanded proof-term copies in memory notes, papers, or duplicate registries.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "Formal receipts distinguish measured current pure checks from original native execution and resource limits. Reviewed manuscripts and searchable notes use exact formal identity and scoped explanation, with the expanded evidence retained under the formal owner.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          }
+        ]
+      }
+    ],
+    "REQ-010": [
+      {
+        "criterion": "Every inventory item has exact provenance and one justified disposition: `formalized_checked`, `formalized_conditional`, `formal_statement_only`, `legacy_argument_unformalized`, `interpretive_or_methodological`, `requires_specification`, or `superseded_with_reason`; reviewed successors retain predecessor links.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "Reopened the current map, qualified inventory and retained provenance, including all 32 trace anchors, 81 historical occurrences and 11 source requirements. The reviewed dispositions and original/successor links remain explicit.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-scope-index/current-source-index.json",
+            "sha256": "4af90fa8a80739420f2940c6b8e5fc207ef3fcb6bb74b5c3331e6e299e524181"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/research-records-manager-verification-r2381.json",
+            "sha256": "a09fdc90e229aca474a5d7dc60b37e345eea579a1a0c09f4cb921a052962ab35"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      },
+      {
+        "criterion": "A retained unformalized mathematical item identifies its specific missing proof step, specification, model-existence support, or library dependency and keeps its readable argument. A blanket classification of all post-pilot mathematics as unformalized does not satisfy this requirement; equations, code lines, and comments are not inflated proof-coverage counts.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The current map and installed status guide identify individual pending proof, specification, model and export duties alongside the readable papers and exact checked and statement-only declarations.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          }
+        ]
+      },
+      {
+        "criterion": "Interpretation and methodology are not treated as missing theorems. A complete workflow or converted publication family is not reported as full mathematical formalization while any relevant obligations remain open.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The current map and guides distinguish interpretation and methodology, workflow migration, actual publications, checked theorems, statement elaboration and open source reconstruction.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          }
+        ]
+      }
+    ],
+    "REQ-011": [
+      {
+        "criterion": "Current records support exact Lean declaration identity, stable Typst labels/composition, and source spans for provenance; a span or narrative label cannot satisfy proof acceptance. Existing nested `{path, sha256}` references retain their owner contract rather than acquiring incompatible fields globally.",
+        "status": "passed",
+        "verification_level": "targeted_tests_passed",
+        "observation": "Native record coverage preserves typed declaration, narrative label and source span identity. Both retained pure owner cases and the installed focused fixtures enforce exact references, stale-source rejection and no proof promotion from narrative.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          }
+        ]
+      },
+      {
+        "criterion": "Current manifests declare human entrypoints, includes, bibliography, figures, template/fonts, formal evidence, correspondence reviews, and PDF destinations; formal build inputs remain distinct from publication entrypoints. Validators enforce every chosen schema feature, reject placeholders, and preserve cycle, mode, ownership, source, and scientific checks.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened all current declaration and accepted manifest coverages, including source, layout assets, formal packages, correspondence, stable destinations and exact document references. Native types and paths preserve the verified owner and scientific checks.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      },
+      {
+        "criterion": "Existing intake, chain, assembly, family, and result-register routes carry the new references without a competing database or Task lifecycle. Historical viewing does not import a TeX runner, and new version-1 TeX builds are refused after cutover.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The versioned record owner confirms intake, chain and assembly use the same frozen context. Historical reading and installed TeX launch denial preserve original ownership and block new v1 execution.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          }
+        ]
+      }
+    ],
+    "REQ-012": [
+      {
+        "criterion": "A result can truthfully show a checked conditional theorem, no claimed source recovery, reviewed narrative, and pending PDF review without collapsing these into a single `verified` flag. Task completion, ontology approval, readable prose, and a successful build do not substitute for other acceptance gates.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Exact native record cases distinguish scientific scope, formal evidence, narrative review and build status. The final-profile Note compile returned awaiting_all_page_review before the independent five-page inspection.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          }
+        ]
+      },
+      {
+        "criterion": "Correspondence review is identified as an attributable scientific/editorial judgment about exact versions, not a kernel proof of arbitrary prose equivalence.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The independent comparison and separate scientific leaves are attributable reviews of exact claims, premises and versions. Their stated result is version-specific narrative correspondence.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          }
+        ]
+      }
+    ],
+    "REQ-013": [
+      {
+        "criterion": "Scientific assignments read the complete parent, unchanged specialization with verified digest `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`, the project adapter, and their exact evidence/edit boundary in that order; actual versions and provenance remain attributable.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "The complete ordered reading record names the parent, unchanged specialization and separate migration adapter. The live specialization SHA matches the required original.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/format-reader-r5-inspection.json",
+            "sha256": "2dd68295b4c9a922bb098b15f02355af07164e7d70ea6a08bad323067531f5b3"
+          },
+          {
+            "path": ".agents/skills/communication-physics-writing/SKILL.md",
+            "sha256": "867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87"
+          },
+          {
+            "path": ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+            "sha256": "6f6b86430d2aaf1718f521007f85ecd907df32ed26dc9291438ee1a02b66522a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          }
+        ]
+      },
+      {
+        "criterion": "The adapter limits old LaTeX-preservation duties to historical input under the explicit format migration and retains scientific integrity, claim strength, citation, explanation, edit-mode, and family-consistency duties. No original skill digest or adoption receipt is forged to conceal the addition.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "The adapter limits TeX preservation to historical input and preserves the writing skill’s five modes, scientific integrity, claim calibration and citation duties. The original adoption and source retain independent provenance.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/format-reader-r5-inspection.json",
+            "sha256": "2dd68295b4c9a922bb098b15f02355af07164e7d70ea6a08bad323067531f5b3"
+          },
+          {
+            "path": ".agents/skills/communication-physics-writing/SKILL.md",
+            "sha256": "867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87"
+          },
+          {
+            "path": ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+            "sha256": "6f6b86430d2aaf1718f521007f85ecd907df32ed26dc9291438ee1a02b66522a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/FORMAT-SUPERSESSION.md",
+            "sha256": "9e3c0b755a9f550a11f7e6e7744035b47920746a53c1b55f3d7bd12e77f78e67"
+          }
+        ]
+      }
+    ],
+    "REQ-014": [
+      {
+        "criterion": "Each central theorem has a readable statement, decisive assumptions, important proof steps or a sufficient proof outline, and supported physical interpretation. Translation packets identify the checked statement, lemma relationships, notation, scope, and relevant documented research decisions; external or numerical evidence is classified separately.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The family and scoped pilot source have independent readable claims with conventions, limits and critical assumptions. The Note and Foundations state action and algebra premises and expose open tensor and physical-admissibility duties.",
+        "evidence": [
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          }
+        ]
+      },
+      {
+        "criterion": "Tactic transcripts, theorem-name lists, and code dumps do not constitute the paper. Explanatory derivations are supported by actual results or separately checked; failed approaches and research history are included only when documented. Abstracts and conclusions preserve decisive conditions and unresolved limitations.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "The pilot explains the two ordered cancellations with a model witness. Current abstract, conclusions and recurring source claims were checked for scope, including the corrected quadratic regime and scoped reduced-wave sign.",
+        "evidence": [
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          }
+        ]
+      }
+    ],
+    "REQ-015": [
+      {
+        "criterion": "Stable claim/result identifiers, Typst labels, formal or other evidence references, and exact review/status records are connected in the existing research register or a minimal document-specific sidecar; duplicate authorities are avoided.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The nine paper documents carry 891 exact native label matches and reviewed correspondence leaves. The active pilot retains ten typed associations and the two adopted benchmark result IDs through the same register.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-scope-index/current-source-index.json",
+            "sha256": "4af90fa8a80739420f2940c6b8e5fc207ef3fcb6bb74b5c3331e6e299e524181"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      },
+      {
+        "criterion": "Checks reject missing links, unknown labels, stale hashes, and incompatible statuses. Attributable review compares quantifiers, premises, domain, equality/approximation, locality, dimensions, solution class, and repeated claims across the abstract, captions, discussion, and conclusion; automated checks do not claim arbitrary semantic equivalence.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened independent current source and layout reviews and exact native label results. Actual changed-support invalidation refused the existing applied correspondence, and the retained checks reject malformed, stale and unbound sources.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/exact-note-current-reader.json",
+            "sha256": "fa7969c76563b4f6c6cfdfd31a36aab438f4cd41972c91e4756e229c9738ea97"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          }
+        ]
+      }
+    ],
+    "REQ-016": [
+      {
+        "criterion": "Conditional theorems, unproved formal goals, failed routes, and specification gaps can have native editable exposition and PDFs with visible status and limitations. Such outputs cannot enter the accepted-proof route or imply an unsupported scientific outcome.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The final styled incomplete note and source audit have exact native PDFs and all-page review. Both selected research-draft records preserve their claim limits and separate delivery. The accepted-result channel carries only the scoped, checked pilot.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/records-capacity-inspection.json",
+            "sha256": "9483af8dcd051efc761129946f435b58576e58f5b6fbc495de501887ff22ce10"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/research-records-manager-verification-r2381.json",
+            "sha256": "a09fdc90e229aca474a5d7dc60b37e345eea579a1a0c09f4cb921a052962ab35"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/pilot-stage013-manager-inspection-reader-round6.json",
+            "sha256": "909df99e6bc82d0a1b50b471231b69852e5ec84bb722f111f639d966e9128db2"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-research-companion-source-review.json",
+            "sha256": "34196d33fc688435cb68bb226e2baa4fcdf2620b835b00ac860b6fb9e082a11c"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      }
+    ],
+    "REQ-017": [
+      {
+        "criterion": "Current PDFs build from pinned local Typst tooling, a small reviewed template, explicit includes, declared local bibliography, figures, fonts, and any necessary selected packages. Human prose remains directly editable; generated fragments are bounded and untrusted imported data is not evaluated as executable Typst.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The final family and companion runs reopen the pinned local Typst source, template, bibliography, font and actual dependency records. All production inputs and outputs are versioned and human-editable sources retain their designated roles.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      },
+      {
+        "criterion": "No online Typst account or unnecessary community package is required. A TeX-based blueprint, Markdown/Pandoc-to-LaTeX route, hosted LaTeX service, or MathJax/KaTeX-to-PDF substitute is not used as the production publisher; failure reports the actual non-TeX-path problem.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Exact production jobs were confined to their designated local native tools. The same qualified Typst profile refused an ungranted read and remote package acquisition. The legacy tool route separately refused a new TeX launch.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      }
+    ],
+    "REQ-018": [
+      {
+        "criterion": "The current authoritative bibliography is compared with the comprehensive embedded source and converted to native data retaining APA formatting, citation identity, author/diacritic/title/date/DOI/URL meaning, and cross-paper references; governance's JSON-subset-of-YAML format remains distinct from publication bibliography data.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened the preserved BibTeX, the first native conversion, the reviewed successor with all 16 APA keys, and the exact bibliography recorded in each of the nine accepted builds. Both current family provenance fields link to that version chain.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          }
+        ]
+      },
+      {
+        "criterion": "Meaningful macros/labels have traceable native equivalents; source-order symbols remain distinct from observer/target quantities, and signature, index placement, units/constants, measures, and approximation signs retain their meaning. Existing meaningful figures, captions, units, source credit, visible attribution, and intentional metadata choices are preserved; PDF author metadata is not filled from a machine account.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Exact source review and independent final previews preserve notation, scope and visible attribution. All nine PDF metadata records show blank author fields and their intended titles. The Flagship page break is legible. Both corrected action equations and all affected pages were reopened.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      },
+      {
+        "criterion": "One-time converters may read historical `.bib` or TeX bytes without invoking TeX/Biber; they are migration aids, not active build dependencies. Unrelated figure replacement and indiscriminate escape removal are excluded.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "The reviewed native publication inputs retain original archival BibTeX/TeX bytes. Converter aids and historical source/runner locations are outside the selected production route. Exact protected originals and meaningful notation remain traceable.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          }
+        ]
+      }
+    ],
+    "REQ-019": [
+      {
+        "criterion": "The current family covers `aether-flow-ontology`, `aether-flow-consistency`, `aether-flow-dynamics`, `aether-flow-exact-closure-flagship-article`, `aether-flow-exact-closure-note`, `aether-flow-exact-closure-sequence-overview`, `aether-flow-foundations`, `aether-flow-geometry`, and `aether-flow-relativistic-recovery` with their existing `document_id` and `pdf_path` values.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened the final v2 family and each of the nine canonical outputs at the stable PDF paths. Their hashes agree with the accepted native record and completed journal.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-scope-index/current-source-index.json",
+            "sha256": "4af90fa8a80739420f2940c6b8e5fc207ef3fcb6bb74b5c3331e6e299e524181"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          }
+        ]
+      },
+      {
+        "criterion": "Explicit mappings identify each paper's native entrypoint, dependencies, formal results/coverage, accepted delivery, original recovery PDF, and last accepted predecessor. Scientific roles and required content remain intact; sharing exposition requires actual agreement of content and assumptions. The old page count is not an acceptance target.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Each of the nine scientific roles, exact Typst compositions, formal coverage and accepted delivery remains traceable. Original recovery PDF and newest accepted predecessor have separate exact archived references.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-scope-index/current-source-index.json",
+            "sha256": "4af90fa8a80739420f2940c6b8e5fc207ef3fcb6bb74b5c3331e6e299e524181"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      }
+    ],
+    "REQ-020": [
+      {
+        "criterion": "Existing suitable staging, exact-input, admission, review, promotion, and publication-journal mechanisms are retained while engine-specific passes and dependency recording are replaced. Formal and publication dependencies are explicitly accounted for; a `.lean` file is not treated as a PDF entrypoint.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The existing owner runs staging, qualification, explicit publication tools, inspect and scoped promotion. The actual final-profile Note validates declared build dependencies separately from Lean evidence.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-final-manager-inspection.json",
+            "sha256": "f1fc2c478432b3582f19a760047e6f7b498dfa3f7442032a9e7c21001838e340"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/publication-four-module-r7-final-manager-inspection.json",
+            "sha256": "6f844399149aee52af04e3cc603f6078c7adceb87654e79e76339507d7087f0b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          }
+        ]
+      },
+      {
+        "criterion": "Every page of every delivered replacement PDF is inspected for equations, symbols, citations, references, figures, breaks, missing glyphs, clipping, and overlap, bound to exact input/tool/build/PDF/rendered-page versions. Missing citations and material layout defects block delivery; prior TeX page reviews do not qualify newly rendered output.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The independent reviewers cover every exact page of the nine-paper family and all three companion PDFs with input, tool, render, preview and PDF bindings. The nine-paper reviewer recorded 118 direct inspections and preserved all observed editorial findings.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      },
+      {
+        "criterion": "Layout corrections trigger review of affected and reflowed pages; unchanged evidence is reused only with valid version/context bindings. Rendering alone neither changes canonical PDFs nor approves scientific claims or knowledge publication.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The final source and build versions were individually reviewed before promotion. The reviewer directly reopened the five Note pages again. Canonical replacement followed independent source, layout and whole-family version checks.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-final-manager-inspection.json",
+            "sha256": "f1fc2c478432b3582f19a760047e6f7b498dfa3f7442032a9e7c21001838e340"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          }
+        ]
+      }
+    ],
+    "REQ-021": [
+      {
+        "criterion": "Candidate execution cannot access secrets or unrelated directories, alter the verifier/frozen target/owner controls, or write canonical publication destinations. Lake subprocesses, local fonts/packages, process supervision, and read/write/network boundaries are addressed by actual profile evidence.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Actual Darwin boundary observations cover forbidden secrets/unrelated reads, protected writes, network and process cleanup including Lake children. Typst font and compiled-output handling are isolated in the final Note run.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          }
+        ]
+      },
+      {
+        "criterion": "Time, process, memory, diagnostic, and output bounds are selected using the real pilot and host. Old Darwin TeX qualification is not presented as Lean/Typst qualification or cross-platform evidence; cooperative checks and observed host enforcement are distinguished.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Recorded finite measured pilot, current formal reads and exact Note proof operations are bound to their profiles. Installed 300 s and 8 GiB limits qualify concrete reads. Earlier native sampling and current wrapper process-lifetime peaks remain distinguished.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/exact-note-current-reader.json",
+            "sha256": "fa7969c76563b4f6c6cfdfd31a36aab438f4cd41972c91e4756e229c9738ea97"
+          }
+        ]
+      },
+      {
+        "criterion": "Required provisioning occurs only under its own authorization. A missing dependency, unsupported boundary, or failed command produces a specific blocked state without broadening access, weakening checks, or installing tools implicitly.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Separate exact release governs prepared dependencies. Observed missing/unsupported or over-bound routes report their specific failure. Retained formal failures and retired TeX denial remain separately inspectable.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/runtime-four-module-adoption-r8-final-manager-inspection.json",
+            "sha256": "90a288ff7055f6b4d666256901d4a199a0f80a7a634c53f5c326a7154d9210d6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          }
+        ]
+      }
+    ],
+    "REQ-022": [
+      {
+        "criterion": "Proof changes recheck formal evidence and provenance; theorem types, assumptions, definitions, or relevant instances stale affected scientific/correspondence acceptance. Prose changes re-review the affected explanation without reproving unchanged mathematics, and template/bibliography/font/rendering changes stale affected PDF evidence.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "One isolated changed supporting definition staled the installed proof, scientific result, exact correspondence, native delivery, memory, graph and reader views. Restoration returned the exact copied selection to current.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          }
+        ]
+      },
+      {
+        "criterion": "Toolchain, library, verifier/exporter, trust-policy, normalizer, or source-selection changes invalidate their affected products. Relevant transitive dependencies are included; records avoid self-hash cycles. Failed checks never reuse an old pass as current, and readers distinguish current, stale, unavailable, historical, and unverified evidence as applicable.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Current selected readers reopen actual tool and source dependencies. Installed archive/live continuity preserves exact old evidence and treats it separately from current read scope. The selected input variation and maintenance rebindings exercised actual current and stale results.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-paired-reader-install-r13-final-manager-inspection.json",
+            "sha256": "1159d0139c1e2486e5555bbd38dd663f059852863aa34a504e0f76ae9b650cd6"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-artifact-lineage/live-selected-owners.json",
+            "sha256": "e835e81b70f45b7b1f3d8c51761741a1ab9d31c8b3dc54d9143d36b0671caeaa"
+          }
+        ]
+      }
+    ],
+    "REQ-023": [
+      {
+        "criterion": "Before a canonical PDF replacement, preserve its exact accepted predecessor and expected current destination hash; journal completed replacements and update family/current pointers through supported owner operations. Earliest `original_pdf` recovery references are not repurposed as the newest predecessor.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The completed nine-step native publication journal reopens the original and expected prior hashes, exact distinct predecessor backups, per-file CAS results, new destination bytes and final family/current pointer.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-final-manager-inspection.json",
+            "sha256": "f1fc2c478432b3582f19a760047e6f7b498dfa3f7442032a9e7c21001838e340"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          }
+        ]
+      },
+      {
+        "criterion": "Build failures retain the last good PDF as historical; mixed editions after interruption are explicit and recoverable through the exact recorded request and current ownership/hash checks. Recovery does not overwrite later unrelated user edits or claim multi-file atomicity for sequential replacements.",
+        "status": "passed",
+        "verification_level": "targeted_tests_passed",
+        "observation": "Installed focused tests cover orphan exact checkpoint resume, last good/current separation, predecessor and later-edit validation. The admitted engineering result distinguishes replace and pointer stages and validates a retained recovery path.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/delivery-reader-r10-final-manager-inspection.json",
+            "sha256": "f1fc2c478432b3582f19a760047e6f7b498dfa3f7442032a9e7c21001838e340"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          }
+        ]
+      },
+      {
+        "criterion": "Historical inspection remains format-neutral and does not invoke an old TeX backend. An unavailable new runtime can expose a clearly historical accepted paper but cannot silently reactivate TeX or reuse the one-request historical `refresh_publication.py` route as a general migration command.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Actual historical-family reader and retired CLI denial retain format-neutral history. Installed focused tests confirm historical/missing native reads execute no tools.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          }
+        ]
+      }
+    ],
+    "REQ-024": [
+      {
+        "criterion": "Affected configuration, suffix filters, collectors, normalizers, and producer inventories support the new formats with bounded source handling. Accepted declaration metadata supplies formal identity; previews without it remain unverified, and lookup neither executes Lean/Typst nor triggers reindexing or services.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Current config, selected package, normalizer and accepted status are bound to the actual owner operations. The representative read returns exact formal identity and has an explicit non-mutating result.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json",
+            "sha256": "98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-artifact-lineage/live-selected-owners.json",
+            "sha256": "e835e81b70f45b7b1f3d8c51761741a1ab9d31c8b3dc54d9143d36b0671caeaa"
+          }
+        ]
+      },
+      {
+        "criterion": "Dependency trees, `.lake/`, candidate workspaces, staging, and historical TeX are excluded from current research selection. Formal source, exposition, and PDF views share identity only with evidence; they are not counted as independent corroborating sources or merged merely by similar titles.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened the exact final selections and index membership. The versioned pilot and selected sources qualify while dependency, candidate, staging and TeX trees are excluded from current research lookup. Scoped identity comes from the checked formal-status producer.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          }
+        ]
+      }
+    ],
+    "REQ-025": [
+      {
+        "criterion": "Relevant obsolete recommendations gain attributable successors/corrections without bulk rewriting history; backend ordinary writers do not bypass canonical publication, and `.sys4ai/` is not deleted wholesale. Changed normalizer/configuration evidence is reflected in cache freshness.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The exact final owner refresh publishes scoped accepted knowledge with retained historical notes, current settings and a completed maintenance journal. Checked original stores and derived changes through the reverse audit.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-reverse-audit.json",
+            "sha256": "51b42158b30358952ec7632e7edaf3cb2f89b562e1fea756e6af0d51c18393e5"
+          }
+        ]
+      },
+      {
+        "criterion": "One representative lookup returns the pilot's readable meaning, actual formal reference, assumptions, scientific domain, and current status without presenting a superseded TeX projection as current. Unaccepted sibling drafts never enter shared searchable memory or another solver's frozen packet.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The actual hybrid query returns the checked Lean identities, adopted scientific domain, conditions and exact current status. The current selection and scoped owner reindex exclude sealed candidates and obsolete TeX from current lookup.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json",
+            "sha256": "00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf"
+          },
+          {
+            "path": "Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-PROJECTOR-RB/round9-integrated/scientific_review.json",
+            "sha256": "3f79c53733f73ea43551c80a8630e0e8a195295e62cbb88a2ac06190911d97db"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          }
+        ]
+      }
+    ],
+    "REQ-026": [
+      {
+        "criterion": "Existing suitable terms are reused; only missing declaration, assumption/model, formal-check, manuscript, and relationship meanings are added with supported domain/range/cardinality/provenance. Pinned contexts/core hashes and field rules remain intact; graph approval is not mathematical proof.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The actual reviewed graph and owner build preserve the pinned context/core and active vocabulary. Added manuscript roles and sourced native dependencies follow existing relationship and source constraints.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json",
+            "sha256": "98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          }
+        ]
+      },
+      {
+        "criterion": "Exact permitted source files and supported line/section/JSON-pointer bindings identify the selected Lean declaration or accepted record. No wildcard source allowlist or unsupported `lean:` locator is assumed. Stable IDs retain meaning; changed meanings receive attributable replacement/deprecation, and stale hashes remain stale until owner-approved rebinding.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened exact selected paths with supported line, section and JSON pointer locators. The isolated change made the supporting source stale. The approved new bindings retain exact predecessor references.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json",
+            "sha256": "98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-lookup.json",
+            "sha256": "ac707ef05a98529f0c3ce312325beeea54ae7134892153ac32f423746f530871"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          }
+        ]
+      },
+      {
+        "criterion": "One exact pilot lookup resolves current formal/narrative evidence. Generated wiki/read projections follow canonical acceptance and are not hand-edited.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The owner-built graph/wiki and exact stable-ID lookup return current bindings for the pilot, its Lean evidence and its selected native narrative.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json",
+            "sha256": "98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-lookup.json",
+            "sha256": "ac707ef05a98529f0c3ce312325beeea54ae7134892153ac32f423746f530871"
+          }
+        ]
+      }
+    ],
+    "REQ-027": [
+      {
+        "criterion": "Applicable readers, filters, selections, configuration hashes, and required packaged assets support approved `.lean`, `.typ`, and PDF content. The paper is the primary reading experience, with visible status and relevant formal-source access.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "The installed packaged app was opened in a confined local session. The paper-first route opens exact PDF content and follows related formal status to the selected Lean and Typst sources.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-artifact-lineage/live-selected-owners.json",
+            "sha256": "e835e81b70f45b7b1f3d8c51761741a1ab9d31c8b3dc54d9143d36b0671caeaa"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          }
+        ]
+      },
+      {
+        "criterion": "Hidden/sensitive paths, Task internals, control records, and verification directories retain their protections. An owner-produced non-secret status projection may expose needed evidence under an approved path; reads preserve bounded access, loopback, session, Host/Origin, and source-confinement controls without compilation, approval, publication, or general-filesystem endpoints.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Direct app owner checks reject private Task, control and evidence paths, preserve loopback, session, Host and Origin checks and current owner projection. The current exact package was rebuilt/reopened through its owner without changing these controls.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          }
+        ]
+      },
+      {
+        "criterion": "One representative reader session resolves the pilot paper, permitted source, and actual status, including affected stale-state handling.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "Observed the actual browser paper, current formal status, Lean source and native narrative. The single isolated dependency change produced stale status with a partial reader view and restored to current.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json",
+            "sha256": "a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          }
+        ]
+      }
+    ],
+    "REQ-028": [
+      {
+        "criterion": "Fresh role discovery and complete paired-file reads precede changes or assignments; updates use the role owner and generated catalog. Exact manager ownership, effective settings, current native receipts, category teams, independent candidates/reviews, and separate implementation duties retain their governing requirements.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The role owner checked all eleven active pairs and regenerated catalog. The live Task/orchestration helper, guard and collaboration installed owner returned current with all 41 recorded versions checked.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          }
+        ]
+      },
+      {
+        "criterion": "Material discussion identifies affected result/source versions and assumptions, uses bounded diagnostics, and preserves sealed candidates and first assessments. Shared-definition changes follow stop/reconciliation and refreshed-input rules; votes, discussion closure, and claimed approval cannot replace formal evidence or owner acceptance.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Actual corpus and projector owner records preserve independent functions and first-assessment scope. Shared changes used stopped boundaries, exact version-bound dispositions and refreshed inputs. Current guard and collaboration owner operations expressly retain those controls.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/corpus-manager-IMPL-reader-round5-inspection.json",
+            "sha256": "33173eedf7477a1e6d970bd28e99941e4dc2c8f34abe8e62e09d9d805dd4adf3"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          }
+        ]
+      }
+    ],
+    "REQ-029": [
+      {
+        "criterion": "Affected README/specifications, research/publication/workflow/runtime guidance, relevant skill routing, and document-ownership classifications agree on the new active formats. No active instruction simultaneously mandates TeX for the migrated workflow; source, editable narrative, derived output, and history retain appropriate ownership classes.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Checked installed final operational guidance, the active format selection and the retained historical TeX boundary against exact planned sources and runtime behavior.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-qualification/protected-tex-guide-restoration/manager-observation.json",
+            "sha256": "38c7c2caa19f1d56e32ef8a04b2ec9275098eac2af8438137edb8310972d85da"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-reverse-audit.json",
+            "sha256": "51b42158b30358952ec7632e7edaf3cb2f89b562e1fea756e6af0d51c18393e5"
+          }
+        ]
+      },
+      {
+        "criterion": "A compact supersession map links earlier format obligations, including `TRD-20261001-6F1EB1A4` REQ-042, to the replacement requirements while preserving old TRDs, Tasks, plans, and reports verbatim. Only format-specific duties are replaced; scientific, review, recovery, and authority constraints remain.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "Attributable supersession explicitly maps TRD-20261001-6F1EB1A4 REQ-042 and related duties. Independent preservation check reopens the initial requirements and protected originals and identifies authorized tracking successors.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/FORMAT-SUPERSESSION.md",
+            "sha256": "9e3c0b755a9f550a11f7e6e7744035b47920746a53c1b55f3d7bd12e77f78e67"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          }
+        ]
+      },
+      {
+        "criterion": "Protected authority/package changes use supported review/adoption/rebinding with prior receipts retained. Root governance is changed only if demonstrably necessary; hashes are not edited to fabricate authorization. Curator proposals remain within existing scope and do not install, reprove, rewrite manuscripts, or create a background service automatically.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Current supported owner transitions renewed the exact reviewed package/helper and current guard. Existing authority files and original receipts are preserved, and ordinary Curator scope remains bounded.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/live-selected-owners.json",
+            "sha256": "683d8f36a96530b9ec80a37fda584286f228c4415884e4c15abe678ea418bd3d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          }
+        ]
+      }
+    ],
+    "REQ-030": [
+      {
+        "criterion": "A complete local active-dependency inventory classifies source, execution, instructions, knowledge selections, and historical exceptions, covering real entrypoints/configuration and relevant TeX/Biber/BibTeX artifacts. Historical scientific language, native Typst math syntax, and retained evidence are not mistaken for active TeX dependencies.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "The inventory classifies original direct and indirect launch, selection, source, policy and bundled historical cases. The cutover owner documents their active replacements, and the retired entrypoint refuses actual new launch.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/INVENTORY/active-tex-inventory-reviewed.json",
+            "sha256": "fae3ea36acdec94288f354e9622ab3681f323b6e7d76840567729dcb4af4c3f5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json",
+            "sha256": "e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          }
+        ]
+      },
+      {
+        "criterion": "A current result is authored, checked, explained, rendered, reviewed, retrieved, and displayed with TeX/Biber unavailable to that route. Static inventory, declared dependencies, actual subprocess evidence, and the execution profile together exclude absolute-path or hidden fallback use; a restricted `PATH` alone is insufficient.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "Reopened the actual final pilot proof, explanatory source, native compilation and independent review, then the live exact memory and browser reads. The production profiles and terminated process records restrict execution to the selected native binaries.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          }
+        ]
+      },
+      {
+        "criterion": "Historical TeX initially stays at its existing paths as preserved input excluded from active builds/retrieval, and obsolete launch code is inert. No source is misleadingly renamed as Lean, no historical reference is silently broken, and optional archive relocation remains separate work.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The archived TeX inputs, names and historical locator bytes remain in place. The qualified production and current retrieval selections exclude the retired route, and the historical launch refusal is preserved.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-qualification/protected-tex-guide-restoration/manager-observation.json",
+            "sha256": "38c7c2caa19f1d56e32ef8a04b2ec9275098eac2af8438137edb8310972d85da"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-knowledge-integration/memory-reindex-current-return.json",
+            "sha256": "06504a32273c7084b041e053633420482f442c44856d0425ea29636939fe3ab4"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-maintenance.json",
+            "sha256": "31c47baae9cbf0fb7f6ceb22af25df7ab43bf7dae6dfeb856963fe0c48338d32"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-original-preservation-r540.json",
+            "sha256": "ab6e4d6d140eed2fab3f28a64e880cf8829dd9504af70dad8a8e9600753bad13"
+          }
+        ]
+      }
+    ],
+    "REQ-031": [
+      {
+        "criterion": "The execution baseline inventories relevant current sources, active records, all nine identities, bibliography, package receipts, and affected selections before replacement; later changes are reconciled and uncommitted user work is preserved. Existing suitable Python/runtime support remains usable, and generated caches are not confused with canonical `.lean`, `.typ`, evidence, configuration, or PDFs.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "Reopened the whole original captured inventory, the required preserved locators and the reverse changed-path manifest. Publication, task tracking, selected caches and historical archives retain exact owner/plan provenance.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/migration-diff-rehearsal-r534-v2.json",
+            "sha256": "13da7f995b2aefbe605f8663ad1fc8d496d74ae07e792c054b02d06f20a764d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/four-module-adoption-v1/final-runtime-applicability.json",
+            "sha256": "e366256ffbb8e54449aef1564d52f8119058a3de186d40202cb5e94e3034c7d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-reverse-audit.json",
+            "sha256": "51b42158b30358952ec7632e7edaf3cb2f89b562e1fea756e6af0d51c18393e5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-original-preservation-r540.json",
+            "sha256": "ab6e4d6d140eed2fab3f28a64e880cf8829dd9504af70dad8a8e9600753bad13"
+          }
+        ]
+      },
+      {
+        "criterion": "No root-level `lake init` overwrites the repository, no wholesale `.gitignore` replacement occurs, and no sibling/depot/global TeX or font removal occurs. Dependency provisioning, owner publication, canonical replacement, Git activity, and external distribution each retain their applicable separate authorization.",
+        "status": "passed",
+        "verification_level": "static_checks_passed",
+        "observation": "Observed bounded exact release and selected Git/baseline comparison support current project-only changes, preserved root ignore and no sibling dependency manipulation. Separate provisioning, Task/Plan authority, Git and external distribution remain independently authorized.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/original-preservation-rehearsal-r533.json",
+            "sha256": "57251cfa7836f7a14c25e14d7a0a1ed44b249893a4de78cadea507bca8bc2920"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/migration-diff-rehearsal-r534-v2.json",
+            "sha256": "13da7f995b2aefbe605f8663ad1fc8d496d74ae07e792c054b02d06f20a764d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/four-module-adoption-v1/final-runtime-applicability.json",
+            "sha256": "e366256ffbb8e54449aef1564d52f8119058a3de186d40202cb5e94e3034c7d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json",
+            "sha256": "e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866"
+          }
+        ]
+      }
+    ],
+    "REQ-032": [
+      {
+        "criterion": "Gate A observes real assigned-theorem acceptance and two isolated negative variations on one small temporary candidate: an incomplete dependency and a changed target, restored between variations so failures cannot mask each other. Necessary boundary denial/cancellation probes address only the changed runtime.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "Gate A actual positive, distinct incomplete dependency and changed target causal errors, same-file restorations and final positive reopening are observed. Actual boundary qualification and cleanup receipts retain their native attribution.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/projector-final-reader-r9-manager-inspection.json",
+            "sha256": "e7c82ab9414b40a733295deab9efd27c95b8e98439411d7e919f8d7d5a52810f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G5/native-four-module-r12-final-manager-inspection.json",
+            "sha256": "c3c8c9adda3841dfc16bd2dd9d9cb5f00ec669238a5b762b81105a9a8c546271"
+          }
+        ]
+      },
+      {
+        "criterion": "Gate B supplies the classified active-TeX audit and actual TeX-free route execution. Gate C checks correspondence/citations and every delivered page, observes one relevant isolated freshness change, and checks one representative memory lookup, exact ontology/source lookup, and reader session for the real result.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "Gate B reopened the actual native-only family and companion build/read evidence. Gate C reopened exact correspondence and page reviews, a single isolated stale/restore change and the real memory, ontology and reader lookup.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/INVENTORY/active-tex-inventory-reviewed.json",
+            "sha256": "fae3ea36acdec94288f354e9622ab3681f323b6e7d76840567729dcb4af4c3f5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PROBE-WORKER/r2/build.json",
+            "sha256": "5fca45d4e0403c8ac91e3bb7953764002a8a375f53b2fcd4435c3919e3d520eb"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-note-probe-r2/independent-visual-observation.json",
+            "sha256": "b82caf829c221ece5b98994533882ef95ff46285f92af3336bbb3916e36f339a"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-COMPANION-DELIVERY-WORKER/continuations/publish-active-companions/TRANSITION.json",
+            "sha256": "bee8b13399e93ce24429a54ce4e5df3b9e506005726ca333e3d370dd886396ca"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-memory-lookup.json",
+            "sha256": "d5f346fc1ecda8339ec975cfbc22e262060a7b41a5a58b8e27c9b18633ae1cf0"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-ontology-lookup.json",
+            "sha256": "ac707ef05a98529f0c3ce312325beeea54ae7134892153ac32f423746f530871"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          }
+        ]
+      },
+      {
+        "criterion": "Valid existing tests are retained; intentionally replaced TeX expectations are updated without weakening ownership/security tests. Unchanged evidence is reused with exact bindings. There is no broad test campaign, new test framework, synthetic replacement corpus, coverage quota, or repeated successful batch without a changed basis.",
+        "status": "passed",
+        "verification_level": "targeted_tests_passed",
+        "observation": "Reopened the focused installed formal and delivery regressions and current owner build/review receipts. Three obsolete fixture expectations were updated, and the corrected family retry was tied to the actual retained-reader failure and verified repair.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/research-fixture-repairs-v1/final-installed-v3-qualification.json",
+            "sha256": "43644dfe93dc6dae89022ba63c00a71c2648a9cc464d076b6d34380693e86711"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/isolated-denial-and-regression-v2.json",
+            "sha256": "2b3d16e88b6276aee0c558ae789964f1a9ace66086333779b609f76f61bc2760"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/exact-note-current-reader.json",
+            "sha256": "fa7969c76563b4f6c6cfdfd31a36aab438f4cd41972c91e4756e229c9738ea97"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/formal-mechanism-installed-targeted-tests.json",
+            "sha256": "3b4a11b8dcdd99cac9181586b3b95eafb7b123b783e84cfbd52e9117190d1e5d"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-family-notation-render-observed.json",
+            "sha256": "cd0917d8dc6523efd74688047614c0fb4b5403a57fbf1605b39bb0939ab7b6b8"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-PAGE-REVIEW-WORKER/continuations/notation-page-recheck/LAYOUT-REVIEW.json",
+            "sha256": "9159d7c28097cff3d3e881c959b842cb2272697e89ef9c0c8e8a58f2d1e73cc1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json",
+            "sha256": "29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf"
+          }
+        ]
+      }
+    ],
+    "REQ-033": [
+      {
+        "criterion": "The handoff identifies the pinned workspace, native papers/bibliography, versioned schemas/adapters, family and claim-disposition maps, active policies/writing adapter, current knowledge/reader configuration, all nine replacement PDF locations, and minimal attributable acceptance evidence.",
+        "status": "passed",
+        "verification_level": "inspected_only",
+        "observation": "Opened the delivered handoff, installed guides, versioned schema and adapter paths, reviewed controls and source maps, and all nine stable PDF paths.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/migration-diff-rehearsal-r534-v2.json",
+            "sha256": "13da7f995b2aefbe605f8663ad1fc8d496d74ae07e792c054b02d06f20a764d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff/intake.json",
+            "sha256": "a1a836a083139a862facd05d202d8b21611ab44b7c70fa0131610640d31637bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Research/lean-migration-map.json",
+            "sha256": "9b4ec7fb26f496ae6085d5e52c9bbefa81f51f7dd7150093af751deb95adde86"
+          }
+        ]
+      },
+      {
+        "criterion": "The report maps requirements to actual checks, names commands and observed outcomes, identifies preserved history and changed files, and lists exact remaining proof, specification, model-existence, API, correspondence, or runtime limitations. Routine-use commands are verified against installed help/behavior.",
+        "status": "passed",
+        "verification_level": "runtime_observed",
+        "observation": "The delivered handoff points to the forward and reverse audits and observed owner operations. It gives exact preserved history and remaining work, with routine commands reopened against the installed interfaces and actual bounded checks.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/migration-diff-rehearsal-r534-v2.json",
+            "sha256": "13da7f995b2aefbe605f8663ad1fc8d496d74ae07e792c054b02d06f20a764d1"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff/intake.json",
+            "sha256": "a1a836a083139a862facd05d202d8b21611ab44b7c70fa0131610640d31637bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-migration-reverse-audit.json",
+            "sha256": "51b42158b30358952ec7632e7edaf3cb2f89b562e1fea756e6af0d51c18393e5"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-original-preservation-r540.json",
+            "sha256": "ab6e4d6d140eed2fab3f28a64e880cf8829dd9504af70dad8a8e9600753bad13"
+          }
+        ]
+      },
+      {
+        "criterion": "Installation, source inspection, proof acceptance, scientific review, build, visual review, retrieval, and end-to-end observation are stated at the level reached. A pilot-only result is not full migration; converted papers are not all mathematics proved; migration is not GR recovery. Untested or unqualified behavior remains explicit.",
+        "status": "passed",
+        "verification_level": "end_to_end_verified",
+        "observation": "The actual delivered report distinguishes installation, source and mathematics, scientific, build, visual, retrieval and browser observations. It discloses still-open proof, model and runtime limits and records the exact scope of accepted local publication.",
+        "evidence": [
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json",
+            "sha256": "e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-CORRESPONDENCE-WORKER/r2/source-correspondence-review.json",
+            "sha256": "f40d1e71801bd6366d8b0204685aa0290c5ba80a4b5e56fee8d7dcdf7fb11136"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff/intake.json",
+            "sha256": "a1a836a083139a862facd05d202d8b21611ab44b7c70fa0131610640d31637bf"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-handoff-guides/intake.json",
+            "sha256": "ac8ba1de75f6e7cc9b360d06cf3573f747255a52d5880ae1ecc365b07332e990"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/continuations/publish-family/PUBLICATION.json",
+            "sha256": "ba1046342efc7b91cf79d8a6794d84ac8788a0191520a4e11dcc13cb51ccfbf7"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-freshness.json",
+            "sha256": "03fc9ac23c2c9873444d41e6c11bd36c00a6dde8548d60e672fdbd5f567df47f"
+          },
+          {
+            "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-pilot-browser-observation.json",
+            "sha256": "d1566b048d97303c8e582725d3907c6d564b5cce80ed6e16cab521efacee6f6b"
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-criterion-audit-complete.observation.json",
+    "sha256": "f31240d4abd3bf40a03c5e4f438fa72437ae936a830b33ebf6c98af150ad9b28"
+  }
+}

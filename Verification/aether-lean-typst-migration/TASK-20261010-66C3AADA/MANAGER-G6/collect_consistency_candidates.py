@@ -8,6 +8,7 @@ from dynamics_solver_admission import aid, contract
 from geometry_initial_stop import latest_roster
 from geometry_integration_release import last_stop
 from inspect_geometry_delivery_closure import pointed
+from paper_evidence import bounded_record
 from prepare_consistency import SID
 from prepare_geometry import PLAN, load
 from task_operations import ACTOR, ROOT, TASK, read, ref
@@ -31,9 +32,17 @@ def inspect_claims(handoff, paper, *, unit='TASK-018'):
     named_homes = {item['claim_id']: item['obligation']['id'] for item in paper['owned_obligation_resolution']}
     local_homes = set(paper['home_owner_claims'])
     for shard in claims['claim_shards']:
-        for index, row in enumerate(load(shard)['rows']):
+        leaf = bounded_record(shard)
+        if unit == 'TASK-023' and set(leaf) == {'claims'}:
+            assert isinstance(leaf['claims'], dict) and leaf['claims']
+            assert all(key == row['claim'] and '/' not in key and '~' not in key
+                       for key, row in leaf['claims'].items())
+            rows = ((f'/claims/{key}', row) for key, row in leaf['claims'].items())
+        else:
+            rows = ((f'/rows/{number}', row) for number, row in enumerate(leaf['rows']))
+        for locator, row in rows:
             claim = row['claim']
-            assert claim not in observed and claims['claim_index'][claim] == {'leaf': shard, 'json_pointer': f'/rows/{index}'}
+            assert claim not in observed and claims['claim_index'][claim] == {'leaf': shard, 'json_pointer': locator}
             assert row['frozen_claim'] == paper['claim_leaf_bindings'][claim] and row['source_to_GR_recovery'] is False
             observed.add(claim)
             assert (row['owner_unit'] == unit) == (claim in local_homes)
@@ -93,7 +102,7 @@ def inspect_sources(handoff, paper, native, scope, *, unit='TASK-018'):
     return required_runs
 
 
-def inspect(task, fixed=FIXED, *, scope_id=SID, unit='TASK-018', delivery_rebind=False):
+def inspect(task, fixed=FIXED, *, scope_id=SID, unit='TASK-018', delivery_rebind=False, terminal_check=None):
     sys.path.insert(0, str(ROOT / 'tools/physics'))
     from native_delivery import _record
     from run_confined import native_processes
@@ -158,7 +167,7 @@ def inspect(task, fixed=FIXED, *, scope_id=SID, unit='TASK-018', delivery_rebind
         assert terminal['task'] == head and terminal['plan'] == plan and terminal['binding'] == handoff['binding']
         assert terminal['all_native_runs_reaped']
         current_matching = terminal['current_matching']
-        if current_matching:
+        if current_matching and terminal_check is None:
             assert unit == 'TASK-020'
             assert set(current_matching) == {'task', 'plan', 'source', 'record', 'build_parent_returns'}
             assert current_matching['task'] == head and current_matching['plan'] == plan
@@ -187,6 +196,9 @@ def inspect(task, fixed=FIXED, *, scope_id=SID, unit='TASK-018', delivery_rebind
             if run['status'] != 'passed':
                 prior_refusals.append(leaf)
         assert known and not [(pid, start) for pid, start in known if pid in live and tuple(live[pid]['start']) == start]
+        terminal_observation = None
+        if current_matching and terminal_check is not None:
+            terminal_observation = terminal_check(slot, handoff_ref, terminal_ref, terminal, known)
         prior_head = None
         if delivery_rebind:
             recovery = load(release['packet'])
@@ -204,6 +216,8 @@ def inspect(task, fixed=FIXED, *, scope_id=SID, unit='TASK-018', delivery_rebind
                          'native_stop': stopped, 'checked_process_identities': len(known),
                          'checked_terminal_runs': len(runs), 'retained_refusals': prior_refusals,
                          'coverage': counts, 'draft_page_count': document['page_count']}
+        if terminal_observation:
+            solvers[slot]['independent_terminal_observation'] = terminal_observation
     assert ref(TASK) == head and ref(PLAN) == plan
     return {'status': f'both_exact_{scope_id.title()}_solvers_reconciled', 'task': head, 'plan': plan, 'actual_roster': roster,
             'solvers': solvers}

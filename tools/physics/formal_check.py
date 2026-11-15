@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import copy
 from collections.abc import Mapping
+from contextlib import contextmanager
 import json
 import re
 import stat
@@ -25,6 +26,235 @@ OBJECT_VIEW_BYTES=128 << 20
 RAW_LINE_BYTES=8 << 20
 RAW_DECLARATIONS=50000
 _execution_stack=ContextVar('formal_execution_stack',default=())
+_retained_proof=ContextVar('retained_formal_proof',default=None)
+_FORMAL_SOURCE_SHA256=sha(__file__)
+
+# The actual transition is released as a verified artifact of the selected
+# technical qualification. The scientific packages and old sources are fixed.
+RETAINED_TASK='Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json'
+RETAINED_EXECUTION='EXEC-LEAN-TYPST-20261010'
+RETAINED_TECHNICAL='NATIVE-CUTOVER-QUALIFICATION'
+RETAINED_ASSIGNMENT='G6-NATIVE-CUTOVER-QUALIFICATION-WORKER'
+RETAINED_RESULT='G6-RESULT-NATIVE-CUTOVER-QUALIFICATION-R2'
+RETAINED_ARTIFACT='G6-NATIVE-CUTOVER-FORMAL-TRANSITION-R2'
+RETAINED_EVIDENCE='Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/'
+RETAINED_INVENTORY={'path': RETAINED_EVIDENCE+'final-foundations-retained-formal-inventory.json',
+                    'sha256':'cb3b7699a44353a6a14d7b3a352601b77094934d978acef23cb4ebb5f0bb3562'}
+
+
+def _live_code():
+    from run_confined import native_ref,_RUNNER_SOURCE_SHA256
+    paths=('tools/physics/run_confined.py','tools/physics/formal_check.py')
+    versions=[native_ref(ROOT/path) for path in paths]
+    require([r['sha256'] for r in versions]==[_RUNNER_SOURCE_SHA256,_FORMAL_SOURCE_SHA256],
+            'formal_retained_edition')
+    return versions
+
+
+def _transition_identity():
+    from source_records import task_provider
+    provider=task_provider()
+    folder=(ROOT/RETAINED_TASK).parent
+    state, raw=provider.read_task_json(folder)
+    require(not provider.validate_state_shape(state,folder,raw),'formal_retained_task')
+    o=state['orchestration']; source=o['subtasks'].get(RETAINED_TECHNICAL)
+    require(state['task_id']=='TASK-20261010-66C3AADA' and o['execution_id']==RETAINED_EXECUTION
+            and o['generation']==6 and o['writer']=='/root/migration_manager_g6', 'formal_retained_task')
+    require(source and source['verified'] and source['baseline']['dependencies']==[], 'formal_retained_technical_scope')
+    result=o['results'].get(RETAINED_RESULT); verification=source['verified'][-1]
+    require(result and result['assignment_id']==RETAINED_ASSIGNMENT and verification['result_id']==RETAINED_RESULT
+            and RETAINED_ARTIFACT in verification['artifacts'] and RETAINED_ARTIFACT in result['artifact_ids'],
+            'formal_retained_technical_result')
+    # The zero-science-dependency technical result has no reason to call back
+    # into this reader. Use the installed ordinary current-result validator.
+    provider.orch.verified_current(o,RETAINED_TECHNICAL,state,ROOT,folder)
+    artifact=provider.orch.evidence_current(o,RETAINED_ARTIFACT,folder)
+    require(artifact['assignment_id']==RETAINED_ASSIGNMENT and artifact['generation']==6
+            and artifact['path']=='artifacts/orchestration/'+RETAINED_ARTIFACT+'.json', 'formal_retained_owner')
+    leaf={'path':(folder/Path(artifact['path'])).relative_to(ROOT).as_posix(),'sha256':artifact['sha256']}
+    return leaf,records.identity((result,verification))
+
+
+_MECHANISM_INVENTORIES = {'655819c008e06274dd3b13b06ff5cbd895d6a7f6b66a52629f4b3b0561b56fc4': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/foundations-decomposition-target-adoption-r1809/native-mechanisms.json', 'sha256': '42014e47f26dc647c413696a0348efb3ce7831270189d32a25254d2650a15f02'}, 'a342f1bb20b9cdd561b0bb635dac9c1c935af770e53e4fa1aa8b2335271a38ab': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/foundations-logic-target-adoption-r1726-v2/native-mechanisms.json', 'sha256': '1f4660218f41f62b0ebb46c4667673721ac003fe001344c674a3d3596987cc03'}, 'df771d7f6614bc88d04597ad68816d77043353f07938c3073db6d9f1426164bc': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/foundations-logic-target-adoption-r1726-v2/native-mechanisms.json', 'sha256': '1f4660218f41f62b0ebb46c4667673721ac003fe001344c674a3d3596987cc03'}, 'cd1e9e52a0b6f8d185e19162d8ee6e29bd5924fc67c353933d46bc759bee6b26': {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/foundations-ordered-projector-target-adoption-r1772/native-mechanisms.json', 'sha256': '5e61b89654637a51851f8e7d82476955e3bf95c9ad67cd6845f6fe8385584bd1'}}
+_MECHANISM_PREVIOUS_ADAPTER = {'path': 'tools/physics/formal_check.py', 'sha256': 'd58fa19222a1586b09fc0dea915c07f5ed1f37f90aaf2f1d1cfbcc2de8abf43e'}
+_MECHANISM_ADAPTER_ARCHIVE = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/formal-mechanism-reader-v2/formal_check.reader-r2.original-bytes', 'sha256': 'd58fa19222a1586b09fc0dea915c07f5ed1f37f90aaf2f1d1cfbcc2de8abf43e'}
+_MECHANISM_PREVIOUS_RECORDS = {'path': 'tools/physics/records_v2.py', 'sha256': 'eb90e173ed8dcf881991ed0339cc86cb9b95b2e061eb2874c1ed0bce25b8541d'}
+_MECHANISM_RECORDS_ARCHIVE = {'path': 'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/native-delivery-reader-edition-v3/records_v2.py.original-bytes', 'sha256': 'eb90e173ed8dcf881991ed0339cc86cb9b95b2e061eb2874c1ed0bce25b8541d'}
+_MECHANISM_CURRENT_RECORDS = {'path': 'tools/physics/records_v2.py', 'sha256': '9213be07fedadc5df3eac42e0400689200ee6cf2f7696d07bfd393e542ddaf59'}
+_MECHANISM_DELIVERY_ARTIFACT = {'path': 'Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/G6-DELIVERY-READER-EDITION.json', 'sha256': '1ab9c21f18fb2babcb8a0dc503b7b285f058c8cfa7f538e3a6c4e2ac8c519e26'}
+_MECHANISM_READ_SUBTASK = 'FORMAL-MECHANISM-READER'
+_MECHANISM_READ_OWNER = 'G6-FORMAL-MECHANISM-READER-WORKER'
+_MECHANISM_READ_RESULT = 'G6-RESULT-FORMAL-MECHANISM-READER-R1'
+_MECHANISM_READ_ARTIFACT = 'G6-FORMAL-MECHANISM-READER'
+
+
+def _mechanism_result(provider, state, folder, subtask_id, result_id, producer_id, artifact_id):
+    o = state['orchestration']
+    subtask = o['subtasks'].get(subtask_id)
+    result = o['results'].get(result_id)
+    require(subtask and subtask['verified'] and not subtask['baseline']['dependencies'] and result
+            and result['assignment_id'] == producer_id
+            and o['assignments'][producer_id]['state'] == 'completed'
+            and artifact_id in result['artifact_ids'], 'formal_mechanism_read_owner')
+    verification = provider.orch.verified_current(o, subtask_id, state, ROOT, folder)
+    require(verification['result_id'] == result_id and artifact_id in verification['artifacts'],
+            'formal_mechanism_read_owner')
+    artifact = provider.orch.evidence_current(o, artifact_id, folder)
+    require(artifact['assignment_id'] == producer_id and artifact['generation'] == 6
+            and artifact['path'] == 'artifacts/orchestration/' + artifact_id + '.json',
+            'formal_mechanism_read_owner')
+    exact = {'path': (folder / artifact['path']).relative_to(ROOT).as_posix(), 'sha256': artifact['sha256']}
+    return exact, result, verification
+
+
+def _mechanism_edition(current_code):
+    from source_records import task_provider
+    provider = task_provider()
+    folder = (ROOT / RETAINED_TASK).parent
+    state, raw = provider.read_task_json(folder)
+    require(not provider.validate_state_shape(state, folder, raw), 'formal_retained_task')
+    o = state['orchestration']
+    require(state['task_id'] == 'TASK-20261010-66C3AADA' and o['execution_id'] == RETAINED_EXECUTION
+            and o['version'] == 1 and o['generation'] == 6 and o['writer'] == '/root/migration_manager_g6',
+            'formal_retained_task')
+    delivery, result, verification = _mechanism_result(provider, state, folder, 'DELIVERY-READER-EDITION',
+        'G6-RESULT-DELIVERY-READER-EDITION-R1', 'G6-DELIVERY-READER-EDITION-WORKER', 'G6-DELIVERY-READER-EDITION')
+    require(delivery == _MECHANISM_DELIVERY_ARTIFACT and _MECHANISM_CURRENT_RECORDS in result['changes'],
+            'formal_mechanism_delivery_owner')
+    reader, successor, observed = _mechanism_result(provider, state, folder, _MECHANISM_READ_SUBTASK,
+        _MECHANISM_READ_RESULT, _MECHANISM_READ_OWNER, _MECHANISM_READ_ARTIFACT)
+    value = load_json(reference(reader))
+    require(set(value) == {'schema_version', 'kind', 'previous_formal', 'archive', 'installed', 'records_transition'}
+            and type(value['schema_version']) is int and value['schema_version'] == 1
+            and value['kind'] == 'retained_formal_mechanism_reader'
+            and value['previous_formal'] == _MECHANISM_PREVIOUS_ADAPTER
+            and value['archive'] == _MECHANISM_ADAPTER_ARCHIVE
+            and value['records_transition'] == delivery
+            and value['installed'] == current_code[1] and current_code[1] in successor['changes']
+            and _MECHANISM_ADAPTER_ARCHIVE in successor['checks'], 'formal_mechanism_read_edition')
+    reference(_MECHANISM_ADAPTER_ARCHIVE)
+    reference(_MECHANISM_RECORDS_ARCHIVE)
+    reference(_MECHANISM_CURRENT_RECORDS)
+    return records.identity((delivery, result, verification, reader, successor, observed))
+
+
+def _inventory_mechanism(inventory_ref, inventory, reads):
+    """Use a single exact historical source operand in a selected inventory."""
+    retained = _retained_proof.get()
+    if retained is None or _MECHANISM_INVENTORIES.get(retained[1]['target']['sha256']) != inventory_ref:
+        return None
+    previous = _MECHANISM_PREVIOUS_RECORDS
+    require(isinstance(inventory.get('sources'), list) and inventory['sources'].count(previous) == 1
+            and sum(ref == previous for ref in records.refs(inventory)) == 1, 'formal_mechanism_inventory_source')
+    require(reads is None or any(previous['path'] == path or previous['path'].startswith(path.rstrip('/') + '/')
+                                  for path in reads), 'reference_read_scope')
+    reference(_MECHANISM_RECORDS_ARCHIVE)
+    reference(_MECHANISM_CURRENT_RECORDS)
+    return previous
+
+
+def _check_mechanism_inventory(inventory_ref, inventory, reads):
+    predecessor = _inventory_mechanism(inventory_ref, inventory, reads)
+    for item in records.refs(inventory):
+        if item != predecessor:
+            _formal_reference(item, reads)
+
+
+def _transition():
+    from run_confined import native_profile,validate_native_qualification
+
+    reference(RETAINED_INVENTORY)
+    leaf, identity = _transition_identity()
+    value=load_json(reference(leaf))
+    current_code = _live_code()
+    previous_code = [current_code[0], _MECHANISM_PREVIOUS_ADAPTER]
+    require(set(value)=={'schema_version','kind','inventory','implementation','native_profile','native_qualification','import_qualification'}
+            and type(value['schema_version']) is int and value['schema_version']==1
+            and value['kind']=='retained_native_formal_transition' and value['inventory']==RETAINED_INVENTORY
+            and value['implementation']==previous_code, 'formal_retained_edition')
+    mechanism_edition = _mechanism_edition(current_code)
+    profile=native_profile(value['native_profile'])
+    require(profile['limits']['total_seconds']==300 and profile['limits']['observed_rss_bytes']==8<<30,
+            'formal_retained_successor_limits')
+    qualification=validate_native_qualification(value['native_qualification'],value['native_profile'])
+    require(qualification['owner']['binding']['assignment']==RETAINED_ASSIGNMENT,'formal_retained_qualification_owner')
+    _import_qualification(value['import_qualification'],{'profile':value['native_profile'],
+                          'qualification':value['native_qualification'],'toolchain':profile['selection']})
+    require(_live_code()==current_code,'formal_retained_edition')
+    return current_code,(leaf,identity),mechanism_edition
+
+
+@contextmanager
+def _retained_read(identity, *, statement=False):
+    token=_retained_proof.set(None)
+    try:
+        proof=None
+        path=ROOT/RETAINED_INVENTORY['path']
+        if path.is_file():
+            inventory=load_json(reference(RETAINED_INVENTORY))
+            match=next((row for row in inventory['calls'] if (
+                identity in row['exports'] if statement else identity==row['receipt'])),None)
+            if match is not None:
+                proof=(inventory,match,_transition())
+                _retained_proof.set(proof)
+        yield
+        if proof is not None:
+            require(_live_code()==proof[2][0],'formal_retained_edition')
+            require(_transition_identity()==proof[2][1],'formal_retained_technical_result')
+            require(_mechanism_edition(proof[2][0])==proof[2][2],'formal_mechanism_read_edition')
+            reference(RETAINED_INVENTORY)
+            for original in (inventory['operative_runner'],inventory['operative_adapter']):
+                _formal_reference(original)
+    finally:
+        _retained_proof.reset(token)
+
+
+def _formal_reference(ref, reads=None):
+    """Keep the logical path in the trusted closure, including write exclusions."""
+    proof=_retained_proof.get()
+    if proof is not None and ref in (proof[0]['operative_runner'],proof[0]['operative_adapter']):
+        from run_confined import native_ref
+        require(reads is None or any(ref['path']==p or ref['path'].startswith(p.rstrip('/')+'/') for p in reads),
+                'reference_read_scope')
+        current=next(row for row in proof[2][0] if row['path']==ref['path'])
+        require(native_ref(ROOT/ref['path'])==current,'formal_retained_edition')
+        archived=RETAINED_EVIDENCE+Path(ref['path']).name+'.original-bytes'
+        reference({'path':archived,'sha256':ref['sha256']})
+        return ROOT/ref['path']
+    return reference(ref,reads)
+
+
+def _profile_runner(profile):
+    proof=_retained_proof.get()
+    if proof is not None:
+        require(profile in proof[0]['profiles'],'formal_retained_profile')
+        _formal_reference(proof[0]['operative_runner'])
+        return proof[0]['operative_runner']
+    return None
+
+
+def _profile(profile):
+    from run_confined import native_profile,_validate_profile
+    runner=_profile_runner(profile)
+    return native_profile(profile) if runner is None else _validate_profile(profile,runner)
+
+
+def _qualification(qualification, profile):
+    from run_confined import validate_native_qualification,_validate_qualification
+    proof=_retained_proof.get()
+    runner=_profile_runner(profile)
+    if runner is None:
+        return validate_native_qualification(qualification,profile)
+    require(qualification in proof[0]['qualifications'],'formal_retained_qualification')
+    return _validate_qualification(qualification,profile,runner)
+
+
+def _observation_context(row,profile,*,reads=None,scope=None):
+    from run_confined import native_observation_context,_observation_context as observe
+    runner=_profile_runner(profile)
+    if runner is None:
+        return native_observation_context(row,profile,reads=reads,scope=scope)
+    return observe(row,profile,runner,reads=reads,scope=scope)
 
 
 def _shape(value,kind):
@@ -40,7 +270,7 @@ def _leaf(ref,kind,reads=None):
 
 
 def _exact(value,reads=None):
-    for ref in records.refs(value): reference(ref,reads)
+    for ref in records.refs(value): _formal_reference(ref,reads)
 
 
 def _owned(ref,value):
@@ -52,8 +282,7 @@ def _owned(ref,value):
 
 def _view_sources(compilations,profile,reads=None):
     """Canonical module-relative object set from authenticated compilations."""
-    from run_confined import native_profile
-    selected=native_profile(profile);runtime=load_json(reference(selected['selection'],reads))
+    selected=_profile(profile);runtime=load_json(reference(selected['selection'],reads))
     reserved=[ROOT/runtime['lean']['root']/'lib/lean',*[ROOT/p for p in selected['lean_paths']]]
     names=set();paths=set();entries=[];total=0
     for compiled in compilations:
@@ -160,7 +389,7 @@ def _trusted_references(seeds,reads=None):
         if name.startswith('/'):
             require(name=='/usr/bin/sandbox-exec' and sha(name)==ref['sha256'],'formal_external_trusted_tool')
             seen[name]=ref;continue
-        path=reference(ref,reads);seen[name]=ref
+        path=_formal_reference(ref,reads);seen[name]=ref
         require(len(seen)<=10000,'formal_trusted_closure_count')
         if not expand or key in expanded or path.suffix!='.json':continue
         expanded.add(key);parsed+=path.stat().st_size
@@ -174,7 +403,15 @@ def _trusted_references(seeds,reads=None):
             operative=[value['prepared_file_inventory'],value['typst']['fonts']]
             pending.extend((child,depth+1,child in operative) for child in records.refs(value))
         else:
-            pending.extend((child,depth+1,follow) for child,follow in edges(value))
+            prior = _inventory_mechanism(ref, value, reads)
+            if prior is not None:
+                for source in (prior, _MECHANISM_RECORDS_ARCHIVE):
+                    protected_name = source['path']
+                    require(protected_name not in seen or seen[protected_name] == source, 'formal_trusted_closure_version')
+                    seen[protected_name] = source
+                require(depth < 32, 'formal_trusted_closure_depth')
+                require(len(seen) <= 10000, 'formal_trusted_closure_count')
+            pending.extend((child,depth+1,follow) for child,follow in edges(value) if child != prior)
     return list(seen.values())
 
 
@@ -186,7 +423,7 @@ def _exclude_trusted_writes(assignment,protected):
 
 def _native_observation(ref,profile,reads=None):
     row=load_json(reference(ref,reads))
-    from run_confined import NATIVE_RUN_KEYS,native_observation_context
+    from run_confined import NATIVE_RUN_KEYS
     expected=NATIVE_RUN_KEYS.split()
     require(isinstance(row,dict) and set(row)==set(expected),'formal_native_run_shape')
     require(type(row['schema_version']) is int and row['schema_version']==1 and row['kind']=='native_run'
@@ -196,7 +433,7 @@ def _native_observation(ref,profile,reads=None):
             and row['descendants_terminal'] is True and row['descendant_inventory_unknown'] is False
             and row['remaining_processes']==[] and row['errors']==[] and row['stop_reason'] is None,'formal_run_not_successful')
     require(type(row['elapsed_seconds']) in (float,int) and row['elapsed_seconds']>=0,'formal_elapsed')
-    selected=native_observation_context(row,profile,reads=reads)
+    selected=_observation_context(row,profile,reads=reads)
     require(row['elapsed_seconds']<selected['limits']['total_seconds']
             and row['peak_sampled_rss_bytes']<=selected['limits']['observed_rss_bytes']
             and row['peak_sampled_processes']<=selected['limits']['observed_processes']
@@ -219,16 +456,15 @@ def _execution(ref,reads=None,*,qualified=True):
 
 def _execution_body(ref,reads=None,*,qualified=True):
     value=_leaf(ref,'execution',reads);_exact(value,reads);assignment,scope=_owned(ref,value)
-    from run_confined import NATIVE_SELECTION,validate_native_qualification
+    from run_confined import NATIVE_SELECTION
     require(value['toolchain']==NATIVE_SELECTION,'formal_toolchain_selection')
     if qualified:
         require(value['qualification'] is not None,'formal_run_unqualified')
-        validate_native_qualification(value['qualification'],value['profile'])
+        _qualification(value['qualification'],value['profile'])
     if value['qualification'] is None:
         require('control_records/physics/native-profiles' in assignment['fit']['writes'],'formal_qualification_owner')
     row=_native_observation(value['observation'],value['profile'],reads)
-    from run_confined import native_observation_context
-    native_observation_context(row,value['profile'],reads=reads,scope=scope)
+    _observation_context(row,value['profile'],reads=reads,scope=scope)
     require(reference(value['observation']).is_relative_to(scope) and row['qualification']==value['qualification'],'formal_observation_owner_or_qualification')
     request=value['request']; module=request['module']; root=local_path(ROOT/request['object_root'])
     imported=[_execution(r,reads,qualified=qualified)[0] for r in value['imports']]
@@ -283,8 +519,7 @@ def _execution_body(ref,reads=None,*,qualified=True):
         require(row['argv'][1:]==['--run',str(code),*(['--qualification-only'] if qualification_only else []),module,str(reference(value['output'],reads)),
                                   ':'.join(str(ROOT/p) for p in request['search_roots']),str(reference(request['query'],reads))], 'formal_export_command')
         require(request['query'] in row['inputs'],'formal_query_not_declared')
-        from run_confined import native_profile
-        expected_roots=[*resolved_roots,*native_profile(value['profile'])['lean_paths']]
+        expected_roots=[*resolved_roots,*_profile(value['profile'])['lean_paths']]
         require(request['search_roots']==expected_roots and row['inputs']==[value['code'],*resolved_objects,request['query']],'formal_export_declared_closure')
         # Candidate object roots are introduced by trusted main after frontend startup.
         require(all(str(ROOT/p) not in row['environment']['LEAN_PATH'].split(':') for p in resolved_roots),'formal_export_startup_shadow')
@@ -444,8 +679,7 @@ def _raw_export(run_ref,reads=None,*,qualified=True,exports=None):
     run,observation,_=_execution(run_ref,reads,qualified=qualified)
     require(run['phase']=='export','formal_export_phase')
     require(not run['request'].get('qualification_only',False),'formal_probe_export_not_proof')
-    from run_confined import native_profile
-    raw_limit=native_profile(run['profile'])['limits']['staging_output_bytes']
+    raw_limit=_profile(run['profile'])['limits']['staging_output_bytes']
     path=reference(run['output'],reads);require(0<path.stat().st_size<=raw_limit,'formal_raw_bound')
     # Revalidate execution, current bytes, read scope and bounds on every access.
     # Only the completed structural parse is reused, within one public call.
@@ -501,8 +735,10 @@ def _compare_environment(actual_header,actual,frozen_header,frozen,theorem_targe
     """Authenticate imports/shared definitions; admit checked local proof helpers."""
     require(actual_header['missing']==[],'formal_candidate_missing_declaration')
     require(actual_header['module']==frozen_header['module'],'formal_candidate_module_changed')
+    axioms=[]
     for name,row in actual.items():
         require(not row['unsafe'] and not row['partial'],'formal_unsafe_or_partial_dependency')
+        if row['kind']=='axiom':axioms.append(name)
         if name in frozen:
             fields=set(row)-({'body','dependencies'} if name in theorem_targets else set())
             frozen_row=frozen[name]
@@ -512,6 +748,7 @@ def _compare_environment(actual_header,actual,frozen_header,frozen,theorem_targe
                     and name in frozen_header['missing'] and row['kind'] in ('theorem','definition')
                     and row['body'] is not None,'formal_unauthenticated_dependency')
     require(set(frozen_header['owned_declarations'])<=set(actual_header['owned_declarations']), 'formal_protected_declaration_removed')
+    return sorted(axioms)
 
 
 def _import_qualification(ref,environment,reads=None):
@@ -534,8 +771,7 @@ def _import_qualification(ref,environment,reads=None):
                     for p in (compilation,control_package,export_package,replay_package)), 'formal_import_qualification_tools')
     runtime=load_json(reference(environment['toolchain']))
     require(q['rechecker']==runtime['lean']['rechecker'],'formal_import_qualification_rechecker')
-    from run_confined import validate_native_qualification
-    validate_native_qualification(q['boundary'],q['profile'])
+    _qualification(q['boundary'],q['profile'])
     require(q['markers']==['CANDIDATE_INITIALIZER_EXECUTED','CANDIDATE_EXTENSION_INITIALIZED','CANDIDATE_EXTENSION_IMPORTED']
             and all(m in control['stdout']+control['stderr'] for m in q['markers']), 'formal_import_control_missing')
     require(all(m not in exported['stdout']+exported['stderr']+replayed['stdout']+replayed['stderr'] for m in q['markers']), 'formal_candidate_code_executed')
@@ -553,10 +789,15 @@ def _import_qualification(ref,environment,reads=None):
 
 def _environment(ref,reads=None):
     value=_leaf(ref,'environment',reads);_exact(value,reads)
-    from run_confined import NATIVE_SELECTION,native_profile,native_inventory,validate_native_qualification
+    from run_confined import NATIVE_SELECTION,native_inventory
     require(value['toolchain']==NATIVE_SELECTION,'formal_environment_toolchain')
-    require(value['adapter']=={'path':'tools/physics/formal_check.py','sha256':sha(__file__)},'formal_adapter_changed')
-    profile=native_profile(value['profile']);validate_native_qualification(value['qualification'],value['profile'])
+    proof=_retained_proof.get()
+    adapter={'path':'tools/physics/formal_check.py','sha256':sha(__file__)}
+    if proof is not None:
+        require(ref==proof[1]['environment'],'formal_retained_environment')
+        adapter=proof[0]['operative_adapter']
+    require(value['adapter']==adapter,'formal_adapter_changed')
+    profile=_profile(value['profile']);_qualification(value['qualification'],value['profile'])
     # Pure byte validation, not compilation, fetching, repair or publication.
     native_inventory(profile)
     _import_qualification(value['import_qualification'],value,reads)
@@ -569,7 +810,19 @@ def _environment(ref,reads=None):
     return value,trusted,serializer
 
 
-def _statement(statement,reads=None,*,environment=None,exports=None):
+def _used_export(run_ref,reads,exports,authenticated):
+    if authenticated is None or run_ref!=authenticated[0]:
+        return _raw_export(run_ref,reads,exports=exports)
+    _,run,header,rows=authenticated
+    reference(run_ref,reads)
+    reference(run['qualification'])
+    limit=_profile(run['profile'])['limits']['staging_output_bytes']
+    output=reference(run['output'],reads)
+    require(0<output.stat().st_size<=limit,'formal_raw_bound')
+    return run,header,rows
+
+
+def _statement(statement,reads=None,*,environment=None,exports=None,compared=None,authenticated=None):
     records.shape(statement,'locator');require(statement['kind']=='lean_declaration' and statement['export'] is not None,'formal_statement_export_missing')
     target=records.target(statement['target'],reads)
     exported=records.leaf(statement['export'],'declaration_export',reads);_exact(exported,reads)
@@ -578,7 +831,8 @@ def _statement(statement,reads=None,*,environment=None,exports=None):
     env=environment or _environment(target['environment_closure'],reads)
     require(exported['environment_closure']==target['environment_closure'] and exported['exporter']==target['exporter']
             and exported['serializer']==env[0]['serializer'],'formal_statement_environment')
-    run,actual_header,rows=_raw_export(exported['run'],reads,exports=exports)
+    candidate, trusted = (None,None) if authenticated is None else authenticated
+    run,actual_header,rows=_used_export(exported['run'],reads,exports,candidate)
     require(run['profile']==env[0]['profile'] and run['qualification']==env[0]['qualification']
             and run['code']==target['exporter'] and run['imports']==env[0]['additional_imports'],'formal_statement_run_context')
     row=rows.get(statement['declaration']);require(row is not None,'formal_declaration_missing')
@@ -589,13 +843,15 @@ def _statement(statement,reads=None,*,environment=None,exports=None):
     require(t['expression']==row['type'] and t['universes']==row['universes'] and t['serializer']==exported['serializer'],'formal_exported_type_changed')
     d=_leaf(exported['declaration_dependencies'],'dependencies',reads)
     require(d['export_run']==exported['run'] and d['declaration']==statement['declaration'],'formal_dependency_binding')
-    baseline,frozen_header,frozen=_raw_export(d['trusted_export'],reads,exports=exports)
+    baseline,frozen_header,frozen=_used_export(d['trusted_export'],reads,exports,trusted)
     require(baseline['objects']==env[1]['objects'] and baseline['sources']==env[1]['sources'],
             'formal_statement_trusted_object_chain')
     require(baseline['compile']==env[0]['trusted_module'] and baseline['code']==target['exporter']
             and baseline['profile']==env[0]['profile'] and baseline['qualification']==env[0]['qualification'],'formal_statement_trusted_context')
     theorem_targets={r['declaration'] for r in target['declarations'] if r['declaration_kind']=='theorem'}
-    _compare_environment(actual_header,rows,frozen_header,frozen,theorem_targets)
+    if (compared is None or rows is not compared[1] or frozen is not compared[3]
+            or actual_header!=compared[0] or frozen_header!=compared[2] or theorem_targets!=compared[4]):
+        _compare_environment(actual_header,rows,frozen_header,frozen,theorem_targets)
     if expected is not None:
         require(expected['declaration_kind']==row['kind'] and expected['elaborated_type']==exported['elaborated_type']
                 and expected['serializer']==exported['serializer'],'formal_frozen_target_changed')
@@ -605,14 +861,17 @@ def _statement(statement,reads=None,*,environment=None,exports=None):
 def validate_statement(statement,reads=None):
     exports={}
     try:
-        _statement(statement,reads,exports=exports)
+        with _retained_read(statement,statement=True):
+            _statement(statement,reads,exports=exports)
         return {'status':'current','statement':statement,'proof':'unverified','limits':['Actual elaborated statement only; no proof or scientific acceptance.']}
     finally:exports.clear()
 
 
 def validate_record(reference_value,reads=None):
     exports={}
-    try:return _validate_record(reference_value,reads,exports=exports)
+    try:
+        with _retained_read(reference_value):
+            return _validate_record(reference_value,reads,exports=exports)
     finally:exports.clear()
 
 
@@ -643,25 +902,27 @@ def _validate_record(reference_value,reads=None,*,exports):
     require(candidate['code']==baseline['code']==target['exporter'] and replay['code']==target['rechecker'],'formal_verifier_chain')
     selected={d['declaration']:d for d in target['declarations']}
     require(len(selected)==len(target['declarations']) and set(selected)<=set(actual),'formal_target_names')
-    _compare_environment(actual_header,actual,frozen_header,frozen,set(selected))
-    for name,row in actual.items():
-        require(not row['unsafe'] and not row['partial'],'formal_unsafe_or_partial_dependency')
-        if name in selected:
-            require(row['kind']=='theorem','formal_target_declaration_changed')
-            frozen_row=frozen[name]
-            require(all(row[k]==frozen_row[k] for k in row if k not in ('body','dependencies')),'formal_target_declaration_changed')
-            expected=_leaf(selected[name]['elaborated_type'],'elaborated_type',reads)
-            require(expected['expression']==row['type'] and expected['universes']==row['universes'],'formal_target_type_changed')
-            require(selected[name]['target_specification_source'] in trusted['sources'],'formal_target_specification_source')
+    selected_names=set(selected)
+    axioms=_compare_environment(actual_header,actual,frozen_header,frozen,selected_names)
+    compared=(actual_header,actual,frozen_header,frozen,selected_names)
+    for name,target_row in selected.items():
+        row=actual[name]
+        require(row['kind']=='theorem','formal_target_declaration_changed')
+        frozen_row=frozen[name]
+        require(all(row[k]==frozen_row[k] for k in row if k not in ('body','dependencies')),'formal_target_declaration_changed')
+        expected=_leaf(target_row['elaborated_type'],'elaborated_type',reads)
+        require(expected['expression']==row['type'] and expected['universes']==row['universes'],'formal_target_type_changed')
+        require(target_row['target_specification_source'] in trusted['sources'],'formal_target_specification_source')
     policy=records.leaf(value['trust_policy'],'axiom_policy',reads);_exact(policy,reads)
     require(policy['native_trust']=='forbidden' and policy['trusted_execution_closure']==target['environment_closure'],'formal_native_trust_or_closure')
-    inventory=_leaf(policy['native_mechanism_inventory'],'native_inventory',reads);_exact(inventory,reads)
+    inventory_ref=policy['native_mechanism_inventory']
+    inventory=_leaf(inventory_ref,'native_inventory',reads)
+    _check_mechanism_inventory(inventory_ref,inventory,reads)
     review=_leaf(policy['review'],'trust_review',reads);_exact(review,reads)
     records.manager_owner(review['owner'],record=policy['review'])
     require(review['decision']=='approved' and review['environment']==target['environment_closure'] and review['native_inventory']==policy['native_mechanism_inventory']
             and all(review[k]==value[k] for k in ('toolchain','exporter','rechecker')) and inventory['toolchain']==value['toolchain']
             and inventory['sources'] and inventory['mechanisms'],'formal_trust_review')
-    axioms=sorted(name for name,row in actual.items() if row['kind']=='axiom')
     require(set(axioms)<=set(policy['permitted'])<=ALLOWED_AXIOMS and not set(axioms)&set(policy['forbidden']),'formal_unapproved_axiom')
     for gate,kind in [('target_match','target_match'),('axiom_audit','axiom_audit'),('kernel_recheck','kernel_recheck')]:
         obs=value[gate]
@@ -675,11 +936,15 @@ def _validate_record(reference_value,reads=None,*,exports):
             else:require(set(evidence['declarations'])==set(selected),'formal_target_match_coverage')
     require(set(records.identity(r) for r in value['runs'])==set(records.identity(closure[k]) for k in ('candidate_compile','candidate_export','trusted_export','replay')),'formal_run_coverage')
     require(len(value['exports'])==len(selected),'formal_exports_coverage')
+    authenticated=((closure['candidate_export'],candidate,actual_header,actual),
+                   (closure['trusted_export'],baseline,frozen_header,frozen))
     exported_names=set()
     for ref in value['exports']:
         e=records.leaf(ref,'declaration_export',reads)
         locator={k:e[k] for k in ('source','module','declaration','declaration_kind','target')};locator.update(kind='lean_declaration',export=ref)
-        _statement(locator,reads,environment=(env,trusted,serializer),exports=exports);exported_names.add(e['declaration'])
+        _statement(locator,reads,environment=(env,trusted,serializer),exports=exports,
+                   compared=compared,authenticated=authenticated)
+        exported_names.add(e['declaration'])
         require(e['run']==closure['candidate_export'],'formal_export_wrong_run')
     require(exported_names==set(selected),'formal_exported_names')
     model=_leaf(target['source_model'],'source_model',reads);_exact(model,reads)
@@ -705,6 +970,10 @@ def _validate_record(reference_value,reads=None,*,exports):
     inventory_roots=load_json(reference(runtime['prepared_file_inventory']))['roots']
     trusted_roots=[group['root'] for group in inventory_roots]
     require(not any(w==r or w.startswith(r+'/') or r.startswith(w.rstrip('/')+'/') for a in candidate_owners for w in a['fit']['writes'] for r in trusted_roots),'formal_runtime_write_overlap')
+    for run_ref, checked, _, _ in authenticated:
+        current,_,_=_execution(run_ref,reads)
+        require(current==checked,'formal_export_run_changed')
+        reference(current['output'],reads)
     return {'status':'current','record':reference_value,'axioms':axioms,
             'limits':['Pinned Lean kernel replay, not an independent verifier.','Scientific and model reviews are attributable judgments about exact versions.']}
 
@@ -855,5 +1124,10 @@ def publish_check(*,binding,payload,tag):
     require(payload.get('admission')==owner,'formal_current_record_owner')
     records.shape(payload,'formal_check')
     ref=_write_once(folder/'formal-check.json',payload)
-    validate_record(ref)
+    exports={}
+    token=_retained_proof.set(None)
+    try:
+        _validate_record(ref,exports=exports)
+    finally:
+        exports.clear();_retained_proof.reset(token)
     return ref

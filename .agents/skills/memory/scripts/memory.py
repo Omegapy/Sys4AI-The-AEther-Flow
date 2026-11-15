@@ -36,6 +36,7 @@ def main(argv=None):
     search.add_argument("--mode", choices=("auto", "lexical", "hybrid"), default="auto")
     search.add_argument("--selection", choices=("all", "saved-notes"), default="all")
     search.add_argument("--packet-file"); search.add_argument("--packet-sha256")
+    commands.add_parser("formal-status")
     proposal = commands.add_parser("propose")
     proposal.add_argument("input", help="Project-relative Markdown draft record with JSON-compatible YAML frontmatter (not a JSON wrapper).")
     proposal.add_argument("--output"); proposal.add_argument("--grant-file", "--grant", dest="grant_file")
@@ -84,6 +85,10 @@ def main(argv=None):
             from memory_search import search as find
             packet = {"path": args.packet_file, "sha256": args.packet_sha256} if args.packet_file else None
             result = find(root, args.query, historical=args.historical, packet=packet, limit=args.limit, mode=args.mode, selection=args.selection)
+        elif args.command == "formal-status":
+            from memory_formal_status import read_status
+            config = load_config(root)
+            result = {**read_status(root, config), "project_id": config["project"]["id"], "mutated": False}
         elif args.command == "propose":
             from memory_publish import propose
             record = parse_record(safe_read_bytes(root, args.input, max_bytes=250000))

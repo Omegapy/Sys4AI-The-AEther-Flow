@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from memory_core import MemoryError, load_config, load_record, reject_sensitive
+from memory_evidence import task_bytes
 from memory_paths import safe_path, safe_read_bytes, relative_path, corpus_allowed
 from memory_normalization import digest, normalize_document
 
@@ -22,9 +23,9 @@ def _require(condition, code, message):
 def _task(root, task_path):
     p = relative_path(task_path)
     _require(len(p.parts) == 3 and p.parts[0] == "Tasks" and p.name == "task.json", "invalid_task", "Supply the exact canonical Task path.")
-    raw = safe_read_bytes(root, task_path)
     helper = safe_path(root, ".agents/skills/agent-task/scripts/task_state.py", must_exist=False)
     _require(helper.is_file(), "task_helper_unavailable", "The owning Agent Task helper is required for packet validation.")
+    raw, owner = task_bytes(root, task_path)
     run = subprocess.run([sys.executable, str(helper), "--project-root", str(root), "show", p.parts[1]],
                          text=True, capture_output=True, timeout=30,
                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
@@ -33,7 +34,8 @@ def _task(root, task_path):
     except ValueError:
         raise MemoryError("invalid_task", "Task helper did not return a valid inspection receipt.") from None
     _require(run.returncode == 0 and value.get("status") == "ok", "invalid_task", "The current Task does not pass its helper's read-only inspection.")
-    _require(raw == safe_read_bytes(root, task_path), "task_changed", "Task changed during inspection.")
+    _require(raw == task_bytes(root, task_path, owner)[0] and value["task"] == json.loads(raw),
+             "task_changed", "Task changed during inspection.")
     return value["task"], digest(raw)
 
 
@@ -53,6 +55,11 @@ def _reference(root, ref):
     raw = safe_read_bytes(root, ref["path"], max_bytes=MAX_BYTES)
     _require(digest(raw) == ref["sha256"], "stale_packet", "A frozen input changed; manager reconciliation and input rebinding are required.")
     return raw
+
+
+def _source_version(document):
+    return {key: document.get(key) for key in ("path", "sha256", "segments", "source_identity",
+                                                "applicability", "formal_evidence")}
 
 
 def _forbidden(o, task_path):
@@ -94,7 +101,7 @@ def build_packet(root, *, task_path, execution_id, generation, actor, record_ids
              "invalid_packet_limit", "Packet limits exceed the existing Task evidence bounds.")
     _require(isinstance(allowed_sources, (tuple, list)) and len(allowed_sources) <= MAX_REFS, "invalid_reference", "Too many explicit sources.")
     forbidden_paths, forbidden_hashes = _forbidden(o, task_path)
-    documents, limitations = collect_documents(root, config)
+    documents, _ = collect_documents(root, config, selection="saved-notes")
     selected, refs, exclusions = [], {}, []
     wanted = set(record_ids) if record_ids is not None else None
     for doc in documents:
@@ -136,6 +143,7 @@ def build_packet(root, *, task_path, execution_id, generation, actor, record_ids
         _require(corpus_allowed(ref["path"], config) and not _overlap(ref["path"], forbidden_paths)
                  and ref["sha256"] not in forbidden_hashes, "excluded_source", "Additional source is outside the permitted frozen corpus.")
         doc = normalize_document(root, ref["path"], config)
+        _require(doc["sha256"] == ref["sha256"], "stale_packet", "Source changed during packet normalization.")
         reject_sensitive("\n".join(s["text"] for s in doc["segments"]))
         selected.append(doc)
         refs[ref["path"]] = ref
@@ -206,8 +214,8 @@ def validate_packet_value(root, config, packet):
         else:
             _require(doc["kind"] == "source", "invalid_packet", "Unsupported packet document kind.")
             live = normalize_document(root, doc["path"], config)
-            _require(doc["segments"] == live["segments"] and doc["source_identity"] == live["source_identity"],
-                     "invalid_packet", "Packet text differs from its cited source bytes.")
+            _require(_source_version(doc) == _source_version(live), "invalid_packet",
+                     "Packet text, identity or applicability differs from its exact current evidence.")
         reject_sensitive("\n".join(s["text"] for s in doc["segments"]))
     return packet
 

@@ -9,6 +9,7 @@ from dynamics_solver_admission import aid, contract, contract_name, native_font_
 from geometry_assignment import ROLES, TOOLS
 from geometry_board import capture, preserve
 from geometry_initial_stop import latest_roster
+from paper_evidence import bounded_record, shard_refs
 from prepare_dynamics import SID, UNIT
 from prepare_geometry import PLAN, load, rel
 from task_operations import ACTOR, MANAGER, ROOT, TASK, TASK_DIR, artifact, keep, read, ref, state, task_state
@@ -49,6 +50,19 @@ def stage_senior(task, scope=SID):
     lineage = []
     for candidate in candidate_refs.values():
         selected = load(candidate)
+        claims = load(selected['claim_dispositions'])
+        if 'source_coverage' in claims:
+            draft = selected['current_draft']
+            document, = load(draft['record'])['documents']
+            detail = load(document['detail'])
+            lineage.extend((selected['claim_dispositions'], *claims['claim_shards'], claims['source_coverage'], selected['terminal'],
+                            *references(draft), document['detail'], *document['page_previews'],
+                            *(detail[key] for key in ('compile_run', 'query_run', 'pdf_run'))))
+            if scope == 'COMPREHENSIVE-MANUSCRIPT':
+                lineage.extend(shard_refs(bounded_record(claims['source_coverage']), key='coverage_shards'))
+            for key in ('shared_source_checks', 'source_delta'):
+                if key in selected:
+                    lineage.append(selected[key])
         release_ref = selected['release']
         release = load(release_ref)
         while 'originating_candidate' in selected:
@@ -79,6 +93,8 @@ def stage_senior(task, scope=SID):
             previous = selected_packet['previous_review']
             value = load(previous)
             lineage.extend((previous, value['first_assessment'], value['release']))
+            if 'retained_candidate_plan' in selected_packet:
+                lineage.extend((selected_packet['retained_candidate_plan'], value['retained_admission']))
             for key in ('prior_scope_disposition', 'previous_scope_verification'):
                 if key in selected_packet:
                     lineage.append(selected_packet[key])
@@ -128,6 +144,9 @@ def stage_implementation(task, scope=SID):
     coverage = claims.get('source_coverage')
     if coverage:
         supporting.extend([coverage, *references(load(coverage))])
+        if scope == 'COMPREHENSIVE-MANUSCRIPT':
+            for leaf in shard_refs(bounded_record(coverage), key='coverage_shards'):
+                supporting.extend(references(bounded_record(leaf)))
     current_draft = proposal['current_draft']
     record = load(current_draft['record'])
     selected_composition = load(current_draft['composition'])
@@ -161,7 +180,7 @@ def stage_implementation(task, scope=SID):
             sources, [synthesis, *precise], [synthesis, *precise, manager], list(selected))
 
 
-def reserve(slot, *, scope=SID, import_support=None, procedure=None):
+def reserve(slot, *, scope=SID, import_support=None, procedure=None, retained_support_plan=None):
     task = state()
     o = task['orchestration']
     s = o['subtasks'][scope]
@@ -178,7 +197,18 @@ def reserve(slot, *, scope=SID, import_support=None, procedure=None):
         mapped['procedure'] = procedure
     if import_support is not None:
         support = load(import_support)
-        assert support['baseline'] == s['digest'] and support['plan'] == ref(PLAN)
+        assert support['baseline'] == s['digest']
+        if retained_support_plan is None:
+            assert support['plan'] == ref(PLAN)
+        else:
+            retained = load(retained_support_plan)
+            current = load(ref(PLAN))
+            unit_id = load(load(baseline['inputs'][1])['paper_packet'])['unit']
+            assert support['plan']['sha256'] == retained_support_plan['sha256']
+            assert next(row for row in retained['tasks'] if row['task_id'] == unit_id) == next(
+                row for row in current['tasks'] if row['task_id'] == unit_id)
+            extra_reads.append(retained_support_plan['path'])
+            mapped['retained_support_plan'] = retained_support_plan
         for item in support['exact_references']:
             read(item)
         extra_reads.extend([import_support['path'], *[item['path'] for item in support['exact_references']]])
@@ -211,6 +241,8 @@ def reserve(slot, *, scope=SID, import_support=None, procedure=None):
     settings = load(selected_settings)
     assert (settings['model'], settings['effort']) == ('gpt-6.1-sol', 'max')
     contract_file = contract_name(slot, scope)
+    if retained_support_plan is not None:
+        contract_file = contract_file.removesuffix('.json') + '-retained-plan.json'
     paths = [*baseline['reads'], *extra_reads, *[item['path'] for item in font_inputs], *destinations, rel(TASK), rel(PLAN), work, release, predecessor['path'],
              rel(MANAGER / contract_file), catalog_ref['path'], baseline_ref['path'],
              *[v['namespace'] for v in policy['participants'].values()], *[r['path'] for r in [*baseline['inputs'], *refs]]]

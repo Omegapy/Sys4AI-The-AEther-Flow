@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261010-626FC890` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-005 |
-| Canonical revision | 501 |
+| Canonical revision | 584 |
 
 ## Objective
 
@@ -39,10 +39,10 @@ Connect accepted formal and human artifacts through existing knowledge and reade
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-025` | Implement evidence-aware memory formats | `planned` | REQ-009, REQ-012, REQ-022, REQ-024, REQ-025, REQ-029 | TASK-024 | None |
-| `TASK-026` | Publish minimal ontology meanings and bindings | `planned` | REQ-003, REQ-009, REQ-012, REQ-022, REQ-026, REQ-029 | TASK-024, TASK-025 | None |
-| `TASK-027` | Expose native papers and safe status in the reader | `planned` | REQ-011, REQ-012, REQ-022, REQ-027, REQ-029 | TASK-024, TASK-025, TASK-026 | None |
-| `TASK-028` | Reconcile roles, packages and owner bindings | `planned` | REQ-013, REQ-021, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-031 | TASK-025, TASK-026, TASK-027 | None |
+| `TASK-025` | Implement evidence-aware memory formats | `completed` | REQ-009, REQ-012, REQ-022, REQ-024, REQ-025, REQ-029 | TASK-024 | None |
+| `TASK-026` | Publish minimal ontology meanings and bindings | `completed` | REQ-003, REQ-009, REQ-012, REQ-022, REQ-026, REQ-029 | TASK-024, TASK-025 | None |
+| `TASK-027` | Expose native papers and safe status in the reader | `completed` | REQ-011, REQ-012, REQ-022, REQ-027, REQ-029 | TASK-024, TASK-025, TASK-026 | None |
+| `TASK-028` | Reconcile roles, packages and owner bindings | `completed` | REQ-013, REQ-021, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-031 | TASK-025, TASK-026, TASK-027 | None |
 
 ## TASK-025 - Implement evidence-aware memory formats
 
@@ -50,7 +50,7 @@ Add bounded Lean/Typst normalization, selection and producer freshness through s
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-009, REQ-012, REQ-022, REQ-024, REQ-025, REQ-029 |
@@ -58,7 +58,7 @@ Add bounded Lean/Typst normalization, selection and producer freshness through s
 | Target artifacts | .agents/skills/memory/scripts/memory_normalization.py, .agents/skills/memory/scripts/memory_paths.py, .agents/skills/memory/scripts/memory_core.py, .agents/skills/memory/scripts/memory_search.py, memory.yaml, tests/physics/test_source_retrieval_compatibility.py |
 | Dependencies | TASK-024 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T02:00:54.137158Z |
 
 ### Risks
 
@@ -80,7 +80,7 @@ Add bounded Lean/Typst normalization, selection and producer freshness through s
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-223` | 2026-11-14T02:00:36.326945Z | inspection | passed | runtime_observed | agent | sha256:25ba8339bfb793a2689a0d01c967ee8a0546e11e7616f248c087d1ed029f9564 | Lean identity uses accepted declaration metadata; native narrative uses bounded text/sections or an accepted synopsis without compilation. \| Current selection excludes dependency trees, staging, sealed candidates and historical TeX; unaccepted source previews remain unverified. \| Views share identity only through exact grouping evidence; lookup distinguishes stale/current status and never starts services or repairs indexes. \| Inspect actual selection/format/producer gates and update only required ones. \| Adapt the focused retrieval-boundary test and exercise real pilot metadata and stale producer handling. \| Inspect supported package adoption and preserve canonical notes, backend/model configuration and pending journals. | Bound accepted exact Lean declaration metadata from both verified native projector results. The bounded Typst and plain Lean normalization paths use text sections and do not invoke native programs. The actual reindex selected all nine Typst manuscript sources and the reviewed pilot inputs, while historical TeX, sealed/staged candidates and dependency trees were excluded. All eleven retired products and four earlier maintenance receipts stayed exact. Current retrieval uses scoped owner evidence for status and leaves the ranking corpus independent of mutable status. The changed support isolation and exact producer supersession tests passed. Project configuration, model controls and canonical notes were retained. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-manager-verification.json SHA-256 00ae6f5a0948291b2ac82ec1b98a3f55554aa60dda209d86a9c1c3f967f015bf; Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/memory-formats-current-pilot-read-r2395.json SHA-256 9956bd9e574edc46c36e680119f69dffbb98c547002f97b9613609aff8c30e55 |
 
 ## TASK-026 - Publish minimal ontology meanings and bindings
 
@@ -88,7 +88,7 @@ Reuse or add only needed project-local formal/narrative/evidence meanings and ex
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-003, REQ-009, REQ-012, REQ-022, REQ-026, REQ-029 |
@@ -96,7 +96,7 @@ Reuse or add only needed project-local formal/narrative/evidence meanings and ex
 | Target artifacts | ONTOLOGY/modules/project/, ONTOLOGY/bindings/, ontology.yaml, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-024, TASK-025 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T02:23:54.024040Z |
 
 ### Risks
 
@@ -118,7 +118,7 @@ Reuse or add only needed project-local formal/narrative/evidence meanings and ex
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-224` | 2026-11-14T02:23:36.851299Z | inspection | passed | runtime_observed | agent | sha256:66a2fb4d40e618fac0a71d5cdf041a71a0ee989f9fb853c4edc1ba4a9a19b2fe | Supported concepts/predicates/instances/relations represent the real pilot with exact provenance; pinned contexts/core remain unchanged and graph approval is not proof. \| Exact source allowlists and supported line/section/JSON-pointer locators resolve accepted declarations/narrative; changed sources remain stale until owner rebinding. \| Stable meanings retain IDs; replacement/deprecation retains history and generated wiki/read outputs follow owner regeneration. \| Inspect existing vocabulary and strict profile before candidate creation; validate selected candidates through the actual owner. \| Check exact pilot source/record locators, supported qualifiers and publication receipts. \| Verify core module/context hashes and retained predecessor semantics. | Published 17 scoped pilot concepts, bindings, relations and provenance using existing local vocabulary. The pinned core, contexts and exact qualified proof evidence were reopened. Graph approval records attributable meaning and provenance. Reopened 106 current source bindings, including the accepted Lean declaration lines, native section and result pointers. The source-selection edit adds only seven exact files. A changed source requires owner-controlled rebinding. Stable IDs and locations were preserved. The actual publication owner retained exact prior bytes and transitioned 68 existing records. The ordinary compiled and wiki owner projections were rebuilt and rechecked. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/ontology-bindings-manager-verification.json SHA-256 98e07f5fbe0d0a0629771d6f8ea2be09e7450ffcc719e6a306425c6637515375 |
 
 ## TASK-027 - Expose native papers and safe status in the reader
 
@@ -126,7 +126,7 @@ Adapt actual Project app reader/filter/configuration paths for approved Lean/Typ
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-011, REQ-012, REQ-022, REQ-027, REQ-029 |
@@ -134,7 +134,7 @@ Adapt actual Project app reader/filter/configuration paths for approved Lean/Typ
 | Target artifacts | .agents/skills/ontology/scripts/project_app_sources.py, .agents/skills/ontology/scripts/project_app_core.py, .agents/skills/ontology/scripts/project_app_knowledge.py, project-app.json, ontology-explorer.yaml, Research/formal-status.json |
 | Dependencies | TASK-024, TASK-025, TASK-026 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T02:44:04.131633Z |
 
 ### Risks
 
@@ -156,7 +156,7 @@ Adapt actual Project app reader/filter/configuration paths for approved Lean/Typ
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-225` | 2026-11-14T02:43:46.932677Z | inspection | passed | runtime_observed | agent | sha256:f0d44e7eab9d8393d03ea9bb49183a942dc748a559b1040e571e44b94d390688 | The paper is primary, with actual status and permitted formal/native-source links; selections/hashes and affected format filters agree. \| Sensitive namespaces, no-follow bounded reads, loopback/session/Host/Origin and read-only controls remain; Verification/control_records are not exposed as general browsable directories. \| The derived status projection records owner/generator and evidence basis, becomes stale on relevant change, and is never executable content. \| Inspect actual app core/knowledge/source filters and existing reader tests; repair only demonstrated integration points. \| Check allowed new paths and denied sensitive paths; rebuild existing frontend only when changed packaged assets require it. \| Use TASK-032 for the single representative paper/source/status reader session. | The exact packaged reader resolves 24 selected documents, the scoped pilot paper, the selected Lean declarations and the verified separate statuses. Current lexical search returns the same pilot status. The reviewed package keeps fixed read-only and confined operations. Direct tests refuse sensitive paths, private Task/control/evidence paths and unselected sources. The original loopback, session, Host and Origin controls were preserved. The exact owner projection records source, generator and validation through the verified Task artifact. Isolated supporting evidence and PDF changes trigger scoped stale status. The live packaged reader reopened the exact current report. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/project-app-manager-verification.json SHA-256 a21f92eab0600794b076f681eb9e0be51685910aed158fd726a8b6f8504dfc78 |
 
 ## TASK-028 - Reconcile roles, packages and owner bindings
 
@@ -164,7 +164,7 @@ Adopt affected roles, installed packages, configuration and governance through s
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-013, REQ-021, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-031 |
@@ -172,7 +172,7 @@ Adopt affected roles, installed packages, configuration and governance through s
 | Target artifacts | Roles/, Roles/INDEX.md, document-ownership.json, docs/physics-workflow.md, docs/sys4ai-runtime.md, control_records/, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-025, TASK-026, TASK-027 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T03:01:38.230051Z |
 
 ### Risks
 
@@ -195,3 +195,4 @@ Adopt affected roles, installed packages, configuration and governance through s
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `EVID-001` | 2026-10-10T17:44:24.274125Z | inspection | partial | inspected_only | agent | sha256:6afafb3c77e80f15b8af90327fb0459269377a61c06effbb4474f1f5955c29e4 | Early role-only recovery preparation toward TASK-028 criterion: Fresh paired-role discovery supports needed formal, physical, delivery and knowledge duties without a new standing hierarchy or changed category/settings rules. Addresses planned verification of exact current owner contracts/receipts and role-index/protected-source checks, only for the staged overlay. | Generation3 manager and Director inspected seven exact staged candidate files across five physics roles and the knowledge-curator pair; task-manager and other pairs remain unchanged with capability rationale. Installed role owner validates the complete11-role overlay. All23 live role files and protected root/writing hashes remain exact before adoption. Whole-catalog freshness requires reconciled manager replacement before live cutover. This is partial early management recovery under the accepted implementation; TASK-028 remains planned on025–027, all original criteria/dependencies and later package/producer/guard qualifications remain. Actual live application/index checks will be recorded by the owner after they occur. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G3/role-cutover-inspection-v2.json |
+| `EVID-226` | 2026-11-14T03:01:20.806100Z | inspection | passed | runtime_observed | agent | sha256:6afafb3c77e80f15b8af90327fb0459269377a61c06effbb4474f1f5955c29e4 | Fresh paired-role discovery supports needed formal, physical, delivery and knowledge duties without a new standing hierarchy or changed category/settings rules. \| Affected package inventory and guard/producer qualifications use supported adoption/rebinding with retained predecessor receipts; missing authority blocks only dependent changes. \| Formal sources, editable narrative, derived outputs and history have distinct ownership; Curator stays bounded without autonomous research, installation or services. \| Read exact current owner contracts/receipts before operations and inspect returned admission arguments and receipts afterward. \| Regenerate the role index via its owner and verify protected root and writing-specialization hashes. \| Requalify only affected dependencies and identify unexercised routes. | The installed role owner validated eleven paired roles and confirmed the exact regenerated index edition. The adopted physics and knowledge pairs retain all native role categories and the user-selected setting contract. Exact memory, ontology and reader package editions, their original and successor guard records, collaboration provider and six reader owners were reopened. The guarded role index returned conformant. Historical predecessors and the writing original retain their hashes. Project document ownership distinguishes editable Lean, native Typst, canonical deliverables and retained inputs. The original writing specialization and local adapter are separate. Curator keeps its current bounded owner route and autonomous writes disabled. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/governance-adoption-manager-verification.json SHA-256 e998a6ea30214b22c758983294947ae423e6c740eae40e988990b66969e90866 |

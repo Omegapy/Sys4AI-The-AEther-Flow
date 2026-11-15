@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261010-626FC890` |
-| Phase status | `paused` |
+| Phase status | `completed` |
 | Depends on | PHASE-004 |
-| Canonical revision | 501 |
+| Canonical revision | 584 |
 
 ## Objective
 
@@ -52,11 +52,11 @@ Migrate the complete established scientific family with individual proof disposi
 | `TASK-017` | Migrate Dynamics | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016 | None |
 | `TASK-018` | Migrate Consistency | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-016, TASK-017 | None |
 | `TASK-019` | Migrate Relativistic Recovery | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017 | None |
-| `TASK-020` | Migrate the Exact Closure Note | `paused` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-017, TASK-018, TASK-019 | None |
-| `TASK-021` | Migrate the Sequence Overview | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020 | None |
-| `TASK-022` | Migrate the Flagship Article | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021 | None |
-| `TASK-023` | Assemble the Comprehensive Manuscript | `planned` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022 | None |
-| `TASK-024` | Migrate active records and the family map | `planned` | REQ-003, REQ-004, REQ-005, REQ-010, REQ-011, REQ-012, REQ-016, REQ-019, REQ-022, REQ-023 | TASK-023 | None |
+| `TASK-020` | Migrate the Exact Closure Note | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-017, TASK-018, TASK-019 | None |
+| `TASK-021` | Migrate the Sequence Overview | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020 | None |
+| `TASK-022` | Migrate the Flagship Article | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021 | None |
+| `TASK-023` | Assemble the Comprehensive Manuscript | `completed` | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022 | None |
+| `TASK-024` | Migrate active records and the family map | `completed` | REQ-003, REQ-004, REQ-005, REQ-010, REQ-011, REQ-012, REQ-016, REQ-019, REQ-022, REQ-023 | TASK-023 | None |
 
 ## TASK-014 - Freeze corpus claims and shared formal homes
 
@@ -304,15 +304,15 @@ Migrate the Exact Closure Note paper as one coherent formal-result and native-ex
 
 | Field | Value |
 | --- | --- |
-| Status | `paused` |
-| State reason | The user explicitly requested a graceful stop, then Git add, commit and push after verified quiescence. |
+| Status | `completed` |
+| State reason | None |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
 | Design basis | None |
 | Target artifacts | aether-flow-ontology/publication/aether_flow_exact_closure_note.typ, aether-flow-ontology/lean/AEtherFlow/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-017, TASK-018, TASK-019 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-13T14:41:17.973585Z |
 
 ### Risks
 
@@ -334,7 +334,7 @@ Migrate the Exact Closure Note paper as one coherent formal-result and native-ex
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-218` | 2026-11-13T14:41:01.671287Z | inspection | passed | runtime_observed | agent | sha256:c56ada0b57cc723873089aeacb34023f7394120672b3a41faf95afe79070009a | Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder. \| Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review. \| Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented. \| Compare complete native content and dispositions with the exact original and frozen paper packet. \| Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence. \| Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings. | Verified all 60 frozen claims and 57 exact reuse edges against the current inherited owner records and retained arguments. This unit introduces no new Lean definition, theorem or home obligation. Exact previously open model, proof and scope obligations remain distinct. Verified 78 original claim occurrences, 16 source views and requirements, ten equation anchors, seven citations and all 5 fresh integrated previews. Verified the one accepted Typst source, exact inherited shared homes and two original isolated solvers, two mapped reviewers, the separate senior and implementer. The adopted effective benchmark, source derivation and assessment scopes remain exact. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/closure-note-final-manager-verification-r2185.json SHA-256 e42bdfdab0d47b183a6853c84a5be68f3705a5a708b520b733454bece0e6345a; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 57350c66a837c9f5189b69ebd9900863eb5c3a0bc47d55c39070a1d5be48b706 |
 
 ## TASK-021 - Migrate the Sequence Overview
 
@@ -342,7 +342,7 @@ Migrate the Sequence Overview paper as one coherent formal-result and native-exp
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
@@ -350,7 +350,7 @@ Migrate the Sequence Overview paper as one coherent formal-result and native-exp
 | Target artifacts | aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ, aether-flow-ontology/lean/AEtherFlow/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-13T17:41:16.331210Z |
 
 ### Risks
 
@@ -372,7 +372,7 @@ Migrate the Sequence Overview paper as one coherent formal-result and native-exp
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-219` | 2026-11-13T17:41:00.481699Z | inspection | passed | runtime_observed | agent | sha256:d9627dac0689184cdb9534504855cfb789ba6746063564ac516b6915f812e7fc | Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder. \| Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review. \| Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented. \| Compare complete native content and dispositions with the exact original and frozen paper packet. \| Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence. \| Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings. | Verified 60 exact owner rows and 58 exact reuse edges with retained evidence and individual obligations. Verified 106 original lines, 11 exact source requirements, the original equation and citation identifiers, and all 6 fresh native draft pages. Verified 1 original interpretive homes in the exact accepted Typst sources with the two independent solvers and mapped reviewers, separate senior and implementer, and unchanged protected sources and PDFs. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/sequence-overview-final-manager-verification-r2250.json SHA-256 057521fa92554a077449889da67d87e689a7e0db8c3c519866f052610c1365a4; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 ad90e9f00a24c1e888d7d8e587b8161d402cccb56bdb958e3f716a5130cb98e4 |
 
 ## TASK-022 - Migrate the Flagship Article
 
@@ -380,7 +380,7 @@ Migrate the Flagship Article paper as one coherent formal-result and native-expo
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
@@ -388,7 +388,7 @@ Migrate the Flagship Article paper as one coherent formal-result and native-expo
 | Target artifacts | aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ, aether-flow-ontology/lean/AEtherFlow/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-13T20:22:51.321365Z |
 
 ### Risks
 
@@ -410,7 +410,7 @@ Migrate the Flagship Article paper as one coherent formal-result and native-expo
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-220` | 2026-11-13T20:22:35.286316Z | inspection | passed | runtime_observed | agent | sha256:dd2a36852a50eba625a41f2a0ddae0f4ae32b936ba93fe53586ac6413330e313 | Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder. \| Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review. \| Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented. \| Compare complete native content and dispositions with the exact original and frozen paper packet. \| Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence. \| Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings. | Verified 58 exact owner rows and 54 exact reuse edges with retained evidence and individual obligations. Verified 207 original lines, 20 exact source requirements, the original equation and citation identifiers, and all 9 fresh native draft pages. Verified 2 original interpretive homes in the exact accepted Typst sources with the two independent solvers and mapped reviewers, separate senior and implementer, and unchanged protected sources and PDFs. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/flagship-article-final-manager-verification-r2307.json SHA-256 e5775ee8cb324e8eb8714b3b315e69fc0262ee583e74c630f730d6a558003887; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 e7b160c73851b17b7e9cc01b776ad98ea6b45456bc98e338d43f0504591715ac |
 
 ## TASK-023 - Assemble the Comprehensive Manuscript
 
@@ -418,7 +418,7 @@ Migrate the comprehensive manuscript paper as one coherent formal-result and nat
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-002, REQ-003, REQ-004, REQ-005, REQ-010, REQ-013, REQ-014, REQ-015, REQ-016, REQ-018, REQ-019 |
@@ -426,7 +426,7 @@ Migrate the comprehensive manuscript paper as one coherent formal-result and nat
 | Target artifacts | aether-flow-ontology/publication/aether_flow_ontology.typ, aether-flow-ontology/lean/AEtherFlow/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T00:35:44.646631Z |
 
 ### Risks
 
@@ -448,7 +448,7 @@ Migrate the comprehensive manuscript paper as one coherent formal-result and nat
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-221` | 2026-11-14T00:35:25.396915Z | inspection | passed | runtime_observed | agent | sha256:8c7a88e3c878118a314ae292df03267db3b607a26911a99d23b57861e4849ac0 | Each packet claim has current formal evidence or a specific unresolved proof/definition/model/library obligation with its retained argument; the pilot is not an excuse to defer the remainder. \| Native content preserves scientific role, assumptions, conventions, citations and meaningful figures; central and repeated claims have exact evidence/correspondence review. \| Shared accepted definitions have one home, candidate/reviewer independence follows the selected Task category, and no new source laws are invented. \| Compare complete native content and dispositions with the exact original and frozen paper packet. \| Run the formal acceptance route for every newly claimed theorem and review nonvacuity, circularity and formal-to-human correspondence. \| Check includes, labels, citations and evidence links; perform final all-page output review in TASK-030, reusing earlier evidence only with exact current bindings. | Verified 133 exact owner rows and 129 exact reuse edges with retained evidence and individual obligations. Verified 1806 original lines, 203 exact source requirements, the original equation and citation identifiers, and all 63 fresh native draft pages. Verified 3 original interpretive homes in the exact accepted Typst sources with the two independent solvers and mapped reviewers, separate senior and implementer, and unchanged protected sources and PDFs. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/comprehensive-manuscript-final-manager-verification-r2372.json SHA-256 ffaf8f282b7473cf2ae50b3dff4452ba999c60fb8ae1e7d6a26036093fbccd31; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 68d3ed0e98be8b63e245e189773ad3be3c0c3e3b9e7da609e97084ce1a4d0e7e |
 
 ## TASK-024 - Migrate active records and the family map
 
@@ -456,7 +456,7 @@ Create v2 successors for active TeX-based problems, including the retained sourc
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-003, REQ-004, REQ-005, REQ-010, REQ-011, REQ-012, REQ-016, REQ-019, REQ-022, REQ-023 |
@@ -464,7 +464,7 @@ Create v2 successors for active TeX-based problems, including the retained sourc
 | Target artifacts | Research/Problems/source-boundary-audit/migration-v2/, Research/Problems/observer-rest-projector/, Research/lean-migration-map.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-023 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T01:34:11.864233Z |
 
 ### Risks
 
@@ -487,4 +487,4 @@ Create v2 successors for active TeX-based problems, including the retained sourc
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-222` | 2026-11-14T01:33:52.510524Z | inspection | passed | runtime_observed | agent | sha256:d2c5e7335baff62d95256397e8adf9360e1d4ef98a3e5fdcdef91389d36a8075 | Every active problem identified in TASK-001 has typed formal/narrative references, exact scope/status and immutable predecessor links; old audit statements and receipts stay unchanged. \| All nine document IDs and pdf_path values remain stable, with explicit native dependencies, formal coverage, accepted delivery, earliest original_pdf and latest predecessor. \| Current research companions use native sources and reviewed PDFs or report a concrete blocking delivery state; historical-only records are never falsely revalidated. \| The staged v2 family is a candidate, not a current publication pointer; existing canonical family/source/output associations remain intact until owner publication. \| Validate real v2 family/problem records and inspect source, original recovery and predecessor hashes. \| Compare active selections with the inventory so no current locator relies on TeX labels or inferred TeX directories. \| Review the audit successor against the original question, assumptions and outcome. | Validated both exact typed versioned problems, all 32 claim rows, 81 original occurrences, 11 source views and immutable predecessors. The audit retains unresolved nonvacuity and no source-to-GR claim. Reopened all nine exact document IDs and unchanged PDF destinations, original recovery and last accepted predecessor digests, native compositions, dependencies, proof dispositions and installed draft lineage. Observed exact qualified companion outcomes (observer-rest-projector-incomplete-note accepted, observer-rest-projector-pilot accepted, source-boundary-audit accepted) and retained all current page or precise owner refusal evidence. Preserved the exact historical problem records. The installed v2 reader validates the complete staged family candidate. All existing canonical source/output associations, old pointers and canonical PDFs were reopened unchanged. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/research-records-manager-verification-r2381.json SHA-256 a09fdc90e229aca474a5d7dc60b37e345eea579a1a0c09f4cb921a052962ab35; Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/task.json SHA-256 8c307f18681771ba5239ef839135130dcd6afd83e69b603330a28a9e52ae9906 |

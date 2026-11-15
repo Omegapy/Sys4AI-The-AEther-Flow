@@ -11,7 +11,7 @@
   abstract: [#block[The effective dynamics of the #Aflow Interpretation of Relativity use the Einstein–Hilbert action with ordinary matter and an optional cosmological constant. This is an adopted benchmark. We fix the units of the action and stress tensor, derive the bulk field equation, distinguish total and separate component conservation, and state the assumptions behind particle, light, and clock descriptions. The weak-field calculation recovers Poisson's equation and leading Newtonian acceleration in the stated regime. A source-based recovery requires independently specified laws, an explicit reconstruction, and control of any approximation or added assumption. The source origin of this action and the performance of an AI research protocol remain open.] <dynamics-abstract>],
 )
 
-*Migration research draft.* The linked claim correspondence records the exact formal checks and the individual mathematical and specification duties that remain.
+*Research edition.* The linked claim correspondence records the exact formal checks and the individual mathematical and specification duties that remain.
 
 = What is being specified <dynamics-aim>
 An interpretation becomes a predictive physical model only after its fields, equations, and measurement rules have been fixed. The effective model uses the standard gravitational field of general relativity (GR) as its sole low-energy gravitational field. The action below specifies the resulting dynamics.
@@ -117,7 +117,7 @@ In the variation, integration by parts removes the tangent-variation term at the
 
 At an event $p$, local inertial coordinates give
 $ g_(a b)(p) = eta_(a b), quad partial_c g_(a b)(p) = 0. $ <eq:localinertial>
-#block[The tangent-space description is exactly special relativistic at that event. Curvature remains in second derivatives, and a finite laboratory of size $ell$ has relative metric corrections of order $ell^2 slash cal(R)^2$ when $ell$ is small compared with the curvature radius $cal(R)$.] <dynamics-inertial-scope>
+#block[The local inertial metric is Minkowskian at the chosen event. In a regular local inertial chart, Taylor’s formula bounds the metric remainder by a constant times $ell^2$ on a laboratory of size $ell$ when the second metric derivatives have a uniform bound along its coordinate segments. Writing the bound as $O(ell^2 slash cal(R)^2)$ requires a chart and norm in which those derivatives are uniformly controlled on the scale $cal(R)$.] <dynamics-inertial-scope>
 
 = Weak-field limit <dynamics-weak-field>
 Consider an isolated, slowly moving source, negligible pressure at leading order, no leading anisotropic stress, and weak nearly static fields. Write

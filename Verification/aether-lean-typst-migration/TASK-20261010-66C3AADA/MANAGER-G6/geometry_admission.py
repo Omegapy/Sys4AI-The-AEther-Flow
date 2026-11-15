@@ -1,6 +1,6 @@
 """Record actual Geometry role reads and release the exact independently admitted work."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import subprocess
@@ -44,12 +44,8 @@ def record_spawn(slot):
 
 
 def inspect_identity(ack):
-    now = datetime.now().astimezone()
     directory = Path('/Users/alex.omegapy/.codex/sessions')
-    paths = []
-    for day in (now, now - timedelta(days=1), now + timedelta(days=1)):
-        paths.extend((directory / day.strftime('%Y/%m/%d')).glob(f"*-{ack['thread_id']}.jsonl"))
-    source, = paths
+    source, = directory.glob(f"????/??/??/*-{ack['thread_id']}.jsonl")
     identity, turn = None, None
     with source.open() as stream:
         for line in stream:

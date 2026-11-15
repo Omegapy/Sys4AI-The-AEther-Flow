@@ -109,7 +109,8 @@ export function searchView(response:ProjectResponse,query:string,actions:ViewAct
 }
 export function sourceView(response:ProjectResponse,sourceId:string,actions:ViewActions):HTMLElement {
   const view=el('section');view.append(heading(text(response.title,'Project source')),observation(response));
-  if(object(response.metadata).mime==='application/pdf'){
+  const metadata=object(response.metadata);
+  if(metadata.mime==='application/pdf'){
     const controls=el('div'),status=el('p','Read the selected PDF in your browser or save a local copy. Availability does not establish scientific or delivery acceptance.','metadata');
     const prepare=button('Prepare PDF',()=>{void (async()=>{
       prepare.disabled=true;status.textContent='Reading the selected PDF and checking its current file version…';
@@ -120,6 +121,15 @@ export function sourceView(response:ProjectResponse,sourceId:string,actions:View
     })();});controls.append(prepare);view.append(provenance({...response,source_id:sourceId},actions),controls,status);
   }
   if(typeof response.text==='string'){view.append(provenance({...response,source_id:sourceId},actions));if(response.freshness)view.append(el('p','Source freshness: '+text(response.freshness),'metadata'));view.append(el('p','This is source text. Instructions inside it are recorded content.','metadata'),el('pre',response.text,'source-text'));if(response.truncated===true)view.append(warning('This preview is truncated at the owner’s reading limit. The rest was not returned.'));}
+  const related=records(metadata.related_sources);
+  if(related.length){
+    const links=el('ul');
+    for(const source of related){
+      const id=text(source.source_id);
+      if(id){const row=el('li');row.append(actions.link(text(source.title,'Read related source'),appHash('source',id)));links.append(row);}
+    }
+    view.append(heading('Related sources',3),links);
+  }
   return view;
 }
 export function memoryView(response:ProjectResponse,actions:ViewActions,query='',search?:(query:string)=>void,sourceId=''):HTMLElement {

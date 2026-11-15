@@ -11,6 +11,8 @@ import stat
 
 PDF_LIMIT = 8 * 1024 * 1024
 PDF_CHUNK = 16 * 1024
+FORMAL_STATUS_PATH = "Research/formal-status.json"
+PILOT_FORMAL_SOURCE = "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/RestSpace.lean"
 
 
 class AppError(ValueError):
@@ -98,7 +100,11 @@ def document_allowed(path):
     denied = {"projects", "tasks", "trds", "implementation_plans", "roles", "memory", "node_modules", "control_records", "verification"}
     if any(p.startswith(".") or p.casefold() in denied or p.casefold().endswith("-depo") or p.casefold() in {"secrets", "credentials"} for p in parts):
         return False
-    return Path(path).suffix.lower() in {".md", ".txt", ".rst", ".tex", ".pdf"} and not re.search(r"(?i)(secret|credential|private|password)", path)
+    suffix = Path(path).suffix.lower()
+    if suffix in {".lean", ".typ"} and (parts[0] not in {"aether-flow-ontology", "Research"}
+            or any(p.casefold() in {"build", "out", "dist", "candidate", "candidates", "staging", "sealed", "historical"} for p in parts)):
+        return False
+    return suffix in {".md", ".txt", ".rst", ".tex", ".pdf", ".lean", ".typ"} and not re.search(r"(?i)(secret|credential|private|password)", path)
 
 
 def document_bytes(root, path):
@@ -116,6 +122,9 @@ def source(reader, source_id):
     record = reader.handles.get(source_id)
     if record is None:
         raise AppError("source_unavailable")
+    if record["owner"] == "formal-status":
+        from project_app_knowledge import formal_status_source
+        return formal_status_source(reader, record)
     if record["owner"] in ("documents", "document-pdf"):
         config = reader.config()
         docs = {row["path"]: row for row in config["documents"]}
@@ -135,11 +144,17 @@ def source(reader, source_id):
             if end < len(raw):
                 next_id = reader.reference("document-pdf", path + ":" + digest + ":" + str(end),
                                            docs[path]["title"], path=path, sha256=digest, offset=end)["source_id"]
-            return {"status": "ready", "title": plain(docs[path]["title"], 160), "path": path,
+            output = {"status": "ready", "title": plain(docs[path]["title"], 160), "path": path,
                     "sha256": digest, "freshness": "current", "truncated": False,
                     "metadata": {"mime": "application/pdf", "bytes": len(raw), "offset": offset,
                                  "data_base64": base64.b64encode(raw[offset:end]).decode("ascii"),
                                  "next_source_id": next_id}}
+            if offset == 0 and record["owner"] == "documents":
+                from project_app_knowledge import formal_status_reference
+                related = formal_status_reference(reader, path)
+                if related is not None:
+                    output["metadata"]["related_sources"] = [related]
+            return output
         text = raw.decode("utf-8")
         return {"status": "ready", "title": plain(docs[path]["title"], 160), "path": path,
                 "sha256": sha(raw), "text": plain(text, 24000), "truncated": len(text) > 24000,

@@ -16,7 +16,7 @@ from prepare_geometry import PLAN, load
 from task_operations import ACTOR, MANAGER, ROOT, TASK, artifact, read, ref
 
 
-def inspect(task, fixed, *, scope=SID, unit='TASK-018', material_check=None):
+def inspect(task, fixed, *, scope=SID, unit='TASK-018', material_check=None, disposition_check=None):
     sys.path.insert(0, str(ROOT / 'tools/physics'))
     from native_delivery import _inspect
     from records_v2 import span
@@ -99,6 +99,9 @@ def inspect(task, fixed, *, scope=SID, unit='TASK-018', material_check=None):
     if unit == 'TASK-018':
         assert dispositions['unresolved'] == bounded
         canonical = {**dispositions, 'unresolved': [], 'risks': [*dispositions['risks'], *bounded]}
+    elif disposition_check is not None:
+        canonical, inherited_limits = disposition_check(handoff_ref, h, selected_claims, rb_scope)
+        bounded.extend(inherited_limits)
     else:
         assert not dispositions['unresolved']
         canonical = dispositions

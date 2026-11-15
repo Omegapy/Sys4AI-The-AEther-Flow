@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261010-626FC890` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-006 |
-| Canonical revision | 501 |
+| Canonical revision | 584 |
 
 ## Objective
 
@@ -40,10 +40,10 @@ Publish the full current replacement family and make knowledge/readers current w
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-029` | Cut over active format rules and dependencies | `planned` | REQ-011, REQ-017, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-030, REQ-031 | TASK-028 | None |
-| `TASK-030` | Build and review the real replacement family | `planned` | REQ-006, REQ-010, REQ-015, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-030, REQ-032 | TASK-029 | None |
-| `TASK-031` | Publish canonical replacements with recovery | `planned` | REQ-019, REQ-020, REQ-022, REQ-023, REQ-031 | TASK-030 | None |
-| `TASK-032` | Refresh knowledge and complete Gate C integration | `planned` | REQ-006, REQ-012, REQ-015, REQ-022, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-032 | TASK-031 | None |
+| `TASK-029` | Cut over active format rules and dependencies | `completed` | REQ-011, REQ-017, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-030, REQ-031 | TASK-028 | None |
+| `TASK-030` | Build and review the real replacement family | `completed` | REQ-006, REQ-010, REQ-015, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-030, REQ-032 | TASK-029 | None |
+| `TASK-031` | Publish canonical replacements with recovery | `completed` | REQ-019, REQ-020, REQ-022, REQ-023, REQ-031 | TASK-030 | None |
+| `TASK-032` | Refresh knowledge and complete Gate C integration | `completed` | REQ-006, REQ-012, REQ-015, REQ-022, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-032 | TASK-031 | None |
 
 ## TASK-029 - Cut over active format rules and dependencies
 
@@ -51,7 +51,7 @@ Activate final Lean/Typst guidance and selections, retire reachable TeX executio
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-011, REQ-017, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-030, REQ-031 |
@@ -59,7 +59,7 @@ Activate final Lean/Typst guidance and selections, retire reachable TeX executio
 | Target artifacts | README.md, SPECS.md, Policies/, docs/, aether-flow-ontology/README.md, aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md, tools/physics/, memory.yaml, ontology.yaml, project-app.json, ontology-explorer.yaml, .gitignore, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-028 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T05:07:52.981054Z |
 
 ### Risks
 
@@ -81,7 +81,8 @@ Activate final Lean/Typst guidance and selections, retire reachable TeX executio
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-227` | 2026-11-14T05:07:35.179044Z | inspection | passed | runtime_observed | agent | sha256:8938724ed58f8771f728f0df2243b8cccc417e91400aba12e0a49d60bbe62097 | No current migrated route or policy requires TeX/Biber, TeX auxiliary processing/normalization or hidden fallback; new v1 TeX builds fail closed. \| Historical source bytes remain at original paths and obsolete launch code is inert, including reader/setup/maintenance import paths. \| Supersession maps old format duties to current requirements without rewriting old Tasks/TRDs/plans; canonical knowledge, journals and unrelated environments remain intact. \| Classify actual code, launches, instructions, templates, manifests, selections and absolute executable references against the initial inventory. \| Review each historical exception and compare preserved originals. \| Check current help/workflow references before pairing the static audit with TASK-030 execution. | Installed exact active native guidance and qualified selections using the current scoped owners. Legacy source/compiler path applicability is documented separately. Earlier manifests and .tex/.bib sources remain historical and preserved. Actual historical inventory reader and installed denial checks remain separate from native print evidence. Exact supersession maps historical obligations to the existing approved native requirements, with nine stable publication identities and preimages retained. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-manager-verification.json SHA-256 e6b767545cc969c50e79f1ec253c92722ae139e32251bdd51baada4bc353b006; Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json SHA-256 e5143cce0965140a3b24acc4e03ea8d08a0f6140bf747518da949df8ffb61578 |
+| `EVID-228` | 2026-11-14T06:30:10.435544Z | inspection | passed | runtime_observed | agent | sha256:8938724ed58f8771f728f0df2243b8cccc417e91400aba12e0a49d60bbe62097 | No current migrated route or policy requires TeX/Biber, TeX auxiliary processing/normalization or hidden fallback; new v1 TeX builds fail closed. \| Historical source bytes remain at original paths and obsolete launch code is inert, including reader/setup/maintenance import paths. \| Supersession maps old format duties to current requirements without rewriting old Tasks/TRDs/plans; canonical knowledge, journals and unrelated environments remain intact. \| Classify actual code, launches, instructions, templates, manifests, selections and absolute executable references against the initial inventory. \| Review each historical exception and compare preserved originals. \| Check current help/workflow references before pairing the static audit with TASK-030 execution. | Native-only profile and current parent guidance observed through existing independent qualified checks. Protected shared guide bytes and file mode returned to the exact pre-migration original. R1 changed edition and exact original preserved separately; historical TeX guide is visibly scoped by the active parent. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/active-format-guidance-qualification/protected-tex-guide-restoration/manager-observation.json SHA-256 38c7c2caa19f1d56e32ef8a04b2ec9275098eac2af8438137edb8310972d85da |
 
 ## TASK-030 - Build and review the real replacement family
 
@@ -89,7 +90,7 @@ Build all nine papers and required current research companions through the final
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-006, REQ-010, REQ-015, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-030, REQ-032 |
@@ -97,7 +98,7 @@ Build all nine papers and required current research companions through the final
 | Target artifacts | aether-flow-ontology/publication/, Research/Problems/, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-029 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T13:39:28.157286Z |
 
 ### Risks
 
@@ -119,7 +120,7 @@ Build all nine papers and required current research companions through the final
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-229` | 2026-11-14T13:39:09.634269Z | inspection | passed | runtime_observed | agent | sha256:2be80a29d4f1a96fa5d8207725d8c6e10ac765398ca1e41ce1503e5d335f0925 | Nine family documents and separately identified required research companions retain full content and exact proof/correspondence/build/review links. \| TeX/Biber is unavailable including absolute-path use; static audit, actual subprocesses/dependencies and qualified profile establish Gate B. \| Every delivered page is actually reviewed; changed/reflowed pages are rechecked after fixes, and unchanged pilot evidence is reused only with exact valid bindings. \| Build from the final declared snapshot/profile, retain actual run/dependency records and investigate meaningful diagnostics. \| Inspect all pages for symbols, equations, citations, figures, clipping, glyphs, layout and truthful scope/status. \| Validate accepted-record freshness before canonical replacement. | Actual scoped native promotion and independently reviewed corrected pages completed under the final TeX-free runtime before canonical family replacement. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-notation-sources/managed-gate-b-closure.json SHA-256 29e5caa1219e8e8382e580f22fa61a45998109ff5b2a8470485a34673b12fabf |
 
 ## TASK-031 - Publish canonical replacements with recovery
 
@@ -127,7 +128,7 @@ Replace the exact nine canonical PDF destinations and family/current pointers th
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-019, REQ-020, REQ-022, REQ-023, REQ-031 |
@@ -135,7 +136,7 @@ Replace the exact nine canonical PDF destinations and family/current pointers th
 | Target artifacts | aether-flow-ontology/aether_flow_ontology.pdf, aether-flow-ontology/aether_flow_manuscript-sets/PDF/, Research/manuscript-family.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-030 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T18:05:58.801827Z |
 
 ### Risks
 
@@ -158,7 +159,7 @@ Replace the exact nine canonical PDF destinations and family/current pointers th
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-230` | 2026-11-14T18:05:39.710130Z | inspection | passed | runtime_observed | agent | sha256:b33c967ecd5e059bd5721229787a6cc4c2303335b92d2fe02853a16c76255b27 | Each destination has a current exact write grant, expected existing hash, accepted candidate hash and retained original/latest predecessor copies. \| Journals identify every completed replacement and final pointer; interruptions preserve a recoverable exact request without overwriting later edits. \| No unreviewed/failed PDF, old receipt or external distribution state is silently substituted or rewritten. \| Preflight exact family snapshot, candidate records, destination hashes and native grants. \| Inspect publication receipts and reopen every canonical output and family reference. \| Recover only if an actual interruption warrants it; do not manufacture a failure or repeat an unchanged successful batch. \| Check the reviewed v2 family candidate and immutable old family snapshot together; verify the new current source/output associations only after the PDF sequence succeeds. | Ordinary installed publisher and selected Task owner both reopened all exact current canonical versions. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/final-family-build/published-manager-verification.json SHA-256 782bc7f6cdc2b7bf728edc67aee5765eab8bf4e6d6db964be75201d117352af7 |
 
 ## TASK-032 - Refresh knowledge and complete Gate C integration
 
@@ -166,7 +167,7 @@ Publish selected useful accepted knowledge, rebuild affected owner products and 
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-006, REQ-012, REQ-015, REQ-022, REQ-024, REQ-025, REQ-026, REQ-027, REQ-029, REQ-032 |
@@ -174,7 +175,7 @@ Publish selected useful accepted knowledge, rebuild affected owner products and 
 | Target artifacts | MEMORY/, ONTOLOGY/, control_records/memory/, control_records/ontology/, Research/formal-status.json, Verification/aether-lean-typst-migration/ |
 | Dependencies | TASK-031 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-11-14T18:53:30.401387Z |
 
 ### Risks
 
@@ -196,4 +197,4 @@ Publish selected useful accepted knowledge, rebuild affected owner products and 
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-231` | 2026-11-14T18:53:04.784715Z | inspection | passed | runtime_observed | agent | sha256:9f9af9729cd07264550bb0e41a7e253a2b51090191508234a038a8467d8df909 | Final source/configuration/producer changes have current owner maintenance receipts; canonical notes, durable configuration and pending journals remain preserved. \| One isolated supporting-definition or statement change stales affected proof/scientific/correspondence/publication and derived status without modifying canonical research; unchanged mathematics is not reproved for prose edits. \| Representative retrieval returns the pilot meaning, assumptions, exact evidence and current status; superseded TeX projections are not current and ordinary reads have no write/compile side effects. \| Use exact-grant memory reindex/recovery and affected ontology compile/wiki/semantic routes after final publication; inspect receipts and only necessary current health. \| Perform the isolated change once, reuse its observation across affected views and restore staging. \| Inspect one real memory query, graph/source lookup and browser paper/source/status session. | The actual memory owner and graph owners refreshed exact selected inputs. The read-only app opened the scoped native pilot and its two theorem links. One isolated change made the selected proof, science, correspondence, delivery and derived views stale. The staged input was restored and the same views returned to current. | Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/bootstrap-g6/final-closure-TASK-032.json SHA-256 eec0bde1e6fb7e8b93001726d63a569b6650ac806a0a14cb669004cbde869391 |

@@ -5,6 +5,7 @@ from pathlib import Path
 from memory_core import MemoryError, load_config, load_records
 from memory_paths import iter_corpus, safe_read_bytes
 from memory_normalization import normalize_document, cache_diagnostic, digest
+from memory_formal_status import PILOT_SOURCE, STATUS_PATH, enabled as formal_status_enabled, read_status
 
 
 def collect_documents(root, config=None, historical=False, selection="all", cached_pdf=True):
@@ -25,6 +26,8 @@ def collect_documents(root, config=None, historical=False, selection="all", cach
         return documents, limitations
     for source in iter_corpus(root, config):
         rel = Path(source).relative_to(Path(root)).as_posix() if Path(source).is_absolute() else str(source)
+        if rel == STATUS_PATH and formal_status_enabled(config):
+            continue
         try:
             doc = normalize_document(root, rel, config, cached_pdf=cached_pdf)
             # Screen the complete source representation before exposing excerpts.
@@ -88,6 +91,8 @@ def rank_documents(documents, query, limit, ranking=None):
         for field in ("labels", "references", "bibliography_keys", "environments", "page", "line"):
             if field in best:
                 result[field] = best[field]
+        if "applicability" in doc:
+            result["applicability"] = doc["applicability"]
         if doc["kind"] == "memory":
             result.update({"record_id": doc["metadata"]["id"], "state": doc["metadata"]["state"],
                            "sources": doc["metadata"]["sources"], "claim": doc["metadata"]["claim"],
@@ -101,7 +106,10 @@ def rank_documents(documents, query, limit, ranking=None):
         if identity not in unique:
             result["representations"] = []
             unique[identity] = result
-        unique[identity]["representations"].append({"path": result["path"], "sha256": result["sha256"], "locator": result["locator"]})
+        representation = {key: result[key] for key in ("path", "sha256", "locator")}
+        if "applicability" in result:
+            representation["applicability"] = result["applicability"]
+        unique[identity]["representations"].append(representation)
     return list(unique.values())[:limit]
 
 
@@ -151,6 +159,19 @@ def search(root, query, config=None, historical=False, packet=None, limit=None, 
             limitations.append("A source changed during retrieval and was excluded; inspect it again.")
     docs = current_docs
     results = rank_documents(docs, query, limit, ranking=ranking)
+    if formal_status_enabled(config):
+        for item in results:
+            if item["path"] != PILOT_SOURCE:
+                continue
+            status = read_status(root, config)
+            if status["status"] == "current" and status["source"]["sha256"] != item["sha256"]:
+                status = {"status": "stale"}
+            item["applicability"] = status["status"]
+            if "source" in status:
+                item["formal_evidence"] = status
+            for representation in item["representations"]:
+                if representation["path"] == PILOT_SOURCE:
+                    representation["applicability"] = status["status"]
     return {"status": "ok" if results else "no_match" if docs else "empty", "mode": actual_mode,
             "mutated": False, "project_id": config["project"]["id"], "results": results,
             "limitations": sorted(set(limitations)), "historical": historical, "selection": selection}

@@ -2,7 +2,9 @@
 
 from copy import deepcopy
 from functools import partial
+import hashlib
 import json
+from pathlib import Path
 import re
 import sys
 
@@ -13,6 +15,7 @@ import dynamics_solver_admission as solver
 from geometry_board import preserve
 from inspect_geometry_delivery_closure import pointed
 from inspect_relativistic_inputs import inspect
+from paper_evidence import SOURCE_FIELDS, bounded_record, procedure as shard_procedure, shard_refs, source_coverage
 from prepare_consistency import define
 from prepare_exact_closure_note import SOLVER_PROCEDURE, mapped_review_protocol
 from prepare_geometry import PLAN, deduplicate, load, rel
@@ -36,6 +39,30 @@ PERSPECTIVES = {
     'TASK-023': ('Independently reconstruct every chapter and cross-reference, auditing argument continuity and bibliography.',
                  'Independently reconstruct the full text and verify all methodological distinctions, mathematical domains and repeated claims.'),
 }
+FLAGSHIP_FIDELITY = (
+    'Match the sourced effective action and stress formulas, with the matter arguments at baseline, one cosmological term, '
+    'and the separate compact-support and finite-boundary conditions.',
+    'Keep the fixed-position static support normalization, specified congruences in the rotation comparison, and the linear weak '
+    'vacuum TT observer and local small-separation domains. Retain the matter assumptions of light and clock propagation.',
+    'Use the fitted historical bibliography and current native bibliography for the modest related-work comparisons. '
+    'Keep Deser’s original 1970 article, DOI and visible 2004 reprint qualifier. Preserve the three distinct cosmology references '
+    'and the analogue-gravity review version without treating citation as independent support for source recovery.',
+    'Keep the proposed evaluation protocol, unmeasured outcomes and source-exposure controls explicit. Preserve the hypothetical '
+    'flat-only example and the stated justified finite exhaustive decision exception as scoped logical distinctions.',
+)
+COMPREHENSIVE_FIDELITY = (
+    'Use the installed standalone editions as exact sources for shared terminology and proof status. Keep the fixed original chapter '
+    'argument sequences and all 130 original equation anchors and 16 citation keys. Preserve duplicate occurrences as exact distinct '
+    'locations rather than treating one occurrence as evidence for the rest.',
+    'At every applicable rendering check metric signature, action units, baseline matter arguments and field-equation signs, the '
+    'differential and perturbative indices, the weight of active gauge symmetrization, the ranges of validity of weak-field estimates, '
+    'and the distinction between weak-amplitude and local-geodesic-deviation approximations.',
+    'Keep D29 public state-equivalence transport at common data and probe separate from the general two-map range argument, two '
+    'statement-only declarations and the physical-model correspondence duty. Keep G05 statement-only, present the two checked '
+    'projector theorems exactly, and preserve the open Lorentzian tensor correspondence.',
+    'Keep the original research outcome examples and their logical scopes, contextual owner links and unresolved source reconstruction. '
+    'Preserve the revised preprint version and year for Gourgoulhon, the distinct Deser original year and reprint, and analogue review version.',
+)
 
 
 def frozen_inputs(unit, *, persist=False):
@@ -277,98 +304,222 @@ def procedure(unit):
     selected['handoff_status'] = 'sealed_and_stopped'
     selected['qualified_owner_evidence_fields'] = ['index', 'claim', 'owner_row', 'evidence_status', 'retained_argument', 'remaining']
     selected['qualified_owner_evidence'] = ('Bind index to exact shared_owner_evidence, claim to the ID and owner_row to the fitted exact row '
-                                            'or null if unavailable. Include exact evidence status, retained argument and remaining obligation.')
+                                            'or null if unavailable. Include exact evidence status, retained argument and remaining obligation. '
+                                            'Keep locally owned interpretation, later interpretive homes and source-scoped formal reuse distinct.')
+    selected['coverage_requirement_scope'] = (
+        'For each keyed requirement preserve its exact fitted frozen pointer, canonical claim IDs, exact original-source spans in their '
+        'original order and the matching native view. Other manuscript spans remain cited through the unchanged frozen pointer. '
+        'Do not append the companion manuscript spans to this local source_spans field.'
+    )
+    selected['fragment_delivery_scope'] = (
+        'Compile using the declared logical paths of the real destination files. Each newly authored fragment is a distinct exact candidate '
+        'source in composition includes and in the Typst dependencies. Write one direct all_page_observation reference with owner-ordered '
+        'preview refs and one terminal reference with each exact compile, query and PDF observation. Preserve the logical paths needed to '
+        'rebuild the same manuscript from the installed source files.'
+    )
+    selected['page_observation_values'] = (
+        'Use the exact draft record reference, owner-ordered preview references, an ordered list of one-based page numbers in '
+        'pages_inspected, and an empty unresolved_visual_findings list after all pages pass inspection.'
+    )
+    selected['terminal_current_matching'] = (
+        'Set current_matching to the list of live matches from the exact native PID and start identities. '
+        'Use an empty list after verifying no matching process remains. Preserve every actual qualified run reference.'
+    )
+    selected['original_occurrence_scope'] = (
+        'Copy every complete original occurrence from the frozen claim row, including document_id and relation. '
+        'Use its source, start_line, end_line and span_sha256 fields when calling the installed typed span validator.'
+    )
+    selected['inherited_projector_scope'] = (
+        'Where G05 is present, keep the typed generic ordered-map definition as a statement-only classification. '
+        'Attribute orthogonality and idempotence to their separately checked exact scoped statements. '
+        'Keep the Lorentzian tensor correspondence distinct and individually open.'
+    )
+    if unit == 'TASK-022':
+        selected['source_fidelity_checks'] = FLAGSHIP_FIDELITY
+    elif unit == 'TASK-023':
+        selected['source_fidelity_checks'] = COMPREHENSIVE_FIDELITY
     selected['requirement'] = (
         f'Write the exact full {paper["title"]} and its {len(paper["proposed_exclusive_writes"])} frozen editable Typst sources in your own fit. '
         'Independently verify every exact owner row, reuse edge, original source occurrence, equation, citation, view and requirement. '
         'Use the fitted owner index and exact native evidence; retain individual inherited gaps and their readable arguments. '
         'Set own interpretive or methodological homes to the exact frozen path, named_duty null and public_acceptance unverified. '
-        'Use the actual fragment span for a claim or label living in a fragment. Source-to-GR remains false. Keep formal_module_pairs empty. '
+        'Use the actual fragment span for a claim or label living in a fragment. Set source_to_GR_recovery to false and '
+        'public_formal_acceptance to the string unverified. Keep formal_module_pairs empty. '
         'Preserve complete original source correspondence, even for non-local contextual claims without an occurrence. No Lean runs. '
         'Use the installed qualified compile, query and PDF gates, open every page, preserve original records, and seal your complete handoff.'
     )
+    if unit == 'TASK-023':
+        selected['source_coverage_fields'] = [key for key in selected['source_coverage_fields'] if key not in SOURCE_FIELDS]
+        selected['source_coverage_fields'].append('coverage_shards')
+        selected['source_coverage_shards'] = shard_procedure('coverage_shards', SOURCE_FIELDS)
     return selected
 
 
-def inspect_candidates(task, unit, fixed):
+def inspect_sequence_terminal(slot, handoff, terminal_ref, terminal, identities):
+    """Resolve the exact B terminal field against the actual tool and native runs."""
+    assert slot == 'B' and handoff['sha256'] == '890eec41a3a1308e1ec333b307bb0d8621143c629462af1fdfb3eea289547c12'
+    assert terminal_ref['sha256'] == 'ff667125695e001138abdef76c6ade731f0ce3a91c3560e0af633b1d6613d3b5'
+    assert terminal['current_matching'] is True and len(terminal['native_runs']) == len(identities) == 6
+    assert all(load(ref_)['status'] == 'passed' for ref_ in terminal['native_runs'])
+    thread = '01a1d55e-8d68-7ef3-b4f4-34b4f2040cd8'
+    source, = Path('/Users/alex.omegapy/.codex/sessions').glob(f'????/??/??/*-{thread}.jsonl')
+    call_id = 'call_fba61199c98e46eaa94d15edfd14a647'
+    captured = {}
+    active_turn = None
+    with source.open('rb') as stream:
+        for raw in stream:
+            event = json.loads(raw)
+            row = event['payload']
+            if event['type'] == 'turn_context':
+                active_turn = row['turn_id']
+            if active_turn == '01a1d55e-8d95-73e2-9422-c4b6aaf3f336' and row.get('call_id') == call_id:
+                captured[row['type']] = (hashlib.sha256(raw).hexdigest(), row)
+    call_hash, call = captured['custom_tool_call']
+    output_hash, _ = captured['custom_tool_call_output']
+    assert call_hash == '11727ec195498c9061547cbefc78791f79954a758d2234bda52cede1ff2ca3cc'
+    assert output_hash == '7a2154ff1d0a9beacbb7df131b36ce59a2e1c5d0af2b316fae2a191479513c84'
+    assert "'current_matching': True" in call['input']
+    return preserve('sequence-overview-B-terminal-field-disposition-r2198.json', {
+        'task': terminal['task'], 'plan': terminal['plan'], 'candidate': handoff, 'terminal': terminal_ref,
+        'actual_call_row_sha256': call_hash, 'actual_output_row_sha256': output_hash,
+        'reopened_qualified_runs': terminal['native_runs'],
+        'manager_checked_process_identities': sorted(identities), 'manager_current_matching': [],
+        'disposition': 'The producer wrote a boolean literal, not a process inventory. Each exact native run was reaped and '
+                       'the manager independently observed zero matching identities. Preserve the immutable candidate and terminal.',
+    })
+
+
+def inspect_paper_content(handoff, common, support_ref, *, allow_initial_omission=False):
     sys.path.insert(0, str(ROOT / 'tools/physics'))
     from native_delivery import _inspect, label_inventory
     from records_v2 import span
 
-    scope = PAPER_OWNERS[unit]
-    inspected = inspect_pair(task, fixed, scope_id=scope, unit=unit)
-    support_ref = owner_support(unit)
+    paper = load(common['paper_packet'])
+    original = common['original_coverage']
     owner_index = load(support_ref)['claim_index']
+    claims = load(handoff['claim_dispositions'])
+    assert claims['original_equation_labels'] == original['equation_labels']
+    assert set(claims['original_citations']) == set(original['citation_keys'])
+    assert handoff['public_formal_acceptance'] == 'unverified' and handoff['source_to_GR_recovery'] is False
+    assert handoff['formal_module_pairs'] == {}
+    draft = handoff['current_draft']
+    record, manifest, _ = _inspect(ROOT / draft['record']['path'], reviewed=False)
+    document, = record['documents']
+    declaration, = manifest['documents']
+    assert declaration['channel'] == 'research_draft' and declaration['composition'] == draft['composition']
+    composition = load(draft['composition'])
+    assert draft['source'] == composition['entrypoint'] == handoff['selected_sources'][paper['native_entrypoint']]['source']
+    included = [composition['entrypoint'], *composition['includes']]
+    assert all(item['source'] in included for item in handoff['selected_sources'].values())
+    labels = {item['label']: item['span'] for item in label_inventory(draft['composition'])['labels']}
+
+    def native_span(location):
+        extent = location['span']
+        assert extent['source'] in included
+        span(extent)
+        if 'label' in location:
+            if 'composition' in location:
+                assert location['composition'] == draft['composition'] and location['document_id'] == paper['document_id']
+            anchor = labels[location['label']]
+            assert anchor['source'] == extent['source']
+            assert extent['start_line'] <= anchor['start_line'] <= anchor['end_line'] <= extent['end_line']
+
+    visual = load(draft['all_page_observation'])
+    assert visual['record'] == draft['record'] and visual['inspected_previews'] == document['page_previews']
+    assert visual['pages_inspected'] == list(range(1, draft['page_count'] + 1)) and not visual['unresolved_visual_findings']
+    if paper['unit'] == 'TASK-023':
+        assert shard_refs(bounded_record(claims['source_coverage']), key='coverage_shards')
+    coverage = source_coverage(claims['source_coverage'])
+    assert coverage['source'] == paper['source'] and coverage['native_source'] == draft['source']
+    assert coverage['original_line_count'] == original['counts']['original_source_lines']
+    assert set(coverage['views']) == set(paper['source_view_ids'])
+    assert sorted(coverage['contextual_claims_without_local_frozen_occurrence']) == original['contextual_claims']
+    for run, expected in zip(coverage['line_runs'], load(common['frozen_line_coverage'])['line_runs'], strict=True):
+        assert run['source'] == {'source': paper['source'], **{key: expected[key] for key in ('start_line', 'end_line', 'span_sha256')}}
+        assert run['claims'] == expected['claim_ids']
+        span(run['source'])
+    for view in [coverage['native_abstract'], *coverage['views'].values()]:
+        native_span(view)
+    assert {name: value['frozen_requirement'] for name, value in coverage['source_requirements'].items()} == original['requirements']
+    for value in coverage['source_requirements'].values():
+        frozen = pointed(value['frozen_requirement'])
+        assert value['group'] == frozen['source_group'] and value['claims'] == frozen['canonical_claim_ids']
+        assert value['source_spans'] == [item for item in frozen['source_spans'] if item['source'] == paper['source']]
+        assert value['native_view'] == coverage['views'][value['group']]
+    occurrence_metadata_gaps = []
+    assert set(claims['claim_index']) == set(owner_index)
+    for claim, location in claims['claim_index'].items():
+        entry = pointed(location)
+        owner = owner_index[claim]
+        frozen = pointed(owner['frozen_claim'])
+        assert entry['owner_unit'] == owner['owner_unit'] and entry['home'] == owner['home']
+        evidence = entry['qualified_owner_evidence']
+        assert evidence['index'] == support_ref and evidence['claim'] == claim
+        assert evidence.get('owner_row') == owner.get('owner_row')
+        exact_occurrences = [item for item in frozen['occurrences'] if item['source'] == paper['source']]
+        span_fields = ('source', 'start_line', 'end_line', 'span_sha256')
+        exact_spans = [{key: item[key] for key in span_fields} for item in exact_occurrences]
+        if entry['original_occurrences'] != exact_occurrences:
+            assert allow_initial_omission and entry['original_occurrences'] == exact_spans, claim
+            occurrence_metadata_gaps.append({'claim': claim, 'candidate_row': location, 'frozen': owner['frozen_claim']})
+        for occurrence in exact_spans:
+            span(occurrence)
+        for locator in entry['current_native_locators']:
+            native_span(locator)
+        if claim in paper['home_owner_claims']:
+            assert handoff['selected_sources'][owner['home']]['source'] in [loc['span']['source'] for loc in entry['current_native_locators']]
+    return original['counts'], occurrence_metadata_gaps
+
+
+def inspect_candidates(task, unit, fixed):
+    scope = PAPER_OWNERS[unit]
+    terminal_check = inspect_sequence_terminal if (unit, fixed) == ('TASK-021', 2198) else None
+    inspected = inspect_pair(task, fixed, scope_id=scope, unit=unit, terminal_check=terminal_check)
+    support_ref = owner_support(unit)
     for slot, row in inspected['solvers'].items():
-        details = load(solver.contract(slot, scope))
-        common = load(details['common_packet'])
-        paper = load(common['paper_packet'])
-        original = common['original_coverage']
-        handoff = load(row['handoff'])
-        claims = load(handoff['claim_dispositions'])
-        assert claims['original_equation_labels'] == original['equation_labels']
-        assert set(claims['original_citations']) == set(original['citation_keys'])
-        assert handoff['public_formal_acceptance'] == 'unverified' and handoff['source_to_GR_recovery'] is False
-        assert handoff['formal_module_pairs'] == {}
-        draft = handoff['current_draft']
-        record, manifest, _ = _inspect(ROOT / draft['record']['path'], reviewed=False)
-        document, = record['documents']
-        declaration, = manifest['documents']
-        assert declaration['channel'] == 'research_draft' and declaration['composition'] == draft['composition']
-        composition = load(draft['composition'])
-        assert draft['source'] == composition['entrypoint'] == handoff['selected_sources'][paper['native_entrypoint']]['source']
-        included = [composition['entrypoint'], *composition['includes']]
-        assert all(item['source'] in included for item in handoff['selected_sources'].values())
-        labels = {item['label']: item['span'] for item in label_inventory(draft['composition'])['labels']}
-
-        def native_span(location):
-            extent = location['span']
-            assert extent['source'] in included
-            span(extent)
-            if 'label' in location:
-                if 'composition' in location:
-                    assert location['composition'] == draft['composition'] and location['document_id'] == paper['document_id']
-                anchor = labels[location['label']]
-                assert anchor['source'] == extent['source']
-                assert extent['start_line'] <= anchor['start_line'] <= anchor['end_line'] <= extent['end_line']
-
-        visual = load(draft['all_page_observation'])
-        assert visual['record'] == draft['record'] and visual['inspected_previews'] == document['page_previews']
-        assert visual['pages_inspected'] == list(range(1, draft['page_count'] + 1)) and not visual['unresolved_visual_findings']
-        coverage = load(claims['source_coverage'])
-        assert coverage['source'] == paper['source'] and coverage['native_source'] == draft['source']
-        assert coverage['original_line_count'] == original['counts']['original_source_lines']
-        assert set(coverage['views']) == set(paper['source_view_ids'])
-        assert sorted(coverage['contextual_claims_without_local_frozen_occurrence']) == original['contextual_claims']
-        for run, expected in zip(coverage['line_runs'], load(common['frozen_line_coverage'])['line_runs'], strict=True):
-            assert run['source'] == {'source': paper['source'], **{key: expected[key] for key in ('start_line', 'end_line', 'span_sha256')}}
-            assert run['claims'] == expected['claim_ids']
-            span(run['source'])
-        for view in [coverage['native_abstract'], *coverage['views'].values()]:
-            native_span(view)
-        assert {name: value['frozen_requirement'] for name, value in coverage['source_requirements'].items()} == original['requirements']
-        for value in coverage['source_requirements'].values():
-            frozen = pointed(value['frozen_requirement'])
-            assert value['group'] == frozen['source_group'] and value['claims'] == frozen['canonical_claim_ids']
-            assert value['source_spans'] == [item for item in frozen['source_spans'] if item['source'] == paper['source']]
-            assert value['native_view'] == coverage['views'][value['group']]
-        for claim, location in claims['claim_index'].items():
-            entry = pointed(location)
-            owner = owner_index[claim]
-            frozen = pointed(owner['frozen_claim'])
-            assert entry['owner_unit'] == owner['owner_unit'] and entry['home'] == owner['home']
-            evidence = entry['qualified_owner_evidence']
-            assert evidence['index'] == support_ref and evidence['claim'] == claim
-            assert evidence.get('owner_row') == owner.get('owner_row')
-            assert entry['original_occurrences'] == [item for item in frozen['occurrences'] if item['source'] == paper['source']]
-            for occurrence in entry['original_occurrences']:
-                span({key: occurrence[key] for key in ('source', 'start_line', 'end_line', 'span_sha256')})
-            for locator in entry['current_native_locators']:
-                native_span(locator)
-            if claim in paper['home_owner_claims']:
-                assert handoff['selected_sources'][owner['home']]['source'] in [loc['span']['source'] for loc in entry['current_native_locators']]
-        row['original_coverage'] = original['counts']
+        common = load(load(solver.contract(slot, scope))['common_packet'])
+        allow_initial_omission = ((unit, fixed, slot) == ('TASK-021', 2198, 'B') and
+                                  row['handoff']['sha256'] == '890eec41a3a1308e1ec333b307bb0d8621143c629462af1fdfb3eea289547c12')
+        counts, occurrence_metadata_gaps = inspect_paper_content(load(row['handoff']), common, support_ref,
+                                                                  allow_initial_omission=allow_initial_omission)
+        row['original_coverage'] = counts
+        if occurrence_metadata_gaps:
+            assert len(occurrence_metadata_gaps) == 59
+            row['occurrence_metadata_review'] = preserve('sequence-overview-B-occurrence-metadata-review-r2198.json', {
+                'task': inspected['task'], 'plan': inspected['plan'], 'candidate': row['handoff'],
+                'claims_missing_explicit_occurrence_metadata': occurrence_metadata_gaps,
+                'exact_original_spans_reopened': counts['original_occurrences'],
+                'disposition': 'Register the exact sealed candidate for its independent mapped review. Review the omitted document_id '
+                               'and relation against exact frozen rows and require full occurrence metadata in any accepted edition.',
+            })
     return inspected
+
+
+def remaining_review_protocol(task, origin, candidate_ref, release, *, unit, support):
+    checks = [
+        'Check exact current or individually unresolved owner status, all reuse and all locally assigned interpretive homes.',
+        'Reopen every original equation, citation, source occurrence and view and every rendered page.',
+        'Verify that each original occurrence retains its complete frozen document_id and relation alongside its exact span.',
+        'Check the G05 typed ordered-map definition, separately proved scoped ordered-map results, and any distinct open tensor correspondence.',
+        *PERSPECTIVES[unit],
+    ]
+    if unit == 'TASK-022':
+        checks.extend(FLAGSHIP_FIDELITY)
+    elif unit == 'TASK-023':
+        checks.extend(COMPREHENSIVE_FIDELITY)
+    fitted = mapped_review_protocol(task, origin, candidate_ref, release, support=support, scientific_checks=checks)
+    if unit == 'TASK-023':
+        fitted['review_protocol']['source_coverage_shards'] = shard_procedure('coverage_shards', SOURCE_FIELDS)
+        coverage = load(candidate_ref)['claim_dispositions']
+        leaves = shard_refs(bounded_record(bounded_record(coverage)['source_coverage']), key='coverage_shards')
+        assert leaves and all((ROOT / item['path']).is_relative_to(ROOT / origin['fit']['writes'][0]) for item in leaves)
+        fitted['exact_evidence'] = deduplicate([*fitted['exact_evidence'], *leaves])
+    fitted['review_protocol']['mandatory_corrections'] = (
+        'For each rejected criterion, return a required_corrections array either at top level or on that criterion. '
+        'Each entry must include an exact frozen and current pointer or span, the concrete defect, and a test for the next mapped review. '
+        'Separate source or metadata corrections from layout or substantive scientific changes.'
+    )
+    return fitted
 
 
 if __name__ == '__main__':
@@ -379,12 +530,10 @@ if __name__ == '__main__':
     elif action == 'reserve':
         solver.reserve(scope=scope, import_support=owner_support(unit), isolated=True, procedure=procedure(unit))
     elif action == 'reserve-review':
-        reviewer = partial(mapped_review_protocol, support=owner_support(unit), scientific_checks=[
-            'Check exact current or individually unresolved owner status, all reuse and all locally assigned interpretive homes.',
-            'Reopen every original equation, citation, source occurrence and view and every rendered page.',
-            *PERSPECTIVES[unit],
-        ])
-        solver.reserve(reviews=True, scope=scope, review_protocol=reviewer, isolated=True)
+        support = owner_support(unit)
+        reviewer = partial(remaining_review_protocol, unit=unit, support=support)
+        solver.reserve(reviews=True, scope=scope, import_support=support,
+                       review_protocol=reviewer, isolated=True)
     elif action in ('spawn', 'ready'):
         slot, = arguments
         if action == 'spawn':

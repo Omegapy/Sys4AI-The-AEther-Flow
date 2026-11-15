@@ -11,7 +11,7 @@
   abstract: [A timelike observer congruence gives flow language a precise meaning within general relativity. Its expansion, shear, vorticity, and acceleration describe different aspects of neighboring observer motion, not an independently established underlying substance. We develop the rest-space decomposition and Raychaudhuri equation, apply them to homogeneous expansion and static support, and show why frame dragging need not coincide with congruence vorticity. Tidal curvature, deformation rate, and wave strain are distinguished. These effective geometric results define possible reconstruction targets for source research. A geometry-first task must specify its source data and map, distinguish local from global claims, and account for every imported metric or observer structure. Neither the source variable nor its relation to spacetime is determined by the congruence calculations.],
 )
 
-*Migration research draft.* The companion claim correspondence records the exact formal checks and the individual mathematical and specification duties that remain.
+*Research edition.* The companion claim correspondence records the exact formal checks and the individual mathematical and specification duties that remain.
 
 
 = Why a congruence is useful <geometry-why-a-congruence-is-useful>
