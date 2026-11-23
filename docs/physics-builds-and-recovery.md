@@ -56,8 +56,9 @@ requirements are in the linked research-record contract.
 
 ## Native publication, historical access and recovery
 
-After cutover, active intake/build/promote/publish accepts v2 and refuses v1 before
-importing any retired runner. Historical v1 reads verify retained source/output
+The retained native v2 route continues to accept exact v2 inputs. The v3 edition
+route below handles ordered parts. Both active routes refuse v1 before importing
+any retired runner. Historical v1 reads verify retained source/output
 identities using pure format-neutral readers. Preserve old schema and record
 bytes; use explicit original-path/hash to retained-preimage mappings where live
 code changed. Historical support never claims current qualification or revives a
@@ -79,7 +80,7 @@ build inputs cannot require TeX, Biber, BibTeX, auxiliary convergence, a convert
 hidden absolute-path fallback or an online package service. Untrusted generated
 content is inert data or escaped literals.
 
-The same admitted delivery owner and manifest binding/namespace perform
+For v2, one admitted delivery owner and manifest binding/namespace perform
 `build -> pending_review -> promote -> publish`. Preserve the existing owner's
 checks; do not add an owner-transfer mechanism. The manager can schedule complete
 build/review/publication units under one bounded delivery assignment with all
@@ -109,6 +110,51 @@ each native entrypoint/composition, formal coverage, correspondence, current
 delivery, original source/PDF and accepted predecessor. Preserve historical TeX
 at its current path. Nine converted papers and one pilot do not by themselves
 establish full mathematical formalization.
+
+### Publish a complete v3 edition
+
+The original builder manifest, separate reviewed acceptance, and current local
+publisher have distinct bindings. The same publish command below routes a v3
+manifest to the installed edition publication owner. Use the builder manifest
+for the sole pilot or the first work in the fixed `records_v2.FAMILY_OUTPUTS`
+order. Supply the admitted publisher's binding and exact original request path.
+
+Before writing a prospective pointer, capture the publisher's Task admission
+and use the edition owner to prepare each private descriptor. Keep the descriptor
+and installed-parts table exact. The pointer selects the descriptor's final
+immutable path and digest. After the pointer candidate is fixed, prepare the
+typed release and alias tables against its Ref. The current manager registers
+an exact publication approval over these inputs before the publisher saves the
+request. The owner reopens each work's separate scientific, technical, and
+all-page acceptance through the review owner.
+
+The publisher needs the exact pointer path, each fixed PDF alias, and each
+edition's dedicated package root. The asset policy must be registered by the
+current manager and bound in the publisher's input and baseline. The first
+projector release uses `Research/Problems/observer-rest-projector/migration-v2/research-manifest-v3.json`.
+The prior `research-manifest.json` and its exact prior results remain available.
+Grant the selected research-record writer both the v3 pointer and its exact
+results path. The family pointer is `Research/manuscript-family.json` and the
+release covers all nine stable identities. Retain the old family snapshot and
+independently readable predecessor for each alias.
+
+The owner durably installs every immutable PDF and the edition descriptors
+before its single pointer compare-and-swap. It then synchronizes each PDF alias
+to the reviewed first part. The first part is the whole PDF for a one-part
+edition. A multipart alias opens part 1. The selected edition and its guide
+supply the full reading order. Until alias synchronization finishes, the fixed
+paths may still open the retained predecessor. The current reader reports the
+actual edition and first-part alias state. Each file update is individually
+atomic under the cooperating target lock. The full sequence is recoverable.
+
+Use the latest immutable journal leaf selected by `head.json` under the
+publisher's `publications/<publication_id>/` directory. Open the same request
+and publisher binding after an interrupted installation. The owner can advance
+an exact prepared preimage or record its already observed exact postimage.
+A third hash or mode holds the named destination. Installed parts and archived
+predecessors stay readable through independent paths. A completion marker
+covers the actual selected pointer, installed parts, and every alias. Local
+publication leaves external distribution to its separately authorized owner.
 
 ## Delivery evidence and continuation
 
@@ -251,9 +297,9 @@ Run from the project root using its prepared Python environment.
 .venv/bin/python -B tools/physics/validate_delivery.py --binding-json "$binding" --checkpoint final_delivery "$manifest"
 ```
 
-The first command reads all nine stable PDF destinations through the versioned family record. The second reads the pilot research record. The third takes the exact owner binding JSON and artifact manifest for a delivery. These operations reopen existing source, proof and delivery evidence without launching Lean or Typst.
+The first command reads all nine stable PDF destinations through the versioned family record. The second reads the retained v2 pilot record. For the selected v3 pilot, name `research-manifest-v3.json` explicitly. The third reopens delivery evidence through the original builder binding, with `--record` available for an exact installed descriptor. These operations reopen source, proof and delivery evidence without launching Lean or Typst.
 
-The installed `--family` help still describes the historical inventory. The command reads either the current v2 family or a preserved v1 inventory according to the selected file.
+The installed `--family` help still describes the historical inventory. The file version selects the preserved v1, native v2, or current v3 reader.
 
 Full family reads reopen large retained structural exports. The delivery owner checks the accepted record again before each canonical replacement and records each completed file in the journal. Use the journal to follow a long publication run.
 

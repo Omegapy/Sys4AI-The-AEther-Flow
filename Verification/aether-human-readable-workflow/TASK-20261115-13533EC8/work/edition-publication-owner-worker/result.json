@@ -1,0 +1,113 @@
+{
+  "assignment": "edition-publication-owner-worker",
+  "baseline": "ed5c4611e5471e5525f66b394cb0c256b3f9a57768033b72e1ee252846d191c9",
+  "changes": [
+    {
+      "path": "tools/physics/edition_publication.py",
+      "sha256": "c3848d5c1d79ec415f49642859edae79aa36be69dae943186abd1043569b19c9"
+    },
+    {
+      "path": "docs/physics-builds-and-recovery.md",
+      "sha256": "7f29ebe93848503146061e9ed7b7e462df2c1138e4e5e43f04c0444659aa4c8f"
+    },
+    {
+      "path": "tests/physics/test_edition_publication.py",
+      "sha256": "32016fe97ae999ec2a0b65cf43fe1652dc39573989618ab54c9944c823399493"
+    }
+  ],
+  "checks": [
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/apply-reviewed-stage.py",
+      "sha256": "b8a7c5419dd4a57d0f4452855471746d035b1476a9186e35330029df13739229"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/adoption-readback.json",
+      "sha256": "145d23f77712aa86843dfd191561cda0b9fd75810a2920736f9dd43081e6ce35"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/staged-adoption.json",
+      "sha256": "557da37264d79828bf3f414d18718977970eb9300d5fd83637077668b4e770f5"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/read-installed.py",
+      "sha256": "7343f3f1fa668127e0362e9ecf6d53eb641660453b5190beddde92526068cbc8"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/verify.py",
+      "sha256": "76c0fa0e75e80bee36891611565ba1f0ffb32a5897e58bac5923952c6374fce5"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/operator-handoff.md",
+      "sha256": "cd381a6105fd91ebd94b5e17e74dca8f6d89acd950957fd161797fe42b3462d8"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/installed-focused.txt",
+      "sha256": "9008c0de5031d39254e10817bc07f726e1df98b5117e90d2c2c819ae6f27b65b"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/installed-compatibility.txt",
+      "sha256": "b717cce35398453963937414e4e62f4ed3145a55a2675ec4cfb903653b3b9dd4"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/installed-protected-readback.json",
+      "sha256": "20951a3484363cfbeff1e19086729ea2b91614c4cdc646b2692ce4ff360995b9"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/board-before-installed-handoff.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/pilot-recovery.json",
+      "sha256": "9eab2aae1dec4d3093750c370bc432b4427b17473e040e997ba63fcb9fee2990"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/family-recovery.json",
+      "sha256": "1a807df37a4f2effb307805fcd7e7c38745ec6f8a62a57b3c2fd56b5eea6966a"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/incomplete-mixed-rejected.json",
+      "sha256": "75f3fab66a7956190a5d3f12503aa21a1973906d0e43741fac9194b6575aa534"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/changed-request-rejected.json",
+      "sha256": "019a69080d30c61efb5eaf520812b45b2c15107dcdd1534897e66c5b2912a0af"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/late-file-rejected.json",
+      "sha256": "67d0782f6579cd42d9c2713d24c7b85659e3f3d38702f38226dbdc8520762a6d"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-owner-worker/checks/live-readbacks/orphan-commit-recovery.json",
+      "sha256": "4d383085808b5f74b8ea3a01db41560163a826fcbb5111c992a3779f0f41d5e9"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "The owner validates every required staged part and current review before the logical edition pointer changes; exact CAS/version checks reject stale input or an incomplete/mixed part set.",
+      "evidence": "The fixed installed facade reopens each original manifest and its separate exact current acceptance, joins every staged part to the expected installed descriptor, and checks the prospective pointer before commit. The installed controls rejected detached approval, stale acceptance, incomplete and mixed release inputs, unknown alias mode, and a late file in an expected-absent slot."
+    },
+    {
+      "criterion": "Immutable edition-specific part destinations or the accepted equivalent preserve all predecessor parts even when publication stops between steps.",
+      "evidence": "The installed isolated pilot and nine-work family traversed the durable first-part boundary and the post-pointer journal gap. The previous pointer and independent predecessor PDF paths reopened with their preserved digests and modes. The actual v2 family and pilot pointer and all ten legacy aliases still matched the manager-recorded live preimages."
+    },
+    {
+      "criterion": "Legacy entrypoints identify the full edition and a single opened part honestly; offline printed navigation and one-part/historical reads remain usable.",
+      "evidence": "The pure installed readers returned the complete part table and the precise first-part alias state during recovery. The family fixture reopened all nine works, including a one-part edition and a two-part edition. The retained v1 inventory checks passed and the actual v2 family reopened as nine historical documents with 118 reviewed pages."
+    },
+    {
+      "criterion": "Recovery journals bind the actual request, owner, snapshots, installed parts, pointers and predecessor references; individual atomic replacement is not reported as family-wide atomicity.",
+      "evidence": "An independent process reopened the selected pilot pointer while its commit observation was pending, and a separate process resumed the same request through the CLI. Actual Task asset evidence readers checked both the partial and complete typed markers. The installed control recovered a durable exact orphan commit leaf without replacing it. The runbook identifies the separate file operations and actual journal recovery boundary."
+    },
+    {
+      "criterion": "Only admitted project-local publication is supported; external distribution remains separately authorized.",
+      "evidence": "The installed native facade resolved the exact adopted companion for publish, final delivery and family freshness. The release owner enforces fixed project-local pointer and package paths, current native assignment, and a separately registered exact manager selection. The adopted changes were confined to the three approved source, test and runbook files."
+    }
+  ],
+  "generation": 2,
+  "limitations": [
+    "Write and recovery controls used isolated publication targets and explicit fixture-native admissions. The installed Task checking code and fixed CLI operated on those actual isolated files. Native manuscript review and the real admitted pilot and family publication runs are later plan steps.",
+    "The actual retained pilot alias still matched its 64,746-byte v2 selected PDF. The separate prior delivery freshness read returned stale_or_blocked with delivery_implementation_changed, and the old v2 record still identifies the separate incomplete note."
+  ],
+  "round": 1,
+  "task": "TASK-20261115-13533EC8"
+}

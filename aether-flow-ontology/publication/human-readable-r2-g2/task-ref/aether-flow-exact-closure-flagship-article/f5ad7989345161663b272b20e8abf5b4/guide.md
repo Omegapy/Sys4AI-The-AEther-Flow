@@ -1,0 +1,57 @@
+# Æther-flow as an Interpretation of General Relativity
+
+Edition `f5ad7989345161663b272b20e8abf5b4` · Work `aether-flow-exact-closure-flagship-article`
+
+The proposal, an adopted GR interpretation, and the original two-track research protocol.
+
+Start with “The proposal and its central distinction”. The action and observer sections show which premises the effective geometry already uses. “A dual physics and AI research objective” distinguishes the physical investigation from the proposed performance study.
+
+The reader needs classical general relativity, covariant differentiation and the usual interpretation of ideal clocks. The manuscript introduces the project-specific source assumptions and comparison rules.
+
+## This edition
+
+Part 1 of 1 contains the complete argument and its APA references. [Complete editable part](part-0001.typ).
+The [declared PDF destination](../../../../../editions/aether-flow-exact-closure-flagship-article/f5ad7989345161663b272b20e8abf5b4/part-0001.pdf) is the intended file of the reviewed edition. The versioned PDF and its editable source form this complete reading path.
+
+[Reader prerequisites](reader-prerequisites.md) · [Native APA bibliography](../../../../shared/bibliography.yml)
+
+## Supporting derivations
+
+The section labels locate the arguments in the linked editable parts. Links marked “retained source” open earlier editable versions for provenance. The companion guides below give the current editions and ordered PDF positions.
+
+| Question or calculation | Exact supporting part | Section labels | Scope |
+| --- | --- | --- | --- |
+| What the source specifies | [Ontology: Foundations](../../../task-nav/aether-flow-foundations/3367e63f511c5706787e1bfdc4c3be59/part-0001.typ) | `foundations-source`, `task020-arena`, `foundations-bridge`, `foundations-clock` | The smooth arena and its witness leave the dynamics, physical spacetime map and source clock open. |
+| Bulk field equation | [Effective Dynamics and Matter Coupling](../../../task-018/aether-flow-dynamics/f94541e6dd203cdf528b8f5bb93b2833/part-0001.typ) | `dynamics-action`, `task018-dynamics-density`, `task018-dynamics-ricci`, `task018-dynamics-compact-support`, `task018-dynamics-classical-interior`, `task018-dynamics-weak-interior`, `task018-dynamics-scalar-equivalence`, `dynamics-boundary` | The determinant and curvature variation, local stationarity, pointwise scalar cancellation and finite-boundary problem have distinct premises and evidence. |
+| Cosmological stress and acceleration | [Effective Dynamics and Matter Coupling](../../../task-018/aether-flow-dynamics/f94541e6dd203cdf528b8f5bb93b2833/part-0001.typ) | `dynamics-vacuum-fluid`, `dynamics-dark-energy`, `dynamics-conservation` | The constant term is counted once and conserved with a metric-compatible connection. A varying sector needs its own model. |
+| Friedmann equations and Raychaudhuri | [Observer Congruences and the Geometry of Flow](../../../task-019/aether-flow-geometry/3ce613650e4ec0d0c94a983e091daa8c/part-0001.typ) | `geometry-raychaudhuri-evolution`, `geometry-cosmological-expansion-and-defocusing` | Expansion depends on the adopted metric and fluid. The geometric and formal steps stay scoped. |
+| Friedmann predictions | [Relativistic Recovery and Operational Predictions (retained source)](../../../task-nav/aether-flow-relativistic-recovery/4b348ec64ba5ef9499529bc3a3579c86/part-0001.typ) | `R-flrw`, `R-friedmann`, `R-continuity`, `R-dark-energy` | The scale factor and comoving fluid define the homogeneous comparison. Net acceleration uses the total expression. |
+| Gravitational degrees of freedom | [Gravitational Degrees of Freedom and Perturbative Consistency](../../../task-nav/aether-flow-consistency/75d0d3b7911694cdf5e0e20d683d7a9e/part-0001.typ) | `consistency-background`, `task020-nonzero-mode`, `consistency-polarizations`, `consistency-adm-setup`, `consistency-no-extra` | The regular ADM phase-space count and the linear Minkowski plane wave are separate checks. The source has no independent mode count. |
+| Matched observables | [Relativistic Recovery and Operational Predictions (retained source)](../../../task-nav/aether-flow-relativistic-recovery/4b348ec64ba5ef9499529bc3a3579c86/part-0001.typ) | `R-equivalence`, `task020-state-comparison`, `task020-recovery-scope` | A supplied state correspondence preserves admissibility and evaluation at common data and probes. Matching physical models needs its own justification. |
+| Light and ideal clocks | [Relativistic Recovery and Operational Predictions (retained source)](../../../task-nav/aether-flow-relativistic-recovery/4b348ec64ba5ef9499529bc3a3579c86/part-0001.typ) | `R-null`, `task020-null-ray`, `R-local-light`, `R-proper-time`, `task020-local-clock`, `task020-killing-energy`, `task020-crest-clock` | The standard Maxwell vacuum approximation, proper clock law and local frame assumptions must be supplied in the relevant domain. |
+| Weak-field metric and test motion | [Relativistic Recovery and Operational Predictions (retained source)](../../../task-nav/aether-flow-relativistic-recovery/4b348ec64ba5ef9499529bc3a3579c86/part-0001.typ) | `R-weak`, `R-newton`, `task020-weak-acceleration`, `R-light-comparison` | The Newtonian limit controls a leading acceleration on a stated scale. The spatial metric and optical tests check other structure. |
+| Ordered projector and Lorentzian tensor | [Observer Congruences and the Geometry of Flow](../../../task-019/aether-flow-geometry/3ce613650e4ec0d0c94a983e091daa8c/part-0001.typ) | `geometry-local-rest-space-and-relative-velocity`, `task019-projector-cancellation`, `task019-projector-idempotence`, `task019-projector-tensor`, `task019-projector-rank`, `task019-projector-positive`, `task019-projector-limits` | The two checked identities use exact real bilinear algebra. Identification with a tensor and the Lorentzian rank and signature depend on extra geometric hypotheses. |
+| Observer rates, lapse, rotation and tides | [Observer Congruences and the Geometry of Flow](../../../task-019/aether-flow-geometry/3ce613650e4ec0d0c94a983e091daa8c/part-0001.typ) | `geometry-expansion-shear-vorticity-and-acceleration`, `geometry-static-support-and-gravitational-redshift`, `geometry-an-explicit-check-of-raychaudhuri`, `geometry-vorticity-and-frame-dragging-are-distinct`, `geometry-the-electric-weyl-tensor`, `geometry-shear-strain-and-a-weak-gravitational-wave` | Observer choice, lapse regularity, slicing and the weak-wave and small-separation bounds control these different diagnostics. |
+| Research outcomes and admissible models | [Ontology: Foundations](../../../task-nav/aether-flow-foundations/3367e63f511c5706787e1bfdc4c3be59/part-0001.typ) | `foundations-policy`, `foundations-research`, `foundations-logic`, `task020-outcome-quantifiers` | A counterexample to entailment is different from exclusion of every permitted reconstruction. An untyped source leaves the current search unresolved. |
+| Proposed evaluation protocol | [Æther-flow as an Interpretation of General Relativity](part-0001.typ) | `S-task-method`, `S-question-freeze`, `S-outcomes`, `S-checking`, `S-protocol`, `S-exposure-controls`, `S-stopping` | The case-study design prospectively defines controls, fixed information, resources and interventions. The observed internal pilot is a separate scoped record. |
+| Complete manuscript | [Exact closure, the research sequence, and synthesis (retained source)](../../../task-nav/aether-flow-ontology/c20df6cfded1f3dabbddce762e118c8d/part-0003.typ) | `chapter:exact_closure_note`, `chapter:exact_closure_sequence_overview`, `chapter:exact_closure_flagship_article` | The comprehensive edition keeps historical chapter formulations. Its own guide joins the technical arguments in parts 1 and 2 to these chapters and the claim notes in part 4. |
+| Claim evidence and open obligations | [Claim evidence and open obligations (retained source)](../../../task-nav/aether-flow-ontology/c20df6cfded1f3dabbddce762e118c8d/part-0004.typ) | `claim-scope-notes`, `claim-d06`, `claim-f10`, `claim-g05`, `claim-r01` | The volume keeps the applicable proof and correspondence limitations with the technical argument. |
+
+### Ordered companion PDFs and their editable sources
+
+- [aether-flow-foundations](../../../task-nav/aether-flow-foundations/3367e63f511c5706787e1bfdc4c3be59/guide.md)
+- [aether-flow-dynamics](../../../task-018/aether-flow-dynamics/f94541e6dd203cdf528b8f5bb93b2833/guide.md)
+- [aether-flow-geometry](../../../task-019/aether-flow-geometry/3ce613650e4ec0d0c94a983e091daa8c/guide.md)
+- [aether-flow-relativistic-recovery](../../../task-fix/aether-flow-relativistic-recovery/ed1e8d3d261f8d7de2a07dded967c78b/guide.md)
+- [aether-flow-consistency](../../../task-nav/aether-flow-consistency/75d0d3b7911694cdf5e0e20d683d7a9e/guide.md)
+- [aether-flow-ontology](../../../task-fix/aether-flow-ontology/447b501a68c95dc60b874d2339d4a603/guide.md)
+
+### Observed internal pilot
+
+The [rest-projector pilot guide](../../../../../../Research/Problems/observer-rest-projector/migration-v2/human-readable-r2-g2/d5da9fef2774ae5af5cf70d8e7767f07/guide.md) identifies two locally installed parts and the supporting scope. [Part 1, ordered orthogonality](../../../../../../Research/Problems/observer-rest-projector/migration-v2/editions/observer-rest-projector-pilot/d5da9fef2774ae5af5cf70d8e7767f07/part-0001.pdf) supplies the normalization, cancellation and real witness. [Part 2, idempotence and the Dynamics coefficient](../../../../../../Research/Problems/observer-rest-projector/migration-v2/editions/observer-rest-projector-pilot/d5da9fef2774ae5af5cf70d8e7767f07/part-0002.pdf) explains how the first identity feeds the second and separates the component algebra from the variational argument. [Technical evidence and scope](technical-evidence.md) gives the exact Lean and review records.
+
+The pilot records AI drafting, independent first reconstruction, separate technical checking, six observed pages, and completed local installation after interrupted release checks. The proposed comparative study, human comprehension and external review have their own evidence requirements.
+
+## Retained reading versions
+
+[Archived v2 reading guide](../../../task-017/archive/v2/guide.md) · [Retained predecessor PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-exact-closure-flagship-article/document.pdf) · [Earlier staged source guide](../../../task-017/aether-flow-exact-closure-flagship-article/76ea430eea3b34c292f462b9f4f79f47/guide.md). The archived PDF represents the earlier accepted delivery with its historical status.

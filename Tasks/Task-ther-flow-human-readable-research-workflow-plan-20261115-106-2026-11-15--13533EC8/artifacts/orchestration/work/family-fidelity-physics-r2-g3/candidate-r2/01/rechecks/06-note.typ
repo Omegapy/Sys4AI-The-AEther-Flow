@@ -1,0 +1,15 @@
+#set document(title: "Edition attribution recheck")
+
+#heading(level: 1, "Edition attribution recheck")
+
+#heading(level: 2, "Current work and original finding")
+
+#text("aether-flow-ontology, exact current package 25019675eeccebefb73cd0b4aac698f32d49d58e6a2872df1ee296ca987dfc77. The original observer is family-fidelity-physics.\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-physics/candidate-r1/01/finding-current-companion-edition.typ · SHA-256 4d15f59cc5366e6095ebc3f0b66a4f8a710513d013308a2e790fce825afe17da")
+
+#heading(level: 2, "Disposition")
+
+#text("Closed at the originally reported current companion locations. The exact present projector-evidence.md names d13059e129643c4ea5f4d199d4bbcc3d and explicitly labels the prior record in its provenance line. Technical evidence is described as retained. The guide points to the Dynamics evidence at its preserved task-018 location and the companion header identifies that edition. Those retained versions document their own checks. The current scientific statements and delivery have their own exact source locations.")
+
+#heading(level: 2, "Current source, rendered delivery and exact matched review")
+
+#text("aether-flow-ontology/publication/human-readable-r2-g2/task-space/scientific-correction-g3/aether-flow-ontology/d13059e129643c4ea5f4d199d4bbcc3d/guide.md · SHA-256 b30dd8e86cdc342ba00cde0d26d76a287f28d614f41646f6251aaa22bdd81596\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-corrected-native-builder-01-g3/manifest-inputs/artifact-manifest.json · SHA-256 66871edd4a8b523b80f473d7fd1926df4fb7fadd7abb57e6db1899510475a283\naether-flow-ontology/publication/human-readable-r2-g2/task-space/scientific-correction-g3/aether-flow-ontology/d13059e129643c4ea5f4d199d4bbcc3d/reader-companions/table.json · SHA-256 170d158dc0f1ffb0a349b9d8959189cf2f9861db72ca5aeaad49327a343af24e\naether-flow-ontology/publication/human-readable-r2-g2/task-space/scientific-correction-g3/aether-flow-ontology/d13059e129643c4ea5f4d199d4bbcc3d/reader-prerequisites.md · SHA-256 a5246c2c2debc5c52968b9b21903c49d4d027474d24f556691d9ed4092113063\naether-flow-ontology/publication/human-readable-r2-g2/task-017/aether-flow-ontology/c7824b71fc8cb78da08e586ad0feb938/technical-evidence.md · SHA-256 30722b3f8e04d2e13baeacf7852a0b83555dc2fd60c1cea1afef97619d55cd14\naether-flow-ontology/publication/human-readable-r2-g2/task-018/aether-flow-ontology/380b75ceeb2177142bd3b8a6e0a8919b/dynamics-evidence.md · SHA-256 4065a9b4cf1ecdde19d4dc6bae689144acf6321cecf316d9d4dff074578cf28f\naether-flow-ontology/publication/human-readable-r2-g2/task-space/scientific-correction-g3/aether-flow-ontology/d13059e129643c4ea5f4d199d4bbcc3d/projector-evidence.md · SHA-256 3317a94e3204c09c2dcd69be8c7ae2c2d266b83aa0a2822ee8a0383dafe4a788\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics-r2-g3/candidate-r2/01/review.json · SHA-256 3f9fe78c38969c1fd8dff48fdf78e24c5d3a26c1bfe124da308923aa2f02c444")

@@ -1,0 +1,3 @@
+#let dark-energy-specification = [
+  A general dark-energy field or fluid may enter general relativity through the matter action $S_m$. Its equations, perturbations, and initial data then belong to a specified matter model. The background relation $p_"DE" = w(a) rho_"DE" c^2$ fixes a homogeneous pressure–density relation. Predictions for sound speed, anisotropic stress, and exchanges require the matter action or an explicit perturbation closure, with the applicable initial data and interaction laws. Total stress conservation supplies a constraint on that model. The constant vacuum term has the specific tensor given in the main text.
+]

@@ -1,0 +1,33 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read-data
+  (require-all
+    (subpath (param "PROJECT"))
+    (require-not (subpath (param "FIXTURE")))
+    (require-not (literal (param "MANIFEST")))
+    (require-not (literal (param "HARNESS")))
+    (require-not (literal (param "PROJECT")))
+    (require-not (literal (param "AREA")))
+    (require-not (literal (param "FLOW")))
+    (require-not (literal (param "TASK_AREA")))
+    (require-not (literal (param "WORK_AREA")))
+    (require-not (literal (param "STAGING")))
+    (require-not (literal (param "RUN_PARENT")))))
+(deny file-read-metadata
+  (require-all
+    (subpath (param "PROJECT"))
+    (require-not (subpath (param "FIXTURE")))
+    (require-not (literal (param "MANIFEST")))
+    (require-not (literal (param "HARNESS")))
+    (require-not (literal (param "PROJECT")))
+    (require-not (literal (param "AREA")))
+    (require-not (literal (param "FLOW")))
+    (require-not (literal (param "TASK_AREA")))
+    (require-not (literal (param "WORK_AREA")))
+    (require-not (literal (param "STAGING")))
+    (require-not (literal (param "RUN_PARENT")))))
+(deny file-write* 
+  (require-all
+    (require-not (subpath (param "FIXTURE")))
+    (require-not (literal "/dev/null"))))

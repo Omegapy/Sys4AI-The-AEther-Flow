@@ -1,0 +1,7 @@
+# Repeated interline contacts in the qualified comprehensive edition
+
+Directly viewed 720 dpi details from the exact current PDFs show joined ink across short paragraph or bibliography boundaries. Part 1 page 3 connects the p of “open” to the L of “Lorentzian” (detail 002). Page 4 connects the g in “giving” to the d in “wind” (005). Page 12 connects the tail of g in “integral” to the apex of the next paragraph’s A (020). Page 21 connects a vertical bar in the displayed inline norm to the f in “useful” below it (034). Part 2 page 9 has its separate exact notice. A supplementary rendered-pixel screen has found candidate line pairs in all four parts. This material issue needs a paragraph and bibliography spacing correction and a renewed review of the resulting qualified rendering.
+
+- `Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-layout-comprehensive-qualified/01/contact-detail/contacts-001-012.png` (SHA-256 `9e8ed965615dd7e41012d26721036c28372eac33907f721c0b6c78615e4476d6`).
+- `Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-layout-comprehensive-qualified/01/contact-detail/contacts-013-024.png` (SHA-256 `5017eada9f5cdbec91d1c35542e491623c1963ea665050c2421de14625903375`).
+- `Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-layout-comprehensive-qualified/01/contact-detail/contacts-025-036.png` (SHA-256 `d9079d0f7a9f00847dd847195d3f3d3d802581d03d0b18b4a969d5ab4eafb9fa`).

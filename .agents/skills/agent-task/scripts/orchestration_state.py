@@ -12,11 +12,13 @@ from functools import wraps
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import re
 import stat
 import sys
+import time
 
 
 # Share one protected live-context module across independently loaded owners.
@@ -35,6 +37,12 @@ _native_version = ContextVar('orchestration_native_version', default=1)
 _native_session = ContextVar('orchestration_native_session', default=None)
 _native_origin = ContextVar('orchestration_controller_origin', default=None)
 _native_protocol = ContextVar('orchestration_native_protocol', default=None)
+
+
+_publication_spec = importlib.util.spec_from_file_location(
+    'sys4ai_publication_evidence', Path(__file__).with_name('publication_evidence.py'))
+_publication_evidence = importlib.util.module_from_spec(_publication_spec)
+_publication_spec.loader.exec_module(_publication_evidence)
 
 
 def versioned(function):
@@ -249,8 +257,913 @@ def _family_project(root):
          'Publication project identity differs from the selected Task.')
 
 
+# This project-specific route selects one approved plan and the canonical Task.
+# Ordinary Task evidence and the separate migration exception keep their limits.
+_EDITION_PROJECT = 'sys4ai-the-aether-flow'
+_EDITION_TASK = 'TASK-20261115-13533EC8'
+_EDITION_TASK_FOLDER = 'Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8'
+_EDITION_EXECUTION = 'EXEC-20261115-1065D00E-R2'
+_EDITION_PLAN = {
+    'path': 'Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/plan.json',
+    'sha256': '7819dc02118576c85e5737911baaadfb045c4535fba425ed6af3a9e70c4cc4ac',
+}
+_EDITION_MANIFEST_SCHEMA = {
+    'path': 'tools/physics/schema/artifact-manifest-v3.json',
+    'sha256': '4a773768ec3bdf38b898b2f19747046832194cf9f955bb456a498a992807181b',
+}
+_EDITION_WORK = f'Verification/aether-human-readable-workflow/{_EDITION_TASK}/work'
+_EDITION_PILOT = 'Research/Problems/observer-rest-projector/migration-v2'
+_EDITION_PILOT_ID = 'observer-rest-projector-pilot'
+_EDITION_PILOT_POINTER = _EDITION_PILOT + '/research-manifest-v3.json'
+_EDITION_PILOT_PDF = _EDITION_PILOT + '/observer-rest-projector-pilot.pdf'
+_EDITION_METADATA_BYTES = 250000
+# Exact selected Task state bound for live and retained edition admission.
+_EDITION_TASK_BYTES = 26_000_000
+_EDITION_JOB_BYTES = 128 * 1024 * 1024
+_EDITION_JOB_SECONDS = 300
+_EDITION_WINDOW = 20
+_EDITION_WINDOW_BYTES = 32768
+_EDITION_NODE_ITEMS = 32
+_EDITION_NODE_READS = 256
+_EDITION_OPERATIONS = {
+    'part_build': ('part_pdf',),
+    'publication': ('installed_pdf', 'legacy_pdf'),
+}
+_edition_active_job = ContextVar('orchestration_edition_active_job', default=None)
+
+
+@contextmanager
+def _edition_job():
+    current = _edition_active_job.get()
+    if current is not None:
+        yield
+        return
+    token = _edition_active_job.set({'remaining': _EDITION_JOB_BYTES,
+                                     'deadline': time.monotonic() + _EDITION_JOB_SECONDS})
+    try:
+        yield
+    finally:
+        _edition_active_job.reset(token)
+
+
+def _edition_selected(task, o, root, folder):
+    return (task.get('task_id') == _EDITION_TASK and folder == root / 'Tasks' / _EDITION_TASK_FOLDER
+            and o.get('version') == 1 and o.get('execution_id') == _EDITION_EXECUTION)
+
+
+def edition_work_scope(task, o, assignment, root, folder, *, purpose='write'):
+    """Select the plan-bound physics workspace from the exact Task authority."""
+    if not _edition_selected(task, o, root, folder):
+        return None
+    aid = assignment['assignment_id']
+    ident(aid)
+    scope = f'{_EDITION_WORK}/{aid}'
+    if scope not in assignment['fit']['writes']:
+        return None
+    _edition_require(_edition_json(root, {'path': 'project.json'}).get('project_id') == _EDITION_PROJECT,
+                     'The project identity differs from the selected plan.')
+    _edition_json(root, _EDITION_PLAN)
+    stages = {'write': ('active',), 'result': ('active', 'finished'), 'observation': ('active', 'stopping', 'stopped')}
+    states = {'write': ('active',), 'result': ('active', 'completed'),
+              'observation': ('active', 'stop_requested', 'completed', 'stopped', 'failed')}
+    sid = assignment['subtask_id']
+    subtask = o['subtasks'].get(sid)
+    manager = o['assignments'].get(o['manager_id'])
+    _edition_require(o['stage'] in stages[purpose] and manager and manager['function'] == 'manager'
+                     and manager['state'] == 'active' and manager['generation'] == o['generation']
+                     and manager['native_id'] == o['writer'] and manager['native_receipt'] and manager['role_reads']
+                     and receipt(manager['native_receipt'], launch=True) == manager['native_id'],
+                     'The selected Task has no matching current manager and writer.')
+    _edition_require(o['assignments'].get(aid) == assignment and assignment['function'] in ('worker', 'implementer')
+                     and assignment['state'] in states[purpose] and assignment['generation'] == o['generation']
+                     and assignment['native_receipt'] and assignment['role_reads']
+                     and receipt(assignment['native_receipt'], launch=True) == assignment['native_id']
+                     and subtask and assignment['baseline'] == subtask['digest'] and assignment['round'] == subtask['round'],
+                     'The selected edition worker lacks matching native admission and current inputs.')
+    role_reads(manager, manager['role_reads'])
+    role_reads(assignment, assignment['role_reads'])
+    _edition_require(all(_EDITION_PLAN in refs for refs in (o['source_refs'], assignment['context'],
+                     subtask['baseline']['inputs']))
+                     and any(re.match(r'PLAN-20261115-1065D00E r2 / TASK-(?:00[1-9]|01[0-9]|02[0-6])\b', item)
+                             for item in subtask['baseline']['requirements']),
+                     'The approved plan and work operation are absent from the exact Task input.')
+    return scope
+
+
+def _edition_require(ok, message):
+    need(ok, 'ORCH_EDITION_ASSET', message)
+
+
+def _edition_read(root, raw, *, limit, expected=None, size=None, mode=None, pdf=False, capture=False, deadline=None):
+    """Read one confined descriptor and corroborate that its named file stayed current."""
+    hashed = hashlib.sha256()
+    data = bytearray() if capture else None
+    count = 0
+    job = _edition_active_job.get()
+    if job is not None:
+        limit = min(limit, job['remaining'])
+        deadline = min(deadline, job['deadline']) if deadline is not None else job['deadline']
+    try:
+        with _open_family_file(root, raw) as fd:
+            before = os.fstat(fd)
+            _edition_require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= limit,
+                             'Edition evidence exceeds its bounded regular-file grant: ' + raw)
+            _edition_require((size is None or size == before.st_size)
+                             and (mode is None or mode == stat.S_IMODE(before.st_mode)),
+                             'Edition evidence differs from the exact size or mode: ' + raw)
+            while True:
+                _edition_require(deadline is None or time.monotonic() < deadline,
+                                 'Edition evidence exceeded the current verification job time bound: ' + raw)
+                chunk = os.read(fd, min(65536, limit + 1 - count))
+                if not chunk:
+                    break
+                if pdf and count == 0:
+                    _edition_require(chunk.startswith(b'%PDF-'), 'Edition PDF signature differs: ' + raw)
+                count += len(chunk)
+                _edition_require(count <= limit, 'Edition evidence exceeded its remaining byte envelope: ' + raw)
+                hashed.update(chunk)
+                if data is not None:
+                    data.extend(chunk)
+            identity = _family_identity(before)
+            with _open_family_file(root, raw) as current:
+                need(count == before.st_size and identity == _family_identity(os.fstat(fd))
+                     == _family_identity(os.fstat(current)), 'ORCH_EVIDENCE_CHANGED',
+                     'Edition evidence changed during current-file inspection: ' + raw)
+    except OSError as exc:
+        raise OrchestrationError('ORCH_FILE', 'Cannot reopen confined edition evidence: ' + raw) from exc
+    actual = hashed.hexdigest()
+    if job is not None:
+        job['remaining'] -= count
+    need(expected is None or actual == expected, 'ORCH_EVIDENCE_CHANGED',
+         'Edition evidence bytes changed: ' + raw)
+    return data, actual, identity
+
+
+def _edition_decode(raw):
+    def pairs(items):
+        value = {}
+        for key, item in items:
+            _edition_require(key not in value, 'Duplicate edition evidence JSON field.')
+            value[key] = item
+        return value
+
+    def nonfinite(_):
+        raise OrchestrationError('ORCH_EDITION_ASSET', 'Nonfinite edition evidence JSON number.')
+
+    def finite_float(raw):
+        value = float(raw)
+        return value if math.isfinite(value) else nonfinite(raw)
+
+    try:
+        value = json.loads(raw, object_pairs_hook=pairs, parse_constant=nonfinite, parse_float=finite_float)
+    except (UnicodeError, ValueError, RecursionError) as exc:
+        if isinstance(exc, OrchestrationError):
+            raise
+        raise OrchestrationError('ORCH_EDITION_ASSET', 'Malformed edition evidence JSON.') from exc
+    _edition_require(isinstance(value, dict), 'Edition evidence must be one JSON object.')
+    return value
+
+
+def _edition_json(root, ref, *, limit=_EDITION_METADATA_BYTES):
+    if set(ref) != {'path'}:
+        evidence(ref)
+    data, _, _ = _edition_read(root, ref['path'], limit=limit, expected=ref.get('sha256'), capture=True)
+    return _edition_decode(data)
+
+
+def _edition_relative(raw, scope):
+    path = Path(raw)
+    parent = Path(scope)
+    return (path.as_posix() == raw and '..' not in path.parts and '\\' not in raw
+            and path.is_relative_to(parent) and path != parent)
+
+
+def _edition_kind(value, kind, fields, *, version=2):
+    keys(value, ('schema_version', 'kind', *fields.split()))
+    _edition_require(type(value['schema_version']) is int and value['schema_version'] == version
+                     and value['kind'] == kind, 'Unexpected edition evidence kind or version: ' + kind)
+    return value
+
+
+def _edition_product_root(work_kind, work_id, edition):
+    _edition_require(isinstance(edition, str) and re.fullmatch('[0-9a-f]{32}', edition),
+                     'Invalid immutable edition identity.')
+    if work_kind == 'manuscript':
+        _edition_require(work_id in _FAMILY_PDFS, 'Unknown logical manuscript.')
+        return f'aether-flow-ontology/editions/{work_id}/{edition}'
+    _edition_require(work_kind == 'research_pilot' and work_id == _EDITION_PILOT_ID,
+                     'Unknown research pilot.')
+    return f'{_EDITION_PILOT}/editions/{work_id}/{edition}'
+
+
+_EDITION_ROW_FIELDS = {
+    'asset': 'position role path sha256 bytes mode',
+    'coverage_interval': 'position first count receipt',
+    'part': 'position part_id title composition inputs label_inventory prerequisites content_map destination',
+    'part_result': 'position part_id candidate',
+    'release': 'position work_id accepted_edition expected_installed_descriptor predecessor_edition',
+    'installed_part': 'position part_id pdf bytes mode',
+    'alias': 'position work_id path expected_sha256 mode candidate_pdf predecessor_pdf',
+}
+
+
+class _EditionTable:
+    """Read one exact typed table through bounded position windows."""
+    def __init__(self, reader, ref, kind, subject, check_current):
+        evidence(ref)
+        self.read, self.ref, self.kind, self.subject = reader, ref, kind, subject
+        self.current = check_current
+        self.table = self._header()
+        self.count = self.table['count']
+
+    def _header(self):
+        root = _edition_kind(self.read(self.ref), 'ordered_table',
+                             'row_kind subject count root_node')
+        integer(root['count'])
+        _edition_require(root['row_kind'] == self.kind and root['subject'] == self.subject
+                         and (root['root_node'] is None) == (root['count'] == 0),
+                         'Edition table root or subject differs from the expected input.')
+        if root['root_node'] is not None:
+            evidence(root['root_node'])
+        return root
+
+    def _node(self, ref, first, count, opened):
+        evidence(ref)
+        path = ref['path'].casefold()
+        if path in opened:
+            seen_ref, seen_first, seen_count, node = opened[path]
+            _edition_require((ref, first, count) == (seen_ref, seen_first, seen_count),
+                             'Edition table reuses a node with another identity or range.')
+            return node
+        _edition_require(len(opened) < _EDITION_NODE_READS, 'Edition table window exceeded its node reads.')
+        node = self.read(ref)
+        kind = node.get('kind')
+        _edition_require(kind in ('branch', 'leaf'), 'Unsupported edition table node kind.')
+        member = 'children' if kind == 'branch' else 'rows'
+        keys(node, ('kind', 'first', 'count', member))
+        integer(node['first'], 1)
+        integer(node['count'], 1)
+        entries = node[member]
+        _edition_require((node['first'], node['count']) == (first, count) and isinstance(entries, list)
+                         and 1 <= len(entries) <= _EDITION_NODE_ITEMS, 'Edition node range or size differs.')
+        if kind == 'branch':
+            end = first
+            for row in entries:
+                keys(row, ('first', 'count', 'node')); integer(row['first'], 1); integer(row['count'], 1)
+                evidence(row['node'])
+                _edition_require(row['first'] == end and row['count'] < count,
+                                 'Edition table child ranges overlap or leave a gap.')
+                end += row['count']
+            _edition_require(end == first + count, 'Edition branch leaves an uncovered range.')
+        else:
+            _edition_require(len(entries) == count, 'Edition leaf leaves an uncovered row.')
+            for position, row in enumerate(entries, first):
+                keys(row, tuple(_EDITION_ROW_FIELDS[self.kind].split()))
+                integer(row['position'], 1)
+                _edition_require(row['position'] == position, 'Edition row position is duplicate or missing.')
+        opened[path] = (ref, first, count, node)
+        return node
+
+    def _row(self, position, opened):
+        ref, first, count = self.table['root_node'], 1, self.count
+        while True:
+            node = self._node(ref, first, count, opened)
+            if node['kind'] == 'leaf':
+                return node['rows'][position - first]
+            child = next(row for row in node['children'] if row['first'] <= position < row['first'] + row['count'])
+            ref, first, count = child['node'], child['first'], child['count']
+
+    def window(self, first, count, *, exact=True):
+        with _edition_job():
+            return self._window(first, count, exact=exact)
+
+    def _window(self, first, count, *, exact):
+        integer(first, 1); integer(count, 1)
+        _edition_require(count <= _EDITION_WINDOW and first + count - 1 <= self.count,
+                         'Edition window falls outside the exact bounded table.')
+        self.current()
+        opened = {}
+        rows = []
+        size = 2
+        for position in range(first, first + count):
+            row = self._row(position, opened)
+            size += len(json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode()) + bool(rows)
+            if size > _EDITION_WINDOW_BYTES:
+                _edition_require(rows and not exact, 'Edition row or selected window exceeds its output bound.')
+                break
+            rows.append(row)
+        for ref, _, _, _ in opened.values():
+            self.read(ref)
+        _edition_require(self._header() == self.table, 'Edition table changed during a window.')
+        self.current()
+        return rows
+
+    def __iter__(self):
+        first = 1
+        while first <= self.count:
+            rows = self.window(first, min(_EDITION_WINDOW, self.count - first + 1), exact=False)
+            yield from rows
+            first += len(rows)
+
+    def at(self, position):
+        return self.window(position, 1)[0]
+
+
+def _edition_binding(assignment, o, task_path):
+    return {'task_path': task_path, 'assignment': assignment['assignment_id'],
+            'actor': assignment['native_id'], 'execution': o['execution_id'], 'generation': o['generation']}
+
+
+def edition_admission_history(current, saved, assignment_id):
+    """Bind a captured admission to the same canonical event and actor history."""
+    saved_o, current_o = saved['orchestration'], current['orchestration']
+    saved_events, current_events = saved_o['events'], current_o['events']
+    _edition_require(saved['task_id'] == current['task_id'] == _EDITION_TASK
+                     and 0 < saved['revision'] <= current['revision']
+                     and saved_events and saved_events[-1]['revision'] <= saved['revision']
+                     and len(saved_events) <= len(current_events)
+                     and all(old == live for old, live in zip(saved_events, current_events)),
+                     'Captured edition admission is detached from the canonical Task event history.')
+    for aid in (assignment_id, saved_o['manager_id']):
+        old = saved_o['assignments'].get(aid)
+        live = current_o['assignments'].get(aid)
+        _edition_require(old is not None and live is not None
+                         and all(old[k] == live[k] for k in ('native_id', 'native_receipt', 'role_reads',
+                                                            'baseline', 'round', 'role', 'fit', 'context', 'generation')),
+                         'Captured edition admission changes a canonical native, role, or input binding.')
+
+
+def _edition_policy_ref(o, assignment, root, folder):
+    """Select a manager artifact already in both the baseline and native packet."""
+    subtask = o['subtasks'].get(assignment['subtask_id'])
+    if subtask is None:
+        return None
+    baseline = subtask['baseline']['inputs']
+    candidate = []
+    for artifact_id, row in o['artifacts'].items():
+        if not artifact_id.startswith('edition-asset-policy-'):
+            continue
+        ref = {'path': (folder / row['path']).relative_to(root).as_posix(), 'sha256': row['sha256']}
+        if ref not in baseline and ref not in assignment['context']:
+            continue
+        _edition_require(ref in baseline and ref in assignment['context']
+                         and row['assignment_id'] == o['manager_id'] and row['generation'] == o['generation'],
+                         'Edition asset policy must be registered by the current manager and bound in both inputs.')
+        candidate.append(ref)
+    _edition_require(len(candidate) <= 1, 'The assignment selects more than one edition asset policy.')
+    return candidate[0] if candidate else None
+
+
+class _EditionAssetEvidence:
+    """Current Task, immutable producer records, and actual physical asset checks."""
+    def __init__(self, task, o, assignment, root, folder, policy_ref, inspection):
+        self.root, self.task, self.o, self.assignment = root, task, o, assignment
+        self.folder = folder
+        self.task_path = (folder / 'task.json').relative_to(root).as_posix()
+        self.binding = _edition_binding(assignment, o, self.task_path)
+        self.scope = edition_work_scope(task, o, assignment, root, folder, purpose=inspection)
+        _edition_require(self.scope is not None, 'No exact current edition work grant.')
+        self.anchors = (policy_ref, _EDITION_PLAN)
+        self.policy = _edition_kind(_edition_json(root, policy_ref), 'edition_asset_policy',
+                                    'project plan task_path task_id execution generation manager_assignment '
+                                    'manager_actor subtask operation allowed_roles', version=1)
+        expected = {'project': _EDITION_PROJECT, 'plan': _EDITION_PLAN, 'task_path': self.task_path,
+                    'task_id': _EDITION_TASK, 'execution': o['execution_id'], 'generation': o['generation'],
+                    'manager_assignment': o['manager_id'], 'manager_actor': o['writer'],
+                    'subtask': assignment['subtask_id']}
+        strings(self.policy['allowed_roles'], nonempty=True)
+        _edition_require(all(self.policy[k] == v for k, v in expected.items())
+                         and type(self.policy['generation']) is int
+                         and self.policy['operation'] in _EDITION_OPERATIONS
+                         and assignment['role']['name'] in self.policy['allowed_roles'],
+                         'The registered policy does not select this exact Task, manager, operation, and role.')
+        role(assignment['role'], root)
+        role(o['assignments'][o['manager_id']]['role'], root)
+        self.source, (data, _, self.stamp) = _edition_task_read(root, task, self.task_path)
+        current = _edition_decode(data)
+        _edition_require(current == task, 'Edition result is detached from the exact canonical Task state.')
+
+    def current(self):
+        try:
+            with _open_family_file(self.root, self.source) as fd:
+                same = _family_identity(os.fstat(fd)) == self.stamp
+        except OSError as exc:
+            raise OrchestrationError('ORCH_EVIDENCE_CHANGED', 'The bound canonical Task became unavailable.') from exc
+        need(same, 'ORCH_EVIDENCE_CHANGED', 'The bound canonical Task changed during edition evidence inspection.')
+        for ref in self.anchors:
+            _edition_read(self.root, ref['path'], limit=_EDITION_METADATA_BYTES, expected=ref['sha256'])
+
+    def owned_json(self, ref, *, scope=None, limit=_EDITION_METADATA_BYTES):
+        evidence(ref)
+        scope = self.scope if scope is None else scope
+        _edition_require(_edition_relative(ref['path'], scope), 'Edition evidence is outside its exact owner scope.')
+        return _edition_json(self.root, ref, limit=limit)
+
+    def _input_path(self, ref):
+        evidence(ref)
+        allowed = [self.scope, *self.assignment['fit']['reads']]
+        _edition_require(any(ref['path'] == path or _edition_relative(ref['path'], path) for path in allowed),
+                         'Edition input is outside its exact assignment reads.')
+        return ref['path']
+
+    def input_json(self, ref):
+        self._input_path(ref)
+        return _edition_json(self.root, ref)
+
+    def input_evidence(self, ref):
+        _edition_read(self.root, self._input_path(ref), limit=_EDITION_METADATA_BYTES, expected=ref['sha256'])
+
+    def table(self, ref, row_kind, subject, *, owned=False):
+        return _EditionTable(self.owned_json if owned else self.input_json, ref, row_kind, subject, self.current)
+
+    def admission(self, ref, binding, *, current_worker, before_revision=None):
+        keys(binding, ('task_path', 'assignment', 'actor', 'execution', 'generation'))
+        _edition_require(binding['task_path'] == self.task_path and binding['execution'] == _EDITION_EXECUTION
+                         and type(binding['generation']) is int, 'Edition admission selects a different Task.')
+        ident(binding['assignment'])
+        scope = f"{_EDITION_WORK}/{binding['assignment']}"
+        saved = self.owned_json(ref, scope=scope, limit=_EDITION_TASK_BYTES)
+        integer(saved.get('revision'), 1)
+        _edition_require(saved['revision'] <= self.task['revision'] and saved.get('task_id') == _EDITION_TASK,
+                         'Edition admission does not select a retained revision of this Task.')
+        if before_revision is not None:
+            _edition_require(saved['revision'] < before_revision,
+                             'The publication approval must follow the admitted publisher revision.')
+        o = saved.get('orchestration')
+        _edition_require(isinstance(o, dict), 'Edition admission lacks orchestration provenance.')
+        validate(o)
+        a = o['assignments'].get(binding['assignment'])
+        _edition_require(a is not None and _edition_binding(a, o, self.task_path) == binding
+                         and edition_work_scope(saved, o, a, self.root, self.folder) == scope,
+                         'Edition record has no exact retained native admission.')
+        edition_admission_history(self.task, saved, binding['assignment'])
+        if current_worker:
+            _edition_require(binding == self.binding and o['manager_id'] == self.o['manager_id']
+                             and o['writer'] == self.o['writer']
+                             and all(a[k] == self.assignment[k] for k in
+                                     ('native_receipt', 'role_reads', 'baseline', 'round', 'role', 'fit', 'context')),
+                             'Edition producer admission differs from the current owner or inputs.')
+        return scope
+
+
+def _edition_part_id(position):
+    integer(position, 1)
+    return f'part-{position:04d}'
+
+
+def _edition_manifest(check, ref):
+    m = _edition_kind(check.input_json(ref), 'edition_manifest',
+                      'schema owner work_kind work_id edition_id title reader_profile stage_root parts '
+                      'logical_composition explanation guide companions predecessor_edition runtime_profile', version=3)
+    _edition_require(m['schema'] == _EDITION_MANIFEST_SCHEMA, 'Edition manifest selected an unknown schema.')
+    check.input_evidence(m['schema'])
+    prefix = _edition_product_root(m['work_kind'], m['work_id'], m['edition_id'])
+    return m, prefix
+
+
+def _edition_pdf_asset(position, role, ref, size, mode):
+    evidence(ref); integer(size, 1); integer(mode)
+    _edition_require(mode <= 0o777 and ref['path'].endswith('.pdf'), 'Edition PDF has an invalid mode or name.')
+    return {'position': position, 'role': role, **ref, 'bytes': size, 'mode': mode}
+
+
+_EDITION_PART_FIELDS = (
+    'owner owner_admission manifest position part_id declaration implementation runtime observed_inputs '
+    'compile_run label_query_run pdf pdf_bytes page_count page_index accounting state failure'
+)
+
+
+def _edition_part(check, ref, manifest, m, position, declaration, *, staging, admission=None, available=True):
+    part = _edition_kind(check.input_json(ref), 'part_candidate', _EDITION_PART_FIELDS)
+    integer(part['position'], 1)
+    if admission is not None:
+        _edition_require(part['owner_admission'] == admission, 'Edition part uses another producer admission.')
+    _edition_require(part['owner'] == m['owner'] and part['manifest'] == manifest
+                     and part['runtime'] == m['runtime_profile'] and part['position'] == position
+                     and part['part_id'] == declaration['part_id'] == _edition_part_id(position)
+                     and check.input_json(part['declaration']) == declaration,
+                     'Edition part does not bind the selected exact manifest declaration.')
+    if available:
+        _edition_require(part['state'] == 'pending_review' and part['failure'] is None,
+                         'Edition part is unfinished or has a recorded failure.')
+        for name in ('implementation', 'runtime', 'observed_inputs', 'compile_run', 'label_query_run', 'page_index', 'accounting'):
+            check.input_evidence(part[name])
+        integer(part['page_count'], 1)
+        evidence(part['pdf'])
+        _edition_require(_edition_relative(ref['path'], staging)
+                         and Path(part['pdf']['path']).parent == Path(ref['path']).parent
+                         and Path(part['pdf']['path']).name == part['part_id'] + '.pdf',
+                         'Edition candidate PDF is not the exact staged part destination.')
+    return part
+
+
+def _edition_build_rows(check, asset_set, partial):
+    _edition_require(asset_set['journal'] is None, 'A staged build has no publication journal.')
+    manifest = asset_set['request']
+    m, product = _edition_manifest(check, manifest)
+    staging = m['stage_root']
+    _edition_require(m['owner'] == check.binding and _edition_relative(manifest['path'], check.scope)
+                     and _edition_relative(staging, check.scope), 'Edition build manifest exceeds its current scope.')
+    declarations = check.table(m['parts'], 'part', m['logical_composition'], owned=True)
+    _edition_require(declarations.count > 0, 'Edition build has no declared parts.')
+    record = asset_set['owner_record']
+    owner = check.owned_json(record)
+    check.admission(owner.get('owner_admission'), check.binding, current_worker=True)
+    if owner.get('kind') == 'part_candidate':
+        integer(owner.get('position'), 1)
+        position = owner['position']
+        declaration = declarations.at(position)
+        available = owner.get('state') == 'pending_review'
+        part = _edition_part(check, record, manifest, m, position, declaration, staging=staging, available=available)
+        _edition_require(declaration['destination'] == f"{product}/{part['part_id']}.pdf"
+                         and (available or partial and part['state'] in ('failed', 'cancelled')),
+                         'The selected part is unfinished or outside its derived destination.')
+        if available:
+            yield _edition_pdf_asset(1, 'part_pdf', part['pdf'], part['pdf_bytes'], 0o644)
+        else:
+            yield None
+        return
+    _edition_kind(owner, 'edition_candidate', 'owner owner_admission manifest work_id edition_id part_results accounting')
+    _edition_require(owner['owner'] == check.binding and owner['manifest'] == manifest
+                     and all(owner[k] == m[k] for k in ('work_id', 'edition_id')),
+                     'Edition candidate differs from the selected owner, manifest, or edition.')
+    check.input_evidence(owner['accounting'])
+    results = check.table(owner['part_results'], 'part_result', manifest, owned=True)
+    _edition_require(results.count <= declarations.count and (partial or results.count == declarations.count),
+                     'Edition candidate does not cover the complete declared part set.')
+    expected = iter(results)
+    for position, declaration in enumerate(declarations, 1):
+        part_id = _edition_part_id(position)
+        _edition_require(declaration['part_id'] == part_id and declaration['destination'] == f'{product}/{part_id}.pdf',
+                         'Edition part destination or ordinal differs from its approved derivation.')
+        result = next(expected, None)
+        if result is None:
+            yield None
+            continue
+        _edition_require(result['position'] == position and result['part_id'] == part_id,
+                         'Edition candidate part membership differs from the declaration.')
+        part = _edition_part(check, result['candidate'], manifest, m, position, declaration,
+                             staging=staging, admission=owner['owner_admission'])
+        yield _edition_pdf_asset(position, 'part_pdf', part['pdf'], part['pdf_bytes'], 0o644)
+
+
+def _edition_publication_request(check, asset_set, *, approval_revision=None):
+    request = _edition_kind(check.owned_json(asset_set['request']), 'publication_request',
+                            'publication_id owner owner_admission baseline round target expected_pointer '
+                            'family_candidate release_set aliases internal_acceptance')
+    identity = request['publication_id']
+    _edition_require(isinstance(identity, str) and re.fullmatch('[0-9a-f]{32}', identity),
+                     'Invalid edition publication identity.')
+    _edition_require(request['owner'] == check.binding and request['baseline'] == check.assignment['baseline']
+                     and type(request['round']) is int and request['round'] == check.assignment['round']
+                     and request['target'] in (_FAMILY_FILE, _EDITION_PILOT_POINTER)
+                     and request['target'] in check.assignment['fit']['writes']
+                     and asset_set['owner_record'] == request['family_candidate'],
+                     'Publication request differs from the exact worker, stage, target, or candidate.')
+    check.admission(request['owner_admission'], check.binding, current_worker=True,
+                    before_revision=approval_revision)
+    check.input_json(request['internal_acceptance'])
+    pointer = request['expected_pointer']
+    if request['target'] == _EDITION_PILOT_POINTER and pointer == {'path': _EDITION_PILOT_POINTER, 'expected': 'absent'}:
+        return request
+    keys(pointer, ('path', 'sha256', 'mode')); digest(pointer['sha256']); integer(pointer['mode'])
+    _edition_require(pointer['path'] == request['target'] and pointer['mode'] <= 0o777,
+                     'Publication pointer preimage differs from the exact target.')
+    return request
+
+
+def _edition_published_parts(check, row, chain, kind):
+    accepted_ref = row['accepted_edition']
+    accepted = _edition_kind(check.input_json(accepted_ref), 'accepted_edition',
+                             'owner owner_admission manifest work_id edition_id part_results reconstruction '
+                             'fidelity layout internal_acceptance reading_guide companions')
+    promoter_scope = check.admission(accepted['owner_admission'], accepted['owner'], current_worker=False)
+    _edition_require(_edition_relative(accepted_ref['path'], promoter_scope),
+                     'Accepted edition lies outside its own producer scope.')
+    manifest = accepted['manifest']
+    m, product = _edition_manifest(check, manifest)
+    decision = _edition_kind(check.input_json(accepted['internal_acceptance']), 'internal_acceptance',
+                             'manager manager_admission package candidate reconstruction fidelity layout criteria')
+    _edition_require(all(decision[name] == accepted[name] for name in ('reconstruction', 'fidelity', 'layout')),
+                     'Accepted edition changes the exact reviewed evidence.')
+    candidate_ref = decision['candidate']
+    candidate = _edition_kind(check.input_json(candidate_ref), 'edition_candidate',
+                              'owner owner_admission manifest work_id edition_id part_results accounting')
+    builder_scope = check.admission(candidate['owner_admission'], candidate['owner'], current_worker=False)
+    _edition_require(candidate['owner'] == m['owner'] and candidate['manifest'] == manifest
+                     and all(candidate[name] == accepted[name] for name in ('work_id', 'edition_id', 'part_results'))
+                     and _edition_relative(candidate_ref['path'], builder_scope)
+                     and _edition_relative(manifest['path'], builder_scope)
+                     and _edition_relative(m['stage_root'], builder_scope),
+                     'Accepted edition is detached from its exact retained build candidate and source owner.')
+    _edition_require(m['work_kind'] == kind and m['work_id'] == row['work_id'] == accepted['work_id']
+                     and m['edition_id'] == accepted['edition_id']
+                     and m['predecessor_edition'] == row['predecessor_edition']
+                     and product in check.assignment['fit']['writes'],
+                     'Released edition lacks its exact retained producer or dedicated destination grant.')
+    for name in ('reconstruction', 'fidelity', 'layout', 'internal_acceptance'):
+        check.input_json(accepted[name])
+    if row['predecessor_edition'] is not None:
+        check.input_json(row['predecessor_edition'])
+    ref = row['expected_installed_descriptor']
+    descriptor = _edition_kind(check.input_json(ref), 'published_edition',
+                               'owner accepted_edition work_id edition_id package_root installed_parts '
+                               'reading_guide companions predecessor_edition')
+    _edition_require(descriptor['owner'] == check.binding and descriptor['accepted_edition'] == accepted_ref
+                     and descriptor['work_id'] == m['work_id'] and descriptor['edition_id'] == m['edition_id']
+                     and descriptor['package_root'] == product
+                     and descriptor['predecessor_edition'] == row['predecessor_edition']
+                     and descriptor['reading_guide'] == accepted['reading_guide'] == m['guide']
+                     and descriptor['companions'] == accepted['companions'] == m['companions'],
+                     'Publication descriptor changes the accepted edition provenance or membership.')
+    evidence(chain)
+    _edition_require(chain['sha256'] == ref['sha256'] and Path(chain['path']).parent == Path(product),
+                     'The selected pointer does not identify the exact expected installed descriptor.')
+    declarations = check.table(m['parts'], 'part', m['logical_composition'])
+    results = check.table(accepted['part_results'], 'part_result', manifest)
+    installed = check.table(descriptor['installed_parts'], 'installed_part', accepted_ref)
+    _edition_require(0 < declarations.count == results.count == installed.count,
+                     'The installed edition does not cover exactly the accepted parts.')
+    for declaration, result, item in zip(declarations, results, installed, strict=True):
+        position = declaration['position']
+        part_id = _edition_part_id(position)
+        _edition_require(declaration['part_id'] == result['part_id'] == item['part_id'] == part_id,
+                         'Installed part ordinal differs from its accepted declaration.')
+        part = _edition_part(check, result['candidate'], manifest, m, position, declaration,
+                             staging=m['stage_root'], admission=candidate['owner_admission'])
+        asset = _edition_pdf_asset(position, 'installed_pdf', item['pdf'], item['bytes'], item['mode'])
+        _edition_require(asset['path'] == declaration['destination'] == f'{product}/{part_id}.pdf'
+                         and asset['sha256'] == part['pdf']['sha256'] and asset['bytes'] == part['pdf_bytes'],
+                         'Installed part bytes or paths differ from the exact reviewed part.')
+        yield asset, part['pdf']
+
+
+def _edition_publication_rows(check, asset_set, request):
+    family = request['target'] == _FAMILY_FILE
+    kind = 'manuscript' if family else 'research_pilot'
+    expected_ids = set(_FAMILY_PDFS) if family else {_EDITION_PILOT_ID}
+    pointer = check.input_json(request['family_candidate'])
+    _edition_require(type(pointer.get('schema_version')) is int and pointer['schema_version'] == 3
+                     and pointer.get('kind') == ('family' if family else 'research_manifest')
+                     and isinstance(pointer.get('documents'), list)
+                     and (not family or pointer.get('publication_id') == request['publication_id'])
+                     and (family or pointer.get('problem_id') == 'observer-rest-projector'),
+                     'Publication candidate selects another logical pointer or request.')
+    selected = {}
+    for document in pointer['documents']:
+        work_id = document.get('document_id')
+        if work_id in expected_ids:
+            field = 'current_edition' if family else 'edition'
+            _edition_require(work_id not in selected and document.get(field) is not None,
+                             'Publication candidate repeats or omits a selected edition.')
+            selected[work_id] = document[field]
+    _edition_require(selected.keys() == expected_ids and (not family or len(pointer['documents']) == len(expected_ids)),
+                     'Publication candidate omits or replaces a required logical work.')
+    subject = request['family_candidate']
+    release = check.table(request['release_set'], 'release', subject, owned=True)
+    aliases = check.table(request['aliases'], 'alias', subject, owned=True)
+    alias_paths = _FAMILY_PDFS if family else {_EDITION_PILOT_ID: _EDITION_PILOT_PDF}
+    _edition_require(release.count == len(expected_ids) and aliases.count == len(alias_paths),
+                     'Publication release/alias coverage differs from its fixed roster.')
+    first_parts = {}
+    position = 0
+    for row in release:
+        work_id = row['work_id']
+        _edition_require(work_id in expected_ids and work_id not in first_parts,
+                         'Publication release contains a duplicate or unexpected logical work.')
+        for asset, staged in _edition_published_parts(check, row, selected[work_id], kind):
+            position += 1
+            first_parts.setdefault(work_id, (asset, staged))
+            yield dict(asset, position=position), None
+    seen = set()
+    for alias in aliases:
+        work_id = alias['work_id']
+        _edition_require(work_id in first_parts and work_id not in seen and alias['path'] == alias_paths[work_id]
+                         and alias['path'] in check.assignment['fit']['writes'],
+                         'Publication alias lacks its exact fixed legacy grant or repeats a work.')
+        seen.add(work_id)
+        asset, staged = first_parts[work_id]
+        predecessor = alias['predecessor_pdf']
+        evidence(predecessor)
+        _edition_require(alias['candidate_pdf'] in (staged, {k: asset[k] for k in ('path', 'sha256')})
+                         and predecessor['path'] != alias['path'] and predecessor['sha256'] == alias['expected_sha256']
+                         and any(predecessor['path'] == path or _edition_relative(predecessor['path'], path)
+                                 for path in check.assignment['fit']['reads']),
+                         'Publication alias does not match the accepted first part or kept predecessor.')
+        _edition_read(check.root, predecessor['path'], limit=_EDITION_JOB_BYTES,
+                      expected=predecessor['sha256'], pdf=True, deadline=time.monotonic() + _EDITION_JOB_SECONDS)
+        position += 1
+        ref = {'path': alias['path'], 'sha256': asset['sha256']}
+        preimage = {'path': alias['path'], 'sha256': alias['expected_sha256'], 'mode': alias['mode']}
+        yield _edition_pdf_asset(position, 'legacy_pdf', ref, asset['bytes'], alias['mode']), preimage
+
+
+def _edition_publication_checkpoints(check, asset_set, request):
+    return _publication_evidence.checkpoints(
+        check, asset_set, request, kind=_edition_kind, integer=integer, require=_edition_require,
+        record=_edition_json, read=_edition_read, decode=_edition_decode, keys=keys, text=text,
+        limit=_EDITION_METADATA_BYTES)
+
+
+def _publication_references(values, task, o, sid, root, folder, result=None):
+    return _publication_evidence.references(
+        values, task, o, sid, root, folder, result, selected=_edition_selected,
+        policy_ref=_edition_policy_ref, checker=_EditionAssetEvidence, evidence=evidence_current,
+        record=_edition_json, read=_edition_read, publication_request=_edition_publication_request,
+        journal=_edition_publication_checkpoints, kind=_edition_kind, require=_edition_require)
+
+
+def _edition_publication_observed(check, asset_set, request, partial):
+    expected = iter(_edition_publication_rows(check, asset_set, request))
+    next_asset = next(expected, None)
+    pointer_prepared = pointer_committed = False
+    first = True
+    for leaf in _edition_publication_checkpoints(check, asset_set, request):
+        phase, operation = leaf['phase'], leaf['unit']['operation']
+        _edition_require(phase in ('prepared', 'installing', 'pointer_prepared', 'pointer_committed',
+                                   'synchronizing_aliases', 'published', 'partial_or_blocked'),
+                         'Unknown current publication journal phase.')
+        if first:
+            _edition_require(phase == 'prepared' and operation == 'prepare', 'Publication journal has no exact preparation.')
+            first = False
+        if operation in ('install_part', 'sync_alias'):
+            _edition_require(next_asset is not None, 'Publication journal has unexpected or duplicate changed assets.')
+            item, preimage = next_asset
+            alias = operation == 'sync_alias'
+            _edition_require((item['role'] == 'legacy_pdf') == alias == pointer_committed
+                             and phase == ('synchronizing_aliases' if alias else 'installing')
+                             and leaf['unit']['position'] == item['position']
+                             and leaf['postimage'] == {k: item[k] for k in ('path', 'sha256', 'mode')}
+                             and leaf['preimage'] == (preimage if alias else {'path': item['path'], 'expected': 'absent'}),
+                             'Publication file operation does not match the current requested pre/postimage.')
+            yield item
+            next_asset = next(expected, None)
+        elif operation in ('prepare_pointer', 'commit_pointer'):
+            prepared = operation == 'prepare_pointer'
+            _edition_require((next_asset is None or next_asset[0]['role'] == 'legacy_pdf')
+                             and not pointer_committed and pointer_prepared != prepared
+                             and phase == ('pointer_prepared' if prepared else 'pointer_committed')
+                             and leaf['unit']['position'] == 0 and leaf['preimage'] == request['expected_pointer'],
+                             'Publication pointer operation precedes complete part installation or its required preparation.')
+            post = leaf['postimage']
+            keys(post, ('path', 'sha256', 'mode')); integer(post['mode'])
+            _edition_require(post['path'] == request['target'] and post['sha256'] == request['family_candidate']['sha256']
+                             and post['mode'] == request['expected_pointer'].get('mode', 0o644),
+                             'Publication journal pointer postimage differs from the exact request.')
+            pointer_prepared = True
+            if not prepared:
+                pointer_committed = True
+                _edition_read(check.root, post['path'], limit=_EDITION_METADATA_BYTES,
+                              expected=post['sha256'], mode=post['mode'])
+    if not pointer_committed:
+        prior = request['expected_pointer']
+        if 'sha256' in prior:
+            _edition_read(check.root, prior['path'], limit=_EDITION_METADATA_BYTES,
+                          expected=prior['sha256'], mode=prior['mode'])
+        else:
+            _edition_require(not os.path.lexists(confined(check.root, prior['path'])),
+                             'An unobserved edition pointer has appeared.')
+    if partial:
+        _edition_require(phase != 'published', 'Completed publication must use the complete result route.')
+        while next_asset is not None:
+            yield None
+            next_asset = next(expected, None)
+    else:
+        _edition_require(phase == 'published' and operation == 'finish' and pointer_committed and next_asset is None,
+                         'Publication journal does not establish the complete ordered installation and pointer.')
+        pointer = check.input_json(request['family_candidate'])
+        for document in pointer['documents']:
+            installed = document.get('current_edition' if request['target'] == _FAMILY_FILE else 'edition')
+            if installed is not None:
+                check.input_json(installed)
+
+
+def _edition_coverage(check, asset_set, *, partial, expected):
+    operation = check.policy['operation']
+    subject = asset_set['owner_record']
+    binding = {'owner': check.binding, 'baseline': check.assignment['baseline'], 'round': check.assignment['round']}
+    read_checkpoint = lambda ref: _edition_kind(
+        check.owned_json(ref), 'coverage_checkpoint',
+        'operation subject table owner baseline round next_position verified_intervals previous state')
+    checkpoint = read_checkpoint(asset_set['coverage'])
+    table = check.table(checkpoint['table'], 'asset', asset_set['request'], owned=True)
+    expected_header = dict(binding, operation=operation, subject=subject, table=table.ref)
+    integer(checkpoint['next_position'], 1); integer(checkpoint['round'], 1)
+    boundary = checkpoint['next_position']
+    _edition_require(all(checkpoint[k] == v for k, v in expected_header.items())
+                     and checkpoint['state'] == ('pending' if partial else 'complete')
+                     and boundary <= table.count + 1
+                     and (partial or 0 < table.count == boundary - 1),
+                     'Edition coverage checkpoint is stale or incomplete for this result.')
+    prior_bound, prior_rows = 1, iter(())
+    if checkpoint['previous'] is not None:
+        previous = read_checkpoint(checkpoint['previous'])
+        integer(previous['next_position'], 1); integer(previous['round'], 1)
+        prior_bound = previous['next_position']
+        _edition_require(all(previous[k] == v for k, v in expected_header.items())
+                         and previous['state'] == 'pending' and prior_bound < boundary,
+                         'Coverage continuation does not extend the exact prior checkpoint.')
+        prior_rows = iter(check.table(previous['verified_intervals'], 'coverage_interval', table.ref, owned=True))
+    intervals = check.table(checkpoint['verified_intervals'], 'coverage_interval', table.ref, owned=True)
+    expected_rows = iter(expected)
+    current = 1
+    for interval in intervals:
+        first, count = interval['first'], interval['count']
+        integer(first, 1); integer(count, 1)
+        _edition_require(first == current and count <= _EDITION_WINDOW and first + count <= boundary,
+                         'Edition coverage duplicates, omits, or exceeds a checked range.')
+        if first < prior_bound:
+            _edition_require(first + count <= prior_bound and next(prior_rows, None) == interval,
+                             'Edition coverage altered a previously credited interval.')
+        receipt_value = _edition_kind(check.owned_json(interval['receipt']), 'physics_edition_asset_interval',
+                                     'table subject request owner baseline round first count', version=1)
+        for key in ('round', 'first', 'count'):
+            integer(receipt_value[key], 1)
+        expected_receipt = dict(binding, table=table.ref, subject=subject,
+                                request=asset_set['request'], first=first, count=count)
+        _edition_require(all(receipt_value[k] == v for k, v in expected_receipt.items()),
+                         'Verified interval is detached from this exact request, producer, and table.')
+        with _edition_job():
+            for row in table.window(first, count):
+                integer(row['bytes'], 1); integer(row['mode'])
+                _edition_require(row == next(expected_rows, None)
+                                 and row['role'] in _EDITION_OPERATIONS[operation],
+                                 'Covered asset is missing, substituted, or outside the exact owner output.')
+                _edition_read(check.root, row['path'], limit=_EDITION_JOB_BYTES, expected=row['sha256'],
+                              size=row['bytes'], mode=row['mode'], pdf=True)
+            check.current()
+        current += count
+    _edition_require(current == boundary and next(prior_rows, None) is None,
+                     'Edition intervals do not establish the exact checkpoint prefix.')
+    while current <= table.count:
+        window = table.window(current, min(_EDITION_WINDOW, table.count - current + 1))
+        for row in window:
+            integer(row['bytes'], 1); integer(row['mode'])
+            _edition_require(row == next(expected_rows, None), 'Pending asset table changes the expected membership.')
+        current += len(window)
+    sentinel = object()
+    once = next(expected_rows, sentinel)
+    if partial:
+        _edition_require((once is None or once is sentinel) and all(row is None for row in expected_rows),
+                         'Partial asset report omits an attributable known output.')
+    else:
+        _edition_require(once is sentinel, 'Edition result omits an expected live asset.')
+    _edition_require(read_checkpoint(asset_set['coverage']) == checkpoint,
+                     'Edition coverage checkpoint changed during current-byte inspection.')
+    check.current()
+
+
+def _edition_asset_references(values, task, o, assignment, root, folder, *,
+                              inspection, require_receipt=False, approved_changes=None):
+    if not assignment or not _edition_selected(task, o, root, folder):
+        return False
+    policy = _edition_policy_ref(o, assignment, root, folder)
+    evidence_list(values)
+    prefix = _EDITION_WORK + '/'
+    markers = [ref for ref in values if ref['path'].startswith(prefix)
+               and len(Path(ref['path']).parts) >= 7 and Path(ref['path']).parts[5] == 'asset-sets']
+    if not markers:
+        _edition_require(not (require_receipt and policy), 'Selected edition asset result requires its exact receipt.')
+        return False
+    _edition_require(policy is not None and len(markers) == 1,
+                     'Edition asset evidence requires one exact registered manager policy and receipt.')
+    marker = markers[0]
+    if approved_changes is not None:
+        _edition_require(marker in approved_changes, 'Verification references an unrecorded edition asset set.')
+    check = _EditionAssetEvidence(task, o, assignment, root, folder, policy, inspection)
+    _edition_require(Path(marker['path']).parent == Path(check.scope) / 'asset-sets'
+                     and re.fullmatch(r'[A-Za-z0-9_-]+\.json', Path(marker['path']).name),
+                     'Edition asset receipt is outside its exact producer namespace.')
+    asset_set = _edition_kind(check.owned_json(marker), 'physics_edition_asset_set',
+                              'policy binding purpose baseline round request owner_record journal coverage', version=1)
+    check.owned_json(asset_set['request'])
+    check.input_evidence(asset_set['owner_record'])
+    check.anchors = (*check.anchors, asset_set['request'], asset_set['owner_record'])
+    operation = check.policy['operation']
+    partial = asset_set['purpose'] == 'partial_observation'
+    integer(asset_set['round'], 1)
+    _edition_require(asset_set['policy'] == policy and asset_set['binding'] == check.binding
+                     and asset_set['baseline'] == assignment['baseline'] and asset_set['round'] == assignment['round']
+                     and (asset_set['purpose'] == operation or partial and inspection == 'observation'),
+                     'Edition asset receipt changes the exact owner, inputs or allowed operation.')
+    if operation == 'part_build':
+        rows = _edition_build_rows(check, asset_set, partial)
+    else:
+        rows = _edition_publication_observed(check, asset_set, _edition_publication_request(check, asset_set), partial)
+    _edition_coverage(check, asset_set, partial=partial, expected=rows)
+    _edition_require(check.owned_json(marker) == asset_set, 'Edition asset receipt changed during inspection.')
+    check.current()
+    for ref in values:
+        if ref != marker:
+            evidence(ref, root)
+    return True
+
+
+
 def observed_changes(values, task, o, assignment, root, folder):
     """Reopen known changed files during an actual stop, including a partial CAS."""
+    if _edition_asset_references(values, task, o, assignment, root, folder, inspection='observation'):
+        return
     if not _selected_family_assignment(task, o, assignment, root, folder):
         evidence_list(values, root)
         return
@@ -1072,12 +1985,408 @@ def _final_source_references(values, result, task, o, root, folder, *, field, no
     return True
 
 
+_EDITION_INSPECTION_MANAGER = 'HUMAN-READABLE-MANAGER-G2'
+_EDITION_INSPECTION_WRITER = '/root/human_readable_manager_g2'
+_EDITION_INSPECTION_TASK_PROVIDER = '.agents/skills/agent-task/scripts/task_state.py'
+_EDITION_INSPECTION_ORCH_PROVIDER = '.agents/skills/agent-task/scripts/orchestration_state.py'
+_EDITION_INSPECTION_APP_PINS = '.agents/skills/ontology/assets/project-app/owner-compatibility.json'
+_EDITION_INSPECTION_OPERANDS = (
+    _EDITION_INSPECTION_TASK_PROVIDER,
+    _EDITION_INSPECTION_ORCH_PROVIDER,
+    '.agents/skills/collaborate/scripts/collaboration_task.py',
+    '.agents/skills/collaborate/scripts/collaboration_install.py',
+    _EDITION_INSPECTION_APP_PINS,
+    '.agents/skills/ontology/explorer/assets/manifest.json',
+)
+_EDITION_INSPECTION_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-analytical-cutover')
+_EDITION_INSPECTION_CODE = 'ORCH_EDITION_INSPECTION_PROOF'
+
+
+def _edition_inspection_provider(root):
+    """Bind the installation or the App's reviewed private Task owner copy."""
+    provider = Path(__file__).resolve()
+    if root != root.resolve():
+        return False
+    if provider == root / _EDITION_INSPECTION_ORCH_PROVIDER:
+        return True
+    mirror = provider.parents[4]
+    if (not mirror.name.startswith('sys4ai-app-owner-')
+            or provider != mirror / _EDITION_INSPECTION_ORCH_PROVIDER
+            or stat.S_IMODE(mirror.stat().st_mode) != 0o700
+            or Path(sys.argv[0]) != mirror / _EDITION_INSPECTION_TASK_PROVIDER):
+        return False
+    manifest = _edition_json(root, {'path': _EDITION_INSPECTION_APP_PINS})
+    row = manifest.get('owners', {}).get('task', {})
+    if row.get('entry') != _EDITION_INSPECTION_TASK_PROVIDER:
+        return False
+    for path in (_EDITION_INSPECTION_TASK_PROVIDER, _EDITION_INSPECTION_ORCH_PROVIDER):
+        pin = row.get('files', {}).get(path)
+        digest(pin)
+        _edition_read(root, path, limit=_EDITION_METADATA_BYTES, expected=pin)
+        _edition_read(mirror, path, limit=_EDITION_METADATA_BYTES, expected=pin)
+    return True
+
+
+def _edition_inspection_event(o, kind, data, *, revision=None, exact_hash=None):
+    matches = []
+    for position, event in enumerate(o['events']):
+        if (event['kind'] != kind or event['data'] != data
+                or event['actor'] != _EDITION_INSPECTION_WRITER
+                or event['execution_id'] != _EDITION_EXECUTION or event['generation'] != 2
+                or revision is not None and event['revision'] != revision):
+            continue
+        payload = {key: value for key, value in event.items() if key not in ('sha256', 'revision')}
+        if hash_json(payload) == event['sha256'] and (exact_hash is None or event['sha256'] == exact_hash):
+            matches.append((position, event['revision']))
+    need(len(matches) == 1, _EDITION_INSPECTION_CODE,
+         'Missing or ambiguous exact inspection-lineage event: ' + kind)
+    return matches[0]
+
+
+def _edition_inspection_outcome(o, task, root, folder, original_assignments, proof):
+    sid, aid, rid, artifact_id = proof
+    scope = f'{_EDITION_WORK}/{aid}'
+    source = scope + '/outcome.json'
+    technical = o['subtasks'].get(sid)
+    need(technical and technical['verified'], _EDITION_INSPECTION_CODE,
+         'The selected replacements have no closed independent technical verification.')
+    baseline = technical['baseline']
+    need(baseline['category'] == 'generic' and technical['round'] == 1
+         and baseline['implementation_required'] and not baseline['dependencies']
+         and not technical['dependency_versions'] and baseline['writes'] == [scope],
+         _EDITION_INSPECTION_CODE, 'The technical proof must have independent inputs and one exact work grant.')
+    assigned = producer(o, aid, 'worker')
+    need(assigned['subtask_id'] == sid and assigned['state'] == 'completed'
+         and assigned['native_id'] != o['writer']
+         and all(assigned['native_id'] != old['native_id'] for old in original_assignments)
+         and assigned['fit']['writes'] == [scope]
+         and assigned['role']['name'] == 'project-sub-agent'
+         and receipt(assigned['native_receipt'], launch=True, parent=o['writer']) == assigned['native_id']
+         and assigned['native_id'].startswith(o['writer'] + '/'),
+         _EDITION_INSPECTION_CODE, 'The technical proof has no distinct completed native producer.')
+    need(edition_work_scope(task, o, assigned, root, folder, purpose='result') == scope,
+         _EDITION_INSPECTION_CODE, 'The technical proof lacks the selected edition worker grant.')
+    for name, pin in (('agents_path', 'agents_sha256'), ('role_path', 'role_sha256')):
+        evidence({'path': assigned['role'][name], 'sha256': assigned['role'][pin]}, root)
+    evidence_list(assigned['context'], root, nonempty=True)
+    require_input_packet(o, assigned, task, root, folder)
+
+    closed = technical['verified'][-1]
+    result = o['results'].get(rid)
+    need(result and result['assignment_id'] == aid and closed['result_id'] == rid
+         and closed['subtask_id'] == sid and closed['acceptance_id'] is None
+         and result['acceptance_id'] is None
+         and result['baseline'] == closed['baseline'] == technical['digest']
+         and result['round'] == closed['round'] == technical['round']
+         and result['artifact_ids'] == [artifact_id] and closed['artifacts'] == [artifact_id],
+         _EDITION_INSPECTION_CODE, 'The current result and verification must name the same technical outcome.')
+    latest = next((value for value in reversed(event_records(o, 'result.record', 'result_id', 'results'))
+                   if o['assignments'][value['assignment_id']]['subtask_id'] == sid
+                   and value['baseline'] == technical['digest'] and value['round'] == technical['round']), None)
+    need(latest == result, _EDITION_INSPECTION_CODE, 'The technical verification has a newer unverified result.')
+    criteria_cover(closed['criteria'], baseline['criteria'])
+    registered = evidence_current(o, artifact_id, folder)
+    immutable_path = 'artifacts/orchestration/' + artifact_id + '.json'
+    need(registered['assignment_id'] == aid and registered['generation'] == 2
+         and registered['path'] == immutable_path
+         and result['changes'] == [{'path': source, 'sha256': registered['sha256']}],
+         _EDITION_INSPECTION_CODE, 'The technical outcome is outside its exact registered source binding.')
+    observed = assigned['observations'][-1] if assigned['observations'] else None
+    need(observed and receipt(observed['receipt'], subject=assigned['native_id']) == 'completed'
+         and observed['changes'] == result['changes'],
+         _EDITION_INSPECTION_CODE, 'The technical result lacks an exact completed observation.')
+    reserved = {key: assigned[key] for key in
+                ('assignment_id', 'subtask_id', 'slot', 'role', 'fit', 'runtime', 'settings', 'context')}
+    statements = (
+        ('subtask.define', {'subtask_id': sid, 'baseline': baseline}),
+        ('assignment.reserve', reserved),
+        ('assignment.receipt', {'assignment_id': aid, 'receipt': assigned['native_receipt']}),
+        ('assignment.reads', {'assignment_id': aid, 'role_reads': assigned['role_reads']}),
+        ('assignment.observe', {'assignment_id': aid, **observed}),
+        ('artifact.register', {'artifact_id': artifact_id, 'assignment_id': aid, 'source_path': source}),
+        ('result.record', result),
+        ('subtask.verify', closed),
+    )
+    # The two earlier technical proofs retain their originally observed event chains.
+    previous, initial, pins = {
+        _EDITION_ANALYTICAL_PROOF: (_EDITION_ADMISSION_RESULT, 491, _EDITION_ANALYTICAL_EVENTS),
+        _EDITION_FAMILY_PROOF: (_EDITION_ANALYTICAL_RESULT, 765, _EDITION_FAMILY_EVENTS),
+        _EDITION_FINAL_PROOF: (_EDITION_FAMILY_RESULT, 989, _EDITION_FINAL_EVENTS),
+        _EDITION_CLOSEOUT_PROOF: (_EDITION_FINAL_RESULT, None, None),
+    }[proof]
+    original_sid, _, _, _, (revision, _, event_sha) = _EDITION_INSPECTION_RECORDS[previous]
+    original_verification = o['subtasks'][original_sid]['verified'][-1]
+    ordered = [_edition_inspection_event(o, 'subtask.verify', original_verification,
+                                         revision=revision, exact_hash=event_sha)]
+    for offset, (kind, body) in enumerate(statements):
+        ordered.append(_edition_inspection_event(
+            o, kind, body, revision=initial + offset if initial is not None else None,
+            exact_hash=pins[offset] if pins is not None else None))
+    need(all(left[0] < right[0] and left[1] < right[1] for left, right in zip(ordered, ordered[1:])),
+         _EDITION_INSPECTION_CODE, 'Technical proof admission, completion, registration and verification are out of order.')
+    evidence_list(result['changes'], root, nonempty=True)
+    raw, _, _ = _edition_read(root, (folder / immutable_path).relative_to(root).as_posix(),
+                              limit=_EDITION_METADATA_BYTES, size=registered['size'],
+                              expected=registered['sha256'], capture=True)
+    return _edition_decode(raw), result, closed, assigned
+
+
+
+_EDITION_INSPECTION_RECORDS = {
+    'edition-admission-worker-g2-result': (
+        'EDITION-ADMISSION', 'edition-admission-worker', ('inspection',),
+        (88, '283e3c26574e859402a75fe36d6e7f201ec1dc0bfc3544d7fbc1282b72cc04a2',
+         '896c7dac5d0ed4777125b9b3180ce17bbdfcc0ee88f6d8edfc3a1bd7a8a734a7'),
+        (242, '20cab9b07ef9ec869810868523d328bc7f99d14a8f8a32cffb28693c3f96c213',
+         '01f7a09d3f3ce11b5449896845abd833967f2bac5d809c6283e215c80bd83d09'),
+    ),
+    'edition-analytical-capacity-check-g2-result': (
+        'EDITION-CAPACITY-ANALYTICAL-READBACK', 'edition-analytical-capacity-check',
+        ('checks', 'inspection'),
+        (497, '10025a0cec7de97f5b89dcce960e77a69a645a0a822926479cd978479a85731a',
+         '4f703fe4eea21520ef5a1510fbf0ce3920152a1c9171004740008511651eb4e2'),
+        (498, '932fc38019c51efda69bc32edebb385a512a681f164342af20a88cdcef15c8c6',
+         '22497f028ee12d4bf33a62cb31550841f87637c673f13ab276235971274ac9d9'),
+    ),
+    'edition-family-capacity-check-g2-result': (
+        'EDITION-CAPACITY-FAMILY-READBACK', 'edition-family-capacity-check', ('checks', 'inspection'),
+        (771, '3b6d5a4adeb1934aabe1496a604a6a97c22b9338c7fe6ad81569576d507298d5',
+         '40a6934465f23a0d722c8eadca62d49055ce85d8e9a1398cf6b7f1571b6d7699'),
+        (772, '40fef605227a04284392ff253897efda8847d5d76447ee685e50a11cd496cbba',
+         '4380b535ee38f78aee6d902bc693f515d9d4eb5d84b44a17c50de9c8261c7cb1'),
+    ),
+    'edition-final-capacity-check-g2-result': (
+        'EDITION-CAPACITY-FINAL-READBACK', 'edition-final-capacity-check', ('checks', 'inspection'),
+        (995, 'fb3e237c3a4a83e211cc33281695021747e70bac299db625ddef0750488d9b23', '5cee46f437f9c47be60b8bbfa32fd0b44c7e215116293448308bc00de5a309a4'),
+        (996, '347c1be5f09fe61caf3d29e9951d30ef85285378a0917ae2d0b71420523c5ea9', 'c4521bdf117158015b55fecfd5c1c8f6493e10ac6c84ffeb2a113944725327fa'),
+    ),
+}
+_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_RESULT, _EDITION_FINAL_RESULT = _EDITION_INSPECTION_RECORDS
+_EDITION_ANALYTICAL_PROOF = (
+    'EDITION-CAPACITY-ANALYTICAL-READBACK', 'edition-analytical-capacity-check',
+    _EDITION_ANALYTICAL_RESULT, 'g2-analytical-capacity-provider-outcome',
+)
+_EDITION_FAMILY_PROOF = (
+    'EDITION-CAPACITY-FAMILY-READBACK', 'edition-family-capacity-check',
+    _EDITION_FAMILY_RESULT, 'g2-family-capacity-provider-outcome',
+)
+_EDITION_ANALYTICAL_EVENTS = (
+    'dc00e26c31b212c4010ecdc6c0ea08f4053b3e48c7a519c2ca70d06af8ed6ad9',
+    'ff05a66f844136e96c593375da79a1b7c81d124de69955adf2ed80b7d6913a8a',
+    'b100af45aa81e5a81369a5ddb90aecd581f32defcf8df33fb9a0fbb2d2bbfd25',
+    '6ed04c7fee47b8e959e858cc207e6fa67288cd5fece4d6ac816cb67dd0068f8d',
+    '9885b30d20fd1bf919f074a8f533f06461e260610d51f5dd6a55984b1c2f1300',
+    '7cf20750a0ab238e2f4e6650eae5d7677a7956bb0266b926130e0ff523ccfe0e',
+    _EDITION_INSPECTION_RECORDS[_EDITION_ANALYTICAL_RESULT][3][2],
+    _EDITION_INSPECTION_RECORDS[_EDITION_ANALYTICAL_RESULT][4][2],
+)
+_EDITION_FAMILY_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-family-cutover')
+_EDITION_FINAL_PROOF = (
+    'EDITION-CAPACITY-FINAL-READBACK', 'edition-final-capacity-check',
+    'edition-final-capacity-check-g2-result', 'g2-final-capacity-provider-outcome',
+)
+_EDITION_CLOSEOUT_PROOF = (
+    'EDITION-CAPACITY-CLOSEOUT-READBACK', 'edition-closeout-capacity-check',
+    'edition-closeout-capacity-check-g2-result', 'g2-closeout-capacity-provider-outcome',
+)
+_EDITION_FINAL_EVENTS = (
+    '701e7684d4d7471070b9820cfd47c5995ff3026e74bebd89e5ad6dc5baf6dc2a',
+    'da79c84f2d9b59f6710195b616bf1aa75468269afea21ddd9ad7d66a3bc0610c',
+    '54e3392184fdd0b5069d5417950fe9428b2abc69bd7940cca53f971b8284341e',
+    '64f24e5a89fb39ab893baead6f9a31d7dc719a5ffaab5fa6375d1962de0a8438',
+    '4e6cbd5e916e477294ab3f630bf49cbf8fb0cff940c7b763e0570a3827117d05',
+    '8fa0a024f649bc47959cbe7ce6dc34620b92963a321194c44d563fccab24247a',
+    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][3][2],
+    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][4][2],
+)
+_EDITION_FAMILY_EVENTS = (
+    'b43516be3160cfca2960974ffcc957ec99431764612eef3a721a429b3a1e1d91',
+    'b064d1494edc37d347e765906df0307ebfd755234c2d38c97893fa0048ecbd94',
+    '6dffdc0a025ac31eb8612b6c6c99ac0ec829dcd5fc1c6e499d362f020b59de9b',
+    '359832a6708031d3c240dbfb01bbe77082b7c23d8aa5325a49a03ed5de0e4875',
+    'b50552b37d72953ead3a0e228c4db907bd4b246b1886f80665714a014d6fba1a',
+    '0f701ce694351f38c8b3e86dc584cfd2706881a676272d5f15c2d67136c5bb25',
+    _EDITION_INSPECTION_RECORDS[_EDITION_FAMILY_RESULT][3][2],
+    _EDITION_INSPECTION_RECORDS[_EDITION_FAMILY_RESULT][4][2],
+)
+_EDITION_FINAL_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-final-cutover')
+_EDITION_CLOSEOUT_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-closeout-cutover')
+
+
+def _edition_inspection_committed(o, committed):
+    """Authenticate all proof operands before reading them from a trial view."""
+    fixed = ('version', 'execution_id', 'generation', 'stage', 'bootstrap',
+             'manager_id', 'writer', 'settings', 'context', 'source_refs',
+             'authority', 'task_digest', 'events', 'history')
+    if any(o[key] != committed[key] for key in fixed):
+        return False
+    original_artifacts = committed['results'].get(_EDITION_ADMISSION_RESULT, {}).get('artifact_ids', [])
+    proofs = (_EDITION_ANALYTICAL_PROOF, _EDITION_FAMILY_PROOF, _EDITION_FINAL_PROOF, _EDITION_CLOSEOUT_PROOF)
+    admission = _EDITION_INSPECTION_RECORDS[_EDITION_ADMISSION_RESULT]
+    protected = {
+        'assignments': (_EDITION_INSPECTION_MANAGER, admission[1], *(proof[1] for proof in proofs)),
+        'subtasks': (admission[0], *(proof[0] for proof in proofs)),
+        'results': (_EDITION_ADMISSION_RESULT, *(proof[2] for proof in proofs)),
+        'artifacts': (*original_artifacts, *(proof[3] for proof in proofs)),
+    }
+    return all(o[section].get(key) == committed[section].get(key)
+               for section, names in protected.items() for key in names)
+
+
+def _edition_inspection_original(o, rid):
+    sid, aid, _, result_pin, verification_pin = _EDITION_INSPECTION_RECORDS[rid]
+    assignment = o['assignments'].get(aid)
+    result = o['results'].get(rid)
+    history = o['subtasks'].get(sid, {}).get('verified', [])
+    verification = history[-1] if history else None
+    need(assignment and assignment['subtask_id'] == sid
+         and result and result['assignment_id'] == aid
+         and verification and verification['result_id'] == rid,
+         _EDITION_INSPECTION_CODE, 'The selected original delivery or verification is absent.')
+    positions = []
+    for kind, body, (revision, body_sha, event_sha) in (
+            ('result.record', result, result_pin), ('subtask.verify', verification, verification_pin)):
+        need(hash_json(body) == body_sha, _EDITION_INSPECTION_CODE,
+             'The selected original result, verification or ordered evidence changed.')
+        positions.append(_edition_inspection_event(o, kind, body, revision=revision, exact_hash=event_sha))
+    need(positions[0][0] < positions[1][0], _EDITION_INSPECTION_CODE,
+         'The original result and verification are out of order.')
+    return result, verification, assignment
+
+
+def _edition_inspection_operands(values, root, nonempty):
+    evidence_list(values, nonempty=nonempty)
+    selected = []
+    for operand in values:
+        if operand['path'] in _EDITION_INSPECTION_OPERANDS:
+            selected.append(operand)
+        else:
+            evidence(operand, root)
+    need(tuple(ref['path'] for ref in selected) == _EDITION_INSPECTION_OPERANDS,
+         _EDITION_INSPECTION_CODE, 'The selected original inspection operands are incomplete.')
+    return selected
+
+
+def _edition_inspection_replacements(root, originals, rows, archive, granted, result, verification, *,
+                                     installed_archive=None):
+    need(isinstance(rows, list) and len(rows) == len(originals), _EDITION_INSPECTION_CODE,
+         'The technical outcome must cover exactly the ordered original operands.')
+    ordered = []
+    for old, row in zip(originals, rows, strict=True):
+        path = old['path']
+        actual = path if installed_archive is None else f'{installed_archive}/preimages/{path}'
+        _, checksum, info = _edition_read(root, actual, limit=_EDITION_METADATA_BYTES)
+        installed = {'path': path, 'sha256': checksum}
+        retained = {'path': f'{archive}/preimages/{path}', 'sha256': old['sha256']}
+        reviewed = {'path': f'{archive}/postimages/{path}', 'sha256': installed['sha256']}
+        need(checksum != old['sha256']
+             and row == {'original': old, 'retained': retained, 'reviewed': reviewed, 'installed': installed},
+             _EDITION_INSPECTION_CODE, 'The ordered old, retained, reviewed and installed operand bindings differ.')
+        for operand in (retained, reviewed, installed):
+            name = operand['path']
+            need(any(name == grant or _edition_relative(name, grant) for grant in granted),
+                 _EDITION_INSPECTION_CODE, 'An exact replacement operand lacks an independent read grant.')
+            ordered.append(operand)
+        mode = stat.S_IMODE(info[4])
+        _edition_read(root, retained['path'], limit=_EDITION_METADATA_BYTES,
+                      expected=retained['sha256'], mode=mode)
+        _edition_read(root, reviewed['path'], limit=_EDITION_METADATA_BYTES,
+                      expected=reviewed['sha256'], size=info[2], mode=mode)
+    paths = {operand['path'] for operand in ordered}
+    for inspected in (result['checks'], verification['inspection']):
+        need([operand for operand in inspected if operand['path'] in paths] == ordered,
+             _EDITION_INSPECTION_CODE, 'The independent inspection operands are missing, changed or out of order.')
+
+
+def _edition_current_inspection(values, result, task, o, root, folder, field, nonempty):
+    rid = result['result_id']
+    retained = _edition_retained_source(task)
+    if retained and rid == _EDITION_CLOSEOUT_PROOF[2] and field in ('checks', 'inspection'):
+        proof = o['subtasks'][_EDITION_CLOSEOUT_PROOF[0]]['verified'][-1]
+        need(result == o['results'][rid] and values == (result if field == 'checks' else proof)[field],
+             _EDITION_INSPECTION_CODE, 'The retained closeout evidence field differs.')
+        for operand in _edition_inspection_operands(values, root, nonempty):
+            _edition_read(root, f"{retained['archive']}/preimages/{operand['path']}",
+                          limit=_EDITION_METADATA_BYTES, expected=operand['sha256'])
+        return True
+    record = _EDITION_INSPECTION_RECORDS.get(rid)
+    if not (record and field in record[2] and _edition_selected(task, o, root, folder)
+            and o['generation'] == 2 and o['writer'] == _EDITION_INSPECTION_WRITER
+            and o['manager_id'] == _EDITION_INSPECTION_MANAGER
+            and _edition_inspection_provider(root)):
+        return False
+    committed = task['orchestration']
+    need(task['folder_name'] == _EDITION_TASK_FOLDER and folder.resolve() == folder
+         and _edition_json(root, {'path': 'project.json'}).get('project_id') == _EDITION_PROJECT,
+         _EDITION_INSPECTION_CODE, 'The inspection reader has a detached Task or project.')
+    task_path = (folder / 'task.json').relative_to(root).as_posix()
+    _, (raw, _, _) = _edition_task_read(root, task, task_path)
+    need(_edition_decode(raw) == task, _EDITION_INSPECTION_CODE,
+         'The inspection reader did not receive the exact current Task.')
+    need(committed is o or _edition_inspection_committed(o, committed), _EDITION_INSPECTION_CODE,
+         'The trial view changes protected original or technical inspection records.')
+
+    records = {key: _edition_inspection_original(o, key) for key in _EDITION_INSPECTION_RECORDS}
+    expected_result, expected_verification, _ = records[rid]
+    need(result == expected_result and values == (
+        expected_result['checks'] if field == 'checks' else expected_verification['inspection']),
+         _EDITION_INSPECTION_CODE, 'The supplied result or its ordered evidence is not the original field.')
+
+    original_owners = [record[2] for record in records.values()]
+    originals = [{'result': info[3][1], 'verification': info[4][1]}
+                 for info in _EDITION_INSPECTION_RECORDS.values()]
+    newer = (
+        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE,
+         retained['archive'] if retained else None, 'edition_closeout_inspection_outcome'),
+        (_EDITION_FINAL_PROOF, _EDITION_FINAL_ARCHIVE, _EDITION_CLOSEOUT_ARCHIVE, 'edition_final_inspection_outcome'),
+        (_EDITION_FAMILY_PROOF, _EDITION_FAMILY_ARCHIVE, _EDITION_FINAL_ARCHIVE, 'edition_family_inspection_outcome'),
+    )
+    for count, (proof, archive, successor, kind) in zip((4, 3, 2), newer, strict=True):
+        outcome, delivered, closed, assignment = _edition_inspection_outcome(
+            o, task, root, folder, original_owners[:count], proof)
+        _edition_kind(outcome, kind, 'originals replacements', version=1)
+        need(outcome['originals'] == originals[:count], _EDITION_INSPECTION_CODE,
+             'The technical outcome describes different original deliveries.')
+        prior_result, prior_verification, _ = tuple(records.values())[count - 1]
+        operands = _edition_inspection_operands(prior_verification['inspection'], root, True)
+        need(_edition_inspection_operands(prior_result['checks'], root, True) == operands,
+             _EDITION_INSPECTION_CODE, 'The selected earlier live operands differ across the two original fields.')
+        _edition_inspection_replacements(root, operands, outcome['replacements'], archive,
+                                         assignment['fit']['reads'], delivered, closed, installed_archive=successor)
+        if successor is None:
+            verified_current(o, proof[0], task, root, folder)
+
+    analytical, analytical_verification, _ = records[_EDITION_ANALYTICAL_RESULT]
+    analytical_outcome, _, _, analytical_owner = _edition_inspection_outcome(
+        o, task, root, folder, original_owners[:1], _EDITION_ANALYTICAL_PROOF)
+    _edition_kind(analytical_outcome, 'edition_inspection_outcome',
+                  'original_result original_verification replacements', version=1)
+    need(analytical_outcome['original_result'] == originals[0]['result']
+         and analytical_outcome['original_verification'] == originals[0]['verification'],
+         _EDITION_INSPECTION_CODE, 'The retained analytical outcome describes a different original delivery.')
+    if rid == _EDITION_ADMISSION_RESULT:
+        _edition_inspection_replacements(
+            root, _edition_inspection_operands(values, root, nonempty), analytical_outcome['replacements'],
+            _EDITION_INSPECTION_ARCHIVE, analytical_owner['fit']['reads'], analytical, analytical_verification,
+            installed_archive=_EDITION_FAMILY_ARCHIVE)
+    return True
+
+
 def _current_result_references(values, result, task, o, root, folder, *, field, nonempty=False):
+    if _edition_asset_references(values, task, o, o['assignments'].get(result['assignment_id']), root, folder,
+                                 inspection='result', require_receipt=field == 'changes',
+                                 approved_changes=result['changes']):
+        return
+    if _edition_current_inspection(values, result, task, o, root, folder, field, nonempty):
+        return
     if not _final_source_references(values, result, task, o, root, folder, field=field, nonempty=nonempty):
         _delivery_reader_references(values, result, task, o, root, folder, field=field, nonempty=nonempty)
 
 
 def result_changes(result, task, o, assignment, root, folder, nonempty, *, retained=False):
+    if not retained and _edition_asset_references(result['changes'], task, o, assignment, root, folder,
+                                                   inspection='result', require_receipt=True):
+        return
     if not _selected_family_assignment(task, o, assignment, root, folder):
         if not retained or not (
                 _companion_result_changes(result, task, o, assignment, root, folder, nonempty)
@@ -1365,7 +2674,8 @@ def validate(o):
             need(all(aid in o['artifacts'] for aid in v['artifacts']), 'ORCH_REFERENCE', 'Verification references a missing artifact.')
             need(v['result_id'] is None or v['result_id'] in o['results'], 'ORCH_REFERENCE', 'Verification result is missing.')
             need(v['acceptance_id'] is None or v['acceptance_id'] in o['acceptances'], 'ORCH_REFERENCE', 'Verification acceptance is missing.')
-    for sid in o['subtasks']: dependency_cycle(o, sid, set())
+    checked = set()
+    for sid in o['subtasks']: dependency_cycle(o, sid, set(), checked)
 
 
 def baseline(v, root=None):
@@ -1401,12 +2711,15 @@ def baseline(v, root=None):
             need(not raw.startswith('Tasks/') and raw not in ('Tasks', '.git') and not raw.startswith('.git/') and not role_control, 'ORCH_WRITE_SCOPE', 'Worker scope cannot include canonical Task state, the Roles root/index, or Git internals (including case aliases).')
 
 
-def dependency_cycle(o, sid, seen):
+def dependency_cycle(o, sid, seen, checked):
     need(sid not in seen, 'ORCH_DEPENDENCY_CYCLE', 'Cyclic subtask dependencies.')
+    if sid in checked:
+        return
     seen = seen | {sid}
     for dep in o['subtasks'][sid]['baseline']['dependencies']:
         need(dep in o['subtasks'], 'ORCH_DEPENDENCY', 'Missing dependency target.')
-        dependency_cycle(o, dep, seen)
+        dependency_cycle(o, dep, seen, checked)
+    checked.add(sid)
 
 
 def unresolved(o, *, manager=True):
@@ -1533,7 +2846,7 @@ def current_subtask(o, sid, task, root, folder, *, dependencies=True):
     need(sid in o['subtasks'], 'ORCH_SUBTASK', 'Missing subtask.')
     s = o['subtasks'][sid]
     need(s['task_digest'] == task_digest(task), 'ORCH_TASK_BASELINE', 'Task objective or criteria changed; revise this subtask baseline.')
-    evidence_list(s['baseline']['inputs'], root)
+    evidence_list(_publication_references(s['baseline']['inputs'], task, o, sid, root, folder), root)
     if dependencies:
         for dep in s['baseline']['dependencies']:
             ds = current_subtask(o, dep, task, root, folder)
@@ -1821,7 +3134,7 @@ def apply(task, event, root, folder, other_tasks=()):
                     need(data['baseline']['category'] == old['baseline']['category'] and data['baseline']['slots'] == old['baseline']['slots'], 'ORCH_RECLASSIFICATION', 'Frozen originating solver/reviewer slots cannot change while their cycle is unresolved.')
             prior = o['subtasks'].get(sid); versions = [] if prior is None else prior['versions'] + [{k: prior[k] for k in ('baseline', 'digest', 'task_digest', 'round', 'dependency_versions', 'active_conflicts')}]
             o['subtasks'][sid] = dict(baseline=data['baseline'], digest=hash_json(data['baseline']), task_digest=task_digest(task), round=1 if prior is None else prior['round'] + 1, versions=versions, verified=[], dependency_versions={}, active_conflicts=[] if prior is None else list(prior['active_conflicts']))
-            dependency_cycle(o, sid, set())
+            dependency_cycle(o, sid, set(), set())
             artifact_id = 'baseline_' + o['subtasks'][sid]['digest']
             if artifact_id not in o['artifacts']:
                 raw = json.dumps(data['baseline'], sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
@@ -2096,11 +3409,38 @@ def using_retained_verifications(source):
         _retained_verifications.reset(token)
 
 
+def _edition_retained_source(task):
+    context = _retained_verifications.get()
+    if context and len(context[0]) == 3 and context[0][0] is task:
+        return context[0][2]
+
+
+def _edition_task_read(root, task, path):
+    retained = _edition_retained_source(task)
+    source = retained['task'] if retained else {'path': path}
+    return source['path'], _edition_read(root, source['path'], limit=_EDITION_TASK_BYTES,
+                                          expected=source.get('sha256'), capture=True)
+
+
+def _cache_retained_edition(function):
+    @wraps(function)
+    def verify(o, sid, task, root, folder):
+        if _edition_retained_source(task) and task['orchestration'] is o:
+            cache = _retained_verifications.get()[1]
+            key = ('edition-evidence', sid, root, folder)
+            if key not in cache:
+                cache[key] = function(o, sid, task, root, folder)
+            return cache[key]
+        return function(o, sid, task, root, folder)
+    return verify
+
+
 def _retained_verification(o, sid, task, root, folder, subtask):
     context = _retained_verifications.get()
     if context is None:
         return None
-    (predecessor, permitted), checked = context
+    source, checked = context
+    predecessor, permitted = source[:2]
     prior = predecessor['orchestration']
     if (sid not in permitted
             or task['task_id'] != predecessor['task_id']
@@ -2132,15 +3472,18 @@ def _retained_verification(o, sid, task, root, folder, subtask):
     return checked[key]
 
 
+@_cache_retained_edition
 def verified_current(o, sid, task, root, folder):
     st = current_subtask(o, sid, task, root, folder)
     need(st['verified'] and st['verified'][-1]['baseline'] == st['digest'] and st['verified'][-1]['round'] == st['round'], 'ORCH_COMPLETION', 'Subtask verification is stale or absent.')
     verification = st['verified'][-1]
     observed_result = o['results'].get(verification['result_id'])
-    if (observed_result is not None and o['generation'] == 6 and o['version'] == 1
+    context = _retained_verifications.get()
+    if (context and len(context[0]) == 3 or
+        (observed_result is not None and o['generation'] == 6 and o['version'] == 1
             and task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
             and o['execution_id'] == _FAMILY_EXECUTION and o['writer'] == _NATIVE_CUTOVER_OWNER
-            and _FINAL_SOURCE_EDGES.get(observed_result['result_id'], {}).get('generation') == 5):
+            and _FINAL_SOURCE_EDGES.get(observed_result['result_id'], {}).get('generation') == 5)):
         # The selected retained owner performs its full original inspection
         # under the exact current successor context. Ordinary fallback remains
         # strict if that historical verification is no longer eligible.
@@ -2149,7 +3492,9 @@ def verified_current(o, sid, task, root, folder):
             for aid in verification['artifacts']: evidence_current(o, aid, folder)
             return retained
     if observed_result is not None:
-        _current_result_references(verification['inspection'], observed_result, task, o, root, folder,
+        inspection = _publication_references(verification['inspection'], task, o, sid, root, folder,
+                                              verification['result_id'])
+        _current_result_references(inspection, observed_result, task, o, root, folder,
                                     field='inspection', nonempty=True)
     else:
         evidence_list(verification['inspection'], root, True)

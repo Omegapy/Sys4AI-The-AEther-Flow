@@ -1,0 +1,79 @@
+--- a/.agents/skills/agent-task/scripts/task_state.py
++++ b/.agents/skills/agent-task/scripts/task_state.py
+@@ -127,7 +127,7 @@
+ CAPACITY_TASK_FOLDER = "Task-qualify-the-aether-flow-physics-research-workflow-2026-10-02--B64A749D"
+ MIGRATION_CAPACITY_POLICY_SHA256 = "a70d387e2159c19a5bb076d0642089f3b1fed8a6edf78d4c6b40af48bf4d7251"
+ MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
+-EDITION_CAPACITY_POLICY_SHA256 = "c90a785d5dab8592971770f115fa6cc012c8b7c5cda274eaea8c72094c2dc6dc"
++EDITION_CAPACITY_POLICY_SHA256 = "191ef08b6148d8a8bf8a3220b9fadec12f701819d83fa37ffe19a742f44af5a5"
+ EDITION_CAPACITY_TASK_FOLDER = "Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8"
+ MAX_RESPONSE_BYTES = 250_000
+ MAX_NAME = 300
+@@ -495,7 +495,7 @@
+     elif folder.name == MIGRATION_CAPACITY_TASK_FOLDER:
+         filename, expected, task_id = ("task-capacity-TASK-20261010-66C3AADA.json", MIGRATION_CAPACITY_POLICY_SHA256, "TASK-20261010-66C3AADA")
+     elif folder.name == EDITION_CAPACITY_TASK_FOLDER:
+-        filename, expected, task_id = ("task-capacity-TASK-20261115-13533EC8-closeout.json", EDITION_CAPACITY_POLICY_SHA256, "TASK-20261115-13533EC8")
++        filename, expected, task_id = ("task-capacity-TASK-20261115-13533EC8-layout-settings-g3.json", EDITION_CAPACITY_POLICY_SHA256, "TASK-20261115-13533EC8")
+     else:
+         return None
+     path = Path(__file__).resolve().parent.parent / "assets" / filename
+@@ -604,16 +604,48 @@
+     selected = entry.get("successor") if entry else None
+     if not selected or state["orchestration"]["generation"] != selected["generation"]:
+         return None
+-    source = selected["predecessor"]
+-    snapshot = orchestration_call(orch.confined, folder.parent.parent, source["path"])
+-    check_regular_file(snapshot, "retained verification source")
+-    with snapshot.open("rb") as handle:
+-        raw = handle.read(entry["state_max_bytes"] + 1)
+-    if len(raw) > entry["state_max_bytes"] or hashlib.sha256(raw).hexdigest() != source["sha256"]:
+-        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The retained verification source changed after review.")
+-    predecessor, _ = decode_json_file(raw, snapshot, "retained verification source")
+-    state_capacity(predecessor, folder)
+-    return predecessor, frozenset(selected["retained_subtasks"])
++    def frozen(source):
++        snapshot = orchestration_call(orch.confined, folder.parent.parent, source["path"])
++        check_regular_file(snapshot, "retained verification source")
++        with snapshot.open("rb") as handle:
++            raw = handle.read(entry["state_max_bytes"] + 1)
++        if len(raw) > entry["state_max_bytes"] or hashlib.sha256(raw).hexdigest() != source["sha256"]:
++            raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The retained verification source changed after review.")
++        predecessor, _ = decode_json_file(raw, snapshot, "retained verification source")
++        state_capacity(predecessor, folder)
++        return predecessor
++
++    predecessor = frozen(selected["predecessor"])
++    permitted = frozenset(selected["retained_subtasks"])
++    source = selected.get("evidence_predecessor")
++    if source is None:
++        return predecessor, permitted
++
++    # This is a read selection within the existing pinned capacity policy.
++    # The paused snapshot still binds manager replacement and writer authority.
++    current = state["orchestration"]
++    stopped = predecessor["orchestration"]
++    evidence_task = frozen(source)
++    historical = evidence_task["orchestration"]
++    if not (_capacity_successor(current, entry, state["revision"])
++            and predecessor["revision"] == selected["predecessor_revision"]
++            and predecessor["status"] == "paused" and stopped["stage"] == "stopped"
++            and stopped["events"] == current["events"][:selected["event_count"]]
++            and evidence_task["revision"] < predecessor["revision"]
++            and evidence_task["status"] == "open" and historical["stage"] == "active"
++            and historical["generation"] == stopped["generation"]
++            and historical["writer"] == stopped["writer"]
++            and historical["manager_id"] == stopped["manager_id"]
++            and historical["events"] == stopped["events"][:len(historical["events"])]
++            and all(all(current[field].get(key) == value for key, value in historical[field].items())
++                    for field in ("artifacts", "results", "candidates", "reviews", "syntheses", "acceptances"))
++            and all(historical["subtasks"].get(sid) == stopped["subtasks"].get(sid)
++                    and historical["subtasks"].get(sid, {}).get("verified") for sid in permitted)):
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The archived active evidence or stopped authority differs from the selected handoff.")
++    archive = orchestration_call(orch.confined, folder.parent.parent, selected["provider_archive"])
++    if not archive.is_dir():
++        raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The selected provider archive is unavailable.")
++    return evidence_task, permitted, {"task": source, "archive": archive.relative_to(folder.parent.parent).as_posix()}
+ 
+ 
+ def _plain_encoding_tree(value: Any) -> bool:

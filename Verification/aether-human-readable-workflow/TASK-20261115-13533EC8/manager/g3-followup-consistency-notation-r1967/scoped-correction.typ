@@ -1,0 +1,4 @@
+== Wave equation and dispersion <consistency-dispersion>
+Vary the reduced action and integrate by parts with the stated vanishing boundary terms. After the nonzero overall coefficient is removed, stationarity says that $partial_t^2 h^(upright("TT")) - c^2 nabla^2 h^(upright("TT"))$ pairs to zero with admissible TT variations. For a fixed nonzero spatial Fourier mode, the operator preserves the two TT polarizations because it commutes with the flat divergence and trace. Choose the two orthogonal polarization tensors displayed above. Their positive squared norms give a nondegenerate pairing on the amplitudes. Vary each time-dependent amplitude independently with compact temporal support in the boundary-admissible mode. The fundamental lemma applied to each amplitude then makes its residual zero. The resulting equation on this mode is
+#v(0.48em)
+$ partial_t^2 h^(upright("TT"))_(i j) - c^2 nabla^2 h^(upright("TT"))_(i j) = 0. $ <consistency-reduced-wave-equation>

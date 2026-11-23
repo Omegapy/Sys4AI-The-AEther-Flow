@@ -12,12 +12,14 @@ from pathlib import Path
 import stat
 import sys
 import time
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[2]
 SELECTION = {'path': 'control_records/physics/runtime-selection-four-module-r7.json',
              'sha256': 'b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3'}
 RUNNER = {'path': 'tools/physics/run_confined.py',
-          'sha256': 'ef1758043a03c890531f05dd068e5f402347342ee38ae1d41b91656ad52a9dae'}
+          'sha256': 'a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6'}
+RANGE_ADAPTER = 'tools/physics/native_pdf_range.py'
 LIMITS = {'total_seconds': 300, 'observed_rss_bytes': 4 << 30,
           'staging_output_bytes': 128 << 20, 'diagnostic_bytes': 65536,
           'observed_processes': 1, 'staging_entries': 4096}
@@ -45,6 +47,9 @@ def _sha(path):
         for data in iter(lambda: stream.read(65536), b''):
             h.update(data)
     return h.hexdigest()
+
+
+ADAPTER = {'path': 'tools/physics/native_pdf.py', 'sha256': _sha(__file__)}
 
 
 def _ref(path):
@@ -87,8 +92,55 @@ def _inventory(root):
     return rows
 
 
-def prepare_profile(path, binding):
+def _version_two(value):
+    return (isinstance(value, dict) and type(value.get('schema_version')) is int
+            and value['schema_version'] == 2)
+
+
+def _range_adapter(adapter):
+    """Load only captured bytes of the fixed, explicitly selected range owner."""
+    from source_records import local_path, reference, _task_bytes
+
+    _require(isinstance(adapter, dict) and set(adapter) == {'path', 'sha256'}
+             and adapter['path'] == RANGE_ADAPTER and isinstance(adapter['sha256'], str),
+             'pdf_range_adapter_binding')
+    reference(SELECTION)
+    reference(RUNNER)
+    reference(ADAPTER)
+    path = local_path(ROOT / RANGE_ADAPTER)
+    _require(path.is_file(), 'pdf_range_unavailable')
+    raw = _task_bytes(path, 250000)
+    _require(hashlib.sha256(raw).hexdigest() == adapter['sha256'], 'pdf_range_adapter_changed')
+    identity = hashlib.sha256(os.fsencode(path) + raw).hexdigest()
+    name = '_sys4ai_native_pdf_range_' + identity
+    loaded = sys.modules.get(name)
+    if loaded is not None:
+        _require(loaded.__file__ == str(path), 'pdf_range_adapter_origin')
+        return loaded
+    module = ModuleType(name)
+    module.__file__ = str(path)
+    sys.modules[name] = module
+    try:
+        exec(compile(raw, module.__file__, 'exec', dont_inherit=True), module.__dict__)
+    except Exception:
+        del sys.modules[name]
+        raise
+    return module
+
+
+def _range_profile_owner(value):
+    _require(_version_two(value) and value.get('kind') == 'native_pdf_profile'
+             and value.get('selection') == SELECTION and value.get('runner') == RUNNER
+             and value.get('adapter') == ADAPTER, 'pdf_range_profile_binding')
+    return _range_adapter(value.get('range_adapter'))
+
+
+def prepare_profile(path, binding, *, schema_version=1, range_adapter=None):
     """Read-only runtime discovery, then explicit immutable profile publication."""
+    _require(type(schema_version) is int and schema_version in (1, 2), 'pdf_profile_version')
+    if schema_version == 2:
+        return _range_adapter(range_adapter).prepare_profile(path, binding, range_adapter=range_adapter)
+    _require(range_adapter is None, 'pdf_profile_version')
     from source_records import admitted_scope, local_path, load_json, reference, task_record
     scope = admitted_scope(binding)
     task = task_record(binding)
@@ -128,6 +180,8 @@ def prepare_profile(path, binding):
 def profile(ref, *, inventory=True):
     from source_records import load_json, reference
     value = load_json(reference(ref))
+    if _version_two(value):
+        return _range_profile_owner(value).profile(ref, inventory=inventory)
     _closed(value, 'schema_version kind selection runner adapter sandbox host python package runtime system_reads limits render', 'pdf_profile_shape')
     _require(type(value['schema_version']) is int and value['schema_version'] == 1 and
              value['kind'] == 'native_pdf_profile', 'pdf_profile_version')
@@ -162,6 +216,8 @@ def profile(ref, *, inventory=True):
 
 def context(p, request, inputs, stage, cwd):
     """Exact fixed child route; requests are data, never evaluated source."""
+    if _version_two(p):
+        return _range_profile_owner(p).context(p, request, inputs, stage, cwd)
     from source_records import reference, local_path
     _closed(request, 'operation pdf protected_read protected_write', 'pdf_request_shape')
     _require(request['operation'] in ('inspect', 'boundary', 'sleep'), 'pdf_operation')
@@ -202,10 +258,14 @@ def context(p, request, inputs, stage, cwd):
 
 def observation(row, profile_ref, *, scope=None):
     from source_records import local_path
+    if _version_two(row):
+        p = profile(profile_ref)
+        return _range_profile_owner(p).observation(row, profile_ref, scope=scope)
     _closed(row, ' '.join(RUN_KEYS), 'pdf_run_shape')
     p = profile(profile_ref)
     _require(type(row['schema_version']) is int and row['schema_version'] == 1 and
-             row['kind'] == 'native_pdf_run' and row['profile'] == profile_ref and row['limits'] == LIMITS, 'pdf_run_identity')
+             p['schema_version'] == 1 and row['kind'] == 'native_pdf_run'
+             and row['profile'] == profile_ref and row['limits'] == LIMITS, 'pdf_run_identity')
     stage = local_path(ROOT / row['staging']); cwd = local_path(ROOT / row['cwd'])
     _require(scope is None or stage.is_relative_to(scope) and stage != scope and cwd.is_relative_to(scope), 'pdf_run_owner_scope')
     _require(scope is None or row['owner_scope'] == str(scope.relative_to(ROOT)), 'pdf_run_owner_identity')
@@ -227,7 +287,11 @@ def observation(row, profile_ref, *, scope=None):
 def qualification(ref, profile_ref, *, consumer=None):
     from source_records import load_json, reference, retained_scope, task_record
     from records_v2 import owner
-    q = load_json(reference(ref)); _closed(q, 'schema_version kind profile owner checks status', 'pdf_qualification_shape')
+    q = load_json(reference(ref))
+    if _version_two(q):
+        p = profile(profile_ref)
+        return _range_profile_owner(p).qualification(ref, profile_ref, consumer=consumer)
+    _closed(q, 'schema_version kind profile owner checks status', 'pdf_qualification_shape')
     _require(type(q['schema_version']) is int and q['schema_version'] == 1 and q['kind'] == 'native_pdf_qualification' and
              q['profile'] == profile_ref and q['status'] == 'passed' and set(q['checks']) == {'boundary', 'timeout', 'cancel', 'inspect'}, 'pdf_qualification_identity')
     a = owner(q['owner'], writer_paths=[ref['path'], profile_ref['path']]); scope = retained_scope(q['owner']['binding'], q['owner']['admission'])
@@ -268,6 +332,9 @@ class PDFSession:
         from source_records import admitted_scope, reference, local_path, load_json, task_record
         from run_confined import _supervise_native, scratch_usage
         _require(admitted_scope(self.binding) == self.scope and profile(self.profile_ref) == self.profile, 'pdf_session_changed')
+        if _version_two(self.profile):
+            return _range_profile_owner(self.profile).run(
+                self, request, inputs=inputs, staging=staging, cancel=cancel, timeout=timeout)
         task = task_record(self.binding)
         reads = task['orchestration']['assignments'][self.binding['assignment']]['fit']['reads']
         files = [reference(r, reads) for r in inputs]
@@ -297,6 +364,9 @@ class PDFSession:
 
 def inspect_result(stage, run):
     from source_records import local_path, load_json
+    if _version_two(run):
+        p = profile(run['profile'])
+        return _range_profile_owner(p).inspect_result(stage, run)
     result = load_json(local_path(stage / 'inspection.json', regular=True))
     _closed(result, 'schema_version pdf_sha256 pdf_bytes page_count pages text metadata pymupdf_version', 'pdf_inspection_shape')
     _require(type(result['schema_version']) is int and result['schema_version'] == 1 and

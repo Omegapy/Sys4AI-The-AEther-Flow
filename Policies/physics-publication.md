@@ -23,12 +23,18 @@ The user-supplied original is installed unchanged at
 and its digest matches this requirement. [Adoption evidence](../Verification/aether-initialization/governance/writing-adoption-result.json)
 records its source provenance and exact bytes. Before scientific authoring,
 read the complete communication parent, the complete unchanged specialization,
-the project Lean/Typst adapter, then the exact assignment's evidence packet and
-edit boundary, in that order. Record actual paths, hashes and provenance in the
-assignment. The adapter is a separately attributable local addition; preserve the
-original skill bytes and adoption receipt. Installation alone does not establish
-manuscript-workflow qualification. Do not replace either complete skill with a
-summary or this policy. Operational documentation uses regular communication.
+and the role-linked project Lean/Typst adapter in that order. For the
+human-readable workflow selected under
+[PLAN-20261115-1065D00E revision 2](../Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/PLAN.md), continue through the complete
+[human-readable physics-writing successor](../.agents/skills/communication-physics-writing/references/human-readable-v2.md),
+SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`, and the required
+sections of the [writing and review packets](../.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md)
+identified for the assigned function by the successor. Finish with the exact
+assignment, admitted profile, evidence packet and edit boundary. Record actual
+paths, hashes and provenance in the assignment. The adapter and the successor
+are attributable project additions. Keep the original skill bytes and adoption
+receipt. Qualification remains an evidence gate. Read both complete original
+skills as part of the chain. Operational documentation uses regular communication.
 
 Select draft, rewrite, light edit, proofread or fill-only mode and retain its
 authorized boundary. Preserve source meaning, assumptions, claim strength,
@@ -59,7 +65,20 @@ reviewed correspondence between the narrative and its actual supported claims.
 
 Provide the reader with the question, prerequisites, definitions, assumptions,
 supported outcome or gap, argument and limits. Preserve existing manuscript
-conventions and meaningful symbols; choose structure proportionate to the work.
+conventions and meaningful symbols. Choose structure proportionate to the work.
+
+Compositions and their portable parts retain the complete scientific content and
+establish how necessary context travels. Assigned readers first reconstruct the
+argument independently from the frozen reader packet. Compare each first account
+against separately checked technical fidelity on the same candidate. Record
+unfamiliar assumptions, missing steps and any reasoning supplied by the reviewer.
+Record actual all-page observations on the same source, dependency, build, PDF
+and page versions. The delivery owner resolves affected findings after edits and
+checks the exact current receipts before internal acceptance. The assigned AI team
+performs internal production and acceptance under the current Task and owner grants.
+Human readers consume the resulting edition. External distribution follows its
+separate authorization route.
+
 The comprehensive paper and eight standalone papers keep their exact document
 identities, canonical PDF paths and scientific roles. Preserve original TeX at its
 existing paths. The family/dependency inventory links native entrypoints,

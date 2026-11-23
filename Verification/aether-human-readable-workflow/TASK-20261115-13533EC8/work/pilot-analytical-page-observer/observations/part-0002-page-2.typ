@@ -1,0 +1,5 @@
+== Part 2, page 2
+
+Sections 3, 3.1, 3.2 and 3.3 are legible beneath the Part 2 running head. The scalar prefactor and coupling in Equations (3) and (4) show their stacked fractions and powers. The π argument subscript is distinguishable from ordinary π. Capital Λ and the equivalence sign are clear in Equations (5) and (6). The μν indices remain distinct in the inline component identities following Equation (6). Equation numbers (3)–(7) are visible at the right.
+
+At the first matter-action site, the Section 3.3 prose prints the m alone as a lowered subscript to S, followed by the opening bracket, g, comma, ψ and closing bracket at the main math baseline. At the second site, the matter-action term after the plus sign in Equation (7) repeats this exact visual arrangement. The two argument groups are full-size and align with the main line of their respective expressions. The integral and its lower M are intact above the footer. The next page resumes the explanation of M and the matter variation.

@@ -1,0 +1,177 @@
+{
+  "candidate_operands_for_review_only": [
+    {
+      "path": ".agents/skills/agent-task/references/task-system-contract.md",
+      "sha256": "560ff2c97efc054d2d7060e78c8fbb693ce097cb1ea2044a9d2fa7b5b49913fd"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+      "sha256": "2db343db11a35b46acf54bb4ed113282f456fdfd840857a68c198db1d9363fcb"
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "sha256": "51706dbfacf6261d371a8033c3c9efd33de65b122916cf693a2314d24e9adb98"
+    },
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_install.py",
+      "sha256": "4404a4020a52999aff190c90791542722516dcd151a06638706609665e6d5099"
+    },
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_task.py",
+      "sha256": "1aeda5010b62813311fda20edf1b7692efcee7375780554067d54f7f51742061"
+    },
+    {
+      "path": ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+      "sha256": "e4963f2b1c3d910eb1ad245e7bd70a76e8a1c8217d6ee32c9fb8fe5149669c4f"
+    },
+    {
+      "path": ".agents/skills/ontology/explorer/assets/manifest.json",
+      "sha256": "7dd1eda634c4f880c5c65db4ccf9f50df3e25e8d884cdec1d477516fdef6016f"
+    }
+  ],
+  "canonical_bytes": 1117055,
+  "current_limits": {
+    "intent": 1800000,
+    "state": 1600000
+  },
+  "impact": {
+    "capacity_cost": "Include staging, exact guard/compatibility install evidence and all required descendant rechecks or rebinds in the next measured proposal. Refresh after TASK-012.",
+    "direct_stale_on_exact_replacement": {
+      "EDITION-ADMISSION": {
+        "current_live_file_refs": [
+          {
+            "path": ".agents/skills/agent-task/scripts/task_state.py",
+            "sha256": "51706dbfacf6261d371a8033c3c9efd33de65b122916cf693a2314d24e9adb98"
+          },
+          {
+            "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+            "sha256": "2db343db11a35b46acf54bb4ed113282f456fdfd840857a68c198db1d9363fcb"
+          },
+          {
+            "path": ".agents/skills/agent-task/references/task-system-contract.md",
+            "sha256": "560ff2c97efc054d2d7060e78c8fbb693ce097cb1ea2044a9d2fa7b5b49913fd"
+          },
+          {
+            "path": ".agents/skills/collaborate/scripts/collaboration_task.py",
+            "sha256": "1aeda5010b62813311fda20edf1b7692efcee7375780554067d54f7f51742061"
+          },
+          {
+            "path": ".agents/skills/collaborate/scripts/collaboration_install.py",
+            "sha256": "4404a4020a52999aff190c90791542722516dcd151a06638706609665e6d5099"
+          },
+          {
+            "path": ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+            "sha256": "e4963f2b1c3d910eb1ad245e7bd70a76e8a1c8217d6ee32c9fb8fe5149669c4f"
+          },
+          {
+            "path": ".agents/skills/ontology/explorer/assets/manifest.json",
+            "sha256": "7dd1eda634c4f880c5c65db4ccf9f50df3e25e8d884cdec1d477516fdef6016f"
+          }
+        ],
+        "round": 3
+      }
+    },
+    "existing_downstream_dependencies": {
+      "EDITION-ADMISSION": [
+        "EDITION-RECORDS"
+      ],
+      "EDITION-CONTINUATION-REVIEW": [
+        "QUALIFIED-PART-EXERCISE"
+      ],
+      "EDITION-PUBLICATION-OWNER": [
+        "EDITION-CONTINUATION-REVIEW"
+      ],
+      "PART-DELIVERY-ADAPTER": [
+        "EDITION-ADMISSION"
+      ],
+      "PART-RUNTIME-QUALIFICATION": [
+        "PART-DELIVERY-ADAPTER"
+      ],
+      "PILOT-EXPLANATORY-SOURCES": [
+        "WRITING-GUIDANCE",
+        "EDITION-PUBLICATION-OWNER"
+      ],
+      "PILOT-NATIVE-BUILD": [
+        "PILOT-EXPLANATORY-SOURCES",
+        "QUALIFIED-PART-EXERCISE"
+      ],
+      "QUALIFIED-PART-EXERCISE": [
+        "PART-RUNTIME-QUALIFICATION"
+      ]
+    },
+    "existing_freeze_boundary": {
+      "EDITION-ADMISSION": {
+        "bound_dependencies": [
+          "EDITION-RECORDS"
+        ],
+        "round": 3,
+        "verified": true
+      },
+      "EDITION-CONTINUATION-REVIEW": {
+        "bound_dependencies": [
+          "QUALIFIED-PART-EXERCISE"
+        ],
+        "round": 3,
+        "verified": true
+      },
+      "EDITION-PUBLICATION-OWNER": {
+        "bound_dependencies": [
+          "EDITION-CONTINUATION-REVIEW"
+        ],
+        "round": 1,
+        "verified": true
+      },
+      "PART-DELIVERY-ADAPTER": {
+        "bound_dependencies": [
+          "EDITION-ADMISSION"
+        ],
+        "round": 2,
+        "verified": true
+      },
+      "PART-RUNTIME-QUALIFICATION": {
+        "bound_dependencies": [
+          "PART-DELIVERY-ADAPTER"
+        ],
+        "round": 2,
+        "verified": true
+      },
+      "PILOT-EXPLANATORY-SOURCES": {
+        "bound_dependencies": [
+          "EDITION-PUBLICATION-OWNER",
+          "WRITING-GUIDANCE"
+        ],
+        "round": 2,
+        "verified": true
+      },
+      "PILOT-NATIVE-BUILD": {
+        "bound_dependencies": [
+          "PILOT-EXPLANATORY-SOURCES",
+          "QUALIFIED-PART-EXERCISE"
+        ],
+        "round": 6,
+        "verified": false
+      },
+      "QUALIFIED-PART-EXERCISE": {
+        "bound_dependencies": [
+          "PART-RUNTIME-QUALIFICATION"
+        ],
+        "round": 2,
+        "verified": true
+      }
+    },
+    "ordering": "These are discovered reachable gates, not an execution queue; use actual dependencies and exact current results. PILOT-NATIVE-BUILD also depends on PILOT-EXPLANATORY-SOURCES and must wait for that branch.",
+    "record_retention": "The governing direct presence and digest checks are valid. Preserve historical postimages separately and open exact current verification; do not reinterpret old direct live references as current. Formal science, role and native observations should be reused where their actual owner conditions still hold."
+  },
+  "kind": "director_possible_capacity_successor_affected_gates",
+  "manager_projection": {
+    "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g2-remaining-capacity-comparison-r223.json",
+    "sha256": "311aa2b79a8218159aa0e84c542227a11ee993202c365234bd2ae2d86066fd23"
+  },
+  "revision": 223,
+  "schema_version": 1,
+  "status": "read_only_no_stage_or_cutover",
+  "task": {
+    "path": "Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/task.json",
+    "sha256": "37bf7adfd800074dc8951a85ad0a517c64e0547fe2e32bd635f16bfbce97f358"
+  }
+}

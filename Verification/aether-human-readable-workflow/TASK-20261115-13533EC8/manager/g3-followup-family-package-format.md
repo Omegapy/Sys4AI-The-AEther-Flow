@@ -1,0 +1,11 @@
+# Current family reading handoffs
+
+Use the exact admitted `g3-family-followup-package-selection.json` and its nine selected works. Run `operate_g3_followup_family_package.py` once per work using your admitted preparer binding. The installed review owner prepares positions 1, 2, 4, 5, 6 and 8 and reopens the exact prior packages at positions 3, 7 and 9. Preserve the actual elapsed calls and their `package-checks/NN/owner-observations.json` output. Preserve any exact refusal. All calls use the same stable Task revision and digest.
+
+Use the package index and evidence formats in `g3-family-package-format.md` and `g2-family-typography-package-format.md`. The ordered index uses the current exact family map. For positions 3, 7 and 9, keep the exact retained `package` and its original `observed` Ref from the selection. Keep each new attributable owner observation separate. For the other positions the paired new package and current observation populate the index. In `operator-calls/NN.json` record the actual binding, current task revision and SHA-256, work and position, actual argv, exit code, stdout, stderr and parsed `result`. The scope audit at `scope-audits/NN.json` binds that same current owner observation for every position.
+
+The bound `audit_g3_followup_reading_scope.py` accepts your exact binding JSON and position after the owner observation completes. It reopens the typed public reading operands and writes the attributable scope audit within your granted root.
+
+Preserve all public and technical scope audit fields and the exact Dynamics alias. Keep the logical composition and candidate bodies as digest-only public subjects and keep author context, raw admissions and operational receipts in the technical proof. Preserve actual four board checkpoints with their phase, role, current policy, task revision and digest, exit code, precise output and parsed `result`. Use the phase-file names in the original format.
+
+Return `result.json` with the standard current Task worker fields and a `criteria` row for every current baseline criterion. Include the nine-work index and six new packages in `changes`. Include the nine current observations, nine audits, nine operator call receipts and four board checkpoints in `checks`. Report actual scope exceptions or owner holds with their provenance.

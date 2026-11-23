@@ -44,31 +44,82 @@ particular, a research document uses `entrypoint`, `formal_evidence`,
 `claim_id` and `result_id` to associate every central narrative claim with that
 result or an explicitly classified nonformal source.
 
-References resolve to bounded, project-relative, regular single-link files under
-the reader's exact scope. Reject traversal, symlinks, case aliases, unknown keys,
-duplicate JSON keys, nonfinite values, empty required identities and digest
-mismatches. Preserve actual owner byte/count limits. Every direct Task evidence
-reference, including `result.changes` and `result.checks`, must identify a regular
-file of at most 250000 bytes, regardless of file type. Domain references to PDFs,
-fonts, binary assets, runtime inputs and source assets retain their separately
-selected per-file, aggregate and execution-profile bounds; those domain bounds
-do not override the Task owner's direct-reference limit. Bounded domain JSON
-loaders also retain their own limit. Splitting leaves must not evade aggregate
-limits. Qualified runtime files outside the project retain their runtime-profile
-rules and are not ordinary project references.
+References resolve to project-relative, regular single-link files within exact
+reader scope. Reject traversal, symlinks, case aliases, unknown keys, duplicate
+JSON keys, nonfinite values and digest mismatches. Ordinary direct Task evidence,
+including `result.changes` and `result.checks`, keeps its 250,000-byte file and
+200-reference bounds. Native profiles independently bound per-file, staging
+and execution resources. The completed Lean/Typst migration retains its own
+exact historical PDF exception and reader.
 
-Measure actual native assets before affected Task result/verification recording.
-If a required live changed asset exceeds the direct Task bound, a small hash list,
-receipt or immutable copy cannot silently replace that required live asset check.
-Use only an actually supported owner route that preserves current-byte freshness;
-if none exists, hold that exact integration operation with its measured path,
-size and owner diagnostic. No such larger-asset route is established here.
-Do not change caps, falsify evidence or degrade the delivered scientific content. The existing retained PDF size does not establish
-the size or failure of a future native replacement.
+### Edition asset evidence for PLAN-20261115-1065D00E revision 2
+
+Use the Task owner's ordinary artifact registration to bind one manager-produced
+`edition-asset-policy-<id>` artifact in the current subtask baseline and exact
+worker input. The selected project ID is `sys4ai-the-aether-flow`. The closed
+`edition_asset_policy` record identifies its exact plan, canonical Task path,
+Task ID, execution, generation, manager assignment and actor, subtask,
+operation, and allowed assignment role names. The operation is `part_build` or
+`publication`. The Task owner derives the eligible dedicated workspace
+`Verification/aether-human-readable-workflow/<task_id>/work/<assignment>` from
+the current admitted native producer and requires that exact write grant.
+The edition publication owner also needs the exact pointer, edition package
+directory and applicable legacy PDF grants.
+
+The native producer supplies a bounded `physics_edition_asset_set` record under
+its exact workspace's `asset-sets/` directory. Use its ordinary exact Ref in
+`result.changes` or in the known changes for a native observation. The record
+binds the policy, standard native binding, baseline, round, request,
+`owner_record`, publication journal when applicable, and coverage checkpoint.
+A build request is the exact v3 manifest. Its owner record is the exact
+selected part candidate or complete edition candidate. A publication request
+is the exact request record. Its owner record matches `family_candidate`, and
+its journal Ref selects the current immutable leaf confirmed in the bounded
+journal head. The retained admissions reopen the canonical Task event prefix
+and exact actor, role and inputs for each prior producer.
+
+Publication uses the matching request-owner workspace under
+`publications/<publication_id>/`. Use `head.json` and numbered
+`journal-<sequence padded to eight digits>.json` leaves. Each completed file
+operation supplies its exact preimage and postimage. Journal operations use
+`prepare`, `install_part`, `prepare_pointer`, `commit_pointer`, `sync_alias`,
+and `finish` at the corresponding ordered phases. Part and alias operations use
+their ordinal in the asset table. The Task reader checks every declared
+installed part and each legacy alias from the selected complete edition set.
+For the pilot it checks the fixed
+`Research/Problems/observer-rest-projector/migration-v2/observer-rest-projector-pilot.pdf`
+alias and the v3 research-manifest pointer. The accepted producer and build
+producer retain their distinct admission and candidate identities.
+
+An `asset` table is a typed ordered table whose subject is the exact request.
+Its rows carry position, role, path, SHA-256, byte count and mode. Build rows use
+`part_pdf` and the staged numbered PDF's mode `0644`. Publication rows put
+`installed_pdf` parts in release order and then `legacy_pdf` rows in alias
+order. The exact installed descriptor and request supply size and mode.
+
+A `coverage_checkpoint` binds the policy operation, the `owner_record` as
+subject, the asset table, the exact owner binding, baseline, round, next
+position, ordered verified intervals, previous checkpoint and state. Use the
+asset table as the subject of the `coverage_interval` table. Each interval
+references a bounded `physics_edition_asset_interval` v1 record with its exact
+table, subject, request, owner, baseline, round, first and count. A continuation
+retains the exact recorded prefix when it extends the same table.
+`partial_observation` is available for known current outputs with pending
+coverage. A complete result requires all expected rows and complete coverage.
+
+Each window keeps its 20-row and 32,768 encoded-byte bounds. The owner streams
+complete current PDFs in 65,536-byte reads and compares exact hashes, size, mode
+and stable descriptor and named-file identities. Each covered range stays in
+the 128 MiB and 300-second verification-job envelope. Further ranges use the
+same exact request, Task admission and table binding. Record any unfinished
+positions and owner diagnostic at the exact interruption boundary. The runtime
+delivery and scientific owners supply the actual build, label, page, review and
+acceptance evidence required by later steps.
+
 
 The schema uses only the installed structural checker's supported keywords.
 Preflight the keyword set and reject unsupported keywords before validating an
-installed successor. Every `schema_version` is `type: integer, const: 2`; bool,
+installed successor. In the retained v2 schema, each version is the integer 2. Boolean,
 float and string versions fail. Every other constant also has an exact JSON type.
 Semantic checks below are mandatory in addition to shape validation. A shape
 pass cannot establish a source label, proof, scientific result or current owner.

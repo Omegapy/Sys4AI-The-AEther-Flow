@@ -2,12 +2,13 @@
 
 # Tasks
 
-- Generated: 2026-11-15T09:51:54-07:00
+- Generated: 2026-11-22T23:45:14-07:00
 - Integrity: valid
-- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=6, cancelled=0
+- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=7, cancelled=0
 
 | Task ID | Name | Status | Created | Updated | Parent | Latest response | Next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| TASK-20261115-13533EC8 | Æther-Flow human-readable research workflow (PLAN-20261115-1065D00E r2) | completed | 2026-11-15T10:48:43-07:00 | 2026-11-22T23:44:58-07:00 | None | [RESP-3467](Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/responses/Task-Response-3467-2026-11-22T23-44-58-07-00.md) | None |
 | TASK-20261115-2A6A0F5D | Verify retained formal records from relocated clones | completed | 2026-11-15T09:15:56-07:00 | 2026-11-15T09:51:49-07:00 | None | [RESP-0015](Task-verify-retained-formal-records-from-relocated-clones-2026-11-15--2A6A0F5D/responses/Task-Response-0015-2026-11-15T09-51-49-07-00.md) | None |
 | TASK-20261115-6BB3C85A | Verify retained formal and PDF records against original runner | completed | 2026-11-15T06:48:05-07:00 | 2026-11-15T07:16:26-07:00 | None | [RESP-0015](Task-verify-retained-formal-and-pdf-records-against-original-runn-2026-11-15--6BB3C85A/responses/Task-Response-0015-2026-11-15T07-16-26-07-00.md) | None |
 | TASK-20261114-8242A6AF | Qualify 60-second native physics runner cleanup | completed | 2026-11-14T19:13:04-07:00 | 2026-11-14T19:35:43-07:00 | None | [RESP-0015](Task-qualify-60-second-native-physics-runner-cleanup-2026-11-14--8242A6AF/responses/Task-Response-0015-2026-11-14T19-35-43-07-00.md) | None |

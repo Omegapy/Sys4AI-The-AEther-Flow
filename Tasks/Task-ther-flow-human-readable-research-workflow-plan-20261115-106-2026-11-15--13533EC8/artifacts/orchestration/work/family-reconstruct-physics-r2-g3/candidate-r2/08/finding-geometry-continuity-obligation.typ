@@ -1,0 +1,4 @@
+#set document(title: "Reconstruction finding")
+#heading(level: 1, text("geometry-continuity-obligation"))
+#text("Part 1 p. 13, §13, last paragraph before References. The paper says that contracting ∇μTμν=0 with the fluid four-velocity contributes c²ρ̇ from the density and (ρc²+p)θ from expansion. For direct contraction with uν, Eq. (2) and the fluid form on p. 7 instead give −c²ρ̇ and −(ρc²+p)θ. Apply the product rule to (ρ+p/c²)uμuν; u·u=−c² multiplies the density and expansion terms, differentiated normalization kills the u·∇u term, and the metric pressure contribution cancels the convective pressure derivative. The stated scalar continuity equation is correct after multiplying the contracted zero equation by −1. This sign step was supplied by the reviewer. Clarify that the displayed terms are taken after reversing the sign of the contraction, or explicitly contract with −uν. No new fluid assumption is needed.")
+

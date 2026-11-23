@@ -49,13 +49,17 @@ runtime or recovery blocker against the user's current selection.
 
 ## Delivery and verification boundaries
 
-Scientific authoring requires the complete regular communication parent followed
-by the exact physics-writing specialization described in the publication policy.
-The supplied specialization is installed unchanged at
-[its project-local path](.agents/skills/communication-physics-writing/SKILL.md),
-with the exact required digest verified. Each scientific assignment must still
-read both complete skills and record their actual versions.
-Operational documentation may use the installed regular communication skill.
+Scientific authoring starts with the complete regular communication parent,
+the complete [unchanged physics-writing specialization](.agents/skills/communication-physics-writing/SKILL.md)
+at its exact publication-policy pin, and the current
+[role-linked adapter](.agents/skills/communication-physics-writing/references/lean-typst-publication.md).
+For the scoped human-readable workflow, read the complete
+[human-readable physics-writing successor](.agents/skills/communication-physics-writing/references/human-readable-v2.md),
+SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`, followed by the applicable
+[writing and review packet sections](.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md)
+and the exact assignment, profile, evidence and edit boundary. Record actual
+versions and provenance for the full chain. The Task provides assignment and
+owner authority. Operational documentation may use regular communication.
 
 Use the [native manuscript compositions](aether-flow-ontology/publication/) and
 the [family record](Research/manuscript-family.json) to identify the current

@@ -21,6 +21,12 @@ PREVIOUS_FORMAL_READER = {
 }
 
 _PREIMAGES = {
+    ('tests/physics/test_changed_research_adapter.py', '821c4a909b287c75ec6ca323b38bebf019b973570c71f74c7887513552cfa368'):
+        'Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/preimages/tests/physics/test_changed_research_adapter.py',
+    ('tools/physics/source_records.py', 'd89722e132af19cd60dd78d1c8aa8bb83d5f664635a2d5cdeffedebd3704c538'):
+        'Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-admission-worker/preimages/tools/physics/source_records.py',
+    ('tools/physics/build.py', 'cdd93865dd4935e593f16463de05d7cf5802b6623a04232e300877f5f4933adf'):
+        'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-NATIVE-DELIVERY/round3/preimages/build.py',
     (PRE_CLEANUP_RUNNER['path'], PRE_CLEANUP_RUNNER['sha256']): _CLEANUP + 'run_confined.py.preimage',
     (PRE_CLEANUP_PDF['path'], PRE_CLEANUP_PDF['sha256']): _CLEANUP + 'native_pdf.py.preimage',
     (PREVIOUS_FORMAL_READER['path'], PREVIOUS_FORMAL_READER['sha256']): _READER_REPAIR + 'formal_check.py.preimage',

@@ -1,0 +1,123 @@
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -272,7 +272,7 @@
+ _EDITION_PILOT_PDF = _EDITION_PILOT + '/observer-rest-projector-pilot.pdf'
+ _EDITION_METADATA_BYTES = 250000
+ # Exact selected Task state bound for live and retained edition admission.
+-_EDITION_TASK_BYTES = 8_800_000
++_EDITION_TASK_BYTES = 11_000_000
+ _EDITION_JOB_BYTES = 128 * 1024 * 1024
+ _EDITION_JOB_SECONDS = 300
+ _EDITION_WINDOW = 20
+@@ -633,13 +633,13 @@
+                          'The registered policy does not select this exact Task, manager, operation, and role.')
+         role(assignment['role'], root)
+         role(o['assignments'][o['manager_id']]['role'], root)
+-        data, _, self.stamp = _edition_read(root, self.task_path, limit=_EDITION_TASK_BYTES, capture=True)
++        self.source, (data, _, self.stamp) = _edition_task_read(root, task, self.task_path)
+         current = _edition_decode(data)
+         _edition_require(current == task, 'Edition result is detached from the exact canonical Task state.')
+ 
+     def current(self):
+         try:
+-            with _open_family_file(self.root, self.task_path) as fd:
++            with _open_family_file(self.root, self.source) as fd:
+                 same = _family_identity(os.fstat(fd)) == self.stamp
+         except OSError as exc:
+             raise OrchestrationError('ORCH_EVIDENCE_CHANGED', 'The bound canonical Task became unavailable.') from exc
+@@ -2308,6 +2308,15 @@
+ 
+ def _edition_current_inspection(values, result, task, o, root, folder, field, nonempty):
+     rid = result['result_id']
++    retained = _edition_retained_source(task)
++    if retained and rid == _EDITION_CLOSEOUT_PROOF[2] and field in ('checks', 'inspection'):
++        proof = o['subtasks'][_EDITION_CLOSEOUT_PROOF[0]]['verified'][-1]
++        need(result == o['results'][rid] and values == (result if field == 'checks' else proof)[field],
++             _EDITION_INSPECTION_CODE, 'The retained closeout evidence field differs.')
++        for operand in _edition_inspection_operands(values, root, nonempty):
++            _edition_read(root, f"{retained['archive']}/preimages/{operand['path']}",
++                          limit=_EDITION_METADATA_BYTES, expected=operand['sha256'])
++        return True
+     record = _EDITION_INSPECTION_RECORDS.get(rid)
+     if not (record and field in record[2] and _edition_selected(task, o, root, folder)
+             and o['generation'] == 2 and o['writer'] == _EDITION_INSPECTION_WRITER
+@@ -2319,7 +2328,7 @@
+          and _edition_json(root, {'path': 'project.json'}).get('project_id') == _EDITION_PROJECT,
+          _EDITION_INSPECTION_CODE, 'The inspection reader has a detached Task or project.')
+     task_path = (folder / 'task.json').relative_to(root).as_posix()
+-    raw, _, _ = _edition_read(root, task_path, limit=_EDITION_TASK_BYTES, capture=True)
++    _, (raw, _, _) = _edition_task_read(root, task, task_path)
+     need(_edition_decode(raw) == task, _EDITION_INSPECTION_CODE,
+          'The inspection reader did not receive the exact current Task.')
+     need(committed is o or _edition_inspection_committed(o, committed), _EDITION_INSPECTION_CODE,
+@@ -2335,7 +2344,8 @@
+     originals = [{'result': info[3][1], 'verification': info[4][1]}
+                  for info in _EDITION_INSPECTION_RECORDS.values()]
+     newer = (
+-        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE, None, 'edition_closeout_inspection_outcome'),
++        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE,
++         retained['archive'] if retained else None, 'edition_closeout_inspection_outcome'),
+         (_EDITION_FINAL_PROOF, _EDITION_FINAL_ARCHIVE, _EDITION_CLOSEOUT_ARCHIVE, 'edition_final_inspection_outcome'),
+         (_EDITION_FAMILY_PROOF, _EDITION_FAMILY_ARCHIVE, _EDITION_FINAL_ARCHIVE, 'edition_family_inspection_outcome'),
+     )
+@@ -3403,11 +3413,38 @@
+         _retained_verifications.reset(token)
+ 
+ 
++def _edition_retained_source(task):
++    context = _retained_verifications.get()
++    if context and len(context[0]) == 3 and context[0][0] is task:
++        return context[0][2]
++
++
++def _edition_task_read(root, task, path):
++    retained = _edition_retained_source(task)
++    source = retained['task'] if retained else {'path': path}
++    return source['path'], _edition_read(root, source['path'], limit=_EDITION_TASK_BYTES,
++                                          expected=source.get('sha256'), capture=True)
++
++
++def _cache_retained_edition(function):
++    @wraps(function)
++    def verify(o, sid, task, root, folder):
++        if _edition_retained_source(task) and task['orchestration'] is o:
++            cache = _retained_verifications.get()[1]
++            key = ('edition-evidence', sid, root, folder)
++            if key not in cache:
++                cache[key] = function(o, sid, task, root, folder)
++            return cache[key]
++        return function(o, sid, task, root, folder)
++    return verify
++
++
+ def _retained_verification(o, sid, task, root, folder, subtask):
+     context = _retained_verifications.get()
+     if context is None:
+         return None
+-    (predecessor, permitted), checked = context
++    source, checked = context
++    predecessor, permitted = source[:2]
+     prior = predecessor['orchestration']
+     if (sid not in permitted
+             or task['task_id'] != predecessor['task_id']
+@@ -3439,15 +3476,18 @@
+     return checked[key]
+ 
+ 
++@_cache_retained_edition
+ def verified_current(o, sid, task, root, folder):
+     st = current_subtask(o, sid, task, root, folder)
+     need(st['verified'] and st['verified'][-1]['baseline'] == st['digest'] and st['verified'][-1]['round'] == st['round'], 'ORCH_COMPLETION', 'Subtask verification is stale or absent.')
+     verification = st['verified'][-1]
+     observed_result = o['results'].get(verification['result_id'])
+-    if (observed_result is not None and o['generation'] == 6 and o['version'] == 1
++    context = _retained_verifications.get()
++    if (context and len(context[0]) == 3 or
++        (observed_result is not None and o['generation'] == 6 and o['version'] == 1
+             and task.get('task_id') == _FAMILY_TASK_ID and folder == root / 'Tasks' / _FAMILY_TASK_FOLDER
+             and o['execution_id'] == _FAMILY_EXECUTION and o['writer'] == _NATIVE_CUTOVER_OWNER
+-            and _FINAL_SOURCE_EDGES.get(observed_result['result_id'], {}).get('generation') == 5):
++            and _FINAL_SOURCE_EDGES.get(observed_result['result_id'], {}).get('generation') == 5)):
+         # The selected retained owner performs its full original inspection
+         # under the exact current successor context. Ordinary fallback remains
+         # strict if that historical verification is no longer eligible.

@@ -1,0 +1,4 @@
+= #text("Weak-field component bridge")
+
+#text("Page 7, §7 at Eq. (20) and before Eq. (21). The paper names first-order temporal and spatial potentials, gives G₀₀=2ΔΨ/c² and the trace-subtracted-Hessian form of the spatial equation, and correctly draws its conditional conclusion from them. It displays the isotropic metric only after setting Φ=Ψ. A reader deriving the displayed Poisson equation from the adopted action has to supply the two-potential pre-equalization metric and the component reduction with the stated negligible spatial stress. The stated prerequisite specifies inverse-metric variation and covariant tensor notation, with no precise weak-field reduction theorem. Include the short specialization or a declared result with matching gauge, component and regime. The separately assumed differentiated geodesic-error bound remains conditional.")
+

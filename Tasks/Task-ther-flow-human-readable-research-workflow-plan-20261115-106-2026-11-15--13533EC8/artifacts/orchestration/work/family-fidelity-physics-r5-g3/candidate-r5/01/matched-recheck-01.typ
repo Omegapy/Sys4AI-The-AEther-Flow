@@ -1,0 +1,22 @@
+= Recheck of the matched reconstruction finding
+
+#text("Original assessment family-reconstruct-physics-r5-g3. Current work aether-flow-ontology, edition 124aa98c63d26aea27950d679d61caf6.")
+
+#text("Disposition held. Current Part 2 §5.9.1, p. 19 after Eq. (5.46), with Part 4 G42 p. 17. The exact Weyl-only equation uses Eᵢⱼ = Cᵢαⱼβuᵅuᵝ/c² for the chosen normalized observer. The weak/derivative assumptions constrain the metric and curvature scale. The displayed Eᵢⱼ≈∂ᵢ∂ⱼΦ/c² requires an instantaneous rest frame in the static chart or suitably controlled slow motion.")
+
+#text("Held. The source author should specify the freely falling observer instantaneously at rest in the static chart at the comparison event, with spatial separation in its rest space, or provide a boost-dependent formula with its regime. Repeat the premise in Part 4 G42. Keep the Ricci-flat, infinitesimal-separation and differentiated-metric conditions. Rebuild and recheck the exact affected reading and correspondence. The preserved first reading and this exact predecessor remain evidence.")
+
+#heading(level: 2, "Exact references")
+
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics-r5-g3/candidate-r5/01/finding-01.typ · SHA-256 11d59bae6456a138613f3e684c04b67ee5e143b9be4e206879e5a4bba93239d9")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-physics-r5-g3/candidate-r5/01/finding-observer-static-hessian.typ · SHA-256 bfc145dd8082462a6fc63440ebf24c49d6759c3c8958cc523edb0649edca0577")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-followup-clean-g3/review-packages/90f2c084a28a98e440ace3969ddb6c29646470f0e0b6325c074f59de7f8bb498/package.json · SHA-256 fb1412462b8176cd7b03dad75c3c9f6fb079b59b49c15d8f4e0d6b5079779f10")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-followup-native-builder-01-g3/manifest-inputs/artifact-manifest.json · SHA-256 3a2e6652db4b4876d8c22e000518eeada9ed967a86e529b98e57c1fb0bd989aa")
+- #text("aether-flow-ontology/publication/human-readable-r2-g2/task-space/followup-correction-g3/aether-flow-ontology/124aa98c63d26aea27950d679d61caf6/guide.md · SHA-256 5310293b6f76eeeab58d7114303f455d61c2f0be9cb1f5e7670596f253383348")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-scientific-followup-author-g3/works/aether-flow-ontology/124aa98c63d26aea27950d679d61caf6/logical/composition.json · SHA-256 881f23e58c45d201a6d13a7183fbcf81799aaa867a03793bd9d1c66992f88a5d")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-scientific-followup-author-g3/works/aether-flow-ontology/124aa98c63d26aea27950d679d61caf6/explanation-label-rebind-r1245.json · SHA-256 3edd2af68aa923d2ca1896f18f59afbeaef3709ef53754adffd0a8e0293e5a25")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-scientific-followup-author-g3/works/aether-flow-ontology/124aa98c63d26aea27950d679d61caf6/correspondence/index.json · SHA-256 d08ea4284ebeea0044b1617ba363ad4e3604bcaa2c474cbfbbc239f0bfa8fe8e")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics-r5-g3/candidate-r5/01/review.json · SHA-256 12dab9e9419d6e3113837d12fff740c459a2794fe5cf210f1fc02b404e3bf141")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics-r5-g3/candidate-r5/01/reconstruction.typ · SHA-256 af966c0fc15b1d26c081ceb45a6330ae68de1aef5ff8585a8e2195db61f4d8e1")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-followup-native-builder-01-g3/stage/part-builds/3a2e6652db4b4876d8c22e000518eeada9ed967a86e529b98e57c1fb0bd989aa/attempts/a63a500ea3e649bc91bfae9059ea05ff/native/job/part-0002.pdf · SHA-256 e024a8a4a93f8c927558cd79667998f303a10d08d9cff01153b683fa8b19acf7")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-physics-r5-g3/candidate-r5/01/readback-part-0002-p19.png · SHA-256 83545a0143ed095313d171ababd4ebdc9eabb12d8af50009eaea2da94387dd5b")

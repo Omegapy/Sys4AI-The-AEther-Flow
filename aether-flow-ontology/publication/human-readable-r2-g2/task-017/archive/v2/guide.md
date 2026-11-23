@@ -1,0 +1,19 @@
+# Reading the retained manuscript edition
+
+This guide identifies the complete retained comprehensive work and its eight standalone readings. The retained files have historical delivery status under the current readback.
+
+The comprehensive volume places Foundations, Dynamics, Consistency, Relativistic Recovery, Geometry, the Exact-GR Benchmark, the Sequence Overview, and the synthesis article in that order. The standalone list begins with the overview to orient a reader entering the series.
+
+| Work | Retained reading | Editable predecessor |
+| --- | --- | --- |
+| Æther-flow Ontology and Relativistic Framework | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-ontology/document.pdf) | [Typst](../../../../aether_flow_ontology.typ) |
+| Overview of the Æther-flow Framework | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-exact-closure-sequence-overview/document.pdf) | [Typst](../../../../aether_flow_exact_closure_sequence_overview.typ) |
+| Ontology: Foundations | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/notation-corrected-delivery/attempts/6773034e6dc140e1ad2c3468f442c2b6/documents/aether-flow-foundations/document.pdf) | [Typst](../../../../aether_flow_foundations_final.typ) |
+| Effective Dynamics and Matter Coupling | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-dynamics/document.pdf) | [Typst](../../../../aether_flow_dynamics.typ) |
+| Gravitational Degrees of Freedom and Perturbative Consistency | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-consistency/document.pdf) | [Typst](../../../../aether_flow_consistency.typ) |
+| Relativistic Recovery and Operational Predictions | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-relativistic-recovery/document.pdf) | [Typst](../../../../aether_flow_relativistic_recovery.typ) |
+| Observer Congruences and the Geometry of Flow | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-geometry/document.pdf) | [Typst](../../../../aether_flow_geometry.typ) |
+| The Exact-GR Benchmark | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-exact-closure-note/document.pdf) | [Typst](../../../../aether_flow_exact_closure_note.typ) |
+| Æther-flow as an Interpretation of General Relativity | [PDF](../../../../../../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G6-FAMILY-DELIVERY-WORKER/final-candidate-r2/delivery/attempts/964c96766296483190c00b77549d97ab/documents/aether-flow-exact-closure-flagship-article/document.pdf) | [Typst](../../../../aether_flow_exact_closure_flagship_article.typ) |
+
+[Frozen family record](../../../../../../Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g2-task011-preimages/manuscript-family.json)

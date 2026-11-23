@@ -1,0 +1,3 @@
+== Part 2, page 1
+
+The boxed locator gives part-0001.pdf as the previous part and identifies this as the final part. It carries the same edition and relative guide locator as Part 1. The contents wrap cleanly and Section 1 visibly points to Part 1, Section 2 and then to Equation (1) on this page. Equations (1) and (2), including the nested P(P(v)) expression and the fraction, fit inside the text area. The word “so” wraps to a short line above Equation (2) and remains legible. The metric-signature glyphs, c² and the Ellis and van Elst author-year citation are readable in Section 2. The following page continues that section with a full paragraph.

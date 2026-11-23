@@ -1,0 +1,28 @@
+= The Foundations technical companion gives two edition identities
+
+#text("The current manifest and guide give edition e1d7261c51f5eea89dd3863b4bec0cb5. The current explanation's technical companion table and coverage record select argument-evidence.md inside that edition. Line 3 gives edition 3367e63f511c5706787e1bfdc4c3be59 and the following prose describes current edits. Its four relative Current source links resolve at lines 68, 88, 138 and 182 of the current e1d7261… part-0001.typ.")
+
+#text("The live line anchors support the stated calculations. Their coexistence with the earlier edition header leaves the linked current evidence version ambiguous. The separate public guide link to Technical evidence for the retained manuscript goes to technical-evidence.md and does not label this same argument-evidence.md record.")
+
+#text("Held on attribution. The source author should identify the exact current target edition and retain the earlier evidence under its own provenance, or explicitly label this companion as predecessor evidence and identify the current handoff. Recheck the companion binding, scientific line locators and status statements on its corrected version.")
+
+#text("Affected correspondence positions 64 (task020-arena), 65 (task020-projector), 66 (task020-state-comparison), 67 (task020-outcome-quantifiers).")
+
+#heading(level: 2, "Exact references")
+
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/cba407e3ecd3ce51ff530e73a3e196cde798e906d7e2e3006f270acde85f34c7/package.json · SHA-256 ab6c34cecea6cdb4741a41540449f4c510201a2f4d658ed5dd7d959c0f9365af")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-07-g3/manifest-inputs/artifact-manifest.json · SHA-256 667ad90dc8eddded8472dee12ce2c7bce49c052a1962baa73ea29935ad49756a")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/logical/composition.json · SHA-256 53307580972aeb28fefc5f97d26d40c7965a77f2e2538ae9087d6d4b8f2b3816")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/explanation.json · SHA-256 b50dab64eb38cf56e83ec86a88b5cd1c9b72d99e2047c623954bb9e1d6b63df3")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-07-g3/stage/part-builds/667ad90dc8eddded8472dee12ce2c7bce49c052a1962baa73ea29935ad49756a/attempts/6401e2a1e2e54c73a94f1fe078534247/native/job/part-0001.pdf · SHA-256 555ddf05dda9c4cb8cecff75ccd158838e3951c6307d5b534ae32c150ed0d57f")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics-r5-g3/candidate-r5/07/review.json · SHA-256 f939ceab96fb776a9c115120e16938a5e387ff2a23dc40075eb8480976eac5c0")
+- #text("aether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/part-0001.typ · SHA-256 75b062b7b06ed1f986369aa9f4cb146a513f48270f3137bbeac58807886d3852")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/task020-support/task020-arena/table.json · SHA-256 8796689eccd2278d8ef64277cf0de9cd2df30568f9fa9be474ecbae582418e7d")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/task020-support/task020-projector/table.json · SHA-256 b0c98f82196e62ff9d911c57431b332e0fcf0e55b25f311fc1568cdc87ab0c10")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/task020-support/task020-state-comparison/table.json · SHA-256 a2e385ad95d117622d749c01b1b6eec08652537e8e24eefa797e97879da70f4e")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/task020-support/task020-outcome-quantifiers/table.json · SHA-256 b462ffbee6a8fc1b816573839321ce08ff8edadfef71310f011722cea5bed22f")
+- #text("Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-physics/candidate-r1/07/finding-current-companion-edition.typ · SHA-256 9c11f5886c34c8d61a819f0ade9aaa2b05e9b6e8a2c73ce51c6aba3f79a6e173")
+- #text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/coverage.json · SHA-256 4ff0e2c03983d9043d8cbe85473e0a42122843e4b4dca2332cf752e2f631f0ac")
+- #text("aether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/technical-evidence.md · SHA-256 5b5e7879325bbe420a04905a766b232ee54fb9702af6971fc4ff9b3654933305")
+- #text("aether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/argument-evidence.md · SHA-256 562ad6f5498a475d1ae04afdf5e0a35289cd4f4dd91139facf5eccb39e58a10b")
+- #text("aether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-foundations/e1d7261c51f5eea89dd3863b4bec0cb5/guide.md · SHA-256 a5d3d46fb1aff0f9b151247fa1e2a76954013064fed56ca313bbf01f2db4b889")

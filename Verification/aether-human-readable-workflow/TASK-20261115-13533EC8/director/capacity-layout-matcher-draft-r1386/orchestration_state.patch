@@ -1,0 +1,145 @@
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -272,7 +272,7 @@
+ _EDITION_PILOT_PDF = _EDITION_PILOT + '/observer-rest-projector-pilot.pdf'
+ _EDITION_METADATA_BYTES = 250000
+ # Exact selected Task state bound for live and retained edition admission.
+-_EDITION_TASK_BYTES = 8_800_000
++_EDITION_TASK_BYTES = 11_000_000
+ _EDITION_JOB_BYTES = 128 * 1024 * 1024
+ _EDITION_JOB_SECONDS = 300
+ _EDITION_WINDOW = 20
+@@ -2120,7 +2120,8 @@
+         _EDITION_ANALYTICAL_PROOF: (_EDITION_ADMISSION_RESULT, 491, _EDITION_ANALYTICAL_EVENTS),
+         _EDITION_FAMILY_PROOF: (_EDITION_ANALYTICAL_RESULT, 765, _EDITION_FAMILY_EVENTS),
+         _EDITION_FINAL_PROOF: (_EDITION_FAMILY_RESULT, 989, _EDITION_FINAL_EVENTS),
+-        _EDITION_CLOSEOUT_PROOF: (_EDITION_FINAL_RESULT, None, None),
++        _EDITION_CLOSEOUT_PROOF: (_EDITION_FINAL_RESULT, 1152, _EDITION_CLOSEOUT_EVENTS),
++        _EDITION_LAYOUT_PROOF: (_EDITION_CLOSEOUT_RESULT, None, None),
+     }[proof]
+     original_sid, _, _, _, (revision, _, event_sha) = _EDITION_INSPECTION_RECORDS[previous]
+     original_verification = o['subtasks'][original_sid]['verified'][-1]
+@@ -2168,8 +2169,13 @@
+         (995, 'fb3e237c3a4a83e211cc33281695021747e70bac299db625ddef0750488d9b23', '5cee46f437f9c47be60b8bbfa32fd0b44c7e215116293448308bc00de5a309a4'),
+         (996, '347c1be5f09fe61caf3d29e9951d30ef85285378a0917ae2d0b71420523c5ea9', 'c4521bdf117158015b55fecfd5c1c8f6493e10ac6c84ffeb2a113944725327fa'),
+     ),
++    'edition-closeout-capacity-check-g2-result': (
++        'EDITION-CAPACITY-CLOSEOUT-READBACK', 'edition-closeout-capacity-check', ('checks', 'inspection'),
++        (1158, '8462274af417311924f892f305571926e37793659dbb8967c2e893596af5b55a', 'f0ece4616bff82b55586c8366c07425400a57dab1e8c72a042279d2b44752196'),
++        (1159, '1cdee5041aa79e7717caf3819fcc66b0e26a7900e010131f5f921be8ae0bc656', '1597e7e26e0b409d232df4eddc1fdd0145f4c83b50acc036d461cabeb5a520c3'),
++    ),
+ }
+-_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_RESULT, _EDITION_FINAL_RESULT = _EDITION_INSPECTION_RECORDS
++_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_RESULT, _EDITION_FINAL_RESULT, _EDITION_CLOSEOUT_RESULT = _EDITION_INSPECTION_RECORDS
+ _EDITION_ANALYTICAL_PROOF = (
+     'EDITION-CAPACITY-ANALYTICAL-READBACK', 'edition-analytical-capacity-check',
+     _EDITION_ANALYTICAL_RESULT, 'g2-analytical-capacity-provider-outcome',
+@@ -2178,16 +2184,17 @@
+     'EDITION-CAPACITY-FAMILY-READBACK', 'edition-family-capacity-check',
+     _EDITION_FAMILY_RESULT, 'g2-family-capacity-provider-outcome',
+ )
+-_EDITION_ANALYTICAL_EVENTS = (
+-    'dc00e26c31b212c4010ecdc6c0ea08f4053b3e48c7a519c2ca70d06af8ed6ad9',
+-    'ff05a66f844136e96c593375da79a1b7c81d124de69955adf2ed80b7d6913a8a',
+-    'b100af45aa81e5a81369a5ddb90aecd581f32defcf8df33fb9a0fbb2d2bbfd25',
+-    '6ed04c7fee47b8e959e858cc207e6fa67288cd5fece4d6ac816cb67dd0068f8d',
+-    '9885b30d20fd1bf919f074a8f533f06461e260610d51f5dd6a55984b1c2f1300',
+-    '7cf20750a0ab238e2f4e6650eae5d7677a7956bb0266b926130e0ff523ccfe0e',
+-    _EDITION_INSPECTION_RECORDS[_EDITION_ANALYTICAL_RESULT][3][2],
+-    _EDITION_INSPECTION_RECORDS[_EDITION_ANALYTICAL_RESULT][4][2],
+-)
++def _edition_pins(result, prefix):
++    return (*prefix.split(), *(_EDITION_INSPECTION_RECORDS[result][index][2] for index in (3, 4)))
++
++
++_EDITION_ANALYTICAL_EVENTS = _edition_pins(_EDITION_ANALYTICAL_RESULT,
++    'dc00e26c31b212c4010ecdc6c0ea08f4053b3e48c7a519c2ca70d06af8ed6ad9 '
++    'ff05a66f844136e96c593375da79a1b7c81d124de69955adf2ed80b7d6913a8a '
++    'b100af45aa81e5a81369a5ddb90aecd581f32defcf8df33fb9a0fbb2d2bbfd25 '
++    '6ed04c7fee47b8e959e858cc207e6fa67288cd5fece4d6ac816cb67dd0068f8d '
++    '9885b30d20fd1bf919f074a8f533f06461e260610d51f5dd6a55984b1c2f1300 '
++    '7cf20750a0ab238e2f4e6650eae5d7677a7956bb0266b926130e0ff523ccfe0e')
+ _EDITION_FAMILY_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-family-cutover')
+ _EDITION_FINAL_PROOF = (
+     'EDITION-CAPACITY-FINAL-READBACK', 'edition-final-capacity-check',
+@@ -2195,30 +2202,36 @@
+ )
+ _EDITION_CLOSEOUT_PROOF = (
+     'EDITION-CAPACITY-CLOSEOUT-READBACK', 'edition-closeout-capacity-check',
+-    'edition-closeout-capacity-check-g2-result', 'g2-closeout-capacity-provider-outcome',
++    _EDITION_CLOSEOUT_RESULT, 'g2-closeout-capacity-provider-outcome',
+ )
+-_EDITION_FINAL_EVENTS = (
+-    '701e7684d4d7471070b9820cfd47c5995ff3026e74bebd89e5ad6dc5baf6dc2a',
+-    'da79c84f2d9b59f6710195b616bf1aa75468269afea21ddd9ad7d66a3bc0610c',
+-    '54e3392184fdd0b5069d5417950fe9428b2abc69bd7940cca53f971b8284341e',
+-    '64f24e5a89fb39ab893baead6f9a31d7dc719a5ffaab5fa6375d1962de0a8438',
+-    '4e6cbd5e916e477294ab3f630bf49cbf8fb0cff940c7b763e0570a3827117d05',
+-    '8fa0a024f649bc47959cbe7ce6dc34620b92963a321194c44d563fccab24247a',
+-    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][3][2],
+-    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][4][2],
++_EDITION_LAYOUT_PROOF = (
++    'EDITION-CAPACITY-LAYOUT-READBACK', 'edition-layout-capacity-check',
++    'edition-layout-capacity-check-g2-result', 'g2-layout-capacity-provider-outcome',
+ )
+-_EDITION_FAMILY_EVENTS = (
+-    'b43516be3160cfca2960974ffcc957ec99431764612eef3a721a429b3a1e1d91',
+-    'b064d1494edc37d347e765906df0307ebfd755234c2d38c97893fa0048ecbd94',
+-    '6dffdc0a025ac31eb8612b6c6c99ac0ec829dcd5fc1c6e499d362f020b59de9b',
+-    '359832a6708031d3c240dbfb01bbe77082b7c23d8aa5325a49a03ed5de0e4875',
+-    'b50552b37d72953ead3a0e228c4db907bd4b246b1886f80665714a014d6fba1a',
+-    '0f701ce694351f38c8b3e86dc584cfd2706881a676272d5f15c2d67136c5bb25',
+-    _EDITION_INSPECTION_RECORDS[_EDITION_FAMILY_RESULT][3][2],
+-    _EDITION_INSPECTION_RECORDS[_EDITION_FAMILY_RESULT][4][2],
+-)
++_EDITION_CLOSEOUT_EVENTS = _edition_pins(_EDITION_CLOSEOUT_RESULT,
++    'c94f76ed8eb4a4c8765900786ebd8f0a0d75a627244e20f9a984e7d93df8283d '
++    '132c5e5962f2fca5d974320717a334340a13089932007d1c6f47ad5adab3ab26 '
++    '1cdae4043db75c0029148453e15cb6f1efda4ff4a4e8abd0ecaafc95ab5ae110 '
++    '5beadfeba88143f86455dd9be91f8ae0d607c943440ed7c7da3d337b0ccb2b59 '
++    '222735a196348513b10f0a01561162da3879cd9a8b755b797f96ecd779647161 '
++    '752432a1f953f423075ac434fa80f2e4b26d19d8293d7cbb455a40aecc636296')
++_EDITION_FINAL_EVENTS = _edition_pins(_EDITION_FINAL_RESULT,
++    '701e7684d4d7471070b9820cfd47c5995ff3026e74bebd89e5ad6dc5baf6dc2a '
++    'da79c84f2d9b59f6710195b616bf1aa75468269afea21ddd9ad7d66a3bc0610c '
++    '54e3392184fdd0b5069d5417950fe9428b2abc69bd7940cca53f971b8284341e '
++    '64f24e5a89fb39ab893baead6f9a31d7dc719a5ffaab5fa6375d1962de0a8438 '
++    '4e6cbd5e916e477294ab3f630bf49cbf8fb0cff940c7b763e0570a3827117d05 '
++    '8fa0a024f649bc47959cbe7ce6dc34620b92963a321194c44d563fccab24247a')
++_EDITION_FAMILY_EVENTS = _edition_pins(_EDITION_FAMILY_RESULT,
++    'b43516be3160cfca2960974ffcc957ec99431764612eef3a721a429b3a1e1d91 '
++    'b064d1494edc37d347e765906df0307ebfd755234c2d38c97893fa0048ecbd94 '
++    '6dffdc0a025ac31eb8612b6c6c99ac0ec829dcd5fc1c6e499d362f020b59de9b '
++    '359832a6708031d3c240dbfb01bbe77082b7c23d8aa5325a49a03ed5de0e4875 '
++    'b50552b37d72953ead3a0e228c4db907bd4b246b1886f80665714a014d6fba1a '
++    '0f701ce694351f38c8b3e86dc584cfd2706881a676272d5f15c2d67136c5bb25')
+ _EDITION_FINAL_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-final-cutover')
+ _EDITION_CLOSEOUT_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-closeout-cutover')
++_EDITION_LAYOUT_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-layout-cutover')
+ 
+ 
+ def _edition_inspection_committed(o, committed):
+@@ -2229,7 +2242,7 @@
+     if any(o[key] != committed[key] for key in fixed):
+         return False
+     original_artifacts = committed['results'].get(_EDITION_ADMISSION_RESULT, {}).get('artifact_ids', [])
+-    proofs = (_EDITION_ANALYTICAL_PROOF, _EDITION_FAMILY_PROOF, _EDITION_FINAL_PROOF, _EDITION_CLOSEOUT_PROOF)
++    proofs = (_EDITION_ANALYTICAL_PROOF, _EDITION_FAMILY_PROOF, _EDITION_FINAL_PROOF, _EDITION_CLOSEOUT_PROOF, _EDITION_LAYOUT_PROOF)
+     admission = _EDITION_INSPECTION_RECORDS[_EDITION_ADMISSION_RESULT]
+     protected = {
+         'assignments': (_EDITION_INSPECTION_MANAGER, admission[1], *(proof[1] for proof in proofs)),
+@@ -2335,11 +2348,12 @@
+     originals = [{'result': info[3][1], 'verification': info[4][1]}
+                  for info in _EDITION_INSPECTION_RECORDS.values()]
+     newer = (
+-        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE, None, 'edition_closeout_inspection_outcome'),
++        (_EDITION_LAYOUT_PROOF, _EDITION_LAYOUT_ARCHIVE, None, 'edition_layout_inspection_outcome'),
++        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE, _EDITION_LAYOUT_ARCHIVE, 'edition_closeout_inspection_outcome'),
+         (_EDITION_FINAL_PROOF, _EDITION_FINAL_ARCHIVE, _EDITION_CLOSEOUT_ARCHIVE, 'edition_final_inspection_outcome'),
+         (_EDITION_FAMILY_PROOF, _EDITION_FAMILY_ARCHIVE, _EDITION_FINAL_ARCHIVE, 'edition_family_inspection_outcome'),
+     )
+-    for count, (proof, archive, successor, kind) in zip((4, 3, 2), newer, strict=True):
++    for count, (proof, archive, successor, kind) in zip((5, 4, 3, 2), newer, strict=True):
+         outcome, delivered, closed, assignment = _edition_inspection_outcome(
+             o, task, root, folder, original_owners[:count], proof)
+         _edition_kind(outcome, kind, 'originals replacements', version=1)

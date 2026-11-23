@@ -23,7 +23,7 @@ import time
 
 # Pin the adjacent source-record owner independently of imports and the working directory.
 _SOURCE_RECORDS = Path(__file__).resolve().with_name('source_records.py')
-_SOURCE_RECORDS_SHA256 = 'd89722e132af19cd60dd78d1c8aa8bb83d5f664635a2d5cdeffedebd3704c538'
+_SOURCE_RECORDS_SHA256 = '5b1583bd9c866d6be3572018e534e4c8569883bb1e243691c0d431b9817453b9'
 if hashlib.sha256(_SOURCE_RECORDS.read_bytes()).hexdigest() != _SOURCE_RECORDS_SHA256:
     raise RuntimeError('source_records_version_changed')
 if 'source_records' in sys.modules and Path(sys.modules['source_records'].__file__).resolve() != _SOURCE_RECORDS:
@@ -46,6 +46,18 @@ def digest(path):
 
 
 _RUNNER_SOURCE_SHA256 = digest(__file__)
+_RETAINED_SOURCE_RECORDS = {
+    'path': 'tools/physics/source_records.py',
+    'sha256': 'd89722e132af19cd60dd78d1c8aa8bb83d5f664635a2d5cdeffedebd3704c538',
+}
+_RETAINED_FORMAL_RUNNER = {
+    'path': 'tools/physics/run_confined.py',
+    'sha256': 'd34c8670dda179182f788e5e7eb747dab363ed71e37850da03976939234b9e19',
+}
+_RETAINED_FORMAL_ARCHIVE = (
+    'Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/'
+    'retired-tex-source-qualification/run_confined.py.original-bytes'
+)
 
 
 def scratch_usage(path, *, entry_limit=128):
@@ -135,6 +147,27 @@ def native_profile(reference):
     return _validate_profile(reference, native_ref(__file__))
 
 
+def _profile_source_records(qualified_runner):
+    """Authenticate the source operand for the live runner or an exact retained reader."""
+    from source_records import reference, require
+
+    live_runner = native_ref(__file__)
+    live_source = native_ref(_SOURCE_RECORDS)
+    require(live_runner['sha256'] == _RUNNER_SOURCE_SHA256
+            and live_source['sha256'] == _SOURCE_RECORDS_SHA256, 'native_owner_changed')
+    if qualified_runner == live_runner:
+        return live_source
+    from retained_evidence import PRE_CLEANUP_RUNNER, retained_source
+
+    if qualified_runner == PRE_CLEANUP_RUNNER:
+        retained_source(qualified_runner)
+    else:
+        require(qualified_runner == _RETAINED_FORMAL_RUNNER, 'native_owner_changed')
+        reference({'path': _RETAINED_FORMAL_ARCHIVE, 'sha256': qualified_runner['sha256']})
+    retained_source(_RETAINED_SOURCE_RECORDS)
+    return _RETAINED_SOURCE_RECORDS
+
+
 def _validate_profile(reference, qualified_runner):
     """Apply the exact profile checks to a current or independently bound reader basis."""
     from source_records import reference as reopen, load_json, require
@@ -146,7 +179,8 @@ def _validate_profile(reference, qualified_runner):
     selected = load_json(reopen(p['selection']))
     require(p['host'] == {'system': os.uname().sysname, 'release': os.uname().release,
                          'machine': os.uname().machine} and sys.platform == 'darwin', 'native_host_changed')
-    require(p['runner'] == qualified_runner and p['source_records'] == native_ref(_SOURCE_RECORDS), 'native_owner_changed')
+    require(p['runner'] == qualified_runner and p['source_records'] == _profile_source_records(qualified_runner),
+            'native_owner_changed')
     require(p['system_reads'] == NATIVE_SYSTEM_READS and p['runtime_inventory'] == selected['prepared_file_inventory'], 'native_runtime_roots')
     _closed(p['limits'], ' '.join(NATIVE_MAXIMA), 'native_limits_shape')
     require(all(type(v) is int and 0 < v <= NATIVE_MAXIMA[k] for k,v in p['limits'].items()), 'native_limit_ceiling')
@@ -280,6 +314,7 @@ def validate_native_qualification(qualification, profile_ref, *, consumer=None):
 def _validate_qualification(qualification, profile_ref, qualified_runner, *, consumer=None):
     from source_records import reference, load_json, require
     from records_v2 import owner
+    require(consumer is None or qualified_runner == native_ref(__file__), 'native_boundary_unqualified')
     qpath=reference(qualification); q=load_json(qpath)
     _closed(q, 'schema_version kind profile runner status checks limits owner', 'native_qualification_shape')
     require(type(q['schema_version']) is int and q['schema_version']==1 and q['kind']=='native_boundary_qualification'

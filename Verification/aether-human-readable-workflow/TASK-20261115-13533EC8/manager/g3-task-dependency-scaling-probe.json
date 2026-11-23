@@ -1,0 +1,84 @@
+{
+  "current": {
+    "edges": 159,
+    "elapsed_seconds": 9.19078,
+    "recursive_visits": 21493939,
+    "subtasks": 105
+  },
+  "final_with_direct_regression_dependency": {
+    "edges": 163,
+    "elapsed_seconds": 24.10945,
+    "recursive_visits": 55207145,
+    "subtasks": 109
+  },
+  "fixture_scope": "Read one current Task, then time only in-memory dependency graphs.",
+  "projections": [
+    {
+      "basis": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/prepare_g3_family_promotion.py",
+        "sha256": "188076b5d445fff921eb7c7132dc03c5583d19607f0abd964e057fa63046531a"
+      },
+      "dependencies": [
+        "FAMILY-INDEPENDENT-REVIEW"
+      ],
+      "edges": 160,
+      "recursive_visits": 29922239,
+      "subtask": "FAMILY-PRIVATE-PROMOTION",
+      "subtasks": 106
+    },
+    {
+      "basis": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/prepare_g3_family_publication.py",
+        "sha256": "2d50a69ffb29bab1b3b8d8e4ad6cc34db3c27fb35c5ba2e7b9d029cc2028917d"
+      },
+      "dependencies": [
+        "FAMILY-PRIVATE-PROMOTION"
+      ],
+      "edges": 161,
+      "recursive_visits": 38350540,
+      "subtask": "FAMILY-LOCAL-PUBLICATION",
+      "subtasks": 107
+    },
+    {
+      "basis": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/prepare_g3_final_regression.py",
+        "sha256": "d502473fedcd221c2c64fdf7ebd269d112511cffb84d1dfafed911f8fe521357"
+      },
+      "dependencies": [
+        "FAMILY-LOCAL-PUBLICATION"
+      ],
+      "edges": 162,
+      "recursive_visits": 46778842,
+      "subtask": "FAMILY-FOCUSED-REGRESSION",
+      "subtasks": 108
+    },
+    {
+      "basis": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/prepare_g3_final_preservation.py",
+        "sha256": "81b12899495da6a1cc20b05046d346b1699837136b12e3cdec939fa61efd07c9"
+      },
+      "dependencies": [
+        "FAMILY-FOCUSED-REGRESSION",
+        "FAMILY-LOCAL-PUBLICATION"
+      ],
+      "edges": 164,
+      "elapsed_seconds": 28.01002,
+      "recursive_visits": 63635446,
+      "subtask": "FAMILY-FINAL-PRESERVATION",
+      "subtasks": 109
+    }
+  ],
+  "provider": {
+    "path": ".agents/skills/agent-task/scripts/orchestration_state.py",
+    "sha256": "732a4fd5dc48ee1956dc3808a3c72d0bded3bad98c5cee678c63106cc9ae5680"
+  },
+  "runner": {
+    "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/probe_g3_task_dependency_scaling.py",
+    "sha256": "b43137850122aface93ce489a6eaa194b7d6e1bea05b00dc0d26738a92cae25d"
+  },
+  "subject": {
+    "path": "Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/task.json",
+    "revision": 1604,
+    "sha256": "9eb3bcb041248be41a78e06c7469a6b33ccc46de729704968dbf5ea615c69294"
+  }
+}

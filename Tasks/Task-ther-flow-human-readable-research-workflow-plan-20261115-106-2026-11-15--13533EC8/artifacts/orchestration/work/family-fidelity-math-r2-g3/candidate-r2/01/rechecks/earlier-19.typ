@@ -1,0 +1,13 @@
+#heading(level: 1)[#text("Recheck of earlier R03 finding")]
+
+#text("Resolved on the exact current reading package. The current R03 provides both explicit affine legs with x⁰=ct, c,T>0 and spatial slopes ±3c/5. They meet at (cT/2,3cT/10,0,0), with common departure and return. The moving rate follows from the norm −16c²/25 and is 4/5 on both legs. Integrating gives 4T/5 versus T at rest. The paper and matched first account permit a tangent jump at the turn. ProperTime.lean, lines 134–192, supplies the scalar lapses, exact affine derivatives, joined endpoints and segment-duration statements. Strict target closure and the general piecewise and inverse-clock obligations retain their reported scope.")
+
+#text("Earlier finding by family-fidelity-math. Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-math/candidate-r1/01/findings/r03-clock-witness.typ · SHA-256 472e3364da385edb2c4861226ace775398f90ec020165515bada4be7cf620234")
+
+#text("Matched first account. Tasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-math-r2-g3/candidate-r2/01/reconstruction.typ · SHA-256 0e2d1479d1a0c9739c01c0e63153360667806dd5fee32b0cf50ed9d15460fbe0")
+
+#text("R03, pp. 18–19. Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-corrected-native-builder-01-g3/stage/part-builds/66871edd4a8b523b80f473d7fd1926df4fb7fadd7abb57e6db1899510475a283/attempts/10e05c2e19d14400a7696f644413adf7/native/job/part-0004.pdf · SHA-256 42a816e1d6fe7df4e14bf26c8a60841356c5211bdd3789eaad3f925d8731e550")
+
+#text("r03-1 at claim-r03, lines 729–734. aether-flow-ontology/publication/human-readable-r2-g2/task-space/scientific-correction-g3/aether-flow-ontology/d13059e129643c4ea5f4d199d4bbcc3d/part-0004-material.typ · SHA-256 7e10eb7142123bd0f3b6042b8883bf3965102e85aa1a9785536f819bfded6ef5")
+
+#text("aether-flow-ontology/lean/AEtherFlow/GRBenchmark/ProperTime.lean · SHA-256 d69e0f89135fe1e8e6f3595ef8a4e8b90c714470e61ef3b0d0aa1ce62d36b2ad")

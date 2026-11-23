@@ -1,0 +1,35 @@
+{
+  "assumptions": [
+    "Smooth local congruence with the manuscript constant norm and proper-time parameter.",
+    "Metric-compatible, torsion-free Levi–Civita connection.",
+    "Three connecting directions commute with u and their spatial projections have full rank."
+  ],
+  "canonical_matched_verdict": {
+    "assignment_id": "family-fidelity-math-r7-g3",
+    "baseline": "bd4e0653ec0ea11b3d6d5dcd0e0787529bae61faff67f5955bfb749f8ad8af11",
+    "candidate_id": "family-reconstruct-math-r7-g3",
+    "findings": "family-fidelity-math-r7-g3-review-set",
+    "outcome": "rejected",
+    "review_id": "family-fidelity-math-r7-g3",
+    "round": 7
+  },
+  "canonical_matched_verdict_revision": 2935,
+  "current_formal_scope_locator": {
+    "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g3-user-resume-r2772/g3-r7-general-volume-current-open-row-correction.json",
+    "sha256": "58dc2838df71f3efd478007e76a2b7df538a6c538bcc7c4d3c1a23a9e34c97fc"
+  },
+  "derivation": [
+    "Set X_A = h ξ_A = ξ_A + λ_A u with h the local orthogonal projector and [u, ξ_A] = 0.",
+    "Torsion-freeness gives ∇_u ξ_A = ∇_(ξ_A) u. Substituting ξ_A = X_A − λ_A u into ∇_u X_A cancels the two λ_A ∇_u u terms, giving ∇_(X_A) u + u(λ_A) u.",
+    "Pair with X_B and differentiate the Gram entries G_AB = g(X_A, X_B). The u term is orthogonal to X_B.",
+    "Then u(log sqrt(det G)) = ½ G^AB u(G_AB), equal to the spatial trace of B."
+  ],
+  "kind": "director_bounded_mathematical_crosscheck",
+  "matched_owner_inspection": {
+    "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g3-family-fidelity-math-r7-g3-inspection-r2923.json",
+    "sha256": "2093e5998e40985cad9b395807cee34cfb0dcafa3e8ae6895cdeb3f5bbec5bd6"
+  },
+  "native_author": "/root",
+  "native_tool": "collaboration.send_message",
+  "scope": "The cross-check concerns the local measured volume for accelerating and vortical observers. Preserve the separately supported FLRW calculation and the exact open formal scope under G25. The designated source author must use the actual notation and complete the existing review gates."
+}

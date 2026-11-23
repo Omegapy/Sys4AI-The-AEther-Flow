@@ -1,0 +1,94 @@
+{
+  "task": "TASK-20261115-13533EC8",
+  "execution": "EXEC-20261115-1065D00E-R2",
+  "assignment": "edition-records-worker",
+  "generation": 2,
+  "baseline": "c513dd07f4e9842a3b0b73a8aef5ba5d7eb341782521a06aeb3e2c0a88544627",
+  "round": 1,
+  "changes": [
+    {
+      "path": "tools/physics/edition_records.py",
+      "sha256": "dd7033aa1371acd64de9eee7a47c2a7abf0d98de1ae36bcb41c72399dc4af3f4"
+    },
+    {
+      "path": "tools/physics/schema/research-manifest-v3.json",
+      "sha256": "41ef62542ec6a07768e12f518065e476b4f91492bb3e811398d6370e1124f205"
+    },
+    {
+      "path": "tools/physics/schema/artifact-manifest-v3.json",
+      "sha256": "4a773768ec3bdf38b898b2f19747046832194cf9f955bb456a498a992807181b"
+    },
+    {
+      "path": "tools/physics/schema/native-delivery-v2.json",
+      "sha256": "7d8692520e58d75e38314464884e70bfe918962d65ce6bdb2526219248a9b863"
+    },
+    {
+      "path": "tools/physics/validate_research.py",
+      "sha256": "b2dcfa1d343e07e9f7f8d7e65dd76eee894137d0e74769204842b000e2b1b890"
+    },
+    {
+      "path": "tools/physics/validate_delivery.py",
+      "sha256": "462e66efc0c35af906a25d9bcf81c7345108fa47e0c95bd7694c27c891a7decb"
+    },
+    {
+      "path": "tests/physics/test_changed_research_adapter.py",
+      "sha256": "69246185ea1567e739789770a536aa365bbd55f34d62acc9dcb0ef710a8b58c6"
+    }
+  ],
+  "checks": [
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/staged-adoption.json",
+      "sha256": "af5b6a46231ff692f632fc341017453f71069984e4d0f145c90a6d8ca44af942"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/adoption-receipt.json",
+      "sha256": "d2da8af7a3aad729c7f5d9c52ff74de58360b6c07edbc04777f3335f1e84f2e3"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/live-readback.json",
+      "sha256": "5c39cd1b53b82edca204c03844e6a395b4ea9d0595574487ffc507ff4922009b"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/live-test.log",
+      "sha256": "5d5504cb80573eb034ff2b1d273c4223c7ba0392bef392bf27f3517f28985b7a"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/live-legacy-read.json",
+      "sha256": "7bf9bf530a60fa9d09d7e9c8d7ecbdfd7ec7aa1091fe65fff6959b858f95d3f9"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/legacy-dispatch-tests.log",
+      "sha256": "0fc43bba5748a92b97df6ca54a7897c91de7a289adab7f741a1a323d7b8aae30"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/board-before-final-handoff.json",
+      "sha256": "1c16b1975869f7929b268c6a9a2dd08f2d6b8b0af897bd97add91fd739f15579"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-records-worker/interface-notes.md",
+      "sha256": "25b6186f718b57d599ea1399b2337667f6ae0c129042ada3144d3647673ecbea"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "The supported record model distinguishes logical manuscript identity, edition and complete ordered part set with exact source compositions, destinations, dependencies and review evidence.",
+      "evidence": "Installed schema preflight and one/two-part manifest, candidate and installed descriptor joins verified logical identity, exact declared source inputs, ordered positions and derived destinations."
+    },
+    {
+      "criterion": "One-part works and all nine existing identities retain a compatible reading path; historical schema/receipt meaning is preserved through explicit version dispatch or reviewed compatible extension.",
+      "evidence": "The installed retained family reader resolved all nine previous logical documents and 118 recorded historical pages. The focused v1/v2 controls and exact protected schema, formal-reader and records_v2 pins passed."
+    },
+    {
+      "criterion": "Validated evidence can reference substantive reconstruction and technical review without duplicating scientific claims; unknown versions/keys, missing parts, duplicate positions and stale bindings fail closed.",
+      "evidence": "Installed positive review joins bind exact substantive Typst notes, separate reconstruction and fidelity, declared PDF order and layout coverage. Focused controls reject incomplete/duplicate membership, unsupported schema versions/keys, stale cursors, a reviewer-supplied repair and changed evidence."
+    },
+    {
+      "criterion": "Shared-source changes identify the affected scientific, explanatory, review and delivery closure.",
+      "evidence": "The installed changed-shared-input fixture identified exact transitive scientific, explanatory, reconstruction, fidelity, build, layout and delivery dependencies. The unrelated consumer stayed outside the affected closure."
+    }
+  ],
+  "limitations": [
+    "The focused fixtures verify record-level closure and dispatch. Current Task asset admission, native build and renderer qualification, attributable independent observation, recovery and publication remain for their later owners.",
+    "The retained nine-document record reports historical rather than current qualification. The projector still returns delivery_implementation_changed."
+  ]
+}

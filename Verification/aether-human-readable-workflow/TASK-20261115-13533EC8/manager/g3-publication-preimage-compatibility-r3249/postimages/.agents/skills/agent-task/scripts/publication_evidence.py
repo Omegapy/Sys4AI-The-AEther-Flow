@@ -1,0 +1,234 @@
+"""Reopen the selected family predecessor after its approved local release."""
+
+from pathlib import Path
+import re
+
+
+_TASK = 'TASK-20261115-13533EC8'
+_AID = 'family-local-publisher'
+_SID = 'FAMILY-LOCAL-PUBLICATION'
+_MANAGER = 'HUMAN-READABLE-MANAGER-G3'
+_WRITER = '/root/human_readable_manager_g3'
+_MANAGER_AREA = f'Verification/aether-human-readable-workflow/{_TASK}/manager'
+_APPROVAL = 'g3-family-local-release-approved'
+_APPROVAL_SOURCE = _MANAGER_AREA + '/g3-family-local-release-approval.json'
+_PREIMAGE = {
+    'path': 'Research/manuscript-family.json',
+    'sha256': 'f889af8143febfb4508de9225152c2b9541dba11ca8e6ac45539ecba771eb4c1',
+}
+_ARCHIVE = {**_PREIMAGE, 'path': _MANAGER_AREA + '/g2-task011-preimages/manuscript-family.json'}
+_SELECTION = {
+    'path': f'Verification/aether-human-readable-workflow/{_TASK}/director/g3-family-publication-retained-metadata-reads.json',
+    'sha256': '531d51c7dfde8c601d1a03965478f7122360d3b0ff83b6981c1ac950e4b2dfb5',
+}
+_BASELINES = {
+    'EDITION-CAPACITY-FAMILY-R5-FINDINGS-G3': '7f8f4f8f7bece9fc2fbb316a90c38ac8ca6efc82fe43f180e3f8b813e4a44ede',
+    'EDITION-CAPACITY-LAYOUT-PAGE-BREAK-G3': '182775b5dc3a6e7875f19b3005cda58919d77c4274e6583e232846bebde8690f',
+    'EDITION-CAPACITY-ROUND-EIGHT-SCIENCE-G3': '456b3cc5a065c9d7c273cd11e5f5887ad5896b601234b67bf0fb7bb7d3fb9708',
+    'EDITION-CAPACITY-ROUND-SEVEN-SCIENCE-G3': 'f1a29f2a3f1f0eda96b091ea43329860244c98838086abf723c71a59cafebe53',
+    'EDITION-CAPACITY-ROUND-SIX-SCIENCE-G3': 'a9451f41741f589264a926c4990e7aa41d4b330e50eef5c704aff0a72e317e25',
+    'EDITION-CAPACITY-SEQUENCE-ATTRIBUTION-G3': '8302f8b69c2ea52612de3617dde79da2708493180072ba09a80b0bfddb5235b7',
+    'FAMILY-R5-REVIEW-SOURCE-CORRECTION-G3': '4330f4b1ab0932e63ec96fc550c9fb3bec8cd8fd3633f38c82954c3b0d9cf7cd',
+    'FAMILY-SEQUENCE-ATTRIBUTION-SOURCE-G3': '03f40a3e1290a14e64886c27a99504ee2dc48331b24430b3f775ff6976c003e5',
+}
+_INSPECTED_RESULT = 'family-sequence-attribution-author-g3-result'
+_WORKS = (
+    'aether-flow-ontology', 'aether-flow-consistency', 'aether-flow-dynamics',
+    'aether-flow-exact-closure-flagship-article', 'aether-flow-exact-closure-note',
+    'aether-flow-exact-closure-sequence-overview', 'aether-flow-foundations',
+    'aether-flow-geometry', 'aether-flow-relativistic-recovery',
+)
+_PARTS = 4 + len(_WORKS) - 1
+_OFFER = ('publication_id', 'owner', 'baseline', 'round', 'target', 'expected_pointer',
+          'family_candidate', 'release_set', 'aliases')
+_LIMIT = 250_000
+
+
+def checkpoints(check, asset_set, request, *, kind, integer, require, record, read, decode, keys, text, limit):
+    """Read the contiguous immutable journal selected by its actual current head."""
+    base = f"{check.scope}/publications/{request['publication_id']}"
+    journal = asset_set['journal']
+    latest = kind(check.owned_json(journal), 'publication_checkpoint',
+                  'request owner sequence previous phase unit preimage postimage observation')
+    last = latest['sequence']
+    integer(last, 1)
+    require(journal['path'] == f'{base}/journal-{last:08d}.json',
+            'Publication evidence does not select the exact immutable latest journal record.')
+    head_path = f'{base}/head.json'
+    head = kind(record(check.root, {'path': head_path}), 'publication_head', 'request latest')
+    require(head['request'] == asset_set['request'] and head['latest'] == journal,
+            'Publication journal head has a different request or observed leaf.')
+    previous = None
+    for sequence in range(1, last + 1):
+        check.current()
+        path = f'{base}/journal-{sequence:08d}.json'
+        raw, checksum, _ = read(check.root, path, limit=limit, capture=True)
+        leaf = kind(decode(raw), 'publication_checkpoint',
+                    'request owner sequence previous phase unit preimage postimage observation')
+        integer(leaf['sequence'], 1)
+        require(leaf['sequence'] == sequence and leaf['previous'] == previous
+                and leaf['request'] == asset_set['request'] and leaf['owner'] == check.binding,
+                'Publication journal has a gap or differs from the exact request and owner.')
+        keys(leaf['unit'], ('operation', 'position'))
+        text(leaf['unit']['operation'])
+        integer(leaf['unit']['position'])
+        check.owned_json(leaf['observation'])
+        previous = {'path': path, 'sha256': checksum}
+        yield leaf
+    require(previous == journal and record(check.root, {'path': head_path}) == head,
+            'Publication journal advanced or changed during inspection.')
+
+
+def _receipt_ref(root, path, read):
+    _, digest, _ = read(root, path, limit=_LIMIT)
+    return {'path': path, 'sha256': digest}
+
+
+def _approved_offer(task, orchestration, root, folder, evidence, record, require):
+    artifact = evidence(orchestration, _APPROVAL, folder)
+    require((artifact['assignment_id'], artifact['generation']) == (_MANAGER, 3),
+            'The retained family predecessor lacks the current Manager approval.')
+    origins = [event for event in orchestration['events'] if event['kind'] == 'artifact.register'
+               and event['data']['artifact_id'] == _APPROVAL]
+    require(len(origins) == 1 and (origins[0]['actor'], origins[0]['execution_id'], origins[0]['generation'])
+            == (_WRITER, orchestration['execution_id'], 3)
+            and origins[0]['data']['source_path'] == _APPROVAL_SOURCE
+            and origins[0]['data']['assignment_id'] == _MANAGER
+            and origins[0]['revision'] <= task['revision'],
+            'The retained family predecessor has a different approval origin.')
+    source = {'path': _APPROVAL_SOURCE, 'sha256': artifact['sha256']}
+    approval = record(root, source)
+    require(set(approval) == {'schema_version', 'kind', *_OFFER}
+            and (approval['schema_version'], approval['kind']) == (1, 'edition_publication_approval')
+            and type(approval['round']) is int
+            and approval['target'] == _PREIMAGE['path']
+            and approval['expected_pointer'] == {**_PREIMAGE, 'mode': 0o644}
+            and isinstance(approval['publication_id'], str)
+            and re.fullmatch('[0-9a-f]{32}', approval['publication_id']),
+            'The selected publication approval does not authorize this exact family replacement.')
+    return source, approval, origins[0]['revision']
+
+
+def _pointer_leaf(check, leaf, request, approved, operation, require):
+    prepared = operation == 'prepare_pointer'
+    phase = 'pointer_prepared' if prepared else 'pointer_committed'
+    unit = {'operation': operation, 'position': 0}
+    preimage = approved['expected_pointer']
+    postimage = {'path': _PREIMAGE['path'], 'sha256': approved['family_candidate']['sha256'], 'mode': 0o644}
+    require((leaf['phase'], leaf['unit'], leaf['preimage'], leaf['postimage'], leaf['request'], leaf['owner'])
+            == (phase, unit, preimage, postimage, request, check.binding),
+            'The selected publication journal does not establish the approved pointer operation.')
+    expected = {'schema_version': 1, 'kind': 'edition_publication_observation', 'request': request,
+                'phase': phase, 'unit': unit, 'file': preimage if prepared else postimage}
+    require(check.owned_json(leaf['observation']) == expected,
+            'The selected publication journal lacks the exact pointer observation.')
+
+
+def _selection_steps():
+    yield 'prepared', 'prepare', 0
+    for position in range(1, _PARTS + 1):
+        yield 'installing', 'prepare_part', position
+        yield 'installing', 'install_part', position
+    for position in range(1, len(_WORKS) + 1):
+        for item in ('descriptor', 'locator'):
+            yield 'installing', f'prepare_{item}', position
+            yield 'installing', f'install_{item}', position
+    yield 'pointer_prepared', 'prepare_pointer', 0
+    yield 'pointer_committed', 'commit_pointer', 0
+    for position in range(_PARTS + 1, _PARTS + len(_WORKS) + 1):
+        yield 'synchronizing_aliases', 'prepare_alias', position
+        yield 'synchronizing_aliases', 'sync_alias', position
+    yield 'published', 'finish', 0
+
+
+def _read_pointer_boundary(check, base, request, approved, publication, read, journal, require):
+    head_path = f'{base}/head.json'
+    require((check.root / head_path).is_file(), 'The selected publication has no bound journal head.')
+    head = check.owned_json(_receipt_ref(check.root, head_path, read))
+    require(set(head) == {'schema_version', 'kind', 'request', 'latest'}
+            and (head['schema_version'], head['kind'], head['request']) == (2, 'publication_head', request),
+            'The selected publication has no bound journal head.')
+    latest = check.owned_json(head['latest'])
+    steps = list(_selection_steps())
+    require(type(latest['sequence']) is int and 0 < latest['sequence'] <= len(steps),
+            'The selected publication journal exceeds the bounded nine-work release.')
+    operands = {'request': request, 'owner_record': approved['family_candidate'], 'journal': head['latest']}
+    leaves = list(journal(check, operands, publication))
+    observed = [(leaf['phase'], leaf['unit']['operation'], leaf['unit']['position']) for leaf in leaves]
+    require(observed == steps[:latest['sequence']],
+            'The selected publication journal does not follow the approved family operation order.')
+    pointer = [leaf for leaf in leaves if leaf['unit']['operation'] in ('prepare_pointer', 'commit_pointer')]
+    require(len(pointer) in (1, 2), 'The selected publication journal has no unique pointer transition.')
+    prepared, *commits = pointer
+    _pointer_leaf(check, prepared, request, approved, 'prepare_pointer', require)
+    if commits:
+        committed, = commits
+        require(committed['sequence'] == prepared['sequence'] + 1,
+                'The selected publication journal does not commit its prepared pointer.')
+        _pointer_leaf(check, committed, request, approved, 'commit_pointer', require)
+    else:
+        require(latest == prepared, 'The selected publication still has no resolved pointer boundary.')
+        # The installed publisher may have replaced the pointer before recording its commit.
+        following = f'{base}/journal-{prepared["sequence"] + 1:08d}.json'
+        if (check.root / following).exists() or (check.root / following).is_symlink():
+            gap = check.owned_json(_receipt_ref(check.root, following, read))
+            require((gap.get('schema_version'), gap.get('kind'), gap['sequence'], gap['previous'])
+                    == (2, 'publication_checkpoint', prepared['sequence'] + 1, head['latest']),
+                    'The pending pointer commit does not extend the exact journal head.')
+            _pointer_leaf(check, gap, request, approved, 'commit_pointer', require)
+
+
+def references(values, task, orchestration, subtask, root, folder, result=None, *,
+               selected, policy_ref, checker, evidence, record, read, publication_request, journal, require):
+    baseline = _BASELINES.get(subtask)
+    if (baseline is None or _PREIMAGE not in values or result not in (None, _INSPECTED_RESULT)
+            or (result is not None and subtask != 'FAMILY-SEQUENCE-ATTRIBUTION-SOURCE-G3')
+            or orchestration['subtasks'][subtask]['digest'] != baseline
+            or (orchestration['generation'], orchestration['manager_id'], orchestration['writer'])
+            != (3, _MANAGER, _WRITER) or not selected(task, orchestration, root, folder)
+            or _APPROVAL not in orchestration['artifacts']):
+        return values
+    _, digest, _ = read(root, _PREIMAGE['path'], limit=_LIMIT)
+    if digest == _PREIMAGE['sha256']:
+        return values
+
+    approval_ref, offer, approval_revision = _approved_offer(
+        task, orchestration, root, folder, evidence, record, require)
+    candidate = offer['family_candidate']
+    require(digest == candidate['sha256'], 'The current family pointer differs from the approved successor.')
+    publisher = orchestration['assignments'].get(_AID)
+    require(publisher is not None and publisher['subtask_id'] == _SID,
+            'The approved family replacement has no exact current publisher.')
+    policy = policy_ref(orchestration, publisher, root, folder)
+    require(policy is not None, 'The approved family replacement has no current publication policy.')
+    purpose = 'observation' if orchestration['stage'] in ('stopping', 'stopped') else 'result'
+    check = checker(task, orchestration, publisher, root, folder, policy, purpose)
+    require(check.policy['operation'] == 'publication' and offer['owner'] == check.binding,
+            'The approved family replacement selects a different publisher.')
+    base = f"{check.scope}/publications/{offer['publication_id']}"
+    require(candidate['path'] == f'{base}/family-pointer-candidate.json',
+            'The approved family replacement selects a different candidate location.')
+    request = _receipt_ref(root, f'{base}/publication-request.json', read)
+    publication = publication_request(check, {'request': request, 'owner_record': candidate},
+                                      approval_revision=approval_revision)
+    require(all(publication[name] == offer[name] for name in _OFFER)
+            and publication['internal_acceptance'] == approval_ref,
+            'The accepted publisher request differs from the exact current Manager approval.')
+    selection = check.input_json(_SELECTION)
+    require((selection['task'], selection['execution'], selection['generation'], selection['manager'])
+            == (_TASK, orchestration['execution_id'], 3, _WRITER)
+            and selection['retained_source_family'] == {**_ARCHIVE, 'bytes': 42745},
+            'The approved family replacement lacks the selected immutable predecessor.')
+    staged = check.owned_json(candidate)
+    documents = staged.get('documents')
+    require((staged.get('schema_version'), staged.get('kind'), staged.get('previous_family'), staged.get('publication_id'))
+            == (3, 'family', _ARCHIVE, offer['publication_id'])
+            and isinstance(documents, list) and all(isinstance(item, dict) for item in documents)
+            and tuple(item.get('document_id') for item in documents) == _WORKS,
+            'The approved family replacement changes its selected immutable predecessor or membership.')
+    check.input_evidence(_ARCHIVE)
+    read(root, _ARCHIVE['path'], limit=_LIMIT, expected=_ARCHIVE['sha256'], size=42745, mode=0o644)
+    _read_pointer_boundary(check, base, request, offer, publication, read, journal, require)
+    read(root, _PREIMAGE['path'], limit=_LIMIT, expected=candidate['sha256'], mode=0o644)
+    check.current()
+    return [_ARCHIVE if value == _PREIMAGE else value for value in values]

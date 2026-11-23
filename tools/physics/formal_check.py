@@ -45,6 +45,10 @@ _RETAINED_ARTIFACT_SHA256='e3a31a3033447e289e9893482a8880824b6d57d8809f41641e4c6
 RETAINED_EVIDENCE='Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/'
 RETAINED_INVENTORY={'path': RETAINED_EVIDENCE+'final-foundations-retained-formal-inventory.json',
                     'sha256':'cb3b7699a44353a6a14d7b3a352601b77094934d978acef23cb4ebb5f0bb3562'}
+_RETAINED_SOURCE_RECORDS = {
+    'path': 'tools/physics/source_records.py',
+    'sha256': 'd89722e132af19cd60dd78d1c8aa8bb83d5f664635a2d5cdeffedebd3704c538',
+}
 _RETAINED_ROOT = Path('/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow')
 _POLICY_HEADER = '(version 1)(deny default)(deny file-link file-clone)(allow sysctl-read)'
 _POLICY_STRING = re.compile(r'"(?:\\.|[^"\\])*"')
@@ -328,6 +332,11 @@ def _retained_read(identity, *, statement=False):
 def _formal_reference(ref, reads=None):
     """Keep the logical path in the trusted closure, including write exclusions."""
     proof=_retained_proof.get()
+    if proof is not None and ref == _RETAINED_SOURCE_RECORDS:
+        from run_confined import _SOURCE_RECORDS_SHA256
+
+        reference({'path': ref['path'], 'sha256': _SOURCE_RECORDS_SHA256}, reads)
+        return retained_source(ref)
     if proof is not None and ref in (proof[0]['operative_runner'],proof[0]['operative_adapter']):
         from run_confined import native_ref
         require(reads is None or any(ref['path']==p or ref['path'].startswith(p.rstrip('/')+'/') for p in reads),
@@ -519,6 +528,11 @@ def _trusted_references(seeds,reads=None):
             require(name=='/usr/bin/sandbox-exec' and sha(name)==ref['sha256'],'formal_external_trusted_tool')
             seen[name]=ref;continue
         path=_formal_reference(ref,reads);seen[name]=ref
+        if ref == _RETAINED_SOURCE_RECORDS and path != ROOT / name:
+            archive = {'path': path.relative_to(ROOT).as_posix(), 'sha256': ref['sha256']}
+            require(archive['path'] not in seen or seen[archive['path']] == archive,
+                    'formal_trusted_closure_version')
+            seen[archive['path']] = archive
         require(len(seen)<=10000,'formal_trusted_closure_count')
         if not expand or key in expanded or path.suffix!='.json':continue
         expanded.add(key);parsed+=path.stat().st_size

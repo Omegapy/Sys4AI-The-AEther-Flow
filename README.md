@@ -45,7 +45,7 @@ The proposed protocol calls for independent checking, recorded sources and assum
 
 ## Reading the manuscripts
 
-Read the [comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) or its [editable Typst manuscript](aether-flow-ontology/publication/aether_flow_ontology.typ). The [family record](Research/manuscript-family.json) identifies the current delivery and source composition for the comprehensive volume and eight standalone papers. The [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
+Start with the [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) for the comprehensive edition and eight standalone papers. The [legacy comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) opens Part 1. The [complete editable Typst composition](aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ) and [family record](Research/manuscript-family.json) identify the current delivery. The [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
 
 Start with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence, or the synthesis article for the conceptual argument and AI evaluation design. [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) defines the source proposal. The technical papers supply the adopted GR calculations and their limits.
 

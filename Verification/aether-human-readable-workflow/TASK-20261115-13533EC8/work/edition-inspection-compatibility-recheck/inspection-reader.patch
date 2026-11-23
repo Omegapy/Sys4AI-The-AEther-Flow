@@ -1,0 +1,182 @@
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -1993,10 +1993,179 @@
+     return True
+ 
+ 
++_EDITION_INSPECTION_SUBTASK = 'EDITION-ADMISSION'
++_EDITION_INSPECTION_ASSIGNMENT = 'edition-admission-worker'
++_EDITION_INSPECTION_RESULT = 'edition-admission-worker-g2-result'
++_EDITION_INSPECTION_WRITER = '/root/human_readable_manager_g2'
++_EDITION_INSPECTION_RESULT_BODY = '283e3c26574e859402a75fe36d6e7f201ec1dc0bfc3544d7fbc1282b72cc04a2'
++_EDITION_INSPECTION_BODY = '20cab9b07ef9ec869810868523d328bc7f99d14a8f8a32cffb28693c3f96c213'
++_EDITION_INSPECTION_OLD_EVENTS = {
++    88: '896c7dac5d0ed4777125b9b3180ce17bbdfcc0ee88f6d8edfc3a1bd7a8a734a7',
++    242: '01f7a09d3f3ce11b5449896845abd833967f2bac5d809c6283e215c80bd83d09',
++}
++_EDITION_INSPECTION_OPERANDS = frozenset((
++    '.agents/skills/agent-task/scripts/task_state.py',
++    '.agents/skills/agent-task/scripts/orchestration_state.py',
++    '.agents/skills/collaborate/scripts/collaboration_task.py',
++    '.agents/skills/collaborate/scripts/collaboration_install.py',
++    '.agents/skills/ontology/assets/project-app/owner-compatibility.json',
++    '.agents/skills/ontology/explorer/assets/manifest.json',
++))
++_EDITION_INSPECTION_ARCHIVE = _EDITION_WORK + '/edition-inspection-compatibility-recheck/staged-package'
++_EDITION_INSPECTION_TECHNICAL = 'STAGED-EDITION-INSPECTION-TECHNICAL'
++_EDITION_INSPECTION_TECH_ASSIGNMENT = 'staged-edition-inspection-technical'
++_EDITION_INSPECTION_TECH_RESULT = 'staged-edition-inspection-technical-result'
++_EDITION_INSPECTION_OUTCOME = 'staged-edition-inspection-technical-outcome'
++_EDITION_INSPECTION_CODE = 'ORCH_EDITION_INSPECTION_PROOF'
++
++
++def _edition_inspection_event(o, kind, data, *, revision=None, exact_hash=None):
++    matches = []
++    for event in o['events']:
++        if (event['kind'] != kind or event['data'] != data
++                or event['actor'] != _EDITION_INSPECTION_WRITER
++                or event['execution_id'] != _EDITION_EXECUTION or event['generation'] != 2
++                or revision is not None and event['revision'] != revision):
++            continue
++        payload = {key: value for key, value in event.items() if key not in ('sha256', 'revision')}
++        if hash_json(payload) == event['sha256'] and (exact_hash is None or event['sha256'] == exact_hash):
++            matches.append(event)
++    need(len(matches) == 1, _EDITION_INSPECTION_CODE, 'Missing or ambiguous exact inspection-lineage event: ' + kind)
++    return matches[0]['revision']
++
++
++def _edition_inspection_outcome(o, task, root, folder, original_assignment):
++    sid = _EDITION_INSPECTION_TECHNICAL
++    aid = _EDITION_INSPECTION_TECH_ASSIGNMENT
++    rid = _EDITION_INSPECTION_TECH_RESULT
++    artifact_id = _EDITION_INSPECTION_OUTCOME
++    scope = f'{_EDITION_WORK}/{aid}'
++    source = scope + '/outcome.json'
++    technical = o['subtasks'].get(sid)
++    need(technical and technical['verified'], _EDITION_INSPECTION_CODE,
++         'The selected replacements have no closed independent technical verification.')
++    need(technical['baseline']['category'] == 'generic' and technical['round'] == 1
++         and not technical['baseline']['dependencies'] and not technical['dependency_versions']
++         and technical['baseline']['writes'] == [scope],
++         _EDITION_INSPECTION_CODE, 'The technical proof must have independent inputs and one exact work grant.')
++    assigned = producer(o, aid, 'worker')
++    need(assigned['subtask_id'] == sid and assigned['state'] == 'completed'
++         and assigned['native_id'] not in (original_assignment['native_id'], o['writer'])
++         and assigned['fit']['writes'] == [scope]
++         and receipt(assigned['native_receipt'], launch=True) == assigned['native_id'],
++         _EDITION_INSPECTION_CODE, 'The technical proof has no distinct completed native producer.')
++    role_reads(assigned, assigned['role_reads'])
++    require_input_packet(o, assigned, task, root, folder)
++
++    closed = technical['verified'][-1]
++    result = o['results'].get(rid)
++    need(result and result['assignment_id'] == aid and closed['result_id'] == rid
++         and closed['subtask_id'] == sid and closed['acceptance_id'] is None
++         and result['artifact_ids'] == [artifact_id] and closed['artifacts'] == [artifact_id],
++         _EDITION_INSPECTION_CODE, 'The current result and verification must name the same technical outcome.')
++    criteria_cover(closed['criteria'], technical['baseline']['criteria'])
++    registered = evidence_current(o, artifact_id, folder)
++    immutable_path = 'artifacts/orchestration/' + artifact_id + '.json'
++    need(registered['assignment_id'] == aid and registered['generation'] == 2
++         and registered['path'] == immutable_path
++         and result['changes'] == [{'path': source, 'sha256': registered['sha256']}],
++         _EDITION_INSPECTION_CODE, 'The technical outcome is outside its exact registered source binding.')
++    observed = assigned['observations'][-1] if assigned['observations'] else None
++    need(observed and receipt(observed['receipt'], subject=assigned['native_id']) == 'completed'
++         and observed['changes'] == result['changes'],
++         _EDITION_INSPECTION_CODE, 'The technical result lacks an exact completed observation.')
++    ordered = (
++        _edition_inspection_event(o, 'assignment.receipt', {'assignment_id': aid, 'receipt': assigned['native_receipt']}),
++        _edition_inspection_event(o, 'assignment.reads', {'assignment_id': aid, 'role_reads': assigned['role_reads']}),
++        _edition_inspection_event(o, 'artifact.register', {
++            'artifact_id': artifact_id, 'assignment_id': aid, 'source_path': source,
++        }),
++        _edition_inspection_event(o, 'result.record', result),
++        _edition_inspection_event(o, 'assignment.observe', {'assignment_id': aid, **observed}),
++        _edition_inspection_event(o, 'subtask.verify', closed),
++    )
++    need(242 < ordered[0] and all(a < b for a, b in zip(ordered, ordered[1:])),
++         _EDITION_INSPECTION_CODE, 'Technical proof registration, completion and verification are out of order.')
++
++    # The registered outcome follows the final package bytes. The code never
++    # embeds the hash of a proof that itself names these installed bytes.
++    ref = {'path': (folder / immutable_path).relative_to(root).as_posix(), 'sha256': registered['sha256']}
++    record = _edition_json(root, ref)
++    _edition_kind(record, 'staged_edition_inspection_outcome', 'original_result original_verification replacements', version=1)
++    need(record['original_result'] == _EDITION_INSPECTION_RESULT_BODY
++         and record['original_verification'] == _EDITION_INSPECTION_BODY,
++         _EDITION_INSPECTION_CODE, 'The technical outcome describes a different original delivery.')
++    return record['replacements'], result, closed
++
++
++def _edition_admission_inspection(values, result, task, o, root, folder, nonempty):
++    if not (_edition_selected(task, o, root, folder)
++            and o['generation'] == 2 and o['writer'] == _EDITION_INSPECTION_WRITER
++            and result['result_id'] == _EDITION_INSPECTION_RESULT
++            and root == Path(__file__).resolve().parents[4]
++            and root.as_posix().endswith('/' + _EDITION_WORK + '/edition-inspection-compatibility-recheck/candidate-mirror')):
++        return False
++    need(task['folder_name'] == _EDITION_TASK_FOLDER and task['orchestration'] == o
++         and _edition_json(root, {'path': 'project.json'}).get('project_id') == _EDITION_PROJECT,
++         _EDITION_INSPECTION_CODE, 'The inspection reader has a detached Task or project.')
++    original = o['subtasks'][_EDITION_INSPECTION_SUBTASK]['verified'][-1]
++    assignment = o['assignments'].get(result['assignment_id'])
++    need(result['assignment_id'] == _EDITION_INSPECTION_ASSIGNMENT and assignment
++         and assignment['subtask_id'] == _EDITION_INSPECTION_SUBTASK
++         and o['results'].get(_EDITION_INSPECTION_RESULT) == result and values == original['inspection']
++         and hash_json(result) == _EDITION_INSPECTION_RESULT_BODY
++         and hash_json(original) == _EDITION_INSPECTION_BODY,
++         _EDITION_INSPECTION_CODE, 'The selected original result, verification or inspection changed.')
++    _edition_inspection_event(o, 'result.record', result, revision=88, exact_hash=_EDITION_INSPECTION_OLD_EVENTS[88])
++    _edition_inspection_event(o, 'subtask.verify', original, revision=242, exact_hash=_EDITION_INSPECTION_OLD_EVENTS[242])
++
++    evidence_list(values, nonempty=nonempty)
++    changed = {}
++    for old in values:
++        path = old['path']
++        if path not in _EDITION_INSPECTION_OPERANDS:
++            evidence(old, root)
++            continue
++        _, installed, _ = _edition_read(root, path, limit=_EDITION_METADATA_BYTES)
++        if installed != old['sha256']:
++            changed[path] = (old, {'path': path, 'sha256': installed})
++    if not changed:
++        return True
++    replacements, technical_result, technical_verification = _edition_inspection_outcome(o, task, root, folder, assignment)
++    need(isinstance(replacements, list) and len(replacements) == len(changed),
++         _EDITION_INSPECTION_CODE, 'The technical outcome must cover exactly the changed original operands.')
++    seen = set()
++    granted = o['assignments'][_EDITION_INSPECTION_TECH_ASSIGNMENT]['fit']['reads']
++    for row in replacements:
++        keys(row, ('original', 'retained', 'reviewed', 'installed'))
++        for ref in row.values():
++            evidence(ref)
++        path = row['original']['path']
++        need(path in changed and path not in seen,
++             _EDITION_INSPECTION_CODE, 'Technical outcome mixes, duplicates or adds an inspection operand.')
++        seen.add(path)
++        old, installed = changed[path]
++        retained = {'path': f'{_EDITION_INSPECTION_ARCHIVE}/retained/{path}', 'sha256': old['sha256']}
++        reviewed = {'path': f'{_EDITION_INSPECTION_ARCHIVE}/reviewed/{path}', 'sha256': installed['sha256']}
++        need(row == {'original': old, 'retained': retained, 'reviewed': reviewed, 'installed': installed},
++             _EDITION_INSPECTION_CODE, 'The old reference, retained bytes and exact reviewed/current postimages differ.')
++        for operand in (retained, reviewed, installed):
++            name = operand['path']
++            need(any(name == grant or _edition_relative(name, grant) for grant in granted)
++                 and technical_result['checks'].count(operand) == 1
++                 and technical_verification['inspection'].count(operand) == 1,
++                 _EDITION_INSPECTION_CODE, 'An exact replacement operand lacks independent scoped inspection.')
++            _edition_read(root, name, limit=_EDITION_METADATA_BYTES, expected=operand['sha256'])
++    verified_current(o, _EDITION_INSPECTION_TECHNICAL, task, root, folder)
++    return True
++
++
+ def _current_result_references(values, result, task, o, root, folder, *, field, nonempty=False):
+     if _edition_asset_references(values, task, o, o['assignments'].get(result['assignment_id']), root, folder,
+                                  inspection='result', require_receipt=field == 'changes',
+                                  approved_changes=result['changes']):
++        return
++    if field == 'inspection' and _edition_admission_inspection(values, result, task, o, root, folder, nonempty):
+         return
+     if not _final_source_references(values, result, task, o, root, folder, field=field, nonempty=nonempty):
+         _delivery_reader_references(values, result, task, o, root, folder, field=field, nonempty=nonempty)

@@ -1,0 +1,23 @@
+= #text("Free index of the TT tidal response")
+
+#text("Observer Congruences and the Geometry of Flow · 37a3de65ec7b0953f66a23d6b44ac45a · /root/human_readable_manager_g3/family_fidelity_math_g3")
+
+== #text("Affected current occurrence")
+
+#text("p. 11 Eq. (51), geometry-display-51, line 231. Compare the mixed tidal tensor in Eq. (46).")
+
+#text("107 · g46-1 · geometry-display-51 · 231–231 · aether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/part-0001.typ · SHA-256 17e44910ee711345c2878988c23b348772620134a1394cbfea25da6d210eab2f")
+
+== #text("Observed finding")
+
+#text("The rendered left-hand side carries upper free index i. The leading right-hand term has lower i on ḧᵀᵀᵢⱼ. The first reader supplied an index raising with the leading Euclidean spatial metric. The same power counting applies after this repair.")
+
+== #text("Proposed bounded revision")
+
+#text("Use δⁱᵏḧᵀᵀₖⱼξʲ/2 or define an explicitly raised tensor in the adopted leading Cartesian frame. The admitted comprehensive Part 2 at the weak-wave passage already displays the δ raising. Preserve the chosen freely falling congruence, derivative bounds and the infinitesimal separation regime.")
+
+#text("The scientific author can address this under the current manager's scoped revision. Preserve the exact first-review and current-edition predecessors. Recheck the affected source, declared support and resulting manuscript and PDF at their new exact versions. This first fidelity review assesses the recorded current edition.")
+
+== #text("Exact references")
+
+#text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/360e6861366d27e69ee17275550176b791b7b32485cbfb94bca596c0dd6f298a/package.json · SHA-256 652110163a22529e2ab3ab9ae427fb493fdfd172eaa0bc6c09191ef939f45589\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-08-g3/stage/part-builds/bc8de57bf8d13a9431fc31e842a3a6f8566d4d585b7f871899291243f41474b9/edition.json · SHA-256 360e6861366d27e69ee17275550176b791b7b32485cbfb94bca596c0dd6f298a\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/logical/composition.json · SHA-256 054fdd6bf8f35f1b6442c9a31fb4a8d4121b987450f91b5fe3e289e17255c2b2\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-math/candidate-r1/08/review.json · SHA-256 9760f2f50b30d0b187cd5a40024b66716fc8d45e7d9c9cfe2319a2c65ffdd4e4\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-08-g3/stage/part-builds/bc8de57bf8d13a9431fc31e842a3a6f8566d4d585b7f871899291243f41474b9/attempts/8df58ff10a4d4044a5518fcf09c943ca/native/job/part-0001.pdf · SHA-256 7a6f9b98173c63c50f5d9f56eeb3dee176783577838e2a8007d7b6f5e1b45c29\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-math/candidate-r1/08/targeted-page-previews/page-11.png · SHA-256 917e76e7fcfddd3e9c450df33ddbc6f214e68ce95bf1995cf38ce5f913d94186\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-01-g3/stage/part-builds/56004b3036b1ee3aff2f8d9bb5a280167339b76fc99999d072f512501a461b8a/attempts/3d2b99378f3f4bc7ab38456a1bd8294e/native/job/part-0002.pdf · SHA-256 0b199c0aa8dc146c0c2d00c4303319769926c6bf6ba6833e7ca651a20e3cd896\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-01-g3/stage/part-builds/56004b3036b1ee3aff2f8d9bb5a280167339b76fc99999d072f512501a461b8a/attempts/88c62139a868408c8c8f03054bb62162/native/job/part-0004.pdf · SHA-256 f7c523fa71bccacaaed57992a260d844194a301c091ff6c9665d4867e4e13073\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reflow-source-author-g3/works/aether-flow-ontology/25b37010fd0f5e084d8fa6b485571bfd/logical/composition.json · SHA-256 5a932f18541a3775baea450865acdf6a3325339fa13563a4054dee044229755e\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/support/g46/table.json · SHA-256 3c17d2d31ea0db397e29eca0543087f130727344921914b9c0c5328d5b280238\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-math/candidate-r1/08/findings/geometry-display-51.typ · SHA-256 169337afe9e5780cef9d36df40bb96fbbdb2123ce020073eab7a71985a227427")

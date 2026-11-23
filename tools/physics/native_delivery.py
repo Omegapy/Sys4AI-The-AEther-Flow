@@ -16,6 +16,8 @@ import stat
 import time
 import uuid
 from contextvars import ContextVar
+from importlib import import_module
+from importlib.util import find_spec
 
 from source_records import (task_record, ROOT, require, reference, local_path, load_json, sha,
                             admitted_scope, retained_scope, task_provider, safe_relative)
@@ -818,7 +820,69 @@ def _reusable_document(prior, declaration, selected, scope, limits):
     return None
 
 
-def build(manifest_path, binding, *, cancel=None, prior_record_path=None):
+def _manifest_version(manifest_path, binding, *, allow_v3_read=False):
+    from validate_research import record_version
+
+    scope = admitted_scope(binding)
+    path = local_path(manifest_path, regular=True)
+    own = path.is_relative_to(scope)
+    if not own:
+        require(allow_v3_read, 'manifest_owner_scope')
+        assignment = task_record(binding)['orchestration']['assignments'][binding['assignment']]
+        relative = path.relative_to(ROOT).as_posix()
+        require(any(relative == read or relative.startswith(read.rstrip('/') + '/')
+                    for read in assignment['fit']['reads']), 'manifest_owner_scope')
+    version = record_version(load_json(path))
+    require(own or version == 3, 'manifest_owner_scope')
+    return version
+
+
+def _edition_delegate(module_name, function):
+    """Open only the fixed installed companion with its expected interface."""
+    path = local_path(ROOT / 'tools/physics' / (module_name + '.py'))
+    require(path.is_file(), 'edition_' + function + '_owner_unavailable')
+    local_path(path, regular=True)
+    spec = find_spec(module_name)
+    require(spec is not None and spec.origin and Path(spec.origin).resolve() == path,
+            'edition_delivery_owner_origin')
+    module = import_module(module_name)
+    require(Path(module.__file__).resolve() == path, 'edition_delivery_owner_origin')
+    delegate = getattr(module, function, None)
+    require(callable(delegate), 'edition_' + function + '_owner_unavailable')
+    return delegate
+
+
+def edition_freshness(manifest_path, binding, *, checkpoint, record_path=None):
+    from edition_delivery import freshness as candidate_freshness
+
+    def review_reader(*args, **kwargs):
+        return _edition_delegate('edition_review', 'freshness')(*args, **kwargs)
+
+    def publication_reader(*args, **kwargs):
+        return _edition_delegate('edition_publication', 'freshness')(*args, **kwargs)
+
+    return candidate_freshness(manifest_path, binding, checkpoint=checkpoint,
+                               record_path=record_path, review_reader=review_reader,
+                               publication_reader=publication_reader)
+
+
+def edition_family_freshness(family_ref, manifest, outcomes):
+    companion = ROOT / 'tools/physics/edition_publication.py'
+    if not companion.exists():
+        return {'status': 'valid_edition_family_inventory', 'schema_version': 3,
+                'documents': len(outcomes), 'current_deliveries': 0, 'editions': outcomes,
+                'freshness': 'publication_owner_unavailable'}
+    return _edition_delegate('edition_publication', 'family_freshness')(family_ref, manifest, outcomes)
+
+
+def build(manifest_path, binding, *, cancel=None, prior_record_path=None, part_position=None):
+    if _manifest_version(manifest_path, binding) == 3:
+        from edition_delivery import build_part
+
+        return build_part(manifest_path, binding, cancel=cancel,
+                          prior_record_path=prior_record_path, part_position=part_position)
+    require(part_position is None, 'historical_delivery_part_position')
+
     from run_confined import NativeSession
     import native_pdf
     m, scope = load_manifest(manifest_path, binding)
@@ -922,7 +986,12 @@ def build(manifest_path, binding, *, cancel=None, prior_record_path=None):
         return {'status': 'failed', 'code': str(exc), 'failure': failure}
 
 
-def promote(manifest_path, binding, candidate_record, layout_review_path):
+def promote(manifest_path, binding, candidate_record, layout_review_path, *, edition_evidence=None):
+    if _manifest_version(manifest_path, binding, allow_v3_read=True) == 3:
+        require(edition_evidence is not None, 'edition_promotion_evidence_required')
+        return _edition_delegate('edition_review', 'promote')(
+            manifest_path, binding, candidate_record, layout_review_path, edition_evidence=edition_evidence)
+    require(edition_evidence is None, 'historical_delivery_edition_evidence')
     m, scope = load_manifest(manifest_path, binding)
     candidate_record = local_path(candidate_record, regular=True)
     candidate_ref = ref(candidate_record)
@@ -1048,6 +1117,8 @@ def _checkpoint(transaction, journal):
 
 
 def publish(manifest_path, binding, request_path):
+    if _manifest_version(manifest_path, binding, allow_v3_read=True) == 3:
+        return _edition_delegate('edition_publication', 'publish')(manifest_path, binding, request_path)
     m, scope = load_manifest(manifest_path, binding)
     request_path = local_path(request_path, regular=True); require(request_path.is_relative_to(scope), 'publication_request_scope')
     request = _shape(load_json(request_path), 'publication_request')

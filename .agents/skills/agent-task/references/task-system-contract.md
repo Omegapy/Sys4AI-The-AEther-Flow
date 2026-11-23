@@ -254,6 +254,37 @@ The enabled ontology guard retains its five-second decision limit,
 limits, proof and delivery bounds, and other selected Task policies continue
 to apply.
 
+### Selected human-readable research workflow capacity
+
+The exact local successor policy `assets/task-capacity-TASK-20261115-13533EC8-successor.json`
+permits 2,600,000 canonical state bytes and 2,750,000 transaction-intent bytes
+for `TASK-20261115-13533EC8`. It retains the original admission of the
+prior 1,600,000-byte state and 1,800,000-byte intent policy, preserved at
+`assets/task-capacity-TASK-20261115-13533EC8.json`. It binds the Æther-Flow project identity,
+canonical Task path, exact revision-128 SHA-256, stable Task identity,
+complete event prefix and history, execution `EXEC-20261115-1065D00E-R2`,
+generation 2, writer `/root/human_readable_manager_g2` and manager assignment
+`HUMAN-READABLE-MANAGER-G2`. Revision 128 occupied 772,432 canonical bytes,
+or 582,528 bytes in the compact representation. The selected state ceiling
+covers the forecast for the remaining ordinary and independent review gates,
+the affected adoption checks and one complete observed recovery. The intent
+ceiling includes the separate budget for encoded operation operands.
+
+The fixed 1,000,000-byte encoding cutoff and both other selected policies retain
+their existing values. The existing generation and recorded writer remain bound.
+The existing edition asset gate uses the same state ceiling for its current and
+retained Task snapshots under its exact Task and assignment checks. Its other
+evidence, job, table and guard limits keep their existing values.
+
+The selected intent joins the existing bounded discovery and exact owner
+checks. A missing policy leaves the ordinary Task limit in force and changed
+policy bytes fail validation. Collaboration and Project App reads require the
+exact complete provider edition. The app retains its independent child budgets
+and uses the bounded `continue` projection. Its raw `show` still returns
+canonical state subject to the existing output limit. Preserve the original
+provider as rollback evidence. Once selected-only bytes are durable, retain
+capacity support for current Task state and pending intents through any repair.
+
 Schema version 1 contains these fields in this order:
 
 ```json

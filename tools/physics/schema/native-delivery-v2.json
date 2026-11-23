@@ -1,0 +1,2156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "native delivery v2",
+  "$defs": {
+    "ordered_table": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "ordered_table"
+        },
+        "row_kind": {
+          "type": "string",
+          "enum": [
+            "part",
+            "input",
+            "part_result",
+            "installed_part",
+            "ordered_pdf",
+            "asset",
+            "source",
+            "dependency",
+            "argument",
+            "correspondence",
+            "content",
+            "identity",
+            "reconstruction",
+            "fidelity",
+            "layout",
+            "coverage_interval",
+            "release",
+            "alias"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/reference"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root_node": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "row_kind",
+        "subject",
+        "count",
+        "root_node"
+      ],
+      "additionalProperties": false
+    },
+    "indexed_table": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "indexed_table"
+        },
+        "subject": {
+          "$ref": "#/$defs/reference"
+        },
+        "table": {
+          "$ref": "#/$defs/reference"
+        },
+        "index": {
+          "$ref": "#/$defs/reference"
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "claim_id",
+            "assertion_id",
+            "unit_id"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "subject",
+        "table",
+        "index",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "branch"
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "first": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "node": {
+                "$ref": "#/$defs/reference"
+              }
+            },
+            "required": [
+              "first",
+              "count",
+              "node"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "first",
+        "count",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "leaf": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "leaf"
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/positioned_row"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "first",
+        "count",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "positioned_row": {
+      "type": "object"
+    },
+    "coverage_checkpoint": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "coverage_checkpoint"
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "$ref": "#/$defs/reference"
+        },
+        "table": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "next_position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verified_intervals": {
+          "$ref": "#/$defs/reference"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "complete"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "operation",
+        "subject",
+        "table",
+        "owner",
+        "baseline",
+        "round",
+        "next_position",
+        "verified_intervals",
+        "previous",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "continuation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "continuation"
+        },
+        "subject": {
+          "$ref": "#/$defs/reference"
+        },
+        "question": {
+          "$ref": "#/$defs/reference"
+        },
+        "reader_profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "modules": {
+          "$ref": "#/$defs/reference"
+        },
+        "ordered_parts": {
+          "$ref": "#/$defs/reference"
+        },
+        "definitions": {
+          "$ref": "#/$defs/reference"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/reference"
+        },
+        "notation": {
+          "$ref": "#/$defs/reference"
+        },
+        "established_results": {
+          "$ref": "#/$defs/reference"
+        },
+        "open_obligations": {
+          "$ref": "#/$defs/reference"
+        },
+        "review_defects": {
+          "$ref": "#/$defs/reference"
+        },
+        "completed_units": {
+          "$ref": "#/$defs/reference"
+        },
+        "pending_units": {
+          "$ref": "#/$defs/reference"
+        },
+        "next_operation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "subject",
+        "question",
+        "reader_profile",
+        "modules",
+        "ordered_parts",
+        "definitions",
+        "assumptions",
+        "notation",
+        "established_results",
+        "open_obligations",
+        "review_defects",
+        "completed_units",
+        "pending_units",
+        "next_operation"
+      ],
+      "additionalProperties": false
+    },
+    "part_candidate": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "part_candidate"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "owner_admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "declaration": {
+          "$ref": "#/$defs/reference"
+        },
+        "implementation": {
+          "$ref": "#/$defs/reference"
+        },
+        "runtime": {
+          "$ref": "#/$defs/reference"
+        },
+        "observed_inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compile_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_query_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pdf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pdf_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page_index": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accounting": {
+          "$ref": "#/$defs/reference"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending_review",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "owner_admission",
+        "manifest",
+        "position",
+        "part_id",
+        "declaration",
+        "implementation",
+        "runtime",
+        "observed_inputs",
+        "compile_run",
+        "label_query_run",
+        "pdf",
+        "pdf_bytes",
+        "page_count",
+        "page_index",
+        "accounting",
+        "state",
+        "failure"
+      ],
+      "additionalProperties": false
+    },
+    "edition_candidate": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "edition_candidate"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "owner_admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "part_results": {
+          "$ref": "#/$defs/reference"
+        },
+        "accounting": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "owner_admission",
+        "manifest",
+        "work_id",
+        "edition_id",
+        "part_results",
+        "accounting"
+      ],
+      "additionalProperties": false
+    },
+    "review_package": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "review_package"
+        },
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "candidate": {
+          "$ref": "#/$defs/reference"
+        },
+        "reader_profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "ordered_pdfs": {
+          "$ref": "#/$defs/reference"
+        },
+        "guide": {
+          "$ref": "#/$defs/reference"
+        },
+        "companions": {
+          "$ref": "#/$defs/reference"
+        },
+        "declared_context": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "manifest",
+        "candidate",
+        "reader_profile",
+        "ordered_pdfs",
+        "guide",
+        "companions",
+        "declared_context"
+      ],
+      "additionalProperties": false
+    },
+    "edition_evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "edition_evidence"
+        },
+        "package": {
+          "$ref": "#/$defs/reference"
+        },
+        "reconstruction": {
+          "$ref": "#/$defs/reference"
+        },
+        "fidelity": {
+          "$ref": "#/$defs/reference"
+        },
+        "internal_acceptance": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "package",
+        "reconstruction",
+        "fidelity",
+        "internal_acceptance"
+      ],
+      "additionalProperties": false
+    },
+    "internal_acceptance": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "internal_acceptance"
+        },
+        "manager": {
+          "$ref": "#/$defs/binding"
+        },
+        "manager_admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "package": {
+          "$ref": "#/$defs/reference"
+        },
+        "candidate": {
+          "$ref": "#/$defs/reference"
+        },
+        "reconstruction": {
+          "$ref": "#/$defs/reference"
+        },
+        "fidelity": {
+          "$ref": "#/$defs/reference"
+        },
+        "layout": {
+          "$ref": "#/$defs/reference"
+        },
+        "criteria": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "manager",
+        "manager_admission",
+        "package",
+        "candidate",
+        "reconstruction",
+        "fidelity",
+        "layout",
+        "criteria"
+      ],
+      "additionalProperties": false
+    },
+    "accepted_edition": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "accepted_edition"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "owner_admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "manifest": {
+          "$ref": "#/$defs/reference"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "part_results": {
+          "$ref": "#/$defs/reference"
+        },
+        "reconstruction": {
+          "$ref": "#/$defs/reference"
+        },
+        "fidelity": {
+          "$ref": "#/$defs/reference"
+        },
+        "layout": {
+          "$ref": "#/$defs/reference"
+        },
+        "internal_acceptance": {
+          "$ref": "#/$defs/reference"
+        },
+        "reading_guide": {
+          "$ref": "#/$defs/reference"
+        },
+        "companions": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "owner_admission",
+        "manifest",
+        "work_id",
+        "edition_id",
+        "part_results",
+        "reconstruction",
+        "fidelity",
+        "layout",
+        "internal_acceptance",
+        "reading_guide",
+        "companions"
+      ],
+      "additionalProperties": false
+    },
+    "published_edition": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "published_edition"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "accepted_edition": {
+          "$ref": "#/$defs/reference"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "package_root": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "installed_parts": {
+          "$ref": "#/$defs/reference"
+        },
+        "reading_guide": {
+          "$ref": "#/$defs/reference"
+        },
+        "companions": {
+          "$ref": "#/$defs/reference"
+        },
+        "predecessor_edition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "owner",
+        "accepted_edition",
+        "work_id",
+        "edition_id",
+        "package_root",
+        "installed_parts",
+        "reading_guide",
+        "companions",
+        "predecessor_edition"
+      ],
+      "additionalProperties": false
+    },
+    "retained_edition": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "retained_edition"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "family_snapshot": {
+          "$ref": "#/$defs/reference"
+        },
+        "source_delivery": {
+          "$ref": "#/$defs/reference"
+        },
+        "legacy_path": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "installed_parts": {
+          "$ref": "#/$defs/reference"
+        },
+        "reading_guide": {
+          "$ref": "#/$defs/reference"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "historical",
+            "stale_or_blocked"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "work_id",
+        "family_snapshot",
+        "source_delivery",
+        "legacy_path",
+        "installed_parts",
+        "reading_guide",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "review"
+        },
+        "function": {
+          "type": "string",
+          "enum": [
+            "reconstruction",
+            "fidelity",
+            "layout"
+          ]
+        },
+        "package": {
+          "$ref": "#/$defs/reference"
+        },
+        "candidate": {
+          "$ref": "#/$defs/reference"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/binding"
+        },
+        "admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "role_reads": {
+          "type": "object",
+          "properties": {
+            "agents_sha256": {
+              "type": "string",
+              "pattern": "[0-9a-f]{64}"
+            },
+            "role_sha256": {
+              "type": "string",
+              "pattern": "[0-9a-f]{64}"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "agents_sha256",
+            "role_sha256",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "prior_review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_isolation": {
+          "$ref": "#/$defs/reference"
+        },
+        "coverage": {
+          "$ref": "#/$defs/reference"
+        },
+        "findings": {
+          "$ref": "#/$defs/reference"
+        },
+        "corrections_rechecked": {
+          "$ref": "#/$defs/reference"
+        },
+        "note": {
+          "$ref": "#/$defs/reference"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "defect",
+            "incomplete"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "function",
+        "package",
+        "candidate",
+        "reviewer",
+        "admission",
+        "role_reads",
+        "prior_review",
+        "context_isolation",
+        "coverage",
+        "findings",
+        "corrections_rechecked",
+        "note",
+        "disposition",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "publication_request": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "publication_request"
+        },
+        "publication_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "owner_admission": {
+          "$ref": "#/$defs/reference"
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "expected_pointer": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "[A-Za-z0-9_.\\-/]+"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "[0-9a-f]{64}"
+                },
+                "mode": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "[A-Za-z0-9_.\\-/]+"
+                },
+                "expected": {
+                  "type": "string",
+                  "const": "absent"
+                }
+              },
+              "required": [
+                "path",
+                "expected"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "family_candidate": {
+          "$ref": "#/$defs/reference"
+        },
+        "release_set": {
+          "$ref": "#/$defs/reference"
+        },
+        "aliases": {
+          "$ref": "#/$defs/reference"
+        },
+        "internal_acceptance": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "publication_id",
+        "owner",
+        "owner_admission",
+        "baseline",
+        "round",
+        "target",
+        "expected_pointer",
+        "family_candidate",
+        "release_set",
+        "aliases",
+        "internal_acceptance"
+      ],
+      "additionalProperties": false
+    },
+    "publication_checkpoint": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "publication_checkpoint"
+        },
+        "request": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "prepared",
+            "installing",
+            "pointer_prepared",
+            "pointer_committed",
+            "synchronizing_aliases",
+            "published",
+            "partial_or_blocked"
+          ]
+        },
+        "unit": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "operation",
+            "position"
+          ],
+          "additionalProperties": false
+        },
+        "preimage": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "[A-Za-z0-9_.\\-/]+"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "[0-9a-f]{64}"
+                    },
+                    "mode": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256",
+                    "mode"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "[A-Za-z0-9_.\\-/]+"
+                    },
+                    "expected": {
+                      "type": "string",
+                      "const": "absent"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "expected"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "postimage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "[A-Za-z0-9_.\\-/]+"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "[0-9a-f]{64}"
+                },
+                "mode": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request",
+        "owner",
+        "sequence",
+        "previous",
+        "phase",
+        "unit",
+        "preimage",
+        "postimage",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "publication_head": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "publication_head"
+        },
+        "request": {
+          "$ref": "#/$defs/reference"
+        },
+        "latest": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request",
+        "latest"
+      ],
+      "additionalProperties": false
+    },
+    "publication_locator": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "kind": {
+          "type": "string",
+          "const": "publication_locator"
+        },
+        "publication_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "request": {
+          "$ref": "#/$defs/reference"
+        },
+        "journal_head": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "publication_id",
+        "request",
+        "journal_head"
+      ],
+      "additionalProperties": false
+    },
+    "part_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "inputs": {
+          "$ref": "#/$defs/reference"
+        },
+        "label_inventory": {
+          "$ref": "#/$defs/reference"
+        },
+        "prerequisites": {
+          "$ref": "#/$defs/reference"
+        },
+        "content_map": {
+          "$ref": "#/$defs/reference"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        }
+      },
+      "required": [
+        "position",
+        "part_id",
+        "title",
+        "composition",
+        "inputs",
+        "label_inventory",
+        "prerequisites",
+        "content_map",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "input_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "logical_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "source",
+            "include",
+            "bibliography",
+            "figure",
+            "template",
+            "font",
+            "package",
+            "data",
+            "formal_evidence",
+            "correspondence"
+          ]
+        },
+        "non_secret": {
+          "const": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "position",
+        "source",
+        "logical_path",
+        "role",
+        "non_secret"
+      ],
+      "additionalProperties": false
+    },
+    "part_result_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "candidate": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "part_id",
+        "candidate"
+      ],
+      "additionalProperties": false
+    },
+    "installed_part_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "pdf": {
+          "$ref": "#/$defs/reference"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "position",
+        "part_id",
+        "pdf",
+        "bytes",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "ordered_pdf_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "pdf": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "part_id",
+        "pdf"
+      ],
+      "additionalProperties": false
+    },
+    "asset_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "position",
+        "role",
+        "path",
+        "sha256",
+        "bytes",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "source_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "dependency_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dependency": {
+          "$ref": "#/$defs/reference"
+        },
+        "consumer": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "scientific",
+            "explanatory",
+            "reconstruction",
+            "fidelity",
+            "build",
+            "layout",
+            "delivery"
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "dependency",
+        "consumer",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "argument_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section_locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prerequisites": {
+          "$ref": "#/$defs/reference"
+        },
+        "support": {
+          "$ref": "#/$defs/reference"
+        },
+        "consequence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "position",
+        "section_locator",
+        "claim_id",
+        "purpose",
+        "prerequisites",
+        "support",
+        "consequence",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "correspondence_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assertion_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "narrative_locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "assumption",
+            "established_evidence",
+            "interpretation",
+            "unresolved_work"
+          ]
+        },
+        "support": {
+          "$ref": "#/$defs/reference"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "assertion_id",
+        "narrative_locator",
+        "claim_id",
+        "classification",
+        "support",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "content_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "original": {
+          "$ref": "#/$defs/locator"
+        },
+        "destinations": {
+          "$ref": "#/$defs/reference"
+        },
+        "disposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "unit_id",
+        "original",
+        "destinations",
+        "disposition",
+        "reason",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "identity_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "target_position": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "position",
+        "key",
+        "target_position"
+      ],
+      "additionalProperties": false
+    },
+    "reconstruction_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "paper",
+            "declared_prerequisite",
+            "reviewer_supplied"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "account": {
+          "$ref": "#/$defs/reference"
+        },
+        "finding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "locator",
+        "basis",
+        "source",
+        "account",
+        "finding"
+      ],
+      "additionalProperties": false
+    },
+    "fidelity_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/reference"
+        },
+        "finding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "defect"
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "locator",
+        "check",
+        "evidence",
+        "finding",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "layout_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "part-[0-9]{4,}"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pdf": {
+          "$ref": "#/$defs/reference"
+        },
+        "preview": {
+          "$ref": "#/$defs/reference"
+        },
+        "observer": {
+          "$ref": "#/$defs/binding"
+        },
+        "findings": {
+          "$ref": "#/$defs/reference"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "defect"
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "part_id",
+        "page",
+        "pdf",
+        "preview",
+        "observer",
+        "findings",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "coverage_interval_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "receipt": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "first",
+        "count",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "release_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "accepted_edition": {
+          "$ref": "#/$defs/reference"
+        },
+        "expected_installed_descriptor": {
+          "$ref": "#/$defs/reference"
+        },
+        "predecessor_edition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "work_id",
+        "accepted_edition",
+        "expected_installed_descriptor",
+        "predecessor_edition"
+      ],
+      "additionalProperties": false
+    },
+    "alias_row": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "mode": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_pdf": {
+          "$ref": "#/$defs/reference"
+        },
+        "predecessor_pdf": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "position",
+        "work_id",
+        "path",
+        "expected_sha256",
+        "mode",
+        "candidate_pdf",
+        "predecessor_pdf"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "task_path",
+        "assignment",
+        "actor",
+        "execution",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/typst_locator"
+        },
+        {
+          "$ref": "#/$defs/lean_locator"
+        },
+        {
+          "$ref": "#/$defs/provenance_locator"
+        }
+      ]
+    },
+    "typst_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "document_id",
+        "label",
+        "composition",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "typst_label",
+          "type": "string"
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "lean_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "source",
+        "module",
+        "declaration",
+        "declaration_kind",
+        "target",
+        "export"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "lean_declaration",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaration_kind": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "theorem",
+            "axiom",
+            "opaque",
+            "inductive",
+            "constructor",
+            "recursor"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "export": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "provenance_locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "source_span",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "source_span": {
+      "type": "object",
+      "required": [
+        "source",
+        "start_line",
+        "end_line",
+        "span_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span_sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    }
+  }
+}

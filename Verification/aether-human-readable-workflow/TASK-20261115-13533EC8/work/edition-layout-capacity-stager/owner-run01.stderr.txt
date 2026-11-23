@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/fixture_tools.py", line 62, in refused
+    fn(*args, **kwargs)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/fixture_tools.py", line 139, in reopen
+    return self.owner.orch.verified_current(o, sid, task, self.root, self.folder)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 3473, in verified_current
+    _current_result_references(verification['inspection'], observed_result, task, o, root, folder,
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 2392, in _current_result_references
+    if _edition_current_inspection(values, result, task, o, root, folder, field, nonempty):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 2363, in _edition_current_inspection
+    operands = _edition_inspection_operands(prior_verification['inspection'], root, True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 2285, in _edition_inspection_operands
+    evidence(operand, root)
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 134, in evidence
+    need(sha(p.read_bytes()) == value['sha256'], 'ORCH_EVIDENCE_CHANGED', 'Inspected evidence bytes changed: ' + value['path'])
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/isolated-owner-run01/.agents/skills/agent-task/scripts/orchestration_state.py", line 67, in need
+    raise OrchestrationError(code, message)
+sys4ai_orchestration_state.OrchestrationError: Inspected evidence bytes changed: Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/director/capacity-closeout-cutover/postimages/.agents/skills/ontology/explorer/assets/manifest.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/owner_fixture.py", line 387, in <module>
+    main()
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/owner_fixture.py", line 369, in main
+    negative = negative_controls(driver, continued)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/owner_fixture.py", line 170, in negative_controls
+    bad[f'{epoch}/postimage_size'] = refused(driver.reopen, 'ORCH_EDITION_ASSET', admission)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/fixture_tools.py", line 65, in refused
+    require(code == expected, f'Expected {expected}, received {code}: {exc}')
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/fixture_tools.py", line 37, in require
+    raise AssertionError(message)
+AssertionError: Expected ORCH_EDITION_ASSET, received ORCH_EVIDENCE_CHANGED: Inspected evidence bytes changed: Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/director/capacity-closeout-cutover/postimages/.agents/skills/ontology/explorer/assets/manifest.json

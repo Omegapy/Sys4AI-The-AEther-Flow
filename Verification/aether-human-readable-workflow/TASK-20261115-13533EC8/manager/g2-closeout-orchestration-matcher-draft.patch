@@ -1,0 +1,138 @@
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -272,7 +272,7 @@
+ _EDITION_PILOT_PDF = _EDITION_PILOT + '/observer-rest-projector-pilot.pdf'
+ _EDITION_METADATA_BYTES = 250000
+ # Exact selected Task state bound for live and retained edition admission.
+-_EDITION_TASK_BYTES = 8_050_000
++_EDITION_TASK_BYTES = 8_800_000
+ _EDITION_JOB_BYTES = 128 * 1024 * 1024
+ _EDITION_JOB_SECONDS = 300
+ _EDITION_WINDOW = 20
+@@ -2119,7 +2119,8 @@
+     previous, initial, pins = {
+         _EDITION_ANALYTICAL_PROOF: (_EDITION_ADMISSION_RESULT, 491, _EDITION_ANALYTICAL_EVENTS),
+         _EDITION_FAMILY_PROOF: (_EDITION_ANALYTICAL_RESULT, 765, _EDITION_FAMILY_EVENTS),
+-        _EDITION_FINAL_PROOF: (_EDITION_FAMILY_RESULT, None, None),
++        _EDITION_FINAL_PROOF: (_EDITION_FAMILY_RESULT, 989, _EDITION_FINAL_EVENTS),
++        _EDITION_CLOSEOUT_PROOF: (_EDITION_FINAL_RESULT, None, None),
+     }[proof]
+     original_sid, _, _, _, (revision, _, event_sha) = _EDITION_INSPECTION_RECORDS[previous]
+     original_verification = o['subtasks'][original_sid]['verified'][-1]
+@@ -2162,8 +2163,13 @@
+         (772, '40fef605227a04284392ff253897efda8847d5d76447ee685e50a11cd496cbba',
+          '4380b535ee38f78aee6d902bc693f515d9d4eb5d84b44a17c50de9c8261c7cb1'),
+     ),
++    'edition-final-capacity-check-g2-result': (
++        'EDITION-CAPACITY-FINAL-READBACK', 'edition-final-capacity-check', ('checks', 'inspection'),
++        (995, 'fb3e237c3a4a83e211cc33281695021747e70bac299db625ddef0750488d9b23', '5cee46f437f9c47be60b8bbfa32fd0b44c7e215116293448308bc00de5a309a4'),
++        (996, '347c1be5f09fe61caf3d29e9951d30ef85285378a0917ae2d0b71420523c5ea9', 'c4521bdf117158015b55fecfd5c1c8f6493e10ac6c84ffeb2a113944725327fa'),
++    ),
+ }
+-_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_RESULT = _EDITION_INSPECTION_RECORDS
++_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_RESULT, _EDITION_FINAL_RESULT = _EDITION_INSPECTION_RECORDS
+ _EDITION_ANALYTICAL_PROOF = (
+     'EDITION-CAPACITY-ANALYTICAL-READBACK', 'edition-analytical-capacity-check',
+     _EDITION_ANALYTICAL_RESULT, 'g2-analytical-capacity-provider-outcome',
+@@ -2187,6 +2193,20 @@
+     'EDITION-CAPACITY-FINAL-READBACK', 'edition-final-capacity-check',
+     'edition-final-capacity-check-g2-result', 'g2-final-capacity-provider-outcome',
+ )
++_EDITION_CLOSEOUT_PROOF = (
++    'EDITION-CAPACITY-CLOSEOUT-READBACK', 'edition-closeout-capacity-check',
++    'edition-closeout-capacity-check-g2-result', 'g2-closeout-capacity-provider-outcome',
++)
++_EDITION_FINAL_EVENTS = (
++    '701e7684d4d7471070b9820cfd47c5995ff3026e74bebd89e5ad6dc5baf6dc2a',
++    'da79c84f2d9b59f6710195b616bf1aa75468269afea21ddd9ad7d66a3bc0610c',
++    '54e3392184fdd0b5069d5417950fe9428b2abc69bd7940cca53f971b8284341e',
++    '64f24e5a89fb39ab893baead6f9a31d7dc719a5ffaab5fa6375d1962de0a8438',
++    '4e6cbd5e916e477294ab3f630bf49cbf8fb0cff940c7b763e0570a3827117d05',
++    '8fa0a024f649bc47959cbe7ce6dc34620b92963a321194c44d563fccab24247a',
++    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][3][2],
++    _EDITION_INSPECTION_RECORDS[_EDITION_FINAL_RESULT][4][2],
++)
+ _EDITION_FAMILY_EVENTS = (
+     'b43516be3160cfca2960974ffcc957ec99431764612eef3a721a429b3a1e1d91',
+     'b064d1494edc37d347e765906df0307ebfd755234c2d38c97893fa0048ecbd94',
+@@ -2198,6 +2218,7 @@
+     _EDITION_INSPECTION_RECORDS[_EDITION_FAMILY_RESULT][4][2],
+ )
+ _EDITION_FINAL_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-final-cutover')
++_EDITION_CLOSEOUT_ARCHIVE = str(Path(_EDITION_WORK).parent / 'director/capacity-closeout-cutover')
+ 
+ 
+ def _edition_inspection_committed(o, committed):
+@@ -2208,13 +2229,13 @@
+     if any(o[key] != committed[key] for key in fixed):
+         return False
+     original_artifacts = committed['results'].get(_EDITION_ADMISSION_RESULT, {}).get('artifact_ids', [])
++    proofs = (_EDITION_ANALYTICAL_PROOF, _EDITION_FAMILY_PROOF, _EDITION_FINAL_PROOF, _EDITION_CLOSEOUT_PROOF)
++    admission = _EDITION_INSPECTION_RECORDS[_EDITION_ADMISSION_RESULT]
+     protected = {
+-        'assignments': (_EDITION_INSPECTION_MANAGER, _EDITION_INSPECTION_RECORDS[_EDITION_ADMISSION_RESULT][1],
+-                        _EDITION_ANALYTICAL_PROOF[1], _EDITION_FAMILY_PROOF[1], _EDITION_FINAL_PROOF[1]),
+-        'subtasks': (_EDITION_INSPECTION_RECORDS[_EDITION_ADMISSION_RESULT][0],
+-                     _EDITION_ANALYTICAL_PROOF[0], _EDITION_FAMILY_PROOF[0], _EDITION_FINAL_PROOF[0]),
+-        'results': (_EDITION_ADMISSION_RESULT, _EDITION_ANALYTICAL_RESULT, _EDITION_FAMILY_PROOF[2], _EDITION_FINAL_PROOF[2]),
+-        'artifacts': (*original_artifacts, _EDITION_ANALYTICAL_PROOF[3], _EDITION_FAMILY_PROOF[3], _EDITION_FINAL_PROOF[3]),
++        'assignments': (_EDITION_INSPECTION_MANAGER, admission[1], *(proof[1] for proof in proofs)),
++        'subtasks': (admission[0], *(proof[0] for proof in proofs)),
++        'results': (_EDITION_ADMISSION_RESULT, *(proof[2] for proof in proofs)),
++        'artifacts': (*original_artifacts, *(proof[3] for proof in proofs)),
+     }
+     return all(o[section].get(key) == committed[section].get(key)
+                for section, names in protected.items() for key in names)
+@@ -2313,32 +2334,27 @@
+     original_owners = [record[2] for record in records.values()]
+     originals = [{'result': info[3][1], 'verification': info[4][1]}
+                  for info in _EDITION_INSPECTION_RECORDS.values()]
+-    final, delivered, closed, assignment = _edition_inspection_outcome(
+-        o, task, root, folder, original_owners, _EDITION_FINAL_PROOF)
+-    _edition_kind(final, 'edition_final_inspection_outcome', 'originals replacements', version=1)
+-    need(final['originals'] == originals, _EDITION_INSPECTION_CODE,
+-         'The final outcome must bind all three original deliveries in committed order.')
+-    family, family_verification, _ = records[_EDITION_FAMILY_RESULT]
+-    recent_operands = _edition_inspection_operands(family_verification['inspection'], root, True)
+-    need(_edition_inspection_operands(family['checks'], root, True) == recent_operands,
+-         _EDITION_INSPECTION_CODE, 'The selected family live operands differ across the two original fields.')
+-    _edition_inspection_replacements(root, recent_operands, final['replacements'], _EDITION_FINAL_ARCHIVE,
+-                                     assignment['fit']['reads'], delivered, closed)
+-    verified_current(o, _EDITION_FINAL_PROOF[0], task, root, folder)
+-
+-    family_outcome, _, _, family_owner = _edition_inspection_outcome(
+-        o, task, root, folder, original_owners[:2], _EDITION_FAMILY_PROOF)
+-    _edition_kind(family_outcome, 'edition_family_inspection_outcome', 'originals replacements', version=1)
+-    need(family_outcome['originals'] == originals[:2], _EDITION_INSPECTION_CODE,
+-         'The retained family outcome describes different original deliveries.')
++    newer = (
++        (_EDITION_CLOSEOUT_PROOF, _EDITION_CLOSEOUT_ARCHIVE, None, 'edition_closeout_inspection_outcome'),
++        (_EDITION_FINAL_PROOF, _EDITION_FINAL_ARCHIVE, _EDITION_CLOSEOUT_ARCHIVE, 'edition_final_inspection_outcome'),
++        (_EDITION_FAMILY_PROOF, _EDITION_FAMILY_ARCHIVE, _EDITION_FINAL_ARCHIVE, 'edition_family_inspection_outcome'),
++    )
++    for count, (proof, archive, successor, kind) in zip((4, 3, 2), newer, strict=True):
++        outcome, delivered, closed, assignment = _edition_inspection_outcome(
++            o, task, root, folder, original_owners[:count], proof)
++        _edition_kind(outcome, kind, 'originals replacements', version=1)
++        need(outcome['originals'] == originals[:count], _EDITION_INSPECTION_CODE,
++             'The technical outcome describes different original deliveries.')
++        prior_result, prior_verification, _ = tuple(records.values())[count - 1]
++        operands = _edition_inspection_operands(prior_verification['inspection'], root, True)
++        need(_edition_inspection_operands(prior_result['checks'], root, True) == operands,
++             _EDITION_INSPECTION_CODE, 'The selected earlier live operands differ across the two original fields.')
++        _edition_inspection_replacements(root, operands, outcome['replacements'], archive,
++                                         assignment['fit']['reads'], delivered, closed, installed_archive=successor)
++        if successor is None:
++            verified_current(o, proof[0], task, root, folder)
++
+     analytical, analytical_verification, _ = records[_EDITION_ANALYTICAL_RESULT]
+-    analytical_operands = _edition_inspection_operands(analytical_verification['inspection'], root, True)
+-    need(_edition_inspection_operands(analytical['checks'], root, True) == analytical_operands,
+-         _EDITION_INSPECTION_CODE, 'The selected analytical live operands differ across the two original fields.')
+-    _edition_inspection_replacements(root, analytical_operands, family_outcome['replacements'],
+-                                     _EDITION_FAMILY_ARCHIVE, family_owner['fit']['reads'], family, family_verification,
+-                                     installed_archive=_EDITION_FINAL_ARCHIVE)
+-
+     analytical_outcome, _, _, analytical_owner = _edition_inspection_outcome(
+         o, task, root, folder, original_owners[:1], _EDITION_ANALYTICAL_PROOF)
+     _edition_kind(analytical_outcome, 'edition_inspection_outcome',

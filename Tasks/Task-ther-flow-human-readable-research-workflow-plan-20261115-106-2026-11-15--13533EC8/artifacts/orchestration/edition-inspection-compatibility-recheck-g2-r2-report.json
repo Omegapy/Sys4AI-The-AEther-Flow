@@ -1,0 +1,87 @@
+{
+  "assignment": "edition-inspection-compatibility-recheck",
+  "baseline": "22717444dba5e953ff9c37de2da70a57a1da64391220c55ae29fd6797f94db0e",
+  "changes": [
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/inspection-reader.patch",
+      "sha256": "b603da60037110a8bfb02ea8aadb0e5871464c0992a8e06fcbb658f649447491"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/compatibility-readback.md",
+      "sha256": "6afef2a421360b7dad4f879532c842751c108720cf14e37bcfc26226612f6037"
+    }
+  ],
+  "checks": [
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/verify_fixture.py",
+      "sha256": "727c9985073765aa996589d06d9b3a20459f442e3569d2135c403d7278f6a8b4"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/fixture-readback.json",
+      "sha256": "17ae3cc9ce4b8d81d291a07050368a8c8d5c707da33fe306ae99118da8bc76c2"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/fixture-final-recheck.json",
+      "sha256": "d8d8b125239c1c89cc9e0f3a0a132fee1d8d21549946f5c0f971860fcf7e7f0d"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/stage_candidate.py",
+      "sha256": "0bed4bd56bc16342f2a6942fb798d55887047f9b484ed6c0afa0ca315a023aaa"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/reader-confinement.sb",
+      "sha256": "14a3a5775ee4fdbca10625c0e1078584dc5e61a25cb0848d342e2010fcc0d727"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/readback.py",
+      "sha256": "6df9bbc8cf3dfa64f4f893b2c33a808c5fc99923bdb2226d37b592cabe16bd05"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/unchanged-readback.json",
+      "sha256": "218fef4958a9c53cde5c222270e52d673e9d56841389090f16ced08acf8462f6"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/staged-readback.json",
+      "sha256": "3373754bc8ef7954b974b78c029810ad26df4f32b66aa97decde2ed613a36598"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/reviewed-delta.json",
+      "sha256": "56cd356e8301b9b42e48a2a42676899434cccc7b2cce554ae5a1707053774a5a"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/board-before-start.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/board-before-interface.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/board-before-candidate.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-inspection-compatibility-recheck/board-before-final-handoff.json",
+      "sha256": "6b720c6a8258d124a8a5e01f4d4029cb6564eb6203f9294b0f4e36c1411253f3"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "An isolated exact selected inspection keeps the original verification identity and requires independently attributable current evidence for all and only the exact replaced operands.",
+      "evidence": "The sealed reader reopened the exact r88 result, r242 verification and PART-DELIVERY-ADAPTER dependency. After replacing two selected operand byte sequences in the mirror, the actual dependency read refused until an independently attributed synthetic technical result had been registered, completed and verified through the existing Task transform. The reopened verification SHA-256 remained 20cab9b07ef9ec869810868523d328bc7f99d14a8f8a32cffb28693c3f96c213. The closed result covers the exact two changed references among six nominated preimages. The unchanged r242 operands and original result checks stayed subject to ordinary integrity checks."
+    },
+    {
+      "criterion": "Negative and unchanged ordinary controls preserve existing full integrity and owner behavior, and the written compatibility mapping leaves the live Task helper, provider, capacity and pilot entirely unchanged.",
+      "evidence": "All 27 negative controls returned their expected selected or ordinary refusal. The exact ordinary EDITION-RECORDS verification reopened and rejected its operand drift. The diff audit identified one staged insertion plus its inspection-only call. All live test dependency opens were denied by the sandbox and the 112 original mirror files rechecked against the sealed manifest. The written compatibility readback records the required separate live provider, App, collaboration and final-delivery gates."
+    }
+  ],
+  "generation": 2,
+  "limitations": [
+    "This is a deterministic Task-reader fixture. The independent technical reservation was explicitly synthetic because the fixture contains no live role catalog and fresh reservation runtime evidence. The actual post-reservation Task transition and reader functions were exercised through a reviewed-byte proof outcome.",
+    "The second tested replacement is a comment-only Task helper fixture control. The proposed patch contains only the orchestration inspection branch. Four further nominated paths remained on their exact original byte versions.",
+    "The earlier migration route was checked for source preservation. Its full runtime lineage, direct collaboration and App provider preflights, the live complete final-delivery facade, publication and native family-scale operation were outside the sealed proof.",
+    "The proof selects no capacity values, live root, installation, publication or further Task work. The isolated branch and outcome identities are bound to the fixture."
+  ],
+  "round": 2,
+  "task": "TASK-20261115-13533EC8"
+}

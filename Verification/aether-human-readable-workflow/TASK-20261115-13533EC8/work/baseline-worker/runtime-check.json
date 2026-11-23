@@ -1,0 +1,113 @@
+{
+  "host": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python": "3.12.13"
+  },
+  "tools": {
+    "Lean": {
+      "argv": [
+        ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)\n",
+      "stderr": ""
+    },
+    "Lake": {
+      "argv": [
+        ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)\n",
+      "stderr": ""
+    },
+    "Typst": {
+      "argv": [
+        ".sys4ai/physics/runtime/typst-aarch64-apple-darwin/typst",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "typst 0.15.1 (9dfd3a08)\n",
+      "stderr": ""
+    },
+    "PDF": {
+      "pymupdf": "1.28.2",
+      "sandbox_exists": true,
+      "profile": {
+        "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+        "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+      }
+    }
+  },
+  "mathlib": {
+    "pinned_head": "5ed2965256430c3649e86755f9576b54eca72435",
+    "observed_head": "5ed2965256430c3649e86755f9576b54eca72435",
+    "exit_code": 0,
+    "error": "",
+    "identity_equal": true,
+    "compiled_lib_present": true
+  },
+  "runtime_ref": {
+    "path": "control_records/physics/native-delivery-profiles/delivery-cleanup-60s-v1.json",
+    "sha256": "162f48880024ab359804173440c72520c6e6dd222cdd1d0339e3a48b649d2035"
+  },
+  "selected_profile_refs": {
+    "native_profile": {
+      "path": "control_records/physics/native-profiles/cleanup-60s-v1.json",
+      "sha256": "b4b85ac7e96fae0d18f7934dc2a8def0be1b4560fab3e5aed0727da2e8b80a3f"
+    },
+    "native_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/boundary-qualification.json",
+      "sha256": "ccbed3875be58c8df75a7196f1b394b929d7b1b3b082d453b1b3d4f4d65314e5"
+    },
+    "pdf_profile": {
+      "path": "control_records/physics/native-delivery-profiles/pdf-cleanup-60s-v1.json",
+      "sha256": "79afefe1975fe30604fa7fee08d55dc61ebb5ec3c9b20dd42ac75392d415984e"
+    },
+    "pdf_qualification": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261114-8242A6AF/work/physics-cleanup-worker/qualification-v1/pdf-qualification.json",
+      "sha256": "88597cec6c5e053369533447e9a5e941fd69ba514e88b5dd8e4720cdcf4ccd38"
+    }
+  },
+  "qualification_checks": [
+    {
+      "check": "native_delivery.runtime (pure current profile, inventory and stored qualification revalidation, no consumer binding)",
+      "status": "passed",
+      "seconds": 25.866
+    }
+  ],
+  "native_limits_default": {
+    "total_seconds": 300,
+    "observed_rss_bytes": 4294967296,
+    "staging_output_bytes": 134217728,
+    "diagnostic_bytes": 65536,
+    "observed_processes": 16,
+    "staging_entries": 4096
+  },
+  "native_limits_maximum": {
+    "total_seconds": 300,
+    "observed_rss_bytes": 8589934592,
+    "staging_output_bytes": 2000000000,
+    "diagnostic_bytes": 65536,
+    "observed_processes": 16,
+    "staging_entries": 4096
+  },
+  "native_cleanup_seconds": 60,
+  "pdf_limits": {
+    "total_seconds": 300,
+    "observed_rss_bytes": 4294967296,
+    "staging_output_bytes": 134217728,
+    "diagnostic_bytes": 65536,
+    "observed_processes": 1,
+    "staging_entries": 4096
+  },
+  "pdf_render": {
+    "dpi": 120,
+    "max_pages_per_job": 2048,
+    "max_page_pixels": 40000000
+  },
+  "scope": "Read-only checks of the existing profile and qualification. No current execution consumer binding, new compiler run, PDF rendering or visual assessment."
+}

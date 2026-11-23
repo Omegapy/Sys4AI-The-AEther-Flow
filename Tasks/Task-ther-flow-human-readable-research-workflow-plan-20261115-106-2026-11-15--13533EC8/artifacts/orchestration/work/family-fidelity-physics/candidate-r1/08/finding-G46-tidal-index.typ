@@ -1,0 +1,26 @@
+#heading(level: 1, "The weak-wave tidal equation mismatches free spatial variance")
+
+#heading(level: 2, "Exact subject")
+
+#text("aether-flow-geometry · G46-tidal-index · original physics fidelity assessment at round 1.")
+
+#heading(level: 2, "Affected locations")
+
+#text("p. 11 equation (51), geometry-display-51\nEditable part-0001.typ line 231\ng46-1 at geometry-display-51 in part-0001.typ lines 231–231")
+
+#heading(level: 2, "Observation")
+
+#text("The rendered formula and editable source both put an upper free i on D²ξ^i/Dτ² and a lower free i on ḧ^TT_ij ξ^j. The preceding electric Weyl equation has both lower indices and the earlier general deviation equation uses a raised index. The comprehensive Part 2 equation (5.51) and standalone synthesis include δⁱᵏ. The second-order weak-amplitude remainder follows after the leading inverse spatial metric is applied. The infinitesimal-separation limit is a separate premise.")
+
+#heading(level: 2, "Proposed correction and responsible owner")
+
+#text("The Geometry author should insert the leading δⁱᵏ contraction of ḧ^TT_kj or explicitly use mutually consistent orthonormal components. Rebuild and inspect the exact current display.")
+
+#heading(level: 2, "Disposition and preservation")
+
+#text("Open on the exact assessed edition. The original reconstruction and its finding bytes remain the historical first account. A correction needs new affected evidence and an actual recheck before closure.")
+
+#heading(level: 2, "Exact supporting references")
+
+#text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/360e6861366d27e69ee17275550176b791b7b32485cbfb94bca596c0dd6f298a/package.json · SHA-256 652110163a22529e2ab3ab9ae427fb493fdfd172eaa0bc6c09191ef939f45589\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-08-g3/stage/part-builds/bc8de57bf8d13a9431fc31e842a3a6f8566d4d585b7f871899291243f41474b9/edition.json · SHA-256 360e6861366d27e69ee17275550176b791b7b32485cbfb94bca596c0dd6f298a\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/logical/composition.json · SHA-256 054fdd6bf8f35f1b6442c9a31fb4a8d4121b987450f91b5fe3e289e17255c2b2\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/correspondence/index.json · SHA-256 dfa3c36f6f0e80fa79851f1a1f7972b8a96476e67b968a585525ade97cbeb238\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics/candidate-r1/08/review.json · SHA-256 b9c95986afabb7951586c9f260f2e49d12b9a697845866f86d68197ffb810375\naether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/part-0001.typ · SHA-256 17e44910ee711345c2878988c23b348772620134a1394cbfea25da6d210eab2f\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-geometry/37a3de65ec7b0953f66a23d6b44ac45a/support/g46/table.json · SHA-256 3c17d2d31ea0db397e29eca0543087f130727344921914b9c0c5328d5b280238\naether-flow-ontology/publication/aether_flow_geometry.typ · SHA-256 dd2beff0f8c300dff8c32146f01386a6fb8f5ba5b3b069d7e815965d3dc1d12d\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics/candidate-r1/08/finding-04.typ · SHA-256 1fb5e67bb160a5d6a11ecd9cb350377255fa915001e16e94133f8ec7b28ad282\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-fidelity-physics/candidate-r1/08/working/geometry-page-11.png · SHA-256 578c2e36fd0311874100721bc76b8dd7cd2daa69d8714aae6799dc3c466cd49b\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/03eb2a0270467534273d45917333f0da9c781d51013f99811a25ce06f081bbb0/package.json · SHA-256 79bf544ffd324260f83e30cefe5ec7321441e26abb861a1966b279208acc33e5\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reflow-source-author-g3/works/aether-flow-ontology/25b37010fd0f5e084d8fa6b485571bfd/logical/composition.json · SHA-256 5a932f18541a3775baea450865acdf6a3325339fa13563a4054dee044229755e\naether-flow-ontology/publication/human-readable-r2-g2/task-space/aether-flow-ontology/25b37010fd0f5e084d8fa6b485571bfd/part-0004-material.typ · SHA-256 aea7fccb030ebd657243426ceef0ed8a48941e37a4ddaaa4acc545e6257f2273\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/60c6795df52796c2e7ce5ec286e6441aa532961256d180d9b20276dd4dc622e6/package.json · SHA-256 e93297a6c556afc1d1f846c19c5b0233cb229b7cc63a3c5efd59d0ebf55cb5ec\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reflow-source-author-g3/works/aether-flow-exact-closure-flagship-article/fa24c3343bea890ebe042a92d1c3b74a/logical/composition.json · SHA-256 e6daefa6f326e5c70ccfb157fbe6877564dfb7ec49da9f7f3329e5d3610193ba")
+

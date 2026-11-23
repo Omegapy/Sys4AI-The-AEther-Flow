@@ -1,0 +1,40 @@
+{
+  "changes": {
+    "fixture_tools.py": {
+      "adapted": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-limit-stager/fixture_tools.py",
+        "sha256": "6030f6c117cea645eb2d916d1abb250d9866cf8c01ef10ac0b1a474f6abb39d0"
+      },
+      "diff": "--- original fixture_tools.py\n+++ numeric successor fixture_tools.py\n@@ -258,20 +258,20 @@\n def near_bound_recovery(driver):\n     owner, root, folder = driver.owner, driver.root, driver.folder\n     saved = driver.state\n-    exact_state = padded_state(owner, saved, 10_150_000)\n+    exact_state = padded_state(owner, saved, 11_000_000)\n     exact_text = owner.task_json_text(exact_state, folder)\n-    require(len(exact_text.encode()) == 10_150_000, 'State write ceiling differs')\n+    require(len(exact_text.encode()) == 11_000_000, 'State write ceiling differs')\n     plus_state = deepcopy(exact_state)\n     plus_state['orchestration']['blockers'][-1] += 'Q'\n     plus_write = refused(owner.task_json_text, 'ORCH_STATE_LIMIT', plus_state, folder)\n     task_file = root / TASK_PATH\n     with swapped_file(task_file, exact_text.encode()):\n         _, at_limit = state_here(owner, folder)\n-        require(len(at_limit.encode()) == 10_150_000, 'State read did not meet the selected ceiling')\n+        require(len(at_limit.encode()) == 11_000_000, 'State read did not meet the selected ceiling')\n     with swapped_file(task_file, owner.task_json_encoding(plus_state).encode()):\n         plus_read = refused(owner.read_task_json, 'JSON_TOO_LARGE', folder)\n     unrelated = refused(owner.task_json_text, 'ORCH_STATE_LIMIT', saved, root / 'Tasks' / 'Ordinary')\n-    padded = padded_state(owner, saved, 10_146_000)\n+    padded = padded_state(owner, saved, 10_996_000)\n     owner.atomic_write_text(task_file, owner.task_json_text(padded, folder))\n     driver.state, driver.text = state_here(owner, folder)\n     before_rev = driver.state['revision']\n@@ -296,7 +296,7 @@\n     intent, text = owner.read_transaction_intent(intent_path, driver.tasks)\n     raw_intent = text.encode()\n     post = owner.task_json_text(intent['planned_state'], folder).encode()\n-    require(10_140_000 <= len(post) <= 10_150_000 and 10_480_000 <= len(raw_intent) <= 10_500_000,\n+    require(10_990_000 <= len(post) <= 11_000_000 and 11_330_000 <= len(raw_intent) <= 11_350_000,\n             f'Combined interruption missed the selected near bounds: state {len(post)}, intent {len(raw_intent)}')\n     require(len(raw_intent) - len(post) > 341654 and intent['pre_state_sha256'] == digest(driver.text.encode()),\n             'Combined transaction did not exceed retained measured intent overhead')\n@@ -308,10 +308,10 @@\n     frozen = save(root, '_fixture_evidence/combined-interrupted-intent.json', raw_intent)\n \n     boundary = deepcopy(intent)\n-    boundary['response_content'] += 'Q' * (10_500_000 - len(raw_intent))\n+    boundary['response_content'] += 'Q' * (11_350_000 - len(raw_intent))\n     boundary['response_sha256'] = digest(boundary['response_content'].encode())\n     exact_intent = owner.transaction_intent_text(boundary, folder)\n-    require(len(exact_intent.encode()) == 10_500_000, 'Intent write ceiling differs')\n+    require(len(exact_intent.encode()) == 11_350_000, 'Intent write ceiling differs')\n     control = driver.tasks / '.tmp' / ('TXN-' + 'e' * 32 + '.json')\n     try:\n         control.write_text(exact_intent)\n@@ -347,7 +347,7 @@\n                          'recovery_status': reconciled['status'], 'recovery_retry': retry['status'],\n                          'fault': 'after_response_publish',\n                          'receipt': ref(root, Path(reconciled['reconciliation_receipt']).relative_to(root).as_posix())},\n-            'exact_state_bytes': 10_150_000, 'exact_intent_bytes': 10_500_000,\n+            'exact_state_bytes': 11_000_000, 'exact_intent_bytes': 11_350_000,\n             'state_write_plus_one': plus_write, 'state_read_plus_one': plus_read, 'ordinary_scope': unrelated,\n             'intent_write_plus_one': plus_intent_write, 'intent_read_plus_one': plus_intent_read,\n             'intent_scope_refusals': wrong_intent}\n",
+      "source": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/fixture_tools.py",
+        "sha256": "2ef2b2b24459e75f1c6d4f1d609d4d4856ba8b70a42363959150592612d7b524"
+      }
+    },
+    "owner_fixture.py": {
+      "adapted": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-limit-stager/owner_fixture.py",
+        "sha256": "dcb139161419bca2b2b2336cd4accba6a3c598940ee5bd798b76c117aa6e4292"
+      },
+      "diff": "--- original owner_fixture.py\n+++ numeric successor owner_fixture.py\n@@ -20,7 +20,7 @@\n APP_MANIFEST = '.agents/skills/ontology/explorer/assets/manifest.json'\n COLLAB_TASK = '.agents/skills/collaborate/scripts/collaboration_task.py'\n COLLAB_INSTALL = '.agents/skills/collaborate/scripts/collaboration_install.py'\n-STATE_MAX, INTENT_MAX = 10_150_000, 10_500_000\n+STATE_MAX, INTENT_MAX = 11_000_000, 11_350_000\n require, refused = ft.require, ft.refused\n \n \n",
+      "source": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/owner_fixture.py",
+        "sha256": "a8523f3901d22b9a9b1e04d2fd82adaa74de836f191ee88463e0792a800a66b5"
+      }
+    },
+    "run_confined_owner.py": {
+      "adapted": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-limit-stager/run_confined_owner.py",
+        "sha256": "f243f85cd025c747ee89016e208bd342c3f495fdeaf245c73b67cc35e7dd69c5"
+      },
+      "diff": "",
+      "source": {
+        "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-layout-capacity-stager/run_confined_owner.py",
+        "sha256": "f243f85cd025c747ee89016e208bd342c3f495fdeaf245c73b67cc35e7dd69c5"
+      }
+    }
+  },
+  "schema_version": 1,
+  "status": "existing_confined_controls_preserved_except_selected_numeric_operands",
+  "unchanged_native_observation_limit": "Synthetic native observations remain confined fixture data."
+}

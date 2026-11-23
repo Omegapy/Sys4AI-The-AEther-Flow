@@ -1,0 +1,72 @@
+{
+  "task-verify": [
+    [
+      ".venv/bin/python",
+      "-B",
+      ".agents/skills/agent-task/scripts/task_state.py",
+      "--project-root",
+      ".",
+      "validate",
+      "TASK-20261115-13533EC8"
+    ],
+    0,
+    1.405,
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/task-verify.stdout",
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/task-verify.stderr"
+  ],
+  "role-catalog": [
+    [
+      ".venv/bin/python",
+      "-B",
+      ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
+      "--repo-root",
+      ".",
+      "list",
+      "--format",
+      "json"
+    ],
+    0,
+    0.061,
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/role-catalog.stdout",
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/role-catalog.stderr"
+  ],
+  "collaboration-health": [
+    [
+      ".venv/bin/python",
+      "-B",
+      ".agents/skills/collaborate/scripts/collaborate.py",
+      "--project-root",
+      ".",
+      "health"
+    ],
+    0,
+    0.043,
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/collaboration-health.stdout",
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/collaboration-health.stderr"
+  ],
+  "projector-record-read": [
+    [
+      ".venv/bin/python",
+      "-B",
+      "tools/physics/validate_research.py",
+      "Research/Problems/observer-rest-projector/migration-v2/research-manifest.json"
+    ],
+    78,
+    3.081,
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/projector-record-read.stdout",
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/projector-record-read.stderr"
+  ],
+  "family-record-read": [
+    [
+      ".venv/bin/python",
+      "-B",
+      "tools/physics/validate_research.py",
+      "--family",
+      "Research/manuscript-family.json"
+    ],
+    78,
+    7.557,
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/family-record-read.stdout",
+    "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/baseline-worker/family-record-read.stderr"
+  ]
+}

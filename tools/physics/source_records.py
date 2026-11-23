@@ -162,7 +162,12 @@ def _task_snapshot(binding, admission=None):
         require(sum(saved.parent == ROOT / safe_relative(w) for w in a['fit']['writes']) == 1,
                 'manager_admission_exact_grant')
     else:
-        scope = _scope_from_record(binding, historical, writing=True)
+        scope = _scope_from_record(binding, historical, writing=True, owner=owner)
+        if scope.relative_to(ROOT).parts[:2] == ('Verification', 'aether-human-readable-workflow'):
+            try:
+                owner.orch.edition_admission_history(task, historical, binding['assignment'])
+            except owner.orch.OrchestrationError as exc:
+                raise RecordError('scope_edition_owner:' + exc.code) from exc
         require(saved.is_relative_to(scope), 'owner_admission_namespace')
     return historical, owner, path.parent, captured
 
@@ -177,7 +182,7 @@ def _task(binding):
     return task, owner, folder
 
 
-def _scope_from_record(binding, task, *, writing):
+def _scope_from_record(binding, task, *, writing, owner=None):
     orchestration = task['orchestration']
     assignment = orchestration['assignments'].get(binding['assignment'])
     require(assignment is not None and assignment['native_id'] == binding['actor']
@@ -190,6 +195,16 @@ def _scope_from_record(binding, task, *, writing):
     candidates = [Path(binding['task_path']).parent / 'artifacts/orchestration/work' / binding['assignment'],
                   Path('Verification/aether-initialization') / task['task_id'] / 'work' / binding['assignment'],
                   Path('Verification/aether-lean-typst-migration') / task['task_id'] / 'work' / binding['assignment']]
+    edition = Path('Verification/aether-human-readable-workflow') / task['task_id'] / 'work' / binding['assignment']
+    if str(edition) in assignment['fit']['writes']:
+        owner = task_provider() if owner is None else owner
+        folder = ROOT / safe_relative(binding['task_path']).parent
+        try:
+            selected = owner.orch.edition_work_scope(task, orchestration, assignment, ROOT, folder)
+        except owner.orch.OrchestrationError as exc:
+            raise RecordError('scope_edition_owner:' + exc.code) from exc
+        require(selected == edition.as_posix(), 'scope_write_grant')
+        candidates.append(edition)
     permitted = [p for p in candidates if str(p) in assignment['fit']['writes']]
     require(len(permitted) == 1, 'scope_write_grant')
     return local_path(ROOT / permitted[0])
@@ -198,7 +213,7 @@ def _scope_from_record(binding, task, *, writing):
 def admitted_scope(binding):
     """Current exact native lease, with the installed owner's versioned gates."""
     task, owner, folder = _task(binding)
-    scope = _scope_from_record(binding, task, writing=True)
+    scope = _scope_from_record(binding, task, writing=True, owner=owner)
 
     def check(current):
         o = current['orchestration']
@@ -220,8 +235,8 @@ def admitted_scope(binding):
 
 def retained_scope(binding, admission):
     """Exact historical admission proves provenance only, never a current lease."""
-    historical = task_record(binding, admission)
-    scope = _scope_from_record(binding, historical, writing=True)
+    historical, owner, _, _ = _task_snapshot(binding, admission)
+    scope = _scope_from_record(binding, historical, writing=True, owner=owner)
 
     return scope
 

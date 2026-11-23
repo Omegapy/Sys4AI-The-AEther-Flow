@@ -488,14 +488,19 @@ def schema_preflight(spec, definitions=None):
 
 
 def record_version(value):
+    require(isinstance(value, dict), 'unknown_schema_version')
     version = value.get('schema_version')
-    require(type(version) is int and version in (1,2), 'unknown_schema_version')
+    require(type(version) is int and version in (1, 2, 3), 'unknown_schema_version')
     return version
 
 
 def validate_family(manifest_path):
     value = load_json(local_path(ROOT / safe_relative(str(manifest_path)), regular=True))
-    if record_version(value) == 2:
+    version = record_version(value)
+    if version == 3:
+        from edition_records import validate_family as validate_edition_family
+        return validate_edition_family(manifest_path)
+    if version == 2:
         from records_v2 import validate_family as validate_native_family
         return validate_native_family(manifest_path)
     return _validate_family_v1(manifest_path)
@@ -505,6 +510,9 @@ def validate(manifest_paths):
     versions = {record_version(load_json(local_path(ROOT / safe_relative(str(p)), regular=True)))
                 for p in manifest_paths}
     require(len(versions) == 1, 'mixed_schema_versions')
+    if versions == {3}:
+        from edition_records import validate as validate_editions
+        return validate_editions(manifest_paths)
     if versions == {2}:
         from records_v2 import validate as validate_native
         return validate_native(manifest_paths)

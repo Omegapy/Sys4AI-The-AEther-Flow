@@ -175,7 +175,7 @@ def validate_review(record, review, candidate_sha256):
 
 
 def load_manifest(path, binding, *, check_hashes=True, writing=True, admission=None):
-    """Validate every v2 document and each distinct exact manifest reference."""
+    """Read the selected native manifest through its versioned record owner."""
     from source_records import require, safe_relative, task_record
     from validate_research import record_version
     import records_v2 as records
@@ -185,8 +185,20 @@ def load_manifest(path, binding, *, check_hashes=True, writing=True, admission=N
     path = local_path(path, regular=True)
     require(path.is_relative_to(scope), 'manifest_owner_scope')
     value = load_json(path)
-    if record_version(value) == 1:
+    version = record_version(value)
+    if version == 1:
         raise DeliveryError('historical_v1_not_active')
+    if version == 3:
+        from edition_records import load_manifest as load_edition_manifest
+
+        task = task_record(binding, retained)
+        reads = task['orchestration']['assignments'][binding['assignment']]['fit']['reads']
+
+        def check_current(_):
+            require(admitted_scope(binding) == scope, 'edition_manifest_owner_scope_changed')
+
+        return load_edition_manifest(path, binding, scope=scope, reads=reads,
+                                     check_current=check_current if writing else None)
     records.shape(value, 'artifact_manifest', artifact=True)
     require(value['owner'] == binding, 'manifest_schema_or_owner')
     destination = local_path(ROOT / safe_relative(value['delivery_root']))
@@ -281,9 +293,15 @@ def freshness(manifest_path, binding, *, checkpoint='saved_checkpoint', record_p
     from validate_research import record_version
     try:
         value = load_json(manifest_path)
-        if record_version(value) == 1:
+        version = record_version(value)
+        if version == 1:
             return {'status':'historical', 'checkpoint':checkpoint,
                     'code':'historical_v1_not_current', 'current_qualification':False}
+        if version == 3:
+            from edition_records import freshness as edition_freshness
+
+            return edition_freshness(manifest_path, binding, checkpoint=checkpoint,
+                                     record_path=record_path)
         adapter = _native_adapter()
         if not callable(getattr(adapter, 'freshness', None)):
             raise DeliveryError('native_delivery_validator_unavailable')

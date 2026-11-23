@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "artifact manifest v3",
+  "$defs": {
+    "edition_manifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 3
+        },
+        "kind": {
+          "type": "string",
+          "const": "edition_manifest"
+        },
+        "schema": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner": {
+          "$ref": "#/$defs/binding"
+        },
+        "work_kind": {
+          "type": "string",
+          "enum": [
+            "manuscript",
+            "research_pilot"
+          ]
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "[a-z0-9][a-z0-9_-]*"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "[0-9a-f]{32}"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reader_profile": {
+          "$ref": "#/$defs/reference"
+        },
+        "stage_root": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9_.\\-/]+"
+        },
+        "parts": {
+          "$ref": "#/$defs/reference"
+        },
+        "logical_composition": {
+          "$ref": "#/$defs/reference"
+        },
+        "explanation": {
+          "$ref": "#/$defs/reference"
+        },
+        "guide": {
+          "$ref": "#/$defs/reference"
+        },
+        "companions": {
+          "$ref": "#/$defs/reference"
+        },
+        "predecessor_edition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtime_profile": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "schema",
+        "owner",
+        "work_kind",
+        "work_id",
+        "edition_id",
+        "title",
+        "reader_profile",
+        "stage_root",
+        "parts",
+        "logical_composition",
+        "explanation",
+        "guide",
+        "companions",
+        "predecessor_edition",
+        "runtime_profile"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "task_path",
+        "assignment",
+        "actor",
+        "execution",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

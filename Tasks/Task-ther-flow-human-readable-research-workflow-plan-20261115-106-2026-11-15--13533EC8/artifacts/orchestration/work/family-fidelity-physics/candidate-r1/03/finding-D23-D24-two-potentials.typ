@@ -1,0 +1,26 @@
+#heading(level: 1, "The independent-potential curvature expansion is absent")
+
+#heading(level: 2, "Exact subject")
+
+#text("aether-flow-dynamics · D23-D24-two-potentials · original physics fidelity assessment at round 1.")
+
+#heading(level: 2, "Affected locations")
+
+#text("p. 7 §7 before eq:poisson and eq:hweakfield\nAbstract, dynamics-abstract\nd23-1 at eq:poisson in part-0001.typ lines 148–148\nd23-2 at dynamics-abstract in part-0001.typ lines 15–15\nd24-1 at eq:hweakfield in part-0001.typ lines 152–152\nd24-2 at eq:weakfield in part-0001.typ lines 155–155\nd24-3 at eq:gamma in part-0001.typ lines 157–157")
+
+#heading(level: 2, "Observation")
+
+#text("The source says to introduce temporal and spatial potentials but states the leading Einstein components without their calculation. The isolated decay and Hessian-trace steps are readable once the components are given. The retained equal-potential preliminary calculation assumes the identification under review. The necessary two-potential step is G₀₀=2ΔΨ/c² and Gᵢⱼ=[∂ᵢ∂ⱼ(Ψ−Φ)−δᵢⱼΔ(Ψ−Φ)]/c² at leading order for the adopted static isotropic ansatz. With negligible spatial stress, its trace and decay force the potential equality. The metric-based geodesic bound remains conditional and separately readable.")
+
+#heading(level: 2, "Proposed correction and responsible owner")
+
+#text("The Dynamics author should show or cite an exact admitted two-potential curvature and matter expansion in the stated gauge and physical units. Recheck Poisson, the spatial coefficient and affected claims, with the separate nonzero-Λ scale retained.")
+
+#heading(level: 2, "Disposition and preservation")
+
+#text("Open on the exact assessed edition. The original reconstruction and its finding bytes remain the historical first account. A correction needs new affected evidence and an actual recheck before closure.")
+
+#heading(level: 2, "Exact supporting references")
+
+#text("Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/c1e8c37f01e4f49705be02e17cbb294cb67feb806011f3dc56210a4fd350531a/package.json · SHA-256 44502109fca57137f0c5cd987ae9a7d5c94f8e74d4f7fdf607ba0964d90358cb\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-native-builder-03-g3/stage/part-builds/fa184f1e3db7da16bc46856765c663a273d8e6bbbf9b203e4f48bcadde0c87f1/edition.json · SHA-256 c1e8c37f01e4f49705be02e17cbb294cb67feb806011f3dc56210a4fd350531a\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/logical/composition.json · SHA-256 465a0e72f88c270024ee15d3355f2cfdfe0c1f30d9a11ffa6cd024a8bc5712fa\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/correspondence/index.json · SHA-256 3d01b8cd6d1487f8573ad5cadcb46ee82654cadcc626ff3b4f69b3a82ddfb2b6\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics/candidate-r1/03/review.json · SHA-256 464eca2876dcaf67a1d4fe4023e147a4bb0427349e1779b064f9ca6461645d29\naether-flow-ontology/publication/human-readable-r2-g2/task-types/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/part-0001.typ · SHA-256 8ab4f1de00b4f90b41808643c2dc6a229589b8be974e597e4f496f0d29644c44\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/support/d23/table.json · SHA-256 f630603091a1fcaa2ad517bda941691ba585df66390d821e18dfc66c4cfce3ff\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/support/d24/table.json · SHA-256 5cc457582b37374aadb1f7858687a5c2f7515092d488bd32f676b2b9b72a4fec\nTasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G6-DYNAMICS-SEN/round1/formal-selection.json · SHA-256 bcc120f425e42fcb17509db465b9ea0ce82b02f5d14e1f5dd1ed2bbc0ea35b95\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-typography-author/works/aether-flow-dynamics/37aa24ce2573fee7575ad505b6448cfe/dynamics-argument-evidence.json · SHA-256 080ae024188d787e741bba215b7f0e795f1cea71d40d3c7fefa560a5c8f895c8\nTasks/Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8/artifacts/orchestration/work/family-reconstruct-physics/candidate-r1/03/finding-01.typ · SHA-256 b6e846489dd5a99f7a4fd43550932646986130a28709318100ccac765d407b0d\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reading-package-g3/review-packages/03eb2a0270467534273d45917333f0da9c781d51013f99811a25ce06f081bbb0/package.json · SHA-256 79bf544ffd324260f83e30cefe5ec7321441e26abb861a1966b279208acc33e5\nVerification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/family-reflow-source-author-g3/works/aether-flow-ontology/25b37010fd0f5e084d8fa6b485571bfd/logical/composition.json · SHA-256 5a932f18541a3775baea450865acdf6a3325339fa13563a4054dee044229755e")
+

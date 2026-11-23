@@ -1,0 +1,52 @@
+{
+  "task": "TASK-20261115-13533EC8",
+  "execution": "EXEC-20261115-1065D00E-R2",
+  "generation": 2,
+  "assignment": "edition-publication-successor-check",
+  "baseline": "03ad6c12d6a49e7cf13d135b0bd9ace90eef093006e5a940c76fa5c51eff3d46",
+  "round": 2,
+  "verified_task_revision": 294,
+  "state": "current_readback_verified",
+  "changes": [],
+  "checks": [
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/work/edition-publication-successor-check/checked-publication.json",
+      "sha256": "e5f9d6e4ff7addb884341db633fd0bc2b335dc20dc4650a29fa54b9bd06019e2"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g2-publication-implementation-verification.json",
+      "sha256": "986bd6affe095554e51b055127e90cd06130619a82e326ed24a7ad58e6041227"
+    },
+    {
+      "path": "Verification/aether-human-readable-workflow/TASK-20261115-13533EC8/manager/g2-capacity-successor-staged-controls-read.json",
+      "sha256": "adea838d70cf4503c61a84763082e80a0ba9a1fb53826c7b244a7af01a1b5ecf"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "The owner validates every required staged part and current review before the logical edition pointer changes; exact CAS/version checks reject stale input or an incomplete/mixed part set.",
+      "evidence": "Release and its commit callback bind the owner, staged part table, current review, installations and preimage before pointer compare-and-swap. The fresh incomplete and mixed requests both returned CLI exit 78. The mixed result carried publication_part_binding. Earlier exact controls preserve detached approval, stale review and changed-target refusals."
+    },
+    {
+      "criterion": "Immutable edition-specific part destinations or the accepted equivalent preserve all predecessor parts even when publication stops between steps.",
+      "evidence": "The fresh pilot fixture stopped after installing part 1 while the pointer remained absent. It reopened the predecessor pointer and archived PDF at the part and pointer interruptions and after completion. The earlier exact family control retains separate predecessor parts. The twelve actual live files matched their historical bytes and modes at every snapshot, and the future pilot pointer was absent throughout."
+    },
+    {
+      "criterion": "Legacy entrypoints identify the full edition and a single opened part honestly; offline printed navigation and one-part/historical reads remain usable.",
+      "evidence": "The fresh pilot reader exposed the ordered two-part edition while its position-1 legacy alias still selected the predecessor. The installed reader exposes the reading guide, part table, alias position and historical predecessor. Earlier exact family checks covered nine works, including one-part and multipart editions. Actual retained v2 pointers reopened with nine family documents and the separate incomplete pilot note."
+    },
+    {
+      "criterion": "Recovery journals bind the actual request, owner, snapshots, installed parts, pointers and predecessor references; individual atomic replacement is not reported as family-wide atomicity.",
+      "evidence": "In the fresh pilot fixture, a separate reader observed the selected pointer with commit_pointer pending. A separate writer resumed the exact request through the fixed CLI, reached a complete publication marker and returned the same result on retry. Journal reopens the exact request, owner and pre/postimages. The runbook describes atomic individual file updates within a recoverable sequence."
+    },
+    {
+      "criterion": "Only admitted project-local publication is supported; external distribution remains separately authorized.",
+      "evidence": "Installed source requires an exact registered local approval, admitted native assignment, fixed target and alias paths, and separate current review. Both fresh runs used isolated fixture admissions. Actual publication requires the separately admitted local owner, and external distribution requires its own authorization."
+    }
+  ],
+  "limitations": [
+    "The two fresh controls exercised installed code on actual files inside separate temporary test roots. The tests use fixture-native owner grants and fixture review acceptances, so their published and current statuses apply only to the fixtures.",
+    "The live pass measured protected pointers and aliases and read both v2 pointers. Earlier owner evidence reports historical family freshness and the prior pilot freshness code delivery_implementation_changed. This assignment started zero native builds, performed zero live local publications and performed zero external distributions.",
+    "The distinct earlier detached capacity-prefix and wrong-writer control returned TASK_CAPACITY_ANCESTRY in an isolated staged-provider exercise. Its recorded result was reopened and preserved."
+  ]
+}
