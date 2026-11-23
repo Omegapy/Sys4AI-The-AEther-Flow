@@ -1,5 +1,5 @@
 """Isolated file and owner checks for the local edition publication route."""
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, nullcontext, redirect_stdout
 from copy import deepcopy
 import importlib.util
 from io import StringIO
@@ -164,6 +164,11 @@ class IsolatedRelease(admission_fixture.Fixture):
             self.previous = self.json(self.p.PILOT_V2, old)
             return {'path': self.target, 'expected': 'absent'}
         template = json.loads((ROOT / self.p.FAMILY).read_bytes())
+        if template['schema_version'] == 3:
+            prior = template['previous_family']
+            retained = ROOT / prior['path']
+            assert sources.sha(retained) == prior['sha256']
+            template = json.loads(retained.read_bytes())
         conventions = {key: self.operand if isinstance(val, dict) else val
                        for key, val in template['conventions'].items()}
         old = {**template, 'documents': self.prior_docs, 'shared_dependencies': [],
@@ -329,6 +334,7 @@ class LedgerFixture:
     def __init__(self, fixture, binding):
         self.fixture = fixture
         self.binding = binding
+        self.completed = False
         self.task, self.o, self.orch, self.folder = fixture.task, fixture.o, fixture.orch, fixture.folder
         self.actor = self.o['assignments'][binding['assignment']]
         self.reads = fixture.reads
@@ -341,6 +347,9 @@ class LedgerFixture:
 
     def unchanged(self):
         pass
+
+    def read_admissions(self):
+        return nullcontext()
 
     def state(self, operation, *arguments):
         if operation != 'current_subtask':
@@ -368,7 +377,27 @@ class EditionPublication(fixtures.NativeRecordFixture):
         super().setUp()
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
+        collab = ROOT / admission_fixture.COLLAB / 'scripts'
+        with patch.object(sys, 'path', [str(collab), *sys.path]):
+            from collaboration_task import provider_buffers
+
+            for source, data in provider_buffers(ROOT).items():
+                path = self.root / Path(source).relative_to(ROOT)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
         self.provider = admission_fixture.copy_owner(self.root)
+        orch = self.provider.orch
+        completed = {'task_id': orch._EDITION_TASK, 'status': 'completed'}
+        finished = {'stage': 'finished'}
+        approved = orch._publication_evidence.approved_plan_ref(
+            orch._EDITION_PLAN, completed, finished, 'result',
+        )
+        shutil.copy2(ROOT / approved['path'], self.root / orch._EDITION_PLAN['path'])
+        archive = ROOT / orch._publication_evidence.retained_reader(completed, finished, 'result')
+        shutil.copytree(archive / 'Roles', self.root / 'Roles', dirs_exist_ok=True)
+        adapter = Path('.agents/skills/communication-physics-writing/references/lean-typst-publication.md')
+        (self.root / adapter).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(archive / adapter, self.root / adapter)
         for relative, _ in ed.SCHEMAS.values():
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -384,7 +413,7 @@ class EditionPublication(fixtures.NativeRecordFixture):
             self.stack.enter_context(patch.object(module, 'admitted_scope', lambda binding:
                                      self.root / self.f.o['assignments'][binding['assignment']]['fit']['writes'][0]))
         self.stack.enter_context(patch.object(native, 'task_record', lambda binding: self.f.task))
-        self.stack.enter_context(patch.object(review, '_Ledger', lambda binding: LedgerFixture(self.f, binding)))
+        self.stack.enter_context(patch.object(review, '_Ledger', lambda binding, **_: LedgerFixture(self.f, binding)))
         self.stack.enter_context(patch.object(review, 'inspect_accepted', lambda *args: self.f.gate(*args)))
         self.stack.enter_context(patch.object(native, 'freshness', return_value={'status': 'historical'}))
         self.stack.enter_context(patch.object(records, 'owner', lambda *a, **kw: self.f.a))

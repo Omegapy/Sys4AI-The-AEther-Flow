@@ -136,7 +136,7 @@ def evidence(value, root=None):
     keys(value, ('path', 'sha256'))
     text(value['path']); digest(value['sha256'])
     if root is not None:
-        p = confined(root, value['path'], must_exist=True)
+        p = confined(root, _publication_evidence.evidence_path(value, root), must_exist=True)
         need(sha(p.read_bytes()) == value['sha256'], 'ORCH_EVIDENCE_CHANGED', 'Inspected evidence bytes changed: ' + value['path'])
 
 
@@ -263,10 +263,7 @@ _EDITION_PROJECT = 'sys4ai-the-aether-flow'
 _EDITION_TASK = 'TASK-20261115-13533EC8'
 _EDITION_TASK_FOLDER = 'Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8'
 _EDITION_EXECUTION = 'EXEC-20261115-1065D00E-R2'
-_EDITION_PLAN = {
-    'path': 'Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/plan.json',
-    'sha256': '7819dc02118576c85e5737911baaadfb045c4535fba425ed6af3a9e70c4cc4ac',
-}
+_EDITION_PLAN = _publication_evidence.APPROVED_PLAN
 _EDITION_MANIFEST_SCHEMA = {
     'path': 'tools/physics/schema/artifact-manifest-v3.json',
     'sha256': '4a773768ec3bdf38b898b2f19747046832194cf9f955bb456a498a992807181b',
@@ -314,8 +311,19 @@ def _edition_selected(task, o, root, folder):
 def edition_work_scope(task, o, assignment, root, folder, *, purpose='write'):
     scope = _edition_scope(task, o, assignment, root, folder, purpose=purpose)
     if scope:
-        _edition_json(root, _publication_evidence.approved_plan_ref(_EDITION_PLAN, task, o, purpose))
+        _edition_json(root, _publication_evidence.work_scope_plan(
+            _EDITION_PLAN, task, o, assignment, root, folder, purpose, require=_edition_require))
     return scope
+
+
+def edition_read_admissions(task, root, folder):
+    selected = _edition_selected(task, task['orchestration'], root, folder)
+    return _publication_evidence.read_admissions(task, root, folder, selected=selected)
+
+
+def edition_role(value, root, task, purpose):
+    archive = _publication_evidence.role_reader(task, root, purpose)
+    role(value, root, roles_root=confined(root, archive) if archive else root)
 
 
 def _edition_scope(task, o, assignment, root, folder, *, purpose):
@@ -581,22 +589,7 @@ def _edition_binding(assignment, o, task_path):
 
 
 def edition_admission_history(current, saved, assignment_id):
-    """Bind a captured admission to the same canonical event and actor history."""
-    saved_o, current_o = saved['orchestration'], current['orchestration']
-    saved_events, current_events = saved_o['events'], current_o['events']
-    _edition_require(saved['task_id'] == current['task_id'] == _EDITION_TASK
-                     and 0 < saved['revision'] <= current['revision']
-                     and saved_events and saved_events[-1]['revision'] <= saved['revision']
-                     and len(saved_events) <= len(current_events)
-                     and all(old == live for old, live in zip(saved_events, current_events)),
-                     'Captured edition admission is detached from the canonical Task event history.')
-    for aid in (assignment_id, saved_o['manager_id']):
-        old = saved_o['assignments'].get(aid)
-        live = current_o['assignments'].get(aid)
-        _edition_require(old is not None and live is not None
-                         and all(old[k] == live[k] for k in ('native_id', 'native_receipt', 'role_reads',
-                                                            'baseline', 'round', 'role', 'fit', 'context', 'generation')),
-                         'Captured edition admission changes a canonical native, role, or input binding.')
+    _publication_evidence.admission_history(current, saved, assignment_id, require=_edition_require)
 
 
 def _edition_policy_ref(o, assignment, root, folder):
@@ -629,7 +622,8 @@ class _EditionAssetEvidence:
         self.binding = _edition_binding(assignment, o, self.task_path)
         self.scope = edition_work_scope(task, o, assignment, root, folder, purpose=inspection)
         _edition_require(self.scope is not None, 'No exact current edition work grant.')
-        plan_ref = _publication_evidence.approved_plan_ref(_EDITION_PLAN, task, o, inspection)
+        plan_ref = _publication_evidence.work_scope_plan(
+            _EDITION_PLAN, task, o, assignment, root, folder, inspection, require=_edition_require)
         self.anchors = (policy_ref, plan_ref)
         self.policy = _edition_kind(_edition_json(root, policy_ref), 'edition_asset_policy',
                                     'project plan task_path task_id execution generation manager_assignment '
@@ -644,8 +638,8 @@ class _EditionAssetEvidence:
                          and self.policy['operation'] in _EDITION_OPERATIONS
                          and assignment['role']['name'] in self.policy['allowed_roles'],
                          'The registered policy does not select this exact Task, manager, operation, and role.')
-        role(assignment['role'], root)
-        role(o['assignments'][o['manager_id']]['role'], root)
+        edition_role(assignment['role'], root, task, inspection)
+        edition_role(o['assignments'][o['manager_id']]['role'], root, task, inspection)
         self.source, (data, _, self.stamp) = _edition_task_read(root, task, self.task_path)
         current = _edition_decode(data)
         _edition_require(current == task, 'Edition result is detached from the exact canonical Task state.')
@@ -977,7 +971,8 @@ def _publication_references(values, task, o, sid, root, folder, result=None):
         values, task, o, sid, root, folder, result, selected=_edition_selected,
         policy_ref=_edition_policy_ref, checker=_EditionAssetEvidence, evidence=evidence_current,
         record=_edition_json, read=_edition_read, publication_request=_edition_publication_request,
-        journal=_edition_publication_checkpoints, kind=_edition_kind, require=_edition_require, plan=_EDITION_PLAN)
+        journal=_edition_publication_checkpoints, kind=_edition_kind, require=_edition_require,
+        plan=_EDITION_PLAN, successor=_native_cutover_task.get())
 
 
 def _edition_publication_observed(check, asset_set, request, partial):
@@ -2512,7 +2507,7 @@ def runtime(value, root=None):
     evidence_list(value['evidence'], root, nonempty=True)
 
 
-def role(value, root=None):
+def role(value, root=None, *, roles_root=None):
     keys(value, ('name', 'agents_path', 'role_path', 'agents_sha256', 'role_sha256', 'catalog'))
     ident(value['name']); digest(value['agents_sha256']); digest(value['role_sha256']); evidence(value['catalog'], root)
     # Stored provenance keeps its original spelling. Only a fresh Roles pair
@@ -2521,15 +2516,16 @@ def role(value, root=None):
     need(any(value['agents_path'] == f"{layout}/{value['name']}/AGENTS.md" and value['role_path'] == f"{layout}/{value['name']}/ROLE.md" for layout in layouts), 'ORCH_ROLE_PAIR', 'Role must be the exact current Roles pair; lowercase paths are historical provenance only.')
     if root is None:
         return
-    need(sorted(p.name for p in root.iterdir() if p.name.casefold() == 'roles') == ['Roles'], 'ORCH_ROLE_ROOT', 'The active directory must be spelled exactly Roles without a competing case variant.')
+    roles_root = root if roles_root is None else roles_root
+    need(sorted(p.name for p in roles_root.iterdir() if p.name.casefold() == 'roles') == ['Roles'], 'ORCH_ROLE_ROOT', 'The active directory must be spelled exactly Roles without a competing case variant.')
     for key, digest_key in (('agents_path', 'agents_sha256'), ('role_path', 'role_sha256')):
-        p = confined(root, value[key], must_exist=True)
+        p = confined(roles_root, value[key], must_exist=True)
         need(sha(p.read_bytes()) == value[digest_key], 'ORCH_ROLE_CHANGED', 'Role changed after selection.')
     helper = confined(root, '.agents/skills/manage-subagent-roles/scripts/role_catalog.py', must_exist=True)
     spec = importlib.util.spec_from_file_location('_sys4ai_live_role_catalog', helper)
     module = importlib.util.module_from_spec(spec); sys.modules[spec.name] = module; spec.loader.exec_module(module)
     try:
-        catalog = module.build_catalog(root)
+        catalog = module.build_catalog(roles_root)
         entry = module.find_valid_role(catalog, value['name'])
     except module.CatalogError as exc:
         raise OrchestrationError('ORCH_ROLE_INVALID', str(exc)) from exc
@@ -2814,8 +2810,7 @@ def evidence_current(o, artifact_id, folder):
 
 
 
-# A successful subtask check is reusable only while this one pure traversal is
-# active. Do not extend this context to versioned mutation/action wrappers.
+# Successful checks are scoped to this traversal or an exact completed read.
 _subtask_traversal = ContextVar('orchestration_subtask_traversal', default=None)
 
 
@@ -2826,7 +2821,10 @@ def _within_subtask_traversal(function):
         previous = _subtask_traversal.get()
         token = None
         if previous is None or previous[0] != scope:
-            token = _subtask_traversal.set((scope, {}, set()))
+            checks = _publication_evidence.subtask_checks(
+                task, root, folder, exact=o is task.get('orchestration'),
+                retained=_edition_retained_source(task) is not None)
+            token = _subtask_traversal.set((scope, *checks))
         completed, active = _subtask_traversal.get()[1:]
         key = (sid, bool(dependencies))
         try:

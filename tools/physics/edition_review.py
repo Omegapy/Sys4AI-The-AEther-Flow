@@ -1,6 +1,7 @@
 """Admit and reopen one exact v3 reading package or private accepted edition."""
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
 import time
 
@@ -52,21 +53,27 @@ def _step(subtask, allowed):
 
 
 class _Ledger:
-    def __init__(self, binding):
+    def __init__(self, binding, *, reading=False):
         self.task, self.provider, self.folder, self.raw = sources._task_snapshot(binding)
         self.o = self.task['orchestration']
         self.orch = self.provider.orch
         self.binding = binding
+        self.reading = reading
+        self.completed = reading and self.task['status'] == 'completed'
         require(self.provider._collaboration_profile == 'current'
                 and self.orch._edition_selected(self.task, self.o, ROOT, self.folder),
                 'edition_review_task_selection')
-        self.actor = self.member(binding)
+        with self.read_admissions() if self.completed else nullcontext():
+            self.actor = self.member(binding)
         self.reads = self.actor['fit']['reads']
 
     def call(self, function, *arguments, **keywords):
         try:
             def invoke(task):
                 return function(*arguments, **keywords)
+            if self.reading:
+                with self.read_admissions():
+                    return self.orch.versioned(invoke)(self.task)
             return self.orch.versioned(invoke)(self.task)
         except self.orch.OrchestrationError as exc:
             raise RecordError('edition_review_task:' + exc.code) from exc
@@ -84,7 +91,10 @@ class _Ledger:
         require(actor['native_id'] == binding['actor'] and actor['native_receipt']
                 and self.call(self.orch.receipt, actor['native_receipt'], launch=True) == binding['actor'],
                 'edition_review_native_identity')
-        self.call(self.orch.role, actor['role'], ROOT)
+        if self.reading:
+            self.call(self.orch.edition_role, actor['role'], ROOT, self.task, 'result')
+        else:
+            self.call(self.orch.role, actor['role'], ROOT)
         self.call(self.orch.role_reads, actor, actor['role_reads'], current_input=True)
         manager = self.o['assignments'][self.o['manager_id']]
         require(actor['settings'] == manager['settings'], 'edition_review_native_settings')
@@ -96,8 +106,12 @@ class _Ledger:
         _, provider, _, raw = sources._task_snapshot(self.binding)
         require(self.provider is provider and self.raw == raw, 'edition_review_task_changed')
 
+    def read_admissions(self):
+        require(self.reading, 'edition_review_read_context')
+        return self.orch.edition_read_admissions(self.task, ROOT, self.folder)
+
     def historical(self, binding, admission):
-        current = self.member(binding)
+        current = self.actor if self.completed and binding == self.binding else self.member(binding)
         saved = sources.task_record(binding, admission)
         self.call(self.orch.edition_admission_history, self.task, saved, binding['assignment'])
         prior = saved['orchestration']['assignments'][binding['assignment']]
@@ -764,28 +778,32 @@ def _accepted_content(ledger, accepted, package_ref, package, manifest, candidat
     _manager_gate(ledger, accepted, package_ref, package, reviewed)
 
 
-def inspect_accepted(manifest_path, binding, accepted_record):
+def inspect_accepted(manifest_path, binding, accepted_record, *, ledger=None):
     """Reopen private promotion evidence by an authorized reader without a write lease."""
-    ledger = _Ledger(binding)
-    manifest_ref = _ref(manifest_path, ledger.reads)
-    accepted_ref = _ref(accepted_record, ledger.reads)
-    accepted = ed.read_record(accepted_ref, 'accepted_edition', ledger.reads)
-    ed._checked_ref(accepted['owner_admission'], ledger.reads)
-    saved = ledger.historical(accepted['owner'], accepted['owner_admission'])
-    promoter = saved['orchestration']['assignments'][accepted['owner']['assignment']]
-    require(promoter['function'] in ('worker', 'implementer'), 'edition_review_stage_owner')
-    _step(saved['orchestration']['subtasks'][promoter['subtask_id']], PROMOTE_STEPS)
-    scope = sources.retained_scope(accepted['owner'], accepted['owner_admission'])
-    approval = ed.read_record(accepted['internal_acceptance'], 'internal_acceptance', ledger.reads)
-    package_ref = approval['package']
-    package, manifest, candidate = _inspect_package(ledger, package_ref, manifest_ref)
-    require(_relative(scope / 'accepted-editions' / package['candidate']['sha256'] /
-                      accepted['internal_acceptance']['sha256'] / 'accepted.json') == accepted_ref['path']
-            and candidate['owner']['actor'] != accepted['owner']['actor']
-            and package_ref in promoter['context'] and accepted['internal_acceptance'] in promoter['context'],
-            'edition_review_accepted_scope')
-    _accepted_content(ledger, accepted, package_ref, package, manifest, candidate)
-    ledger.unchanged()
+    if ledger is None:
+        ledger = _Ledger(binding, reading=True)
+    else:
+        require(ledger.completed and ledger.binding == binding, 'edition_review_read_context')
+    with ledger.read_admissions():
+        manifest_ref = _ref(manifest_path, ledger.reads)
+        accepted_ref = _ref(accepted_record, ledger.reads)
+        accepted = ed.read_record(accepted_ref, 'accepted_edition', ledger.reads)
+        ed._checked_ref(accepted['owner_admission'], ledger.reads)
+        saved = ledger.historical(accepted['owner'], accepted['owner_admission'])
+        promoter = saved['orchestration']['assignments'][accepted['owner']['assignment']]
+        require(promoter['function'] in ('worker', 'implementer'), 'edition_review_stage_owner')
+        _step(saved['orchestration']['subtasks'][promoter['subtask_id']], PROMOTE_STEPS)
+        scope = sources.retained_scope(accepted['owner'], accepted['owner_admission'])
+        approval = ed.read_record(accepted['internal_acceptance'], 'internal_acceptance', ledger.reads)
+        package_ref = approval['package']
+        package, manifest, candidate = _inspect_package(ledger, package_ref, manifest_ref)
+        require(_relative(scope / 'accepted-editions' / package['candidate']['sha256'] /
+                          accepted['internal_acceptance']['sha256'] / 'accepted.json') == accepted_ref['path']
+                and candidate['owner']['actor'] != accepted['owner']['actor']
+                and package_ref in promoter['context'] and accepted['internal_acceptance'] in promoter['context'],
+                'edition_review_accepted_scope')
+        _accepted_content(ledger, accepted, package_ref, package, manifest, candidate)
+        ledger.unchanged()
     return {'status': 'current', 'record': accepted_ref, 'package': package_ref,
             'candidate': package['candidate'], 'accepted': accepted}
 
@@ -793,14 +811,15 @@ def inspect_accepted(manifest_path, binding, accepted_record):
 def freshness(manifest_path, binding, *, checkpoint, record_path=None):
     """The installed review-handoff checkpoint opens packages before acceptance."""
     require(checkpoint == 'review_handoff' and record_path is not None, 'edition_review_checkpoint')
-    ledger = _Ledger(binding)
+    ledger = _Ledger(binding, reading=True)
     manifest_ref = _ref(manifest_path, ledger.reads)
     ref = _ref(record_path, ledger.reads)
     kind = ed._read_ref(ref, ledger.reads)['kind']
     if kind == 'accepted_edition':
         return {'checkpoint': checkpoint, **inspect_accepted(manifest_ref, binding, ref)}
-    package, _, _ = _inspect_package(ledger, ref, manifest_ref)
-    ledger.unchanged()
+    with ledger.read_admissions():
+        package, _, _ = _inspect_package(ledger, ref, manifest_ref)
+        ledger.unchanged()
     return {'status': 'current', 'checkpoint': checkpoint, 'record': ref,
             'candidate': package['candidate'], 'reader_profile': package['reader_profile'],
             'guide': package['guide'], 'ordered_pdfs': package['ordered_pdfs'],

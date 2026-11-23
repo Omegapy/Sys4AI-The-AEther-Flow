@@ -1,5 +1,7 @@
 """Reopen the selected family predecessor after its approved local release."""
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 import re
 
@@ -10,6 +12,26 @@ _SID = 'FAMILY-LOCAL-PUBLICATION'
 _MANAGER = 'HUMAN-READABLE-MANAGER-G3'
 _WRITER = '/root/human_readable_manager_g3'
 _MANAGER_AREA = f'Verification/aether-human-readable-workflow/{_TASK}/manager'
+_RETAINED_READER = _MANAGER_AREA + '/g3-publication-preimage-compatibility-r3249/readers-publication'
+_ADMISSION_READ = ContextVar('completed_publication_admission_read', default=None)
+APPROVED_PLAN = {
+    'path': 'Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/plan.json',
+    'sha256': '7819dc02118576c85e5737911baaadfb045c4535fba425ed6af3a9e70c4cc4ac',
+}
+_WRITING_PREIMAGES = 'Verification/aether-writing-guidance/manager/preimages'
+# Exact evidence from earlier approvals that later editorial and reader changes
+# replaced. Current manuscript and publication files are outside this selection.
+_RETAINED_INPUTS = {
+    ('AGENTS.md', '9d390b0129b1fea65c7dd69b459704bd90a74184cb69b8f43ae1d5cffbcecbb3'): _RETAINED_READER,
+    ('ROLE.md', '8d7c10f78e4de18ba8cfeaed6e9235a01d2f68f96f4fce180d3582ec07129cd0'): _RETAINED_READER,
+    ('SOUL.md', '3aa4841fa9f2dc177beabaebd341368d797d224cce3bb18b3fd494f34fa473b2'): _RETAINED_READER,
+    ('README.md', '35f6174f9bfb96360fa742f860bb80c521d572bddf4b901a874be962b5e035b8'): _WRITING_PREIMAGES,
+    ('docs/physics-workflow.md', '07f397ffe820f2abb3bca7d126b44120df5430f805727b26d382733693f412f1'): _RETAINED_READER,
+    ('.agents/skills/communication/SKILL.md', '254c44865e4fca303c0810846b6b90a5de85fd406c045feba809cc1c0861a43e'): _WRITING_PREIMAGES,
+    ('tools/physics/edition_publication.py', 'c3848d5c1d79ec415f49642859edae79aa36be69dae943186abd1043569b19c9'): _RETAINED_READER,
+    ('tools/physics/edition_review.py', '814e4394778a68f1a2308f44e1f572822b2ea6b81574b58cc67327020b495ef7'): _RETAINED_READER,
+    ('tests/physics/test_edition_publication.py', '32016fe97ae999ec2a0b65cf43fe1652dc39573989618ab54c9944c823399493'): _RETAINED_READER,
+}
 _APPROVAL = 'g3-family-local-release-approved'
 _APPROVAL_SOURCE = _MANAGER_AREA + '/g3-family-local-release-approval.json'
 _PREIMAGE = {
@@ -180,9 +202,15 @@ def _read_pointer_boundary(check, base, request, approved, publication, read, jo
 
 
 def references(values, task, orchestration, subtask, root, folder, result=None, *,
-               selected, policy_ref, checker, evidence, record, read, publication_request, journal, kind, require, plan):
+               selected, policy_ref, checker, evidence, record, read, publication_request, journal,
+               kind, require, plan, successor=None):
     if plan in values and selected(task, orchestration, root, folder):
-        approved = approved_plan_ref(plan, task, orchestration, 'result')
+        # A retained dependency keeps its original active Task state. Its
+        # approved plan can be reopened under the exact completed successor.
+        approval_task, approval_state = task, orchestration
+        if successor is not None and selected(successor, successor['orchestration'], root, folder):
+            approval_task, approval_state = successor, successor['orchestration']
+        approved = approved_plan_ref(plan, approval_task, approval_state, 'result')
         if approved != plan:
             read(root, approved['path'], limit=_LIMIT, expected=approved['sha256'])
             values = [approved if value == plan else value for value in values]
@@ -243,10 +271,94 @@ def references(values, task, orchestration, subtask, root, folder, result=None, 
     return [_ARCHIVE if value == _PREIMAGE else value for value in values]
 
 
+def retained_reader(task, orchestration, purpose):
+    """Select the frozen authority tree for a completed publication read."""
+    if (purpose == 'result' and task.get('task_id') == _TASK
+            and task.get('status') == 'completed' and orchestration.get('stage') == 'finished'):
+        return _RETAINED_READER
+    return None
+
+
 def approved_plan_ref(plan, task, orchestration, purpose):
     """Use the frozen approval for reads of the completed execution."""
-    if (purpose == 'result' and task.get('status') == 'completed'
-            and orchestration.get('stage') == 'finished'):
-        folder = _MANAGER_AREA + '/g3-publication-preimage-compatibility-r3249/readers-publication/'
-        return {**plan, 'path': folder + plan['path']}
+    folder = retained_reader(task, orchestration, purpose)
+    if folder is not None:
+        return {**plan, 'path': f"{folder}/{plan['path']}"}
     return plan
+
+
+@contextmanager
+def read_admissions(task, root, folder, *, selected):
+    """Carry the completed Task and checked dependencies through one read."""
+    if not selected or retained_reader(task, task['orchestration'], 'result') is None:
+        yield
+        return
+    previous = _ADMISSION_READ.get()
+    if previous is not None and previous[0] is task and previous[1:3] == (root, folder):
+        yield
+        return
+    token = _ADMISSION_READ.set((task, root, folder, {}))
+    try:
+        yield
+    finally:
+        _ADMISSION_READ.reset(token)
+
+
+def subtask_checks(task, root, folder, *, exact, retained):
+    """Reuse successful traversal for the exact completed task or its predecessor."""
+    read = _ADMISSION_READ.get()
+    if (not exact or read is None or read[1:3] != (root, folder)
+            or (read[0] is not task and not retained)):
+        return {}, set()
+    # Keep the task alive alongside its memoized traversal for this read.
+    _, completed, active = read[3].setdefault(id(task), (task, {}, set()))
+    return completed, active
+
+
+def work_scope_plan(plan, task, orchestration, assignment, root, folder, purpose, *, require):
+    selected = _ADMISSION_READ.get()
+    if purpose in ('write', 'result') and selected is not None and selected[1:3] == (root, folder):
+        completed = selected[0]
+        if task is not completed:
+            admission_history(completed, task, assignment['assignment_id'], require=require)
+        return approved_plan_ref(plan, completed, completed['orchestration'], 'result')
+    return approved_plan_ref(plan, task, orchestration, purpose)
+
+
+def evidence_path(ref, root):
+    selected = _ADMISSION_READ.get()
+    path = ref['path']
+    if selected is not None and selected[1] == root:
+        archive = _RETAINED_INPUTS.get((path, ref['sha256']))
+        if ref == APPROVED_PLAN or re.fullmatch(r'Roles/[^/]+/(AGENTS|ROLE)\.md', path):
+            archive = _RETAINED_READER
+        if archive is not None:
+            return f'{archive}/{path}'
+    return path
+
+
+def role_reader(task, root, purpose):
+    selected = _ADMISSION_READ.get()
+    if (purpose == 'result' and selected is not None and selected[1] == root
+            and task.get('task_id') == selected[0]['task_id']):
+        task = selected[0]
+    return retained_reader(task, task['orchestration'], purpose)
+
+
+def admission_history(current, saved, assignment_id, *, require):
+    """Bind a captured admission to the same canonical event and actor history."""
+    saved_o, current_o = saved['orchestration'], current['orchestration']
+    saved_events, current_events = saved_o['events'], current_o['events']
+    require(saved['task_id'] == current['task_id'] == _TASK
+            and 0 < saved['revision'] <= current['revision']
+            and saved_events and saved_events[-1]['revision'] <= saved['revision']
+            and len(saved_events) <= len(current_events)
+            and all(old == live for old, live in zip(saved_events, current_events)),
+            'Captured edition admission is detached from the canonical Task event history.')
+    for aid in (assignment_id, saved_o['manager_id']):
+        old = saved_o['assignments'].get(aid)
+        live = current_o['assignments'].get(aid)
+        require(old is not None and live is not None
+                and all(old[k] == live[k] for k in ('native_id', 'native_receipt', 'role_reads',
+                                                   'baseline', 'round', 'role', 'fit', 'context', 'generation')),
+                'Captured edition admission changes a canonical native, role, or input binding.')

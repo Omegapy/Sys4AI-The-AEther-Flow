@@ -386,7 +386,8 @@ def _accepted(ledger, accepted_ref):
     accepted = ed.read_record(accepted_ref, 'accepted_edition', ledger.reads)
     manifest_ref = accepted['manifest']
     manifest = ed.read_record(manifest_ref, 'edition_manifest', ledger.reads, family='artifact')
-    reopened = review.inspect_accepted(manifest_ref, ledger.binding, accepted_ref)
+    retained = {'ledger': ledger} if ledger.completed else {}
+    reopened = review.inspect_accepted(manifest_ref, ledger.binding, accepted_ref, **retained)
     require(reopened['status'] == 'current' and reopened['record'] == accepted_ref
             and reopened['accepted'] == accepted
             and ledger.binding['actor'] not in (manifest['owner']['actor'], accepted['owner']['actor']),
@@ -901,22 +902,24 @@ def publish(manifest_path, binding, request_path, *, stop_after=None):
 
 
 def _read_release(descriptor_ref, descriptor, target):
-    ledger = review._Ledger(descriptor['owner'])
-    request, locator = _locator_request(descriptor, ledger.reads)
-    require(request['target'] == target, 'publication_read_fixed_target')
-    release = Release(ledger, locator['request'])
-    require(release.selections[descriptor['work_id']] == descriptor_ref
-            and locator['journal_head'] == builds._rel(release.head_path), 'publication_reader_selection')
-    _exact(ledger, release.post)
-    journal = Journal(release)
-    require(journal.pointer or (journal.last_step and journal.last_step.operation == 'prepare_pointer'),
-            'publication_pointer_unobserved')
-    actual = _alias_images(release)
-    completed = journal.pending is None
-    require(not completed or all(state == 'selected' for state, _ in actual.values()),
-            'publication_aliases_incomplete')
-    _exact(ledger, release.post)
-    journal.check_head()
+    ledger = review._Ledger(descriptor['owner'], reading=True)
+    with ledger.read_admissions():
+        request, locator = _locator_request(descriptor, ledger.reads)
+        require(request['target'] == target, 'publication_read_fixed_target')
+        release = Release(ledger, locator['request'])
+        require(release.selections[descriptor['work_id']] == descriptor_ref
+                and locator['journal_head'] == builds._rel(release.head_path), 'publication_reader_selection')
+        _exact(ledger, release.post)
+        journal = Journal(release)
+        require(journal.pointer or (journal.last_step and journal.last_step.operation == 'prepare_pointer'),
+                'publication_pointer_unobserved')
+        actual = _alias_images(release)
+        completed = journal.pending is None
+        require(not completed or all(state == 'selected' for state, _ in actual.values()),
+                'publication_aliases_incomplete')
+        _exact(ledger, release.post)
+        journal.check_head()
+        release.reopen()
     return release, journal, actual
 
 
@@ -946,7 +949,7 @@ def _summary(release, journal, actual):
 def freshness(manifest_path, binding, *, checkpoint, record_path=None):
     """Pure final-delivery read through the original edition builder's facade."""
     require(checkpoint == 'final_delivery', 'publication_reader_checkpoint')
-    reader = review._Ledger(binding)
+    reader = review._Ledger(binding, reading=True)
     manifest_ref = review._ref(manifest_path, reader.reads)
     manifest = ed.read_record(manifest_ref, 'edition_manifest', reader.reads, family='artifact')
     require(manifest['owner'] == binding, 'publication_reader_original_builder')
