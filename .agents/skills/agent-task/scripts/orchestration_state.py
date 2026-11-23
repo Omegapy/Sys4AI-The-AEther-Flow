@@ -312,6 +312,13 @@ def _edition_selected(task, o, root, folder):
 
 
 def edition_work_scope(task, o, assignment, root, folder, *, purpose='write'):
+    scope = _edition_scope(task, o, assignment, root, folder, purpose=purpose)
+    if scope:
+        _edition_json(root, _publication_evidence.approved_plan_ref(_EDITION_PLAN, task, o, purpose))
+    return scope
+
+
+def _edition_scope(task, o, assignment, root, folder, *, purpose):
     """Select the plan-bound physics workspace from the exact Task authority."""
     if not _edition_selected(task, o, root, folder):
         return None
@@ -322,7 +329,6 @@ def edition_work_scope(task, o, assignment, root, folder, *, purpose='write'):
         return None
     _edition_require(_edition_json(root, {'path': 'project.json'}).get('project_id') == _EDITION_PROJECT,
                      'The project identity differs from the selected plan.')
-    _edition_json(root, _EDITION_PLAN)
     stages = {'write': ('active',), 'result': ('active', 'finished'), 'observation': ('active', 'stopping', 'stopped')}
     states = {'write': ('active',), 'result': ('active', 'completed'),
               'observation': ('active', 'stop_requested', 'completed', 'stopped', 'failed')}
@@ -623,7 +629,8 @@ class _EditionAssetEvidence:
         self.binding = _edition_binding(assignment, o, self.task_path)
         self.scope = edition_work_scope(task, o, assignment, root, folder, purpose=inspection)
         _edition_require(self.scope is not None, 'No exact current edition work grant.')
-        self.anchors = (policy_ref, _EDITION_PLAN)
+        plan_ref = _publication_evidence.approved_plan_ref(_EDITION_PLAN, task, o, inspection)
+        self.anchors = (policy_ref, plan_ref)
         self.policy = _edition_kind(_edition_json(root, policy_ref), 'edition_asset_policy',
                                     'project plan task_path task_id execution generation manager_assignment '
                                     'manager_actor subtask operation allowed_roles', version=1)
@@ -694,7 +701,7 @@ class _EditionAssetEvidence:
         validate(o)
         a = o['assignments'].get(binding['assignment'])
         _edition_require(a is not None and _edition_binding(a, o, self.task_path) == binding
-                         and edition_work_scope(saved, o, a, self.root, self.folder) == scope,
+                         and _edition_scope(saved, o, a, self.root, self.folder, purpose='write') == scope,
                          'Edition record has no exact retained native admission.')
         edition_admission_history(self.task, saved, binding['assignment'])
         if current_worker:
@@ -970,7 +977,7 @@ def _publication_references(values, task, o, sid, root, folder, result=None):
         values, task, o, sid, root, folder, result, selected=_edition_selected,
         policy_ref=_edition_policy_ref, checker=_EditionAssetEvidence, evidence=evidence_current,
         record=_edition_json, read=_edition_read, publication_request=_edition_publication_request,
-        journal=_edition_publication_checkpoints, kind=_edition_kind, require=_edition_require)
+        journal=_edition_publication_checkpoints, kind=_edition_kind, require=_edition_require, plan=_EDITION_PLAN)
 
 
 def _edition_publication_observed(check, asset_set, request, partial):

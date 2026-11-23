@@ -180,7 +180,13 @@ def _read_pointer_boundary(check, base, request, approved, publication, read, jo
 
 
 def references(values, task, orchestration, subtask, root, folder, result=None, *,
-               selected, policy_ref, checker, evidence, record, read, publication_request, journal, kind, require):
+               selected, policy_ref, checker, evidence, record, read, publication_request, journal, kind, require, plan):
+    if plan in values and selected(task, orchestration, root, folder):
+        approved = approved_plan_ref(plan, task, orchestration, 'result')
+        if approved != plan:
+            read(root, approved['path'], limit=_LIMIT, expected=approved['sha256'])
+            values = [approved if value == plan else value for value in values]
+
     baseline = _BASELINES.get(subtask)
     if (baseline is None or _PREIMAGE not in values or result not in (None, _INSPECTED_RESULT)
             or (result is not None and subtask != 'FAMILY-SEQUENCE-ATTRIBUTION-SOURCE-G3')
@@ -235,3 +241,12 @@ def references(values, task, orchestration, subtask, root, folder, result=None, 
     read(root, _PREIMAGE['path'], limit=_LIMIT, expected=candidate['sha256'], mode=0o644)
     check.current()
     return [_ARCHIVE if value == _PREIMAGE else value for value in values]
+
+
+def approved_plan_ref(plan, task, orchestration, purpose):
+    """Use the frozen approval for reads of the completed execution."""
+    if (purpose == 'result' and task.get('status') == 'completed'
+            and orchestration.get('stage') == 'finished'):
+        folder = _MANAGER_AREA + '/g3-publication-preimage-compatibility-r3249/readers-publication/'
+        return {**plan, 'path': folder + plan['path']}
+    return plan

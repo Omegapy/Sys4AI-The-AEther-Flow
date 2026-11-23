@@ -9,7 +9,7 @@ TASK_MARKER = '<!-- sys4ai:collaboration-default-v1 -->'
 OWNER_MARKER = '<!-- sys4ai:collaboration-owner-gates-v1 -->'
 PACKAGE = '.agents/skills/collaborate'
 # Fixed reviewed provider declaration, independent of selected-project code.
-PROFILES_SHA256 = '939fd6ddc253d3edc9b99a5068b51abe20f7ca132aed58c8b72ebf5542ed9b0a'
+PROFILES_SHA256 = '9edc8f681b2f378743f592ead79caf0563794b560acea1f7b3a74c523343886b'
 REQUIRED_FILES = (
     'SKILL.md', 'README.md',
     'references/collaboration-contract.md', 'references/commands.md',
