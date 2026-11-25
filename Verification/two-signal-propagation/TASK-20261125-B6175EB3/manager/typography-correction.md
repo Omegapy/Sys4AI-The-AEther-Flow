@@ -1,0 +1,5 @@
+# Corrections from the first PDF proof
+
+Apply the seven visual corrections demonstrated by the qualified typesetting fixture. In the original source at line 26 use `B_R (0)`, at line 53 `q_j (k)`, at line 60 `q_T (k)` and `q_L (k)`, at line 72 `H^s (bb(R)^3)`, at line 77 `q_L (k)` and at line 81 `A_a (k)`. The inserted space terminates the attached script before the function argument. The rejected four-page proof placed the arguments into the scripts. For Geroch's arXiv preprint, encode its actual submission date of 1996-02-27 in the local bibliography so that the APA renderer can print a complete date. Verify the exact subsequent rendering.
+
+Keep the predeclared specification, calculation code, formulas in mathematical meaning, labels, scientific prose and model fixed. Preserve predecessor receipts. Renew the verification record, exact final calculation receipt, delivery handoff and role-limited status as new versions where the hashes changed. The original author and the technical producer retain their earlier attributions and distinct work namespaces.

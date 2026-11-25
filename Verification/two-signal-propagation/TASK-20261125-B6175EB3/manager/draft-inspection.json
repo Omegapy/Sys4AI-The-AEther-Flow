@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-25T18:48:19.008935+00:00",
+  "report": {
+    "path": "Verification/two-signal-propagation/TASK-20261125-B6175EB3/work/author/handoff.json",
+    "sha256": "61427c3691da265b39f31c6396cd13b2583e7e0d101a75e6bbc28ffe944ca6da"
+  },
+  "source_spec_checkpoint": {
+    "path": "Verification/two-signal-propagation/TASK-20261125-B6175EB3/work/author/spec-checkpoint.json",
+    "sha256": "d0b3bb3497363a95643fb9671b5b248ce37d4acf94691226ded3d21e03bed5c4"
+  },
+  "calculation": {
+    "path": "Verification/two-signal-propagation/TASK-20261125-B6175EB3/work/author/calculation-final.json",
+    "sha256": "57669fa188410e23c7d61a7a86d9e312a84eed650bd5ce45327bbbc35f176194"
+  },
+  "calculation_input_checks": true,
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "Research/Problems/two-signal-propagation/verify.py"
+  ],
+  "code": 0,
+  "output": "Rest stress and energy vanish. Energy gradient and all 162 rest stiffness coefficients pass.\nAcoustic contraction passes for both modulus generators and all coefficient directions.\nFull characteristic determinant identity passes on 5488 unisolvent tuples.\nSymmetrizing energy Hessian passes rational polarization checks.\nPauli determinant identity passes. At (1,1,0,0), a=1 gives 0 and a=2 gives 3.\nCommon coordinate and field transformations preserve the witness.\nElastic witness (b, shear form, compression form): [('1/2', '0', '5/6'), ('1', '0', '4/3'), ('2', '0', '7/3')]\n",
+  "reviewed_note": {
+    "path": "Research/Problems/two-signal-propagation/note.typ",
+    "sha256": "71768e4a335d3a096c98a9161840af287ba04b2d47e194135f2058b149f4628c"
+  },
+  "reviewed_verification": {
+    "path": "Research/Problems/two-signal-propagation/verification.md",
+    "sha256": "bbd273aa2c3cfa6aeef21a9bc27cdca829ada27967e8f5764b3c4fcfa328427b"
+  },
+  "verified_dispositions": 5,
+  "historical_declarations": [
+    "AEtherFlow.Source.arena_clause_realized",
+    "AEtherFlow.GRBenchmark.Spacetime.LorentzGeometry.mk",
+    "AEtherFlow.GRBenchmark.Spacetime.orientation_is_future_timelike",
+    "AEtherFlow.GRBenchmark.ProperTime.unequal_proper_times",
+    "AEtherFlow.GRBenchmark.ProperTime.manifold_duration_reparameterization"
+  ],
+  "reasoning": "Recomputed the exact rational check and inspected the first variation of the Green strain, the full stiffness matrix, both shear polarizations, the null-Lagrangian symmetrizer, the local time constraint and covariant witness. The five historical theorem statements add no premise to the new source."
+}

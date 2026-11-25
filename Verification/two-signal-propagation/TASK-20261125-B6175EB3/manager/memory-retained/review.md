@@ -1,0 +1,31 @@
+# Scientific and delivery review
+
+The mathematical and physical readers independently recovered the same factorization of the rest-state acoustic symbol from the specified stored energy. The senior reviewer recommended the argument for a local research draft, and the Task manager accepted that exact synthesis. The conclusion covers one effective material model over its predeclared stiffness range. [Senior synthesis](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/senior/proposal.md) · [Requirement dispositions](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/senior/dispositions.json) · [Manager’s acceptance inspection](../../../Verification/two-signal-propagation/TASK-20261125-B6175EB3/manager/adjudication-inspection.json)
+
+## What the checks measured
+
+The note differentiates nominal stress. Both readers took a second variation of the stored energy along $F=I+s\,p\otimes\xi$. The resulting quadratic form in polarization $p$ has a one-dimensional longitudinal eigenspace and a two-dimensional transverse eigenspace. They tested the common-frequency shear witness with different off-axis directions, densities and moduli. The entries below give the longitudinal form at $b=\tfrac12,1,2$, respectively. The shear form vanishes in each instance. [Independent calculation readback](../../../Verification/two-signal-propagation/TASK-20261125-B6175EB3/manager/independent-calculation-readback.json)
+
+| First assessment | Chosen data | Longitudinal values |
+| --- | --- | --- |
+| [Mathematical](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/math/candidate.md) · [Rank-one program](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/math/rank_one_check.py) | $\rho=2,\ \mu=8,\ K_*=6,\ \xi=(2,3,6),\ \omega=14$ | $833/6,\ 637/3,\ 1078/3$ |
+| [Physical](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/physical/candidate.md) · [Rank-one program](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/physical/rank_one_check.py) | $\rho=2,\ \mu=18,\ K_*=15,\ \xi=(1,2,2),\ \omega=9$ | $243/4,\ 189/2,\ 162$ |
+
+The physical reader’s program checked 546 rank-one curvatures. The author’s program checked 162 stiffness components, a determinant identity on a 5,488-point grid sufficient to identify the polynomial, and both Pauli controls. The identical flat pencils agreed, and the anisotropic trial separated at its prescribed witness. The senior reviewer reran the author’s and both readers’ programs. The positive analytic expression for $q_L$ on the shear cone extends the result to the full interval and every direction. [Author’s verification and command](verification.md) · [Senior calculation](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/senior/proposal.md)
+
+The readers used separate native instances with the same model and reasoning settings. Each submitted a first judgment before gaining access to the other’s assessment. Both knew the manuscript’s proposed conclusion and reviewed the same frozen paper and production evidence. Their independent work covers the derivation, material assumptions and computational checks within that shared context. Human replication and experimental evidence identifying the medium with spacetime remain open. [Assessment independence](../../../Verification/two-signal-propagation/TASK-20261125-B6175EB3/manager/independence.json) · [Senior dispositions](../../../Tasks/Task-implement-two-signal-propagation-in-one-local-ther-flow-sour-2026-11-25--B6175EB3/artifacts/orchestration/work/senior/dispositions.json)
+
+## Evidence for the local draft
+
+The builder corrected seven typesetting positions and the Geroch bibliography date. The readers and senior examined the corrected four-page PDF. The revised pages retain the domain, wave quadratic, regularity condition and control matrix at readable baselines and give the 27 February 1996 date. The qualified build establishes the identity and technical status of the delivered PDF. The first assessments and senior disposition establish the separate scientific judgment. [Qualified PDF](note.pdf) · [Four-page visual record](../../../Verification/two-signal-propagation/TASK-20261125-B6175EB3/work/build/round2-visual.json) · [Build and delivery](../../../Verification/two-signal-propagation/TASK-20261125-B6175EB3/work/build/delivery.json)
+
+| Reviewed object | SHA-256 |
+| --- | --- |
+| Source specification | c836d233dac95e130d87542d51bc7a5b2182b7fc6b59c0e04ef3c38fb82a88bd |
+| Corrected Typst source | eb48cef5eea5a7a1fb401880534f784ec62368ffaba184c3b4b66f7ba1eaa343 |
+| Corrected four-page PDF | d26fb99d1c4714f529168b2e9f2904897e60da6e3f6ca1f61625cccd6c494a6e |
+| Original mathematical assessment | d5eb2c843c9b1399949b71a6f33632851697a401bf66e6113d1a24e5f9235d7a |
+| Original physical assessment | a81d48d8349133ae04f7a5dabcafcaadbde9436538eb525932464190f9d901b2 |
+| Accepted senior synthesis | 91a28c80eaa4610014e0a9c4a6cbeff3c6a8b6cc4f2ac88078afd4a4cf05fdd7 |
+
+The record’s `legacy_argument_unformalized` disposition is the version-2 schema’s classification for retained analytic mathematics. The calculation itself was made for this local investigation on 25 November 2026, with source origin `locally_derived` and claim evidence `nonformal_argument`. Five historical Lean declarations were individually examined for dependency relevance. The constructed rest witness, diagonalization, orientation convention and same-event comparison supply the steps used here. A future formal check would need to encode and kernel-check the new three-polarization factorization for this energy. [Five historical dispositions](verification.md#historical-formal-dependencies) · [Result and obligation](results.json) · [Claim correspondence](correspondence.json)
