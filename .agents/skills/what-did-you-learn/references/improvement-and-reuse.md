@@ -1,88 +1,79 @@
 # Improvement and reuse routing
 
 Resolve the owning project's module through [module resolution](module-resolution.md).
-Its `review-contract.md` steps 7 and 8 own improvement disposition and later
-evaluation. Keep the accepted lesson's project, owner, exact artifact,
-preservation boundary and validation criteria explicit.
-
-Use the established delivery workflow for an already authorized improvement.
-Otherwise return the concrete proposal without activating work or modifying an
-unselected project. Before comparable later work, retrieve the lesson through
-the local memory skill and check current evidence and applicability. A note,
-an adopted change and an observed behavioral benefit require separate evidence.
+Use the resolved `review-contract.md` steps 7 and 8 for disposition and later
+evaluation. Name the accepted lesson's project, owner, exact artifact,
+preservation boundary and validation criteria.
 
 ## Select the disposition and permitted route
 
-Contextual recall is sufficient when the supported lesson helps later decisions
-and no artifact defect is established. A targeted improvement requires a
-demonstrated cause or confirmed requirement, with an exact project, responsible
-owner and artifact. A suspected cause or speculative benefit instead needs a
-bounded investigation: state the question, the permitted source/check and the
-result that would distinguish plausible explanations. Name unresolved authority
-as a limit; do not silently turn the proposal into new execution.
+| Evidence at review | Disposition |
+| --- | --- |
+| Supported lesson informs later work with no established artifact defect | Contextual recall |
+| Demonstrated cause or confirmed requirement | Targeted improvement with exact project, owner and artifact |
+| Suspected cause or speculative benefit | Bounded investigation with a question, permitted source or check, and a distinguishing result |
 
-When the user has already authorized that improvement, carry it through the
-existing requirements, planning, implementation, proportionate checks and final
-inspection. A review pass or published lesson does not add implementation scope.
-Managed Tasks and TRDs retain their own explicit activation contracts. Reusable
-changes belong in the exact `*-depo` source, then pass the Template updater.
-An active or existing project receives only its selected adoption after source
-and destination inspection; verify that installed copy independently. Registration
-and source equality alone never authorize another project's update.
+If the user already authorized that improvement, use existing requirements,
+planning, implementation, proportionate checks and final inspection. Otherwise
+return the concrete proposal, state unresolved authority and stop before work
+activation or edits to an unselected project. A review or published lesson
+grants no implementation scope. Managed Tasks and TRDs retain their own explicit activation contracts.
+
+Make reusable changes in the exact `*-depo` source, then use the Template
+updater. Inspect source and destination before selected adoption into an
+active or existing project. Verify the installed copy independently. Registration and matching source bytes grant no update.
 
 ## Diagnose an existing-instruction failure
 
-The supplied TRD clarification recurrence is a hypothetical example, not proof
-of a current defect. If an agent leaves unanswered interview questions in a TRD
-despite existing clarification guidance, preserve the real correction and
-artifact versions before explaining why it happened. Inspect actual skill
-activation, the installed/source versions, current routing, conflicting
+The TRD clarification recurrence is hypothetical. If a real agent leaves
+unanswered interview questions in a TRD despite existing clarification guidance, preserve the
+correction and artifact versions before diagnosing. Check actual skill
+activation, installed and source versions, current routing, conflicting
 instructions and verification coverage.
 
-An outdated installed copy may need scoped adoption; a demonstrated routing
-defect may need a routing fix; a missed criterion may need an appropriate check.
-Do not presume any of these causes or add duplicate prose as a generic cure.
-For an authorized fix, verify both the ambiguous request that requires focused
-clarification before finalization and the already-clear request that should
-use its fast path without an unnecessary interview. Other improvements likewise
-need the corrected behavior and its material boundary checked.
+Establish the cause before choosing scoped adoption of an outdated copy,
+a demonstrated routing repair or a check for a missed criterion. Duplicate
+prose is no generic cure. For an authorized TRD fix, test both focused
+clarification before finalizing an ambiguous request and the fast path for an
+already-clear request without an unnecessary interview. For other fixes verify
+the corrected behavior and its material boundary.
 
 ## Task ownership and frozen recall
 
-Use the memory [Task integration](../../memory/references/task-integration.md)
-for a tracked Task. Its confirmed manager owns review after verification and
-before the terminal response, using the originally reserved bounded memory and
-evidence scope. Children return proposals in their assigned results, not active
-shared records. The host does not become another publisher for that execution.
+Follow memory [Task integration](../../memory/references/task-integration.md).
+The confirmed manager reviews after verification and before the terminal
+response within the originally reserved memory and evidence scope. Children
+return proposals in assigned results. Active shared records use their existing
+owner. The host has no second publisher role for this execution.
 
-The manager freezes accepted relevant lessons before independent solver dispatch.
-A new lesson, child proposal or changed evidence does not silently replace or
-enter that packet. The existing materiality assessment, owner reconciliation,
-versioned input update and affected-review gates handle warranted changes.
-These rules introduce no new Task state, scheduler or required team.
+The manager freezes relevant accepted lessons before independent solver
+dispatch. Keep a new lesson, proposed note or changed evidence out of the
+existing packet. For warranted change, apply the existing materiality
+assessment, owner reconciliation, versioned input update and affected review.
+Use the current Task state model, scheduling boundary and assigned team.
 
 ## Reopen the lesson before comparable work
 
-Use the installed memory helper's exact `read` or lexical `search` and inspect
-the returned canonical identity, state, hashes, sources and diagnostics. Reopen
-current governing files and source evidence; retracted, superseded, stale or
-inapplicable advice cannot be treated as a current instruction. Assigned children
-use only their frozen packet and permitted sources.
+Before comparable work, retrieve the accepted lesson with the local installed
+memory helper's exact `read` or lexical `search`. Inspect canonical identity,
+state, digests, sources and diagnostics. Reopen current governing files and source
+evidence. Retracted, superseded, stale or inapplicable advice supplies no
+current instruction. Assigned children use only their frozen packet and
+permitted sources.
 
-Verify any needed source, Template and selected installed artifact before
-testing its effect. Compare the observed later case with the lesson's actual
-conditions and state whether the intended behavior occurred or the defect
-recurred. If comparable later work is outside the current scope, record the
-bounded follow-up proposal and state that benefit remains unobserved. Do not
-start work merely to fill the validation field. Canonical retrieval does not
-prove semantic-index readiness, and one observation does not establish a
-long-term or universal improvement.
+Verify needed source, Template and selected installed versions before testing
+effect. Compare the later case with the lesson's actual conditions. Record the
+observed behavior or recurrence. For out-of-scope comparable work, return a
+bounded proposal and mark benefit unobserved. Do not start work merely to fill
+a validation field. A saved note, an adopted change and later benefit need
+separate evidence. Canonical retrieval does not establish semantic-index
+readiness. One observation supports only its observed conditions.
 
 ### Curator improvement disposition
 
-Use the same completion identity and memory checkpoint for Curator findings.
-Match objective, artifact and exact source versions before reusing active work.
-Current owners retain their assignments; terminal work is not reopened for
-activity. Already-repaired findings receive only remaining obligations. Suspected
-causes enter bounded investigation; future benefits are unobserved until checked.
-Capture off and review-only modes create no equivalent persistence route.
+Keep the same completion identity and existing memory checkpoint. Match
+objective, artifact and exact source versions before reusing active work.
+Keep current owners' assignments. Do not reopen terminal work merely for
+activity. For repaired findings report only remaining obligations. Route suspected causes to bounded investigation and
+keep later benefits unobserved until checked. Capture off and review-only
+modes grant no alternate persistence route.

@@ -1,0 +1,46 @@
+{
+  "state": "passed_disposable_host_owner",
+  "source": {
+    "path": ".agents/skills/curate/scripts/curator_host_macos.py",
+    "sha256": "9bca240d4680f2a83d9bf980f22e0dcc080597e6fc5157737da7d0d485d699e6"
+  },
+  "observed_at": "2026-11-24T15:00:41.368674+00:00",
+  "cases": [
+    {
+      "case": "vacant_initial_and_exact_replay",
+      "outcome": "emulated_completed_and_reopened",
+      "emulated_loads": 1,
+      "replay_added_emulated_effects": 0,
+      "standalone_ready": false
+    },
+    {
+      "case": "identical-unowned",
+      "outcome": "held_before_new_intent",
+      "code": "host_owner",
+      "asset_bytes_preserved": true,
+      "added_emulated_service_effects": 0
+    },
+    {
+      "case": "unknown-asset",
+      "outcome": "held_before_new_intent",
+      "code": "host_owner",
+      "asset_bytes_preserved": true,
+      "added_emulated_service_effects": 0
+    },
+    {
+      "case": "loaded-label",
+      "outcome": "held_before_new_intent",
+      "code": "host_owner",
+      "asset_bytes_preserved": false,
+      "added_emulated_service_effects": 0
+    },
+    {
+      "case": "occupied-relocation",
+      "outcome": "held_before_new_intent",
+      "code": "host_owner",
+      "asset_bytes_preserved": true,
+      "added_emulated_service_effects": 0
+    }
+  ],
+  "scope": "Installed HostOwner and actual bounded filesystem operations in a disposable root. Service checks use the explicitly emulated launchd seam. The test creates no macOS service or authenticated wake and supplies no live runtime observation."
+}

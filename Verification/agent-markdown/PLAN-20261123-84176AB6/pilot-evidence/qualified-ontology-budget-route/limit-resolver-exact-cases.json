@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "selected_companion_sha256": "5b1f6d9d7d1af461116bdc12599442c88461a5a558eb83aad0ed4428553037f7",
+  "exact_help_sha256": "71b8788f5945b707555da922a5570a8a7c5823de717d093f21a3fb81a0609123",
+  "current_default": {
+    "query_seconds": 60,
+    "reasoning_seconds": 60,
+    "guard_seconds": 60
+  },
+  "current_release_ceiling": {
+    "query_seconds": 60,
+    "reasoning_seconds": 120,
+    "guard_seconds": 60
+  },
+  "checks": [
+    {
+      "project": {},
+      "request": {
+        "query_seconds": 11
+      },
+      "code": "admitted",
+      "query_seconds": 11
+    },
+    {
+      "project": {
+        "query_seconds": 10
+      },
+      "request": {
+        "query_seconds": 8
+      },
+      "code": "admitted",
+      "query_seconds": 8
+    },
+    {
+      "project": {
+        "query_seconds": 10
+      },
+      "request": {
+        "query_seconds": 11
+      },
+      "code": "invalid_limits",
+      "diagnostic": "Budget must be a positive integer within its current ceiling: query_seconds"
+    },
+    {
+      "project": {
+        "query_seconds": 10
+      },
+      "request": {
+        "query_seconds": true
+      },
+      "code": "invalid_limits",
+      "diagnostic": "Budget must be a positive integer within its current ceiling: query_seconds"
+    },
+    {
+      "project": {
+        "query_seconds": 10
+      },
+      "request": {
+        "unknown_seconds": 1
+      },
+      "code": "invalid_limits",
+      "diagnostic": "Unknown advanced budget."
+    }
+  ]
+}

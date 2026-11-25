@@ -10,6 +10,9 @@ Before performing delegated work:
 
 ## Delegated-work rules
 
+Before drafting or revising agent guidance, apply the
+[Compact English policy](../../Policies/agent-markdown.md) from the first draft.
+
 - Work only on the single objective and paths assigned by the Project
   Director.
 - Preserve protected files, behavior, decisions, and external-action

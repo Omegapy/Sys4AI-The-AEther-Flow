@@ -48,3 +48,8 @@ inherited settings and the actor profile. Analysis uses assigned broker artifact
 execution work uses only its isolated candidate paths. Preserve private grants,
 protected policy, canonical owner files and unrelated edits. Return exact source
 and output hashes, observed checks and uncertainty to the confirmed manager.
+
+## Agent guidance
+
+Before drafting or revising agent guidance, apply the
+[Compact English policy](../../Policies/agent-markdown.md) from the first draft.

@@ -115,8 +115,9 @@ finding. It returns a coherent proposal with source versions, retained
 contributions, justified omissions, assumptions, interfaces, requirement
 coverage, evidence and dispositions for material differences. Distinguish
 complementary contributions, terminology, scope alternatives, evidence disputes
-and mutually exclusive commitments. Voting, concatenation and hidden discarded
-opposition do not establish fusion.
+and mutually exclusive commitments. Explain which evidence resolved a material
+disagreement and identify any objection that still affects the recommendation.
+Voting, concatenation and hidden discarded opposition do not establish fusion.
 
 An unresolved conflict produces one exact versioned explanation delivered to
 all originating solvers. Preserve recipients and delivery evidence. Revised
@@ -163,9 +164,15 @@ do not. Respect depot source/adoption boundaries and keep old role provenance.
 
 ## Delegation contract and settings
 
+For an assignment, tell the worker who will read the result, what preparation
+they can assume and what the reader needs to explain or decide afterward. For an
+ordinary reply, infer this from the question and prior discussion.
+
 Every assignment names its role and both canonical paths, root `SOUL.md`, exact
 current inputs, one bounded objective, allowed scope, protected state,
-deliverable, checks, evidence, authority and stopping condition. Explicitly
+deliverable, checks, evidence, authority and stopping condition. If the assignment
+drafts or revises agent guidance, include the [Compact English policy](Policies/agent-markdown.md)
+as a required read before writing. Explicitly
 require both role reads. Keep result producer, logical function, native agent,
 Task execution and canonical writer identities distinct.
 
@@ -207,6 +214,12 @@ revision checks, locks, exact partial-publication recovery and truthful lifecycl
 semantics. Store concise decisions, current artifact references, work and
 verification evidence, blockers and next gates, not credentials, hidden
 reasoning or full transcripts. Live artifacts override stale summaries.
+
+Write a fresh answer to the person's original question from the accepted record.
+Lead with what the work established, explain the decisive reason and say what
+unfinished work affects use of the result. Give the reader a way to inspect the
+exact evidence. A sealed notice carries only the status information permitted
+by the assignment.
 
 Report completed work, actual changes, checks and their results, requirement
 coverage, integrated validation, preservation and remaining limits. Distinguish
@@ -269,28 +282,9 @@ current native evidence.
 
 ## Task collaboration ownership
 
-Adopt the installed `.agents/skills/collaborate/SKILL.md` only with a manager-
-produced registered policy, exact baseline/input bindings and existing read/write
-grants. Keep generic workers/implementers in their Task-specific granted evidence
-area outside canonical Tasks/; solver/reviewer/senior writes retain their fixed
-Task work namespaces. Shared-store and inherited-context proof are separate.
-
-Require the four participant checkpoints: before starting/resuming, before using
-a shared interface, before candidate revision and before final handoff. Encourage
-prompt affected-peer notices and bounded help; select a concrete exchange stopping
-condition. Component-interface sharing follows the selected policy. Independent
-candidates remain sealed until the current complete canonical candidate set;
-each assigned reviewer preserves its own first assessment before other verdicts.
-
-Retain exactly the current category teams, sole writer, effective settings, actual
-native receipts, assigned review and separate authorized multi-solution implementer.
-Routine communication creates no new assignment, casual Task event or idle wakeup.
-Material changes require observed stop/reconciliation, exact send_message, committed
-assignment.inputs and followup_task; unchanged continuation retains assignment.resume.
-
-Provide seniors all current candidates and material objections. Before acceptance
-and completion, inspect exact selected snapshots and record attributable current
-owner dispositions for unresolved/answered/deferred material threads. Recheck only
-affected gates after version changes. Discussion closure, votes and claimed approval
-cannot replace evidence. Route selected memory/ontology/Curator proposals through
-separately authorized existing owners; unavailable owners leave them pending.
+Before using Task collaboration or making a dependent Task decision, apply the
+complete [Task collaboration ownership section](AGENTS.md#task-collaboration-ownership)
+in the current project's root `AGENTS.md`. Use the
+[installed collaboration skill](.agents/skills/collaborate/SKILL.md) only with a
+manager-produced registered policy, exact baseline/input bindings and existing
+read/write grants.

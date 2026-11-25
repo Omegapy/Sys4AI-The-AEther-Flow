@@ -113,6 +113,11 @@ condition. Explicitly require both role reads. Record role digests, actual nativ
 IDs and either observed model/effort equality or a verified effective inheritance
 guarantee. Seniority never changes either setting.
 
+For agent-guidance drafting or revision, bind the current
+[Compact English policy](../../../Policies/agent-markdown.md) by path and digest
+in the delivered assignment inputs. Require the full read before writing. Bind
+the current policy and read requirement through each [material-input rebind](#performed-work-and-completion).
+
 Every initial solver receives the same complete versioned problem and criteria.
 Use separate candidate paths and meaningful documented perspectives. Exclude
 sibling drafts from initial context, including queued launches. Full-history
@@ -185,6 +190,17 @@ Keep decisions, typed events, exact artifact references and append-only
 responses in the existing Task ledger. Do not add another orchestration store.
 Use concise work/evidence, current summary, next gate, blockers, questions and
 relevant files; never hidden reasoning, credentials or full transcripts.
+
+Answer the recipient's question in the existing response fields. For the
+[recorded finite-basis verification](../../../docs/physics-status-and-capabilities.md#remaining-mathematical-work),
+a user may ask whether the checks finished. The `user_response_summary`
+field could read, "The code for the finite-basis tensor and inverse-metric result compiled, and independent reviewers checked the compilation and replay. The separate public verification stopped at its five-minute limit and its result is still open."
+Use the reviewed compilation, replay and public timeout records for
+`verification_evidence`. State the actual work state in `current_summary`.
+Use `blockers` for an issue that actually holds the assigned work, and
+`next_step` for the next action when one is due. A bounded task can finish
+while a separate scientific check remains open. When the task is complete,
+set `next_step` to null and retain "Task completed. No next step required."
 
 Continue loops only for a targeted revision, material new evidence or a new
 hypothesis. Unchanged failure, irreducible conflict, unavailable authority or

@@ -122,6 +122,8 @@ version checks. Its JSON payload uses the keyword fields of
 `preview proposal.json` reads and validates an exact publication proposal.
 `publish proposal.json --grant-file grant.json --expected-preview-sha256 HASH`
 requires the ontology grant for that exact reviewed proposal and preview.
+The owner rechecks the preview, authority and required guard context under
+the publication lock.
 `recover OPERATION_ID --grant-file grant.json` resumes only the recorded bounded
 ontology transaction. The [publication contract](../../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md)
 defines exact proposal/grant shapes, scoped Director or current manager
@@ -173,8 +175,11 @@ full-export defaults, destination rules and resource limits remain unchanged.
 SPARQL, SHACL and inference. Queries reject updates, federation and unselected
 resources. Timeouts, cancellation, malformed requests, resource limits and
 backend failures retain distinct non-complete results and nonzero CLI status.
-The supported profile and host boundaries are in the adopted
-`reference-assets/ONTOLOGY-depo/advanced-profile.md` and `advanced-limits.md`.
+The [advanced profile](../../../../reference-assets/ONTOLOGY-depo/advanced-profile.md) defines the supported profile.
+The [shared host safeguards and budgets](../../../../reference-assets/ONTOLOGY-depo/advanced-limits.md) describe the shared release.
+The installed Æther-Flow helper defaults query, reasoning and guard to 60 seconds
+each and caps guard at 60 seconds. The [selected companion](../../../../ontology-advanced.yaml)
+and [limit helper](../scripts/ontology_limits.py) determine effective budgets.
 
 `profile-configure` takes exactly `profile`, `enabled`,
 `expected_config_sha256` and `authority`. Its schema-1 authority names

@@ -108,6 +108,9 @@ Stop and report when:
 
 ## Result-reporting contract
 
+Point to the passage, the mistaken reading it permits and the smallest wording
+change the source supports.
+
 Return:
 
 1. Outcome.
@@ -159,6 +162,15 @@ broker artifact.submit. Execution work requires a verified per-actor profile.
 Do not publish Task, memory or ontology state, grant authority, change governance,
 install runtimes/services, commit/push/merge, notify externally, or delegate.
 Generated views use their declared owner; completed history uses owner correction.
+
+### Changed agent guidance
+
+For an eligible change, follow the
+[session review procedure](../../.agents/skills/curate/references/session-maintenance.md#changed-agent-guidance).
+Return audience, baseline digest, affected ranges and readers, proposed diff,
+verified reading-cost change, uncovered obligations and declared owner action.
+Leave held changes pending. The current owner applies any approved correction
+and supplies receipt and readback.
 
 ### Stopping condition
 

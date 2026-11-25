@@ -1,26 +1,26 @@
 # init-new-project
 
-This skill creates or prepares one selected project beneath its owning depot's
-`Projects/` folder. The [skill contract](SKILL.md) defines scope and preservation.
-The standard-library [helper](scripts/init_new_project.py) reads governance
-starters only from the registered Template, specializes project identity,
-maintains factual registration and verifies local files.
+Create or prepare one selected project under its owning depot's `Projects/`.
+The [skill contract](SKILL.md) defines scope and preservation. The standard-library
+[helper](scripts/init_new_project.py) reads starters only from the registered
+Template, specializes identity, maintains factual registration and verifies
+local files.
 
-Both routes preserve existing project documents, packages, Tasks, configuration,
-data and repository metadata. New projects receive the complete current governance skill packages
-and the generic and task-manager roles with a generated index. The helper does not create an environment, install software
-or contact a service. It uses Git only for read-only observations when a child
-repository already exists.
+Both routes preserve existing documents, packages, Tasks, configuration, data
+and repository metadata. New projects receive all current governance skill
+packages, the generic and task-manager roles and a generated index. Setup
+creates no environment, installs no software and contacts no service. Git
+only observes an existing child repository.
 
-The [receipt schema](assets/initialization-receipt.schema.json) defines schema-1
-`governance-starter-v12` base receipts at `control_records/project-setup.json`. Source
-provenance, original adoption hashes and current observed hashes have separate
-fields. Partial asset adoption resumes only against the same source inventory
-and unchanged target bytes. Completed reruns preserve project edits and observe
-current files and registration. Receipts from earlier setup tools are untouched.
+The [receipt schema](assets/initialization-receipt.schema.json) describes
+schema-1 `governance-starter-v12` base receipts at `control_records/project-setup.json`.
+Keep source provenance, original adoption hashes and current observed hashes
+separate. Partial asset adoption resumes only against the same source inventory
+and unchanged target bytes. A completed rerun preserves project edits and
+observes current files and registration. Earlier tools' receipts stay untouched.
 Receipt validation binds every source adoption decision to the exact owned or
 preserved file inventory. An omitted entry, changed adoption digest, contradictory
-source decision or unsupported skipped starter rejects a rerun before mutation.
+source decision or unsupported skipped starter rejects rerun before mutation.
 
 Version 10 adds service-independent ontology through edition v8. The neutral
 Template contains strict JSON configuration, empty project and binding graphs,
@@ -37,19 +37,18 @@ python3 .agents/skills/init-new-project/scripts/init_new_project.py \
   --adopt-module ontology
 ```
 
-Select a later Template edition using `--refresh-module ontology` with the same
-`prepare-existing` identity inputs. Exact source hashes, package versions and
-before/after targets are frozen in a nested receipt operation. The original base
-edition is retained. An unchanged source request is idempotent; new sources need
-an explicitly selected refresh. Recovery rejects changed inputs or conflicting
-target bytes before publication.
+Select a later Template edition with `--refresh-module ontology` and the same
+`prepare-existing` identity inputs. The nested receipt freezes exact source hashes,
+package versions and target before/after bytes while preserving the base edition.
+Same-source requests are idempotent. New sources need explicit refresh. Changed
+inputs or conflicting target bytes stop recovery before publication.
 
-The v8 `ontology` route preserves the configuration, canonical tree, skill and
-contract collection as one installation if any existing part is custom, incomplete or incompatible.
-Only a complete unchanged receipt-owned installation can be refreshed. A pristine
-manual Template copy specializes its config during first preparation. Current
-ontology publication bindings and memory preferences are retained; this route
-never refreshes learning or memory or rewrites existing governance.
+The v8 `ontology` route treats config, canonical tree, skill and contracts as
+one installation. Preserve the whole installation if any part is customized,
+incomplete or incompatible. Refresh only complete unchanged receipt-owned
+installations. First preparation of a pristine manual Template copy specializes
+its config. Retain current ontology publication bindings and memory preferences.
+This route never refreshes learning or memory or rewrites existing governance.
 
 Read current static capability with:
 
@@ -78,15 +77,14 @@ python3 .agents/skills/init-new-project/scripts/init_new_project.py \
   assess-learning --destination /absolute/depot/Projects/Selected
 ```
 
-The result separates `manual_review`, `shared_automatic_checkpoint`, the actual
-capture preference, current Director binding and `authorized_publication`.
-`requires-current-operation-grant` means the memory helper must still check the
-exact operation, actor, configured path scope and current Task owner. It is not
-an authorization to save. Backend status is `disabled` or
-`configured-not-verified`; setup never initializes or contacts one. The three
-pure resolver/configuration inspectors are pinned to this initializer's reviewed
-version. Unknown customized inspector bytes remain untouched and are rejected
-before execution; other compatible project resources may remain customized.
+Read `manual_review`, `shared_automatic_checkpoint`, actual capture preference,
+current Director binding and `authorized_publication` separately.
+`requires-current-operation-grant` still requires the memory helper's checks of
+the exact operation, actor, configured path scope and current Task owner before
+saving. Setup reports backend `disabled` or `configured-not-verified` without
+initializing or contacting it. The three pure resolver/configuration inspectors
+must match the initializer's reviewed pins. Preserve unknown customized
+inspectors and reject execution. Other compatible project resources may stay customized.
 
 For an exact project whose completed receipt predates learning, select adoption:
 
@@ -109,19 +107,19 @@ own initial authority. If needed, the minimal stable completion link is appended
 to its governing instructions before that first local hash binding. An existing
 binding is preserved, including any incompatible completion route.
 
-Selected operations live in `module_adoptions` inside the existing receipt.
-They retain the original base contract, source/owned/preserved inventories and
-content-addressed receipt history. Each records module/version identity, exact
-Template sources, package decisions, frozen before/after hashes, target scope,
-checks and current capability. Partial operation status remains inside that
-entry; a failed CLI result also distinguishes `base_setup_status`.
-Recover unfinished base setup before adoption. Recover an interrupted module
-with the exact same module and dependency arguments, frozen Template inputs and
-expected before/after target bytes. Source drift, conflicting edits or active
-project/Template locks refuse unsafe continuation. Completed repeated module
-requests verify current files and capability, preserve subsequent project edits,
-perform no implicit refresh and add no registration. Ordinary setup reruns keep
-the original edition and do not discover a new module.
+Store each selected operation in the receipt's `module_adoptions`. Keep the
+base contract, source/owned/preserved inventories and content-addressed receipt
+history. Record module/version, exact Template sources, package decisions,
+frozen target scope and before/after hashes, checks and current capability.
+Keep partial status in the module entry. A failed CLI also reports
+`base_setup_status`.
+
+Recover base setup first. Resume a partial module with the same exact module
+and dependency arguments, frozen Template inputs and recognized target
+before/after bytes. Hold on source drift, conflicting edits or active
+project/Template locks. A completed repeat verifies current files and
+capability, preserves later edits, and adds neither refresh nor registration.
+Ordinary reruns keep the recorded edition and discover no new module.
 
 Version 8 enables automatic memory capture by default through contract v6, for
 new projects and the first memory installation into an existing project. It
@@ -140,17 +138,15 @@ Template memory tree or incomplete required assets. The receipt distinguishes
 `specialized` configuration/identity from copied `adopted` files and preserved
 files. Registration grants no memory publication or cross-project access.
 
-Existing configuration bytes and complete memory collections remain
-project-owned, including custom notes, unrecognized config formats and missing
-package resources. Original hashes are recorded in `preserved_memory`; current
-observations are recorded in `current_memory`. Interrupted adoption requires
-the complete reviewed inventory to remain unchanged. A completed rerun permits
-ordinary content edits while retaining original evidence. An existing config,
-when customized or from an older incompatible edition, is preserved and is
-not falsely certified as operational. A pristine manual copy of the current
-Template configuration is specialized on first preparation. Backend installation, configuration
-adoption and changes to an existing publisher binding remain separate scoped
-project work. New v6 installations receive their own bounded binding.
+Preserve existing config bytes and memory collections whole, including custom
+notes, unknown config formats and missing resources. Record original hashes
+in `preserved_memory` and current observations in `current_memory`. Partial
+adoption requires the entire reviewed inventory unchanged. Completed reruns
+observe ordinary edits and retain original evidence. A customized or older
+incompatible config stays preserved without operational certification. First
+preparation specializes a pristine manual copy of current Template config.
+Select backend installation, configuration adoption or an existing publisher
+binding change separately. New v6 installs get their own bounded binding.
 
 Version 6 adds the Template's `LICENSE`, `LICENSE-CODE`, and `LICENSE-DOCS` to
 both setup routes through contract v4. Existing root license markers and license

@@ -1,12 +1,12 @@
 # Physics research records
 
-This guide specifies the accepted Lean and Typst v2 record interfaces under
-PLAN-20261010-626FC890. Native Typst carries human exposition; Lean carries the
-explicitly classified formal statements and proofs. Thin records link those
-sources and their evidence. The project-local adapters read the installed Task
-owner's gates; they create no Task, lease, knowledge publication or physics
-certification. [Physics builds and recovery](physics-builds-and-recovery.md)
-specifies the separate delivery and package-adoption routes.
+Use the accepted Lean/Typst v2 record interfaces under PLAN-20261010-626FC890.
+Native Typst carries human exposition. Lean carries classified formal statements
+and proofs. Thin records link those sources to evidence. Local adapters read
+the installed Task gates and create no Task, lease, knowledge publication or
+physics certification. See
+[Physics builds and recovery](physics-builds-and-recovery.md) for delivery
+and package adoption.
 
 The accepted design is recorded in [the v2 interface contract](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/accepted-contract.md)
 (SHA-256 `19f2db274eb3538851831b3028138820be28915f69722081cb64fc3198679d0a`).
@@ -23,34 +23,31 @@ The [generation 5 applicability amendment](../Tasks/Task-full-lean-4-and-typst-m
 maintenance route and its bound-ancestry limit on future manager replacement.
 The 250000-byte direct Task evidence bound and independent reader budgets remain.
 
-These references specify requirements. Installed capability, observed commands,
-scientific acceptance and delivered output require their own current evidence in
-[workflow status](physics-status-and-capabilities.md). A design or shape check
-cannot establish runtime qualification.
+Use [workflow status](physics-status-and-capabilities.md) for separate current
+evidence of installed capability, observed commands, scientific acceptance and
+delivered output. Establish runtime qualification beyond design or shape checks.
 
 ## Record vocabulary and authority
 
 Use the existing research manifest, result register, family inventory and Task
-owners. Do not create a parallel proof database, Task lifecycle or approval flag.
-An ordinary reference remains exactly `{path, sha256}`. The unchanged Task binding
-is `{task_path, assignment, actor, execution, generation}`. The domain owner object
-is `{binding, admission, baseline}`. It contains no `evidence_scope` field.
+owners. Use those stores for proof state, Task lifecycle and approvals. An
+ordinary reference is exactly `{path, sha256}`. Keep the Task binding
+`{task_path, assignment, actor, execution, generation}` and domain owner
+`{binding, admission, baseline}`. Reject `evidence_scope`.
 
-The companion schema defines the executable vocabulary throughout. In
-particular, a research document uses `entrypoint`, `formal_evidence`,
-`correspondence` and `channel`; an artifact document uses `entrypoint`,
-`expected_pdf` and `canonical_pdf`. Do not introduce alternative field spellings.
-`result_id` is the stable result identity; correspondence rows use
-`claim_id` and `result_id` to associate every central narrative claim with that
-result or an explicitly classified nonformal source.
+Use the companion schema's exact spellings. Research documents use `entrypoint`,
+`formal_evidence`, `correspondence` and `channel`. Artifact documents use
+`entrypoint`, `expected_pdf` and `canonical_pdf`. Keep `result_id` stable.
+Use `claim_id` and `result_id` to bind each central narrative claim to its result
+or explicitly classified nonformal source.
 
-References resolve to project-relative, regular single-link files within exact
+Resolve references to project-relative, regular single-link files in exact
 reader scope. Reject traversal, symlinks, case aliases, unknown keys, duplicate
-JSON keys, nonfinite values and digest mismatches. Ordinary direct Task evidence,
-including `result.changes` and `result.checks`, keeps its 250,000-byte file and
-200-reference bounds. Native profiles independently bound per-file, staging
-and execution resources. The completed Lean/Typst migration retains its own
-exact historical PDF exception and reader.
+JSON keys, nonfinite values and wrong digests. Direct Task evidence, including
+`result.changes` and `result.checks`, keeps its 250,000-byte file and
+200-reference bounds. Native profiles separately bound per-file, staging and
+execution resources. The completed Lean/Typst migration retains its exact
+historical PDF exception and reader.
 
 ### Edition asset evidence for PLAN-20261115-1065D00E revision 2
 
@@ -117,19 +114,17 @@ delivery and scientific owners supply the actual build, label, page, review and
 acceptance evidence required by later steps.
 
 
-The schema uses only the installed structural checker's supported keywords.
-Preflight the keyword set and reject unsupported keywords before validating an
-installed successor. In the retained v2 schema, each version is the integer 2. Boolean,
-float and string versions fail. Every other constant also has an exact JSON type.
-Semantic checks below are mandatory in addition to shape validation. A shape
-pass cannot establish a source label, proof, scientific result or current owner.
+Preflight installed successor keywords against the structural checker and
+reject unsupported ones. Retained v2 versions are integer 2. Reject booleans,
+floats and strings. Every other constant also keeps its exact JSON type.
+Run the semantic checks below in addition to shape validation. A shape pass
+cannot establish a source label, proof, scientific result or current owner.
 
-Choose a fixed table of schema version, local schema path, digest and entry
-definition. `manifest` and `family` carry their exact schema reference; leaf
-records and the artifact manifest use the fixed table without an arbitrary
-schema-path field. Implementation can split the companion's definitions among
-the planned v2 schema files while preserving their closed meanings and resolving
-all local definitions. Unknown versions fail closed.
+Fix a table of schema version, local path, digest and entry definition. Keep
+exact schema references in `manifest` and `family`. Leaf records and the
+artifact manifest use the fixed table, with schema paths supplied by the table.
+A split across planned v2 schema files must preserve closed meanings and
+resolve all local definitions. Unknown versions fail closed.
 
 ## Locators and source meaning
 
@@ -141,41 +136,41 @@ The tagged locator union has three complete variants:
 | `typst_label` | `document_id`, `label`, `composition`, `span` | A native narrative label in a declared document. |
 | `lean_declaration` | `source`, `module`, `declaration`, `declaration_kind`, `target`, `export` | A candidate declaration associated with an independently frozen target. |
 
-A span has `source`, inclusive one-based `start_line` and `end_line`, and
-`span_sha256`. Hash the exact selected UTF-8 bytes with original line endings.
-The Typst source is `span.source`; do not duplicate it in another field. It must
-belong to the named composition. Require unique labels and reconcile them with
-the selected compiled/query result. Regex matches in comments or strings are not
-rendered-label evidence. Label text is inert data, never a shell expression or
-evaluated Typst fragment.
+A span records `source`, inclusive one-based `start_line` and `end_line`, and
+`span_sha256`. Hash selected UTF-8 bytes with original line endings. Use
+`span.source` as the sole Typst source field. The referenced source must belong
+to the named composition. Require unique labels and reconcile them with the
+selected compiled/query result.
+Regex hits in comments or strings supply no rendered-label evidence. Keep label text
+inert, outside shell expressions and evaluated Typst.
 
-Pure validation and retrieval consume stored exact input-bound query/export
-evidence. They never invoke Typst or Lean. Only the separately admitted bounded
-producer runs those tools and records evidence. Before that evidence exists,
-draft labels/declarations stay explicitly unverified. A later query record binds
-the earlier source/composition; it is not inserted back into that composition.
+Pure validation and retrieval use stored exact input-bound query/export
+evidence. Only a separately admitted bounded producer runs Typst or Lean and
+records evidence. Until then, mark draft labels/declarations unverified. Bind a
+later query record to earlier source/composition and keep it outside that
+composition.
 
-The Lean `source` field identifies actual candidate declaration bytes. An export
-is nullable only for an explicitly unverified statement/draft. Accepted proof
-requires a current non-null export, formal check and Task admission. Only actual
-theorem declarations can enter theorem acceptance; definitions, axioms, opaque
-declarations or goals cannot substitute. Other kinds remain valid locators for
-their own limited uses.
+The Lean `source` field identifies actual candidate declaration bytes. Allow
+null export only for explicitly unverified statements or drafts. Accepted proof
+requires current non-null export, formal check and Task admission. Only actual
+theorem declarations qualify for theorem acceptance. Definitions, axioms,
+opaque declarations and goals remain locators for their limited uses.
 
-Retain question, source assumptions, admissibility, explicit additions, mode,
-related work, nonvacuity, origin and scientific outcome checks. A fixed-assumption
-audit admits no added premises. Resolve proof-support dependencies to the exact
-result version and the canonical digest of its typed statement locator. Check the
-actual target and supporting evidence, not just matching digest strings. Reject
-proof cycles and assumption cycles; conceptual/context links may cycle.
+Keep question, source assumptions, admissibility, explicit additions, mode,
+related work, nonvacuity, origin and scientific outcome checks. Fixed-assumption audit
+forbids added premises. Bind proof support to the exact result version and
+canonical typed statement locator digest. Check the target and supporting
+evidence itself. Reject proof and assumption cycles. Concept/context links may
+cycle.
 
-Use one workspace at `aether-flow-ontology/lean`, with accepted areas
+Use one workspace at `aether-flow-ontology/lean` with accepted areas
 `AEtherFlow.Source`, `AEtherFlow.GRBenchmark`, `AEtherFlow.Recovery` and
-`AEtherFlow.Countermodels`. These are organizational names, not premises. The
-accepted root module imports only accepted modules, and shared definitions have
-one reviewed home. Candidate and generated dependency trees stay outside that
-closure. Tools are not physical premises. Preserve the unresolved source-order
-placeholder without inventing a Lean type, metric, clock, dynamics or matter law.
+`AEtherFlow.Countermodels`. Use those names to organize sources. Keep module
+names and tools outside physical premises. The accepted root imports only
+accepted modules. Give shared definitions one reviewed home and keep candidate
+and generated dependency trees outside that closure. Preserve the unresolved
+source-order placeholder without adding a Lean type, metric, clock, dynamics
+or matter law.
 
 ## Frozen targets and acyclic formal evidence
 
@@ -354,34 +349,33 @@ collaboration checkpoints and exact selected objection snapshots.
 ## Freshness, shared files and plan ordering
 
 Proof edits stale formal/provenance evidence. Type, assumption, definition,
-instance, coercion and import changes also stale affected scientific and narrative
-reviews. Prose changes stale correspondence/editorial/PDF evidence while unchanged
-mathematics can retain checking. Bibliography/template/font/renderer changes
-stale affected PDF/page observations; trusted checker/policy/normalizer/selection
-changes stale their dependent products. Recheck affected gates only.
+instance, coercion and import changes also stale affected scientific and
+narrative reviews. Prose changes stale correspondence/editorial/PDF evidence.
+Unchanged mathematics may retain checking. Bibliography/template/font/renderer
+changes stale affected PDF/page observations. Trusted checker/policy/normalizer/
+selection changes stale dependent products. Recheck affected gates only.
 
-The installed Task owner rehashes real live `changes` and `checks`. Preserve that
-rule. Prefer one complete live-edit interval per shared adapter and stable final
-contract documentation; immutable copies preserve history but do not conceal
-changed live bytes. Later shared-file edits require earliest affected result
-revalidation before consumers rely on it.
+The installed Task owner rehashes live `changes` and `checks`. Prefer one
+complete live-edit interval per shared adapter and stable final contracts.
+Keep immutable copies as history. For later shared-file edits, revalidate the
+earliest affected result before consumer use.
 
-Follow `revalidation-contract.json` exactly. With unchanged inputs/design, resume
-the original producer, inspect current files, rerun affected checks, record a new
-result and manager verification. With changed inputs/design, use transitive
-stop/reconciliation, revision and exact input handoffs. Critically, **every
-already-bound downstream subtask whose upstream verification digest changes must
-receive `subtask.revise`, even when its output and design bytes are unchanged**.
-This increments the round, clears current verification and resets
-`dependency_versions`. `assignment.inputs` alone cannot reset that map.
+Follow `revalidation-contract.json` exactly. With unchanged inputs/design,
+resume the original producer, inspect current files, rerun affected checks and
+record a new result and manager verification. With changed inputs/design, stop
+and reconcile transitive dependents, revise and hand off exact inputs. Require
+`subtask.revise` for **every already-bound downstream subtask whose upstream
+verification digest changes**, even with unchanged output and design. This
+increments the round, clears verification and resets `dependency_versions`.
+`assignment.inputs` alone cannot reset that map.
 
-After revision, queue the exact packet by non-waking message, commit current
-`assignment.inputs`, then use native follow-up. Rebind in dependency order and all
-originating solver slots before collecting revised-round candidates. Restore
-every category-specific current-round candidate/review/synthesis/acceptance and
-separate implementation/result gate. Never edit the map directly or auto-carry
-old-round evidence. Retain historical identities and avoid revoking a producer
-needed for current verification.
+After revision, queue the exact packet without waking, commit current
+`assignment.inputs`, then use native follow-up. Rebind in dependency order
+and cover all originating solver slots before collecting revised-round
+candidates. Restore all required current-round candidate/review/synthesis/
+acceptance and separate implementation/result gates. Reset the map through
+`subtask.revise` and retain old-round evidence as history. Preserve historical
+identities and producers needed for current verification.
 
 Bind the immutable approved plan snapshot as the manager's requirement input;
 keep mutable plan tracking distinct. The generation-3 live-plan digest and its

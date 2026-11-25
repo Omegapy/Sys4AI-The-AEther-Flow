@@ -1,0 +1,87 @@
+{
+  "scope": "Read-only Explorer diagnostic and exact baseline/current reference calculation.",
+  "runtime_gate": {
+    "path": ".agents/skills/ontology/scripts/ontology_explorer_snapshot.py",
+    "sha256": "72209b5130f037d201a4066149c4c14066ca2594988b555434e0938099d5bc10",
+    "line": 809,
+    "maximum_distinct_source_handles": 1024
+  },
+  "actual_current_capture_error": {
+    "type": "SnapshotError",
+    "code": "resource_limit",
+    "details": null,
+    "message": "This read cannot fit the selected resource limits. Narrow the request.",
+    "stack": [
+      {
+        "source": "<stdin>",
+        "line": 13,
+        "function": "<module>"
+      },
+      {
+        "source": "ontology_explorer_snapshot.py",
+        "line": 809,
+        "function": "_capture",
+        "relative": "ONTOLOGY/bindings/curator.jsonld",
+        "base": "ONTOLOGY/modules/sys4ai-core/1.0.0"
+      },
+      {
+        "source": "ontology_explorer_snapshot.py",
+        "line": 72,
+        "function": "_need"
+      }
+    ]
+  },
+  "working_baseline": {
+    "distinct_source_handles": 1133,
+    "source_rows": 968,
+    "graph_file_versions": [
+      {
+        "path": "ONTOLOGY/modules/project/project.jsonld",
+        "sha256": "9ae20a61a91bff32b235da5aef7909f7759f652a9f8b56193b73017b03e5246d"
+      },
+      {
+        "path": "ONTOLOGY/modules/project/curator.jsonld",
+        "sha256": "ce6e8c5e86a192a6d9a2fae2327c9a42ca18a5af230eb7c1128fe3f6165a0ad1"
+      },
+      {
+        "path": "ONTOLOGY/bindings/bindings.jsonld",
+        "sha256": "0f709b76973620a7005b1d6d53099e67942bdebf85271c6e5861129ff2f373ca"
+      },
+      {
+        "path": "ONTOLOGY/bindings/curator.jsonld",
+        "sha256": "23ed5d923dbb649e1336ac50994b3139974bea6e812765d269358c5e78dcd29c"
+      },
+      {
+        "path": "ONTOLOGY/modules/sys4ai-core/1.0.0/core.jsonld",
+        "sha256": "b9b3bb90f8db47110588c02c99c8b4bedab62c1b4be9f533572aa3a6362e4f43"
+      }
+    ]
+  },
+  "current": {
+    "distinct_source_handles": 1133,
+    "source_rows": 968,
+    "graph_file_versions": [
+      {
+        "path": "ONTOLOGY/modules/project/project.jsonld",
+        "sha256": "410723b49439d93190430c67dd214a1deb79abadeb9f34da4ef7040fc6c2fa81"
+      },
+      {
+        "path": "ONTOLOGY/modules/project/curator.jsonld",
+        "sha256": "7b414106c4dbd617867a8fc6ed01fadec4b9f1c455dcb98919d6ee21ab8abaf5"
+      },
+      {
+        "path": "ONTOLOGY/bindings/bindings.jsonld",
+        "sha256": "b7b1ac434512cd6e341859797bf58a0c68cdb28ebc601d2529a9101809389ad1"
+      },
+      {
+        "path": "ONTOLOGY/bindings/curator.jsonld",
+        "sha256": "c6c2e03aea70aed9b1c9c661e1ff35cac1cedb9d1af22e2424430a3ac6ce211e"
+      },
+      {
+        "path": "ONTOLOGY/modules/sys4ai-core/1.0.0/core.jsonld",
+        "sha256": "b9b3bb90f8db47110588c02c99c8b4bedab62c1b4be9f533572aa3a6362e4f43"
+      }
+    ]
+  },
+  "inference": "The baseline and live loader inputs exceed the same reference limit. This is a pre-existing Explorer owner constraint. The initial core ontology health does not prove Explorer readability."
+}

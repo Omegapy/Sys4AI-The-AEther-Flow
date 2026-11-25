@@ -17,6 +17,8 @@ existing owner and exact reviewed arguments. Product helper modules are supplied
 as `product_owners`, keyed by `memory_maintenance`, `ontology_build` or
 `ontology_wiki`; `product_arguments` are keyed by exact selected operation ID. `Application.run` uses one route for
 manual and automatic selections and retains actual owner results.
+Follow the [selected contract reads](#fixed-direct-owner-calls) before preparing
+a covered operation.
 
 Pause and resume select existing Task stop, resume and lifecycle operations, with
 runtime interruption/reconciliation handled by its existing owner. Application
@@ -46,7 +48,7 @@ The operational `Application.tick` embedding receives an actual selected actor
 (or an existing Broker callback) and
 fresh host-selected usage/runtime evidence, then uses the same owner route. It
 checks finite iterations, remaining budgets and unavailable-runtime holds; see
-[scheduling](../../../CURATION-depo/scheduling.md). A standalone actor/session
+[scheduling](../../../../reference-assets/CURATION-depo/scheduling.md). A standalone actor/session
 wake bridge remains incomplete and is not synthesized from selection JSON.
 See [conversation](conversation.md) for contextual selection and the unchanged
 summary-first log commands in [SKILL.md](../SKILL.md).
@@ -58,6 +60,16 @@ ordinary text and detailed tool output. Full log files remain local; query
 responses retain their configured byte, match and excerpt bounds.
 
 ## Fixed direct owner calls
+
+Before a selected checkout, overlap, candidate-copy or integration decision,
+read the complete current [coordination contract](../../../../reference-assets/CURATION-depo/coordination.md).
+Before routing knowledge evidence, rebinding meaning or making a selected
+derived-product maintenance decision, read the complete current
+[knowledge contract](../../../../reference-assets/CURATION-depo/knowledge.md).
+Before a selected live Task pause or resume, or when reconciling or retrying
+an owner operation, read the complete current
+[recovery contract](../../../../reference-assets/CURATION-depo/recovery.md)
+and retain the selected owner's exact recovery requirements.
 
 Supply actual helper modules in `operation_owners` and exact JSON keyword
 arguments in `operation_arguments[operation_id]`. The selected operation binds

@@ -1,0 +1,2566 @@
+{
+  "schema_version": 1,
+  "plan": "PLAN-20261123-84176AB6",
+  "plan_items": [
+    "TASK-016",
+    "TASK-017"
+  ],
+  "producer": "/root/producer_scope",
+  "input_inventory": {
+    "path": "Verification/agent-markdown/PLAN-20261123-84176AB6/rollout-inventory.jsonl.gz",
+    "sha256": "b109b068fc9b1ecc734574bc21f6a948a3f1dd2244eefcaad2c6a36a7815636d"
+  },
+  "scope": "Generated-owner-route inventory rows under .sys4ai/memory and .sys4ai/physics and generator candidates under tests directories. Exact hashes and saved receipt metadata only for sensitive runtime paths.",
+  "observations": {
+    "runtime_rows": 139,
+    "runtime_dispositions": {
+      "protected-evidence": 107,
+      "stale-generated-output": 26,
+      "external-dependency": 6
+    },
+    "test_rows": 84,
+    "test_dispositions": {
+      "test-fixture": 78,
+      "historical-maintenance-helper": 1,
+      "verification-helper": 3,
+      "test-support": 2
+    }
+  },
+  "evidence_level": "Read-only static ownership and byte checks with saved owner receipts. No generator, test, runtime process, maintenance or Task operation ran.",
+  "guidance": [
+    {
+      "path": "Policies/agent-markdown.md",
+      "sha256": "86f38a63c65c22fd008236bbd218febebbd4296c1663a1ae0b7fa63d7af9a147",
+      "locator": "Translate a working source, Review and adopt"
+    },
+    {
+      "path": "Roles/project-sub-agent/AGENTS.md",
+      "sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72"
+    },
+    {
+      "path": "Roles/project-sub-agent/ROLE.md",
+      "sha256": "e1b8cb4eb6dbf5895b4754ab58bc829063062905478e79322b92d20d530b65b0"
+    }
+  ],
+  "memory": {
+    "contracts": [
+      {
+        "path": ".agents/skills/memory/references/state-paths.md",
+        "sha256": "3eb5698f34cb849fb5b04373ecf466c67689905e7c56f0e825104bd6cbd7a6d8",
+        "locator": "lines 7-26"
+      },
+      {
+        "path": ".agents/skills/memory/scripts/basic_memory_projection.py",
+        "sha256": "4f1cbedb372054aa674a84510e641c0f7e13b2e28d519a5d92060fe65de32f18",
+        "locator": "implementation_inputs, render_projection, verify_projection, lines 22-146"
+      },
+      {
+        "path": ".agents/skills/memory/scripts/memory_maintenance.py",
+        "sha256": "7441880ada3eefaee5c472c0b2a12e0c105a3ba2ed6febe34652ac7d843668f7",
+        "locator": "pending_reindexes, reindex_payload, reindex and recover_reindex, lines 124-135, 188-206, 240-355"
+      },
+      {
+        "path": ".agents/skills/memory/scripts/basic_memory_adapter.py",
+        "sha256": "883272f701c8deb2ed6295b9c16e8299c21f4c240eec89cc17c651b688a15239",
+        "locator": "load_profile, _model_directory, verify_index, _read_certificate, health, lines 45-166"
+      },
+      {
+        "path": ".agents/skills/memory/scripts/memory_search.py",
+        "sha256": "e0371fc09358720efa919bf0bcb38d1e4429f6a872c8041f97375a64ef16362c",
+        "locator": "search, lines 116-152"
+      },
+      {
+        "path": ".agents/skills/memory/scripts/memory.py",
+        "sha256": "acc7b3939306013a8cfdc89e9ce56016bd3d64ad7e7dceb516931ca44bad7f0f",
+        "locator": "health, reindex-payload, reindex and backend-recover, lines 50-62 and 104-112"
+      }
+    ],
+    "protected_history": [
+      {
+        "prefix": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/",
+        "disposition": "protected-evidence",
+        "state": "Verified retained reindex preimage",
+        "owner": "Installed project memory backend maintenance",
+        "reading_route": "An exact owning transaction selects the preimage for verification or authorized recovery. Retain the original bytes and keep them outside current retrieval.",
+        "entry_conditions": "The selected completed replacement records these bytes as its exact prior projection. An earlier completed operation records the matching projection and index. Manual recovery follows the current exact journal and separate grant.",
+        "owner_receipts": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/manifest.json",
+            "sha256": "b09d5ea7c57ab10c63416e484689a56c3d73616df3b18c1b6a311448aa0a9fe5",
+            "locator": "entries[].projection_path and projection_sha256"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c.json",
+            "sha256": "94bb5a8d7a50c8b76d49a037f73b83641400a801c8feb7412159109ea62208fb",
+            "locator": "status, effects, payload.before.projection, payload.before.index"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e.json",
+            "sha256": "7b197d5f3da539857de8453d2bd550c651bc44833cf779316c42d1a0971867a3",
+            "locator": "status, effects, after.projection, after.index"
+          }
+        ],
+        "files": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/019fb80b3a2a00d76ab87f94a52db1d59ec4b6de6d5d4a99e9644fb3783a58a6.md",
+            "baseline_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "observed_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_match": true,
+            "bytes": 14055
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/0910eabcfbd3c85f8dae2219ff4a4a64213817a82c19dd464089f440f0e2c9ab.md",
+            "baseline_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "observed_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_match": true,
+            "bytes": 3278
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/194a447c28d0cceed983fe948dcf7432905ae39b566bf66810cf54c7669bf6d4.md",
+            "baseline_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "observed_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_match": true,
+            "bytes": 15165
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/1a4fd3b5c7a9eb617815824216ed2437cd946fb6d42f026f73ceee0f0f104449.md",
+            "baseline_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "observed_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_match": true,
+            "bytes": 25688
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+            "baseline_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "observed_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_match": true,
+            "bytes": 10040
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/1fcb98435f95035347faff1c41366df3fc36789627fb79c85e155ee8e5c92d71.md",
+            "baseline_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "observed_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_match": true,
+            "bytes": 4700
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/387b067fae372c063bb1deee127233f625cc1035d5b8c432fc97aa6f9578fc25.md",
+            "baseline_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "observed_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_match": true,
+            "bytes": 10579
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+            "baseline_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "observed_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_match": true,
+            "bytes": 5779
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/4c0935bfcdc463fb157dd0ca1b08bd58fe53acd74c921be2ac66a1faab057788.md",
+            "baseline_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "observed_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_match": true,
+            "bytes": 24658
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+            "baseline_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "observed_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_match": true,
+            "bytes": 10899
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/779dad9a0f53da5eec478b0b4031f44b3ea3703e311d213d605462fc8ab5ed4e.md",
+            "baseline_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "observed_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_match": true,
+            "bytes": 19280
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/797f58c3560022a63cf92ba3f2c668f12c0cd1b66a34e96609673fde5b2b4696.md",
+            "baseline_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "observed_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_match": true,
+            "bytes": 168627
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/9184dc9b1f4ec83a1d1d6e2fd090c3e71268b98d2b4e7657c85f2515825da93d.md",
+            "baseline_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "observed_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_match": true,
+            "bytes": 17890
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/96702691f9c5f9fee8b257361adb2327f6849f7d56d0136930bd275c973419b1.md",
+            "baseline_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "observed_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_match": true,
+            "bytes": 19299
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/a885bf3c3716d037b6fa2b614b20285ce5843fb7c8621ef0112826232d3271a0.md",
+            "baseline_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "observed_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_match": true,
+            "bytes": 9643
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+            "baseline_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "observed_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_match": true,
+            "bytes": 16005
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/baa58dcb6759640ebcceec0d0af77dc1e28d1336cee2af4ccd2b2b1f48473eaa.md",
+            "baseline_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "observed_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_match": true,
+            "bytes": 4801
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+            "baseline_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "observed_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_match": true,
+            "bytes": 3919
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/dd3adbe9b391387aeeb0826ad7d3d8d25751241fb7bfbcb67658e8dc6aa2a03b.md",
+            "baseline_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "observed_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_match": true,
+            "bytes": 30352
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c/previous-projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+            "baseline_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "observed_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_match": true,
+            "bytes": 3826
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/",
+        "disposition": "protected-evidence",
+        "state": "Verified retained reindex preimage",
+        "owner": "Installed project memory backend maintenance",
+        "reading_route": "An exact owning transaction selects the preimage for verification or authorized recovery. Retain the original bytes and keep them outside current retrieval.",
+        "entry_conditions": "The selected completed replacement records these bytes as its exact prior projection. An earlier completed operation records the matching projection and index. Manual recovery follows the current exact journal and separate grant.",
+        "owner_receipts": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/manifest.json",
+            "sha256": "148a37a70a8fdfa74882bf998a394e1b987249d8ef5eb7e75b7e1b89562527eb",
+            "locator": "entries[].projection_path and projection_sha256"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e.json",
+            "sha256": "96dfe545eb76bd7d3a0f6a7c74e2402b7a10a04ac2e6eb13c2a4b856eedf7dd2",
+            "locator": "status, effects, payload.before.projection, payload.before.index"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e.json",
+            "sha256": "677c06244a489adc7baf3220b8674b617c8369a00f560c2475735b59ac7fb65e",
+            "locator": "status, effects, after.projection, after.index"
+          }
+        ],
+        "files": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/0925c6ba247c6130be1eaa1bb5c5d30909e7d1ca054c0b888666b2a45a7e5686.md",
+            "baseline_sha256": "7b83af15a8c2e8d358acc392dea7559ea20f3a35253862c01cb147fd25d0fca4",
+            "inventory_current_sha256": "7b83af15a8c2e8d358acc392dea7559ea20f3a35253862c01cb147fd25d0fca4",
+            "observed_sha256": "7b83af15a8c2e8d358acc392dea7559ea20f3a35253862c01cb147fd25d0fca4",
+            "inventory_current_match": true,
+            "bytes": 18832
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/0e3f468ada3fb8ead82fbb4525e2cc33f7a8177f9ef90b7d96f02ed357602ed3.md",
+            "baseline_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "inventory_current_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "observed_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "inventory_current_match": true,
+            "bytes": 6380
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/15a254ead00456b18a408335bfab042c76232194677777ded3c9a4fccebdd5c4.md",
+            "baseline_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "inventory_current_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "observed_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "inventory_current_match": true,
+            "bytes": 5816
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+            "baseline_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "inventory_current_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "observed_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "inventory_current_match": true,
+            "bytes": 15862
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/242b614cbfc9061286c69f33eadd99d815887cbd1253f9c87c08e22418293c0f.md",
+            "baseline_sha256": "7b8bde26a4c333eb47052bcaf28d4c4fe592621ce57d012bd2bcce77287ca55c",
+            "inventory_current_sha256": "7b8bde26a4c333eb47052bcaf28d4c4fe592621ce57d012bd2bcce77287ca55c",
+            "observed_sha256": "7b8bde26a4c333eb47052bcaf28d4c4fe592621ce57d012bd2bcce77287ca55c",
+            "inventory_current_match": true,
+            "bytes": 18575
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/2f96ba6e4b3c583f3e80f70b22482a3646311c12244d3ab542dfe37a4456734f.md",
+            "baseline_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+            "inventory_current_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+            "observed_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+            "inventory_current_match": true,
+            "bytes": 3756
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/36801f3f0e6fa7b51ff9a9f4ee82d926c1656cfdd04df8d653d4d03c54147a37.md",
+            "baseline_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+            "inventory_current_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+            "observed_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+            "inventory_current_match": true,
+            "bytes": 3046
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/40d1d35c5034159f93b6b8bbc2b6f7cd5db828394a323a152dabe1ebc69124a7.md",
+            "baseline_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "inventory_current_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "observed_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "inventory_current_match": true,
+            "bytes": 5509
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+            "baseline_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+            "inventory_current_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+            "observed_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+            "inventory_current_match": true,
+            "bytes": 26404
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/5508312e4cbd3e08197d2c3348437c79d506c33d460d359209b7375a67ad5198.md",
+            "baseline_sha256": "c9567a8a4523f3a2277dd8bd05608d8789ccec1307edb1595dc5237fe23a7a98",
+            "inventory_current_sha256": "c9567a8a4523f3a2277dd8bd05608d8789ccec1307edb1595dc5237fe23a7a98",
+            "observed_sha256": "c9567a8a4523f3a2277dd8bd05608d8789ccec1307edb1595dc5237fe23a7a98",
+            "inventory_current_match": true,
+            "bytes": 19828
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/5b72028938bccfe94f5e3beaf0b9b4f80403f0eead5c4c39b7d6415b7cd63e0e.md",
+            "baseline_sha256": "e22e37a7f641f470df6b3821b7b82ecaaca087e97625286c2e4988ff3331aaf0",
+            "inventory_current_sha256": "e22e37a7f641f470df6b3821b7b82ecaaca087e97625286c2e4988ff3331aaf0",
+            "observed_sha256": "e22e37a7f641f470df6b3821b7b82ecaaca087e97625286c2e4988ff3331aaf0",
+            "inventory_current_match": true,
+            "bytes": 243160
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+            "baseline_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "observed_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_match": true,
+            "bytes": 10899
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/61fdae49e54a5d970a2a9f645f2b6485be9a4aecba9ac19b9a02b9f3af2c550e.md",
+            "baseline_sha256": "41152cb035a6d7510961d932994b0e7e616cea881654504eb7c5561afce3ea89",
+            "inventory_current_sha256": "41152cb035a6d7510961d932994b0e7e616cea881654504eb7c5561afce3ea89",
+            "observed_sha256": "41152cb035a6d7510961d932994b0e7e616cea881654504eb7c5561afce3ea89",
+            "inventory_current_match": true,
+            "bytes": 14787
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/6a4e0f62dfe40d44cdde056b8b3cadf179e3254c515050bc976b12d9e4c16ad2.md",
+            "baseline_sha256": "e776b4ff07b049bba6131b5342288121d11cc84442b36da9d850fa06f5ccfc13",
+            "inventory_current_sha256": "e776b4ff07b049bba6131b5342288121d11cc84442b36da9d850fa06f5ccfc13",
+            "observed_sha256": "e776b4ff07b049bba6131b5342288121d11cc84442b36da9d850fa06f5ccfc13",
+            "inventory_current_match": true,
+            "bytes": 38664
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/77f184c100c44c30a876cde081182624e8b4c3be7a59f8836be12f9cf7f113f6.md",
+            "baseline_sha256": "10e942b2269fc51b5947148992cc7d553f8c6fc86e20af5d46ef189968a3f379",
+            "inventory_current_sha256": "10e942b2269fc51b5947148992cc7d553f8c6fc86e20af5d46ef189968a3f379",
+            "observed_sha256": "10e942b2269fc51b5947148992cc7d553f8c6fc86e20af5d46ef189968a3f379",
+            "inventory_current_match": true,
+            "bytes": 10674
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/7b0b5b0589a2c3b11e3aa95025dc77cb4d61a8519051d87968ee5e02ac45205b.md",
+            "baseline_sha256": "c1f91124fcff33b25707a541b3e75ca857b0754fce7fa33b5a3b6730b354efe6",
+            "inventory_current_sha256": "c1f91124fcff33b25707a541b3e75ca857b0754fce7fa33b5a3b6730b354efe6",
+            "observed_sha256": "c1f91124fcff33b25707a541b3e75ca857b0754fce7fa33b5a3b6730b354efe6",
+            "inventory_current_match": true,
+            "bytes": 30062
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/852c1579c3911ddf99875855c1ff45b517886e8e42ed9baa448a3d83d09efb1e.md",
+            "baseline_sha256": "0719f6b8cedde85247c62988e78ca92cf91e4384e72a167fdbfa96e187ed21ad",
+            "inventory_current_sha256": "0719f6b8cedde85247c62988e78ca92cf91e4384e72a167fdbfa96e187ed21ad",
+            "observed_sha256": "0719f6b8cedde85247c62988e78ca92cf91e4384e72a167fdbfa96e187ed21ad",
+            "inventory_current_match": true,
+            "bytes": 18323
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+            "baseline_sha256": "b881de3b27aee49bfa0c69174deb3c658c4bcac56a46f7addd395b4adc1c03b8",
+            "inventory_current_sha256": "b881de3b27aee49bfa0c69174deb3c658c4bcac56a46f7addd395b4adc1c03b8",
+            "observed_sha256": "b881de3b27aee49bfa0c69174deb3c658c4bcac56a46f7addd395b4adc1c03b8",
+            "inventory_current_match": true,
+            "bytes": 20670
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/b73c7397442d62a757bec490fbf67678d3cd0a36c758345a0c8db2699ffe4b73.md",
+            "baseline_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "inventory_current_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "observed_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "inventory_current_match": true,
+            "bytes": 5463
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/bf7294541be621fec383525728c9af528212a6c053718704315454b605ede9d6.md",
+            "baseline_sha256": "1539fde6e6edb6505ff0bdd8da224643f8952d2c596a5353c8e7f54c5d4748f3",
+            "inventory_current_sha256": "1539fde6e6edb6505ff0bdd8da224643f8952d2c596a5353c8e7f54c5d4748f3",
+            "observed_sha256": "1539fde6e6edb6505ff0bdd8da224643f8952d2c596a5353c8e7f54c5d4748f3",
+            "inventory_current_match": true,
+            "bytes": 6603
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+            "baseline_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+            "inventory_current_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+            "observed_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+            "inventory_current_match": true,
+            "bytes": 5725
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/e4c8e721ee7fcf02cee71110b74ee0081f398f2b7e09a329431a5e3264dc415f.md",
+            "baseline_sha256": "66ed56f81637c29f08355c843dc8b7b0208f3a8ff5c9a040e8830994452e1e2c",
+            "inventory_current_sha256": "66ed56f81637c29f08355c843dc8b7b0208f3a8ff5c9a040e8830994452e1e2c",
+            "observed_sha256": "66ed56f81637c29f08355c843dc8b7b0208f3a8ff5c9a040e8830994452e1e2c",
+            "inventory_current_match": true,
+            "bytes": 29456
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/e940cc544e13db1a92676125ab004bc9e896318cbc52715d9d55982653d6eeec.md",
+            "baseline_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+            "inventory_current_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+            "observed_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+            "inventory_current_match": true,
+            "bytes": 2807
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/f659fd697a3e55f09dc7d27c7b958bc06ad1671a034bf82c900a2bbb40b0199c.md",
+            "baseline_sha256": "43f114e4e62bb51399fe893fe376be018c75de3a063a292284c45255a5d98d03",
+            "inventory_current_sha256": "43f114e4e62bb51399fe893fe376be018c75de3a063a292284c45255a5d98d03",
+            "observed_sha256": "43f114e4e62bb51399fe893fe376be018c75de3a063a292284c45255a5d98d03",
+            "inventory_current_match": true,
+            "bytes": 6122
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e/previous-projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+            "baseline_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "inventory_current_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "observed_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "inventory_current_match": true,
+            "bytes": 4305
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/",
+        "disposition": "protected-evidence",
+        "state": "Verified retained reindex preimage",
+        "owner": "Installed project memory backend maintenance",
+        "reading_route": "An exact owning transaction selects the preimage for verification or authorized recovery. Retain the original bytes and keep them outside current retrieval.",
+        "entry_conditions": "The selected completed replacement records these bytes as its exact prior projection. An earlier completed operation records the matching projection and index. Manual recovery follows the current exact journal and separate grant.",
+        "owner_receipts": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/manifest.json",
+            "sha256": "8150d7cb0a95a86b8c81424ee711f59f9c23ca0ca4ed6cf0839cd4fa1a526fa2",
+            "locator": "entries[].projection_path and projection_sha256"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e.json",
+            "sha256": "677c06244a489adc7baf3220b8674b617c8369a00f560c2475735b59ac7fb65e",
+            "locator": "status, effects, payload.before.projection, payload.before.index"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee.json",
+            "sha256": "0234a14dceba23feb8df83de2010825fb356fcdf2a7a1184c0caff4a578ecc2c",
+            "locator": "status, effects, after.projection, after.index"
+          }
+        ],
+        "files": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/019fb80b3a2a00d76ab87f94a52db1d59ec4b6de6d5d4a99e9644fb3783a58a6.md",
+            "baseline_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "observed_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_match": true,
+            "bytes": 14055
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/0910eabcfbd3c85f8dae2219ff4a4a64213817a82c19dd464089f440f0e2c9ab.md",
+            "baseline_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "observed_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_match": true,
+            "bytes": 3278
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/0e3f468ada3fb8ead82fbb4525e2cc33f7a8177f9ef90b7d96f02ed357602ed3.md",
+            "baseline_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "inventory_current_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "observed_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+            "inventory_current_match": true,
+            "bytes": 6380
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/15a254ead00456b18a408335bfab042c76232194677777ded3c9a4fccebdd5c4.md",
+            "baseline_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "inventory_current_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "observed_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+            "inventory_current_match": true,
+            "bytes": 5816
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/194a447c28d0cceed983fe948dcf7432905ae39b566bf66810cf54c7669bf6d4.md",
+            "baseline_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "observed_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_match": true,
+            "bytes": 15165
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/1a4fd3b5c7a9eb617815824216ed2437cd946fb6d42f026f73ceee0f0f104449.md",
+            "baseline_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "observed_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_match": true,
+            "bytes": 25688
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+            "baseline_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "inventory_current_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "observed_sha256": "82c7ede2cdbac36c410b764e81f1cb6674a89a24b63ffcb255d065f412d1ba9c",
+            "inventory_current_match": true,
+            "bytes": 15862
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/387b067fae372c063bb1deee127233f625cc1035d5b8c432fc97aa6f9578fc25.md",
+            "baseline_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "observed_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_match": true,
+            "bytes": 10579
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/40d1d35c5034159f93b6b8bbc2b6f7cd5db828394a323a152dabe1ebc69124a7.md",
+            "baseline_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "inventory_current_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "observed_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+            "inventory_current_match": true,
+            "bytes": 5509
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+            "baseline_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "observed_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_match": true,
+            "bytes": 5779
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/4c0935bfcdc463fb157dd0ca1b08bd58fe53acd74c921be2ac66a1faab057788.md",
+            "baseline_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "observed_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_match": true,
+            "bytes": 24658
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+            "baseline_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "observed_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_match": true,
+            "bytes": 10899
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/779dad9a0f53da5eec478b0b4031f44b3ea3703e311d213d605462fc8ab5ed4e.md",
+            "baseline_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "observed_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_match": true,
+            "bytes": 19280
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/797f58c3560022a63cf92ba3f2c668f12c0cd1b66a34e96609673fde5b2b4696.md",
+            "baseline_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "observed_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_match": true,
+            "bytes": 168627
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/9184dc9b1f4ec83a1d1d6e2fd090c3e71268b98d2b4e7657c85f2515825da93d.md",
+            "baseline_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "observed_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_match": true,
+            "bytes": 17890
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/96702691f9c5f9fee8b257361adb2327f6849f7d56d0136930bd275c973419b1.md",
+            "baseline_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "observed_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_match": true,
+            "bytes": 19299
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/a885bf3c3716d037b6fa2b614b20285ce5843fb7c8621ef0112826232d3271a0.md",
+            "baseline_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "observed_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_match": true,
+            "bytes": 9643
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+            "baseline_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "observed_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_match": true,
+            "bytes": 16005
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/b73c7397442d62a757bec490fbf67678d3cd0a36c758345a0c8db2699ffe4b73.md",
+            "baseline_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "inventory_current_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "observed_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+            "inventory_current_match": true,
+            "bytes": 5463
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+            "baseline_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "observed_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_match": true,
+            "bytes": 3919
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/dd3adbe9b391387aeeb0826ad7d3d8d25751241fb7bfbcb67658e8dc6aa2a03b.md",
+            "baseline_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "observed_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_match": true,
+            "bytes": 30352
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-86ed35c9716541d781a6bfaf78daa80e/previous-projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+            "baseline_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "inventory_current_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "observed_sha256": "da893a7f70f78c59d23aba0a9eae0496c82cd84ad63f42147c0f40486824e01d",
+            "inventory_current_match": true,
+            "bytes": 4305
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/",
+        "disposition": "protected-evidence",
+        "state": "Verified retained reindex preimage",
+        "owner": "Installed project memory backend maintenance",
+        "reading_route": "An exact owning transaction selects the preimage for verification or authorized recovery. Retain the original bytes and keep them outside current retrieval.",
+        "entry_conditions": "The selected completed replacement records these bytes as its exact prior projection. An earlier completed operation records the matching projection and index. Manual recovery follows the current exact journal and separate grant.",
+        "owner_receipts": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/manifest.json",
+            "sha256": "8c49f8e65951fcb376fee6ca8c2661c73b558aa1d10c56c30ed8d8b9cb59c4d6",
+            "locator": "entries[].projection_path and projection_sha256"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee.json",
+            "sha256": "0234a14dceba23feb8df83de2010825fb356fcdf2a7a1184c0caff4a578ecc2c",
+            "locator": "status, effects, payload.before.projection, payload.before.index"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-20c588788ccf408cb2fc05c7ff30894c.json",
+            "sha256": "94bb5a8d7a50c8b76d49a037f73b83641400a801c8feb7412159109ea62208fb",
+            "locator": "status, effects, after.projection, after.index"
+          }
+        ],
+        "files": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/019fb80b3a2a00d76ab87f94a52db1d59ec4b6de6d5d4a99e9644fb3783a58a6.md",
+            "baseline_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "observed_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_match": true,
+            "bytes": 14055
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/0910eabcfbd3c85f8dae2219ff4a4a64213817a82c19dd464089f440f0e2c9ab.md",
+            "baseline_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "observed_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_match": true,
+            "bytes": 3278
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/194a447c28d0cceed983fe948dcf7432905ae39b566bf66810cf54c7669bf6d4.md",
+            "baseline_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "observed_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_match": true,
+            "bytes": 15165
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/1a4fd3b5c7a9eb617815824216ed2437cd946fb6d42f026f73ceee0f0f104449.md",
+            "baseline_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "observed_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_match": true,
+            "bytes": 25688
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+            "baseline_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "observed_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_match": true,
+            "bytes": 10040
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/1fcb98435f95035347faff1c41366df3fc36789627fb79c85e155ee8e5c92d71.md",
+            "baseline_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "observed_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_match": true,
+            "bytes": 4700
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/387b067fae372c063bb1deee127233f625cc1035d5b8c432fc97aa6f9578fc25.md",
+            "baseline_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "observed_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_match": true,
+            "bytes": 10579
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+            "baseline_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "observed_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_match": true,
+            "bytes": 5779
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/4c0935bfcdc463fb157dd0ca1b08bd58fe53acd74c921be2ac66a1faab057788.md",
+            "baseline_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "observed_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_match": true,
+            "bytes": 24658
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+            "baseline_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "observed_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_match": true,
+            "bytes": 10899
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/779dad9a0f53da5eec478b0b4031f44b3ea3703e311d213d605462fc8ab5ed4e.md",
+            "baseline_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "observed_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_match": true,
+            "bytes": 19280
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/797f58c3560022a63cf92ba3f2c668f12c0cd1b66a34e96609673fde5b2b4696.md",
+            "baseline_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "observed_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_match": true,
+            "bytes": 168627
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/9184dc9b1f4ec83a1d1d6e2fd090c3e71268b98d2b4e7657c85f2515825da93d.md",
+            "baseline_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "observed_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_match": true,
+            "bytes": 17890
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/96702691f9c5f9fee8b257361adb2327f6849f7d56d0136930bd275c973419b1.md",
+            "baseline_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "observed_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_match": true,
+            "bytes": 19299
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/a885bf3c3716d037b6fa2b614b20285ce5843fb7c8621ef0112826232d3271a0.md",
+            "baseline_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "observed_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_match": true,
+            "bytes": 9643
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+            "baseline_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "observed_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_match": true,
+            "bytes": 16005
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/baa58dcb6759640ebcceec0d0af77dc1e28d1336cee2af4ccd2b2b1f48473eaa.md",
+            "baseline_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "observed_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_match": true,
+            "bytes": 4801
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+            "baseline_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "observed_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_match": true,
+            "bytes": 3919
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/dd3adbe9b391387aeeb0826ad7d3d8d25751241fb7bfbcb67658e8dc6aa2a03b.md",
+            "baseline_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "observed_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_match": true,
+            "bytes": 30352
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-ae1fea607fe14172af9b32b9972f74ee/previous-projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+            "baseline_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "observed_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_match": true,
+            "bytes": 3826
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/",
+        "disposition": "protected-evidence",
+        "state": "Verified retained reindex preimage",
+        "owner": "Installed project memory backend maintenance",
+        "reading_route": "An exact owning transaction selects the preimage for verification or authorized recovery. Retain the original bytes and keep them outside current retrieval.",
+        "entry_conditions": "The selected completed replacement records these bytes as its exact prior projection. An earlier completed operation records the matching projection and index. Manual recovery follows the current exact journal and separate grant.",
+        "owner_receipts": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/manifest.json",
+            "sha256": "b09d5ea7c57ab10c63416e484689a56c3d73616df3b18c1b6a311448aa0a9fe5",
+            "locator": "entries[].projection_path and projection_sha256"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e.json",
+            "sha256": "7b197d5f3da539857de8453d2bd550c651bc44833cf779316c42d1a0971867a3",
+            "locator": "status, effects, payload.before.projection, payload.before.index"
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-0db9d3855e264ae381fc5e92c39e2fc8.json",
+            "sha256": "d38bac3ff401c34573c62df79fb7a5ea25c30cdd008cb75c0507330a3b736315",
+            "locator": "status, effects, after.projection, after.index"
+          }
+        ],
+        "files": [
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/019fb80b3a2a00d76ab87f94a52db1d59ec4b6de6d5d4a99e9644fb3783a58a6.md",
+            "baseline_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "observed_sha256": "456a6d6db0e275d61f951c363f45b880c3fd6eb81342e64b12679d050b95d573",
+            "inventory_current_match": true,
+            "bytes": 14055
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/0910eabcfbd3c85f8dae2219ff4a4a64213817a82c19dd464089f440f0e2c9ab.md",
+            "baseline_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "observed_sha256": "f6759f74a961a2c7923152a58eefcf27ff7d2b5f995176b93b94229f5fe6541b",
+            "inventory_current_match": true,
+            "bytes": 3278
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/194a447c28d0cceed983fe948dcf7432905ae39b566bf66810cf54c7669bf6d4.md",
+            "baseline_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "observed_sha256": "90ad786efa5325992ae9b936ab7730f2ba34486404f70bbb9705e540b09d62db",
+            "inventory_current_match": true,
+            "bytes": 15165
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/1a4fd3b5c7a9eb617815824216ed2437cd946fb6d42f026f73ceee0f0f104449.md",
+            "baseline_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "observed_sha256": "d624d6fee5f5ad72b88a42bf88d8298821d6aa5dcdc7f298f9b87ce12dbdeca4",
+            "inventory_current_match": true,
+            "bytes": 25688
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+            "baseline_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "observed_sha256": "a81224ce613db84ec338491b4c1e14d6038bea1c66d67a9712b81526a191441e",
+            "inventory_current_match": true,
+            "bytes": 10040
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/1fcb98435f95035347faff1c41366df3fc36789627fb79c85e155ee8e5c92d71.md",
+            "baseline_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "observed_sha256": "456cdc8aed295c2c9c5802a3da5ff16fbad8a328291c23b5a9ae5c458a1ec299",
+            "inventory_current_match": true,
+            "bytes": 4700
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/387b067fae372c063bb1deee127233f625cc1035d5b8c432fc97aa6f9578fc25.md",
+            "baseline_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "observed_sha256": "db18f4e83c0c705605e78428389c74320a18e8f49082db22b019250e1f7b81bf",
+            "inventory_current_match": true,
+            "bytes": 10579
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+            "baseline_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "observed_sha256": "ceaba46c2cd47ddf45c483a5f5d88816a2173f5867a6ee6245376eecf2d278e3",
+            "inventory_current_match": true,
+            "bytes": 5779
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/4c0935bfcdc463fb157dd0ca1b08bd58fe53acd74c921be2ac66a1faab057788.md",
+            "baseline_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "observed_sha256": "b5deb256d91f34603417ae537acf7f44c86815270001397e5375c2df059b71ee",
+            "inventory_current_match": true,
+            "bytes": 24658
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+            "baseline_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "observed_sha256": "5a2da9f9fa8c4b7f9af7c13a4a285bb8766fae7316cacca198f6ea07945feac8",
+            "inventory_current_match": true,
+            "bytes": 10899
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/779dad9a0f53da5eec478b0b4031f44b3ea3703e311d213d605462fc8ab5ed4e.md",
+            "baseline_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "observed_sha256": "ed68c14cd1aaea471347e85a6235b38eac22169fce11da50fbe05e04373f4617",
+            "inventory_current_match": true,
+            "bytes": 19280
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/797f58c3560022a63cf92ba3f2c668f12c0cd1b66a34e96609673fde5b2b4696.md",
+            "baseline_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "observed_sha256": "30cc4cd6de1a438e9797fcbe63a6601304b980b9e038f97a755e04681912ae18",
+            "inventory_current_match": true,
+            "bytes": 168627
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/9184dc9b1f4ec83a1d1d6e2fd090c3e71268b98d2b4e7657c85f2515825da93d.md",
+            "baseline_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "observed_sha256": "5c8ce5862510cec2b77fb2950e5ae602d5aff0f18cda9080457b33e7cc92ea1b",
+            "inventory_current_match": true,
+            "bytes": 17890
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/96702691f9c5f9fee8b257361adb2327f6849f7d56d0136930bd275c973419b1.md",
+            "baseline_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "observed_sha256": "d70ff5e2036edfd3cecf02a052593870617d38b9c1eeae206d395935ef1fcd3f",
+            "inventory_current_match": true,
+            "bytes": 19299
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/a885bf3c3716d037b6fa2b614b20285ce5843fb7c8621ef0112826232d3271a0.md",
+            "baseline_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "observed_sha256": "0e6dddc705685839b7665e287521f1e95a2c557553d314e2524336056f19fa0a",
+            "inventory_current_match": true,
+            "bytes": 9643
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+            "baseline_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "observed_sha256": "d1c1481feefb87c62e43496481f5c2b77f3e213b4d4713217f75b8390884c462",
+            "inventory_current_match": true,
+            "bytes": 16005
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/baa58dcb6759640ebcceec0d0af77dc1e28d1336cee2af4ccd2b2b1f48473eaa.md",
+            "baseline_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "observed_sha256": "7abfc8b03c7d5d00881df9d7c214cdfb55842ba527dcbd0d9100f6253de152d3",
+            "inventory_current_match": true,
+            "bytes": 4801
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+            "baseline_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "observed_sha256": "27109020ae12f6ebab4c306d8dc9fe21a93ee065ede59f8bb45413df29fe7af0",
+            "inventory_current_match": true,
+            "bytes": 3919
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/dd3adbe9b391387aeeb0826ad7d3d8d25751241fb7bfbcb67658e8dc6aa2a03b.md",
+            "baseline_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "observed_sha256": "f88d7c0a0a4e4e57e0aa75cb583b00ba20232a66e83a0acb91ccdab000cdfdb6",
+            "inventory_current_match": true,
+            "bytes": 30352
+          },
+          {
+            "path": ".sys4ai/memory/maintenance/backend-e9c6803ec622443181819ad70a676a3e/previous-projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+            "baseline_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "observed_sha256": "545599463339b0a384c29f44a8e2edf9adceadc2c89dec1106555a2539697dcc",
+            "inventory_current_match": true,
+            "bytes": 3826
+          }
+        ]
+      }
+    ],
+    "current_projection": {
+      "prefix": ".sys4ai/memory/projection/",
+      "disposition": "stale-generated-output",
+      "state": "Verified committed bytes. Current inputs require owner reindex and certification.",
+      "owner": "Installed project memory backend maintenance",
+      "reading_route": "Current hybrid/semantic requests enter through the memory CLI and require current certificate, projection and index. The saved projection is backend input. Lexical search collects current permitted canonical documents without maintenance.",
+      "entry_conditions": "Require exact current project, config, renderer implementation hashes, permitted active documents and source identities, projection and index closure, completed maintenance, current backend certificate and pinned model files. Operational readiness requires the separate bounded backend check.",
+      "blocking_conditions": [
+        {
+          "code": "projection_config",
+          "path": "memory.yaml",
+          "recorded_sha256": "9730ebb172158e89d4bd4290d8de10bad979b688df30660bda740fead7b812ee",
+          "current_sha256": "8de8f3903b5c0e8dfe764dead758e072be8e0c42dfeef808ddfcc6f7602fd570"
+        },
+        {
+          "code": "backend_adapter_changed",
+          "path": ".agents/skills/memory/scripts/basic_memory_adapter.py",
+          "recorded_sha256": "6020b9e0619450da051febdc7f5ea6328cbd97647cb3ad38292c9e7e6fa699db",
+          "current_sha256": "883272f701c8deb2ed6295b9c16e8299c21f4c240eec89cc17c651b688a15239"
+        },
+        {
+          "code": "source_digest_drift",
+          "source_digest_counts": {
+            "matches saved digest": 19,
+            "digest changed": 7
+          },
+          "proof": "Checked the saved source digest of each exact manifest member. Output rows identify the affected entries by their opaque projected filename."
+        }
+      ],
+      "owner_decision": "Use memory.py reindex-payload before any separately granted exact reindex. Reindex requires current actor, grant, payload digest and owner lock. Then require fresh projection, index and backend evidence. Use backend-recover only for interrupted work. All six observed reindex journals are complete.",
+      "product_receipts": [
+        {
+          "path": ".sys4ai/memory/projection/manifest.json",
+          "sha256": "6952fb10a50733b290abf14786d2d6f22a0e8b796f3d2a845bf0858ce28d3d07",
+          "locator": "entries, config_sha256, implementation_inputs"
+        },
+        {
+          "path": ".sys4ai/memory/backend-config/certification.json",
+          "sha256": "2d5e2a647366877aafa1195ec02cab92b87bb2661043426ce62500b10a383c9a",
+          "locator": "operation_id, project_id, project_root, projection_sha256, profile_sha256, config_sha256, adapter_sha256, backend_config_sha256"
+        },
+        {
+          "path": ".sys4ai/memory/backend-config/config.json",
+          "sha256": "de426310aab8e17b4d333ed06b830e06b065d49b5b71e03e5c02be19c8fc0a7c"
+        },
+        {
+          "path": ".sys4ai/memory/maintenance/backend-631afc7642b4406381b237eb0143160e.json",
+          "sha256": "96dfe545eb76bd7d3a0f6a7c74e2402b7a10a04ac2e6eb13c2a4b856eedf7dd2",
+          "locator": "status, effects, payload.projection_manifest, after.projection"
+        },
+        {
+          "path": "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-after.json",
+          "sha256": "be4024f4bf52ca05aa70e034fe12190dd14cdc075a45a7307858de73caf01b85",
+          "locator": "components.projection, components.index and components.backend, status and error.code only"
+        }
+      ],
+      "saved_health": {
+        "projection": {
+          "status": "degraded",
+          "code": "projection_config"
+        },
+        "index": {
+          "status": "degraded",
+          "code": "projection_config"
+        },
+        "backend": {
+          "status": "degraded",
+          "code": "backend_adapter_changed"
+        }
+      },
+      "implementation_inputs_match": true,
+      "files": [
+        {
+          "path": ".sys4ai/memory/projection/0925c6ba247c6130be1eaa1bb5c5d30909e7d1ca054c0b888666b2a45a7e5686.md",
+          "baseline_sha256": "1b4e1d3aa0950ca2a381184ae89d2e2767f094b3eab0af45760f51b176be9b13",
+          "inventory_current_sha256": "1b4e1d3aa0950ca2a381184ae89d2e2767f094b3eab0af45760f51b176be9b13",
+          "observed_sha256": "1b4e1d3aa0950ca2a381184ae89d2e2767f094b3eab0af45760f51b176be9b13",
+          "inventory_current_match": true,
+          "bytes": 20211,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/0e3f468ada3fb8ead82fbb4525e2cc33f7a8177f9ef90b7d96f02ed357602ed3.md",
+          "baseline_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+          "inventory_current_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+          "observed_sha256": "0b48af64cbccee83bb325aab89be299002f35a444b88414cfd443690f38b9180",
+          "inventory_current_match": true,
+          "bytes": 6380,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/15a254ead00456b18a408335bfab042c76232194677777ded3c9a4fccebdd5c4.md",
+          "baseline_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+          "inventory_current_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+          "observed_sha256": "4a38385e6471ce9e385094e3458181cc341ef8828082f6efbae0bce79ff1a03f",
+          "inventory_current_match": true,
+          "bytes": 5816,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/1e894e1eaa9d3ad52623f492cd68be7a1ca8e00d0e075495b779975f997d86d2.md",
+          "baseline_sha256": "c01926ab511d5dae44ccd47d4e4f4ec0ccfc1392ac2f3aa586d64d58326cf6a9",
+          "inventory_current_sha256": "c01926ab511d5dae44ccd47d4e4f4ec0ccfc1392ac2f3aa586d64d58326cf6a9",
+          "observed_sha256": "c01926ab511d5dae44ccd47d4e4f4ec0ccfc1392ac2f3aa586d64d58326cf6a9",
+          "inventory_current_match": true,
+          "bytes": 17476,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/242b614cbfc9061286c69f33eadd99d815887cbd1253f9c87c08e22418293c0f.md",
+          "baseline_sha256": "ee0aea3b8c5b12051b2cc9ba3de68a2844f36f7e6bbe238bc54e8aeebcb1a60f",
+          "inventory_current_sha256": "ee0aea3b8c5b12051b2cc9ba3de68a2844f36f7e6bbe238bc54e8aeebcb1a60f",
+          "observed_sha256": "ee0aea3b8c5b12051b2cc9ba3de68a2844f36f7e6bbe238bc54e8aeebcb1a60f",
+          "inventory_current_match": true,
+          "bytes": 18567,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/2f96ba6e4b3c583f3e80f70b22482a3646311c12244d3ab542dfe37a4456734f.md",
+          "baseline_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+          "inventory_current_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+          "observed_sha256": "567eb75762d53609379893c785ca4d6cd49acefac9c04f226c8a23b17806f281",
+          "inventory_current_match": true,
+          "bytes": 3756,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/36801f3f0e6fa7b51ff9a9f4ee82d926c1656cfdd04df8d653d4d03c54147a37.md",
+          "baseline_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+          "inventory_current_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+          "observed_sha256": "84e927f0453dd4fe253ce1adfa43d9383ab40cfe7c13e422297148d607f8859c",
+          "inventory_current_match": true,
+          "bytes": 3046,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/40d1d35c5034159f93b6b8bbc2b6f7cd5db828394a323a152dabe1ebc69124a7.md",
+          "baseline_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+          "inventory_current_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+          "observed_sha256": "6a1f03ce0c8ace65cffd09a81d73952797dcc573a5d82122c3679a3ce723b1d9",
+          "inventory_current_match": true,
+          "bytes": 5509,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/459f886a3bbe26646e723b2fafb54dbfd61fab07a5ad010a3783c9bbf16765e0.md",
+          "baseline_sha256": "74c0fd90b4da9a0838fd595ffae40f6851cd290ee222c63172db47044cc67db9",
+          "inventory_current_sha256": "74c0fd90b4da9a0838fd595ffae40f6851cd290ee222c63172db47044cc67db9",
+          "observed_sha256": "74c0fd90b4da9a0838fd595ffae40f6851cd290ee222c63172db47044cc67db9",
+          "inventory_current_match": true,
+          "bytes": 4154,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/47e19cf6a59293f52474b395355859271b08508c4101f8be68d265d96648eff7.md",
+          "baseline_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+          "inventory_current_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+          "observed_sha256": "286297b985256d5199db0c3ab471cbe8794005ad8b6bf881ea2ac90bc6528f3d",
+          "inventory_current_match": true,
+          "bytes": 26404,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/5508312e4cbd3e08197d2c3348437c79d506c33d460d359209b7375a67ad5198.md",
+          "baseline_sha256": "9faace4de10b275babf0500513f7bead36a1f0d6ba77177d3f9ae4970b364249",
+          "inventory_current_sha256": "9faace4de10b275babf0500513f7bead36a1f0d6ba77177d3f9ae4970b364249",
+          "observed_sha256": "9faace4de10b275babf0500513f7bead36a1f0d6ba77177d3f9ae4970b364249",
+          "inventory_current_match": true,
+          "bytes": 19972,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/57a41ac7cdc93130037f57e044bff70997edcc21c9bd341e2a50c8aca5a5fb59.md",
+          "baseline_sha256": "6fb63e9821a304a2b3ab486967611641421fa65a2d8413ec59e9b246a3224dc2",
+          "inventory_current_sha256": "6fb63e9821a304a2b3ab486967611641421fa65a2d8413ec59e9b246a3224dc2",
+          "observed_sha256": "6fb63e9821a304a2b3ab486967611641421fa65a2d8413ec59e9b246a3224dc2",
+          "inventory_current_match": true,
+          "bytes": 10694,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/5b72028938bccfe94f5e3beaf0b9b4f80403f0eead5c4c39b7d6415b7cd63e0e.md",
+          "baseline_sha256": "049864949089eda4373332de29694bdd1f52ad6e2c07b54d15b2008a2147c067",
+          "inventory_current_sha256": "049864949089eda4373332de29694bdd1f52ad6e2c07b54d15b2008a2147c067",
+          "observed_sha256": "049864949089eda4373332de29694bdd1f52ad6e2c07b54d15b2008a2147c067",
+          "inventory_current_match": true,
+          "bytes": 243963,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/5dd1a6c0ee4815e80852f9de2511b2ee032aa75c71f54c76bd51516114e3678e.md",
+          "baseline_sha256": "55ccc595cc9f2e33122517539153a137412c87fbc89ba55ddb2c3aba01fa34ac",
+          "inventory_current_sha256": "55ccc595cc9f2e33122517539153a137412c87fbc89ba55ddb2c3aba01fa34ac",
+          "observed_sha256": "55ccc595cc9f2e33122517539153a137412c87fbc89ba55ddb2c3aba01fa34ac",
+          "inventory_current_match": true,
+          "bytes": 10958,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/61f92c9a85a13d6c48e3abecb0f89b4d79e5a227df497e3bfc20af9493aea8f5.md",
+          "baseline_sha256": "201b34f46781f5c3bee213f3fd19ad3319cdf9960c2653ccb30f33ae1b5713c9",
+          "inventory_current_sha256": "201b34f46781f5c3bee213f3fd19ad3319cdf9960c2653ccb30f33ae1b5713c9",
+          "observed_sha256": "201b34f46781f5c3bee213f3fd19ad3319cdf9960c2653ccb30f33ae1b5713c9",
+          "inventory_current_match": true,
+          "bytes": 38652,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/61fdae49e54a5d970a2a9f645f2b6485be9a4aecba9ac19b9a02b9f3af2c550e.md",
+          "baseline_sha256": "d24de70e42b4179fafddfc88267960f682d1ea392332f41311a31617d88e4ecc",
+          "inventory_current_sha256": "d24de70e42b4179fafddfc88267960f682d1ea392332f41311a31617d88e4ecc",
+          "observed_sha256": "d24de70e42b4179fafddfc88267960f682d1ea392332f41311a31617d88e4ecc",
+          "inventory_current_match": true,
+          "bytes": 14779,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/7b0b5b0589a2c3b11e3aa95025dc77cb4d61a8519051d87968ee5e02ac45205b.md",
+          "baseline_sha256": "9ad926d68d3ac313a76f5112f787a1f42330bad31982a1a6c53bd02dd90a6b17",
+          "inventory_current_sha256": "9ad926d68d3ac313a76f5112f787a1f42330bad31982a1a6c53bd02dd90a6b17",
+          "observed_sha256": "9ad926d68d3ac313a76f5112f787a1f42330bad31982a1a6c53bd02dd90a6b17",
+          "inventory_current_match": true,
+          "bytes": 30054,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/852c1579c3911ddf99875855c1ff45b517886e8e42ed9baa448a3d83d09efb1e.md",
+          "baseline_sha256": "1e6bafde5c38ed02d09fb57a07f6178384171bdc0b8583ef97d73a662a8c385b",
+          "inventory_current_sha256": "1e6bafde5c38ed02d09fb57a07f6178384171bdc0b8583ef97d73a662a8c385b",
+          "observed_sha256": "1e6bafde5c38ed02d09fb57a07f6178384171bdc0b8583ef97d73a662a8c385b",
+          "inventory_current_match": true,
+          "bytes": 18317,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/aa6af82b16c6c19a2f9177f3fe1630641f91d67a4c836b2e4a6e014f1d7d0009.md",
+          "baseline_sha256": "8b9a99a25d706f516a0acbc5afcf3503f5c37aff4a6d6f492a9d774eb81c7746",
+          "inventory_current_sha256": "8b9a99a25d706f516a0acbc5afcf3503f5c37aff4a6d6f492a9d774eb81c7746",
+          "observed_sha256": "8b9a99a25d706f516a0acbc5afcf3503f5c37aff4a6d6f492a9d774eb81c7746",
+          "inventory_current_match": true,
+          "bytes": 22553,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/b73c7397442d62a757bec490fbf67678d3cd0a36c758345a0c8db2699ffe4b73.md",
+          "baseline_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+          "inventory_current_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+          "observed_sha256": "d684a0d3d93911afd004826798414a7bb507f9ca271b56dac320ea6ddbb399ea",
+          "inventory_current_match": true,
+          "bytes": 5463,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/bf7294541be621fec383525728c9af528212a6c053718704315454b605ede9d6.md",
+          "baseline_sha256": "1abdda0ea2a356fa1f87572200dff3e86617573c0d730ea6980a2414a158b306",
+          "inventory_current_sha256": "1abdda0ea2a356fa1f87572200dff3e86617573c0d730ea6980a2414a158b306",
+          "observed_sha256": "1abdda0ea2a356fa1f87572200dff3e86617573c0d730ea6980a2414a158b306",
+          "inventory_current_match": true,
+          "bytes": 6587,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/c004d585d09c9f9750da03671d29d4f765c72ff1b30a44c8dfedf7d63acadd31.md",
+          "baseline_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+          "inventory_current_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+          "observed_sha256": "dd4b6304c91e9c12effbfb9f600da3a3c61c1099ee4ed9073b30d798da54933d",
+          "inventory_current_match": true,
+          "bytes": 5725,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/e4c8e721ee7fcf02cee71110b74ee0081f398f2b7e09a329431a5e3264dc415f.md",
+          "baseline_sha256": "881774351e1c836c91cc523102789cce6bff55f71236ac4bb8c9e25502096918",
+          "inventory_current_sha256": "881774351e1c836c91cc523102789cce6bff55f71236ac4bb8c9e25502096918",
+          "observed_sha256": "881774351e1c836c91cc523102789cce6bff55f71236ac4bb8c9e25502096918",
+          "inventory_current_match": true,
+          "bytes": 29448,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/e940cc544e13db1a92676125ab004bc9e896318cbc52715d9d55982653d6eeec.md",
+          "baseline_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+          "inventory_current_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+          "observed_sha256": "f9dc931d2c92e118e8ddee527ede8041307b9def66babc9ead1cd4d1e02c694f",
+          "inventory_current_match": true,
+          "bytes": 2807,
+          "canonical_source_digest_status": "matches saved digest"
+        },
+        {
+          "path": ".sys4ai/memory/projection/fb06f8b926c1ee0e3cee17b685a72c6492c13fa7940b3274d3e921603d993468.md",
+          "baseline_sha256": "93adc773bf7506211ecc6891305737f536741e701d17b03292f2e25ddff737f0",
+          "inventory_current_sha256": "93adc773bf7506211ecc6891305737f536741e701d17b03292f2e25ddff737f0",
+          "observed_sha256": "93adc773bf7506211ecc6891305737f536741e701d17b03292f2e25ddff737f0",
+          "inventory_current_match": true,
+          "bytes": 9713,
+          "canonical_source_digest_status": "digest changed"
+        },
+        {
+          "path": ".sys4ai/memory/projection/ff060cde2c120aa3ba928130c12d284db76746bbbcd9a42989126020d7c78d5b.md",
+          "baseline_sha256": "9f896770a4a53e1337e7cf23696e007d9cc79c9909a16ea6996062652052db66",
+          "inventory_current_sha256": "9f896770a4a53e1337e7cf23696e007d9cc79c9909a16ea6996062652052db66",
+          "observed_sha256": "9f896770a4a53e1337e7cf23696e007d9cc79c9909a16ea6996062652052db66",
+          "inventory_current_match": true,
+          "bytes": 6123,
+          "canonical_source_digest_status": "matches saved digest"
+        }
+      ]
+    },
+    "model_readme": {
+      "disposition": "external-dependency",
+      "state": "Verified pinned upstream artifact",
+      "owner": "Upstream Qdrant model repository for content. Installed memory backend owner for the exact locally selected profile.",
+      "reading_route": "The memory adapter verifies the pinned model cache manifest. This README enters as an upstream artifact checked for exact size and digest.",
+      "entry_conditions": "Profile basic-memory-v0.23.0 and model revision 52398278842ec682c6f32300af41344b1c0b0bb2 select an exact local artifact set. Authorized provisioning uses the profile. Public reads do not download or rewrite it.",
+      "verified_model_file_count": 8,
+      "profile": {
+        "path": "reference-assets/MEMORY-depo/profiles/basic-memory-v0.23.0.json",
+        "sha256": "c3d33e44260654427bfa32fdc6c346e78cb78e4fb64e0d45830fed0a148bcf17",
+        "locator": "model.files entry README.md, lines 1346-1358"
+      },
+      "historical_provisioning": {
+        "path": "Verification/aether-complete-initialization/manager/g2/memory-root-pilot.json",
+        "sha256": "611d7589f7476bdcae8244c2cc26eef70dd3341400572645ca360eac9e7b1475",
+        "locator": "profile_sha256 and status"
+      },
+      "files": [
+        {
+          "path": ".sys4ai/memory/model-cache/52398278842ec682c6f32300af41344b1c0b0bb2/README.md",
+          "baseline_sha256": "3bf78bc7cb0def03b30a901331fa50ace3ddf7d6e411d7089a8a2db64f066f03",
+          "inventory_current_sha256": "3bf78bc7cb0def03b30a901331fa50ace3ddf7d6e411d7089a8a2db64f066f03",
+          "observed_sha256": "3bf78bc7cb0def03b30a901331fa50ace3ddf7d6e411d7089a8a2db64f066f03",
+          "inventory_current_match": true,
+          "bytes": 907
+        }
+      ]
+    }
+  },
+  "physics": {
+    "contracts": [
+      {
+        "path": "tools/physics/run_confined.py",
+        "sha256": "a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6",
+        "locator": "NATIVE_SELECTION, _validate_profile, native_inventory, lines 120-121 and 171-235"
+      },
+      {
+        "path": "tools/physics/native_pdf.py",
+        "sha256": "db65da8ce1e4c5cf7ce91fc0cbc496f0d893acfaaa05a215ca542a50b663f332",
+        "locator": "SELECTION, lines 17-22"
+      },
+      {
+        "path": "docs/sys4ai-runtime.md",
+        "sha256": "42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7",
+        "locator": "Qualified Lean and Typst workflow, lines 236-246"
+      }
+    ],
+    "pinned_runtime_selection": {
+      "path": "control_records/physics/runtime-selection-four-module-r7.json",
+      "sha256": "b0cfa830185c29ed8dc1d610b144b0793acde29faea17a556075d7966e5e4bd3",
+      "locator": "downloads, prepared_file_inventory, typst.font_distribution"
+    },
+    "prepared_inventory": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/G5-RUNTIME/prepared-four-module-r7/prepared-inventory.json",
+      "sha256": "645dc36fe4efd549d56b50f241a74520c5bc4cd8101d9421ca42755d8f553741"
+    },
+    "downloads_receipt": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/downloads-complete.json",
+      "sha256": "5332379b5abe627f86124ca2da855a6c81548afe7b6e389461f49bcb83fc8c82"
+    },
+    "verification_boundary": "Verified all shard digests and the aggregate row lists for the three upstream distributions, plus the five selected current README bytes. Other live members and archive bytes, native execution and qualification are outside this check.",
+    "upstream_readmes": [
+      {
+        "prefix": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/",
+        "disposition": "external-dependency",
+        "state": "Verified upstream documentation bytes in selected prepared inventory",
+        "owner": "Lean 4 upstream release for content. Native physics runtime owner for the installed selection and inventory.",
+        "reading_route": "The native runtime verifier compares the exact selected inventory members. No project guidance entry uses these copies in the inspected native route.",
+        "entry_conditions": "Read the native runner and exact selection/profile. For actual run admission, apply the owning host, tool, qualification and complete runtime inventory gates. Verify exact upstream replacement through the native owner if a package changes.",
+        "recorded_distribution_archive": {
+          "path": ".sys4ai/physics/runtime/downloads/lean-4.34.0-darwin_aarch64.tar.zst",
+          "sha256": "69f263fa6e21bbc2466bbfb1affcd92479ee2714c883a07de548e099a5922932",
+          "version": "v4.34.0"
+        },
+        "prepared_inventory_group_sha256": "aa18a7f4d17d51e5d9156bcbd4d2c32fcf78f1477b835d6a1b1bf95c1f021e12",
+        "prepared_inventory_group_entries": 17711,
+        "files": [
+          {
+            "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/src/lean/Lean/Server/README.md",
+            "baseline_sha256": "afd3f700d54338c9d9cf62e8c39f49811a1126295fedcfa58322e5661f09c35b",
+            "inventory_current_sha256": "afd3f700d54338c9d9cf62e8c39f49811a1126295fedcfa58322e5661f09c35b",
+            "observed_sha256": "afd3f700d54338c9d9cf62e8c39f49811a1126295fedcfa58322e5661f09c35b",
+            "inventory_current_match": true,
+            "bytes": 9229,
+            "prepared_inventory_shard": {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/prepared-inventory/root-00-019.tsv",
+              "sha256": "6e8435b9bec27ad4b27f5158355cc5e43fe087564fcf36a2336b7277052a5781",
+              "line": 299
+            }
+          },
+          {
+            "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/src/lean/cmake/Modules/README.md",
+            "baseline_sha256": "e89b690b2e5656cc37273be146b4711f60e22a8c652a3b66fca06bc34667b4e1",
+            "inventory_current_sha256": "e89b690b2e5656cc37273be146b4711f60e22a8c652a3b66fca06bc34667b4e1",
+            "observed_sha256": "e89b690b2e5656cc37273be146b4711f60e22a8c652a3b66fca06bc34667b4e1",
+            "inventory_current_match": true,
+            "bytes": 743,
+            "prepared_inventory_shard": {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/prepared-inventory/root-00-020.tsv",
+              "sha256": "4a53c135c007bd2cca440532e761d0ec0c2a6bb5d88f320d586df3a80db9be77",
+              "line": 10
+            }
+          },
+          {
+            "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/src/lean/lake/README.md",
+            "baseline_sha256": "728a0b0795d630cbc64e2436d5a672cddcc553a96f844ba48f1f745ed4494d88",
+            "inventory_current_sha256": "728a0b0795d630cbc64e2436d5a672cddcc553a96f844ba48f1f745ed4494d88",
+            "observed_sha256": "728a0b0795d630cbc64e2436d5a672cddcc553a96f844ba48f1f745ed4494d88",
+            "inventory_current_match": true,
+            "bytes": 37953,
+            "prepared_inventory_shard": {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/prepared-inventory/root-00-020.tsv",
+              "sha256": "4a53c135c007bd2cca440532e761d0ec0c2a6bb5d88f320d586df3a80db9be77",
+              "line": 13
+            }
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/physics/runtime/typst-aarch64-apple-darwin/",
+        "disposition": "external-dependency",
+        "state": "Verified upstream documentation bytes in selected prepared inventory",
+        "owner": "Typst upstream release for content. Native physics runtime owner for the installed selection and inventory.",
+        "reading_route": "The native runtime verifier compares the exact selected inventory members. No project guidance entry uses these copies in the inspected native route.",
+        "entry_conditions": "Read the native runner and exact selection/profile. For actual run admission, apply the owning host, tool, qualification and complete runtime inventory gates. Verify exact upstream replacement through the native owner if a package changes.",
+        "recorded_distribution_archive": {
+          "path": ".sys4ai/physics/runtime/downloads/typst-aarch64-apple-darwin.tar.xz",
+          "sha256": "48f62ed034aa3a7978309579ac6ca00045e2ef0da73114e8af27cfd8e74dc05a",
+          "version": "v0.15.1"
+        },
+        "prepared_inventory_group_sha256": "dbdc33e006a0e3704e0ad848adefe33ff94832b6eb0285fbb46bd309925b08df",
+        "prepared_inventory_group_entries": 4,
+        "files": [
+          {
+            "path": ".sys4ai/physics/runtime/typst-aarch64-apple-darwin/README.md",
+            "baseline_sha256": "ddaf0de156f6a442c7f831202cd55583614df4cc3cfb4b16e95162c7eb11e653",
+            "inventory_current_sha256": "ddaf0de156f6a442c7f831202cd55583614df4cc3cfb4b16e95162c7eb11e653",
+            "observed_sha256": "ddaf0de156f6a442c7f831202cd55583614df4cc3cfb4b16e95162c7eb11e653",
+            "inventory_current_match": true,
+            "bytes": 12004,
+            "prepared_inventory_shard": {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/prepared-inventory/root-01-000.tsv",
+              "sha256": "dbdc33e006a0e3704e0ad848adefe33ff94832b6eb0285fbb46bd309925b08df",
+              "line": 3
+            }
+          }
+        ]
+      },
+      {
+        "prefix": ".sys4ai/physics/runtime/typst-assets-0.15.1/",
+        "disposition": "external-dependency",
+        "state": "Verified upstream documentation bytes in selected prepared inventory",
+        "owner": "Typst assets upstream crate for content. Native physics runtime owner for the installed selection and inventory.",
+        "reading_route": "The native runtime verifier compares the exact selected inventory members. No project guidance entry uses these copies in the inspected native route.",
+        "entry_conditions": "Read the native runner and exact selection/profile. For actual run admission, apply the owning host, tool, qualification and complete runtime inventory gates. Verify exact upstream replacement through the native owner if a package changes.",
+        "recorded_distribution_archive": {
+          "path": ".sys4ai/physics/runtime/downloads/typst-assets-0.15.1.crate",
+          "sha256": "bcee505dac6702dd1c5e65aa2e94a6179d19ee09e2e5637d7313db91765dc4e0",
+          "version": "typst-assets 0.15.1"
+        },
+        "prepared_inventory_group_sha256": "60ed1b5249e0bee94021a6ba305d08d947437e3a9e761a759b756d844dde5701",
+        "prepared_inventory_group_entries": 49,
+        "files": [
+          {
+            "path": ".sys4ai/physics/runtime/typst-assets-0.15.1/README.md",
+            "baseline_sha256": "d07d02980692a93b509f872c9f051e3661a3291f5b0019a861a171bd9c4f08b0",
+            "inventory_current_sha256": "d07d02980692a93b509f872c9f051e3661a3291f5b0019a861a171bd9c4f08b0",
+            "observed_sha256": "d07d02980692a93b509f872c9f051e3661a3291f5b0019a861a171bd9c4f08b0",
+            "inventory_current_match": true,
+            "bytes": 67,
+            "prepared_inventory_shard": {
+              "path": "Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/work/RUNTIME/prepared-inventory/root-02-000.tsv",
+              "sha256": "60ed1b5249e0bee94021a6ba305d08d947437e3a9e761a759b756d844dde5701",
+              "line": 8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "normal_entry_search": {
+      "searched_files": {
+        ".agents/skills": 153,
+        "tools": 21
+      },
+      "imports_of_test_candidates": [],
+      "reference_only_hints": [
+        {
+          "path": ".agents/skills/init-new-project/scripts/init_ontology_advanced.py",
+          "line": 31
+        }
+      ],
+      "scope": "Python AST imports, explicit test-path/test-runner references in listed normal source roots, selected fixture ASTs and package entry contracts. Test execution, arbitrary manual imports and other workspaces are unverified."
+    },
+    "contracts": [
+      {
+        "path": ".agents/skills/ontology/explorer/package.json",
+        "sha256": "ff9936a6af6c1d2939b60e00e043b6ad9f730b942dc233a80071f2368a66f70b",
+        "locator": "scripts.build and scripts.package:runtime"
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/BUILD.md",
+        "sha256": "92aafef444bb9d82f19ca93135676d397287dcd72b85bc5a4f50ab8374081e43",
+        "locator": "lines 3-29 and 75-85"
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/scripts/package-runtime.mjs",
+        "sha256": "fac999c88a374305606dfa65cca37cdd156c7609a3079a6013a461dd0df62271",
+        "locator": "buildInputs and publishRuntime, lines 78-104 and 257-278"
+      },
+      {
+        "path": ".agents/skills/init-new-project/scripts/init_ontology_advanced.py",
+        "sha256": "40c009d9f8a29090e12f0f11771865a9e5cded8e0a257c1a9727d6b706a9ebe9",
+        "locator": "RESOURCES and validate_static, lines 24-56"
+      }
+    ],
+    "representative_ast_and_entry": [
+      {
+        "path": ".agents/skills/agent-task/tests/test_intent_size.py",
+        "sha256": "90ca14338c17707148b42575df8224370cf789086fb135c10c8e692e8a48c86d",
+        "locator": "test and fixture methods"
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_foundation_policy.py",
+        "sha256": "b30732a112a47ebebfa53c1efa2ed63c8449f28cde05f38509be3b637cace508",
+        "locator": "PolicyTests and temporary fixture entry"
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_publication.py",
+        "sha256": "2e7ff64eaf2e00f54f965757ba985df5078e5886fc07b9b8410ebee15b6cdcf1",
+        "locator": "PublicationTests, NativeMemoryPublicationTests and ForkMemoryPublicationTests"
+      },
+      {
+        "path": "tests/physics/test_completed_edition_plan.py",
+        "sha256": "33103d702cd3ede2332c1f32c0654a00ca7af88807973cc71dfeaa27f711c829",
+        "locator": "CompletedEditionPlan reads retained evidence and writes a temporary root"
+      },
+      {
+        "path": "tests/physics/test_edition_publication.py",
+        "sha256": "c932a6455e6983ea8abc8d3646ce7488d54d2f8e8c3fa003b93fe2095256d068",
+        "locator": "fixture root and patched owner, lines 375-428"
+      }
+    ],
+    "files": [
+      {
+        "path": ".agents/skills/agent-task/tests/test_intent_size.py",
+        "baseline_sha256": "90ca14338c17707148b42575df8224370cf789086fb135c10c8e692e8a48c86d",
+        "inventory_current_sha256": "90ca14338c17707148b42575df8224370cf789086fb135c10c8e692e8a48c86d",
+        "observed_sha256": "90ca14338c17707148b42575df8224370cf789086fb135c10c8e692e8a48c86d",
+        "inventory_current_match": true,
+        "bytes": 6743,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 5
+      },
+      {
+        "path": ".agents/skills/agent-task/tests/test_orchestration_state.py",
+        "baseline_sha256": "df61cbd098c6e2e10b70a2cbdd4f1a9f03c48c7f4aae8ce6fab9bd30203945b0",
+        "inventory_current_sha256": "df61cbd098c6e2e10b70a2cbdd4f1a9f03c48c7f4aae8ce6fab9bd30203945b0",
+        "observed_sha256": "df61cbd098c6e2e10b70a2cbdd4f1a9f03c48c7f4aae8ce6fab9bd30203945b0",
+        "inventory_current_match": true,
+        "bytes": 78772,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 52
+      },
+      {
+        "path": ".agents/skills/agent-task/tests/test_task_encoding.py",
+        "baseline_sha256": "4fe213d1e9d40b3f91924c42742fb960d344b80242c1296f42cf7705f62f91f1",
+        "inventory_current_sha256": "4fe213d1e9d40b3f91924c42742fb960d344b80242c1296f42cf7705f62f91f1",
+        "observed_sha256": "4fe213d1e9d40b3f91924c42742fb960d344b80242c1296f42cf7705f62f91f1",
+        "inventory_current_match": true,
+        "bytes": 14156,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/agent-task/tests/test_task_state.py",
+        "baseline_sha256": "30fdf456dc026507f0b7445412a81cd2596d9dcfea9c9731c19eb6d39768fe95",
+        "inventory_current_sha256": "30fdf456dc026507f0b7445412a81cd2596d9dcfea9c9731c19eb6d39768fe95",
+        "observed_sha256": "30fdf456dc026507f0b7445412a81cd2596d9dcfea9c9731c19eb6d39768fe95",
+        "inventory_current_match": true,
+        "bytes": 53206,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 53
+      },
+      {
+        "path": ".agents/skills/collaborate/tests/test_installation.py",
+        "baseline_sha256": "a99a81cff82fa1194d117db63730681004e2d81f59d78d443dadcf5988ea08b0",
+        "inventory_current_sha256": "a99a81cff82fa1194d117db63730681004e2d81f59d78d443dadcf5988ea08b0",
+        "observed_sha256": "a99a81cff82fa1194d117db63730681004e2d81f59d78d443dadcf5988ea08b0",
+        "inventory_current_match": true,
+        "bytes": 3220,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 2
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_broker.py",
+        "baseline_sha256": "1d4433d1affd4a09afcb07947411c509a47d851dc0a60d8f88fdd4378b0eaf0a",
+        "inventory_current_sha256": "1d4433d1affd4a09afcb07947411c509a47d851dc0a60d8f88fdd4378b0eaf0a",
+        "observed_sha256": "1d4433d1affd4a09afcb07947411c509a47d851dc0a60d8f88fdd4378b0eaf0a",
+        "inventory_current_match": true,
+        "bytes": 45857,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 24
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_delivery.py",
+        "baseline_sha256": "10b3da2a424ee41c5c0847c32c6aebfac958ba86389cceada9da64fe802b62c9",
+        "inventory_current_sha256": "10b3da2a424ee41c5c0847c32c6aebfac958ba86389cceada9da64fe802b62c9",
+        "observed_sha256": "10b3da2a424ee41c5c0847c32c6aebfac958ba86389cceada9da64fe802b62c9",
+        "inventory_current_match": true,
+        "bytes": 35115,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 30
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_direct_owner_routes.py",
+        "baseline_sha256": "568e46f7dee5c530b23509e595d5257b1d154af573470d463a5c850532af41ae",
+        "inventory_current_sha256": "568e46f7dee5c530b23509e595d5257b1d154af573470d463a5c850532af41ae",
+        "observed_sha256": "568e46f7dee5c530b23509e595d5257b1d154af573470d463a5c850532af41ae",
+        "inventory_current_match": true,
+        "bytes": 5827,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_foundation_policy.py",
+        "baseline_sha256": "b30732a112a47ebebfa53c1efa2ed63c8449f28cde05f38509be3b637cace508",
+        "inventory_current_sha256": "b30732a112a47ebebfa53c1efa2ed63c8449f28cde05f38509be3b637cace508",
+        "observed_sha256": "b30732a112a47ebebfa53c1efa2ed63c8449f28cde05f38509be3b637cace508",
+        "inventory_current_match": true,
+        "bytes": 5802,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_foundation_roles.py",
+        "baseline_sha256": "9621be1adf4c0c8bfc9bdfa78acbb13a5ce337cb5b7abfa21707a085ec046692",
+        "inventory_current_sha256": "9621be1adf4c0c8bfc9bdfa78acbb13a5ce337cb5b7abfa21707a085ec046692",
+        "observed_sha256": "9621be1adf4c0c8bfc9bdfa78acbb13a5ce337cb5b7abfa21707a085ec046692",
+        "inventory_current_match": true,
+        "bytes": 1974,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 2
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_native_protocol.py",
+        "baseline_sha256": "c53c6b44652f95fd0eafd562783c95e73b7ee54617d10fe79fd979aba1c92103",
+        "inventory_current_sha256": "c53c6b44652f95fd0eafd562783c95e73b7ee54617d10fe79fd979aba1c92103",
+        "observed_sha256": "c53c6b44652f95fd0eafd562783c95e73b7ee54617d10fe79fd979aba1c92103",
+        "inventory_current_match": true,
+        "bytes": 77987,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 52
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_retained_application.py",
+        "baseline_sha256": "2c71a9ef9a45cef7f0552d29a166e4158522c2a10c755e29053bfaed9aefb56d",
+        "inventory_current_sha256": "2c71a9ef9a45cef7f0552d29a166e4158522c2a10c755e29053bfaed9aefb56d",
+        "observed_sha256": "2c71a9ef9a45cef7f0552d29a166e4158522c2a10c755e29053bfaed9aefb56d",
+        "inventory_current_match": true,
+        "bytes": 13552,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_runtime_lifecycle.py",
+        "baseline_sha256": "f9c361be798124a9ac2a58f0ec1f7751505a39b55c5850f094b69ffde385a9d3",
+        "inventory_current_sha256": "f9c361be798124a9ac2a58f0ec1f7751505a39b55c5850f094b69ffde385a9d3",
+        "observed_sha256": "f9c361be798124a9ac2a58f0ec1f7751505a39b55c5850f094b69ffde385a9d3",
+        "inventory_current_match": true,
+        "bytes": 14662,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_supported_application.py",
+        "baseline_sha256": "ebcdd26f2cdfdb9e877b6c4d6bb52bf48109baaead3f445f092c749b77b5eddb",
+        "inventory_current_sha256": "ebcdd26f2cdfdb9e877b6c4d6bb52bf48109baaead3f445f092c749b77b5eddb",
+        "observed_sha256": "ebcdd26f2cdfdb9e877b6c4d6bb52bf48109baaead3f445f092c749b77b5eddb",
+        "inventory_current_match": true,
+        "bytes": 12647,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 5
+      },
+      {
+        "path": ".agents/skills/curate/tests/test_supported_workflows.py",
+        "baseline_sha256": "b1cd9f8daf93d4e60e47cc257e6df3a81f62a3dcc17cbb0738b034f5cc33ad13",
+        "inventory_current_sha256": "b1cd9f8daf93d4e60e47cc257e6df3a81f62a3dcc17cbb0738b034f5cc33ad13",
+        "observed_sha256": "b1cd9f8daf93d4e60e47cc257e6df3a81f62a3dcc17cbb0738b034f5cc33ad13",
+        "inventory_current_match": true,
+        "bytes": 25174,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_advanced_ontology_adoption.py",
+        "baseline_sha256": "1fd28183ffecc59cb01bccd44ede28afe19862af186f48661884736544944dd1",
+        "inventory_current_sha256": "1fd28183ffecc59cb01bccd44ede28afe19862af186f48661884736544944dd1",
+        "observed_sha256": "1fd28183ffecc59cb01bccd44ede28afe19862af186f48661884736544944dd1",
+        "inventory_current_match": true,
+        "bytes": 6964,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_advanced_ontology_recovery.py",
+        "baseline_sha256": "59c57c27404e4bbeb41e30a75912c1fbcc20f0bc68d50b10090fd67d51eb2dca",
+        "inventory_current_sha256": "59c57c27404e4bbeb41e30a75912c1fbcc20f0bc68d50b10090fd67d51eb2dca",
+        "observed_sha256": "59c57c27404e4bbeb41e30a75912c1fbcc20f0bc68d50b10090fd67d51eb2dca",
+        "inventory_current_match": true,
+        "bytes": 3755,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_automatic_capture.py",
+        "baseline_sha256": "50a51fea2433a5f46d874abcea468dd64b495392b6fd86c504db1ae180c78e2d",
+        "inventory_current_sha256": "50a51fea2433a5f46d874abcea468dd64b495392b6fd86c504db1ae180c78e2d",
+        "observed_sha256": "50a51fea2433a5f46d874abcea468dd64b495392b6fd86c504db1ae180c78e2d",
+        "inventory_current_match": true,
+        "bytes": 9552,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_collaboration_setup.py",
+        "baseline_sha256": "b6ca8e9109ef1929614f1f58e15784b02916e34f4fad1316568251621a10954c",
+        "inventory_current_sha256": "b6ca8e9109ef1929614f1f58e15784b02916e34f4fad1316568251621a10954c",
+        "observed_sha256": "b6ca8e9109ef1929614f1f58e15784b02916e34f4fad1316568251621a10954c",
+        "inventory_current_match": true,
+        "bytes": 8763,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_curator_adoption.py",
+        "baseline_sha256": "1970d182f0f8d92bcabd8a296cc06f0732d6831af39838d91ed482226c40c168",
+        "inventory_current_sha256": "1970d182f0f8d92bcabd8a296cc06f0732d6831af39838d91ed482226c40c168",
+        "observed_sha256": "1970d182f0f8d92bcabd8a296cc06f0732d6831af39838d91ed482226c40c168",
+        "inventory_current_match": true,
+        "bytes": 12524,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_curator_recovery.py",
+        "baseline_sha256": "58f2f2c29b7d608d1242d08e284c3956cc2ea34dab09bc63400336bbeffd1f29",
+        "inventory_current_sha256": "58f2f2c29b7d608d1242d08e284c3956cc2ea34dab09bc63400336bbeffd1f29",
+        "observed_sha256": "58f2f2c29b7d608d1242d08e284c3956cc2ea34dab09bc63400336bbeffd1f29",
+        "inventory_current_match": true,
+        "bytes": 3743,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 1
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_curator_setup.py",
+        "baseline_sha256": "f2e8a27321f45f3db724fe78fccd75e8f0cec8f61456c92158e11f42d478d2d6",
+        "inventory_current_sha256": "f2e8a27321f45f3db724fe78fccd75e8f0cec8f61456c92158e11f42d478d2d6",
+        "observed_sha256": "f2e8a27321f45f3db724fe78fccd75e8f0cec8f61456c92158e11f42d478d2d6",
+        "inventory_current_match": true,
+        "bytes": 8709,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 2
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_end_to_end.py",
+        "baseline_sha256": "c045835361b12db591301c9ff14aa9b5a6f91e881c780210936299748b1a13b5",
+        "inventory_current_sha256": "c045835361b12db591301c9ff14aa9b5a6f91e881c780210936299748b1a13b5",
+        "observed_sha256": "c045835361b12db591301c9ff14aa9b5a6f91e881c780210936299748b1a13b5",
+        "inventory_current_match": true,
+        "bytes": 6054,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 1
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_initializer.py",
+        "baseline_sha256": "0d196968787d0a3fa5f1cebbb581833cc4c26746899c6ef22f3f3caa57e80a1d",
+        "inventory_current_sha256": "0d196968787d0a3fa5f1cebbb581833cc4c26746899c6ef22f3f3caa57e80a1d",
+        "observed_sha256": "0d196968787d0a3fa5f1cebbb581833cc4c26746899c6ef22f3f3caa57e80a1d",
+        "inventory_current_match": true,
+        "bytes": 32012,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 18
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_integrated_setup.py",
+        "baseline_sha256": "4dcb012df148096ee2e496bd2962ae9eefb258a7f54974055c3087722747f9b6",
+        "inventory_current_sha256": "4dcb012df148096ee2e496bd2962ae9eefb258a7f54974055c3087722747f9b6",
+        "observed_sha256": "4dcb012df148096ee2e496bd2962ae9eefb258a7f54974055c3087722747f9b6",
+        "inventory_current_match": true,
+        "bytes": 17361,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_learning_adoption.py",
+        "baseline_sha256": "e9613870a0d870ac2c715131b82a1e950b9f8c5cc42c5f34f8f382c0a414a784",
+        "inventory_current_sha256": "e9613870a0d870ac2c715131b82a1e950b9f8c5cc42c5f34f8f382c0a414a784",
+        "observed_sha256": "e9613870a0d870ac2c715131b82a1e950b9f8c5cc42c5f34f8f382c0a414a784",
+        "inventory_current_match": true,
+        "bytes": 19140,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 10
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_learning_editions.py",
+        "baseline_sha256": "4b016a1212aa778857fffccbec437c6c3601ed3d3b69a8d94b3bc62a3396a385",
+        "inventory_current_sha256": "4b016a1212aa778857fffccbec437c6c3601ed3d3b69a8d94b3bc62a3396a385",
+        "observed_sha256": "4b016a1212aa778857fffccbec437c6c3601ed3d3b69a8d94b3bc62a3396a385",
+        "inventory_current_match": true,
+        "bytes": 9792,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_licensing.py",
+        "baseline_sha256": "123d2d0de797e1bd8b615a300c380c2b652bc12baa968b0e2b6897afce2d9fb6",
+        "inventory_current_sha256": "123d2d0de797e1bd8b615a300c380c2b652bc12baa968b0e2b6897afce2d9fb6",
+        "observed_sha256": "123d2d0de797e1bd8b615a300c380c2b652bc12baa968b0e2b6897afce2d9fb6",
+        "inventory_current_match": true,
+        "bytes": 12492,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_memory_editions.py",
+        "baseline_sha256": "d09797d9d8c5ce4557769bbb622b08b1882b31662ae9d86b3fbf843f8f4c1bbf",
+        "inventory_current_sha256": "d09797d9d8c5ce4557769bbb622b08b1882b31662ae9d86b3fbf843f8f4c1bbf",
+        "observed_sha256": "d09797d9d8c5ce4557769bbb622b08b1882b31662ae9d86b3fbf843f8f4c1bbf",
+        "inventory_current_match": true,
+        "bytes": 14815,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_ontology_adoption.py",
+        "baseline_sha256": "b470c4e4213638d807f2ff0b7d0a4b3921322babe64ee62174eda8ad977a9d90",
+        "inventory_current_sha256": "b470c4e4213638d807f2ff0b7d0a4b3921322babe64ee62174eda8ad977a9d90",
+        "observed_sha256": "b470c4e4213638d807f2ff0b7d0a4b3921322babe64ee62174eda8ad977a9d90",
+        "inventory_current_match": true,
+        "bytes": 8989,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_ontology_recovery.py",
+        "baseline_sha256": "11c3681a994fdc66cea1b9eaa3bc9f9ef64996429370aecd71916865d8a25dae",
+        "inventory_current_sha256": "11c3681a994fdc66cea1b9eaa3bc9f9ef64996429370aecd71916865d8a25dae",
+        "observed_sha256": "11c3681a994fdc66cea1b9eaa3bc9f9ef64996429370aecd71916865d8a25dae",
+        "inventory_current_match": true,
+        "bytes": 7361,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 4
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_ontology_setup.py",
+        "baseline_sha256": "abe9f6763149d9a6b590b7ad2b085249a1a597b5c8e0b487e7a2bffb5b2382e6",
+        "inventory_current_sha256": "abe9f6763149d9a6b590b7ad2b085249a1a597b5c8e0b487e7a2bffb5b2382e6",
+        "observed_sha256": "abe9f6763149d9a6b590b7ad2b085249a1a597b5c8e0b487e7a2bffb5b2382e6",
+        "inventory_current_match": true,
+        "bytes": 7452,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_project_app_adoption.py",
+        "baseline_sha256": "00c616d178d1eb0114c1a18c0c910bb74e5744af7a75cc7087cebe56afaa7ab5",
+        "inventory_current_sha256": "00c616d178d1eb0114c1a18c0c910bb74e5744af7a75cc7087cebe56afaa7ab5",
+        "observed_sha256": "00c616d178d1eb0114c1a18c0c910bb74e5744af7a75cc7087cebe56afaa7ab5",
+        "inventory_current_match": true,
+        "bytes": 6235,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 1
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_role_case_editions.py",
+        "baseline_sha256": "a593f8cf833f0180d6db69429785be55213ac3c337e02a07063a0554a8702e57",
+        "inventory_current_sha256": "a593f8cf833f0180d6db69429785be55213ac3c337e02a07063a0554a8702e57",
+        "observed_sha256": "a593f8cf833f0180d6db69429785be55213ac3c337e02a07063a0554a8702e57",
+        "inventory_current_match": true,
+        "bytes": 12522,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 10
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_setup_recovery.py",
+        "baseline_sha256": "9e5f97f0bd755b72ae62f3079d74864446dad83e3e0fca0f6f340962aa9729a7",
+        "inventory_current_sha256": "9e5f97f0bd755b72ae62f3079d74864446dad83e3e0fca0f6f340962aa9729a7",
+        "observed_sha256": "9e5f97f0bd755b72ae62f3079d74864446dad83e3e0fca0f6f340962aa9729a7",
+        "inventory_current_match": true,
+        "bytes": 26453,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 17
+      },
+      {
+        "path": ".agents/skills/init-new-project/tests/test_static_readiness.py",
+        "baseline_sha256": "395886e8105c4647e91ab217844d684a8950ac1d6fffc76656cb1c1cc2793113",
+        "inventory_current_sha256": "395886e8105c4647e91ab217844d684a8950ac1d6fffc76656cb1c1cc2793113",
+        "observed_sha256": "395886e8105c4647e91ab217844d684a8950ac1d6fffc76656cb1c1cc2793113",
+        "inventory_current_match": true,
+        "bytes": 10894,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/manage-subagent-roles/tests/test_role_catalog.py",
+        "baseline_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+        "inventory_current_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+        "observed_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+        "inventory_current_match": true,
+        "bytes": 61152,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 76
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_automatic_capture.py",
+        "baseline_sha256": "885117a8f3cbc0b720656d8fa02e1a4511d5d42720096987f7ef1f457a3840f2",
+        "inventory_current_sha256": "885117a8f3cbc0b720656d8fa02e1a4511d5d42720096987f7ef1f457a3840f2",
+        "observed_sha256": "885117a8f3cbc0b720656d8fa02e1a4511d5d42720096987f7ef1f457a3840f2",
+        "inventory_current_match": true,
+        "bytes": 5770,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_basic_memory_adapter.py",
+        "baseline_sha256": "4c63c9d4b8026ed0cc8de042747b452f2daa97f5b261d9d3b82ab0b89e83f867",
+        "inventory_current_sha256": "4c63c9d4b8026ed0cc8de042747b452f2daa97f5b261d9d3b82ab0b89e83f867",
+        "observed_sha256": "4c63c9d4b8026ed0cc8de042747b452f2daa97f5b261d9d3b82ab0b89e83f867",
+        "inventory_current_match": true,
+        "bytes": 15176,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 18
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_core.py",
+        "baseline_sha256": "5e014d72a3713a5d012e8e7f181d61825bbb781221ce1aaf3a1ce2092edd899c",
+        "inventory_current_sha256": "5e014d72a3713a5d012e8e7f181d61825bbb781221ce1aaf3a1ce2092edd899c",
+        "observed_sha256": "5e014d72a3713a5d012e8e7f181d61825bbb781221ce1aaf3a1ce2092edd899c",
+        "inventory_current_match": true,
+        "bytes": 13126,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 10
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_health_evidence.py",
+        "baseline_sha256": "a5b0a732662fbdbd806286c54a1abf76815bfaead452f1479ab98ec595bef58e",
+        "inventory_current_sha256": "a5b0a732662fbdbd806286c54a1abf76815bfaead452f1479ab98ec595bef58e",
+        "observed_sha256": "a5b0a732662fbdbd806286c54a1abf76815bfaead452f1479ab98ec595bef58e",
+        "inventory_current_match": true,
+        "bytes": 35086,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 17
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_learning_integration.py",
+        "baseline_sha256": "a3cd2ca3f0724761b5aaa113433f73ed73d8225c56b1726879379e77dc5bc91d",
+        "inventory_current_sha256": "a3cd2ca3f0724761b5aaa113433f73ed73d8225c56b1726879379e77dc5bc91d",
+        "observed_sha256": "a3cd2ca3f0724761b5aaa113433f73ed73d8225c56b1726879379e77dc5bc91d",
+        "inventory_current_match": true,
+        "bytes": 23099,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 11
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_normalization.py",
+        "baseline_sha256": "b3bdedfc301ee6c9555dda3c95861fb186d6540cb44fde03dd5b0879135303b3",
+        "inventory_current_sha256": "b3bdedfc301ee6c9555dda3c95861fb186d6540cb44fde03dd5b0879135303b3",
+        "observed_sha256": "b3bdedfc301ee6c9555dda3c95861fb186d6540cb44fde03dd5b0879135303b3",
+        "inventory_current_match": true,
+        "bytes": 4132,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 4
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_publication.py",
+        "baseline_sha256": "2e7ff64eaf2e00f54f965757ba985df5078e5886fc07b9b8410ebee15b6cdcf1",
+        "inventory_current_sha256": "2e7ff64eaf2e00f54f965757ba985df5078e5886fc07b9b8410ebee15b6cdcf1",
+        "observed_sha256": "2e7ff64eaf2e00f54f965757ba985df5078e5886fc07b9b8410ebee15b6cdcf1",
+        "inventory_current_match": true,
+        "bytes": 16004,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 13
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_release_workflows.py",
+        "baseline_sha256": "705bfed0382a4e705f61283169509a16793e0ecd5d56034ef70761369d3dc570",
+        "inventory_current_sha256": "705bfed0382a4e705f61283169509a16793e0ecd5d56034ef70761369d3dc570",
+        "observed_sha256": "705bfed0382a4e705f61283169509a16793e0ecd5d56034ef70761369d3dc570",
+        "inventory_current_match": true,
+        "bytes": 12061,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 2
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_retrieval.py",
+        "baseline_sha256": "c3ab08186c21c4901c87883d1916677661af814eec941d2d8fcbeaa5b2ce1614",
+        "inventory_current_sha256": "c3ab08186c21c4901c87883d1916677661af814eec941d2d8fcbeaa5b2ce1614",
+        "observed_sha256": "c3ab08186c21c4901c87883d1916677661af814eec941d2d8fcbeaa5b2ce1614",
+        "inventory_current_match": true,
+        "bytes": 6176,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/memory/tests/test_task_integration.py",
+        "baseline_sha256": "0b154b070346d7aaff63a0efd538ad566dcbd994154d1c7175add775568bf30d",
+        "inventory_current_sha256": "0b154b070346d7aaff63a0efd538ad566dcbd994154d1c7175add775568bf30d",
+        "observed_sha256": "0b154b070346d7aaff63a0efd538ad566dcbd994154d1c7175add775568bf30d",
+        "inventory_current_match": true,
+        "bytes": 8294,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 7
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/tests/frontend/build.py",
+        "baseline_sha256": "e225e4e24da9a7c56f1574ed63d2e701ed112af636fe867fc99adf8914cebe7f",
+        "inventory_current_sha256": "e225e4e24da9a7c56f1574ed63d2e701ed112af636fe867fc99adf8914cebe7f",
+        "observed_sha256": "e225e4e24da9a7c56f1574ed63d2e701ed112af636fe867fc99adf8914cebe7f",
+        "inventory_current_match": true,
+        "bytes": 5202,
+        "disposition": "historical-maintenance-helper",
+        "state": "defines legacy depot build and publish route",
+        "test_function_count": 0,
+        "route": "This is a historical developer build helper. It stages npm build and package:runtime, then invokes an exact embedded publisher against the historical SKILLS-depo/ontology/explorer/assets destination. Under its installed location Path(__file__).resolve().parents[5] resolves to .agents. The derived .agents/SKILLS-depo/ontology/explorer source is absent. No live invocation is evidenced. If a live depot use is claimed, obtain an exact current owner receipt before counting it.",
+        "source_locator": "lines 1-8, 28-47, 49-67",
+        "current_live_route": "Unknown outside the inspected installed normal entry. The legacy source target is absent at this location."
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/tests/frontend/deliver.py",
+        "baseline_sha256": "5d6fad15cb5c842fba2eb2b8b7a0c5cf8c46889fa0e74f35d8557cc598d87a45",
+        "inventory_current_sha256": "5d6fad15cb5c842fba2eb2b8b7a0c5cf8c46889fa0e74f35d8557cc598d87a45",
+        "observed_sha256": "5d6fad15cb5c842fba2eb2b8b7a0c5cf8c46889fa0e74f35d8557cc598d87a45",
+        "inventory_current_match": true,
+        "bytes": 11871,
+        "disposition": "verification-helper",
+        "state": "produces historical verification records",
+        "test_function_count": 0,
+        "route": "Its fixed historical depot inputs select previously built assets and qualifications. It writes JSON delivery evidence under Verification/project-knowledge-explorer-first-release/frontend-tests when run by that old workflow. Its HANDOFF.md is referenced evidence. No live guidance output is evidenced.",
+        "source_locator": "lines 4-19, 40-65"
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/tests/frontend/host-advanced.py",
+        "baseline_sha256": "1886259bbb345171d26821233b4512e6827472f188867eb6e844815254441d4d",
+        "inventory_current_sha256": "1886259bbb345171d26821233b4512e6827472f188867eb6e844815254441d4d",
+        "observed_sha256": "1886259bbb345171d26821233b4512e6827472f188867eb6e844815254441d4d",
+        "inventory_current_match": true,
+        "bytes": 5984,
+        "disposition": "verification-helper",
+        "state": "runs explicitly selected disposable browser fixture",
+        "test_function_count": 0,
+        "route": "The standalone executor imports test service fixtures, stages a disposable browser job, and reports verification. No normal project reader invokes this executor.",
+        "source_locator": "lines 1-25, 60-69, 94-102"
+      },
+      {
+        "path": ".agents/skills/ontology/explorer/tests/frontend/prepare-browser.py",
+        "baseline_sha256": "15b39e3c7d1fdb7c85dff14630b7c820900ed3911c49de21feaef1fe397a3c28",
+        "inventory_current_sha256": "15b39e3c7d1fdb7c85dff14630b7c820900ed3911c49de21feaef1fe397a3c28",
+        "observed_sha256": "15b39e3c7d1fdb7c85dff14630b7c820900ed3911c49de21feaef1fe397a3c28",
+        "inventory_current_match": true,
+        "bytes": 4759,
+        "disposition": "verification-helper",
+        "state": "stages browser verification fixtures and job receipts",
+        "test_function_count": 0,
+        "route": "The standalone helper writes temporary fixture/driver/input files and JSON job metadata for the review route. It does not enter the production package build or reader.",
+        "source_locator": "lines 1-8, 18-40"
+      },
+      {
+        "path": ".agents/skills/ontology/tests/explorer_support.py",
+        "baseline_sha256": "c41e45aeb143e6d8203e4178730ac8bd1ffe34a4472bbba11bd23a7ad928aaba",
+        "inventory_current_sha256": "c41e45aeb143e6d8203e4178730ac8bd1ffe34a4472bbba11bd23a7ad928aaba",
+        "observed_sha256": "c41e45aeb143e6d8203e4178730ac8bd1ffe34a4472bbba11bd23a7ad928aaba",
+        "inventory_current_match": true,
+        "bytes": 18585,
+        "disposition": "test-support",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 0,
+        "route": "Fixture setup/preview for the ontology test harness."
+      },
+      {
+        "path": ".agents/skills/ontology/tests/support.py",
+        "baseline_sha256": "285ec969665bd51035e16db7c9dccdf4db43c1cfa5eeb170b1a1a2bb35c9933e",
+        "inventory_current_sha256": "285ec969665bd51035e16db7c9dccdf4db43c1cfa5eeb170b1a1a2bb35c9933e",
+        "observed_sha256": "285ec969665bd51035e16db7c9dccdf4db43c1cfa5eeb170b1a1a2bb35c9933e",
+        "inventory_current_match": true,
+        "bytes": 8377,
+        "disposition": "test-support",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 0,
+        "route": "Imported by ontology test/fixture setup. The initializer can carry support.py as a package member."
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_action_semantics.py",
+        "baseline_sha256": "b10df8207fa016f60d134e2d05e34f24286d06f8d9dee78794158c465dc55309",
+        "inventory_current_sha256": "b10df8207fa016f60d134e2d05e34f24286d06f8d9dee78794158c465dc55309",
+        "observed_sha256": "b10df8207fa016f60d134e2d05e34f24286d06f8d9dee78794158c465dc55309",
+        "inventory_current_match": true,
+        "bytes": 18467,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 11
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_advanced_packets.py",
+        "baseline_sha256": "b7763e3a9161853361f90f4de5a526f7527c49ca0307f1ae666aa9bd9cfeb59d",
+        "inventory_current_sha256": "b7763e3a9161853361f90f4de5a526f7527c49ca0307f1ae666aa9bd9cfeb59d",
+        "observed_sha256": "b7763e3a9161853361f90f4de5a526f7527c49ca0307f1ae666aa9bd9cfeb59d",
+        "inventory_current_match": true,
+        "bytes": 3755,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_advanced_publication.py",
+        "baseline_sha256": "c04631309df9a97c1cf839a5bb389bc1bd30d31d1a11a6bba171d8f482ec4b5a",
+        "inventory_current_sha256": "c04631309df9a97c1cf839a5bb389bc1bd30d31d1a11a6bba171d8f482ec4b5a",
+        "observed_sha256": "c04631309df9a97c1cf839a5bb389bc1bd30d31d1a11a6bba171d8f482ec4b5a",
+        "inventory_current_match": true,
+        "bytes": 9093,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 5
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_advanced_standards.py",
+        "baseline_sha256": "b1ad11825010e0c27cd5741954196d5310adc59870c156ae60c71b9d1fa942a5",
+        "inventory_current_sha256": "b1ad11825010e0c27cd5741954196d5310adc59870c156ae60c71b9d1fa942a5",
+        "observed_sha256": "b1ad11825010e0c27cd5741954196d5310adc59870c156ae60c71b9d1fa942a5",
+        "inventory_current_match": true,
+        "bytes": 22099,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 25
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_authority.py",
+        "baseline_sha256": "7ef6899d33763c23fd14947c632f58cb5d0c1c1375dfeb175667a7c0f8db7c91",
+        "inventory_current_sha256": "7ef6899d33763c23fd14947c632f58cb5d0c1c1375dfeb175667a7c0f8db7c91",
+        "observed_sha256": "7ef6899d33763c23fd14947c632f58cb5d0c1c1375dfeb175667a7c0f8db7c91",
+        "inventory_current_match": true,
+        "bytes": 9560,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 10
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_build.py",
+        "baseline_sha256": "d0037c4592dde90308cac2484bb43931b2ca3253ed49e0b5b6ec914c8d30437c",
+        "inventory_current_sha256": "d0037c4592dde90308cac2484bb43931b2ca3253ed49e0b5b6ec914c8d30437c",
+        "observed_sha256": "d0037c4592dde90308cac2484bb43931b2ca3253ed49e0b5b6ec914c8d30437c",
+        "inventory_current_match": true,
+        "bytes": 2506,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 4
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_curator_integration.py",
+        "baseline_sha256": "2ecd282c1e8411d017455fd1cd5a98e015e2f0df76c70a9199b7f2f1d2c657ba",
+        "inventory_current_sha256": "2ecd282c1e8411d017455fd1cd5a98e015e2f0df76c70a9199b7f2f1d2c657ba",
+        "observed_sha256": "2ecd282c1e8411d017455fd1cd5a98e015e2f0df76c70a9199b7f2f1d2c657ba",
+        "inventory_current_match": true,
+        "bytes": 15442,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 13
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_processes.py",
+        "baseline_sha256": "2d3df1529801a64a437a6ea2028effcf6e42207bad517181eb64987c53df676f",
+        "inventory_current_sha256": "2d3df1529801a64a437a6ea2028effcf6e42207bad517181eb64987c53df676f",
+        "observed_sha256": "2d3df1529801a64a437a6ea2028effcf6e42207bad517181eb64987c53df676f",
+        "inventory_current_match": true,
+        "bytes": 5039,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_read.py",
+        "baseline_sha256": "0a44e6b07b662931df4ca6da4f01cfb662b05db151c38f369ecc01564c980428",
+        "inventory_current_sha256": "0a44e6b07b662931df4ca6da4f01cfb662b05db151c38f369ecc01564c980428",
+        "observed_sha256": "0a44e6b07b662931df4ca6da4f01cfb662b05db151c38f369ecc01564c980428",
+        "inventory_current_match": true,
+        "bytes": 14824,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 11
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_security.py",
+        "baseline_sha256": "dc17d51b038293d0b1c62b560f76478237416cb220675aae555376206f6c4974",
+        "inventory_current_sha256": "dc17d51b038293d0b1c62b560f76478237416cb220675aae555376206f6c4974",
+        "observed_sha256": "dc17d51b038293d0b1c62b560f76478237416cb220675aae555376206f6c4974",
+        "inventory_current_match": true,
+        "bytes": 13356,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_service.py",
+        "baseline_sha256": "c3829052f40498815cb0d7c87a5ea30c7c7a8ced3d0c09d309eee3a6dc55b9b9",
+        "inventory_current_sha256": "c3829052f40498815cb0d7c87a5ea30c7c7a8ced3d0c09d309eee3a6dc55b9b9",
+        "observed_sha256": "c3829052f40498815cb0d7c87a5ea30c7c7a8ced3d0c09d309eee3a6dc55b9b9",
+        "inventory_current_match": true,
+        "bytes": 22779,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 15
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_snapshot.py",
+        "baseline_sha256": "757f1f8fbd9b85244e824b5a8442cd539302f0ddc12238b694cf24945c734077",
+        "inventory_current_sha256": "757f1f8fbd9b85244e824b5a8442cd539302f0ddc12238b694cf24945c734077",
+        "observed_sha256": "757f1f8fbd9b85244e824b5a8442cd539302f0ddc12238b694cf24945c734077",
+        "inventory_current_match": true,
+        "bytes": 33237,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 40
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_explorer_sources.py",
+        "baseline_sha256": "df45d25aba871b3787231473b2f7f975049e0d63811ebe50ab2ddd13b8776031",
+        "inventory_current_sha256": "df45d25aba871b3787231473b2f7f975049e0d63811ebe50ab2ddd13b8776031",
+        "observed_sha256": "df45d25aba871b3787231473b2f7f975049e0d63811ebe50ab2ddd13b8776031",
+        "inventory_current_match": true,
+        "bytes": 7996,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_guard_engine.py",
+        "baseline_sha256": "8bea3c62775e7a9d000bd04984f4f2b3b4d68a521233b08f4cdb0c5472b4937b",
+        "inventory_current_sha256": "8bea3c62775e7a9d000bd04984f4f2b3b4d68a521233b08f4cdb0c5472b4937b",
+        "observed_sha256": "8bea3c62775e7a9d000bd04984f4f2b3b4d68a521233b08f4cdb0c5472b4937b",
+        "inventory_current_match": true,
+        "bytes": 11318,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 11
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_guard_recovery.py",
+        "baseline_sha256": "4ab9123d5e0bde40e9c934790c1a601e400145e2d6e713be6b7ed7e1ed30025d",
+        "inventory_current_sha256": "4ab9123d5e0bde40e9c934790c1a601e400145e2d6e713be6b7ed7e1ed30025d",
+        "observed_sha256": "4ab9123d5e0bde40e9c934790c1a601e400145e2d6e713be6b7ed7e1ed30025d",
+        "inventory_current_match": true,
+        "bytes": 9996,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 4
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_guarded_dispatch.py",
+        "baseline_sha256": "3d3196835f53c2ea3763eae046c1daf508495f709d88276706133351c3a14cc9",
+        "inventory_current_sha256": "3d3196835f53c2ea3763eae046c1daf508495f709d88276706133351c3a14cc9",
+        "observed_sha256": "3d3196835f53c2ea3763eae046c1daf508495f709d88276706133351c3a14cc9",
+        "inventory_current_match": true,
+        "bytes": 25113,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_health_contract.py",
+        "baseline_sha256": "fd4b85cd238022f5e138bd3a86ece892af48ebeea18e54bf9424af2c13ad881b",
+        "inventory_current_sha256": "fd4b85cd238022f5e138bd3a86ece892af48ebeea18e54bf9424af2c13ad881b",
+        "observed_sha256": "fd4b85cd238022f5e138bd3a86ece892af48ebeea18e54bf9424af2c13ad881b",
+        "inventory_current_match": true,
+        "bytes": 6394,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_inference_diagnostic.py",
+        "baseline_sha256": "506b942ea89e6579dc974ef6eb0a0f65d90d9b9b53c476d2070d2616f13b515d",
+        "inventory_current_sha256": "506b942ea89e6579dc974ef6eb0a0f65d90d9b9b53c476d2070d2616f13b515d",
+        "observed_sha256": "506b942ea89e6579dc974ef6eb0a0f65d90d9b9b53c476d2070d2616f13b515d",
+        "inventory_current_match": true,
+        "bytes": 7054,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 4
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_loading.py",
+        "baseline_sha256": "974743ec2cebebeaa3ef5c50bb4dffe7fcdace7d60b77df0fc4a70920fae3fd1",
+        "inventory_current_sha256": "974743ec2cebebeaa3ef5c50bb4dffe7fcdace7d60b77df0fc4a70920fae3fd1",
+        "observed_sha256": "974743ec2cebebeaa3ef5c50bb4dffe7fcdace7d60b77df0fc4a70920fae3fd1",
+        "inventory_current_match": true,
+        "bytes": 5653,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_project_app_readers.py",
+        "baseline_sha256": "3ea34f491b2e076b3276d19ebb4d2584c2ceb327ba8dd7f6e5e02d1e24625175",
+        "inventory_current_sha256": "3ea34f491b2e076b3276d19ebb4d2584c2ceb327ba8dd7f6e5e02d1e24625175",
+        "observed_sha256": "3ea34f491b2e076b3276d19ebb4d2584c2ceb327ba8dd7f6e5e02d1e24625175",
+        "inventory_current_match": true,
+        "bytes": 17536,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_project_app_service.py",
+        "baseline_sha256": "eda411bf0d681958b4659e1cea32a98a20b87ac1bb15128098665b631363c801",
+        "inventory_current_sha256": "eda411bf0d681958b4659e1cea32a98a20b87ac1bb15128098665b631363c801",
+        "observed_sha256": "eda411bf0d681958b4659e1cea32a98a20b87ac1bb15128098665b631363c801",
+        "inventory_current_match": true,
+        "bytes": 8915,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 3
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_proposals.py",
+        "baseline_sha256": "09e45a9356a6cab0ee7f6b604107f9c5aee599770ae06746d8e88f94eb719edf",
+        "inventory_current_sha256": "09e45a9356a6cab0ee7f6b604107f9c5aee599770ae06746d8e88f94eb719edf",
+        "observed_sha256": "09e45a9356a6cab0ee7f6b604107f9c5aee599770ae06746d8e88f94eb719edf",
+        "inventory_current_match": true,
+        "bytes": 8111,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_publication.py",
+        "baseline_sha256": "e8d186024773069a8a96a1ef6238895b36fa58ca6f876adc3d8e138a87c0d3c2",
+        "inventory_current_sha256": "e8d186024773069a8a96a1ef6238895b36fa58ca6f876adc3d8e138a87c0d3c2",
+        "observed_sha256": "e8d186024773069a8a96a1ef6238895b36fa58ca6f876adc3d8e138a87c0d3c2",
+        "inventory_current_match": true,
+        "bytes": 6220,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 8
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_query_memory.py",
+        "baseline_sha256": "5183a44bdf8c50891b77734ac100df3b47a2b68bb0a759ebf80b40d0876e1871",
+        "inventory_current_sha256": "5183a44bdf8c50891b77734ac100df3b47a2b68bb0a759ebf80b40d0876e1871",
+        "observed_sha256": "5183a44bdf8c50891b77734ac100df3b47a2b68bb0a759ebf80b40d0876e1871",
+        "inventory_current_match": true,
+        "bytes": 10837,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 9
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_query_packets.py",
+        "baseline_sha256": "3466e19fbc9a0c542b661524f8fe7a43abce0fd04686601e53fddede9f20278f",
+        "inventory_current_sha256": "3466e19fbc9a0c542b661524f8fe7a43abce0fd04686601e53fddede9f20278f",
+        "observed_sha256": "3466e19fbc9a0c542b661524f8fe7a43abce0fd04686601e53fddede9f20278f",
+        "inventory_current_match": true,
+        "bytes": 8598,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 5
+      },
+      {
+        "path": ".agents/skills/ontology/tests/test_query_retrieval.py",
+        "baseline_sha256": "3b80ea90d82388a763bec75effce0dbec878df362b2284faab6eaad5eb2bc702",
+        "inventory_current_sha256": "3b80ea90d82388a763bec75effce0dbec878df362b2284faab6eaad5eb2bc702",
+        "observed_sha256": "3b80ea90d82388a763bec75effce0dbec878df362b2284faab6eaad5eb2bc702",
+        "inventory_current_match": true,
+        "bytes": 8953,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 7
+      },
+      {
+        "path": ".agents/skills/to-implementation-plan/tests/test_plan_state.py",
+        "baseline_sha256": "fd97e77a7c1c356eff032126e34fac0ada2f0b2231c0268e2a6d4a2f97ab658c",
+        "inventory_current_sha256": "fd97e77a7c1c356eff032126e34fac0ada2f0b2231c0268e2a6d4a2f97ab658c",
+        "observed_sha256": "fd97e77a7c1c356eff032126e34fac0ada2f0b2231c0268e2a6d4a2f97ab658c",
+        "inventory_current_match": true,
+        "bytes": 221073,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 50
+      },
+      {
+        "path": ".agents/skills/to-trd/tests/test_trd.py",
+        "baseline_sha256": "5556d3ccb43f3b827dd249c12c30133877180dab516bcc2997dcc69f37c54a16",
+        "inventory_current_sha256": "5556d3ccb43f3b827dd249c12c30133877180dab516bcc2997dcc69f37c54a16",
+        "observed_sha256": "5556d3ccb43f3b827dd249c12c30133877180dab516bcc2997dcc69f37c54a16",
+        "inventory_current_match": true,
+        "bytes": 75507,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 46
+      },
+      {
+        "path": ".agents/skills/what-did-you-learn/tests/test_contract.py",
+        "baseline_sha256": "effaa397d946b8057603010df2fe055a1e42845eda4d38446fcf45de4d21c5b7",
+        "inventory_current_sha256": "effaa397d946b8057603010df2fe055a1e42845eda4d38446fcf45de4d21c5b7",
+        "observed_sha256": "effaa397d946b8057603010df2fe055a1e42845eda4d38446fcf45de4d21c5b7",
+        "inventory_current_match": true,
+        "bytes": 11137,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 11
+      },
+      {
+        "path": "tests/physics/test_completed_edition_plan.py",
+        "baseline_sha256": "33103d702cd3ede2332c1f32c0654a00ca7af88807973cc71dfeaa27f711c829",
+        "inventory_current_sha256": "33103d702cd3ede2332c1f32c0654a00ca7af88807973cc71dfeaa27f711c829",
+        "observed_sha256": "33103d702cd3ede2332c1f32c0654a00ca7af88807973cc71dfeaa27f711c829",
+        "inventory_current_match": true,
+        "bytes": 9446,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      },
+      {
+        "path": "tests/physics/test_edition_publication.py",
+        "baseline_sha256": "c932a6455e6983ea8abc8d3646ce7488d54d2f8e8c3fa003b93fe2095256d068",
+        "inventory_current_sha256": "c932a6455e6983ea8abc8d3646ce7488d54d2f8e8c3fa003b93fe2095256d068",
+        "observed_sha256": "c932a6455e6983ea8abc8d3646ce7488d54d2f8e8c3fa003b93fe2095256d068",
+        "inventory_current_match": true,
+        "bytes": 38352,
+        "disposition": "test-fixture",
+        "state": "No live Markdown producer found on the inspected runtime entries and package boundaries",
+        "test_function_count": 6
+      }
+    ]
+  },
+  "limits": [
+    "Runtime routes outside these two prefixes, actual owner regeneration, corpus completeness and current semantic readiness were not exercised.",
+    "The memory outputs are established by exact recorded and current bytes. A fresh owner health/reindex receipt is required before using them as current semantic evidence.",
+    "The historical Explorer publisher can target an external depot in its original layout. No verified live project path or current invocation was supplied."
+  ]
+}

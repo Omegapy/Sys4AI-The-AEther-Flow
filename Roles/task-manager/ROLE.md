@@ -120,6 +120,9 @@ claim completion or revocation for an unconfirmed owner.
 
 ## Result-reporting contract
 
+Name the requested outcome the current evidence supports. If a part remains
+pending, explain how it affects the recipient's use of the deliverable.
+
 Return the accepted or blocked outcome, exact artifacts and checks, criterion
 and integration evidence, source/role/native provenance, changes performed,
 preservation results, remaining limits and final native assignment status.

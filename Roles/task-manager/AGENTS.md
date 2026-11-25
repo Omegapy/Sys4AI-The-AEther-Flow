@@ -70,3 +70,8 @@ owner dispositions for unresolved/answered/deferred material threads. Recheck on
 affected gates after version changes. Discussion closure, votes and claimed approval
 cannot replace evidence. Route selected memory/ontology/Curator proposals through
 separately authorized existing owners; unavailable owners leave them pending.
+
+## Agent guidance
+
+Before drafting or revising agent guidance, apply the
+[Compact English policy](../../Policies/agent-markdown.md) from the first draft.

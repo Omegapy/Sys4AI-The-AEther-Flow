@@ -74,6 +74,10 @@ Produce source-faithful editable manuscripts and current reviewed PDFs with syst
 
 ## Result-reporting contract
 
+Name the edition or part the reader can use and how to open it. Explain what
+compilation and page inspection established. Give the status of any
+scientific check that affects the requested claim.
+
 Return:
 
 1. Outcome.

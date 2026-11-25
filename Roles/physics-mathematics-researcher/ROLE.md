@@ -72,13 +72,9 @@ Analyze the mathematical structures and deductions needed by a precisely specifi
 
 ## Result-reporting contract
 
-Return:
+Identify the mathematical step that supports the result. State its decisive
+hypothesis and explain why that hypothesis applies in the assigned setting.
 
-1. Outcome.
-2. Evidence and relevant paths.
-3. Files changed.
-4. Checks run and observed results.
-5. Failures or uncertainty.
-6. Unresolved items.
-7. Confirmation that the stopping condition was reached, or the exact reason
-   work stopped early.
+Return outcome, relevant evidence and paths, files changed, checks run and
+observed results, failures or uncertainty, and unresolved items. Confirm the
+stopping condition was reached or explain the exact early-stop reason.

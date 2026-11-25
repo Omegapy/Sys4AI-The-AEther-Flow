@@ -1,0 +1,218 @@
+{
+  "receipt_sha256": "a7c3060a4fb4b4cb75ba37f6815324f30a42cb52a5221fcaa35e6b9cdbfb5a1d",
+  "receipt_edition": "governance-starter-v14",
+  "receipt_status": "completed",
+  "recorded_original": "750d9080a65ca3da0eed9d0f0535824ca089d09e7d3dedf5aad64152b62b2c8b",
+  "recorded_setup_version": "750d9080a65ca3da0eed9d0f0535824ca089d09e7d3dedf5aad64152b62b2c8b",
+  "live_contract_sha256": "d3fefffa69ea8a1b267a476910e3ed109e474fbfef53b9b6ca91dff37baf9cc3",
+  "read_only": true,
+  "known_in_static_inventory": true,
+  "current_content_locked": false,
+  "setup_assessment_aggregate": "degraded",
+  "required_failures": [
+    "memory",
+    "what-did-you-learn",
+    "ontology",
+    "project-app"
+  ],
+  "components": [
+    {
+      "component": "memory",
+      "required": true,
+      "outcome": "failed",
+      "diagnostics": [
+        {
+          "code": "static_capability_unverified",
+          "message": "Existing project memory was preserved; automatic capture readiness could not be verified. Inspect its configuration and installed memory package."
+        }
+      ],
+      "input_file_count": 58,
+      "input_inventory_sha256": "5f75e09ff0824788dbfa7756173ac1dd4bca71f613d47012e1fdd8cbf9e5f755"
+    },
+    {
+      "component": "what-did-you-learn",
+      "required": true,
+      "outcome": "failed",
+      "diagnostics": [
+        {
+          "path": "memory.yaml or installed learning/memory package",
+          "code": "capability_unavailable",
+          "message": "unknown memory inspector preserved without execution: .agents/skills/memory/scripts/memory_core.py"
+        }
+      ],
+      "input_file_count": 70,
+      "input_inventory_sha256": "857be4faa9ffd5c40c6cece40ef44e97508c89fda94e2f826945ee90dbaa27e7"
+    },
+    {
+      "component": "ontology",
+      "required": true,
+      "outcome": "failed",
+      "diagnostics": [
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/index-BOwt04l_.js"
+        },
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/renderer-RO7csibi.js"
+        },
+        {
+          "code": "ontology_unavailable",
+          "path": "ontology.yaml or installed ontology package",
+          "message": "paths must not cross symbolic links"
+        }
+      ],
+      "input_file_count": 243,
+      "input_inventory_sha256": "0a9972b3cc857b7ba013f2092d889920c011ef3661b0d697c8ab3ad70afef146"
+    },
+    {
+      "component": "ontology-advanced",
+      "required": false,
+      "outcome": "preserved-unverified",
+      "diagnostics": [
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/index-BOwt04l_.js"
+        },
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/renderer-RO7csibi.js"
+        },
+        {
+          "code": "advanced_capability_unavailable",
+          "message": "paths must not cross symbolic links"
+        }
+      ],
+      "input_file_count": 378,
+      "input_inventory_sha256": "8885951e9c7aa0425136785a8fc82cac842f6efc872a5d24bcb59e05e8faa347"
+    },
+    {
+      "component": "project-curator",
+      "required": false,
+      "outcome": "preserved-unverified",
+      "diagnostics": [
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/agent-task/scripts/orchestration_state.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/agent-task/scripts/task_state.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/references/session-maintenance.md"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/scripts/curator_confinement.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/scripts/curator_git.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/scripts/curator_host_macos.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/scripts/curator_runtime_codex.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/curate/scripts/curator_session.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/basic_memory_adapter.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/basic_memory_projection.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_capture.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_core.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_evidence.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_maintenance.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_normalization.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_normalize_pdf.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_packet.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_paths.py"
+        },
+        {
+          "code": "capability_lock_changed",
+          "path": ".agents/skills/memory/scripts/memory_publish.py"
+        }
+      ],
+      "input_file_count": 410,
+      "input_inventory_sha256": "5304344ad0497fe59d1910719a2970dd684598f867aef3a35f355982667033eb"
+    },
+    {
+      "component": "project-app",
+      "required": true,
+      "outcome": "failed",
+      "diagnostics": [
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/index-BOwt04l_.js"
+        },
+        {
+          "code": "capability_resource_missing",
+          "path": ".agents/skills/ontology/explorer/assets/chunks/renderer-RO7csibi.js"
+        }
+      ],
+      "input_file_count": 200,
+      "input_inventory_sha256": "1a4a717d7f76921ea4df6d16ef0ae731bb5e06bbc646fbb008811bfb1c45eda3"
+    },
+    {
+      "component": "collaborate",
+      "required": false,
+      "outcome": "preserved-unverified",
+      "diagnostics": [
+        {
+          "code": "COLLAB_PACKAGE_VERSION",
+          "paths": [
+            ".agents/skills/collaborate/SKILL.md",
+            ".agents/skills/collaborate/references/collaboration-contract.md",
+            ".agents/skills/collaborate/references/commands.md",
+            ".agents/skills/collaborate/references/native-delivery.md",
+            ".agents/skills/collaborate/references/task-integration.md",
+            ".agents/skills/collaborate/scripts/collaboration_install.py",
+            ".agents/skills/collaborate/scripts/collaboration_read.py",
+            ".agents/skills/collaborate/scripts/collaboration_task.py"
+          ]
+        }
+      ],
+      "input_file_count": 23,
+      "input_inventory_sha256": "ef15cc2d30b21f37021ef02d6238d9f573236ab02095f1e70ecf6cda1ecd016e"
+    }
+  ]
+}

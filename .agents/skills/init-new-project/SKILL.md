@@ -7,21 +7,20 @@ metadata:
 
 # Initialize a Sys4AI project
 
-Use the [helper](scripts/init_new_project.py) for authorized project creation or
-preparation. An explanation or assessment request remains read-only. Both routes
-adopt governance starter assets, specialize identity, register the project and
-verify the resulting local files. Obtain the real destination, stable project
-ID, name and purpose from the user's request or existing project identity.
-Never place credentials in those inputs.
+Use the [helper](scripts/init_new_project.py) for authorized creation or
+preparation. Explain or assess read-only. Setup adopts governance starters,
+specializes identity, registers the project and verifies local files. Take the
+actual destination, stable project ID, name and purpose from the request or
+existing project identity. Keep credentials out of those inputs.
 
 ## Scope and ownership
 
-The helper discovers its owning depot from its installation under
+The helper derives the owning depot from its installed path under
 `SKILLS-depo/init-new-project/` or a registered project's
-`.agents/skills/init-new-project/`. Destinations remain beneath that depot's
-`Projects/` folder. The registered Template cannot be a destination. Overlapping
-registrations, traversal, symbolic links, aliased files and identity collisions
-are rejected. There is no caller-controlled depot or Template override.
+`.agents/skills/init-new-project/`. Select a destination under that depot's
+`Projects/` other than the registered Template. Reject overlapping
+registrations, traversal, symlinks, aliased files and identity collisions.
+The caller cannot override the depot or Template.
 
 Every starter input comes from the registered `Sys4AI-Template-Project`: its
 schema-2 `.template/baseline-assets.json`, README renderer, soul, complete skill
@@ -58,34 +57,36 @@ skips absent companions. If licensing exists only in other prose or metadata,
 resolve that project-specific adoption before invoking setup. Do not infer
 relicensing authority from registration or the presence of a template.
 
-Existing project identity, README, specifications, skills, roles, Tasks,
-configuration, data and registry metadata remain project-owned. Missing starter
-assets may be added. Existing packages remain intact as a whole, including
-custom resources and missing resources; do not combine editions automatically.
-An existing `Roles/` collection is preserved as a whole. A missing role index
-is generated from its actual pairs, including invalid-role diagnostics; an
-existing index that differs requires explicit reindex before setup. An existing
-lowercase `roles/` collection requires the role helper's explicit case-rename
-preview/apply and compatible helper adoption before new setup. Directory-entry
-inspection rejects wrong casing and dual collections even on case-insensitive
-volumes. Setup never performs that migration or creates a second collection. A legacy
-`sub-agent-roles/` tree or incompatible existing role helper requires a reviewed
-transition before adopting new starters. A completed copy-first transition may
-retain its legacy directory. Preparation verifies its strict receipt, retained
-source hashes, current active pairs and index, and compatible role helper before
-accepting that evidence. Both directories existing alone is insufficient. A pristine Template README in a manual copy is specialized. A customized README
-is preserved. Existing `project.json` bytes and additional fields are preserved;
-its project ID and relative destination must agree with the request, and its
-existing display name and purpose take precedence.
+Preserve the project's existing identity, README, specifications, skills,
+roles, Tasks, configuration, data and registry metadata. Add missing starters
+only where eligible. Keep existing packages whole, including custom and missing
+resources, without automatic edition mixing.
 
-Existing customized `memory.yaml` bytes remain untouched, including a config in an older
-format. Existing `MEMORY/`, `reference-assets/MEMORY-depo/`, and memory skill
-collections remain intact as whole packages; setup does not add their missing
-resources. A pristine `memory.yaml` in a manual Template copy is specialized during first
-preparation, enabling capture and binding its own project authority. The receipt reports preservation instead of claiming that such
-project-owned configuration is operational. Changing it is separate scoped
-project work. Original complete memory inventories are retained for recovery;
-completed reruns observe current edits without replacing those original hashes.
+- Preserve the entire current `Roles/` collection. Generate a missing index
+  from actual role pairs with invalid-role diagnostics. An existing index that
+  differs requires explicit reindex before setup.
+- An existing lowercase `roles/` requires the role helper's explicit case-rename
+  preview/apply and compatible helper adoption before new setup. Directory-entry
+  inspection rejects wrong casing or dual collections even on case-insensitive
+  volumes. Setup never performs that migration or creates a second collection.
+- A legacy `sub-agent-roles/` or incompatible role helper requires a reviewed
+  transition before starter adoption. Accept a retained legacy directory after
+  completed copy-first transition only with its strict receipt, original
+  source hashes, current active pairs and index, and compatible helper.
+
+Specialize a pristine manual Template README. Preserve a customized README.
+Preserve existing `project.json` bytes and extra fields. Require its project ID
+and relative destination to agree with the request, and use its existing
+display name and purpose.
+
+Keep customized `memory.yaml` bytes untouched, including older formats.
+Preserve existing `MEMORY/`, `reference-assets/MEMORY-depo/` and memory skill
+packages whole, including missing resources. First preparation specializes a
+pristine manual Template `memory.yaml`, enables capture and binds local
+authority. The receipt reports preservation without certifying project-owned
+config. Change it through separate scoped work. Keep original complete
+memory inventories for recovery. Completed reruns observe current edits
+without replacing the original hashes.
 
 ## Run setup
 
@@ -135,12 +136,12 @@ a current exact operation grant and owner checks. Backend status is never a
 successful runtime check. Unknown resolver/configuration inspector bytes are
 preserved without execution instead of being trusted for a read-only claim.
 
-Module operations are nested in the existing receipt's `module_adoptions` with
-frozen source/target hashes and archived earlier receipts. Finish a partial base
-setup first. Resume a partial module with its exact module/dependency selection;
-changed inputs or conflicting edits prevent replay. Ordinary reruns acquire no
-new edition; equivalent completed module requests preserve later project edits
-and verify current capability without an implicit package refresh.
+Record module operations in the existing receipt's `module_adoptions` with
+frozen source/target hashes and archived earlier receipts. Finish partial base
+setup first. Resume only the exact module/dependency selection with frozen
+inputs and expected target bytes. Changed inputs or conflicting edits prevent
+replay. Ordinary reruns acquire no new edition. Equivalent completed requests
+verify current capability and preserve later edits without refreshing packages.
 
 ## Ontology setup and selected adoption
 
@@ -167,16 +168,15 @@ select a memory dependency refresh. Repeating the same source request verifies
 current capability, while a changed Template source inventory creates a separate
 hash-bound operation in `module_adoptions` and archives prior receipt bytes.
 
-Treat `ontology.yaml`, `ONTOLOGY/`, the ontology skill and its contract package as
-one installation. A customized, incomplete or incompatible existing installation
-is preserved as a whole, with exact diagnostics and no partial merge. A complete
-pristine manual Template copy may specialize its neutral config. Refresh requires
-the complete file and directory inventory to equal prior receipt-owned evidence;
-missing files, extra files and custom edits block replacement of the entire
-installation. Existing ontology authority is retained on refresh. Existing
-memory choices, learning, governance, Tasks, roles, licenses and project records
-remain outside this operation. A partial ontology operation resumes only its
-same module/refresh selection, frozen Template hashes and expected target bytes.
+Treat `ontology.yaml`, `ONTOLOGY/`, the ontology skill and contracts as a
+unit. Keep it whole and report exact diagnostics if customized, incomplete
+or incompatible. A complete pristine manual Template copy may specialize its
+neutral config. Refresh requires the whole file and directory inventory to
+equal prior receipt-owned evidence. Missing, extra or customized files block
+replacement. Keep current ontology authority, memory choices, learning,
+governance, Tasks, roles, licensing and records. Resume a partial operation
+only with the same module/refresh selection, frozen Template hashes and
+expected target bytes.
 
 ## Advanced ontology v9 and selected capability upgrades
 
@@ -341,12 +341,12 @@ Prior receipts from this helper are retained under
 
 ## Reruns and recovery
 
-An equivalent rerun verifies current files and registration. It preserves normal
-project edits and existing registry metadata, adds no duplicate registration and
-does not adopt a later Template edition. An incomplete asset stage retains its
-exact source inventory and before/after hashes. A retry accepts already-published
-bytes, publishes remaining unchanged targets and rejects conflicting edits or
-changed Template input. Once asset adoption has completed, remaining stages can
+An equivalent rerun verifies current files and registration and preserves
+normal project edits and registry metadata. It adds no duplicate registration
+and does not adopt a later Template edition. Keep exact sources and before/after
+hashes for a partial asset stage. Retry accepts already-published bytes and
+writes remaining unchanged targets. Changed Template inputs or conflicting
+edits stop recovery. Once asset adoption has completed, remaining stages can
 resume without the original Template edition.
 
 Finish any interrupted lowercase asset stage against its recorded Template
@@ -393,17 +393,14 @@ with its original source bytes and exact recognized target pre/post bytes. Later
 edits and changed sources hold recovery. Completed reruns verify current installed
 state without refreshing new source editions implicitly.
 
-Static assessment parses selected source and configuration; it executes no unknown
-customized project Python. Installed, configured, authorized, compatible and
-runtime-observed are distinct fields. Neutral capability can be statically
-available while authorization and runtime observation remain false. Native,
-service and optional backend/model checks require their separate selected gates.
-
-`assess-curator --destination ABSOLUTE_PROJECT_PATH` is the read-only Curator
-assessment entry. It reports installed, configured, authorized, compatible and
-runtime-observed states separately, without executing unknown project Python.
-`prepare-existing --adopt-module curator` is the preferred selected adoption
-spelling; `project-curator` remains a compatible alias for the canonical module ID.
+Use `assess-curator --destination ABSOLUTE_PROJECT_PATH` for the read-only
+Curator assessment. Parse selected sources and configuration without executing
+unknown customized project Python. Report installed, configured, authorized,
+compatible and runtime-observed separately. A neutral capability may be
+statically available with authorization and runtime observation false. Native,
+service and optional backend/model checks have separate selected gates.
+Prefer `prepare-existing --adopt-module curator`; `project-curator` remains
+a compatible alias for the canonical module ID.
 
 The affected-owner fixture tests use explicitly selected read-only depot sources
 and an isolated, existing work directory. They do not require private release

@@ -5,41 +5,37 @@ description: Discover and return project sub-agent roles with their AGENTS.md an
 
 # Manage Sub-Agent Roles
 
-Use the owning project's live `Roles/` pairs as its authoritative catalog.
-`Roles/INDEX.md` is persisted navigation, never independent role authority.
-The actual directory entry must be exactly `Roles`; a lowercase filesystem
-alias or a second case-equivalent tree is not an active catalog.
-The Project Director or the exact confirmed Task manager owns selection and
-assignment. Ordinary children do not select their own project-level role or
-write a role index.
+Use the owning project's live pairs at exact `Roles/`. Reject case aliases and
+duplicate trees. `Roles/INDEX.md` is navigation, never independent role authority.
+Only the Director or exact confirmed Task manager selects and assigns roles.
+Ordinary children cannot select their own project-level role or write the index.
 
 ## Establish the project root and mode
 
-Resolve the owning project containing `SOUL.md`, `ROLE.md`, `AGENTS.md` and
-`Roles/`. Read applicable local instructions. Run its installed helper with the
-project Python environment; do not install a parser or dependency.
+Locate `SOUL.md`, `ROLE.md`, `AGENTS.md` and `Roles/`. Read applicable guidance.
+Use the installed helper and project Python.
 
 ```text
 .venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . list --format json
 ```
 
-Inventory and validation are read-only. Selection adds a function-specific fit
-decision. Creation is only for a demonstrated reusable role gap. Reindex or
-legacy transition is an explicit mutation. Spawn and supervision use actual
-native tools under the assignment's authority. Inventory alone creates no role,
-index, manager, worker, Task or user-visible conversation.
+Inventory and validation are read-only. Stop after an inventory-only report.
+Selection requires fit. Creation requires a demonstrated reusable role gap.
+Reindex and transition apply require explicit owner mutation. Spawn and
+supervision use authorized native tools. Inventory alone creates no role, index,
+manager, worker, Task or chat. Report missing prerequisites and stop the
+affected operation without installing a parser or dependency.
 
 ## Inventory before other modes
 
-Run fresh inventory before every selection, creation or assignment, including
+Refresh inventory before each selection, creation and assignment, including
 manager bootstrap and each worker, solver, reviewer, senior and implementer.
-Return each role's name, description, pair paths, content digests and validity;
-return invalid bundles and index drift separately. Invalid roles are never
-eligible. A stale or forged index cannot make a missing pair valid.
+Return name, description, pair paths, digests and validity. Report invalid
+bundles and index drift separately. Only live valid pairs are eligible.
 
-Use JSON for decisions and a concise Markdown table for a requested human
-inventory. Legacy `sub-agent-roles/` is excluded from ordinary active discovery;
-an absent active layout requires an explicit transition, never a fallback.
+Use JSON for decisions and a compact Markdown table when asked for human
+inventory. An absent active layout requires explicit transition. Exclude
+legacy `sub-agent-roles/` from ordinary discovery.
 
 ## Select by task fit
 
@@ -57,6 +53,10 @@ nested-delegation capability; a general worker's title cannot supply it.
 
 ## Create a reusable role
 
+Before drafting role guidance, apply the [Compact English policy](../../../Policies/agent-markdown.md).
+For a role that writes agent guidance, include that required read in a
+`--working-method` entry. Verify the link from the generated role.
+
 Read [the role schema](references/role-schema.md). Define its enduring purpose,
 descriptive name, selection boundary, capabilities, exclusions, required inputs,
 outputs, method, skills, validation duties, authority and stopping conditions.
@@ -66,7 +66,7 @@ belongs in source collections; ordinary project roles remain project-local.
 Use `create --help` and the existing helper to render a complete new pair and
 publish its index. Never overwrite an existing target. Verify the returned pair,
 index and fresh catalog before assignment. A committed valid bundle with a
-pending index returns explicit recovery; run `reindex`, not creation again.
+pending index returns explicit recovery. Run `reindex`. Do not create the role again.
 Creation-only requests stop after validation and do not spawn.
 
 ## Validate and repair navigation

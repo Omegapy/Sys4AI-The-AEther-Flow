@@ -47,12 +47,18 @@ its derived section text. Reading never rewrites the content. Source identities
 are checked again before preview; permission/configuration changes during a
 request discard the response.
 
-The core document owner allows only explicitly selected Markdown, plain text
-or reStructuredText files under this root. Hidden paths, child projects,
-canonical Work/memory records, role trees, reusable collections, runtime or
-secret/private paths are excluded. This is an independent core document scope;
-it neither requires nor enlarges ontology's `source_allowlist` or memory's
-corpus. Knowledge and memory references remain with their respective owners.
+The core document owner reads explicitly selected files under this root.
+Markdown, plain text, reStructuredText, TeX, Lean and Typst receive bounded
+UTF-8 previews. Lean and Typst require a path under `aether-flow-ontology/` or
+`Research/`. Their paths exclude `build`, `out`, `dist`, `candidate`,
+`candidates`, `staging`, `sealed` and `historical` components. PDFs use the
+bounded document reader. The path filter excludes hidden components,
+`Projects`, `Tasks`, `TRDs`, `Implementation_Plans`, `Roles`, `Memory`,
+`node_modules`, `control_records`, `Verification` and components ending in
+`-depo`. It excludes paths containing `secret`, `credential`, `private` or
+`password`. These name checks ignore case. Core document selection is
+independent of ontology's `source_allowlist` and Memory's corpus. Knowledge
+and memory use their own permissions and reference owners.
 
 ## Read operations
 

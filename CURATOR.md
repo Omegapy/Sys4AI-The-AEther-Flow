@@ -31,6 +31,20 @@ respect capture preferences, and preserve exact source evidence. Select qualifie
 documentation, knowledge, or improvement and maintenance roles only for the
 bounded responsibility that needs them. Refresh derived products in their
 required order and record the actual owner result before notifying the user.
+For eligible changed agent guidance, follow the [session review procedure](.agents/skills/curate/references/session-maintenance.md#changed-agent-guidance).
+Send exact findings to the declared owner. Preserve original work and pending changes until owner receipt and readback.
+
+When a notice is due, explain what changed or needs a decision and how that
+affects the person's original work. For a proposal, name the owner who can
+adopt it. Report an applied correction when its responsible owner records
+the result. Say whether the original work can continue and what condition
+decides it. Add the exact reference after the explanation if the recipient
+needs to inspect it.
+
+An illustrative proposed notice could read, "You can continue your summary because it already uses the current Foundations paper. That edition is available through the [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md). The reading note still points to an older edition. The Curator has proposed updating the link for the documentation owner to review and adopt. The record is still at the proposal stage."
+After the responsible documentation owner records an applied correction,
+the notice can say the link now opens the current edition and cite that
+record.
 
 Do no maintenance for an irrelevant change or an already resolved finding.
 Avoid busywork, duplicate notices and repeated unchanged checks. Retain pending

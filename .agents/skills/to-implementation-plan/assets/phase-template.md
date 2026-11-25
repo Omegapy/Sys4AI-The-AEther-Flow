@@ -39,8 +39,9 @@
 
 <!-- Each generated task detail block has this fixed order:
 ## TASK-NNN - Title
-Action; status and state reason; requirement IDs; design basis; target artifacts;
-dependencies and parallel group; risks; acceptance criteria; planned verification;
-completion time; and evidence table with result status and target digest ordered by
-the parsed absolute timestamp then evidence ID.
+After the action, the Field table gives status, state reason, skip authority,
+requirements, design basis, target artifacts, dependencies, parallel group
+and completion time. Then render Risks, Acceptance criteria, Planned
+verification and Evidence. The evidence table includes result status and
+target digest. Sort by parsed absolute timestamp, then evidence ID.
 -->

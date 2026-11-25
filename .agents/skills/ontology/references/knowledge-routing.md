@@ -1,14 +1,15 @@
 # Knowledge routing
 
-`knowledge QUERY --intent MODE` uses explicit intent instead of guessing whether
-a historical statement is a current rule. The modes are:
+Knowledge queries are read-only. For ordinary knowledge routing, select `knowledge QUERY --intent MODE`.
+The [advanced query commands](commands.md#trusted-proposal-commands) cover
+inference, proposals and advanced mixed results.
 
 | Mode | Evidence read | Returned meaning |
 | --- | --- | --- |
 | `definition` | Canonical selected ontology and bindings | Definition, aliases, distinctions and lifecycle |
 | `relationship` | Selected typed graph | Bounded directional relationships |
-| `capability` | Capability/skill entities, relations and bindings | Installed skill source and constraints; no invocation |
-| `current` | Exact permitted current governing sources | Actual current excerpts, recorded/current digests and discrepancies |
+| `capability` | Capability/skill entities, relations and bindings | Installed skill source and constraints, without invocation |
+| `current` | Exact permitted current governing sources | Current excerpts, recorded/current digests and discrepancies |
 | `history` | Installed memory search/read or frozen packet interface | Eligible historical records or an explicit limitation |
 | `mixed` | Ontology, current permitted sources, memory and existing sidecar | Separately typed semantic, current and historical evidence |
 
@@ -17,38 +18,36 @@ a historical statement is a current rule. The modes are:
 .venv/bin/python .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" knowledge 'prior Task manager failures' --intent mixed
 ```
 
-Current-authority routing starts with the selected entity's explicit source
-bindings and reads current permitted bytes before combining historical evidence.
-A changed recorded source is labeled `recorded_source_version_changed`; the
-current excerpt takes precedence for operational rules. The helper compares
-versions deterministically, not free-text semantics. An agent must inspect the
-actual excerpts when a definition and a current rule disagree and report the
-discrepancy; it must not assert that a fresh hash proves semantic agreement.
+For current authority, follow the entity's explicit source bindings. Read exact
+permitted current excerpts before combining history. A changed digest yields
+`recorded_source_version_changed`. The current excerpt governs operational
+rules. Version checks compare bytes. Inspect and report discrepancies between
+the current rule and definition without inferring semantic agreement from a hash.
 
-Mixed results use `source_type` values `ontology`, `current_governance`,
-`historical_memory` and `derived_association`. Each retains exact concept,
-record, file or sidecar identity and SHA256 evidence. Definitions are not event
-evidence, links are not canonical assertions, and past decisions are not current
-permission. Missing history, stale evidence or unavailable memory is reported
-without inventing a result or provisioning a backend. Ontology still works.
+Mixed `source_type` values are `ontology`, `current_governance`,
+`historical_memory` and `derived_association`. Keep each concept, record, file
+or sidecar identity and SHA256 evidence. A definition establishes meaning, a
+link associates evidence, and history records prior decisions. Verify events,
+canonical assertions and current permission through their own evidence. Report missing history, stale evidence or unavailable memory without inventing
+a result or provisioning a backend. Ontology remains usable.
 
-A skill binding reports its installed `SKILL.md` source and freshness. Role
-bindings use their actual `Roles/<name>/AGENTS.md` and `ROLE.md` pair rather than
-the role index. Capability discovery does not run a skill, assign a role, create
-a Task, approve a document, install execution gates or publish anything.
+Skill bindings report installed `SKILL.md` and freshness. Role bindings use
+the exact `Roles/<name>/AGENTS.md` and `ROLE.md` pair. Use the role index for
+navigation. Discovery performs no skill
+invocation, role assignment, Task creation, document approval, installation of
+execution gates or publication.
 
-Frozen ontology queries require both global `--packet-file` and
-`--packet-sha256`. A mixed/history request in that context additionally requires
-`--memory-packet-file` and `--memory-packet-sha256` before memory can be read.
-It cannot fall back to new live memory. Current-source excerpts are restricted
-to explicit exact documents frozen in the ontology packet.
+A frozen query requires global `--packet-file` and `--packet-sha256`. For frozen
+mixed/history memory, also require `--memory-packet-file` and
+`--memory-packet-sha256`. Keep memory frozen and current excerpts limited to
+the exact documents in the ontology packet.
 
 ### Curator coordination
 
 Curator proposes neither, memory, ontology or both from attributable evidence.
-This owner retains stable identities, lifecycle/replacement relationships and
-authored/inferred provenance. A stale projection with no new knowledge routes to
-compile/wiki or the selected existing product owner, not canonical publication.
-Canonical/history changes precede recertification and derived maintenance. Failed
-required products stay pending; disabled optional backends stay disabled. Recheck
-final source and product-input digests after documentation or integration changes.
+Preserve stable identities, lifecycle/replacement links and authored/inferred
+provenance. Route a stale projection with no new knowledge only to compile/wiki or
+its selected existing product owner. Resolve canonical/history changes before
+recertifying and maintaining derived products. Keep failed required products
+pending and disabled optional backends disabled. Recheck final source and
+product-input digests after documentation or integration changes.

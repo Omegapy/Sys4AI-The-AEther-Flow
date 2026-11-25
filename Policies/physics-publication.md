@@ -1,48 +1,46 @@
 # Physics publication and delivery policy
 
-This policy sets writing and delivery requirements under the
-[research policy](physics-research.md). Scientific, editorial, build, visual,
-Task, knowledge and external-distribution acceptance are separate.
+Apply writing and delivery requirements under the [research policy](physics-research.md).
+Keep scientific, editorial, build, visual, Task, knowledge and external-distribution
+acceptance separate.
 
 The user's implementation request for approved
 [PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
-selects the scoped native Lean/Typst route. Its
+selects the scoped native Lean/Typst route. The
 [project format adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md)
-replaces only earlier LaTeX-specific format duties for migrated assignments.
-Original TeX and prior deliveries remain preserved history; canonical replacement
-requires the later real delivery gates. This policy is not runtime, proof or
-publication evidence.
+replaces only earlier LaTeX format duties for migrated assignments. Preserve
+original TeX and prior deliveries as history. Replace canonical outputs only
+through the later actual delivery gates. Runtime, proof and publication need
+their own evidence.
 
 ## Exact writing dependency and edit boundary
 
-Read the complete installed [communication parent](../.agents/skills/communication/SKILL.md)
-before the exact `communication-physics-writing.md` specialization. The required
-SHA-256 is `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`.
-The user-supplied original is installed unchanged at
-[the project-local physics-writing path](../.agents/skills/communication-physics-writing/SKILL.md),
-and its digest matches this requirement. [Adoption evidence](../Verification/aether-initialization/governance/writing-adoption-result.json)
-records its source provenance and exact bytes. Before scientific authoring,
-read the complete communication parent, the complete unchanged specialization,
-and the role-linked project Lean/Typst adapter in that order. For the
-human-readable workflow selected under
-[PLAN-20261115-1065D00E revision 2](../Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/PLAN.md), continue through the complete
-[human-readable physics-writing successor](../.agents/skills/communication-physics-writing/references/human-readable-v2.md),
-SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`, and the required
-sections of the [writing and review packets](../.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md)
-identified for the assigned function by the successor. Finish with the exact
-assignment, admitted profile, evidence packet and edit boundary. Record actual
-paths, hashes and provenance in the assignment. The adapter and the successor
-are attributable project additions. Keep the original skill bytes and adoption
-receipt. Qualification remains an evidence gate. Read both complete original
-skills as part of the chain. Operational documentation uses regular communication.
+Before scientific authoring, read the complete installed
+[communication parent](../.agents/skills/communication/SKILL.md), then the
+complete unchanged `communication-physics-writing.md` specialization at
+[the project-local physics-writing path](../.agents/skills/communication-physics-writing/SKILL.md)
+at SHA-256 `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`,
+then read the complete role-linked project Lean/Typst adapter. Preserve the user-supplied skill
+bytes and the [adoption evidence](../Verification/aether-initialization/governance/writing-adoption-result.json)
+that records their exact provenance.
 
-Select draft, rewrite, light edit, proofread or fill-only mode and retain its
-authorized boundary. Preserve source meaning, assumptions, claim strength,
-notation, citation keys, macros, labels and protected text. Fill-only work leaves
-unmarked text exact; proofreading does not silently repair a proof. Report an
-argument gap to the research owner. Titles, abstracts, captions, examples and
-family-wide terminology must not imply stronger findings than their supported
-statements. Attribution and AI/human contribution statements must be factual.
+For the human-readable workflow selected under
+[PLAN-20261115-1065D00E revision 2](../Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/PLAN.md),
+continue with the complete [human-readable physics-writing successor](../.agents/skills/communication-physics-writing/references/human-readable-v2.md)
+at SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`.
+Read the required [writing and review packet sections](../.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md)
+the successor assigns to the function. Finish with the exact assignment,
+admitted profile, evidence packet and edit boundary. Record actual paths,
+hashes and provenance in the assignment. Attribute the adapter and successor
+as project additions. Require qualification evidence. Use regular communication
+for operational documentation.
+
+Use the authorized draft, rewrite, light edit, proofread or fill-only boundary.
+Preserve source meaning, assumptions, claim strength, notation, citation keys,
+macros, labels and protected text. Fill only marked text. Keep proof repair
+outside proofreading. Report argument gaps to the research owner. Keep titles,
+abstracts, captions, examples and family-wide terminology within supported
+findings. State actual attribution and AI/human contributions.
 
 ## Editable research and reader context
 
@@ -108,23 +106,23 @@ executable rendering inputs. Reconcile declared and observed dependencies and
 qualified label-query evidence. Select and qualify resource/retry bounds for the
 actual corpus and machine; do not copy Mathematics' numerical limits as evidence.
 
-Confine selected source/runtime reads and generated writes, deny network by
+Confine selected source/runtime reads and generated writes. Deny network by
 default, reject path/configuration escapes and control subprocess cancellation.
-Do not execute historical TeX or enable shell escape. Report whether a boundary
-is cooperative validation or observed host enforcement; argument validation alone
-is not host confinement. Use existing suitable runtimes first. The current user
-implementation request authorizes required project-local provisioning under the
-plan; the current owner still checks exact scope and qualifications. Missing tools
-or unqualified confinement block dependent delivery until resolved within that
-scope, without weaker checks or another confirmation of already granted authority.
+Keep historical TeX inert and shell escape off. Report cooperative validation
+and observed host enforcement distinctly. Argument validation alone is
+cooperative. Use suitable existing runtimes first. The current implementation
+request authorizes required project-local provisioning under the plan, with
+exact owner scope and qualification checks. Missing tools or unqualified
+confinement hold dependent delivery. Resolve them within the grant and keep
+the required checks. Use the existing grant without reconfirming it.
 
-A successful build creates a pending-review candidate. Promotion requires an
-admitted current writer and all-page review bound to exact current source,
-dependency, build, PDF and rendered-page versions. Source, bibliography,
-meaningful macro, figure, tool or trusted-configuration changes stale affected
-outputs and passes. Preserve attributable build history and the last good PDF
-as historical when current delivery fails. Never replace it with a partial or
-unreviewed output. Use supported exact-request recovery; retry only a diagnosed
+A successful build leaves a pending-review candidate. Promotion requires an
+admitted current writer and all-page review at exact current source,
+dependency, build, PDF and rendered-page versions. Changes to source,
+bibliography, meaningful macros, figures, tools or trusted configuration
+stale affected outputs and passes. On failure keep attributable build history
+and the last good PDF as historical. Replace it only with complete reviewed
+output. Use supported exact-request recovery and retry only a diagnosed
 change within the selected bounds.
 
 Outside this migration, separately requested standalone LaTeX creation/editing
@@ -136,27 +134,26 @@ native manuscript pipeline. It is not a fallback for migrated research.
 
 ## Essential visual review and handoff
 
-Inspect every page of every delivered PDF. Check text and symbols, equations,
-tables, figures/images, captions, cross-references, citation resolution, missing
-glyphs, clipping, overlap and page breaks. No figure or other content may be cut
-off or incorrectly broken. A page count, successful engine exit or sampled pages
-cannot stand in for all-page visual observation. Bind the review to exact output
-and rendered-page versions and record real coverage and defects.
+Inspect every page of every delivered PDF for text, symbols, equations, tables,
+figures/images, captions, cross-references, citation resolution, missing glyphs,
+clipping, overlap and page breaks. Require all content to fit and break
+correctly. A page count, successful exit or sample leaves all-page review
+incomplete. Record actual coverage and defects against exact output and
+rendered-page versions.
 
-Only layout fixes within the current assignment belong to delivery; preserve
-scientific meaning.
-After a fix, rebuild affected output and recheck affected pages plus any pages
-whose layout or numbering changed. Reuse unchanged page observations only when
-their exact versions and context still apply. Undefined labels, unresolved
-citations, missing glyphs and material clipping block delivery.
+Apply only layout fixes in the current delivery assignment and preserve
+scientific meaning. Rebuild affected output and review affected pages plus any
+with changed layout or numbering. Reuse observations only where exact versions
+and context still apply. Hold delivery on undefined labels, unresolved
+citations, missing glyphs or material clipping.
 
-The current migration plan requires its formal Gate A, native delivery Gate B
-and knowledge/reader Gate C, together with the real nine-document batch and
-all-page review. Keep checks focused on changed behavior and required acceptance;
-preserve the earlier initialization evidence as history. Do not import the old
-52-scenario campaign, broad suites, seeded editorial fixtures or redundant pilots.
-Hand off complete editable sources/dependencies, current PDFs, exact evidence and
-remaining limits. A readable PDF does not repair an incomplete scientific argument.
+Require formal Gate A, native delivery Gate B and knowledge/reader Gate C,
+the real nine-document batch and all-page review. Check changed behavior and
+required acceptance. Preserve earlier initialization evidence as history.
+Exclude the old 52-scenario campaign, broad suites, seeded editorial fixtures
+and redundant pilots. Hand off complete editable sources/dependencies, current
+PDFs, exact evidence and remaining limits. A readable PDF does not repair an
+incomplete scientific argument.
 
 External distribution requires separate authority for exact content and destination.
 Internal acceptance, a license file, project registration or PDF delivery grants

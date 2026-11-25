@@ -17,6 +17,15 @@ Read the project README and local requirements before assuming the product,
 domain, repository state, runtime, or publication target. This template supplies
 agent governance and workflow components; it does not supply a product identity.
 
+## Writing and review
+
+Before drafting or revising agent-facing guidance, apply the [Compact English policy](./Policies/agent-markdown.md) from the first draft.
+
+Use the [communication skill](./.agents/skills/communication/SKILL.md) for
+replies, progress updates, project prose and reports that a person will read.
+For scientific manuscripts, follow the writing and review sequence in the
+[publication policy](./Policies/physics-publication.md).
+
 ## Requirements and implementation workflow
 
 For non-trivial changes, extract explicit requirements from user intent, create

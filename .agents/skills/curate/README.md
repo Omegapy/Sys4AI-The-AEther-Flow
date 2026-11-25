@@ -1,41 +1,31 @@
 # Project Curator
 
-Curator coordinates selected maintenance through the existing Task, memory,
-ontology, role-catalog and setup owners. Install the neutral capability using the
-registered Template. New v11 projects enable bounded maintenance during a live
-project session. Runtime installation, unattended schedules, external notifications,
-standing entitlements and service/hooks remain disabled.
-Existing projects use the initializer's explicit `--adopt-module curator`
-route; completed reruns verify their recorded edition without refreshing it.
+Use [the skill](SKILL.md), [commands](references/commands.md) and
+[actions](ACTIONS.md) for selected maintenance. The application preserves the
+existing Task, memory, ontology, role catalog and setup owners. Its package
+contract lives at `CURATION-depo/contract.json` in the owning depot and
+[the installed reference](../../../reference-assets/CURATION-depo/contract.json)
+in this project. It describes the retained independent package and neutral
+installation.
+Assess operating compatibility separately.
 
-Start at [SKILL.md](SKILL.md), [commands](references/commands.md) and
-[ACTIONS.md](ACTIONS.md). The current application contract is
-[contract.json](../../CURATION-depo/contract.json) in depot source or
-`reference-assets/CURATION-depo/contract.json` after distribution.
-The contract declares the retained independent package and neutral installation.
-It does not establish operating compatibility.
+| Operation | Required route |
+| --- | --- |
+| Install | Use the registered Template. Existing projects select the initializer's `--adopt-module curator` route. Completed reruns verify the recorded edition without refresh. |
+| Observe | Status and standalone review read scoped metadata with zero model calls or canonical writes. |
+| Select maintenance | The host supplies its actual actor, current Task binding and exact reviewed arguments to fixed public owner calls. Existing Broker callbacks retain their route. Manual and automatic selections share `Application.run`. |
+| Pause, resume or recover | Use the existing Task owner and ledger. Preserve uncertain actors until authentic owner reconciliation. |
+| Route a knowledge proposal | Distinguish neither, memory, ontology and both. Send stale products to their actual current maintenance owner. |
+| Integrate | Verify actual changed byte ranges and write the reviewed buffer. Preserve history and later edits. Required failed or aborted rebuilds remain pending. |
 
-Status and standalone review read existing scoped metadata with zero model calls
-or canonical writes. The embedding host can select fixed direct public owner
-routes with its actual actor, current Task binding and exact reviewed arguments.
-Existing Broker callback support remains available. The same Application.run
-route serves manual and automatic selections. Task pause/resume and recovery
-retain their existing owner's state transitions; no duplicate ledger is created.
-Source capability, observed owner execution and runtime readiness remain distinct.
+Qualify live native execution, context, confinement, host service lifecycle,
+backend rebuilds and release metrics when selected. Distinguish source capability,
+owner results and operating readiness. Keep static, disposable-owner and synthetic
+transport checks distinct from live results. See
+the recovery, scheduling, coordination, knowledge and dependency contracts.
+Importing the skill performs no installation.
 
-Knowledge proposals distinguish neither, memory, ontology and both; stale
-products route to their actual owner maintenance. Historical records and later
-human edits survive. Integration validates actual changed byte ranges and writes
-the same reviewed candidate buffer. Required failed/aborted rebuilds stay pending.
-Pause retains uncertain actors until authentic owner reconciliation.
-
-Static, disposable owner and synthetic transport checks are separate evidence
-levels. Live native/context/confinement proof, host service lifecycle, selected
-backend rebuilds and release metrics remain required gates when selected. See
-recovery, scheduling, coordination, knowledge and dependency contracts for their
-specific boundaries. No service or dependency is installed by importing this skill.
-
-Selected v11 installations enable [bounded session maintenance](references/session-maintenance.md) immediately.
-The Template remains neutral; explicit opt-outs and earlier setup receipts retain
-their choices. The unattended scheduler, services and runtime installation remain
-separate.
+Selected v11 installs immediately enable [bounded live-session maintenance](references/session-maintenance.md).
+The Template stays neutral. Honor installed opt-outs and prior setup receipts.
+Session mode leaves runtime installation, unattended schedules, external
+notices, standing entitlements, hooks and services disabled.

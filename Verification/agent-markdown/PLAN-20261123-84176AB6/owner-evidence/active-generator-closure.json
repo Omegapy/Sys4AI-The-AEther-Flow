@@ -1,0 +1,1243 @@
+{
+  "schema_version": 1,
+  "plan_id": "PLAN-20261123-84176AB6",
+  "plan_step": "TASK-016",
+  "scope": "The 26 generator and four template rows carrying pending-owner-or-route-review in the supplied rollout inventory. Evidence only.",
+  "project_root": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+  "role": {
+    "name": "project-sub-agent",
+    "agents_sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72",
+    "role_sha256": "29f6d9b3c275a6bbda0c998833733db53dedb7717131c831f1b490a49c0085c5"
+  },
+  "inventory": {
+    "path": "Verification/agent-markdown/PLAN-20261123-84176AB6/rollout-inventory.jsonl.gz",
+    "sha256": "de6bb06ecf00424d74f5235df7deb495a3e1e14384e1bdb0671517f880e2f67b",
+    "rows": 30
+  },
+  "recorded_at_utc": "2026-11-24T03:07:32.798976+00:00",
+  "observations": {
+    "managed_markdown_views": {
+      "plan": 52,
+      "task": 9,
+      "trd_catalog": 1
+    },
+    "current_wiki_receipt_matched": {
+      "outputs": 584,
+      "manifest_sha256": "8c71641ee06d5639f75b7a40ad5485937809533577ecda888e53be62715994fc"
+    },
+    "role_index_renderers_agree": {
+      "entry_points": 4,
+      "input_files": 24,
+      "sha256": "0e59990cb98495504671eb3320f788c2320774c01cc48692019a97d1c4edf151"
+    },
+    "targeted_existing_fixture_tests_passed": 32,
+    "curator_local_links": {
+      "findings_exercised": [
+        "missing_link",
+        "outside_selected_project",
+        "path_casing"
+      ],
+      "corrected_fixture": "current",
+      "owner_calls": 0
+    },
+    "collaboration_cli_health": {
+      "status": "enabled",
+      "owner_profile": "current",
+      "diagnostics": []
+    },
+    "scope_limit": "Current checks concern exact on-disk source, existing owner receipts, pure in-memory or disposable fixture behavior and bounded metadata. Configuration or authority changes require current readback. No authorized source, live owner state, package, Task or runtime body was changed."
+  },
+  "checks": [
+    {
+      "key": "task",
+      "observed": "Task lifecycle, projections, response and recovery synthetic tests",
+      "tests_passed": 5,
+      "exit_code": 0,
+      "tool_chunk": "576c4d",
+      "workdir": ".agents/skills/agent-task/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_task_state.TaskStateTests.test_t010_task_projection_has_every_required_section_and_revision test_task_state.TaskStateTests.test_t011_projection_drift_is_detected_and_rebuilt test_task_state.TaskStateTests.test_t013_missing_index_does_not_hide_tasks_and_rebuild_restores_it test_task_state.TaskStateTests.test_t014_first_response_has_canonical_identity_sections_and_revision test_task_state.TaskStateTests.test_t036_post_state_fault_accepts_core_and_rebuilds_projections"
+    },
+    {
+      "key": "collaboration",
+      "observed": "Initial collaboration owner fixture checks, before adding its exact source closure",
+      "tests_passed": 0,
+      "exit_code": 1,
+      "tool_chunk": "e1b52e",
+      "workdir": ".agents/skills/collaborate/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_collaboration_acceptance.AcceptanceBundles.test_D2_scope_privacy_release_and_read_boundaries test_installation.Installation.test_known_profile_complete_review_inventory_and_preservation"
+    },
+    {
+      "key": "collaboration_exact",
+      "observed": "Exact 23-file profile staged; both existing fixture tests, normal CLI view and synthetic renderer checks",
+      "tests_passed": 2,
+      "exit_code": 0,
+      "tool_chunk": "cd2a86"
+    },
+    {
+      "key": "memory_projections",
+      "observed": "Memory projection and authorized-maintenance staging tests",
+      "tests_passed": 4,
+      "exit_code": 0,
+      "tool_chunk": "a65f89",
+      "workdir": ".agents/skills/memory/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_basic_memory_adapter.AdapterContracts.test_projection_retains_all_five_metadata_types_and_chronology test_basic_memory_adapter.AdapterContracts.test_source_formats_keep_original_identity_and_locator test_basic_memory_adapter.AdapterContracts.test_maintenance_rejects_missing_authority_before_creating_state test_basic_memory_adapter.AdapterContracts.test_interrupted_build_leaves_recoverable_receipt_and_canonical_bytes"
+    },
+    {
+      "key": "memory_publication",
+      "observed": "Memory draft, exact publication and correction tests",
+      "tests_passed": 4,
+      "exit_code": 0,
+      "tool_chunk": "846f2b",
+      "workdir": ".agents/skills/memory/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_publication.PublicationTests.test_exact_reviewed_publication_and_idempotent_retry test_publication.PublicationTests.test_child_proposal_is_stdout_draft_without_canonical_write test_recovery.RecoveryTests.test_retraction_retains_body_and_reason test_recovery.RecoveryTests.test_privacy_redaction_does_not_retain_sensitive_original"
+    },
+    {
+      "key": "role",
+      "observed": "Role create/Catalog/legacy transition and recovery tests",
+      "tests_passed": 4,
+      "exit_code": 0,
+      "tool_chunk": "26c7d9",
+      "workdir": ".agents/skills/manage-subagent-roles/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_role_catalog.RoleCatalogTests.test_t013_markdown_output_has_required_columns_and_paths test_role_catalog.RoleCatalogTests.test_create_command_line_parses_creates_validates_and_relists test_role_catalog.RoleCatalogTests.test_copy_first_transition_preserves_legacy_and_history_and_is_idempotent test_role_catalog.RoleCatalogTests.test_interrupted_pair_and_index_publication_resume_exact_transition"
+    },
+    {
+      "key": "initialize",
+      "observed": "Existing first-create and existing-project setup fixtures; both blocked at the required Template memory inspector pin",
+      "tests_passed": 0,
+      "exit_code": 1,
+      "tool_chunk": "dfa5a9",
+      "workdir": ".agents/skills/init-new-project/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_initializer.InitializerTests.test_template_assets_and_renderer_win_over_reusable_depot_editions test_setup_recovery.RecoveryCases.test_current_custom_role_collection_gets_its_own_index_without_package_fill"
+    },
+    {
+      "key": "ontology",
+      "observed": "Wiki and ontology proposal tests",
+      "tests_passed": 2,
+      "exit_code": 0,
+      "tool_chunk": "2fef85",
+      "workdir": ".agents/skills/ontology/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_query_retrieval.QueryTests.test_wiki_repeatability_navigation_and_edited_projection test_proposals.ProposalTests.test_validation_impact_and_publish_reopen"
+    },
+    {
+      "key": "project_app",
+      "observed": "Project App bounded owner-read and private material tests",
+      "tests_passed": 2,
+      "exit_code": 0,
+      "tool_chunk": "300d00",
+      "workdir": ".agents/skills/ontology/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_project_app_readers.ProjectAppReaders.test_public_task_projection_omits_native_material test_project_app_readers.ProjectAppReaders.test_no_path_traversal_symlink_hardlink_or_unknown_owner_execution"
+    },
+    {
+      "key": "curator_docs",
+      "observed": "Existing Curator suite import without configured depot fixture source",
+      "tests_passed": 0,
+      "exit_code": 1,
+      "tool_chunk": "88b42c",
+      "workdir": ".agents/skills/curate/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_supported_workflows.SupportedWorkflows.test_actual_role_link_casing_in_disposable_document"
+    },
+    {
+      "key": "curator_docs_retry",
+      "observed": "Existing Curator suite with project skill selected rather than expected depot fixture layout",
+      "tests_passed": 0,
+      "exit_code": 1,
+      "tool_chunk": "9e48d1"
+    },
+    {
+      "key": "normalization",
+      "observed": "Memory source normalization and cached PDF tests",
+      "tests_passed": 3,
+      "exit_code": 0,
+      "tool_chunk": "54a2ea",
+      "workdir": ".agents/skills/memory/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_normalization.NormalizationTests.test_html_retains_heading_and_discards_presentation test_normalization.NormalizationTests.test_pdf_pages_scans_and_evidenced_companions test_normalization.NormalizationTests.test_stale_cache_is_observed_without_repair"
+    },
+    {
+      "key": "closed_renderers",
+      "observed": "Four current role-index pure render routes and bounded Task and initializer renderer checks",
+      "tests_passed": 0,
+      "exit_code": 0,
+      "tool_chunk": "8c6895"
+    },
+    {
+      "key": "app_compat",
+      "observed": "Pure current installed App provider-compatibility and Node syntax checks",
+      "tests_passed": 0,
+      "exit_code": 0,
+      "tool_chunk": "69c1eb"
+    },
+    {
+      "key": "trd",
+      "observed": "TRD migration and bound partial-publication tests",
+      "tests_passed": 3,
+      "exit_code": 0,
+      "tool_chunk": "6fcead",
+      "workdir": ".agents/skills/to-trd/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_trd.TrdTests.test_migration_exact_selection_hash_confirmation_and_cli test_trd.TrdTests.test_migration_preserves_historical_questions_and_narrative test_trd.TrdTests.test_migration_failures_before_and_after_canonical_publication"
+    },
+    {
+      "key": "adapter",
+      "observed": "Basic Memory no-vendor and stale-state/foreign-result tests",
+      "tests_passed": 3,
+      "exit_code": 0,
+      "tool_chunk": "d6fb9e",
+      "workdir": ".agents/skills/memory/tests",
+      "argv": ".venv/bin/python -B -m unittest -v test_basic_memory_adapter.AdapterContracts.test_disabled_and_missing_state_reads_preserve_bytes_and_mtimes test_basic_memory_adapter.AdapterContracts.test_fake_transport_cannot_return_foreign_or_invented_content test_basic_memory_adapter.AdapterContracts.test_changed_profile_or_backend_outage_degrades_without_repair"
+    }
+  ],
+  "rows": [
+    {
+      "path": ".agents/skills/agent-task/assets/INDEX.md.template",
+      "sha256": "b8e2c15a4b93115f021474e1eb7bd808c044deda81eedc7d5c58ba0d7050256b",
+      "kind": "template",
+      "owner": "installed agent-task skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/agent-task/assets/INDEX.md.template",
+        "source_version": "sha256:7a35993a3665b171dd33cac801123ef6f2c30f0c7fbc97c2ba051c77afe0fd43",
+        "destination_sha256": "b8e2c15a4b93115f021474e1eb7bd808c044deda81eedc7d5c58ba0d7050256b",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/agent-task/scripts/task_state.py:1037–1076, 2070–2076",
+          "Agent Task new, response transactions, projection repair and reconciliation"
+        ],
+        "audience": "Project Director, confirmed Task manager and admitted readers opening the Task catalog.",
+        "extent": "Complete template render. Catalog is bounded to discovered current Task records, with derived status counts and latest response links. Empty state supplies one sentinel row.",
+        "markdown_branches": [
+          "Populated and empty Tasks/INDEX.md via render_index_markdown. Initializer also copies the separately checked neutral empty Tasks/INDEX.md; its copy does not call this template."
+        ],
+        "protected_inputs": [
+          "Preserve {{generated_at}}, {{integrity}}, {{counts}}, {{task_rows}}, column order, response link base, Task ordering and empty sentinel. Saved current index is derived."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json#/outputs",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/managed-projection-paths.json#/outputs",
+        "Closed renderer check: synthetic empty SHA-256 51c8c0241e9539a60df334c7105c3f065efd29e7aaa1114aae29a934319f0cd0. Eight current task details and the catalog comprise nine managed readback outputs. Earlier repeat-render sampled catalog rows."
+      ],
+      "outstanding": "The Agent Task owner retains exact template and schema contracts, revision/lock and confirmed writer or eligible projection recovery. task_state.py is in the exact collaboration current provider and Project App Task pins. A source change needs dependent checks and scoped package renewal before replacing the installed code."
+    },
+    {
+      "path": ".agents/skills/agent-task/assets/TASK.md.template",
+      "sha256": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+      "kind": "template",
+      "owner": "installed agent-task skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/agent-task/assets/TASK.md.template",
+        "source_version": "sha256:7a35993a3665b171dd33cac801123ef6f2c30f0c7fbc97c2ba051c77afe0fd43",
+        "destination_sha256": "6b5f0de0cd6e74de7e267dcc456309ae6e9107d8f82511293d2b024242141207",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/agent-task/scripts/task_state.py:937–969, 1430–1438, 2127, 2494, 2627–2660",
+          "Agent Task new/update with response, rebuild-projections and reconciliation"
+        ],
+        "audience": "Task manager, admitted continuation/inspection readers and humans opening the task detail.",
+        "extent": "Complete fixed headings and slots over the selected canonical task.json. Latest response link is conditional. Schema 2 appends its exact orchestration summary after the template.",
+        "markdown_branches": [
+          "Tasks/<task>/TASK.md with absent/present latest response and schema 1 versus schema 2 orchestration extension."
+        ],
+        "protected_inputs": [
+          "Current task.json, state revision and structural heading/notice semantics remain authoritative. Retain escaping, open questions, criteria, placeholders and response path."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json#/outputs",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/managed-projection-paths.json#/outputs",
+        "TaskStateTests t010, t011, t013 and t036 passed in synthetic owner lifecycle/recovery fixtures."
+      ],
+      "outstanding": "The Agent Task owner retains exact template and schema contracts, revision/lock and confirmed writer or eligible projection recovery. task_state.py is in the exact collaboration current provider and Project App Task pins. A source change needs dependent checks and scoped package renewal before replacing the installed code."
+    },
+    {
+      "path": ".agents/skills/agent-task/assets/Task-Response.md.template",
+      "sha256": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+      "kind": "template",
+      "owner": "installed agent-task skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/agent-task/assets/Task-Response.md.template",
+        "source_version": "sha256:7a35993a3665b171dd33cac801123ef6f2c30f0c7fbc97c2ba051c77afe0fd43",
+        "destination_sha256": "2d8cf8fefddee2fcef6d5f847e1c1dac787c3eca8469cc9382b5311f176cc822",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-bounded-append-only-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/agent-task/scripts/task_state.py:977–1029, 2450–2508, 3243–3300",
+          "Agent Task response transaction and privacy redaction correction helper"
+        ],
+        "audience": "Confirmed writer creates attributable response for admitted Task readers and humans. App consumes only the bounded latest evidence section when its owner gate admits it.",
+        "extent": "One complete append-only response with exact title, sections and identity. Optional thread/title/supersession, blockers, open questions, relevant files, terminal next step, and schema 2 orchestration receipt with or without actor.",
+        "markdown_branches": [
+          "New and updated response history under Tasks/<task>/responses/Task-Response-*.md. Accepted partial transaction recovery protects/reuses the exact response. Authorized redact-response produces a correction and reuses the response renderer, under separate gates."
+        ],
+        "protected_inputs": [
+          "Response identity and saved prior response bytes matter. Existing response history is never re-rendered for style. The Project App parser binds the exact Verification and evidence heading."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json#/outputs",
+        "Saved RESP-0015 renderer reconstruction SHA-256 168b9edf2e487421be57c4e07322ebc58aac0efdb415abd2dfd76b77376a1219. TaskStateTests t014/t036 pass. Synthetic pure legacy and schema-2 no-native-identity upgrade branches pass."
+      ],
+      "outstanding": "The Agent Task owner retains exact template and schema contracts, revision/lock and confirmed writer or eligible projection recovery. task_state.py is in the exact collaboration current provider and Project App Task pins. A source change needs dependent checks and scoped package renewal before replacing the installed code. The saved response cannot establish its original native invocation. No live response or history changes were exercised."
+    },
+    {
+      "path": ".agents/skills/agent-task/scripts/task_state.py",
+      "sha256": "494168b6cfbb54537b9f7e2d6a477522a8850e7423ba85871c4b84ab259614f7",
+      "kind": "generator",
+      "owner": "installed agent-task skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/agent-task/scripts/task_state.py",
+        "source_version": "sha256:7a35993a3665b171dd33cac801123ef6f2c30f0c7fbc97c2ba051c77afe0fd43",
+        "destination_sha256": "90c077df7c725b9ed260aaddfcbdf7e5b65e36a7d8d2ba8fb2f02ad8a3f25556",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/agent-task/scripts/task_state.py:937–1076, 2070–2152, 2450–2508, 2627–2660, 2899, 3065, 3243–3300, 3386–3419",
+          "Agent Task CLI --project-root with explicit task/command; App fixed JSON reads"
+        ],
+        "audience": "Project Director and confirmed Task manager author/approve payloads. Admitted Task lifetime readers use generated view and response scope. App is a bounded human consumer.",
+        "extent": "Canonical JSON to complete detail, response and navigation limited to selected catalog inventory. CLI Markdown covers status/list tables. Other format=markdown commands emit JSON fallback.",
+        "markdown_branches": [
+          "TASK.md from one task plus schema 2 orchestration summary, Tasks/INDEX.md empty/populated, append-only response with optional fields and receipts, privacy correction/recovery, status/list stdout tables with empty row behavior."
+        ],
+        "protected_inputs": [
+          "Markdown templates and orchestration summary code are separate byte-bound formatter inputs. User and Task prose is passed through bounded escaping. Agent Task validates owner and revision for state changes; read routes create no represented ownership."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/managed-projection-paths.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/task-final-status.json",
+        "Five targeted existing Task fixture tests passed. Pure synthetic checks covered stdout status escaping, empty list/catalog, legacy/plain response, and schema-2 upgrade without actor."
+      ],
+      "outstanding": "The Agent Task owner retains exact template and schema contracts, revision/lock and confirmed writer or eligible projection recovery. task_state.py is in the exact collaboration current provider and Project App Task pins. A source change needs dependent checks and scoped package renewal before replacing the installed code. Current owner readback covers derived views and selected responses. Live native lifecycle and unselected response forms carry separate authority."
+    },
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_install.py",
+      "sha256": "74b1b3f516c4bbe2377e5fef4e7c10c420c3d0634d6030ea196428f7ad75d0f7",
+      "kind": "generator",
+      "owner": "installed collaborate skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/collaborate/scripts/collaboration_install.py",
+        "source_version": "sha256:bd0ed0d13b2cb983085c48211957d3a0001fa5eb4675ebe76a367b8ccf1577ce",
+        "destination_sha256": "329fe3ca24b252a8f40b73cc8b85129e906595a38ba6f9c917c18301fab3a8ee",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-static-owner-gate",
+      "route": {
+        "entry": [
+          ".agents/skills/collaborate/scripts/collaborate.py:29–33",
+          ".agents/skills/collaborate/scripts/collaboration_install.py:34–163,164–229",
+          ".agents/skills/init-new-project/scripts/init_collaboration.py:38–39,134"
+        ],
+        "audience": "Director/maintainer reads installation readiness and reviewed renewal requirements. Participant runtime eligibility follows the Task contract.",
+        "extent": "Complete package bytes and one exact capable Task owner profile plus marker presence. Check reads metadata and hashes. Renewal scope is exact previous/new inventories and preservation evidence.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Installed SKILL/README/references are existing bytes, and Task/Agent Task SKILL markers are content and case sensitive. No target module import while statically parsing its profile. Renewal writes JSON receipt/history only."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/collaboration-after.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/collaboration-marker-check.json",
+        "Read-only current CLI health returned enabled/current with zero diagnostics. Stock acceptance and installation fixtures omitted exact current owner files. Supplying all 23 exact profiled source inputs to their isolated fixture passed both tests and proved static compatibility through the normal gate."
+      ],
+      "outstanding": "A changed collaboration package/provider requires Director-approved renewal. Use renew_installation with reviewed previous and after inventories, exact receipt hash, scopes, source and preserved digests. A static pass supplies no live manager or participant grants."
+    },
+    {
+      "path": ".agents/skills/collaborate/scripts/collaboration_views.py",
+      "sha256": "b965bbfbf786561ea82409e9ebb2ff1a433af8dee01cb2286118199c2880f18b",
+      "kind": "generator",
+      "owner": "installed collaborate skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/collaborate/scripts/collaboration_views.py",
+        "source_version": "sha256:bd0ed0d13b2cb983085c48211957d3a0001fa5eb4675ebe76a367b8ccf1577ce",
+        "destination_sha256": "b965bbfbf786561ea82409e9ebb2ff1a433af8dee01cb2286118199c2880f18b",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-staged-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/collaborate/scripts/collaborate.py:28–71",
+          ".agents/skills/collaborate/scripts/collaboration_views.py:5–24"
+        ],
+        "audience": "Current authorized discussion participant reads only its visible Task discussion. Manager may read the same bounded view under exact grants.",
+        "extent": "Board visibility, phase/recipient/assignment, filters, page limit and byte limits determine rows. Full Markdown shows attribution, source digest, reply/supersession and handling. Reader gets one grant-bound view.",
+        "markdown_branches": [
+          "Normal participant-owned views/TASK-BILLBOARD.md via rebuild. Empty/matched counts and body rows. When the Markdown-only limit is exceeded, replace visible page detail with ID/hash references and an omission notice. Reject an impossible output budget.",
+          "CLI list/read/search/digest return bounded JSON. Overview/overview-rebuild have a distinct collaboration_overview owner, so their separate output is not attributed to this file."
+        ],
+        "protected_inputs": [
+          "Never read another board outside the exact identity, generation, policy, release/scope and phase gates. Rebuild writes only the participant-owned derived view."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Existing D2 scope/privacy/release and installation tests passed after loading the exact 23 pinned inputs into the disposable fixture. Normal CLI rebuild wrote only the participant view, with 508 bytes on one synthetic full row and 19,488 bytes when Board.query paged large rows. Pure renderer used synthetic authorized rows to reach IDs-only (SHA-256 079b120cefcedcd5d9feddc61ef8b78627692f8833cf2e83d2df5a89fd02031c) and COLLAB_SIZE branches."
+      ],
+      "outstanding": "Installation owner must renew exact reviewed package hashes after any source change. A current native assignment, manager-produced policy and an authorized participant grant are required for live rebuild. The audit exercised only isolated representative assignments."
+    },
+    {
+      "path": ".agents/skills/curate/scripts/curator_documentation.py",
+      "sha256": "384955d0168b6a2505fcadc77512a7efc164526376f063f98010fd65386021ae",
+      "kind": "generator",
+      "owner": "installed curate skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/curate/scripts/curator_documentation.py",
+        "source_version": "sha256:02eb743348c091dda96fbc8b76ae3d7fdbdf374eca377b180f58924d25c07acc",
+        "destination_sha256": "384955d0168b6a2505fcadc77512a7efc164526376f063f98010fd65386021ae",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-read-only-review-helper",
+      "route": {
+        "entry": [
+          "tools/agent_markdown.py:19,162",
+          ".agents/skills/curate/scripts/curator_documentation.py:6–55"
+        ],
+        "audience": "Curator and documentation owner reviewing selected changed guidance, and Director inspecting proposals.",
+        "extent": "Ownership and exact semantic review for rename/interface. Link audit covers selected at most 50 inputs and 8,000,000 aggregate bytes, checks path existence and case and ignores non-local links. It does not validate all semantics.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "No Markdown output. Existing project guidance is read as exact bytes for findings, and routing identifies protected governance, historical Task correction, generated owner or document owner. JSON proposal/findings never grant writes."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/root-interface-live.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-live-check.json",
+        "Direct imported checker passed a temporary fixture for exact-case, missing, out-of-root and corrected links with no check-time writes or model calls. Depot-style test imports require its test layout; the installed pure function was exercised directly."
+      ],
+      "outstanding": "Current documentation owner must review exact changed ranges and semantic/interface dependencies. A positive link check alone supplies no policy fidelity, native write grant or fragment validation."
+    },
+    {
+      "path": ".agents/skills/init-new-project/assets/template_update.py",
+      "sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723",
+      "kind": "generator",
+      "owner": "installed init-new-project skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/init-new-project/assets/template_update.py",
+        "source_version": "sha256:d9eaa3718fda15aaf58229d3a6ff25a81f343007780f91b6431a685ea2eef4e0",
+        "destination_sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-pure-renderer-depot-apply-held",
+      "route": {
+        "entry": [
+          ".agents/skills/init-new-project/assets/template_update.py:217–259, 390–454, 924–1063, 1066–1136",
+          "Explicit updater check/apply with selected depot root and registered Template"
+        ],
+        "audience": "Depot maintainer/Template steward reviews generated role navigation and byte-bound asset input inventory; future project Directors read adopted guidance after initializer preparation.",
+        "extent": "Pure role index uses exact SOUL, catalog helper and every role pair. Template snapshot maps/mirrors complete approved source copies and validates required assets, recoveries and collisions.",
+        "markdown_branches": [
+          "Synthesizes only the managed Roles/INDEX.md via frozen role catalog input; recomputes it for recovery. Checked static copy/adopt and exact partial recovery can write mapped Markdown, including policies, root guidance, README template, roles, skill references/templates and retained retired role bytes. No source prose is authored in those copy branches."
+        ],
+        "protected_inputs": [
+          "reviewed reusable distributable imported into tools/template_update.py. Current hashes of both copies are identical. Author and revise reusable guidance upstream. Template owns review/write only of the mapped destination under recorded ownership."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Four existing pure role render entry paths agreed with current Roles/INDEX.md at 0e59990cb98495504671eb3320f788c2320774c01cc48692019a97d1c4edf151 over 24 frozen inputs. Both updater copies were independently called. No apply/recovery was run.",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/role-pair-reindex.json"
+      ],
+      "outstanding": "Registered depot owner must preflight/apply exact reviewed source inventory with current pending/previous Template state under lock and any configured ontology guard. This child project's installed copy grants no depot mutation."
+    },
+    {
+      "path": ".agents/skills/init-new-project/scripts/init_new_project.py",
+      "sha256": "6e8c8bad0a0b5c695a7c4f9d9923b64c636f9901981a56cf8965c398dfaf3d35",
+      "kind": "generator",
+      "owner": "installed init-new-project skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/init-new-project/scripts/init_new_project.py",
+        "source_version": "sha256:d9eaa3718fda15aaf58229d3a6ff25a81f343007780f91b6431a685ea2eef4e0",
+        "destination_sha256": "2d67f77c4cfcf2c7ee5b6919f1655c53febf85ec5d2f6445e6acfe9d397647f1",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-pure-components-setup-held",
+      "route": {
+        "entry": [
+          ".agents/skills/init-new-project/scripts/init_new_project.py:581–600, 603–700, 741–765, 826–902, 922–926, 1286–1297, 2178–2192, 2640–2900",
+          ".agents/skills/init-new-project/SKILL.md",
+          "Initializer create / prepare-existing / explicit adopt-module / supported exact recovery"
+        ],
+        "audience": "Project initializer/Director authors project identity and authorized governance. Human readers use the comprehensive project README; destination agents use the complete adopted guidance and role pairs.",
+        "extent": "Read registered Template originals and declared renderer. On start, create target README and index, preserve customized project files and use exact legacy/capability bindings when explicitly selected.",
+        "markdown_branches": [
+          "Specialize root README.md using registered Template .template/project-readme.md and exact identity. Generate target Roles/INDEX.md from active or compatible legacy layout and exact effective pairs; repair via owned recovery. Conditionally append the exact shared learning and memory completion pointer to AGENTS.md on first binding, including explicit learning legacy adoption. Copy protected mapped governance/skills/roles/references and the neutral Tasks/INDEX.md byte-for-byte under exact recorded ownership."
+        ],
+        "protected_inputs": [
+          "Local source is installed setup implementation. Registered Template only for starter inputs. Project-specific root README and custom owner files have their own protection; setup records original copies separately."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Existing completed governance-starter-v14 setup receipt binds copied project guidance and exact README renderer/bytes. Pure role_index_bytes and planned_role_index matched current role index; pure completion pointer SHA-256 d114350aed8b6b584f7cbfaeee63ee48f3959c6021ff3a0d7156024168132d88.",
+        "Two existing staged setup tests stopped at check_memory_inspectors before source_snapshot's specialization. Registered Template and depot memory_core.py digest 67029f7cc07e10d94cb27a965d500224331ec333c2906a694a315470bd6323be versus required starter 48592604ac950e32e4c80aab24edd2e90d26d09df1b6af912dcad24bbc490a54. memory_paths.py independently differs from the second starter pin. Neither guard was bypassed."
+      ],
+      "outstanding": "Current setup owner must reconcile reviewed Template inspector pins and package edition before a fresh full init test can establish README/additive completion behavior. Existing adopted outputs remain governed by the destination owner."
+    },
+    {
+      "path": ".agents/skills/manage-subagent-roles/assets/role-bundle/ROLE.md.template",
+      "sha256": "69cb5543b7a236106cae870466573cf576c329170bff6e09a8cbe54543ee3fff",
+      "kind": "template",
+      "owner": "installed manage-subagent-roles skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/manage-subagent-roles/assets/role-bundle/ROLE.md.template",
+        "source_version": "sha256:415fbfa85d3e0fd72fe03040981b615916e24325bf480199988d65d1445d9159",
+        "destination_sha256": "69cb5543b7a236106cae870466573cf576c329170bff6e09a8cbe54543ee3fff",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-emitted-bundle-template",
+      "route": {
+        "entry": [
+          ".agents/skills/manage-subagent-roles/scripts/role_catalog.py:783–848, 879–947, 1422–1444",
+          ".agents/skills/manage-subagent-roles/SKILL.md:52–64"
+        ],
+        "audience": "Independent Director/role designer supplies bounded role text. Each assigned agent and its reviewer reads the complete emitted ROLE.md with companion AGENTS.md after required root reads.",
+        "extent": "Complete ROLE frontmatter and 12 fixed role sections from validated slots. Lists, approved use/authority/stop criteria and reporter checklist are part of the receiving route.",
+        "markdown_branches": [
+          "Creates Roles/<role>/ROLE.md in paired create. Markdown catalog and role index are emitted separately by the helper. The generated companion AGENTS.md carries the current Compact English trigger for this staged bundle."
+        ],
+        "protected_inputs": [
+          "Template exact slots/headings/frontmatter and distinct pair contract. Role catalog checks actual files; description and role applicability determine eligibility."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "/tmp/aether-markdown.yRy9SLOs/actual-role-create.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/pilot-evidence/writer-result.md",
+        "Reopened disposable emitted role SHA-256 a0bea4c1fea5c94cf93326a31fa08998e089bee5c449cb0c2d6a96bde812cf01 matched create receipt. Companion SHA-256 b590530fb22adb5adf924ad392b70a96a65132378ff6a8cb9b724b451a7f1c43 matched its exact receipt. Actual owner CLI creation fixture and Markdown catalog tests passed."
+      ],
+      "outstanding": "The role-catalog owner must review changes to template slots and required sections against create/validate, complete emitted reader delivery, the generated index and consumers that pin the package. The App package pins the compatible roles input closure. A template output proves the deterministic pair and pointer for the observed input; new native assignments must bind both actual files and reading obligations."
+    },
+    {
+      "path": ".agents/skills/manage-subagent-roles/scripts/role_catalog.py",
+      "sha256": "b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2",
+      "kind": "generator",
+      "owner": "installed manage-subagent-roles skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/manage-subagent-roles/scripts/role_catalog.py",
+        "source_version": "sha256:415fbfa85d3e0fd72fe03040981b615916e24325bf480199988d65d1445d9159",
+        "destination_sha256": "b649dc368d9b4f2d8eec032aaf2ae28e08ff493bbaf07d20ef21a55a52fd0cb2",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-role-renderer-with-dependent-app-hold",
+      "route": {
+        "entry": [
+          ".agents/skills/manage-subagent-roles/SKILL.md",
+          ".agents/skills/manage-subagent-roles/scripts/role_catalog.py:501–725, 783–946, 952–981, 1156–1198, 1277–1471"
+        ],
+        "audience": "Director/confirmed manager looking up exact eligible roles, assigned reader of emitted pair, human inspection of role catalog.",
+        "extent": "Complete validated active role pair plus SOUL/companion-link and heading checks before selection. List/show/validate catalog render bounded inventory.",
+        "markdown_branches": [
+          "create writes paired AGENTS.md and ROLE.md and refreshes Roles/INDEX.md; reindex regenerates nav from exact current pairs. Explicit copy-first legacy transition can copy historical role bytes and regenerate index; case-only role root transition moves and retains bytes and republishes index. list/show/validate and create success have Markdown stdout; reindex and transition commands use JSON receipts."
+        ],
+        "protected_inputs": [
+          "Approved legacy provenance and root control preserved. CLI root checks, exact digests, approved transition, symlink confinement, lock and allowed paths apply."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/role-pair-reindex.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/role-pair-validated.json",
+        "/tmp/aether-markdown.yRy9SLOs/actual-role-create.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/pilot-evidence/writer-result.md",
+        "Live role index receipt matches bytes 0e59990cb98495504671eb3320f788c2320774c01cc48692019a97d1c4edf151. Four scoped role fixtures passed, including legacy copy and interrupted role/index publication recovery. Verified pure direct renderer/readback."
+      ],
+      "outstanding": "The role-catalog owner must review changes to template slots and required sections against create/validate, complete emitted reader delivery, the generated index and consumers that pin the package. The App package pins the compatible roles input closure. This audit observed the outstanding Project App role and dependent memory reads against the older companion-template pin. The Project App package owner must review exact owner compatibility and rebuild/publish/adopt the complete app package if the compatibility manifest changes. An exact prior role-template restoration could recover both reads through the existing pin. A package or role change requires a new observation against that precise combination."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/basic_memory_adapter.py",
+      "sha256": "883272f701c8deb2ed6295b9c16e8299c21f4c240eec89cc17c651b688a15239",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/basic_memory_adapter.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "6020b9e0619450da051febdc7f5ea6328cbd97647cb3ad38292c9e7e6fa699db",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-consumer-live-semantic-held",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/basic_memory_adapter.py:84–255,302–405",
+          ".agents/skills/memory/scripts/memory.py:28–34,81–87",
+          ".agents/skills/memory/scripts/memory_maintenance.py:240–326"
+        ],
+        "audience": "Memory retrieval and reindex owner, optional pinned Basic Memory worker, downstream readers receiving lexical or certified semantic results.",
+        "extent": "Verify exact derived file and metadata digests, ownership/certificate/model inputs and selected filters. Query returns bounded JSON results. Build reads staged projected Markdown into SQLite/vector indexes; reads are isolated from canonical writes.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Treat projected Markdown as byte-bound inputs to indexing and query, with read-only guarded worker outside authorized build. Vendor worker emits index data, not authored notes."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/runtime-producers.json#/memory/current_projection",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-after.json",
+        "Three existing adapter fixture checks passed, covering disabled/missing state, invalid foreign/invented results, and degraded profile/outage without repair."
+      ],
+      "outstanding": "Latest saved health held semantic serving with backend_adapter_changed, projection_config and corpus/source drift. The memory owner must review a fresh reindex-payload and authorize its exact digest and paths for the current actor under the owner lock. Retain existing committed products until owner reindex and new projection/index/backend readiness and certification pass. Use backend-recover only for an observed interrupted operation."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/basic_memory_projection.py",
+      "sha256": "4f1cbedb372054aa674a84510e641c0f7e13b2e28d519a5d92060fe65de32f18",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/basic_memory_projection.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "a3e254131a88936f6a1a1eb292afea2d3645261ebde99632cae847b278dce512",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-pure-renderer-live-projection-held",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/basic_memory_projection.py:22–138",
+          ".agents/skills/memory/scripts/memory_maintenance.py:188–214,240–325"
+        ],
+        "audience": "Memory maintenance owner and the optional backend indexer. Admitted retrieval readers receive source-bound hits through the verified adapter.",
+        "extent": "Complete projection per permitted active memory or normalized source, carrying hashes, source identity, exact memory metadata, normalized segments and neutral source time where needed.",
+        "markdown_branches": [
+          "Pure render_projection emits per-path identity-hashed .md Markdown for active memory and permitted source records, paired with exact manifest. Owner stages and swaps into configured projection directory. Verification requires the complete corpus, byte and implementation inventory."
+        ],
+        "protected_inputs": [
+          "Never round-trip projected notes into MEMORY. Retain source byte hashes, metadata, locators, allowed paths and provenance. Include optional TeX normalization only when configured."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/runtime-producers.json#/memory/current_projection",
+        "Pure fixture rendered all five canonical memory types and normalized Markdown/TeX/HTML source rows. Reopened exact fixture projection; implementation inputs in saved current-projection receipt match. 26 recorded derived rows stay stale due to governing config/source and backend differences."
+      ],
+      "outstanding": "The memory owner must review a fresh reindex-payload and authorize its exact digest and paths for the current actor under the owner lock. Retain existing committed products until owner reindex and new projection/index/backend readiness and certification pass. Use backend-recover only for an observed interrupted operation."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory.py",
+      "sha256": "acc7b3939306013a8cfdc89e9ce56016bd3d64ad7e7dceb516931ca44bad7f0f",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/memory.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "7c1acf6889b566d29b5eb1ca2b98407009cb4fc5cd4b320fe3560ceffa4d3125",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-cli-dispatch-with-scoped-holds",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/SKILL.md",
+          ".agents/skills/memory/scripts/memory.py:14–119"
+        ],
+        "audience": "Bounded recall readers and author/reviewer of a source-grounded note. Current memory owner handles capture, publication, privacy corrections and maintenance.",
+        "extent": "Read commands return bounded JSON or plain status display; exact packet-based search versus live selection. Mutations dispatch to explicit owner helpers and carry exact payload, grant and actor.",
+        "markdown_branches": [
+          "`propose` returns complete draft Markdown in JSON, or writes it separately with evidence-output grant. `capture`, `publish`, `supersede`, `retract`, `redact` and `recover` delegate canonical MEMORY Markdown transactions. `reindex`/`backend-recover` delegate publication/restoration of owner-generated backend projection Markdown."
+        ],
+        "protected_inputs": [
+          "Approved canonical notes, predecessor lifecycle/receipt, append-only or recovery history, exact current privacy authority and packet bindings hold."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-capture.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-reopened.json#/sha256",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-packet-tests.txt",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-after.json",
+        "Existing fixture checks confirmed draft proposals stay noncanonical, exact publication and retraction/redaction behavior. CLI entry/wiring statically checked."
+      ],
+      "outstanding": "Memory owner must grant any exact saved proposal/publication or lifecycle change. Current semantic projection and app memory routes have distinct holds. The memory owner must review a fresh reindex-payload and authorize its exact digest and paths for the current actor under the owner lock. Retain existing committed products until owner reindex and new projection/index/backend readiness and certification pass. Use backend-recover only for an observed interrupted operation. The Project App package owner must review exact owner compatibility and rebuild/publish/adopt the complete app package if the compatibility manifest changes. An exact prior role-template restoration could recover both reads through the existing pin. A package or role change requires a new observation against that precise combination."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_core.py",
+      "sha256": "9ed2b2b670f5a34445c15953ea262967f1bf6d4be677eceebd759e897e4fc08f",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/memory_core.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "48592604ac950e32e4c80aab24edd2e90d26d09df1b6af912dcad24bbc490a54",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-canonical-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/memory_core.py:206–329",
+          ".agents/skills/memory/scripts/memory_publish.py:258–273",
+          ".agents/skills/memory/scripts/memory_capture.py:40–74"
+        ],
+        "audience": "Memory author, proposal/publication owner and selected source-bound recall reader.",
+        "extent": "Complete JSON-compatible YAML frontmatter and one canonical Markdown body for a validated record, with uniform trailing newline. Active/historical, record kind, source evidence and provenance affect validation and reading.",
+        "markdown_branches": [
+          "render_record is common serializer for validated draft and canonical record lifecycle payloads. load_record parses and resolves exact IDs, evidence, bytes and history policy."
+        ],
+        "protected_inputs": [
+          "Exact original IDs, section data and lifecycle authority. Published active history should change only by supported supersession, retraction or privacy correction. Initializer and backend implementation inventory also pin this source."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-capture.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-reopened.json#/sha256",
+        "Observed exact committed/reopened MEM-20261124-84176AB6.md SHA-256 20bb4ae596246b47b86066f32d0e657b5dc0fda67a35b9ba66ac259581f8866c at capture. Fixture covered the five metadata types and their chronology through projection, draft content, public active publication and privacy/lifecycle branches."
+      ],
+      "outstanding": "The current memory owner retains schema, source and publication validation. The initializer fixture's accepted Template inspector pins are separate and currently incompatible with registered Template bytes. Saved canonical note evidence is limited to the exact selected case."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_maintenance.py",
+      "sha256": "7441880ada3eefaee5c472c0b2a12e0c105a3ba2ed6febe34652ac7d843668f7",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/memory_maintenance.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "700dffc0bd5d208731f9103002d534f52c22d4cb677298035fc0ad89f58c9073",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-staging-live-reindex-held",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/memory_maintenance.py:188–239,240–341,342–403",
+          ".agents/skills/memory/scripts/memory.py:105–113"
+        ],
+        "audience": "Memory backend/maintenance owner and indexer, with admitted readers receiving certified retrieval.",
+        "extent": "Build from the exact current configuration, documents, profile, source and lock parameters. Reindex stages all Markdown projection members with manifest, invokes worker for SQLite, and publishes the classified product set subject to exact checks.",
+        "markdown_branches": [
+          "reindex writes synthesized staged projection Markdown and publishes/swaps the complete owned directory. backend-recover may restore or reconcile previously staged/owned projection Markdown against the recorded journal. Normalized cache and certificates are JSON, indexes SQLite."
+        ],
+        "protected_inputs": [
+          "Preserve canonical MEMORY and unknown/unclassified files. Journal authority and output hashes govern exact recovery rather than arbitrary regeneration."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/runtime-producers.json#/memory/current_projection",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-after.json",
+        "Missing-grant precondition and interrupted worker staging + recovery fixture passed. Existing exact receipts establish prior committed products individually; current owner holds operational use."
+      ],
+      "outstanding": "The memory owner must review a fresh reindex-payload and authorize its exact digest and paths for the current actor under the owner lock. Retain existing committed products until owner reindex and new projection/index/backend readiness and certification pass. Use backend-recover only for an observed interrupted operation."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_normalization.py",
+      "sha256": "4665b58c49bc699a426d19bf2e37e4a1af09b091ed85bf573f9174725d0708d8",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/memory_normalization.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "36bfb9800dc04fce004075295e00a5e830979c2b34fd66d1d5b6a1760bb48cda",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-normalization-input-not-markdown-writer",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/memory_normalization.py:23–68,72–129,132–254",
+          ".agents/skills/memory/scripts/memory_maintenance.py:308–325",
+          ".agents/skills/memory/scripts/memory_search.py"
+        ],
+        "audience": "Memory source-indexing owner and reviewer of exact source/extractor provenance.",
+        "extent": "Reads permitted Markdown/HTML/TeX/PDF/Lean/Typst according to current corpus and selected extractor. Markdown headings/titles and bounded segments preserve facts and exact source identities.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Input documents are source data; outputs are normalized in-memory segments and exact content-addressed PDF cache JSON. Projection Markdown is written by basic_memory_projection/memory_maintenance from these segments."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Three focused normalization fixtures passed for HTML, PDF/scans/companions, and stale-cache observation without repair. Source format provenance fixture covered Markdown/HTML/TeX projection inputs.",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/runtime-producers.json#/memory/current_projection"
+      ],
+      "outstanding": "Current allowed source/format profile and exact producer plus selected extraction dependencies govern use. Optional native-format or externally sourced input behavior beyond exercised fixtures retains its current qualification requirements."
+    },
+    {
+      "path": ".agents/skills/memory/scripts/memory_publish.py",
+      "sha256": "220ec1bba34ab08e360a21f68cbdd6dffd096a10d5f73c1c349cbe3c1a22ead5",
+      "kind": "generator",
+      "owner": "installed memory skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/memory/scripts/memory_publish.py",
+        "source_version": "sha256:6104b64fa81fb9c01c3f142d0f092ea7ce22ded3521786c5a1359e8de8c312e9",
+        "destination_sha256": "12df681916ef98e1163b3786fd2cc06692086aff01aead66eb5042434bde0096",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-canonical-and-draft-owner",
+      "route": {
+        "entry": [
+          ".agents/skills/memory/scripts/memory_publish.py:62–135,138–274",
+          ".agents/skills/memory/scripts/memory.py:95–106",
+          ".agents/skills/memory/scripts/memory_recovery.py:199–274"
+        ],
+        "audience": "Owner or granted actor publishes exact reviewed note and correction. Reviewers may inspect a draft in their bounded evidence area.",
+        "extent": "Require current source, project and record identity, grant, actor, scope, status/revision, approved bytes and lock at commit. Normalize a selected draft through memory_core; publication validates exact reviewed Markdown/recovery state.",
+        "markdown_branches": [
+          "Draft Markdown in JSON stdout or explicit bounded proposal file. Publish active note; supersede retains predecessor body and provenance while adding successor; retract retains history; privacy redact updates exact selected version with cleanup; recovery uses recorded earlier transaction bytes."
+        ],
+        "protected_inputs": [
+          "The owner distinguishes exact reviewed native grant and isolated evidence output. Proposal never becomes active without publication; source/body text remains subject to scope/privacy."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-capture.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-reopened.json#/sha256",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-packet-tests.txt",
+        "Existing exact publish/idempotency, ungranted draft, retain-body retraction and narrow privacy redaction fixtures passed. Transaction and successor branches inspected."
+      ],
+      "outstanding": "Any later publication/change needs the currently authorized memory owner, exact payload and grant. Selection-specific suppression or retraction is not a prose cleanup route."
+    },
+    {
+      "path": ".agents/skills/ontology/explorer/scripts/package-runtime.mjs",
+      "sha256": "fac999c88a374305606dfa65cca37cdd156c7609a3079a6013a461dd0df62271",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/explorer/scripts/package-runtime.mjs",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "65aa9041297e05f44b58aa636cf7af60db21a6962a5c8efeb35de7a52c10f75d",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-build-only-no-markdown-output-with-dependent-app-hold",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/explorer/vite.config.ts",
+          ".agents/skills/ontology/explorer/package.json#/scripts",
+          ".agents/skills/ontology/explorer/BUILD.md",
+          ".agents/skills/ontology/explorer/scripts/package-runtime.mjs:78–122,255–302"
+        ],
+        "audience": "App/Explorer build maintainer and package verifier using a fixed reviewed toolchain. Browser receives only reviewed HTML/JS/CSS.",
+        "extent": "Read exact source closure, lock, notices, build instructions, app owner compatibility assets and schemas. Vite emits files and exact .explorer-build.json. Publisher refuses stale inputs and installs complete vetted files with manifest last.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "BUILD.md and THIRD_PARTY_NOTICES.md are hashed inputs only. Strict runtime package excludes Markdown; existing manifest has 1 HTML, 3 JS and 1 CSS. App source closure includes its owner-compatibility.json hash in build ID."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        ".agents/skills/ontology/explorer/dist/.explorer-build.json",
+        ".agents/skills/ontology/explorer/assets/manifest.json",
+        "Node syntax check exited 0. Saved build input hashes for this entry, App Work and Explorer match installed bytes. Runtime manifest SHA-256 116e1f465bef4f145ffbac4febd0e05e6e14343973926a6f813e6de1fe230b26 and build ID c1bcd8107c3c617dabc357a80b112f8ff9ea959231576cd3099b5aa38e40d081."
+      ],
+      "outstanding": "No build/publisher or new client session was run. The Project App package owner must review exact owner compatibility and rebuild/publish/adopt the complete app package if the compatibility manifest changes. An exact prior role-template restoration could recover both reads through the existing pin. A package or role change requires a new observation against that precise combination."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology.py",
+      "sha256": "aa030b2697bd93b8849874af540a5cb1f280b415cda8b68205c91283bfcd1b17",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "aa030b2697bd93b8849874af540a5cb1f280b415cda8b68205c91283bfcd1b17",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-wiki-owner-dispatch",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/SKILL.md",
+          ".agents/skills/ontology/scripts/ontology.py:201–295",
+          ".agents/skills/ontology/references/commands.md"
+        ],
+        "audience": "Ontology readers use bounded term/query results or complete selected generated wiki pages. Authorized ontology owner chooses canonical preview/publication, apply/recovery and generated rebuild.",
+        "extent": "Exact project, canonical sources, modules and target manifest. Read/query produces JSON/plain text results and bound references; frozen Task queries reuse the approved exact inputs. Explorer routes through isolated worker.",
+        "markdown_branches": [
+          "build-wiki dispatches generated wiki. Canonical publish/recover and integration-publish/integration-recover dispatch the selected wiki projection when the supported operation calls for it, indirectly from approved source. proposal-validate may carry bounded before/after wiki Markdown in JSON; proposal-publish delegates canonical publisher.",
+          "compile and link-memory produce JSON/JSON-LD metadata only. --format text is a plain text summary."
+        ],
+        "protected_inputs": [
+          "Canonical graph/config and source bindings are authoritative. Eligible publication needs exact selected proposal/publisher/grant and adapter check separate from generated readback."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-wiki.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-live-publish.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/root-compile-live.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-memory.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/ontology-packet-tests.txt",
+        "Current wiki receipt and manifest digest match, 584/584 output hashes. Compile manifest and current wiki/link share the saved snapshot ca1a2b42834483928169d685cb6566964691935dc347e8b31d01940ebfd03917. Five frozen packet tests retained as fixture evidence."
+      ],
+      "outstanding": "Use the current ontology owner for exact corpus changes and guarded apply, source rebind and regeneration. Saved packets and current emitted evidence do not prove undispatched advanced/native/Explorer branches."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_explorer.py",
+      "sha256": "08ad2c582cff0492cb2509737523be2bf9731f6e570e5c0c0915c1c3a7a05784",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology_explorer.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "f92e85ddcaa3c6cb04cd7732923b2e7f8eac1dc92f217bdf44f0bed1bbd07705",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-reader-package-no-markdown-output",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/scripts/ontology.py:10–86",
+          ".agents/skills/ontology/scripts/ontology_explorer.py:158–208,493–502,652–668,855–945",
+          ".agents/skills/ontology/references/explorer-operations.md"
+        ],
+        "audience": "Operator launching the loopback knowledge reader and permitted human readers browsing ontology. App variant shares vetted worker and assets.",
+        "extent": "Hash-verified application/worker/schema and complete manifest closure. Reads permitted data through bounded JSON endpoint/search or exact source references and provides manifested HTML/JS/CSS only.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Reads BUILD/NOTICES identities and optional exact approved source previews. A package mismatch or unavailable session gate fails closed. No Markdown authoring or generated wiki write at launch."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        ".agents/skills/ontology/explorer/dist/.explorer-build.json",
+        ".agents/skills/ontology/explorer/assets/manifest.json",
+        "Exact installed Explorer source hash matches requested audit row and saved build source receipt. Static entry/protocol routing inspected; no launch took place for this audit."
+      ],
+      "outstanding": "Current operator must use admitted package and session. Shared Project App affected role and memory owner reads require separate binding recovery. The Project App package owner must review exact owner compatibility and rebuild/publish/adopt the complete app package if the compatibility manifest changes. An exact prior role-template restoration could recover both reads through the existing pin. A package or role change requires a new observation against that precise combination."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_guards.py",
+      "sha256": "a770f310d8e5622a9f5b34e2c3f2805ae71a13eae7ea806431ce68dc636dd628",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology_guards.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "f4bc624fdf2cc80822d6c77954a8505bbcffafa26cb6b416c4202d8b984962af",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-owner-guard-no-markdown-output",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/scripts/ontology_guards.py:659–810,911–1079,1081–1140",
+          ".agents/skills/ontology/references/commands.md:209–223"
+        ],
+        "audience": "Existing owner operation evaluates current project/actor/target, exact source eligibility, arguments, receipts and bounded runtime within guard checkpoints.",
+        "extent": "Hash/check configured schema, current evidence, sources, authority trio, locks, actual adapters and approved native owner context where applicable. Guard returns structured assessment and exact action receipt.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Markdown is authority/evidence and protected target/source data, for example AGENTS, SOUL, ROLE, Task Response or Memory payload. Wrapped owners alone can emit Markdown. The guard does not render a packet or confer authority."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/role-pair-reindex.json#/ontology_guard",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-live-publish.json#/ontology_guard",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/memory-capture.json#/ontology_guard",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/guarded-provenance-citations.json",
+        "The actual current guard digest is included in ontology output context, and observed apply receipts include guard observations. That digest inventory alone is not runtime dispatch evidence for other families."
+      ],
+      "outstanding": "Each changed owner/guard requires its exact reviewed bootstrap, policy/profile, adapter, runtime and argument/target grant as selected. Use only the supported narrow repair/publication route for a newly mismatched guard."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_integration.py",
+      "sha256": "5f39d2d312eb2ef459934ee7948aed7777c9bc9fb92378d2d8c7e7d3737ef503",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology_integration.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "5f39d2d312eb2ef459934ee7948aed7777c9bc9fb92378d2d8c7e7d3737ef503",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-source-route-canonical-import",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/references/commands.md:232–249",
+          ".agents/skills/ontology/scripts/ontology_integration.py:13–45,44–184,202–315",
+          ".agents/skills/init-new-project/scripts/init_curator_integration.py"
+        ],
+        "audience": "Curator, Director or eligible manager reviewing exact operational ontology concepts and bindings. Wiki reader sees derived navigation for current admitted records.",
+        "extent": "Use exact integration recipe, Curator config, fixed owner role/skill bytes and canonical IDs. Integration stage validates exactly four targets (ontology.yaml, Curator graph/bindings JSON-LD, competency JSON).",
+        "markdown_branches": [
+          "Pure render emits JSON-family canonical files only. Exact integration publish/recover can indirectly regenerate Markdown wiki via ontology owner projection. Imported AGENTS/ROLE/SKILL and recipe contract Markdown are read for exact hashes and required markers."
+        ],
+        "protected_inputs": [
+          "Existing owner-attributable reserved files, exact recipe and selected source bytes are protected. Direct ontology publish receipts for individual Curator deltas are not equivalent to a fresh full integration publish."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-wiki.json#/context/helpers",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-live-publish.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-live-publish.json",
+        "Current installed helper is bound in wiki source context. Full integration mode is source-traced; those two receipts are narrower ontology publications."
+      ],
+      "outstanding": "Full integration re-render/rebind waits for the Director or an eligible confirmed manager's separate integrate-curator grant, exact predecessor configuration and reserved target hashes. Unsupported protected native schema remains held."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_proposal_validation.py",
+      "sha256": "f274ad13af122cd36f84ea9ac73fdb76f0d932fa0356d603014159b98f79d72e",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology_proposal_validation.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "ba12ad682a9e11ded50893633bc11969587a9e34cff0d68cddfc62819ace65b1",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-staged-wiki-preview",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/scripts/ontology_advanced_cli.py:54–61,138–144",
+          ".agents/skills/ontology/scripts/ontology_proposal_validation.py:34–162"
+        ],
+        "audience": "Authorized ontology proposal validator/reviewer checking the exact candidate and its public/wiki impact. Review authority and publisher are separate.",
+        "extent": "Creates temporary exact input copies, computes before/after selected lexical/wiki impacts only after structural validity, rechecks the original snapshot, and stores the report with exact revision/review hashes.",
+        "markdown_branches": [
+          "Structural success embeds bounded before/after Markdown for at most ten changed wiki pages, each side sliced to 12,000 characters, inside the validation JSON. Invalid structural branch omits that preview. Validation copies original source Markdown only into disposable staging. Accepted publish_revision may regenerate current wiki through ontology_publication owner and records reopening."
+        ],
+        "protected_inputs": [
+          "Exact source/record and private proposal scope plus review, separate grant and bound preview. Temporary copies preserve bytes. Report excerpts remain bounded and are not applied wiki output."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Existing `test_validation_impact_and_publish_reopen` passed with synthetic proposals. Source inspection verified the excerpt/truncation rule and structural failure gate.",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-wiki.json"
+      ],
+      "outstanding": "Any project-specific candidate preview or publication needs currently selected proposal and review version. Guard and standards/consistency profiles constrain eligibility. Audit used synthetic proposal body only."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/ontology_wiki.py",
+      "sha256": "67b1aead617f920329d00b8034731cf1f36490c9718f6d2c42de0919ee171092",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/ontology_wiki.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "67b1aead617f920329d00b8034731cf1f36490c9718f6d2c42de0919ee171092",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-ontology-wiki-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/scripts/ontology.py:267–273",
+          ".agents/skills/ontology/scripts/ontology_wiki.py:12–119",
+          ".agents/skills/ontology/scripts/ontology_publication.py"
+        ],
+        "audience": "Agents and humans browsing current published ontology concepts, capability mappings, source freshness and source references. Ontology owner validates selected canonical source or rebind.",
+        "extent": "Owner renders complete output set for one admitted current semantic snapshot. Page cards include scope/classification, source digests and conditional relation/detail fields. Bounded proposal preview may reuse this renderer without publication.",
+        "markdown_branches": [
+          "Top index plus concepts, relationships, capabilities and modules index pages. Stable digest filenames per record; lifecycle and optional aliases, scope, examples, non-examples, deprecation, replacement, relations/qualifiers, sources and backlinks. Owner write_generated publishes manifested pages after local links pass; validator handles missing or stale pages."
+        ],
+        "protected_inputs": [
+          "Existing canonical ontology and digest-bound references supply facts and operational meanings. Generated wiki is replaced only through ontology owner and manifest contract."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-wiki.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/root-wiki-live.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/curator-link-live-publish.json",
+        "584 current Markdown outputs rehashed byte-for-byte against latest exact receipt, plus matching current manifest SHA-256 8c71641ee06d5639f75b7a40ad5485937809533577ecda888e53be62715994fc. Existing wiki repeatability/navigation/edited-projection fixture passed."
+      ],
+      "outstanding": "Current 584 evidence covers actual branches present in the authorized snapshot and verified fixture. Special-case records absent from those inputs and future ontology source changes need the matching owner's check before adoption."
+    },
+    {
+      "path": ".agents/skills/ontology/scripts/project_app_work.py",
+      "sha256": "39e1836e5f066a6da8cb18395d17c713b1cbff45223991b3cdadc8a92c50e8d8",
+      "kind": "generator",
+      "owner": "installed ontology skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/ontology/scripts/project_app_work.py",
+        "source_version": "sha256:7636d0064c22e0f8441e081455737a24c13e99fbfd728f25e3cb3eb267e76972",
+        "destination_sha256": "e618be0c04682ad098bc5bbc12d48aafa06774942eee99f0f1092efbadbb28f9",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-read-projection-with-live-compatibility-hold",
+      "route": {
+        "entry": [
+          ".agents/skills/ontology/scripts/project_app.py",
+          ".agents/skills/ontology/scripts/project_app_core.py:124,180",
+          ".agents/skills/ontology/scripts/project_app_capabilities.py:86",
+          ".agents/skills/ontology/scripts/project_app_work.py:61–167,173–334",
+          ".agents/skills/ontology/references/project-app-contract.md:88–113"
+        ],
+        "audience": "Human Project App readers use fixed owner JSON read routes. Role and memory open compatibility and exact pinned reads before any owner invocation.",
+        "extent": "Work summarizes only admitted Task/TRD/plan data. Task latest response handling reads exact Verification and evidence section. Explicit safe linked documents may be read as bytes on their separate allow route with source revalidation. Reviewed owner manifests gate every read.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Canonical TRD Markdown and eligible latest Task evidence are selected inputs, not emitted new Markdown. Owner helper source binaries/templates are mirror-copied to disposable tmp for isolated fixed reads; app response is bounded JSON and renders in browser. Native/collaboration/private evidence stays out."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        ".agents/skills/ontology/assets/project-app/owner-compatibility.json",
+        ".agents/skills/ontology/explorer/dist/.explorer-build.json",
+        "Pure installed compatibility call verified Task (25 inputs), TRD (3), plan (5) and Curate (31). Roles and memory returned owner_incompatible. Concrete mismatch on .agents/skills/manage-subagent-roles/assets/role-bundle/AGENTS.md.template: expected a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b, observed b590530fb22adb5adf924ad392b70a96a65132378ff6a8cb9b724b451a7f1c43. Memory checks dependent Task and roles closures even when own direct pins match. Project App synthetic private omission and unrecognized owner tests passed."
+      ],
+      "outstanding": "The installed Project App/Explorer package owner owns exact successful readback. The Project App package owner must review exact owner compatibility and rebuild/publish/adopt the complete app package if the compatibility manifest changes. An exact prior role-template restoration could recover both reads through the existing pin. A package or role change requires a new observation against that precise combination. The documented changed-manifest entry uses pinned npm run build then npm run package:runtime with BUILD.md, reviewed Template distribution and selected project adoption. Existing customized packages need separately reviewed adoption. Receipt-only or stale asset repackaging is insufficient because build identity includes the compatibility manifest. This is the observed audit state before any concurrent owner recovery."
+    },
+    {
+      "path": ".agents/skills/to-implementation-plan/scripts/plan_state.py",
+      "sha256": "d0ea23250a69f820c3b82afb2f70b7ed2b9cbb4fad746033ed0fb14794336c26",
+      "kind": "generator",
+      "owner": "installed to-implementation-plan skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/to-implementation-plan/scripts/plan_state.py",
+        "source_version": "sha256:63d493b7ef3fae56498d3cfd5c4ed56c9991616e672fb5cd595b23d76db1fe7a",
+        "destination_sha256": "d0ea23250a69f820c3b82afb2f70b7ed2b9cbb4fad746033ed0fb14794336c26",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-managed-plan-renderer",
+      "route": {
+        "entry": [
+          ".agents/skills/to-implementation-plan/SKILL.md",
+          ".agents/skills/to-implementation-plan/scripts/plan_state.py:5653–6095,6260–6295,6390–6455,7830–7945,9826–9883"
+        ],
+        "audience": "Plan author, authorized plan owner and assigned readers need phase/subtask evidence, requirements traceability and navigation.",
+        "extent": "Canonical plan.json transformed to complete overview, traceability, per-phase documents and current catalog. Requirements, source register, decision/risk/history, membership and task evidence branches preserve source IDs and exact revisions.",
+        "markdown_branches": [
+          "create/update/update-phase/update-task/record-evidence/set-status apply equivalent derived builders; projection rebuild, catalog reindex and bound reconcile can regenerate exactly owned views. `show`,`list`,`validate` return read-only data."
+        ],
+        "protected_inputs": [
+          "Archived/standalone legacy Markdown is not current managed output. Selection, revision and canonical definition-of-done stay plan-owner governed; projection links and trace IDs are public interfaces."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/managed-projection-paths.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/plan-recover-projections.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/plan-recover-index.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/plan-validated-rollout.json",
+        "52 current plan-related Markdown outputs across six managed plans plus catalog. Frozen compact plan covered six phase views, 28 exact source refs, 21 requirements and 19 tasks. A separate in-memory exercise verified synthetic phase evidence formatting/link."
+      ],
+      "outstanding": "Fresh branch-specific proof and exact owner checks are required for changes to plan state and affected emitters. This check does not establish external cited evidence contents, unmanaged standalone plan updates, or authorization."
+    },
+    {
+      "path": ".agents/skills/to-trd/scripts/trd.py",
+      "sha256": "f159f371862161e84f5586651fcb3dca2c1cc2d49f41d5434136ff7c809409ce",
+      "kind": "generator",
+      "owner": "installed to-trd skill",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/.agents/skills/to-trd/scripts/trd.py",
+        "source_version": "sha256:80b9e5807d703972532c5cea3573f6a8bdfd49830992283492bf371a7cc15bc8",
+        "destination_sha256": "f159f371862161e84f5586651fcb3dca2c1cc2d49f41d5434136ff7c809409ce",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-current-trd-owner",
+      "route": {
+        "entry": [
+          ".agents/skills/to-trd/SKILL.md",
+          ".agents/skills/to-trd/AGENTS.md",
+          ".agents/skills/to-trd/scripts/trd.py:161–264,316–409,589–754,761–843"
+        ],
+        "audience": "Explicit TRD writer/approval owner and readers of the accepted requirement snapshot. Agent author follows the skill and documented complete body structure.",
+        "extent": "Complete canonical TRD Markdown with exact frontmatter and preserved body, plus generated index. Loader and status owner distinguish draft, trd_done and retired. Legacy migration is separately explicit and digest-bound.",
+        "markdown_branches": [
+          "create writes canonical draft; update preserves identity and invalidates prior approval on content change; set-status rewrites frontmatter with existing exact body; explicitly confirmed migration changes only supported legacy body/schema portions; reindex regenerates catalog after committed changes or guarded recovery."
+        ],
+        "protected_inputs": [
+          "The body template is drafting guidance under the separate installed contract, not loaded by render_document at runtime. No TRD operation authorizes project implementation. Existing unrelated and unsupported legacy history is protected."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/generators/observations.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/managed-projection-paths.json",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/trd-catalog-final.json",
+        "Six canonical current TRDs and catalog matched frozen parse/render output. Migrated selected fixtures passed for exact confirmation, preserved historical questions/narrative and before/after partial publication handling."
+      ],
+      "outstanding": "Use exact selected TRD, revision/digest and owner authority for any lifecycle change. Legacy migration exceptions and install/update source boundary remain in local to-trd AGENTS. Current verified fixtures do not license migration."
+    },
+    {
+      "path": "tools/physics/edition_review.py",
+      "sha256": "4ffa3cdf94f8a0d333c61642b4a4c310f0a539ccb1698c98d6462ed355b06ce2",
+      "kind": "generator",
+      "owner": "project tool/fixture owner",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": null,
+      "disposition": "verified-operational-consumer-no-markdown-output",
+      "route": {
+        "entry": [
+          "tools/physics/native_delivery.py:855–864,989–994",
+          "tools/physics/edition_review.py:211–245,298–405,408–483,781–860",
+          "docs/physics-builds-and-recovery.md"
+        ],
+        "audience": "Bound delivery worker and appointed independent reconstruction, fidelity and layout reviewers, with final current manager approval. Human scientific readers receive the accepted edition through its owner.",
+        "extent": "Reads exact assigned manifests, guide/companion sources, current candidate and reader profile, available bounded page windows, authored notes and review scope for assigned native workflow. Freshness/promotion validates all required joins and retains exact authority.",
+        "markdown_branches": [],
+        "protected_inputs": [
+          "Validates existing .typ/.md/.txt authored assessment/guide data and source digests. Creates private structured JSON package, context and acceptance evidence. Authored `.md` remains a retained source, not rendered by edition_review."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/research-edition-paths.json",
+        "Operational importer/static routes/trusted owner gates were traced. No private edition body, native receipt body, new build or live promotion was opened or run for this audit."
+      ],
+      "outstanding": "Actual task assignment, native receipt, current registered reader and compatible review/promotion evidence are prerequisites for a live edition check. Current authoring/reader qualification for those research guides belongs to the edition owner under publication policy."
+    },
+    {
+      "path": "tools/template_update.py",
+      "sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723",
+      "kind": "generator",
+      "owner": "project tool/fixture owner",
+      "inventory_disposition": "pending-owner-or-route-review",
+      "retained_setup_receipt": {
+        "source": "Projects/Sys4AI-Template-Project/tools/template_update.py",
+        "source_version": "sha256:d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723",
+        "destination_sha256": "d2f4a0ee14075672edec70c546ca4343c2fcf788cdd27defc746900b216aa723",
+        "adoption": "adopted"
+      },
+      "disposition": "verified-pure-renderer-depot-apply-held",
+      "route": {
+        "entry": [
+          "tools/template_update.py:217–259, 390–454, 924–1063, 1066–1136",
+          "Explicit updater check/apply with selected depot root and registered Template"
+        ],
+        "audience": "Depot maintainer/Template steward reviews generated role navigation and byte-bound asset input inventory; future project Directors read adopted guidance after initializer preparation.",
+        "extent": "Pure role index uses exact SOUL, catalog helper and every role pair. Template snapshot maps/mirrors complete approved source copies and validates required assets, recoveries and collisions.",
+        "markdown_branches": [
+          "Synthesizes only the managed Roles/INDEX.md via frozen role catalog input; recomputes it for recovery. Checked static copy/adopt and exact partial recovery can write mapped Markdown, including policies, root guidance, README template, roles, skill references/templates and retained retired role bytes. No source prose is authored in those copy branches."
+        ],
+        "protected_inputs": [
+          "project-installed copy of the registered depot updater. Current hashes of both copies are identical. Author and revise reusable guidance upstream. Template owns review/write only of the mapped destination under recorded ownership."
+        ],
+        "test_only": false
+      },
+      "evidence": [
+        "Four existing pure role render entry paths agreed with current Roles/INDEX.md at 0e59990cb98495504671eb3320f788c2320774c01cc48692019a97d1c4edf151 over 24 frozen inputs. Both updater copies were independently called. No apply/recovery was run.",
+        "Verification/agent-markdown/PLAN-20261123-84176AB6/owner-evidence/role-pair-reindex.json"
+      ],
+      "outstanding": "Registered depot owner must preflight/apply exact reviewed source inventory with current pending/previous Template state under lock and any configured ontology guard. This child project's installed copy grants no depot mutation."
+    }
+  ]
+}

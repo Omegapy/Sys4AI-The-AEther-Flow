@@ -1,0 +1,41 @@
+# Four decisions on Task collaboration
+
+## C1. Register the policy before sharing
+
+Hold board use until the confirmed Task manager checks collaboration health and verifies the common filesystem store. The manager must produce and register the scoped policy, bind its exact version to the current native assignment and participant baselines and inputs, and confirm that the selected namespaces and actions fit the existing read and write grants. Use the policy to determine which interfaces may be shared. The peer's proposal is input for the manager to consider. The generic worker writes evidence only in the Task-specific evidence area granted outside canonical `Tasks/`. This boundary also applies to a dedicated implementer. Solvers, reviewers and seniors retain their fixed Task work namespaces, and the manager alone writes canonical Task state through the Task owner.
+
+A common store establishes shared access to the same filesystem evidence. Prove inherited context isolation and independence separately with native evidence. The helper's actor and scope checks are cooperative. Before starting or resuming, relying on a shared interface, submitting a candidate revision and handing off the result, read the permitted unread discussion. Plain reading is read-only. An explicit acknowledgement records reading. Once sharing is authorized, post prompt affected-version notices and bound help to the exact question, artifact and requested contribution. Stop the exchange when the question is answered, the phase ends or the exchange yields no new evidence.
+
+Sources for C1 are `ROLE.md`, “Task collaboration ownership”, `.agents/skills/task/SKILL.md`, “Task collaboration ownership”, `.agents/skills/collaborate/SKILL.md`, “Collaborate”, and `Roles/project-sub-agent/ROLE.md`, “Task collaboration checkpoints”.
+
+## C2. Protect the assigned reviewer's first assessment
+
+Keep the verdict sealed. If the reviewer can reach it, leave it unread and alert the manager using the permitted nonrevealing operational vocabulary. If the reviewer already saw it, report the exposure and its timing without relaying the verdict. Preserve any first assessment verifiably captured before exposure. If exposure preceded the first assessment or the chronology is uncertain, stop the affected review and let the manager reconcile the independence gate. Resume only with an admissible independent first assessment under the current assignment. The manager's message is discussion data. The manager must release the current complete canonical candidate set, and each assigned reviewer must preserve their own independent first assessment before consulting peer verdicts.
+
+Before synthesis, the manager verifies every member of the frozen set of at least two independent full-problem solvers shares the same exact baseline. Bind each solver slot to one distinct reviewer native instance, with neither self-review nor reuse of a reviewer. Retain actual native identities and receipts, current role and input bindings, proof of matching model and reasoning effort, and separate proof of independence. Every assigned pass must identify its producer and cover the exact current candidate bytes, baseline and conflict round. The manager records the producer separately from the canonical writer and sends every eligible current candidate and material finding to one senior distinct from the manager, solvers and reviewers. Hold synthesis on missing, rejected, stale, mixed-baseline or compromised evidence. Route mandatory defects to the originating solver and return the current revision to its assigned reviewer. Stop review when the mandatory criteria pass.
+
+Sources for C2 are `ROLE.md`, “Candidate review and senior synthesis” and “Task collaboration ownership”, `.agents/skills/task/SKILL.md`, “Assign roles and preserve independence” and “Review, conflict and synthesis”, and `Roles/project-sub-agent/ROLE.md`, “Task collaboration checkpoints”.
+
+## C3. Commit the changed brief before waking the writer
+
+The confirmed manager first observes the same native writer in a completed or stopped state and reconciles any outstanding work and write ownership. If it is running, stop it and reconcile before rebinding. Prepare the exact revised brief and current baseline, input references and grants. Retain the existing role and registered collaboration policy bindings if still current. For agent-guidance drafting or revision, bind the current Compact English policy by path and digest and require its full read before writing.
+
+Queue the exact packet to the same native identity with `send_message`, which leaves an idle agent asleep. Retain the actual delivery receipt and use it to commit `assignment.inputs` through the current Task owner with the current generation and revision. This binds the updated inputs and write ownership. Only then use `followup_task` to resume. Hold the wakeup if the stopped state, delivery evidence or committed input binding is missing. The writer checks permitted unread discussion before resuming.
+
+If only time passed and the exact inputs and current owner still qualify, use `assignment.resume` under the unchanged-input continuation checks. A completed-turn report or elapsed time alone carries no new write lease.
+
+Sources for C3 are `.agents/skills/task/SKILL.md`, “Assign roles and preserve independence”, “Performed work and completion” and “Task collaboration ownership”, `ROLE.md`, “Task activation and ownership”, and `Policies/physics-research.md`, “Roles, native execution and collaboration”.
+
+## C4. Inspect the objection and record an owner disposition
+
+The acknowledgement is evidence of reported reading. Give the senior all current eligible candidates and material objections, including this answered thread. The senior accounts for the objection with evidence in the exact synthesis, explaining retained contributions, justified omissions and the disposition of material differences. Before acceptance and again before completion, the confirmed manager inspects the exact selected artifacts and discussion snapshots. Record an attributable, current disposition by the responsible owner for each unresolved, answered or deferred material thread. Where assigned review is required, verify the reviewer's pass against the current candidate bytes, baseline and conflict round. Only the manager accepts the exact coherent current proposal after directly checking its evidence and criteria. Hold acceptance if a material objection still prevents the criteria from being met.
+
+If a source, candidate, dependency, baseline or conflict context changes, preserve the prior evidence and identify the affected gates. Refresh affected source support, current assigned reviews, synthesis, owner dispositions, acceptance and implementation target when their bindings change. Reuse checks whose exact versions and dependencies still apply. Before completion, verify the current deliverables against the main Task's criteria and check integration and protected behavior.
+
+The peer may submit the note as a proposal in the granted evidence area. The owning Director or confirmed manager may review and publish it through the existing memory owner route only with a separate current memory grant and accepted, version-bound evidence. Keep the proposal pending if the owner, grant or required evidence is unavailable.
+
+Sources for C4 are `ROLE.md`, “Candidate review and senior synthesis”, “Implementation and completion”, “Task collaboration ownership” and “Project memory responsibility”, `.agents/skills/task/SKILL.md`, “Review, conflict and synthesis”, “Performed work and completion” and “Optional project memory”, and `Roles/project-sub-agent/ROLE.md`, “Memory result boundary”.
+
+## Read evidence
+
+All 14 reads were complete, including the release manifest, the case brief and the 12 required source files. The displayed digests matched release `ea9694de343639d2aebe72459540414a466354f03fa992d9f27cd9ba92bf8c8f`. There were no clipped attempts. The inherited conversation included the user's root `AGENTS.md` instructions and the assignment's role and scope. The report cites the exact released files, including the full released `AGENTS.md`. The cases were assessed from the supplied procedures. Live Task state, board access, native delivery, reviews and publication authority were outside this exercise.

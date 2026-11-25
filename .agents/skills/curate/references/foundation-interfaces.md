@@ -1,44 +1,50 @@
 # Foundation interfaces
 
-`load_policy(path)` reads at most 250,000 bytes. `validate_policy(document)` checks
-the strict version 1 structure. `inspect_policy(document)` reports missing
-operating selections. These paths are pure reads and create no runtime state.
+`load_policy(path)` accepts at most 250,000 input bytes. `validate_policy(document)` checks
+strict version 1. `inspect_policy(document)` describes missing selections. These
+reads create no runtime state.
 
 `evaluate_operation(policy, accepted_entitlement, operation, observation)` checks
-the exact selected operation using observations supplied by the trusted caller.
-It cannot verify an issuer by parsing candidate data. Only the protected broker
-may supply the previously accepted entitlement. Omitted permission classes deny;
-specialized capability descriptions confer no entitlement. Null bounds mean
-unselected and zero permits no work. Automatic memory capture requires its own
-current opt-in; explicit correction authority is evaluated independently.
+the exact operation against trusted observations. Candidate data cannot prove
+the issuer. In the Broker route only the protected Broker supplies the accepted
+entitlement. Omitted permission classes deny. Capability descriptions grant no
+authority. Null bounds stay unselected and zero permits zero charged use. Automatic memory
+capture needs current opt-in. Explicit correction keeps its own authority.
 
-Protected canonical mutations remain owned by the existing Task, memory and
-ontology helpers. No CLI command in this edition publishes canonical state.
+Task, Memory and Ontology helpers own canonical writes. Standalone Curator CLI
+performs no canonical publication. `status`, `validate` and metadata `review`
+read only. `update`, `correct`, `retry`, `pause` and `resume` return held previews.
+`tick` previews scheduling. `session-start` returns bounded catch-up metadata and
+can queue a scoped delivery signal. `log-register` writes only local registry
+metadata. `log-list`, `log-summary` and `log-query` use the bounded skill routes.
 
 ## Implemented owner and broker interfaces
 
-The broker exposes a closed tool union: policy inspection, target classification,
-assignment-scoped artifact submit/read, Task create/event/response, independent
-memory and ontology publish/recover, and fixed controls for already bound native
-actors. The public CLI continues to expose only pure status and validation.
-Missing operating proof holds canonical work. No arbitrary command, executable,
-import, environment or protocol proxy is a candidate operation.
+The closed typed Broker union exposes policy inspection, target classification,
+assignment-scoped artifact submit/read,
+Task create/event/response, independent Memory and Ontology publish/recover,
+and fixed controls for already bound actors. Missing operating proof holds
+canonical work. Candidate operations cannot proxy arbitrary commands, files,
+imports, environment or protocol.
 
-`Broker.dispatch_verified` accepts only the live context installed by its
-protected native transport. Accepted operations, automatic/explicit request
-origin, owner grants, source closure and profiles are private bootstrap inputs.
-Candidate arguments cannot select them. Every target's actual class, owner and
-route must match the independently accepted permission. Existing helper owners
-perform canonical writes and their lock-time rechecks. The broker retains
-private exact grants, original owner results and delivery states; it does not
-replace owner journals or claim cross-owner atomicity.
+`Broker.dispatch_verified` requires live context installed by the protected
+native transport. Trusted bootstrap alone supplies accepted operations, origin,
+owner grants, source closure and profiles. Match all actual target classes, owners
+and routes to independently accepted permission. Canonical helpers retain their
+lock-time checks. The Broker keeps private grants, actual results and delivery
+state. Owner journals and transaction boundaries remain separate.
 
-`VerificationAdmission` is a distinct trusted-only first-proof route. Its exact
-host-reviewed digest binds a newly created synthetic root, root identity/marker,
-source manifest, runtime, profile, tools and expiry. Candidate requests and
-project configuration cannot select it. It never establishes production readiness.
+For the ordinary embedding use exact current actor and selected Task/operation
+arguments in [Application routes](commands.md#fixed-direct-owner-calls).
+Existing Broker hosts keep their actual callback when no direct arguments are
+selected for that operation.
 
-File inspection uses directory descriptors, no-follow/nonblocking opens and
-regular-file/link/inode checks. Permission profiles and hashes are input
-contracts, not OS proof. The full enabled-channel and native category proof must
-remain current before operating admission.
+`VerificationAdmission` is a trusted-only first-proof route for the retained
+Broker. Its exact host-reviewed digest binds a new synthetic root and identity/marker, source manifest, runtime,
+profile, tools and expiry. Candidate requests and project config cannot select it.
+It establishes no production readiness.
+
+Inspect files with directory descriptors, no-follow/nonblocking opens and regular
+file, link and inode checks. Profiles and hashes are input contracts. Require
+current native category evidence and observed OS enforcement for all enabled
+channels before operating admission.

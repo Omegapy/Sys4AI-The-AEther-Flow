@@ -72,13 +72,9 @@ Investigate the physical model, observables, regimes and recovery target under t
 
 ## Result-reporting contract
 
-Return:
+Name the physical question and say what the result means for the system. Keep
+the assumption that supports that interpretation beside it.
 
-1. Outcome.
-2. Evidence and relevant paths.
-3. Files changed.
-4. Checks run and observed results.
-5. Failures or uncertainty.
-6. Unresolved items.
-7. Confirmation that the stopping condition was reached, or the exact reason
-   work stopped early.
+Return outcome, relevant evidence and paths, files changed, checks run and
+observed results, failures or uncertainty, and unresolved items. Confirm the
+stopping condition was reached or explain the exact early-stop reason.

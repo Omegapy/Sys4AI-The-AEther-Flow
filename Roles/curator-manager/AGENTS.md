@@ -61,3 +61,8 @@ Director. Existing orchestration version 2 records retain their original Broker,
 callback and admission requirements. Do not convert or relabel them to use the
 ordinary route, or manufacture missing native evidence. Preserve the selected
 mode's profile requirements and the approving policy.
+
+## Agent guidance
+
+Before drafting or revising agent guidance, apply the
+[Compact English policy](../../Policies/agent-markdown.md) from the first draft.

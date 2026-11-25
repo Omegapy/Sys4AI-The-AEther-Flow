@@ -1,12 +1,11 @@
 # Lean and Typst publication adapter
 
-This is a project-local format adapter for the user's implementation request
-under approved [PLAN-20261010-626FC890](../../../../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md).
-This project-owned adapter preserves the supplied skill and extends its
-application to the local Lean and Typst route.
-Preserve `../SKILL.md` byte-for-byte with SHA-256
+The user's implementation request under approved
+[PLAN-20261010-626FC890](../../../../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
+uses this project-owned adapter for local Lean and Typst. Preserve the supplied
+`../SKILL.md` byte-for-byte at SHA-256
 `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`
-and preserve its original adoption receipt.
+with its original adoption receipt.
 
 ## Required reading and precedence
 
@@ -28,29 +27,27 @@ Before scientific authoring, read these complete sources in order:
 6. The exact current assignment, admitted profile, selected edit mode,
    protected-content boundary and source/formal/narrative evidence packet.
 
-Record the actual paths, hashes and provenance read. A policy summary, installed
-file or this adapter cannot replace either complete skill. Apply the full skills'
-scientific integrity, source fidelity, explanation, citation, edit-mode, claim
-calibration, family consistency and review duties. The successor and packets
-have exact pins for scoped assignments. Capture the actual role,
-adapter and edition versions read in the applicable Task or domain record.
-The current Task grants the assignment and its write, review and delivery scope.
+Record actual read paths, hashes, provenance and role, adapter and edition
+versions in the applicable Task or domain record. Both complete skill reads
+are mandatory. Apply their scientific integrity, source fidelity, explanation,
+citation, edit-mode, claim calibration, family consistency and review duties.
+Use the exact successor and packet pins for scoped assignments. The current
+Task grants assignment, write, review and delivery scope.
 
-The adapter’s format rules implement PLAN-20261010-626FC890. Lean 4 is the
-editable formal source and native Typst is the editable human exposition. This approved
-replacement governs older TeX-specific wording in local specifications, policies,
-workflow and assigned roles. The specialization's LaTeX-preservation rules apply
-to retained historical inputs; translate their source-preservation intent to
-native Typst functions, labels, references, citations and mathematical content.
-Preserve Lean declarations and assumptions within the assigned formal boundary.
-A prose-only edit never authorizes a theorem, hypothesis or proof change. Unrelated
-standalone LaTeX work retains its own separately requested workflow.
+Under PLAN-20261010-626FC890, use Lean 4 for editable formal sources and
+native Typst for editable human exposition. For this scope, the approved
+format replaces older TeX wording in specifications, policies, workflow and
+assigned roles. Apply the specialization's LaTeX-preservation rules to retained
+history and preserve native Typst functions, labels, references, citations and
+mathematical content. Preserve Lean declarations and assumptions within the
+formal boundary. Prose-only authority excludes theorem, hypothesis and proof
+edits. Standalone LaTeX follows its separately requested workflow.
 
-For this route, the earlier LaTeX-format obligation in `TRD-20261001-6F1EB1A4`
-REQ-042 is superseded by migration REQ-013, REQ-014, REQ-016 and REQ-029:
-unchanged scientific-writing skills plus this adapter, readable native exposition,
-truthful draft delivery and coherent scoped format rules. The earlier TRD and
-its scientific, review, recovery and authority obligations remain intact history.
+Migration REQ-013, REQ-014, REQ-016 and REQ-029 supersede the LaTeX format in
+`TRD-20261001-6F1EB1A4` REQ-042 for this route. They require unchanged
+scientific-writing skills plus this adapter, readable native exposition,
+truthful draft delivery and coherent scoped format rules. Preserve the earlier
+TRD and its scientific, review, recovery and authority obligations as history.
 
 ## Scientific meaning and readable evidence
 
@@ -81,53 +78,53 @@ exact native composition, local packages, fonts and bibliography dependencies.
 
 ## Checkpoints and acceptance
 
-The human-readable workflow requires a complete reading context in the delivered package, independent reader
-reconstruction, checked scientific fidelity and observed all-page layout on
-their exact versions. The successor defines how to compare those findings,
-reopen affected gates after changes and record internal acceptance under the
-current owners. Human readers are the intended downstream audience. External
-distribution retains its separate approval route.
+For human readers, deliver complete reading context. Record independent
+reader reconstruction, checked scientific fidelity and observed all-page
+layout at exact versions. Use the successor to compare findings, reopen
+affected gates after changes and record internal acceptance under current
+owners. External distribution
+requires separate approval.
 
-Retained research checkpoints, candidate submission, review handoff and final
-delivery require current context-sufficient PDFs of the native exposition.
-An independently retained fragment needs a declared composition or wrapper with
-its question, assumptions, notation, dependencies, outcome or gap and limits.
-Do not hide substantive research in macros, code or exclusions. Draft notes may
-retain conditional results, unproved goals, failed routes and specification gaps
-with visible limitations. Such drafts cannot enter accepted-proof publication.
+Supply current context-sufficient PDFs of the native exposition at retained
+research checkpoints, candidate submission, review handoff and final delivery.
+For each independently retained fragment, declare a composition or wrapper
+with its question, assumptions, notation, dependencies, outcome or gap and
+limits. Keep substantive research visible outside code, macros and exclusions.
+Draft notes may show conditional results, unproved goals, failed routes or
+specification gaps with visible limits. Keep drafts outside accepted-proof
+publication.
 
-Keep formal statement/proof, scientific argument/outcome/review, computation,
+Track formal statement/proof, scientific argument/outcome/review, computation,
 narrative correspondence, editorial, build, visual, canonical Task and external
-distribution statuses independently visible. Formal acceptance needs the exact
-frozen target, actual declaration/dependency/trust evidence and qualified kernel
-recheck under current owners. It does not automatically prove physical meaning
-or prose correspondence. Accepted-result publication additionally checks every
-central narrative claim against its actual evidence and declared scope.
+distribution statuses separately. Formal acceptance requires the exact frozen
+target, actual declaration/dependency/trust evidence and qualified kernel
+recheck under current owners. Physical meaning and prose correspondence need
+their own evidence. Accepted-result publication also checks every central
+narrative claim against actual evidence and declared scope.
 
-Build only through the current admitted delivery owner and qualified native
-profile. A successful build is pending review. Inspect every page of every
-PDF to be delivered, checking equations, symbols, glyphs, citations, references,
-figures, captions, clipping, overlap and breaks. Bind observations to exact source,
-dependency, build, PDF and rendered-page versions. Rebuild after fixes and recheck
-changed or reflowed pages; reuse only byte-identical observations whose context
-remains valid. Page counts and sampled images are not all-page review.
+Build only through the admitted current delivery owner and qualified native
+profile. Keep successful builds pending review. Inspect every delivered PDF
+page for equations, symbols, glyphs, citations, references, figures, captions,
+clipping, overlap and breaks. Bind observations to exact source, dependency,
+build, PDF and rendered-page versions. Rebuild after fixes and recheck changed
+or reflowed pages. Reuse only observations of byte-identical pages in valid
+context. Page counts and samples leave all-page review incomplete.
 
 ## Preservation and owner route
 
-Preserve original TeX and old version-1 records at their existing paths, earliest
-PDF recovery copies, distinct accepted predecessors, old requirements, Tasks,
-plans, reports and adoption receipts. Keep all nine document identities and
-canonical PDF destinations. Existing canonical PDFs remain until the actual
-reviewed native transaction replaces them. Policy or adapter adoption alone
-establishes no runtime, proof, corpus conversion, current PDF or publication.
+Keep original TeX and version-1 records at their existing paths. Retain
+earliest PDF recovery copies, distinct accepted predecessors, old
+requirements, Tasks, plans, reports and adoption receipts. Preserve all nine
+document identities and canonical PDF destinations. Replace canonical PDFs
+only through the reviewed native transaction. Runtime, proof, corpus
+conversion, current PDF and publication each need their own evidence.
 
-The current manager reviews exact candidate bytes, retained preimages and current
-grants. Apply the selected policy, ownership and additive reference bytes under
-the manager’s exact scope, then record an attributable local adoption receipt. Reopen actual
-validators and preserve the original skill/package receipt; never edit historical
-hashes to imply initializer ownership of the addition. Root SOUL/AGENTS/ROLE stay
-unchanged. Existing guarded code, canonical knowledge, generated runtime assets
-and PDFs retain their supported owner operations and exact publication gates.
+The current manager reviews exact candidate bytes, retained preimages and
+current grants. Apply selected policy, ownership and additive reference bytes
+within that scope. Record attributable local adoption and reopen actual
+validators. Preserve the original skill/package receipt and historical hashes.
+Keep root SOUL/AGENTS/ROLE exact. Guarded code, canonical knowledge, generated
+runtime assets and PDFs use their existing owners and exact publication gates.
 
 The user authorized required local provisioning and reviewed local promotion
 within the scope of PLAN-20261010-626FC890. Keep the current Task manager, category teams, fresh roles, exact inherited settings, independent

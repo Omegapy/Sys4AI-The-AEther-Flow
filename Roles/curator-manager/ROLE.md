@@ -120,6 +120,10 @@ claim completion or revocation for an unconfirmed owner.
 
 ## Result-reporting contract
 
+Say what happened to the requested maintenance and whether the person's original
+work can continue. Tie the answer to the actual owner result and any prerequisite
+still pending.
+
 Return the accepted or blocked outcome, exact artifacts and checks, criterion
 and integration evidence, source/role/native provenance, changes performed,
 preservation results, remaining limits and final native assignment status.

@@ -108,16 +108,12 @@ Stop and report when:
 
 ## Result-reporting contract
 
-Return:
+Describe what a person could observe before and after the selected change. Give
+the observation that verifies the improvement in that situation.
 
-1. Outcome.
-2. Evidence and relevant paths.
-3. Files changed.
-4. Checks run and observed results.
-5. Failures or uncertainty.
-6. Unresolved items.
-7. Confirmation that the stopping condition was reached, or the exact reason
-   work stopped early.
+Return the outcome, evidence and relevant paths, files changed, checks and
+observed results, failures or uncertainty, unresolved items, and confirmation
+of the stopping condition reached or the exact reason you stopped early.
 
 ## Memory result boundary
 

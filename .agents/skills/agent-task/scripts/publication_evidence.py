@@ -19,6 +19,19 @@ APPROVED_PLAN = {
     'sha256': '7819dc02118576c85e5737911baaadfb045c4535fba425ed6af3a9e70c4cc4ac',
 }
 _WRITING_PREIMAGES = 'Verification/aether-writing-guidance/manager/preimages'
+
+_GUIDANCE_PREIMAGES = 'Verification/agent-markdown/PLAN-20261123-84176AB6/preimages/'
+# Archived exact inputs of the selected completed publication Task.
+_GUIDANCE_REBINDS = frozenset({
+    ('Policies/physics-publication.md',
+     '4dbb29ded56ea95c7714c77a259a3217cf77522b6fb1f1de66193121bf551597'),
+    ('.agents/skills/communication-physics-writing/references/lean-typst-publication.md',
+     '33940d01e09ead383f83c9c2354becc503bcf473d9cb0c3c962f3369d0f4ada4'),
+    ('docs/physics-builds-and-recovery.md',
+     '7f29ebe93848503146061e9ed7b7e462df2c1138e4e5e43f04c0444659aa4c8f'),
+    ('docs/physics-research-records.md',
+     '8d5dcc73b0d0ae89f5c22d24e8a8371f3aaba7a54d9cc3ca23c500f105ebbb42'),
+})
 # Exact evidence from earlier approvals that later editorial and reader changes
 # replaced. Current manuscript and publication files are outside this selection.
 _RETAINED_INPUTS = {
@@ -329,6 +342,8 @@ def evidence_path(ref, root):
     selected = _ADMISSION_READ.get()
     path = ref['path']
     if selected is not None and selected[1] == root:
+        if (path, ref['sha256']) in _GUIDANCE_REBINDS:
+            return _GUIDANCE_PREIMAGES + ref['sha256']
         archive = _RETAINED_INPUTS.get((path, ref['sha256']))
         if ref == APPROVED_PLAN or re.fullmatch(r'Roles/[^/]+/(AGENTS|ROLE)\.md', path):
             archive = _RETAINED_READER

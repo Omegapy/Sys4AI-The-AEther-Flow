@@ -72,13 +72,10 @@ Integrate physical commitments, formal structures and interpretive claims for an
 
 ## Result-reporting contract
 
-Return:
+Show where the physical premise enters the mathematics and where interpretation
+begins. Identify any remaining gap in moving from the mathematical result to
+the physical account.
 
-1. Outcome.
-2. Evidence and relevant paths.
-3. Files changed.
-4. Checks run and observed results.
-5. Failures or uncertainty.
-6. Unresolved items.
-7. Confirmation that the stopping condition was reached, or the exact reason
-   work stopped early.
+Return outcome, relevant evidence and paths, files changed, checks run and
+observed results, failures or uncertainty, and unresolved items. Confirm the
+stopping condition was reached or explain the exact early-stop reason.

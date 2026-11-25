@@ -82,3 +82,34 @@ The Curator ontology describes collection, owner evaluation and selected dispatc
 as separate steps. Retained delivery means pending input, and dispatch alone does
 not prove a completed owner outcome. Current-owner receipts determine consumption.
 Session-off remains an explicit opt-out; no ontology record enables background AI.
+
+## Changed agent guidance
+
+Review an eligible addition or change to agent-facing Markdown in an enabled
+session. Apply this complete installed session contract before triage, including
+opt-outs, current ownership and the remaining budget. Keep routine outcomes quiet.
+For eligible guidance, follow the
+[Compact English policy](../../../../Policies/agent-markdown.md) for the
+affected readers. Treat changed-path observations as triage evidence. Within
+the remaining budget and current scope, identify the source, baseline digest,
+exact affected ranges, audience, owner, downstream reads and bindings. Preserve
+the original work. For a new source, use the authorized brief and owning route.
+
+Record a proposed diff, checked change in complete reading cost, uncovered
+obligations, interface results and next action. For an existing source, run
+[the project report helper](../../../../tools/agent_markdown.py) with the current
+project root, exact original and candidate SHA-256, the same relative path in the
+candidate root and the verified stable owner ID.
+
+```text
+.venv/bin/python -B tools/agent_markdown.py --project-root . review --path PATH --candidate-root COPY --owner-id ID --baseline-sha256 BEFORE --candidate-sha256 AFTER --audience AUDIENCE
+```
+
+Use `--reader`, `--uncovered` and `--cost-evidence` for checked details.
+The report classifies actual changed byte ranges and proposes an owner route.
+Treat any unbound, stale, mixed-owner, concurrent, unauthorized or
+budget-exhausted change as pending. A protected interface or fidelity failure
+holds the candidate. Route generated output and retained history to their
+source owners. An authorized owner checks the exact current version, applies
+through its existing operation and verifies the receiving route. Report an
+applied correction after the owner's receipt and readback.

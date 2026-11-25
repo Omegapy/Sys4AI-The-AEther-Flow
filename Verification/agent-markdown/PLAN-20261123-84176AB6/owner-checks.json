@@ -1,0 +1,351 @@
+{
+  "valid-interfaces": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "check",
+      "--manifest",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/manifest.json",
+      "--baseline-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before"
+    ],
+    "exit": 0,
+    "result": {
+      "state": "current",
+      "findings": [],
+      "sources": [
+        {
+          "path": "docs/author-guide.md",
+          "sha256": "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3"
+        },
+        {
+          "path": "docs/use.md",
+          "sha256": "c94af423ca6595f37e6427fcfea02cf0762a8203edd4043ebf1508f1a2f3f8d0"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    },
+    "stderr": ""
+  },
+  "bound-report": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before",
+      "review",
+      "--path",
+      "docs/author-guide.md",
+      "--candidate-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "--owner-id",
+      "author-guide",
+      "--baseline-sha256",
+      "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+      "--candidate-sha256",
+      "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "--audience",
+      "assigned agent",
+      "--reader",
+      "emitted guidance reader"
+    ],
+    "exit": 0,
+    "result": {
+      "path": "docs/author-guide.md",
+      "baseline_sha256": "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+      "candidate_sha256": "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "owner_id": "author-guide",
+      "range_unit": "half-open source byte offsets",
+      "changed_ranges": [
+        [
+          70,
+          128
+        ]
+      ],
+      "diff": "--- docs/author-guide.md (baseline)\n+++ docs/author-guide.md (candidate)\n@@ -5,4 +5,4 @@\n \n ## Decision\n <!-- owner marker -->\n-The Director may inspect the report under the current grant.\n+With the current grant, the Director may inspect the report.\n",
+      "audience": "assigned agent",
+      "affected_readers": [
+        "emitted guidance reader"
+      ],
+      "reading_cost": {
+        "state": "unmeasured",
+        "evidence": null
+      },
+      "uncovered_obligations": [],
+      "classification": {
+        "state": "proposed",
+        "code": "bound",
+        "class": "documentation",
+        "owner": "project",
+        "route": "project.documentation",
+        "sources": [],
+        "interfaces": [],
+        "source_sha256": "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+        "change_kind": "content",
+        "canonical_writes": 0
+      },
+      "canonical_writes": 0,
+      "next_owner_action": "Review proposed change, uncovered obligations and affected routes. Select the existing owner operation under current authority."
+    },
+    "stderr": ""
+  },
+  "unbound-owner-report": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before",
+      "review",
+      "--path",
+      "docs/author-guide.md",
+      "--candidate-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "--owner-id",
+      "author-guide",
+      "--baseline-sha256",
+      "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+      "--candidate-sha256",
+      "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "--audience",
+      "assigned agent",
+      "--reader",
+      "emitted guidance reader"
+    ],
+    "exit": 1,
+    "result": {
+      "path": "docs/author-guide.md",
+      "baseline_sha256": "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+      "candidate_sha256": "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "owner_id": "author-guide",
+      "range_unit": "half-open source byte offsets",
+      "changed_ranges": [
+        [
+          70,
+          128
+        ]
+      ],
+      "diff": "--- docs/author-guide.md (baseline)\n+++ docs/author-guide.md (candidate)\n@@ -5,4 +5,4 @@\n \n ## Decision\n <!-- owner marker -->\n-The Director may inspect the report under the current grant.\n+With the current grant, the Director may inspect the report.\n",
+      "audience": "assigned agent",
+      "affected_readers": [
+        "emitted guidance reader"
+      ],
+      "reading_cost": {
+        "state": "unmeasured",
+        "evidence": null
+      },
+      "uncovered_obligations": [],
+      "classification": {
+        "state": "held",
+        "code": "source_changed"
+      },
+      "canonical_writes": 0,
+      "next_owner_action": "Resolve the exact ownership hold and preserve pending input."
+    },
+    "stderr": ""
+  },
+  "source-modified-after-review": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before",
+      "review",
+      "--path",
+      "docs/author-guide.md",
+      "--candidate-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "--owner-id",
+      "author-guide",
+      "--baseline-sha256",
+      "580ec55dca08f14ebdb82b05eda14a64e940769ab64af3e69da9190289f533f7",
+      "--candidate-sha256",
+      "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "--audience",
+      "assigned agent",
+      "--reader",
+      "emitted guidance reader"
+    ],
+    "exit": 1,
+    "result": {
+      "state": "held",
+      "code": "source_changed",
+      "path": "docs/author-guide.md",
+      "baseline_sha256": "5cdb72947dc66d0147f26c6a83a01804ab420e0408642630836d16c6fb933148",
+      "candidate_sha256": "8c5f3c70bebfe2fefb23416e7b9a815d091908c4fbdd32f0955d03ea9ee14ea3",
+      "canonical_writes": 0
+    },
+    "stderr": ""
+  },
+  "seeded-broken-interfaces": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "check",
+      "--manifest",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/manifest.json",
+      "--baseline-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before"
+    ],
+    "exit": 1,
+    "result": {
+      "state": "findings",
+      "findings": [
+        {
+          "document": "docs/use.md",
+          "target": "Author-Guide.md#decision",
+          "code": "path_casing",
+          "actual_path": "docs/author-guide.md"
+        },
+        {
+          "document": "docs/author-guide.md",
+          "code": "unresolved_placeholder",
+          "literal": "{{MISSING}}"
+        },
+        {
+          "document": "docs/author-guide.md",
+          "code": "missing_literal",
+          "literal": "<!-- owner marker -->"
+        },
+        {
+          "document": "docs/author-guide.md",
+          "code": "heading_changed_or_moved"
+        },
+        {
+          "code": "fragment_source_unavailable",
+          "document": "docs/use.md",
+          "target": "Author-Guide.md#decision",
+          "reason": "alias"
+        },
+        {
+          "code": "missing_fragment",
+          "document": "docs/use.md",
+          "target": "author-guide.md#decision"
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/author-guide.md",
+          "sha256": "9333982d091471eebbc93f20d6a8527a771eaaf114e83528129b09d0c5bf7c99"
+        },
+        {
+          "path": "docs/use.md",
+          "sha256": "0630e179c1bfe26e8a51b21d422fd982518c2e1b6fb1d64a936910a2d0dd4748"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    },
+    "stderr": ""
+  },
+  "seeded-stale-pin-and-span": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "check",
+      "--manifest",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/pin.json"
+    ],
+    "exit": 1,
+    "result": {
+      "state": "findings",
+      "findings": [
+        {
+          "document": "docs/author-guide.md",
+          "code": "span_changed",
+          "start": 7,
+          "end": 7
+        },
+        {
+          "document": "docs/author-guide.md",
+          "code": "digest_changed"
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/author-guide.md",
+          "sha256": "9333982d091471eebbc93f20d6a8527a771eaaf114e83528129b09d0c5bf7c99"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    },
+    "stderr": ""
+  },
+  "semantic-change-needs-independent-review": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/after",
+      "check",
+      "--manifest",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/manifest.json",
+      "--baseline-root",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/before"
+    ],
+    "exit": 0,
+    "result": {
+      "state": "current",
+      "findings": [],
+      "sources": [
+        {
+          "path": "docs/author-guide.md",
+          "sha256": "5476b5b377432619cb11d5ec39886f140547b942d78d741aee0d78bbb407cb42"
+        },
+        {
+          "path": "docs/use.md",
+          "sha256": "c94af423ca6595f37e6427fcfea02cf0762a8203edd4043ebf1508f1a2f3f8d0"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    },
+    "stderr": "",
+    "independent_review_required": "Reject may to must. The static result does not establish permission fidelity."
+  },
+  "live-root-readme": {
+    "argv": [
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+      "-B",
+      "/tmp/aether-markdown.yRy9SLOs/rollout/tools/agent_markdown.py",
+      "--project-root",
+      "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+      "check",
+      "--manifest",
+      "/tmp/aether-markdown.yRy9SLOs/checker-test/live-root-readme.json"
+    ],
+    "exit": 0,
+    "result": {
+      "state": "current",
+      "findings": [],
+      "sources": [
+        {
+          "path": "README.md",
+          "sha256": "b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    },
+    "stderr": ""
+  }
+}

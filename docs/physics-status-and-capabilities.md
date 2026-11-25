@@ -8,35 +8,32 @@ source-to-GR recovery or a theorem excluding every possible completion.
 
 Start with the [family reading guide](../aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md). It gives the order of the 4 comprehensive parts, the eight companion works, and the exact editable sources. The [comprehensive Typst composition](../aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ) keeps the source assumptions and the adopted GR benchmark distinct. Its Foundations chapter states the research modes and the limits of the current results.
 
-The Project app is a reader. Home links the selected manuscripts and guidance.
-Work shows the recorded Task, requirements and plan states. Project knowledge
-shows sourced definitions and relationships; Lessons and decisions reads the
-separate memory owner. Availability or an empty view does not establish that a
-research result was verified. Global search reads permitted text and selected
-PDF titles and paths. The isolated memory reader can retrieve selected Lean
-declaration evidence, Typst text and owner-normalized PDF text when the
-corresponding source, producer and required maintenance receipt remain current.
+The Project app reads. **Home** links selected manuscripts and guidance. **Work**
+shows recorded Task, requirements and plan states. **Project knowledge** shows
+sourced definitions and relationships. **Lessons and decisions** reads the separate
+Memory owner. Availability and empty views establish no verification. Global
+search covers permitted text and selected PDF titles/paths. Isolated Memory can
+retrieve selected Lean declaration evidence, Typst text and owner-normalized
+PDF text when its corresponding source, producer and required maintenance
+receipt remain current.
 
-Selected Lean and Typst sources open as bounded source text. Read the
-paper first, then use the pilot's formal-status links to inspect the checked
-scope, exact source ranges and current evidence observations. For a selected PDF, use **Prepare PDF**, then
-**Open PDF** or **Download PDF**. The app checks the selected file version before
-providing those links. The [family record](../Research/manuscript-family.json)
-identifies the current accepted editions and their all-page review. Original
-PDFs and the previous accepted editions retain separate provenance. Scientific
-scope and source-to-GR obligations are recorded separately from visual review.
+Read the paper, then use the pilot's formal-status links for checked scope, exact
+source ranges and current evidence. Selected Lean and Typst open bounded source
+text. For a selected PDF, use **Prepare PDF**, then **Open PDF** or **Download PDF**.
+The app checks that version before supplying the links. The [family record](../Research/manuscript-family.json) gives current accepted
+editions and all-page review. Original PDFs and prior accepted editions retain
+separate provenance.
+Keep scientific scope and source-to-GR duties distinct from visual review.
 
-The initial Project app build and package publication passed, and the
-source-backed vocabulary was published in that initialization. Qualification Task
-`TASK-20261002-B64A749D` completed at revision 309; the earlier initialization
-plan `PLAN-20261002-D5C7F0CB` completed at revision 103. Its accepted
-source-boundary audit and reader session retain the limits recorded in the
-[initialization result](../Verification/aether-initialization/RESULT.md).
-The separate complete-initialization Task `TASK-20261003-F0EBF352` tracks
-runtime, recall and operational integration work. The [local runtime guide](sys4ai-runtime.md)
-records the qualified memory and ontology operations, exact setup and recovery
-routes, and required current-health checks. The [complete-initialization result](../Verification/aether-complete-initialization/RESULT.md)
-owns the final integration, browser and acceptance status for that work.
+Initial app build and package publication passed. That initialization published
+the source-backed vocabulary. Qualification `TASK-20261002-B64A749D` completed at revision 309 and
+`PLAN-20261002-D5C7F0CB` at 103. The [initialization result](../Verification/aether-initialization/RESULT.md)
+bounds the accepted source-boundary audit and reader session. Separate `TASK-20261003-F0EBF352`
+tracks runtime, recall and operational integration. The [local runtime guide](sys4ai-runtime.md)
+covers qualified Memory/Ontology operations, exact setup and recovery routes and
+required current-health checks.
+The [complete-initialization result](../Verification/aether-complete-initialization/RESULT.md)
+owns final integration, browser and acceptance status for that work.
 
 ## Lean and Typst migration
 
@@ -81,19 +78,18 @@ The [claim-disposition map](../Research/lean-migration-map.json) gives the dispo
 - [Current source-boundary audit record](../Research/Problems/source-boundary-audit/migration-v2/research-manifest.json)
 - [Current theorem and elaborated statement observations](../Verification/aether-lean-typst-migration/TASK-20261010-66C3AADA/MANAGER-G6/retired-tex-source-qualification/final-current-cutover-observations-r2458.json)
 
-To request research, follow the [physics workflow](physics-workflow.md): state the
-question, exact source, assumptions, target and stopping conditions. A
-fixed-assumption audit preserves its premises. An open construction identifies
-every added assumption. A verified derivation, counterexample to entailment,
-scoped obstruction and unresolved search have different meanings.
+To request research, use [physics workflow](physics-workflow.md) with question,
+exact source, assumptions, target and stopping conditions. Fixed-assumption
+audits preserve their premises. Open construction identifies every added premise. Keep verified derivation, counterexample to
+entailment, scoped obstruction and unresolved search distinct.
 
-Installed roles and skills describe available responsibilities. They do not
-prove running agents, configured services or completed qualification. This app
-cannot run research, edit records or approve a result. Opening it installs no
-dependency. Closing a tab leaves the reading session running; **Close reading
-session** revokes that session, and **Stop app** stops this local reader.
+Installed roles and skills describe available responsibilities. They establish no
+running agents, configured services or completed qualification. The app cannot run
+research, edit records or approve results. Opening it installs no dependencies.
+Closing the tab leaves the session running. **Close reading session** revokes it.
+**Stop app** stops the local reader.
 
 The [research policy](../Policies/physics-research.md) and
-[publication policy](../Policies/physics-publication.md) define the evidence and
-delivery duties. Scientific, editorial, build, visual and Task acceptance remain
-separate from external distribution.
+[publication policy](../Policies/physics-publication.md) define evidence and delivery
+duties. Scientific, editorial,
+build, visual and Task acceptance remain separate from external distribution.

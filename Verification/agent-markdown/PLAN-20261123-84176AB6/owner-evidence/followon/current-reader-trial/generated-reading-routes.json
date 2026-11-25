@@ -1,0 +1,136 @@
+{
+  "state": "verified_generated_output_consumption_profiles",
+  "scope": "Current generated outputs. These evidence profiles record existing reader and verifier routes and preserve each generated file's separate exact version, owner receipt, sources and incoming references.",
+  "observed_generated_output_counts": {
+    "Memory reindex": 5,
+    "Memory normalization": 31,
+    "Memory projection": 52,
+    "Installed Ontology semantic owner": 1,
+    "managed plan": 52,
+    "build-wiki": 584,
+    "role catalog": 1,
+    "To-TRD": 1,
+    "Agent Task": 10
+  },
+  "owner_profiles": {
+    "build-wiki": {
+      "consumer": "Authorized ontology navigation or the installed Wiki link validator.",
+      "entry": "ONTOLOGY/WIKI/INDEX.md and its selected link, or ontology_wiki.validate_links.",
+      "trigger_and_extent": "For a selected Wiki subject or a generated-link check, read the selected emitted index or page. Resolve canonical record and named source locators before relying on a projected fact.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/ontology/scripts/ontology_wiki.py",
+          "sha256": "67b1aead617f920329d00b8034731cf1f36490c9718f6d2c42de0919ee171092"
+        },
+        {
+          "path": ".agents/skills/ontology/references/commands.md",
+          "sha256": "24d2874cabd76b03c76fdfa649b5b6293fbb28affb5e3eb45b23fa6a6aee1357"
+        }
+      ]
+    },
+    "Memory projection": {
+      "consumer": "Installed Basic Memory projection and index owner.",
+      "entry": "basic_memory_projection.verify_projection through basic_memory_adapter.verify_index.",
+      "trigger_and_extent": "When verifying or indexing the permitted memory corpus, the owner checks each full projected artifact against its manifest and exact canonical source. Memory search returns only its selected bounded result.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/memory/scripts/basic_memory_projection.py",
+          "sha256": "4f1cbedb372054aa674a84510e641c0f7e13b2e28d519a5d92060fe65de32f18"
+        },
+        {
+          "path": ".agents/skills/memory/scripts/basic_memory_adapter.py",
+          "sha256": "883272f701c8deb2ed6295b9c16e8299c21f4c240eec89cc17c651b688a15239"
+        },
+        {
+          "path": ".agents/skills/memory/references/operations.md",
+          "sha256": "2a19bb5dafedc52a7537f522226568090ae4443a991e6c76e3c1d1bcd9856296"
+        }
+      ]
+    },
+    "Memory normalization": {
+      "consumer": "Installed Memory normalization and verified extraction cache owner.",
+      "entry": "memory_normalization.read_normalized_pdf or cache_diagnostic.",
+      "trigger_and_extent": "When an eligible exact document selection requires normalized PDF extraction, verify the selected source and complete cache record against the producer and source digests before reuse.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/memory/scripts/memory_normalization.py",
+          "sha256": "4665b58c49bc699a426d19bf2e37e4a1af09b091ed85bf573f9174725d0708d8"
+        },
+        {
+          "path": ".agents/skills/memory/references/operations.md",
+          "sha256": "2a19bb5dafedc52a7537f522226568090ae4443a991e6c76e3c1d1bcd9856296"
+        }
+      ]
+    },
+    "Memory reindex": {
+      "consumer": "Installed Basic Memory index verifier and the selected memory maintenance owner.",
+      "entry": "basic_memory_adapter.verify_index and the installed Memory health checks for selected products.",
+      "trigger_and_extent": "On explicit corpus, projection, index or backend verification, check the complete applicable configured product and its certificate or projection manifest. Search confines reading to the selected result.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/memory/scripts/basic_memory_adapter.py",
+          "sha256": "883272f701c8deb2ed6295b9c16e8299c21f4c240eec89cc17c651b688a15239"
+        },
+        {
+          "path": ".agents/skills/memory/references/operations.md",
+          "sha256": "2a19bb5dafedc52a7537f522226568090ae4443a991e6c76e3c1d1bcd9856296"
+        }
+      ]
+    },
+    "Installed Ontology semantic owner": {
+      "consumer": "Installed Ontology semantic-search provider.",
+      "entry": "ontology.py semantic-search for an explicit scoped query.",
+      "trigger_and_extent": "For an authorized semantic suggestion request, load the checked current vector index and return the selected bounded suggestions with source evidence. Use canonical records for authoritative results.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/ontology/references/commands.md",
+          "sha256": "24d2874cabd76b03c76fdfa649b5b6293fbb28affb5e3eb45b23fa6a6aee1357"
+        }
+      ]
+    },
+    "role catalog": {
+      "consumer": "Project Director or confirmed selector consulting role navigation, and the installed role catalog validator.",
+      "entry": "role_catalog.py list, show or validate, with Roles/INDEX.md as emitted navigation.",
+      "trigger_and_extent": "When browsing or checking assigned roles, read the selected catalog rows or verify the complete generated index, then obtain both exact live role files for an assignment.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/manage-subagent-roles/SKILL.md",
+          "sha256": "5f51f9d88ead85a67caeeaf45aa86be6139aa300f5384f6c769b9c3354c8b20e"
+        }
+      ]
+    },
+    "Agent Task": {
+      "consumer": "Authorized Task reader or the installed Agent Task projection checker.",
+      "entry": "The exact recorded Agent Task read entry for the selected Task document or catalog.",
+      "trigger_and_extent": "When reading or verifying the selected Task status or catalog, open that exact projection or selected item and bind it to the canonical Task ledger or catalog sources.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/agent-task/scripts/task_state.py",
+          "sha256": "494168b6cfbb54537b9f7e2d6a477522a8850e7423ba85871c4b84ab259614f7"
+        }
+      ]
+    },
+    "managed plan": {
+      "consumer": "Authorized managed-plan reader or the installed Plan projection checker.",
+      "entry": "The exact recorded plan_state.py read entry for the selected plan, phase, traceability view or index.",
+      "trigger_and_extent": "For a selected plan or catalog inspection, read the applicable current projection or relevant portion and verify the corresponding canonical plan revision and source versions.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/to-implementation-plan/scripts/plan_state.py",
+          "sha256": "d0ea23250a69f820c3b82afb2f70b7ed2b9cbb4fad746033ed0fb14794336c26"
+        }
+      ]
+    },
+    "To-TRD": {
+      "consumer": "Authorized requirements catalog reader or the installed TRD index checker.",
+      "entry": "The exact recorded trd.py validation and list entry.",
+      "trigger_and_extent": "When listing or checking requirements, read the selected navigation entry or verify the complete generated catalog and consult the exact canonical TRD.",
+      "scope_sources": [
+        {
+          "path": ".agents/skills/to-trd/scripts/trd.py",
+          "sha256": "f159f371862161e84f5586651fcb3dca2c1cc2d49f41d5434136ff7c809409ce"
+        }
+      ]
+    }
+  }
+}

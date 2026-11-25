@@ -1,0 +1,62 @@
+{
+  "scope": "Exact installed role-catalog test suite in disposable source copies, with only the two named guidance inputs varied.",
+  "source_files": [
+    ".agents/skills/manage-subagent-roles/SKILL.md",
+    "Roles/project-sub-agent/ROLE.md"
+  ],
+  "observations": {
+    "baseline": {
+      "returncode": 1,
+      "failures": {
+        "test_read_only_and_recovery_boundary_is_explicit": "FAIL",
+        "test_source_navigation_is_not_role_authority": "FAIL"
+      },
+      "tests_observed": 76,
+      "readme_sha256": "b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca",
+      "source_sha256": {
+        ".agents/skills/manage-subagent-roles/SKILL.md": "3c848ab961e0fd8dc653e5b49caa63c975b37f273cfea3689ab1f3eb2e93a84a",
+        "Roles/project-sub-agent/ROLE.md": "e1b8cb4eb6dbf5895b4754ab58bc829063062905478e79322b92d20d530b65b0"
+      },
+      "suite_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+      "disposition_sha256": "33c7097c64c50e2ccf600e69eafb5f59b9cc2c03da8f4083421a5789cb1b82ea"
+    },
+    "current": {
+      "returncode": 1,
+      "failures": {
+        "test_explicit_instruction_loading_and_no_ordinary_child_promotion": "FAIL",
+        "test_manager_and_worker_authority_are_distinct": "FAIL",
+        "test_read_only_and_recovery_boundary_is_explicit": "FAIL",
+        "test_skills_tools_and_roles_do_not_grant_authority": "FAIL",
+        "test_source_navigation_is_not_role_authority": "FAIL"
+      },
+      "tests_observed": 76,
+      "readme_sha256": "b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca",
+      "source_sha256": {
+        ".agents/skills/manage-subagent-roles/SKILL.md": "f916f557131f9450fdb9d09cde8f599eae75d93a32f11dad378076d254968727",
+        "Roles/project-sub-agent/ROLE.md": "29f6d9b3c275a6bbda0c998833733db53dedb7717131c831f1b490a49c0085c5"
+      },
+      "suite_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+      "disposition_sha256": "51541ccdf64e325e496d02255dc3d12a79d9ba09469efbf4cd4b8633dd2865b6"
+    },
+    "candidate": {
+      "returncode": 1,
+      "failures": {
+        "test_source_navigation_is_not_role_authority": "FAIL"
+      },
+      "tests_observed": 76,
+      "readme_sha256": "b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca",
+      "source_sha256": {
+        ".agents/skills/manage-subagent-roles/SKILL.md": "5f51f9d88ead85a67caeeaf45aa86be6139aa300f5384f6c769b9c3354c8b20e",
+        "Roles/project-sub-agent/ROLE.md": "fbea91bafacc0dec9b18bbc770af7032c74af25510e8c1f78113c5fd4a9222d5"
+      },
+      "suite_sha256": "084ddbb22869af8268e600e874e25b95d38451ea3223f6514b53a4a31956f02b",
+      "disposition_sha256": "e92aa59f89d895b097bbc059b7b44def93e813605bcdd0982874646b49fa67c1"
+    }
+  },
+  "introduced_failures": [
+    "test_explicit_instruction_loading_and_no_ordinary_child_promotion",
+    "test_manager_and_worker_authority_are_distinct",
+    "test_skills_tools_and_roles_do_not_grant_authority"
+  ],
+  "residual_failure": "The pre-existing README role-skill link assertion is incompatible with its exact preserved baseline bytes."
+}

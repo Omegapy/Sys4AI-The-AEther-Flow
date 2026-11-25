@@ -1,58 +1,58 @@
 # Physics builds and recovery
 
-This guide specifies the native delivery, historical access, owner adoption and
-recovery requirements of PLAN-20261010-626FC890. Use the exact fields and typed
-references in [physics research records](physics-research-records.md). The
-accepted [v2 contract](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/accepted-contract.md),
+Use this guide for PLAN-20261010-626FC890 native delivery, historical access,
+owner adoption and recovery. Match the exact fields and typed references in
+[physics research records](physics-research-records.md). That guide pins
+the accepted [v2 contract](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/accepted-contract.md),
 [closed schemas](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/interfaces-v2.schema.json),
 [owner adoption map](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-IF-SEN/owner-adoption-map.json)
-and [Task revalidation contract](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/revalidation-contract.json)
-are the pinned design inputs listed with hashes in that guide. These requirements
-do not claim a tool, package, proof or PDF has passed its actual acceptance gates.
-Consult [workflow status](physics-status-and-capabilities.md) and exact owner
-receipts for observed capability.
+and [Task revalidation contract](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G4-IF-SEN/revalidation-contract.json).
+See [workflow status](physics-status-and-capabilities.md) and exact owner
+receipts for observed capability. Tool, package, proof and PDF acceptance
+require their actual owner gates.
 
 The [generation 5 applicability amendment](../Tasks/Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA/artifacts/orchestration/work/G5-IF-SEN/contract-amendment.md)
-(SHA-256 `253b5d45637de69c8249efe4c77c6835af4fe62d057b7523d890baf4dfa39191`) selects the exact reviewed capacity
-maintenance route and its bound-ancestry limit on future manager replacement.
-The 250000-byte direct Task evidence bound and independent reader budgets remain.
+(SHA-256 `253b5d45637de69c8249efe4c77c6835af4fe62d057b7523d890baf4dfa39191`)
+selects the reviewed capacity maintenance route and bound-ancestry limit on
+future manager replacement. Keep the 250000-byte direct Task evidence bound
+and independent reader budgets.
 
 ## Runtime admission and qualification
 
-Use the project's selected Python 3.12 environment for local standard-library
-helpers; [local runtime setup](sys4ai-runtime.md) describes that environment.
-Historical receipts retain the interpreter that actually produced them. Bind
-current operations with exactly `task_path`, `assignment`, `actor`, `execution`
-and `generation`. The installed `source_records.py` supplies local Task admission;
-source-project profiles, grants and receipts establish no destination authority.
-The exact work namespace, inputs and operation-specific outputs must already be
-granted by the current manager.
+Use the selected Python 3.12 environment for local standard-library helpers.
+See [local runtime setup](sys4ai-runtime.md). Preserve the actual interpreter
+in historical receipts. Bind current operations with exactly `task_path`,
+`assignment`, `actor`, `execution` and `generation`. Use installed
+`source_records.py` for local Task admission. The current manager must grant
+the exact namespace, inputs and operation-specific outputs. Source-project
+profiles, grants and receipts confer no local authority.
 
-Select and qualify the actual compatible Lean/toolchain/mathlib, exporter,
-kernel-recheck mechanism, Typst, fonts, native bibliography and PDF tools before
-production. Record exact executable/package/configuration versions and hashes,
-bounded argv, permitted runtime roots, diagnostics, exits, resources and
-cancellation/reap observations. Runtime configuration must identify complete
-trusted and untrusted input boundaries. Preserve and check the selected per-file,
-aggregate, pass, retry, output, time and memory ceilings; no historical numerical
-limit or tool profile qualifies a changed runtime.
+Before production, qualify the actual compatible Lean/toolchain/mathlib,
+exporter, kernel rechecker, Typst, fonts, native bibliography and PDF tools.
+Record executable/package/configuration versions and hashes, bounded argv,
+permitted runtime roots, diagnostics, exits, resource use and
+cancellation/reap observations. Declare complete trusted and untrusted input
+boundaries in runtime configuration. Check and retain selected per-file,
+aggregate, pass, retry, output, time and memory ceilings. Qualify any changed
+runtime anew.
 
-Run producers offline under the selected qualified host boundary. Deny network
-and undeclared reads/writes, keep staged writes inside the admitted job, and
-reject path/configuration escapes. Report whether each property is cooperative
-validation or observed enforcement. A timeout, incomplete dependency closure,
-failed cancellation/reap, missing runtime or unqualified boundary blocks the
-affected operation. Retain actual failure evidence and ownership; do not replace
-a missing qualification with a weaker check or an inferred pass.
+Run producers offline under the qualified host boundary. Deny network and
+undeclared reads/writes. Confine staging to the admitted job and reject
+path/configuration escapes. For each boundary property, record whether it has
+cooperative validation or observed enforcement. Timeout, incomplete dependency
+closure, failed
+cancellation/reap, missing runtime or unqualified boundary holds the affected
+operation. Preserve failure evidence and ownership. Require actual qualification
+before resuming.
 
-Pure retrieval, record validation and historical inspection consume stored exact
-query/export evidence and execute neither compiler. The separately admitted
-producer owns actual Lean/Typst execution. An export or type check does not prove
-scientific applicability; native rendering does not accept mathematical content. Candidate
-compilation is untrusted execution. Trusted export and kernel replay must qualify
-nonexecution of candidate initializers, plugins and foreign code, authenticate the
-selected environment and treat compiler stdout as diagnostics. The exact trust
-requirements are in the linked research-record contract.
+Pure retrieval, record validation and historical inspection read stored exact
+query/export evidence. Only the separately admitted producer runs Lean/Typst.
+Scientific applicability and mathematical acceptance require evidence beyond
+export, type check and native rendering. Treat candidate compilation as untrusted
+execution. Qualify nonexecution of candidate initializers, plugins and foreign
+code in trusted export and kernel replay. Authenticate the selected environment
+and treat compiler stdout as diagnostics. Apply the linked research-record
+trust requirements.
 
 ## Native publication, historical access and recovery
 
@@ -172,37 +172,36 @@ or owner-transfer API. Keep exact task/admission, manifest, dependency, runtime,
 PDF and ordered rendered-page references. A registered result cannot create its
 own grant or approve its own output.
 
-Persist bounded stdout/stderr and per-run receipts before the next call, then
-per-document detail leaves and compact aggregate references. Preserve fsync and
-immutable evidence semantics. Every direct Task evidence reference, including
-`result.changes` and `result.checks`, has a 250000-byte regular-file maximum,
-independent of file type. Domain PDF/font/binary/runtime/source bounds do not
-raise that maximum; bounded domain JSON also retains its own limits. Measure
-actual native outputs before the affected Task recording. If a required live
-asset exceeds the Task bound, a small receipt, hash list or copied artifact is
-not a substitute for required current-byte checking. Establish an actual supported
-owner route preserving freshness or hold that exact integration operation with
-its measured path, size and owner diagnostic. Preserve content and prior outputs;
-do not change caps or degrade scientific delivery. An oversized retained PDF
-does not prove a future native output is oversized. Splitting JSON leaves must
-not evade total staging limits. Keep the complete Task snapshot within its actual
-owner limit without truncation. No larger-asset route is established by this
-guide.
+Before the next call, persist bounded stdout/stderr and per-run receipts.
+Then persist per-document leaves and compact aggregate references. Preserve
+fsync and immutable evidence. Every direct Task evidence reference, including
+`result.changes` and `result.checks`, has a 250000-byte regular-file maximum
+of any type. Domain PDF/font/binary/runtime/source bounds cannot raise it.
+Keep domain JSON within its own limits.
 
-A failure retains its initial context and already persisted leaves. Missing
-elapsed, memory, pass or review observations cannot be reconstructed from a PDF,
-a log summary or expected control flow. A later attempt may reuse only complete
-unchanged documents with exact declaration, source, dependency, runtime, profile,
-output and retained-admission matches. Preserve original attempts and paths,
-account for retained bytes and link actual reuse. No partial engine-pass or
-unstated resume API is supplied by this interface.
+Measure actual native outputs before Task recording. For an oversized required
+live asset, use a supported owner route that checks current bytes. Otherwise
+hold the exact integration with measured path, size and owner diagnostic.
+Receipts, hashes and copies cannot replace that check. Preserve content, prior
+outputs, caps and scientific delivery. An oversized retained PDF establishes
+only its own size. Apply total staging limits across split JSON leaves and keep
+the full Task snapshot within its actual owner limit without truncation. Any
+larger-asset route requires separate establishment.
 
-A combined candidate requires review bound to its exact new record. Old page
-observations apply only to unchanged page hashes with valid context. Source,
-font, template, bibliography, renderer or layout changes require affected
-rebuild/review; do not repeat successful unchanged batches solely to exercise
-recovery. Evidence of fixture eligibility cannot be reported as actual interrupted
-multi-document recovery.
+Keep failures' initial context and persisted leaves. Record missing elapsed,
+memory, pass or review observations as missing. PDFs, summaries and expected
+control flow cannot reconstruct them. Reuse only complete unchanged documents
+with matching declaration, source, dependency, runtime, profile, output and
+retained admission. Preserve original attempts and paths, account for retained
+bytes and link actual reuse. Resume only through a supported route. A partial
+engine pass supplies no resume point here.
+
+Bind combined review to the exact new record. Reuse old observations only for
+unchanged page hashes in valid context. Rebuild and recheck outputs affected by
+source, font, template, bibliography, renderer or layout changes. Keep successful
+unchanged batches for reuse instead of repeating them solely for a recovery
+exercise. Require observed interrupted multi-document recovery before claiming
+it. Record fixture eligibility separately.
 
 The publication owner checks exact expected family and destination versions
 against the immutable prepublication snapshot. The v2 family successor is staged
@@ -297,13 +296,20 @@ Run from the project root using its prepared Python environment.
 .venv/bin/python -B tools/physics/validate_delivery.py --binding-json "$binding" --checkpoint final_delivery "$manifest"
 ```
 
-The first command reads all nine stable PDF destinations through the versioned family record. The second reads the retained v2 pilot record. For the selected v3 pilot, name `research-manifest-v3.json` explicitly. The third reopens delivery evidence through the original builder binding, with `--record` available for an exact installed descriptor. These operations reopen source, proof and delivery evidence without launching Lean or Typst.
+The first read reopens all nine stable PDF destinations through the versioned
+family record. Despite the historical `--family` help, the file version selects
+the preserved v1, native v2 or current v3 reader. The second read opens the
+retained v2 pilot. For v3, specify `research-manifest-v3.json` explicitly.
+The third read reopens delivery evidence with the original builder binding.
+Use `--record` for an exact installed descriptor. All three read source, proof
+and delivery evidence without launching Lean or Typst.
 
-The installed `--family` help still describes the historical inventory. The file version selects the preserved v1, native v2, or current v3 reader.
+Full family reads reopen large retained structural exports. During publication,
+follow the journal. The delivery owner rechecks acceptance before each
+canonical replacement and journals each completed file.
 
-Full family reads reopen large retained structural exports. The delivery owner checks the accepted record again before each canonical replacement and records each completed file in the journal. Use the journal to follow a long publication run.
-
-For an admitted delivery assignment, the same owner uses these installed commands at the selected release stages.
+At the selected release stages, use the same owner under an admitted delivery
+assignment.
 
 ```sh
 .venv/bin/python -B tools/physics/build.py build --binding-json "$binding" "$manifest"

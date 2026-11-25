@@ -60,3 +60,8 @@ Do not convert a version 2 execution or infer its missing runtime evidence from
 version 1. Preserve private grants, protected policy, canonical owner files and
 unrelated edits. Return exact source and output hashes, observed checks and
 uncertainty to the confirmed manager.
+
+## Agent guidance
+
+Before drafting or revising agent guidance, apply the
+[Compact English policy](../../Policies/agent-markdown.md) from the first draft.
