@@ -178,6 +178,37 @@ def finding_codes(findings: list[dict]) -> set[str]:
 
 
 class HelperContractTests(unittest.TestCase):
+    def test_passing_evidence_can_reference_an_exact_criterion_hash(self):
+        criterion = "Compare both arbitrary-increment energies. Wave speeds alone leave this check incomplete."
+        digest = hashlib.sha256(criterion.encode("utf-8")).hexdigest()
+        reference = f"Acceptance criterion SHA-256: {digest}"
+        target = "sha256:" + "1" * 64
+        evidence = {
+            "description": "Measured full resting Hessians.\n" + reference,
+            "observed_result": "The two matrices agree entry by entry.",
+            "evidence_type": "test",
+            "result_status": "passed",
+            "observation_source": "tool",
+            "verification_level": "targeted_tests_passed",
+            "locator_or_command": "python verify.py",
+            "target_digest": target,
+        }
+        evaluate = self.plan_state.missing_criterion_evidence
+        self.assertEqual(evaluate([criterion], [evidence], target), [])
+        self.assertEqual(evaluate([criterion + " Revised."], [evidence], target), [criterion + " Revised."])
+        self.assertEqual(evaluate([criterion], [evidence], "sha256:" + "2" * 64), [criterion])
+        for changes in (
+            {"result_status": "failed"},
+            {"observation_source": "plan"},
+            {"description": reference + " acknowledged"},
+            {"description": "Compare:", "observed_result": reference},
+        ):
+            with self.subTest(changes=changes):
+                self.assertEqual(evaluate([criterion], [{**evidence, **changes}], target), [criterion])
+        literal = "Keep accepting literal criterion matches."
+        self.assertEqual(evaluate([literal], [{**evidence, "description": literal}], target), [])
+        self.assertEqual(evaluate([""], [evidence], target), [""])
+
     """Source normalization, project context, graph, and security contracts."""
 
     @classmethod

@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-26T06:09:02.100424+00:00",
+  "entrypoint": {
+    "path": "Research/Problems/shared-shear-cone/verify.py",
+    "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+  },
+  "nominal": {
+    "function": "nominal_tangent",
+    "calls": 474
+  },
+  "energy": {
+    "function": "energy_curvature",
+    "calls": 2109
+  },
+  "public_routines": {
+    "Law": 1,
+    "add": 9670,
+    "check_axial": 1,
+    "check_domain": 1,
+    "check_readouts_and_motion": 1,
+    "check_rest": 1,
+    "check_wave_matrices": 1,
+    "cofactor": 540,
+    "cofactor_derivative": 609,
+    "cross": 5274,
+    "determinant": 14904,
+    "determinant_terms": 2112,
+    "diagonal": 15,
+    "dot": 104555,
+    "energy_current": 102,
+    "energy_curvature": 2109,
+    "energy_material": 107,
+    "equal": 5515,
+    "inner": 8193,
+    "main": 1,
+    "matmul": 8679,
+    "matrices": 445,
+    "nominal_material": 101,
+    "nominal_parts": 540,
+    "nominal_stress": 8,
+    "nominal_tangent": 474,
+    "outer": 978,
+    "polarize": 228,
+    "scale": 12391,
+    "times_vector": 383,
+    "trace": 7537,
+    "transpose": 33528
+  },
+  "output": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed.",
+  "interpretation": "A fresh Python process executed the supplied file as its main program and observed actual call events for both separately inspected analytic derivative implementations."
+}

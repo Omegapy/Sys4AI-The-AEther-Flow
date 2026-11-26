@@ -26,6 +26,8 @@ ACTIVE = ContextVar("sys4ai_ontology_guard_actions", default=())
 BASE = "urn:sys4ai:ontology:action:"
 FAMILIES = {"ontology", "memory", "task", "trd", "plan", "role", "template", "setup"}
 MAX_FILES = 10000
+# Full project authority checks traverse the retained Task histories as well as the selected inputs.
+MAX_TASK_CONTEXT_PATHS = 12000
 MAX_BYTES = 128 * 1024 * 1024
 MIGRATION_SHAPE_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 OWNER_STAMP_BYTES = 1 << 20
@@ -319,6 +321,7 @@ def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None, f
     content checks; this guard binds authority and explicitly selected inputs.
     """
     result, count, visited = {}, 0, set()
+    path_limit = MAX_TASK_CONTEXT_PATHS if task_store and "Tasks" in paths else MAX_FILES
     root = Path(root)
     work_roots, authority = {}, {}
     task_inventory, before_task = final_task if final_task is not None else (None, None)
@@ -491,7 +494,7 @@ def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None, f
 
     def add(relative, value, discovery):
         if relative not in result:
-            fail(len(result) < MAX_FILES, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
+            fail(len(result) < path_limit, 'guard_resource_limit', 'Guard target inventory exceeds its supported bound.')
         if discovery and task_inventory is not None:
             fail(relative not in result or result[relative] == value, 'guard_stale',
                  'An explicit Task source changed before canonical traversal.')
@@ -509,7 +512,7 @@ def _snapshot_read(root, paths, *, task_store=False, parent, task_shapes=None, f
             return
         # Bound enumeration as well as retained entries, before recursion.
         if relative not in visited:
-            fail(len(visited) < MAX_FILES, 'guard_resource_limit', 'Guard traversal exceeds its supported bound.')
+            fail(len(visited) < path_limit, 'guard_resource_limit', 'Guard traversal exceeds its supported bound.')
             visited.add(relative)
         checked_path(root, relative)
         try:
@@ -1253,12 +1256,11 @@ def schema_check(namespace, family, operation, root, arguments):
             facts["transition_valid"] = state["status"] not in namespace["TERMINAL"] or command == "reopen" and state["status"] == "completed"
             facts["input_valid"] &= type(arguments["expected_revision"]) is int and arguments["expected_revision"] == state["revision"]
         elif operation == "command_reconcile":
-            # The existing validator combines schema and current confirmation.
-            # Validate the structural copy here; the untouched actual request
-            # still passes through the owner's confirmation check after guard.
-            structural = dict(arguments["payload"])
-            structural["user_authorized"] = True
-            namespace["validate_reconcile_payload"](structural)
+            # Validate the actual request. Transaction repair and lock removal
+            # have different confirmation fields in the Task owner's schema.
+            payload = arguments.get("raw_payload", arguments.get("payload"))
+            fail(isinstance(payload, dict), "guard_schema", "Task reconciliation requires a request object.")
+            namespace["validate_reconcile_payload"](payload)
     elif family == "trd":
         if "self" in arguments:
             facts["requested_paths"] = [relative(arguments["self"].folder)]

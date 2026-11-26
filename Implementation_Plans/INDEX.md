@@ -12,3 +12,4 @@
 | `PLAN-20261125-130BB1E3` | Independent scientific review of the Æther-Flow ontology | `completed` | 65 | 2026-11-25T09:39:19.583754Z | `Plan_aether-flow-independent-scientific-review_2026-11-25_130BB1E3` | 5 | 15 | `pass` |
 | `PLAN-20261125-1F3F4EBE` | Robustness of shear propagation under homogeneous uniaxial prestrain | `ready` | 2 | 2026-11-26T00:12:38.749339Z | `Plan_aether-flow-shear-prestrain_2026-11-25_1F3F4EBE` | 5 | 13 | `pass` |
 | `PLAN-20261125-2B08B9E2` | Two-signal propagation in one local Æther-Flow source model | `completed` | 67 | 2026-11-25T20:45:59.464712Z | `Plan_aether-flow-two-signal-propagation_2026-11-25_2B08B9E2` | 5 | 15 | `pass` |
+| `PLAN-20261126-CEF8E228` | Constitutive protection, robustness, and geometric limits of a shared shear cone | `completed` | 72 | 2026-11-26T14:27:51.598159Z | `Plan_aether-flow-shared-shear-cone_2026-11-26_CEF8E228` | 5 | 16 | `pass` |

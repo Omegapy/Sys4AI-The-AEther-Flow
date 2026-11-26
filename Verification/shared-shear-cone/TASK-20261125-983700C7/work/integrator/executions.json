@@ -1,0 +1,66 @@
+{
+  "task_id": "TASK-20261125-983700C7",
+  "assignment": "integrator",
+  "program": {
+    "path": "Research/Problems/shared-shear-cone/verify.py",
+    "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+  },
+  "python": "3.12.13",
+  "executable": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+  "identical_stdout": true,
+  "only_file_in_isolated_run": "verify.py",
+  "runs": [
+    {
+      "location": "project root",
+      "working_directory": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "Research/Problems/shared-shear-cone/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed.\n",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "stderr": ""
+    },
+    {
+      "location": "article directory",
+      "working_directory": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Research/Problems/shared-shear-cone",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed.\n",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "stderr": ""
+    },
+    {
+      "location": "isolated single file",
+      "working_directory": "/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/shared-cone-verifier-i7vo34_t",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed.\n",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "stderr": ""
+    }
+  ],
+  "observed_function_calls": {
+    "nominal_tangent": 474,
+    "energy_curvature": 2109,
+    "nominal_material": 101,
+    "energy_material": 107,
+    "energy_current": 102
+  },
+  "negative_control": {
+    "target": "Temporary controlled perturbation of only the energy result by adding the squared Frobenius norm of H; immutable public verifier is unchanged.",
+    "altered_sha256": "d993e492b7588fa744c6ca3ffee642436eccb4676c9cfc736e09b20664164d9c",
+    "exit_code": 1,
+    "stderr": "Verification failed: rest, additive: full augmented Hessian, entry [1,1]: got 7/3, expected 10/3\n"
+  }
+}

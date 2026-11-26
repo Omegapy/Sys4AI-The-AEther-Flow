@@ -1,0 +1,154 @@
+{
+  "at": "2026-11-26T06:11:54.560324+00:00",
+  "manager": "/root/shared_cone_manager",
+  "acceptance": {
+    "acceptance_id": "scientific_acceptance",
+    "inspection": [
+      {
+        "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/accepted-synthesis-inspection.json",
+        "sha256": "4cd20a059d06b9a87cef3f606644e601ba2ddf6570d1fb40c60c9677a6e79bf9"
+      },
+      {
+        "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/acceptance-science-disposition.json",
+        "sha256": "9241825e55b38945123093662ff43c1f0df563a2f211924c9fc054ad3796cc63"
+      },
+      {
+        "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/full-tangent-readback.json",
+        "sha256": "d494d799ab0550bd11e0c9790ac348c7927b15272b42e1dd54d882af3c9635ab"
+      },
+      {
+        "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/article-target-readback.json",
+        "sha256": "2049757f9775857f7b10c5ac62a7260d25f96bf84f5772d63a7eac805356fa45"
+      },
+      {
+        "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/fidelity.md",
+        "sha256": "b8c72ef167d1d80ee786b84fac07615836d502c28caf04a3ee7dc75c6bb5d40a"
+      }
+    ],
+    "synthesis_id": "scientific_synthesis"
+  },
+  "implementation": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/integrator/result.md",
+    "sha256": "59c79ea2342d131cf388e4dfc72f7ac16c374840d2b71b315c68e5bd9eff5b2c"
+  },
+  "edition": {
+    "path": "Research/Problems/shared-shear-cone/note.typ",
+    "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+  },
+  "bibliography": {
+    "path": "Research/Problems/shared-shear-cone/references.bib",
+    "sha256": "ec60769fba9eb9cfa72039f9f2093e648b70b778f59cca8a6acea952768d4bd4"
+  },
+  "analysis": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/integrator-public-code-inspection.json",
+    "sha256": "6f552d9c900f58a0cade9f153e51231fb8a1222e2671b6f814d048d58a6e3152"
+  },
+  "science_files": [
+    {
+      "path": "Research/Problems/shared-shear-cone/note.typ",
+      "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/references.bib",
+      "sha256": "ec60769fba9eb9cfa72039f9f2093e648b70b778f59cca8a6acea952768d4bd4"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/verify.py",
+      "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/README.md",
+      "sha256": "75dda33d507ca4babf3a9b2f59a6b1831e55fb8fc4ef69b23c79b41968089729"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/review.md",
+      "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/verification.md",
+      "sha256": "25dac876bad2ec161a66b36f17d5cbe461e1793a503b912aab2d3b0d78c284de"
+    },
+    {
+      "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+      "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+    }
+  ],
+  "method_readback": {
+    "nominal": "Read nominal_tangent, nominal_material and cofactor_derivative. Signed minors are differentiated linearly. The term H S in the Green-strain nominal derivative is retained. The contraction forms matrix columns from all three test displacements.",
+    "energy": "Read determinant_terms and energy_curvature. Expansion of order-one and order-two determinant coefficients, the first and second Green increments and polarization calculate independent bilinear matrices directly. The current energy path uses the full material increment (p⊗n)F and division by J.",
+    "matrix": "The two implementations share only rational linear algebra and inputs. The 100 material and 100 current matrices have independent entrywise comparison; 100 density checks, 50 transverse-projector/longitudinal tests, four full resting and 15 adjusted Hessians, rank-one volume readouts, signed splitting and positive volume-only change, plus the advection-drop and adverse states, have direct assertions.",
+    "attribution": [
+      {
+        "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+        "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+      },
+      {
+        "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+        "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+      }
+    ],
+    "scientific_docs": "Read the local index, finding, verification and versioned review. The public equations, near-rest support, two independent preparations, third branch, geometric qualifications, finite-versus-analytic scope, prior shared context and the separate-field question match the accepted bundle. The final edition access, readable original sources and upcoming required publication outputs are identified by stable names.",
+    "executable_evidence": {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/public-independent-function-readback.json",
+      "sha256": "815cfa71859f8e31e9d6b3de58934e27527325bcf6a5a24f56cc56123302ec51"
+    },
+    "producer_runs": {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/integrator/executions.json",
+      "sha256": "22c1d62125d110907853bab67217e454f60db014c822b25ae7d326180c053ed8"
+    },
+    "producer_checks": {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/integrator/implementation-checks.json",
+      "sha256": "bb156e1d3100e1bbcf336c0aa3d9175551d27685233e7d74c415db413532f3f2"
+    },
+    "target": {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/article-target-readback.json",
+      "sha256": "2049757f9775857f7b10c5ac62a7260d25f96bf84f5772d63a7eac805356fa45"
+    }
+  },
+  "program": {
+    "path": "Research/Problems/shared-shear-cone/verify.py",
+    "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+  },
+  "python": "Python 3.12.13",
+  "executions": [
+    {
+      "relative_execution": "project root",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "Research/Problems/shared-shear-cone/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed."
+    },
+    {
+      "relative_execution": "article directory",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed."
+    },
+    {
+      "relative_execution": "isolated single file",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Nominal stress vs energy curvature: 100 material and 100 current 3x3 matrices; 1800 entries, exact residual 0.\nDensity conversions: 100; transverse projectors and longitudinal eigenvectors: 50.\nRest: 4 zero stresses and full 9x9 Hessians. Common domain: 15 full adjusted Hessians; maximum squared Frobenius defect 72352169/38654705664 < 1/16.\nAxial squared-speed splits (eta = 0, 1/1024, 1):\n  extension: 0, 513/67108864, 513/65536\n  compression: 0, -511/67108864, -511/65536\nVolume quartic at fixed extension: shear shift 0; longitudinal squared-speed shift 198147/1073741824.\nOblique simple shear: common squared speed 1644553/1638400; first volume readouts 0, 0, 1 at unit profile slope.\nMoving frame: oblique advection -11/280; both characteristics agree; null-trial residual without advection -857025/3211264.\nOutside the certified domain: old shear stiffness -7/8; separate volume derivative -1/12.\nAll exact controls passed."
+    }
+  ],
+  "comparison": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+    "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+  },
+  "domain": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+    "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+  },
+  "remaining": "The final qualified PDF, technical fidelity of the dated final reading, final page and delivery audits are separate."
+}

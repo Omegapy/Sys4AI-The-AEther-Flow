@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "project": "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow",
+  "task": "TASK-20261125-983700C7",
+  "execution": "EXEC-SHARED-SHEAR-CONE",
+  "generation": 1,
+  "manager": "MGR-SHARED-CONE",
+  "participants": {
+    "stress": {
+      "namespace": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/collaboration",
+      "subtask_id": "science"
+    },
+    "energy": {
+      "namespace": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/collaboration",
+      "subtask_id": "science"
+    },
+    "physical": {
+      "namespace": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/collaboration",
+      "subtask_id": "science"
+    },
+    "geometry": {
+      "namespace": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/collaboration",
+      "subtask_id": "science"
+    },
+    "senior": {
+      "namespace": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/collaboration",
+      "subtask_id": "science"
+    },
+    "integrator": {
+      "namespace": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/integrator/collaboration",
+      "subtask_id": "science"
+    },
+    "prepress": {
+      "namespace": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/collaboration",
+      "subtask_id": "candidate_delivery"
+    },
+    "reader": {
+      "namespace": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/reader/collaboration",
+      "subtask_id": "reading"
+    },
+    "build": {
+      "namespace": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/build/collaboration",
+      "subtask_id": "delivery"
+    },
+    "MGR-SHARED-CONE": {
+      "namespace": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/collaboration",
+      "subtask_id": null
+    }
+  },
+  "subtasks": {
+    "reading": {
+      "phase": "component",
+      "audience": [
+        "MGR-SHARED-CONE",
+        "reader"
+      ],
+      "independent_first_pass": false,
+      "reviewer_first_pass": false,
+      "exchange_stop": "Close when the exact target has a supported disposition or a bounded blocking observation. Preserve first solutions and reviewer verdicts until their individual release gates."
+    },
+    "candidate_delivery": {
+      "phase": "component",
+      "audience": [
+        "MGR-SHARED-CONE",
+        "prepress"
+      ],
+      "independent_first_pass": false,
+      "reviewer_first_pass": false,
+      "exchange_stop": "Close when the exact target has a supported disposition or a bounded blocking observation. Preserve first solutions and reviewer verdicts until their individual release gates."
+    },
+    "science": {
+      "phase": "independent",
+      "audience": [
+        "MGR-SHARED-CONE",
+        "stress",
+        "energy",
+        "physical",
+        "geometry",
+        "senior",
+        "integrator"
+      ],
+      "independent_first_pass": true,
+      "reviewer_first_pass": true,
+      "exchange_stop": "Close when the exact target has a supported disposition or a bounded blocking observation. Preserve first solutions and reviewer verdicts until their individual release gates."
+    },
+    "delivery": {
+      "phase": "component",
+      "audience": [
+        "MGR-SHARED-CONE",
+        "build"
+      ],
+      "independent_first_pass": false,
+      "reviewer_first_pass": false,
+      "exchange_stop": "Close when the exact target has a supported disposition or a bounded blocking observation. Preserve first solutions and reviewer verdicts until their individual release gates."
+    }
+  },
+  "bounds": {
+    "record_bytes": 65536,
+    "output_bytes": 32768,
+    "page_items": 20
+  },
+  "topology": "common-store-cooperative"
+}

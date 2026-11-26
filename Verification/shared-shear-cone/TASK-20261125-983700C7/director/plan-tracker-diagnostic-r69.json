@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-26T08:19:12.701776+00:00",
+  "plan": "PLAN-20261126-CEF8E228",
+  "recorded_revision": 69,
+  "plan_status": "blocked",
+  "canonical_sha256": "ef3e9b23b575760ba6e4f01cb7f0cbcf12e61907a546d6e0f8b20ae60cce6d90",
+  "upstream_task": "TASK-20261125-983700C7",
+  "upstream_task_status": "completed",
+  "requirement": "REQ-002",
+  "criterion_index": 2,
+  "criterion_sha256": "8a550283ff666fa016452a6e619b137e1a24a28ff87de73a66426947c30b97f4",
+  "scientific_audit": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-verification.json",
+    "sha256": "b5686bafc9f1589709bba41cb717c74c251020d3fd7a8bc7c3a552d94490460e",
+    "observed_result": "At unit gradient both stresses vanish, the kinetic density agrees, and g, its first derivative and its second derivative at unit volume are 0, −μ, and K+μ/3. Differentiation gives the identical full symmetric-strain quadratic for arbitrary H, including dilation, shear and infinitesimal rotation. The independent energy calculator rechecks the full resting Hessian."
+  },
+  "evidence_records": [
+    {
+      "id": "EVID-030",
+      "target_digest": "sha256:525911765a7559fc29398aaf88403235192101c143e4f06e411727b2fb0721ed",
+      "status": "passed"
+    },
+    {
+      "id": "EVID-031",
+      "target_digest": "sha256:525911765a7559fc29398aaf88403235192101c143e4f06e411727b2fb0721ed",
+      "status": "passed"
+    }
+  ],
+  "verbatim_reference_validation": [
+    {
+      "code": "evidence_result_contradiction",
+      "message": "verbatim criterion and measured result is classified passed but contains a standard failure indicator.",
+      "targets": [
+        "EVID-031"
+      ]
+    }
+  ],
+  "formal_completion_findings": [
+    {
+      "finding_id": "FIND-001",
+      "severity": "error",
+      "status": "open",
+      "code": "requirement_unsatisfied",
+      "message": "An active requirement is not satisfied or dispositioned.",
+      "targets": [
+        "REQ-002"
+      ]
+    }
+  ],
+  "effect": "The scientific audit covers the exact arbitrary-gradient rest criterion. The public tracker accepts its measured result and digest as evidence text, but only its first criterion matches by literal text. The raw second criterion is rejected as a claimed failure because it contains the phrase “check incomplete”. The other twelve requirements and all sixteen activities passed."
+}

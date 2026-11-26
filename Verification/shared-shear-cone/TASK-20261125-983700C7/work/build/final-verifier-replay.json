@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-26T06:55:23.578267+00:00",
+  "cases": {
+    "activated_article": {
+      "command": [
+        "/bin/zsh",
+        "-fc",
+        "source ../../../.venv/bin/activate && python3 -B verify.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "working_directory": "Research/Problems/shared-shear-cone"
+    },
+    "direct_article": {
+      "command": [
+        "../../../.venv/bin/python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "working_directory": "Research/Problems/shared-shear-cone"
+    },
+    "project_root": {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "Research/Problems/shared-shear-cone/verify.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "5d47365037559f6673f76f1f5b78f2560f428b5a3661cbebe16d46a69c93451a",
+      "working_directory": "."
+    },
+    "unactivated_system": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Research/Problems/shared-shear-cone/verify.py\", line 405, in <module>\n    main()\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Research/Problems/shared-shear-cone/verify.py\", line 370, in main\n    \"simple shear\": add(I, scale(EPSILON, outer(E1, E2))),\n  File \"/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/Research/Problems/shared-shear-cone/verify.py\", line 52, in add\n    for row, other in zip(left, right, strict=True))\nTypeError: zip() takes no keyword arguments\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.9.6",
+      "working_directory": "Research/Problems/shared-shear-cone"
+    }
+  },
+  "earlier_observation": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/public-interpreter-navigation.json",
+    "sha256": "3eb5d66afb3441266c40a764d7a720620f11ce600957f3bbc5947740c4c6ed9d"
+  },
+  "program": {
+    "path": "Research/Problems/shared-shear-cone/verify.py",
+    "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+  },
+  "project_python": "Python 3.12.13"
+}

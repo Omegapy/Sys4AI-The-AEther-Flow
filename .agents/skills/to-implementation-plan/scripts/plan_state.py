@@ -3137,16 +3137,27 @@ def _normalized_evidence_text(record: Mapping[str, Any]) -> str:
 def missing_criterion_evidence(
     criteria: Sequence[Any], records: Any, target_digest: str | None = None
 ) -> list[str]:
-    """Return acceptance criteria not explicitly named by passing evidence."""
-    candidates = [
-        _normalized_evidence_text(record)
-        for record in completion_evidence(records, target_digest)
-    ]
+    """Match literal criteria or exact SHA-256 references in passing evidence.
+
+    A hash reference occupies a description line by itself. Hash the criterion's
+    UTF-8 text after trimming surrounding whitespace.
+    """
+    passing = completion_evidence(records, target_digest)
+    candidates = [_normalized_evidence_text(record) for record in passing]
+    references = {
+        line.strip()
+        for record in passing
+        for line in str(record.get("description", "")).splitlines()
+    }
     missing: list[str] = []
     for criterion in criteria:
         text = str(criterion).strip()
         normalized = " ".join(text.casefold().split())
-        if not normalized or not any(normalized in candidate for candidate in candidates):
+        reference = f"Acceptance criterion SHA-256: {sha256_bytes(text.encode('utf-8'))}"
+        if not normalized or (
+            reference not in references
+            and not any(normalized in candidate for candidate in candidates)
+        ):
             missing.append(text)
     return missing
 

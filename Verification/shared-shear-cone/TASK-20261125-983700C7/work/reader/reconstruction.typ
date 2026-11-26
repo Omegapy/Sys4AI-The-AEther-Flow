@@ -1,0 +1,62 @@
+#set document(title: "Independent reading of What protects a shared shear cone?")
+#set page(paper: "us-letter", margin: (x: .85in, y: .72in), numbering: "1", number-align: right)
+#set text(font: "Libertinus Serif", size: 10.8pt, lang: "en")
+#set par(leading: .55em)
+#set heading(numbering: none)
+#show heading.where(level: 1): set text(size: 16pt)
+#show heading.where(level: 2): set text(size: 12pt)
+#show math.equation: set text(font: "New Computer Modern Math")
+
+#text(size: 12pt, style: "italic")[Independent reader’s first account]
+#v(0.12em)
+#text(size: 23pt, weight: "bold")[What protects a shared shear cone?]
+#v(.15em)
+#text(size: 12pt)[Reconstruction of the eight-page candidate for Æther-Flow]
+
+The article explains why two shear polarizations of one displacement field can travel together at every wavefront normal. A rest-matched change in the material law separates their speeds on a strained background. The same paper also explains why even exact transverse agreement falls short of a spacetime metric for arbitrary GR targets. The three supplied files let me reconstruct these central arguments. The source of a historical claim on page 3 and the files underlying the numerical and independent checks on page 7 are harder to locate.
+
+I read all eight PDF pages and matched the displayed equations to the accompanying Typst source. My declared preparation covers graduate elasticity, characteristics and local Lorentzian geometry. The common planning history had exposed me to proposed formulas and the earlier prestrain finding. My first account below uses the argument on the cited pages. I received no current author derivation or assessor verdict outside this reading package. The cover records the versions and reader assignment.
+
+= The comparison and its characteristic equation
+
+*Page 1, “One experiment and two materials” (paper).* The underlying source supplies an arena and unresolved order. The experiment supplies material time, its future, Euclidean reference and spatial rulers, a single placement $chi$, density and two candidate stored energies. Both preparations identify the same $(t,X)$ and $(t,x)$. The two energies use the same $F$, $J>0$ and inertia. One is quadratic in Green strain. The other adds a volume energy to a constant multiple of the unnormalized stretch invariant. This distinction matters because multiplying the invariant by a power of $J$ would mix volume with shear from the outset. The question is what the chosen laws permit and what they leave a deeper source model to explain.
+
+*Page 2, “Calibrating rest and holding a deformed patch” (paper).* The old stress is $F S$ and the additive stress is $mu F+g'(J)C$, with $C=J F^(-top)$. At identity, $g'(1)=-mu$ cancels the additive rest stress and $g''(1)=K+mu/3$ matches its full tangent to the Green-strain tangent. The second-order energy depends on the trace and deviatoric symmetric part of an arbitrary increment. Skew increments cost zero to this order in both laws. Identical mass per reference volume completes the match. An affine clamp gives constant stress in the bulk. Its boundary reactions are $P N$ and depend on the chosen law. The interior measurement is meaningful before a disturbance from the boundary arrives.
+
+*Pages 2–3, “Incremental traction” and “Why the additive law gives one shear cone” (paper).* With a material normal $xi$, a wave gradient is $p ⊗ xi$ and its traction increment is $D P[p ⊗ xi]xi$. For the old law the result contains the scalar prestress, a term proportional to $|xi|^2 F F^top$ and a rank-one term along $F xi$. The middle term need not be scalar on a polarization plane. The principal-axis secular polynomial and matrix kernel determine the three old-law modes even at repeated diagonal entries. The spectral gap justified on page 4 identifies the upper branch continuously with resting compression.
+
+For the additive law the two contributions from $D C[p ⊗ xi]xi$ cancel. The determinant is affine along this rank-one line, so the volume energy observes only $p⋅u$ where $u=F^(-top)xi$. The resulting matrix $mu |xi|^2 I+J^2 g''(J)u u^top$ acts as a scalar on a plane and adds one eigenvalue shift on its normal. This gives the repeated shear factor and the distinct longitudinal factor without selecting any special wavefront.
+
+#pagebreak()
+= From a stiffness eigenvalue to a physical signal
+
+*Page 3, material and current speeds (paper).* The change to current covector $k$ uses $xi=F^top k$. Division by $J$ converts both the acoustic matrix and the mass density. For unit $n$ the shift is along $n$ itself. The two normal shear speeds squared are $mu n^top B n/rho_0$, and compression adds $J^2 g''(J)/rho_0$. At rest this gives a positive squared-speed difference $(K+mu/3)/rho_0$. The shear group velocity is along $B k$ on a static background and can point away from the wave normal. One can therefore compare normal front speeds without assigning their direction to the pulse velocity.
+
+*Page 4, “An open set that admits the experiment” (paper with declared prerequisites).* Rank-one stiffness alone would leave the nonlinear evolution unjustified. The paper adds $mu(J-1)$ for a bulk symmetrizer. The Piola identity for compatible placements makes the bulk force of that term vanish. The original stress still determines the load. The adjusted Hessian at rest is bounded below by $mu$ on all nine gradient components. The paper restricts gradients to $J>0$, $g''>a/2$ and all three endpoint Hessian defects smaller than $delta=min(mu,a)/4$, with $a=K+mu/3$. These strict continuous conditions include a full neighborhood of rest. Convex interpolation keeps the bound for the mixture and the chosen volume perturbations. The minimum–maximum principle bounds every eigenvalue shift by $delta$ at a unit normal, so the lowest stiffness stays positive and the top gap is at least $a-2delta$.
+
+The paper identifies the symmetric blocks in the velocity–gradient equations, supplies smooth coefficients and a uniformly positive time matrix near each admitted state, and imposes compactly supported small compatible data in $H^m$ with $m>=3$. Those are the supplied uses of Kato’s local theorem, Sobolev embedding and finite propagation. Integrating the gradient equation preserves compatibility. Shortening the existence interval keeps $J>0$ and shields the observation site from the boundary. This argument licenses a short-time interior experiment.
+
+*Page 5, “Distinguishing the two polarizations” (paper).* Two independently oriented transverse displacement profiles give compatible gradients and have positive inertia. Their projected displacements differ, yet their first-order volume signals both vanish because $p⋅n=0$. The longitudinal trial gives a volume signal. The rank-two projector identity makes the shared eigenvalue independent of the selected transverse basis. The oblique simple-shear example supplies actual transverse vectors and transforms their normal into the material frame. These trials distinguish two preparations of the same field.
+
+*Page 5, “Two changes of the constitutive law” (paper).* For $F="diag"(s,1,1)$ and $xi=e_2$, both symbols are diagonal. The $e_1$ and $e_3$ stiffnesses may then be interpolated on those same eigenvectors. The difference of the squared speeds is $eta mu(s^2-1)/rho_0$, positive in extension and negative in compression for every $eta>0$. Both endpoints have the required interpretation. Changing only the volume law by $zeta mu(J-1)^4$ instead leaves the entire transverse plane and its eigenvalue fixed at a prescribed $F$. The longitudinal squared speed gains $12zeta mu J^2(J-1)^2/rho_0$, which is positive for a nonzero perturbation at $J!=1$. Changing the background can change the common laboratory shear speed even when both polarizations stay together.
+
+= What the cone says about curvature
+
+*Page 6, “From distorted fronts to intrinsic curvature” (paper).* On the material patch the null form has constant coefficients because $c_0^2=mu/rho_0$ and the supplied clock and reference geometry are fixed. The phase one-form transforms with both $F^top k$ and $omega-v⋅k$. Its covariant representative contains $B^(-1)$ acting on $dif x-v dif t$. Smooth compatibility and $J>0$ make this a pullback by an invertible spacetime placement. Curvature therefore vanishes in the deformed coordinates although the laboratory phase speed can depend on direction. The spacetime coordinate identity holds for a smooth compatible placement. Wave propagation on such a placement additionally requires a background solution and constitutive stability.
+
+#pagebreak()
+= Scale, controls and limits of this reading
+
+*Page 6, positive scale and nonzero Weyl curvature (paper with declared prerequisites).* In an orthonormal frame, comparing $(1,n)$ with $(1,-n)$ forces the mixed terms of any second metric with the same cone to vanish. Constancy on the unit sphere fixes its spatial quadratic up to a scalar. Signature fixes the positive sign. For $g_"eff"=Omega^2 h_T$, a four-dimensional volume density scales as $Omega^4$. A physically calibrated positive density on the same events would determine $Omega$ by a fourth root. A chosen coordinate density supplies no such measurement. The flat metric scaled by $Omega=L/T$ has nonzero scalar curvature $12/L^2$ in the paper’s convention. The stated conformal invariance of the Weyl tensor with one index raised keeps it zero. A GR target with nonzero Weyl tensor on that patch is outside the family under the stated material assumptions.
+
+*Page 7, “Reproducing the controls” (paper).* Analytical differentiation removes the logarithm before rational substitution. The three columns of the acoustic matrix come from three rank-one traction probes. With $K=mu=rho_0=1$ the stated axial stretches and $eta=1/1024$ give shear differences $513/67108864$ and $-511/67108864$. The volume-only and oblique controls separately exercise the longitudinal shift and transverse agreement. The old solid at $F=I/2$ and the additive example at $J=2$, $K=mu/3$ illustrate where the local sufficient tests can fail. The finite results are numerical controls for an exact evaluation. The arbitrary-normal and open-domain conclusions depend on the analytic arguments.
+
+*Page 7, “What must the physical source explain?” (paper).* The separate longitudinal mode already prevents treating this whole field as a universal causal probe. The source question is what enforces the scalar-plus-normal acoustic form and whether a genuinely different field, with its own state, preparation and readout, derives the same cone. Postulating that cone in a second kinetic term would assume its coupling. To admit a nonzero-Weyl target, source dynamics would have to change the conformal class itself with admissible initial data.
+
+*Page 8, “Bounds along the example paths” (paper with declared prerequisites).* Endpoint sample values cannot show the entire deformation path stays in the same open component. The paper bounds $F-I$, its cofactor change and $J-1$ along each segment, then estimates the adjusted Hessian by $15epsilon$ or $19epsilon$ in operator norm. In dimension nine the Frobenius norm is at most three times that norm. Thus $57/256<delta=1/4$ along the segments, with the required lower bound on $g''$. This supplies the connected-path inference deferred on page 7.
+
+== Where a reader needs another source
+
+On page 3 the article reports the earlier result that the old law splits at every off-axis normal under small nonzero uniaxial strain, with a possible volume signal for the meridional shear. I could derive the perpendicular special case on page 5. Checking every other angle and the associated polarization would require either the earlier result or an additional derivation from the general old-law matrix. The page 8 bibliography gives no identifiable source for that historical claim. I treated it as an explicitly reported comparison, with support outside the supplied reading package.
+
+The finite controls on page 7 name the calculation and give enough numbers to check representative substitutions by hand. The three-file package gives no locator for the actual program, a separate energy-derivative assessment or a record tying reviews to this edition. I could follow the nominal derivation and analytic determinant argument. A claim about separate execution or reviewer agreement needs the accompanying evidence. Neither source-access issue changes the constitutive or conformal inference reconstructed above.

@@ -1,0 +1,2555 @@
+{
+  "at": "2026-11-26T07:00:57.877196+00:00",
+  "authority": "/root/shared_cone_manager",
+  "task": "TASK-20261125-983700C7",
+  "execution": "EXEC-SHARED-SHEAR-CONE",
+  "generation": 1,
+  "scientific_plan": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/bootstrap/approved-plan-r2.json",
+    "sha256": "d29a7dd2495d43602a6bacfb7d5e9b856cfd6aa34bd219b5aeb5fa80181437a0"
+  },
+  "trd": {
+    "path": "TRDs/trd_constitutive-protection-robustness-and-geometric-limits-of-a_2026-11-25.md",
+    "sha256": "2946823847ead4181818489a207431f76260daaabba0a401f182bbbfb190ad2a"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "A dated or versioned assumption ledger identifies the inherited four-dimensional arena and each added structure. It covers one displacement field, the common event $(t,X)$, material time and future, Euclidean reference and placement spaces, rulers, density, energies and readouts. It identifies GR as the separately adopted benchmark.",
+          "actual": "Compared the approved TRD and all eight hashed scientific source entries against the frozen question. The ledger identifies the source arena, added material time, Euclidean reference/placement rulers, field, common event, density and prescribed measurements. It distinguishes the separately adopted GR benchmark.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/question.md",
+              "sha256": "6c18962d0efaec6d2198aeef559822548195c10163fa85555e6acfdbf4e374de"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/source-versions.json",
+              "sha256": "cf72500df18294992c4b5649d5ec7d9a186cfce0ddb4eddef154b3f940cbcbe9"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "The frozen question identifies what varies, what is held fixed and the all-direction claim to decide. Preserve the proposed equations as hypotheses separately from the source assumptions. Each assessment discloses prior exposure to those equations.",
+          "actual": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "State the energies per unit reference volume. With $E=(F^{\\mathsf T}F-I)/2$ and $J=\\det F>0$, use $W_{\\rm old}=K(\\operatorname{tr}E)^2/2+\\mu\\|\\operatorname{dev}E\\|^2$ and $W_{\\rm NH}=\\mu[\\operatorname{tr}(F^{\\mathsf T}F)-3]/2+g(J)$. Use the three-dimensional deviator and Frobenius norm. Identify the distinction from the $J^{-2/3}$ invariant and omit viscosity.",
+          "actual": "Read both reference-volume energies and common kinetic term. The stress and energy firsts distinguish the additive unscaled trace from the volume-normalized invariant and match units and the bulk-modulus convention.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/first.typ",
+              "sha256": "d1e03b2f752a71894f386aa96196545839dd0df1d8cab54eb77ec6e07d3aa76d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "Give an explicit calibrated $g$. Check $g(1)=0$ as the energy-zero convention, $g'(1)=-\\mu$ from zero stress, and $g''(1)=K+\\mu/3$ from the full second variation. For an arbitrary gradient increment, compare both quadratic energies and their common kinetic density. Selected resting wave speeds alone leave this check incomplete.",
+          "actual": "At unit gradient both stresses vanish, the kinetic density agrees, and g, its first derivative and its second derivative at unit volume are 0, −μ, and K+μ/3. Differentiation gives the identical full symmetric-strain quadratic for arbitrary H, including dilation, shear and infinitesimal rotation. The independent energy calculator rechecks the full resting Hessian.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Give a compatible affine placement with positive $J$. For each law verify constant nominal stress $P$, bulk balance, and the corresponding traction $PN$ for a reference boundary normal $N$. Specify the physical support and the region and time over which the wave readout is valid, including any exclusion of boundary reflections.",
+          "actual": "For the common static affine placement the two nominal stresses are constant, with vanishing bulk divergence. The physical return checks reference traction PN, the zero resting load and different reactions at the same distorted shape.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/first.typ",
+              "sha256": "c494303a4a67c3baaafcc01938b7f70fa1d111ee9b52761c86b6407465826284"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Give analytic bounds or inequalities tied to the actual parameters and energies. Cover arbitrary directions and gradients in the neighborhood, including simple shear and unequal stretches. Bound all three acoustic stiffnesses away from zero and separate the compression-connected branch wherever that identification is used. Locate each robustness control within a common admitted domain.",
+          "actual": "A strict neighborhood of the identity controls each determinant-adjusted Hessian, its convex mixtures, the upper spectral gap and g″. The determinant identity preserves the rank-one symbol. The stated rational axial, shear, unequal-stretch and volume-changing controls lie within the tested bounds. Additional checks covered 21 parameter/gradient pairs.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+              "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "Justify local evolution for sufficiently small compatible disturbances by an argument or a theorem with its regularity, initial-data and support hypotheses checked. State how compatibility and positive $J$ persist for the claimed time. Distinguish that result from acoustic positivity. For the additive law, assess the sufficient condition $g''(J)>0$ on the selected neighborhood.",
+          "actual": "The added determinant has zero compatible bulk divergence. The positive nine-component Hessian symmetrizes the first-order system. The stated compactly supported H^m data with m≥3 in three dimensions, positive reference density and smooth coefficients give local evolution. Integrating the gradient equation preserves compatibility; continuity and Sobolev embedding preserve positive J for a short time.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/primary-analytical-readback.md",
+              "sha256": "695433fd2fb9911b37b5fbc43c99e43b242c297462b687ed76719309e60683af"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Starting from the energies, retain prestress terms and identify the control branches on their claimed domain. For the additive law, set $u=F^{-\\mathsf T}\\xi$ for any nonzero material covector $\\xi$. Test the identity $Q_R(\\xi)=\\mu|\\xi|^2 I+J^2g''(J)uu^{\\mathsf T}$ and the resulting factorization into a repeated shear quadratic and a longitudinal quadratic. Give the scope of any correction.",
+          "actual": "Full material and current expressions agree after transforming covectors, stiffness and density. The additive rank-one form yields the repeated shear and distinct longitudinal factor for arbitrary admitted F and nonzero normal. The high branch stays isolated, with resting squared-speed gap (K+μ/3)/ρ₀. The old secular equation covers general admitted gradients.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "For a unit current normal $n$, transform the covector, stiffness and mass density together, with $B=FF^{\\mathsf T}$ and $\\rho_{\\rm cur}=\\rho_0/J$. Test $Q_E(n)=\\mu(n^{\\mathsf T}Bn)I/J+Jg''(J)nn^{\\mathsf T}$. Compare the derived wavefront-normal phase speeds with $c_T^2=\\mu n^{\\mathsf T}Bn/\\rho_0$ and $c_L^2=c_T^2+J^2g''(J)/\\rho_0$. Keep their interpretation distinct from pulse group velocity.",
+          "actual": "Material/current matrix conversions agree exactly for all 504 paired states, parameters, wave covectors and law settings in each frame. Tests include rest and nonprincipal directions in nonspherical gradients. The article separately derives the potentially oblique group velocity.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        },
+        {
+          "criterion_number": 3,
+          "criterion": "Recover and interpret the resting gap $c_L^2-c_T^2=(K+\\mu/3)/\\rho_0>0$. Explain what the compression branch implies for treating the whole displacement field as a probe of a universal cone.",
+          "actual": "Full material and current expressions agree after transforming covectors, stiffness and density. The additive rank-one form yields the repeated shear and distinct longitudinal factor for arbitrary admitted F and nonzero normal. The high branch stays isolated, with resting squared-speed gap (K+μ/3)/ρ₀. The old secular equation covers general admitted gradients.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Exhibit two compatible, linearly independent preparations with positive inertia and distinguishable displacement readouts. Derive their first-order volume signal $\\delta J=Jp\\cdot F^{-\\mathsf T}\\xi$ and test its vanishing for both. Identify the longitudinal polarization and how its readout differs.",
+          "actual": "Both independently oriented compatible transverse displacement preparations carry positive inertia and zero first-order volume readout. The longitudinal preparation has nonzero volume signal and samples its own branch. The full projector, including off-diagonal entries on oblique normals, passed all 252 independent controls.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "In the current frame test the full matrix identity $Q_E(n)P_T=q_T(n)P_T$ with $P_T=I-nn^{\\mathsf T}$, $\\operatorname{rank}P_T=2$ and $q_T(n)=\\rho_{\\rm cur}c_T^2(n)$. Any numerical comparison checks the plane independent of its chosen basis. Explain which part of the constitutive law gives the degeneracy and what the two preparations can distinguish.",
+          "actual": "Both independently oriented compatible transverse displacement preparations carry positive inertia and zero first-order volume readout. The longitudinal preparation has nonzero volume signal and samples its own branch. The full projector, including off-diagonal entries on oblique normals, passed all 252 independent controls.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "At $F=\\operatorname{diag}(\\lambda,1,1)$ and material normal $\\xi=e_2$, use the full acoustic tensors to establish whether $e_1,e_3$ form common eigenvectors. Derive the squared phase-speed difference and test the prediction $c_{e_1,\\eta}^2-c_{e_3,\\eta}^2=\\eta\\mu(\\lambda^2-1)/\\rho_0$. Justify any interpolation of eigenvalues from that eigenbasis.",
+          "actual": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "Verify the resting calibration throughout the mixture. Check $\\eta=0$, the earlier $\\eta=1$ control, and nonzero strains on both sides of rest in the shared stable domain. State whether arbitrarily small $\\eta>0$ splits the polarizations in the specified direction.",
+          "actual": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Supply a nontrivial calibrated variation. Check the transverse plane and eigenvalue across the admitted directions and exhibit an admitted deformation where the longitudinal response changes. Explain separately what survives a background change, a change within the additive family, and the mixture in REQ-007. Limit claims of sufficiency or failure to the classes actually tested.",
+          "actual": "Differentiating ζμ(J−1)^4 gives vanishing value and first two derivatives at rest. At fixed F it leaves the full shear plane and shear speed invariant and shifts the longitudinal squared speed by 12ζμJ²(J−1)²/ρ₀. An admitted non-unit-J control detects the positive shift.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Derive the material shear characteristic and test the candidate $-\\omega^2+c_0^2|\\xi|^2=0$, where $c_0^2=\\mu/\\rho_0$. Relate it to the covariant representative $h_T=-c_0^2dt^2+dX^{\\mathsf T}dX$.",
+          "actual": "Identity of the material and lab phase covectors fixes ξ=Fᵀk and ω_R=ω−v·k. The inverse placement sends dX to F⁻¹(dx−vdt); pulling back the flat material metric proves vanishing Riemann for its representative. Static and moving compatible controls test the sign and anisotropic phase speeds.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "For a local placement $x=\\chi(t,X)$ with $F=D_X\\chi$, $J>0$ and $v=\\partial_t\\chi$, use $dX=F^{-1}(dx-v\\,dt)$ to transform both metric and cone. Test $h_T=-c_0^2dt^2+(dx-v\\,dt)^{\\mathsf T}B^{-1}(dx-v\\,dt)$ and the characteristic $-(\\omega-v\\cdot k)^2+c_0^2 k^{\\mathsf T}Bk=0$ for current covector $k$.",
+          "actual": "Identity of the material and lab phase covectors fixes ξ=Fᵀk and ω_R=ω−v·k. The inverse placement sends dX to F⁻¹(dx−vdt); pulling back the flat material metric proves vanishing Riemann for its representative. Static and moving compatible controls test the sign and anisotropic phase speeds.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "criterion_number": 3,
+          "criterion": "Give an invariant curvature argument, such as identifying the metric as the pullback of the material representative by the inverse placement. Explain how direction-dependent phase speeds measured with laboratory rulers can coexist with zero Riemann curvature. State separately the kinematic conditions for the coordinate identity and the dynamical conditions for a physically admitted background.",
+          "actual": "The coordinate identity needs a smooth compatible local diffeomorphism and a supplied clock. A realized background also satisfies the original bulk balance and stability/support assumptions; a translating affine state is an explicit admitted moving case.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Identify what the cone fixes up to a smooth positive factor. Explain how an independently calibrated four-volume density could fix that factor and which physical measurement would still need independent justification.",
+          "actual": "Dimension four gives ν=Ω⁴ vol_h. A positive independent four-volume measurement at the same events would determine Ω; reference mass density and a coordinate volume convention do not independently calibrate this spacetime density.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "If REQ-009 establishes a flat representative, test whether a varying conformal factor can introduce nonzero Riemann curvature while the Weyl tensor still vanishes. State the resulting obstruction or a supported correction with the exact assumptions and target class. Separate this reconstruction limit from a claim about GR or other source laws.",
+          "actual": "The null cone, fixed signature and time orientation give a positive conformal class. The explicit smooth positive scale yields nonzero scalar curvature, while conformal invariance preserves vanishing Weyl. This restricts local agreement with a nonzero-Weyl GR target only for the supplied reference geometry, clock, compatible placement and constant material parameters.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "Compare the full tensor obtained from differentiating the first Piola stress with that obtained by the rank-one second variation of the energy. On the energy route, check the affine determinant identity $\\det(F+s\\,p\\otimes\\xi)=J(1+s\\,p\\cdot F^{-\\mathsf T}\\xi)$. Preserve initial derivations before comparison, disclose common inputs and prior exposure, and resolve or delimit disagreements on the same version.",
+          "actual": "The energy author expands the determinant by column multilinearity; for rank-one paths terms with two perturbed columns vanish. Polarizing the rank-one second variation recovers all entries and the old-law prestress. Its calculator takes no derivative of the stress implementation.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "Supply rerunnable checks with inputs, expected controls and observed outputs for indexing, density conversion, eigenspaces and limiting cases. Justify any claim of exact arithmetic. For a logarithmic $g$, differentiate analytically before exact rational evaluation or label a numerical derivative as approximate. The old cubic-stress and quartic-energy sampling argument applies only where its polynomial-degree premise holds.",
+          "actual": "Read both calculators and their actual independent runs. The logarithmic volume derivatives are differentiated symbolically before exact rational evaluation; the sampled quartic identity is restricted to the old polynomial energy. The finite comparisons supplement the analytic identity.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "criterion_number": 3,
+          "criterion": "Mathematical review addresses factorization and the domain, physical review addresses loading, preparations and readouts, and geometry review addresses curvature and normalization. Record what each actually checked and the disposition of material objections. Any optional formal check identifies the precise identity and its coverage.",
+          "actual": "Reviewed four source-only returns, separate mathematical, physical and geometric comparisons of the same qualified article, both distinct assigned candidate reviews, and current senior dispositions. These are separate computations/derivations by agents sharing the plan and model. They supply no human trial or formal kernel proof.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/review.md",
+              "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "If the proposed identity survives, name the physical assumption that would have to force $Q_E(n)=a(F,n)I+b(F)nn^{\\mathsf T}$. Frame the test for a genuinely separate field on the same events with its own state, preparation, readout and derived propagation equation. A prescribed metric in that field’s kinetic term would leave the origin of common coupling open.",
+          "actual": "The article asks what source principle forces a scalar-plus-normal transverse stiffness, and whether another independently prepared, measured and dynamically specified field shares it. An imposed kinetic metric would assume the coupling. Reaching nonzero Weyl requires independently justified dynamics capable of changing the conformal class.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "If the conformal-flatness restriction holds, specify what sort of additional source structure a later investigation would need to justify, including its dynamics and admissibility. If the study corrects or leaves open a premise, state the next discriminating question supported by that outcome.",
+          "actual": "The article asks what source principle forces a scalar-plus-normal transverse stiffness, and whether another independently prepared, measured and dynamically specified field shares it. An imposed kinetic metric would assume the coupling. Reaching nonzero Weyl requires independently justified dynamics capable of changing the conformal class.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "criteria": [
+        {
+          "criterion_number": 1,
+          "criterion": "A reader can identify what was supplied, held fixed and varied, the three modes, the mechanism and its limits, the two robustness controls and the geometric conclusion. The note connects those claims to derivations, executable checks and version-specific reviews. The existing publication route records the source, successful build, and review of every page of the matching PDF.",
+          "actual": "Reopened the final editable article, bibliography and PDF; verified the actual producer binding through the project research and delivery validators. The final reading package identifies the derivations, reproducer and versioned reviews.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/note.pdf",
+              "sha256": "dc4f5dbf70647910180b24ce3eb9d18658a096c0701a708321abe65131a38a2d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/delivery.json",
+              "sha256": "ea0e0f4201e3c893f73e52da274037b3ca99ad89a14d381b3800005b8780ef6a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+              "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+              "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+            }
+          ]
+        },
+        {
+          "criterion_number": 2,
+          "criterion": "Report a verified mechanism and limits, a supported correction, or a precisely located unresolved scientific obligation. For an unresolved result, show the attempted check, its evidence, the surviving conclusions and what would decide the outstanding point. Label that note as an unresolved research finding. Identify the effect on the next research decision. Distinguish analytic, computational, formal and experimental support according to what was actually obtained.",
+          "actual": "The case supports a verified constitutive identity and a scoped conformal obstruction. Checked adverse controls fail outside the sufficient regime. The source question, independent four-volume measurement and genuinely independent field remain future physical work; no unresolved mandatory scientific obligation was hidden.",
+          "result_status": "passed",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+              "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "requirements": [
+        "REQ-001",
+        "REQ-011"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The ledger identifies the inherited arena, supplied clock, reference/placement geometry, matter and readouts, the separately adopted GR benchmark and what changes in each comparison.",
+          "result": "passed",
+          "observed": "Compared the approved TRD and all eight hashed scientific source entries against the frozen question. The ledger identifies the source arena, added material time, Euclidean reference/placement rulers, field, common event, density and prescribed measurements. It distinguishes the separately adopted GR benchmark.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/question.md",
+              "sha256": "6c18962d0efaec6d2198aeef559822548195c10163fa85555e6acfdbf4e374de"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/source-versions.json",
+              "sha256": "cf72500df18294992c4b5649d5ec7d9a186cfce0ddb4eddef154b3f940cbcbe9"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The common packet and protected baseline have exact versions. The release rule preserves separate first returns, records exposure and permits later comparison of the same complete problem.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Compare the frozen inputs with REQ-001 and the approved source hash. Check the full question against the stated scope and the two energy definitions.",
+          "result": "passed",
+          "observed": "Compared the approved TRD and all eight hashed scientific source entries against the frozen question. The ledger identifies the source arena, added material time, Euclidean reference/placement rulers, field, common event, density and prescribed measurements. It distinguishes the separately adopted GR benchmark.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/question.md",
+              "sha256": "6c18962d0efaec6d2198aeef559822548195c10163fa85555e6acfdbf4e374de"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/source-versions.json",
+              "sha256": "cf72500df18294992c4b5649d5ec7d9a186cfce0ddb4eddef154b3f940cbcbe9"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Open the input and preservation records, verify the grants and record the actual recipients and versions before collection.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "requirements": [
+        "REQ-002"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "Both normalized energies and their first variations are stated. The record checks g(1)=0, g′(1)=−μ and g″(1)=K+μ/3 and the same kinetic density.",
+          "result": "passed",
+          "observed": "At unit gradient both stresses vanish, the kinetic density agrees, and g, its first derivative and its second derivative at unit volume are 0, −μ, and K+μ/3. Differentiation gives the identical full symmetric-strain quadratic for arbitrary H, including dilation, shear and infinitesimal rotation. The independent energy calculator rechecks the full resting Hessian.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "A general increment compares the complete quadratic forms, including shear, dilation and infinitesimal rotations. The conservative additive choice and its distinction from the volume-normalized invariant are explicit.",
+          "result": "passed",
+          "observed": "Read both reference-volume energies and common kinetic term. The stress and energy firsts distinguish the additive unscaled trace from the volume-normalized invariant and match units and the bulk-modulus convention.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/first.typ",
+              "sha256": "d1e03b2f752a71894f386aa96196545839dd0df1d8cab54eb77ec6e07d3aa76d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Trace the two derivatives to the frozen energies. Use independent dilation, shear and skew increments as limiting checks on the general expression.",
+          "result": "passed",
+          "observed": "At unit gradient both stresses vanish, the kinetic density agrees, and g, its first derivative and its second derivative at unit volume are 0, −μ, and K+μ/3. Differentiation gives the identical full symmetric-strain quadratic for arbitrary H, including dilation, shear and infinitesimal rotation. The independent energy calculator rechecks the full resting Hessian.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check the stated bulk convention and units in both models, including the coefficient of the volume term in the logarithmic example.",
+          "result": "passed",
+          "observed": "Read both reference-volume energies and common kinetic term. The stress and energy firsts distinguish the additive unscaled trace from the volume-normalized invariant and match units and the bulk-modulus convention.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/first.typ",
+              "sha256": "d1e03b2f752a71894f386aa96196545839dd0df1d8cab54eb77ec6e07d3aa76d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "requirements": [
+        "REQ-003"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "A compatible affine placement and positive determinant specify one shared shape. Each energy yields its own constant stress, balance check and traction PN.",
+          "result": "passed",
+          "observed": "For the common static affine placement the two nominal stresses are constant, with vanishing bulk divergence. The physical return checks reference traction PN, the zero resting load and different reactions at the same distorted shape.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/first.typ",
+              "sha256": "c494303a4a67c3baaafcc01938b7f70fa1d111ee9b52761c86b6407465826284"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The comparison identifies the interior region, support, common clock and validity time for the readouts.",
+          "result": "passed",
+          "observed": "Reopened the reference and current event descriptions, positive determinant and supported affine background. The imposed disturbance is compatible and initially interior. Its measurement ends before the first boundary influence reaches the readout.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/primary-analytical-readback.md",
+              "sha256": "695433fd2fb9911b37b5fbc43c99e43b242c297462b687ed76719309e60683af"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Insert the affine placement into the balance equation of each model. Check the reference traction and zero stress at F=I.",
+          "result": "passed",
+          "observed": "For the common static affine placement the two nominal stresses are constant, with vanishing bulk divergence. The physical return checks reference traction PN, the zero resting load and different reactions at the same distorted shape.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/first.typ",
+              "sha256": "c494303a4a67c3baaafcc01938b7f70fa1d111ee9b52761c86b6407465826284"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check that the intended preparations and observation window are consistent with the stated boundary treatment.",
+          "result": "passed",
+          "observed": "Reopened the reference and current event descriptions, positive determinant and supported affine background. The imposed disturbance is compatible and initially interior. Its measurement ends before the first boundary influence reaches the readout.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/primary-analytical-readback.md",
+              "sha256": "695433fd2fb9911b37b5fbc43c99e43b242c297462b687ed76719309e60683af"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-002",
+      "requirements": [
+        "REQ-005",
+        "REQ-011"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The nominal derivation gives the full matrix for nonzero material covector ξ and the relation to a current covector and current density. It traces every term to the frozen energy.",
+          "result": "passed",
+          "observed": "The original stress author evaluated DP(F)[p⊗ξ]ξ, including the Green-strain prestress term. Column comparisons against the separately polarized energy matrix include all three off-diagonal components.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/first.typ",
+              "sha256": "d1e03b2f752a71894f386aa96196545839dd0df1d8cab54eb77ec6e07d3aa76d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The author's first result, calculator and input version are identifiable independently of the energy assessor’s return.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Inspect the traction linearization along rank-one increments for each polarization, including off-diagonal entries.",
+          "result": "passed",
+          "observed": "The original stress author evaluated DP(F)[p⊗ξ]ξ, including the Green-strain prestress term. Column comparisons against the separately polarized energy matrix include all three off-diagonal components.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/first.typ",
+              "sha256": "d1e03b2f752a71894f386aa96196545839dd0df1d8cab54eb77ec6e07d3aa76d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check the conversion ξ=Fᵀk, the reference/current volume factor and ρcur=ρ₀/J. Compare with rest and an oblique direction in a nonspherical deformation.",
+          "result": "passed",
+          "observed": "Material/current matrix conversions agree exactly for all 504 paired states, parameters, wave covectors and law settings in each frame. Tests include rest and nonprincipal directions in nonspherical gradients. The article separately derives the potentially oblique group velocity.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-002",
+      "requirements": [
+        "REQ-005",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The return derives the affine determinant identity and all matrix entries from the energy. It identifies which factorization, open-domain and mixed-law conclusions it supports, challenges or leaves open.",
+          "result": "passed",
+          "observed": "The energy author expands the determinant by column multilinearity; for rank-one paths terms with two perturbed columns vanish. Polarizing the rank-one second variation recovers all entries and the old-law prestress. Its calculator takes no derivative of the stress implementation.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The return records its input digest, any prior exposure, and how derivatives were obtained. It stays sealed until the common release.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Inspect how polarization recovers off-diagonal terms, how the prestress contribution enters, and whether the implementation is independent of the nominal-stress path.",
+          "result": "passed",
+          "observed": "The energy author expands the determinant by column multilinearity; for rank-one paths terms with two perturbed columns vanish. Polarizing the rank-one second variation recovers all entries and the old-law prestress. Its calculator takes no derivative of the stress implementation.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/first.typ",
+              "sha256": "c22f10c88ce8e81ab088b7dc8cbf3d68acb72810f78c2f338ccc749468e7b0bf"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Inspect the first-return version and receipt, and the stated exactness basis for every logarithmic or sampled derivative.",
+          "result": "passed",
+          "observed": "Read both calculators and their actual independent runs. The logarithmic volume derivatives are differentiated symbolically before exact rational evaluation; the sampled quartic identity is restricted to the old polynomial energy. The finite comparisons supplement the analytic identity.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "requirements": [
+        "REQ-004"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "An analytic argument gives the neighborhood, positive stiffness for all three modes and the controlled compression gap, or identifies the exact missing inference. It accounts for arbitrary positive parameters, simple shear, unequal stretches and g″(J) on the admitted set.",
+          "result": "passed",
+          "observed": "A strict neighborhood of the identity controls each determinant-adjusted Hessian, its convex mixtures, the upper spectral gap and g″. The determinant identity preserves the rank-one symbol. The stated rational axial, shear, unequal-stretch and volume-changing controls lie within the tested bounds. Additional checks covered 21 parameter/gradient pairs.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+              "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Regularity, initial data, support, short-time compatibility and positive J are checked for the selected evolution result. The claim states the limits of the time and strain regime.",
+          "result": "passed",
+          "observed": "The added determinant has zero compatible bulk divergence. The positive nine-component Hessian symmetrizes the first-order system. The stated compactly supported H^m data with m≥3 in three dimensions, positive reference density and smooth coefficients give local evolution. Integrating the gradient equation preserves compatibility; continuity and Sobolev embedding preserve positive J for a short time.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/primary-analytical-readback.md",
+              "sha256": "695433fd2fb9911b37b5fbc43c99e43b242c297462b687ed76719309e60683af"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Check the estimates for unit directions and arbitrary nearby gradients. Verify that the selected examples lie strictly inside the actual bounds for both laws.",
+          "result": "passed",
+          "observed": "A strict neighborhood of the identity controls each determinant-adjusted Hessian, its convex mixtures, the upper spectral gap and g″. The determinant identity preserves the rank-one symbol. The stated rational axial, shear, unequal-stretch and volume-changing controls lie within the tested bounds. Additional checks covered 21 parameter/gradient pairs.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+              "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Match every local-evolution theorem hypothesis to the frozen system. Identify where the argument stops if a bound or hypothesis fails.",
+          "result": "passed",
+          "observed": "The added determinant has zero compatible bulk divergence. The positive nine-component Hessian symmetrizes the first-order system. The stated compactly supported H^m data with m≥3 in three dimensions, positive reference density and smooth coefficients give local evolution. Integrating the gradient equation preserves compatibility; continuity and Sobolev embedding preserve positive J for a short time.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/primary-analytical-readback.md",
+              "sha256": "695433fd2fb9911b37b5fbc43c99e43b242c297462b687ed76719309e60683af"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "requirements": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The all-direction result tests Q_R, Q_E, the two shear factors and the longitudinal factor with the rest gap (K+μ/3)/ρ₀. It reports any correction or missing factorization step and distinguishes phase-front speed from group velocity.",
+          "result": "passed",
+          "observed": "Full material and current expressions agree after transforming covectors, stiffness and density. The additive rank-one form yields the repeated shear and distinct longitudinal factor for arbitrary admitted F and nonzero normal. The high branch stays isolated, with resting squared-speed gap (K+μ/3)/ρ₀. The old secular equation covers general admitted gradients.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Two independent compatible positive-inertia preparations have distinguishable displacement readouts. The matrix acts on the rank-two transverse projector as a scalar wherever claimed. The first-order δJ signal, the longitudinal polarization and the separate compression cone are accounted for.",
+          "result": "passed",
+          "observed": "Both independently oriented compatible transverse displacement preparations carry positive inertia and zero first-order volume readout. The longitudinal preparation has nonzero volume signal and samples its own branch. The full projector, including off-diagonal entries on oblique normals, passed all 252 independent controls.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Check the characteristic determinant and the action of the complete matrix on P_T. Compare the invariant subspace using a basis-independent test.",
+          "result": "passed",
+          "observed": "Full material and current expressions agree after transforming covectors, stiffness and density. The additive rank-one form yields the repeated shear and distinct longitudinal factor for arbitrary admitted F and nonzero normal. The high branch stays isolated, with resting squared-speed gap (K+μ/3)/ρ₀. The old secular equation covers general admitted gradients.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Work one common-event material/current example and the identity limit. Check volume and displacement readouts for two independent transverse preparations and the longitudinal preparation.",
+          "result": "passed",
+          "observed": "Both independently oriented compatible transverse displacement preparations carry positive inertia and zero first-order volume readout. The longitudinal preparation has nonzero volume signal and samples its own branch. The full projector, including off-diagonal entries on oblique normals, passed all 252 independent controls.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-002",
+      "requirements": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-006",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "Both first returns identify derivations, checks, limits and any objections on their own routes. Together with the mathematical return they cover all three required perspectives.",
+          "result": "passed",
+          "observed": "Reviewed four source-only returns, separate mathematical, physical and geometric comparisons of the same qualified article, both distinct assigned candidate reviews, and current senior dispositions. These are separate computations/derivations by agents sharing the plan and model. They supply no human trial or formal kernel proof.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/review.md",
+              "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The manager can verify which version and shared material each assessor saw and that first returns were preserved before comparison. Record any limits on independence.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Check the physical return against the experiment and the geometry return against the material and current frames and the conformal-scale question.",
+          "result": "passed",
+          "observed": "Reviewed four source-only returns, separate mathematical, physical and geometric comparisons of the same qualified article, both distinct assigned candidate reviews, and current senior dispositions. These are separate computations/derivations by agents sharing the plan and model. They supply no human trial or formal kernel proof.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/review.md",
+              "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Inspect exact first-return digests, inputs and access receipts. Release only under the complete-candidate and assigned-review rules.",
+          "result": "passed",
+          "observed": "Reopened the common baseline, actual native bindings, role reads, first-return digests and four sets of collaboration checkpoints. Each author disclosed shared project hypotheses and worked from a separate current source-only return before comparison.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/opening-protected-readback.json",
+              "sha256": "f924045fcc60793e1311e0ae5948bf6e35cadd19641dfa9f352e8d347cccdce8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-003",
+      "requirements": [
+        "REQ-007"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The derivation tests c²(e₁,η)−c²(e₃,η)=ημ(λ²−1)/ρ₀ from the common eigenbasis or records its supported correction. It confirms the complete resting calibration across η.",
+          "result": "passed",
+          "observed": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The comparison includes η=0, η=1, rest, admitted compression and extension, and states what can be inferred about arbitrarily small positive admixtures in the chosen direction.",
+          "result": "passed",
+          "observed": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Act with each tensor on the proposed basis before combining eigenvalues. Trace the η=1 result and ordering to the old perpendicular control.",
+          "result": "passed",
+          "observed": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check the signs and the limits η→0 and λ→1 within the shared domain. Label a finite sample separately from the analytic statement.",
+          "result": "passed",
+          "observed": "Both full matrices are diagonal in the common axial-state/perpendicular-normal basis. Subtracting the squared speeds gives ημ(λ²−1)/ρ₀ for the indicated pair. Both endpoints reproduce their own control, and extension and compression have opposite signs for every η>0. The full common rest calibration follows throughout the mixture.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-003",
+      "requirements": [
+        "REQ-008"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The variation preserves the required resting derivatives. The analysis tests the shear plane and eigenvalue for every admitted direction and uses a nontrivial admitted state where a longitudinal response change would be detectable.",
+          "result": "passed",
+          "observed": "Differentiating ζμ(J−1)^4 gives vanishing value and first two derivatives at rest. At fixed F it leaves the full shear plane and shear speed invariant and shifts the longitudinal squared speed by 12ζμJ²(J−1)²/ρ₀. An admitted non-unit-J control detects the positive shift.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "One comparison distinguishes changing the deformation, modifying the volume-only law and adding the control energy. Its conclusion names the family and quantifiers actually tested.",
+          "result": "passed",
+          "observed": "Distinguished directional changes under deformation for a fixed additive material, invariance of both shear eigenvalues to a volume-only change at fixed deformation, and a genuinely splitting rest-matched mixture at a specified nonzero strain and normal.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Differentiate the added volume term and check the rest conditions, admissibility, projector action and longitudinal increment. Use ζ>0 and J≠1 for the quartic example.",
+          "result": "passed",
+          "observed": "Differentiating ζμ(J−1)^4 gives vanishing value and first two derivatives at rest. At fixed F it leaves the full shear plane and shear speed invariant and shifts the longitudinal squared speed by 12ζμJ²(J−1)²/ρ₀. An admitted non-unit-J control detects the positive shift.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/comparison.md",
+              "sha256": "a56830d1012bd8822652b0ba36a3565f2d7e9ab9cf002ba9fd6c0492495dcd1c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Read the breaking and preservation controls side by side at matched input and verify the scope of any sufficiency statement.",
+          "result": "passed",
+          "observed": "Distinguished directional changes under deformation for a fixed additive material, invariance of both shear eigenvalues to a volume-only change at fixed deformation, and a genuinely splitting rest-matched mixture at a specified nonzero strain and normal.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-004",
+      "requirements": [
+        "REQ-009"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The two derivations test the material representative, the B⁻¹ spatial metric coefficient and the frequency shift ω−v·k, with their coordinate and sign conventions.",
+          "result": "passed",
+          "observed": "Identity of the material and lab phase covectors fixes ξ=Fᵀk and ω_R=ω−v·k. The inverse placement sends dX to F⁻¹(dx−vdt); pulling back the flat material metric proves vanishing Riemann for its representative. Static and moving compatible controls test the sign and anisotropic phase speeds.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The verdict identifies which assumptions imply flatness, or exactly why the argument fails. It distinguishes coordinate effects and laboratory measurements, and separates compatible placement from a solution of the supported dynamics.",
+          "result": "passed",
+          "observed": "The coordinate identity needs a smooth compatible local diffeomorphism and a supplied clock. A realized background also satisfies the original bulk balance and stability/support assumptions; a translating affine state is an explicit admitted moving case.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Derive the differential transformation and wave covector transformation independently. Check a static affine limit and a smooth time-dependent compatible map with a nonzero convective term.",
+          "result": "passed",
+          "observed": "Identity of the material and lab phase covectors fixes ξ=Fᵀk and ω_R=ω−v·k. The inverse placement sends dX to F⁻¹(dx−vdt); pulling back the flat material metric proves vanishing Riemann for its representative. Static and moving compatible controls test the sign and anisotropic phase speeds.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Establish or challenge the inverse-placement pullback and its Riemann-curvature consequence. Track the common clock and constant material parameters throughout.",
+          "result": "passed",
+          "observed": "The coordinate identity needs a smooth compatible local diffeomorphism and a supplied clock. A realized background also satisfies the original bulk balance and stability/support assumptions; a translating affine state is an explicit admitted moving case.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "52d465ed2a61902b990700c7978c19df634e3035b80c4e0610e3ac951ab0f468"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-004",
+      "requirements": [
+        "REQ-010"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The record explains the effect of positive local rescaling on four-volume and what independent measurement would be required to set it.",
+          "result": "passed",
+          "observed": "Dimension four gives ν=Ω⁴ vol_h. A positive independent four-volume measurement at the same events would determine Ω; reference mass density and a coordinate volume convention do not independently calibrate this spacetime density.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Given the verdict of TASK-011, the argument states whether scalar normalization admits nonzero Riemann curvature and nonzero Weyl curvature. It identifies the corresponding GR target class, or the precise missing inference, without extending the result to other source laws.",
+          "result": "passed",
+          "observed": "The null cone, fixed signature and time orientation give a positive conformal class. The explicit smooth positive scale yields nonzero scalar curvature, while conformal invariance preserves vanishing Weyl. This restricts local agreement with a nonzero-Weyl GR target only for the supplied reference geometry, clock, compatible placement and constant material parameters.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Check the four-dimensional volume scaling against the reconstruction proposal and distinguish a supplied density from reference mass density.",
+          "result": "passed",
+          "observed": "Dimension four gives ν=Ω⁴ vol_h. A positive independent four-volume measurement at the same events would determine Ω; reference mass density and a coordinate volume convention do not independently calibrate this spacetime density.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check the conformal-curvature argument in the stated dimension and compare the conclusions for the representative, its class and the chosen GR target.",
+          "result": "passed",
+          "observed": "The null cone, fixed signature and time orientation give a positive conformal class. The explicit smooth positive scale yields nonzero scalar curvature, while conformal invariance preserves vanishing Weyl. This restricts local agreement with a nonzero-Weyl GR target only for the supplied reference geometry, clock, compatible placement and constant material parameters.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison.md",
+              "sha256": "7835c83af050bde6353f9218fc6084603a7107e664bee2e7250d65dfd8cc8731"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/independent-specialist-controls.json",
+              "sha256": "88c51d984ce9d137f446bf67eaaaf93e4eb8376c6b808c58c177998587e0d18a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-005",
+      "requirements": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The candidate carries the physical assumptions, matching conditions, three-mode analysis, both controls, coordinate and scale audits, status of each claim and the resulting source question.",
+          "result": "passed",
+          "observed": "The candidate article contains the source ledger, full calibration and symbols, physical readouts, two material-law controls, compatible-placement and scale audits and the next source question. The independent reader reconstructed its central argument in section order and separately identified the companion-evidence access needed.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/note.typ",
+              "sha256": "724feb27b62b011ed358065494a0b208e86d13343ba4fa0d13c4a2aee86d3b6d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/reader/reconstruction.md",
+              "sha256": "c7e4625e0d63b0aa774a686e4c9aedd3bcf5922d985671835d13578fd8ee6d20"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/fidelity.md",
+              "sha256": "b8c72ef167d1d80ee786b84fac07615836d502c28caf04a3ee7dc75c6bb5d40a"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The staged source, bibliography, dependencies, build, PDF and page observations identify one exact candidate. Its scientific assertions remain subject to the independent comparisons.",
+          "result": "passed",
+          "observed": "Reopened the frozen primary, the qualified candidate source, its local bibliography and label/dependency records, eight matching reviewed pages and the current review-handoff validator. One PDF metadata correction left the rendered candidate pages byte-identical.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/delivery.json",
+              "sha256": "6056766a45f1e70f91f89219b0eeaf8fa2dc1a817162946f289ae7a58dd54bfa"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/all-pages.json",
+              "sha256": "da0650f4367aa19220b3fc565e2bbcf2cda875a7cb3de777addc92787631b78c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/candidate-native-readback.json",
+              "sha256": "490c0085ecce11d9ea65f8f91fddac835dd9ab68e877b8f5aaa9e7882ce81f40"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Use the qualified draft-build route with the actual owner binding. Check exact source, dependency, PDF and page hashes and read every page.",
+          "result": "passed",
+          "observed": "Reopened the frozen primary, the qualified candidate source, its local bibliography and label/dependency records, eight matching reviewed pages and the current review-handoff validator. One PDF metadata correction left the rendered candidate pages byte-identical.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/first-return-index.json",
+              "sha256": "76114ea1fe76467997167cabb73ed44902f565b72cba9d32103c9ad018f8dca5"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/delivery.json",
+              "sha256": "6056766a45f1e70f91f89219b0eeaf8fa2dc1a817162946f289ae7a58dd54bfa"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/all-pages.json",
+              "sha256": "da0650f4367aa19220b3fc565e2bbcf2cda875a7cb3de777addc92787631b78c"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/candidate-native-readback.json",
+              "sha256": "490c0085ecce11d9ea65f8f91fddac835dd9ab68e877b8f5aaa9e7882ce81f40"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Check that a reader can trace the decisive steps from the note and that the candidate was fixed before returning independent results to its author.",
+          "result": "passed",
+          "observed": "The candidate article contains the source ledger, full calibration and symbols, physical readouts, two material-law controls, compatible-placement and scale audits and the next source question. The independent reader reconstructed its central argument in section order and separately identified the companion-evidence access needed.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/prepress/note.typ",
+              "sha256": "724feb27b62b011ed358065494a0b208e86d13343ba4fa0d13c4a2aee86d3b6d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/work/reader/reconstruction.md",
+              "sha256": "c7e4625e0d63b0aa774a686e4c9aedd3bcf5922d985671835d13578fd8ee6d20"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/fidelity.md",
+              "sha256": "b8c72ef167d1d80ee786b84fac07615836d502c28caf04a3ee7dc75c6bb5d40a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-005",
+      "requirements": [
+        "REQ-002",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The analytic comparison covers the full matrices, determinant factors, signs, units and assumptions. It explains each discrepancy or identifies the first unresolved inference and affected downstream claims.",
+          "result": "passed",
+          "observed": "Reopened the two independent formulas and their separately authored programs. Each of 504 material and 504 current three-by-three matrix comparisons and 252 transverse projector checks passed in exact rational arithmetic. The senior reconciled the domain estimates and interpretation against the current review set.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/compare-derivations.py",
+              "sha256": "fb886b020c289831f9c07a0b3bd65bb92df4f21dce8490b25dc3eb9b141762d6"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Rerunnable checks cover rest, admitted axial compression and extension, an oblique direction under simple shear or unequal stretches, projector and density conversion, both mixture endpoints, a small positive admixture and a non-isochoric preservation control.",
+          "result": "passed",
+          "observed": "The manager ran the single-file public checker from the project, its own folder and a fresh isolated directory. Both the nominal-stress and polarized energy-curvature routes executed and compared every matrix entry in both frames. Rest, axial compression/extension, oblique deformed directions, density/projector, mixture endpoints, small admixture, a positive non-isochoric longitudinal change and moving-coordinate controls were exercised. The project interpreter ran the printed command after activating the existing environment. The default macOS Python 3.9.6 falls below the documented minimum of 3.10. The article derives the all-direction conclusions analytically.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verification.md",
+              "sha256": "25dac876bad2ec161a66b36f17d5cbe461e1793a503b912aab2d3b0d78c284de"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/science-integration-inspection.json",
+              "sha256": "e0006af6119133cac7748646c405b0ee648f30dd4d50095f47a73c27854f870f"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/public-interpreter-navigation.json",
+              "sha256": "3eb5d66afb3441266c40a764d7a720620f11ce600957f3bbc5947740c4c6ed9d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "planned": "The calculation distinguishes exact derivative evaluation from approximation and distinguishes finite controls from all-direction proof. The coordinate checks cover the convective term and material/current agreement.",
+          "result": "passed",
+          "observed": "Read both calculators and their actual independent runs. The logarithmic volume derivatives are differentiated symbolically before exact rational evaluation; the sampled quartic identity is restricted to the old polynomial energy. The finite comparisons supplement the analytic identity.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Rerun the standalone verifier using the project interpreter and its frozen inputs. Compare the independently obtained matrix entries, subspace residuals, material/current speeds and control outcomes on identical admissible states.",
+          "result": "passed",
+          "observed": "The manager ran the single-file public checker from the project, its own folder and a fresh isolated directory. Both the nominal-stress and polarized energy-curvature routes executed and compared every matrix entry in both frames. Rest, axial compression/extension, oblique deformed directions, density/projector, mixture endpoints, small admixture, a positive non-isochoric longitudinal change and moving-coordinate controls were exercised. The project interpreter ran the printed command after activating the existing environment. The default macOS Python 3.9.6 falls below the documented minimum of 3.10. The article derives the all-direction conclusions analytically.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/verify.py",
+              "sha256": "9befaeb632731df0b7c6fb1b124dd224b1ebf9655ba7145e987a7c37d4619a55"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/verification.md",
+              "sha256": "25dac876bad2ec161a66b36f17d5cbe461e1793a503b912aab2d3b0d78c284de"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/science-integration-inspection.json",
+              "sha256": "e0006af6119133cac7748646c405b0ee648f30dd4d50095f47a73c27854f870f"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/public-interpreter-navigation.json",
+              "sha256": "3eb5d66afb3441266c40a764d7a720620f11ce600957f3bbc5947740c4c6ed9d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Inspect the log-energy derivative path, verify which expressions permit exact rational evaluation, and compare any approximate result at its stated precision. Reproduce any material mismatch at its first point of disagreement.",
+          "result": "passed",
+          "observed": "Read both calculators and their actual independent runs. The logarithmic volume derivatives are differentiated symbolically before exact rational evaluation; the sampled quartic identity is restricted to the old polynomial energy. The finite comparisons supplement the analytic identity.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+              "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+              "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/exact-matrix-comparison.json",
+              "sha256": "cfc8c3170f9ced43efa0685ecf4d7d051cfd141677429de58644500603b38337"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-005",
+      "requirements": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "The disposition records identify what was checked, actual independence, limits, differences, resolutions and any open scientific duty, all tied to the candidate and verifier versions.",
+          "result": "passed",
+          "observed": "Each material review question is linked to its actual exact target and an attributable disposition. The senior and final technical fidelity examination evaluate the source navigation findings and distinguish analytic agreement, finite checks, qualified rendering and unperformed experimental or formal work.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/review.md",
+              "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completion-science-disposition.json",
+              "sha256": "373a23875470d39b20fab4ec7dccc41a801682a03575a2eb5651177a70cb89e2"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-fidelity-inspection.json",
+              "sha256": "af44d49d9609700833203786d57b337c6ce55794e860471d3d0418c4ee750a2e"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "If the transverse identity holds, the next question identifies what would force Q_E=aI+bnnᵀ and govern a separate field with its own state, preparation, readout and derived propagation. A conformal-flatness obstruction identifies what added dynamical structure and admissibility a successor would need to justify.",
+          "result": "passed",
+          "observed": "The article asks what source principle forces a scalar-plus-normal transverse stiffness, and whether another independently prepared, measured and dynamically specified field shares it. An imposed kinetic metric would assume the coupling. Reaching nonzero Weyl requires independently justified dynamics capable of changing the conformal class.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "planned": "A correction or unresolved result identifies the failed step, checks attempted, surviving claims and the smallest decisive next inquiry. Changes needing scientific repair return to their originating route for affected review.",
+          "result": "passed",
+          "observed": "The case supports a verified constitutive identity and a scoped conformal obstruction. Checked adverse controls fail outside the sufficient regime. The source question, independent four-volume measurement and genuinely independent field remain future physical work; no unresolved mandatory scientific obligation was hidden.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+              "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Read the separate assessments, candidate and control receipts. Check every material objection has an attributable evidence-based disposition and record any limited independence.",
+          "result": "passed",
+          "observed": "Each material review question is linked to its actual exact target and an attributable disposition. The senior and final technical fidelity examination evaluate the source navigation findings and distinguish analytic agreement, finite checks, qualified rendering and unperformed experimental or formal work.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/review.md",
+              "sha256": "8ce1790c9c705975b12f776a63ae6bfc146ae0c2915ddc68fbd900f9132df08a"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/senior/dispositions-r2.json",
+              "sha256": "9ea2ba50c95e87a6c03de4fbf3811057037e8ad8fec735a678b80a1b7e762a42"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completion-science-disposition.json",
+              "sha256": "373a23875470d39b20fab4ec7dccc41a801682a03575a2eb5651177a70cb89e2"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-fidelity-inspection.json",
+              "sha256": "af44d49d9609700833203786d57b337c6ce55794e860471d3d0418c4ee750a2e"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Trace the scientific classification and next question to the verified identities or gaps. Check that the distinct compression branch and the independent-scale caveat survive synthesis.",
+          "result": "passed",
+          "observed": "The article asks what source principle forces a scalar-plus-normal transverse stiffness, and whether another independently prepared, measured and dynamically specified field shares it. An imposed kinetic metric would assume the coupling. Reaching nonzero Weyl requires independently justified dynamics capable of changing the conformal class.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/scientific-finding.md",
+              "sha256": "db167bb6fcbed476bd5ae8599a5ba803447dae353c343c67e8aaf5176ed64de0"
+            },
+            {
+              "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/science_synthesis.md",
+              "sha256": "1633548c6af8536941308794b45622f837fcba0525b787efeb42b084e884722d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-005",
+      "requirements": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptance": [
+        {
+          "index": 1,
+          "planned": "One self-contained Typst/PDF pair, checks and exact-version evidence are locally readable. The note reflects the adjudicated result and reports the actual extent of analytic, computational and optional formal evidence.",
+          "result": "passed",
+          "observed": "Reopened the final editable article, bibliography and PDF; verified the actual producer binding through the project research and delivery validators. The final reading package identifies the derivations, reproducer and versioned reviews.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/note.pdf",
+              "sha256": "dc4f5dbf70647910180b24ce3eb9d18658a096c0701a708321abe65131a38a2d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/delivery.json",
+              "sha256": "ea0e0f4201e3c893f73e52da274037b3ca99ad89a14d381b3800005b8780ef6a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+              "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+              "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "The qualified owner verifies the final research and delivery records. A reader reconstruction and scientific fidelity review match the exact final version, and actual page observations cover every delivered page.",
+          "result": "passed",
+          "observed": "The original reader revisited the final article and PDF and documented both new access paths and the correctly grouped longitudinal fraction. The distinct technical reviewer visually checked that correction at the same edition. Each final rendered page was inspected for mathematical notation, labels, citation resolution, margins, clipping and meaningful page breaks.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-reader-readback.json",
+              "sha256": "d0e72f69828b60ce9db2e28e73a4ff3e6ecbb9fc7a728d9b6118661fcd893d29"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-fidelity-inspection.json",
+              "sha256": "af44d49d9609700833203786d57b337c6ce55794e860471d3d0418c4ee750a2e"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-pages-inspection.json",
+              "sha256": "b01d0105b47a6f12fda47c2537197b00968c1fd7b9d1aad372b2b247553c9859"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/delivery.json",
+              "sha256": "ea0e0f4201e3c893f73e52da274037b3ca99ad89a14d381b3800005b8780ef6a"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "planned": "The final audit accounts for all 13 requirements and 27 criteria. It records each planned check’s actual status and compares every protected path with its working baseline after the last evidence. A scientific gap is reported with its scope. An outstanding required delivery check remains open.",
+          "result": "passed",
+          "observed": "Compared each of 27 TRD criteria to its exact plan counterpart, and all 16 planned activities to their 35 local acceptance conditions and 33 planned verification steps. The manager reopened the final evidence and compared all ten protected working paths against the original byte inventory after the final checks.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/source-versions.json",
+              "sha256": "cf72500df18294992c4b5649d5ec7d9a186cfce0ddb4eddef154b3f940cbcbe9"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/bootstrap/protected-working-baseline.json",
+              "sha256": "1dabcf657fc2c2bef578eccc2f72e2c4086131eeb98ce1d376e65ee2a0b36486"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/closing-protected-readback.json",
+              "sha256": "8c7380e2d0ae219cf63bb8d98dfa0e7242233b82be30efc502e51fff0a31575d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+              "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+              "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "index": 1,
+          "planned": "Rerun the final verification program and the project research and local delivery validators with the current manifest, actual owner binding and final record. Match the reopened final source/PDF to the reviewed bytes.",
+          "result": "passed",
+          "observed": "Reopened the final editable article, bibliography and PDF; verified the actual producer binding through the project research and delivery validators. The final reading package identifies the derivations, reproducer and versioned reviews.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shared-shear-cone/note.typ",
+              "sha256": "e54c5abf715ffdc7550d664082e539ccf179b71703896931340ccde409fe782d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/note.pdf",
+              "sha256": "dc4f5dbf70647910180b24ce3eb9d18658a096c0701a708321abe65131a38a2d"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/delivery.json",
+              "sha256": "ea0e0f4201e3c893f73e52da274037b3ca99ad89a14d381b3800005b8780ef6a"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+              "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+              "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "planned": "Inspect the final PDF page by page for equations, glyphs, citations, cross-references, layout and readability. Confirm the requested reader can explain the two controls, the third mode, geometric limit and next question.",
+          "result": "passed",
+          "observed": "The original reader revisited the final article and PDF and documented both new access paths and the correctly grouped longitudinal fraction. The distinct technical reviewer visually checked that correction at the same edition. Each final rendered page was inspected for mathematical notation, labels, citation resolution, margins, clipping and meaningful page breaks.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-reader-readback.json",
+              "sha256": "d0e72f69828b60ce9db2e28e73a4ff3e6ecbb9fc7a728d9b6118661fcd893d29"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-fidelity-inspection.json",
+              "sha256": "af44d49d9609700833203786d57b337c6ce55794e860471d3d0418c4ee750a2e"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-pages-inspection.json",
+              "sha256": "b01d0105b47a6f12fda47c2537197b00968c1fd7b9d1aad372b2b247553c9859"
+            },
+            {
+              "path": "Research/Problems/shared-shear-cone/delivery.json",
+              "sha256": "ea0e0f4201e3c893f73e52da274037b3ca99ad89a14d381b3800005b8780ef6a"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "planned": "Reopen final artifacts and evidence, trace all 27 criteria in both directions, and record dated exact-path preservation results after the final checks.",
+          "result": "passed",
+          "observed": "Compared each of 27 TRD criteria to its exact plan counterpart, and all 16 planned activities to their 35 local acceptance conditions and 33 planned verification steps. The manager reopened the final evidence and compared all ten protected working paths against the original byte inventory after the final checks.",
+          "evidence": [
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/source-versions.json",
+              "sha256": "cf72500df18294992c4b5649d5ec7d9a186cfce0ddb4eddef154b3f940cbcbe9"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/bootstrap/protected-working-baseline.json",
+              "sha256": "1dabcf657fc2c2bef578eccc2f72e2c4086131eeb98ce1d376e65ee2a0b36486"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/closing-protected-readback.json",
+              "sha256": "8c7380e2d0ae219cf63bb8d98dfa0e7242233b82be30efc502e51fff0a31575d"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+              "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+              "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+            },
+            {
+              "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+              "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "requirements": 13,
+    "requirement_criteria": 27,
+    "activities": 16,
+    "activity_acceptance": 35,
+    "verification_steps": 33
+  },
+  "protected": {
+    "compared_at": "2026-11-26T07:00:57.880575+00:00",
+    "baseline": {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/bootstrap/protected-working-baseline.json",
+      "sha256": "1dabcf657fc2c2bef578eccc2f72e2c4086131eeb98ce1d376e65ee2a0b36486"
+    },
+    "paths": {
+      "TRDs/trd_constitutive-protection-robustness-and-geometric-limits-of-a_2026-11-25.md": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "551b32049aa36c5fe9336972bc2d1a51d204d75d1a730f1fd0fdbee16f97e589",
+        "files": 1
+      },
+      "Research/Problems/shear-prestrain": {
+        "result": "byte-identical",
+        "kind": "directory",
+        "inventory_sha256": "0782be8a4059a7d6d3c8dbe29fb4a215ed985b365159982e28f5002b4d5ed50f",
+        "files": 16
+      },
+      "Research/Problems/two-signal-propagation": {
+        "result": "byte-identical",
+        "kind": "directory",
+        "inventory_sha256": "47f82db8a5d2a656d147d2b4d4bd5284ee507928994f9bf0f98dce7f1088b41c",
+        "files": 14
+      },
+      "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/task.json": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "c702fc1defc2a013b0e4f64dbb719f2647cb8cd7d9a1c93c8a0b0eda5c57aee7",
+        "files": 1
+      },
+      "Implementation_Plans/Plan_aether-flow-shear-prestrain_2026-11-25_1F3F4EBE/plan.json": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "b54029f3bf2eb2fc2100ff758c400e8372c23781919a9beaf3a085dce43aac43",
+        "files": 1
+      },
+      "Verification/independent-scientific-review/TASK-20261125-B4465D05/manager/proposal.md": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "21fa425dcfb72c1cb0516f2aa1c13727748ef173c4f422665176cd453e77f157",
+        "files": 1
+      },
+      "Research/manuscript-family.json": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "0008100becf71d00c852640954ae2ec8da6cb90e0dc5dca0ee683f213d1db84f",
+        "files": 1
+      },
+      "aether-flow-ontology/aether_flow_ontology.pdf": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "49899569813328ad969d735f968a00e737007625aa1728370edd0323c66de919",
+        "files": 1
+      },
+      "aether-flow-ontology/aether_flow_manuscript-sets/PDF": {
+        "result": "byte-identical",
+        "kind": "directory",
+        "inventory_sha256": "0196231a3bb064911488c22cd6a6cd8de8f0e81e38b5869cabb07fa6f3e01084",
+        "files": 9
+      },
+      "README.md": {
+        "result": "byte-identical",
+        "kind": "file",
+        "inventory_sha256": "ffcb4d4f98b4353ec4597ed7712a0db7cb4fc4dada9098e231dc22954e7d13c1",
+        "files": 1
+      }
+    }
+  },
+  "integration_evidence": [
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-calculation-readback.json",
+      "sha256": "5f0c14acecea64cb8ac424e62ecbe81cd2dcc07fc240b374bfb9be2ae870cbe2"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-public-readback.json",
+      "sha256": "93fa63ce4d2bc134b2096e1b23ca404331f328c5cc192fbd6316d055882e3950"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-research-readback.json",
+      "sha256": "e2093d905578a690af160f1c6e2eba491850718c5a0f23a264ec85212a1a0ece"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-pages-inspection.json",
+      "sha256": "b01d0105b47a6f12fda47c2537197b00968c1fd7b9d1aad372b2b247553c9859"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-reader-readback.json",
+      "sha256": "d0e72f69828b60ce9db2e28e73a4ff3e6ecbb9fc7a728d9b6118661fcd893d29"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/final-fidelity-inspection.json",
+      "sha256": "af44d49d9609700833203786d57b337c6ce55794e860471d3d0418c4ee750a2e"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completed-domain-and-control-audit.json",
+      "sha256": "b4566f0c9c4484c2bd4df3f26caff625bf91ce59a7b15ed7a025c1a15994c836"
+    },
+    {
+      "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/completion-science-disposition.json",
+      "sha256": "373a23875470d39b20fab4ec7dccc41a801682a03575a2eb5651177a70cb89e2"
+    }
+  ],
+  "limitations": [
+    "Local infinitesimal waves in supplied conservative three-dimensional elasticity. The intrinsic result assumes constant material parameters, a Euclidean reference, supplied material time and compatible placement.",
+    "The independent analyses used the same model and exposed hypotheses; physical experiments and Lean kernel proof were not performed."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-26T05:46:52.952518+00:00",
+  "runs": [
+    {
+      "assignment": "physical",
+      "entrypoint": {
+        "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison_controls.py",
+        "sha256": "0573d573480787ccf59fe7b7f9f65c987ba14931d7a60981488ab5af97f8a9fd"
+      },
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/comparison_controls.py",
+        "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/physical/physical_controls.py",
+        "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "371bbbf98e22823379a7312f2b5d2158a0d896672999a9658216b67af542b110",
+      "stdout": "6 backgrounds x 4 material settings x 3 normals = 72 full matrix comparisons in each frame\n24 nominal stresses agreed. Largest direct squared adjusted-Hessian defect = 72352169/38654705664 < 1/16.\nThree positive parameter triples recovered their resting gaps and 18 signed mixture checks."
+    },
+    {
+      "assignment": "geometry",
+      "entrypoint": {
+        "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison-checks.py",
+        "sha256": "29ea89dd8a0c6f24864b67a28e43899396c20fcfd73216f70d2885c3bdc493cb"
+      },
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/geometry/comparison-checks.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5e366ace3bf7bfe461edeeeb5e5ed0e2df5ed55f36a0aee02bf3e65d062c67fc",
+      "stdout": "{\n  \"status\": \"passed\",\n  \"states\": [\n    \"rest\",\n    \"compression\",\n    \"extension\",\n    \"simple shear\",\n    \"two shears and stretch\"\n  ],\n  \"current_normals\": 2,\n  \"constitutive_choices\": 4,\n  \"full_matrices_compared\": 40,\n  \"largest_row_bound\": \"7603/600000\",\n  \"largest_squared_frobenius\": \"1501364341/9000000000000\",\n  \"rho0\": \"3\",\n  \"mu\": \"1\",\n  \"K\": \"2\",\n  \"omega_lab\": \"88411/77000\",\n  \"omega_material\": \"1\",\n  \"correct_residual\": \"0\",\n  \"without_convection_residual\": \"-5662514763/5929000000\",\n  \"using_F_instead_of_Ft_residual\": \"-1999/1000000000000\",\n  \"lab_group_velocity\": [\n    \"1601/3000\",\n    \"4/21\",\n    \"14/33\"\n  ]\n}"
+    }
+  ]
+}

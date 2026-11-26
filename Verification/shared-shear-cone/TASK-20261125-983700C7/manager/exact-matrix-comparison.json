@@ -1,0 +1,58 @@
+{
+  "at": "2026-11-26T05:17:59.158502+00:00",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/compare-derivations.py"
+  ],
+  "program": {
+    "path": "Verification/shared-shear-cone/TASK-20261125-983700C7/manager/compare-derivations.py",
+    "sha256": "fb886b020c289831f9c07a0b3bd65bb92df4f21dce8490b25dc3eb9b141762d6"
+  },
+  "inputs": [
+    {
+      "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/stress/stress_check.py",
+      "sha256": "e00e6c9ba16d5080078eb6ab1f3bd58b04a90f960bb0fa83ba5da73dcb500b85"
+    },
+    {
+      "path": "Tasks/Task-implement-the-shared-shear-cone-study-2026-11-25--983700C7/artifacts/orchestration/work/energy/energy_check.py",
+      "sha256": "f6d2d80489bd9b9036eeff8c32c4510ef2ef29149ccacf968927641054f7f9af"
+    }
+  ],
+  "exit_code": 0,
+  "observed": {
+    "states": [
+      "rest",
+      "extension",
+      "compression",
+      "simple shear",
+      "unequal stretches",
+      "three-dimensional nonsymmetric",
+      "proper rotation"
+    ],
+    "positive_parameter_pairs": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1/3",
+        "1"
+      ],
+      [
+        "3/2",
+        "2/3"
+      ]
+    ],
+    "nonzero_covectors": 6,
+    "constitutive_cases": 4,
+    "admitted_parameter_state_pairs": 21,
+    "largest_squared_domain_residual_over_threshold": "56623289/1073741824",
+    "material_matrix_comparisons": 504,
+    "current_matrix_comparisons": 504,
+    "entries_per_matrix": 9,
+    "full_projector_checks": 252,
+    "result": "passed",
+    "extent": "Exact finite rational controls. The arbitrary-normal and open-neighborhood results require the analytic arguments."
+  }
+}
