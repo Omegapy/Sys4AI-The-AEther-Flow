@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/150](<
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex>) `lines:1-16` SHA256 `140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2` (current)
+- [aether-flow-ontology/publication/aether_flow_geometry.typ](<../../aether-flow-ontology/publication/aether_flow_geometry.typ>) `section:title: "Observer Congruences and the Geometry of Flow",` SHA256 `dd2beff0f8c300dff8c32146f01386a6fb8f5ba5b3b069d7e815965d3dc1d12d` (current)
 
 ## Backlinks
 

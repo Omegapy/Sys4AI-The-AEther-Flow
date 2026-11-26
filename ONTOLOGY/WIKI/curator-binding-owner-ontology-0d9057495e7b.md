@@ -18,8 +18,8 @@ Canonical edit location: [ONTOLOGY/bindings/curator.jsonld#/@graph/9](<../../ONT
 
 ## Sources
 
-- [Roles/knowledge-curator/AGENTS.md](<../../Roles/knowledge-curator/AGENTS.md>) `line:1` SHA256 `e590b647865b674d8947e0b533ff99ccab873eeabf389e6c5e84eb64dd6fd2dd` (current)
-- [Roles/knowledge-curator/ROLE.md](<../../Roles/knowledge-curator/ROLE.md>) `line:1` SHA256 `b6d509eff7984b1ad02ce9b2a9893c299af045de0ebefa87accd0b45ba3d3c75` (current)
+- [Roles/knowledge-curator/ROLE.md](<../../Roles/knowledge-curator/ROLE.md>) `section:## Authority limits` SHA256 `c52f728800d66f1577f98d0329476456cf8b8de7a54d2a25fcb3bf9c41ac6124` (current)
+- [Roles/knowledge-curator/AGENTS.md](<../../Roles/knowledge-curator/AGENTS.md>) `section:## Delegated-work rules` SHA256 `e08bbee21e0f1cf81593473d9197bfab58cf77502027c2ac536926e8dadc1b66` (current)
 
 ## Backlinks
 

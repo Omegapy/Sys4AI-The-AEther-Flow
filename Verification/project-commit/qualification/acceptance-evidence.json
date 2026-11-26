@@ -1,0 +1,621 @@
+{
+  "plan": {
+    "path": "Implementation_Plans/Plan_git-commit-memory-ontology-wiki_2026-11-26_44C2913C/plan.json",
+    "sha256": "f875dbf1802fdaa114dbd79faeb3a4cdbb73b9bb69579fb4cf9f8632fc49bd0e"
+  },
+  "task": "TASK-20261126-FAB07B98",
+  "live_target": {
+    "path": "Verification/project-commit/adoption/target-verification.json",
+    "sha256": "38224b5cb7b82a229faede1bd8e047e23359ac1cfc01a9719f05a40362fc5ef3"
+  },
+  "criteria": [
+    {
+      "id": "REQ-001.1",
+      "criterion": "REQ-001.1: “Commit this” selects local delivery. “Commit and push this” selects the same local operations followed by remote delivery.",
+      "observation": "Both request forms select the shared coordinator. The expected skill starts local mode or selects an authorized destination and starts push mode.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/adoption-candidate.json",
+          "sha256": "2a7487ad1fa7579c5f9cfaf6d5b3926d687b9c2f2b068d3cf29b9762b2c92d12"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-001.2",
+      "criterion": "REQ-001.2: Either form completes its selected sequence in one invocation when the inputs and owner permissions are available.",
+      "observation": "The editorial source completed locally. The historical replay continued from native review through exact owner results to one verified remote delivery.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-002.1",
+      "criterion": "REQ-002.1: With an unrelated staged file and a partly staged selected file, the source commit contains exactly the selected hunks. The unrelated file keeps its staged state and the remaining edits keep their working-tree content.",
+      "observation": "The selected same-file hunk was committed. The unrelated staged entry and the remaining same-file stage and worktree content were independently reopened.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/git-primitives-readback.json",
+          "sha256": "ddf23cfd5f918f702d049dcf2e0a20fa973a17d2c9ef8f0d48507ae9b66fcdb3"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-002.2",
+      "criterion": "REQ-002.2: An empty selection creates zero source commits. Pending catch-up or an already-authorized push can still proceed.",
+      "observation": "An empty invocation produced no source commit. It reserved the pending direct Git source and reused the completed editorial review for authorized push.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/cli-component-readback.json",
+          "sha256": "4c6cbcfb6a13a1ac18034490f37ca6032c15d48626f1426fc945b66c812fbe0a"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-003.1",
+      "criterion": "REQ-003.1: Closing a Task or plan, starting or resuming a session, and pushing an already-reviewed source commit produce no second routine knowledge review.",
+      "observation": "The adopted instructions route routine review to the commit skills. Curator session collection returned zero model and canonical writes, and push reused the prior review.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/adoption-candidate.json",
+          "sha256": "2a7487ad1fa7579c5f9cfaf6d5b3926d687b9c2f2b068d3cf29b9762b2c92d12"
+        },
+        {
+          "path": "Verification/project-commit/qualification/curator-regression.log",
+          "sha256": "4560ff7e0de1395ad7d4cf358fbf668159218f7ea59c6d943aaa5cf891ff2652"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-final-candidate-readback.json",
+          "sha256": "c89b335f75497c69b8fb8c2a4ee358f75c85825b421141e1b121d33e99b182ec"
+        },
+        {
+          "path": "Verification/project-commit/qualification/plan-close-owner-regression.log",
+          "sha256": "b7b030c316c717fc383586f5b9506d440215e10ac3459268738cf1cbbaeb49d5"
+        },
+        {
+          "path": "Verification/project-commit/qualification/task-close-owner-regression.log",
+          "sha256": "9116eead98d4584b5cf3df3952cfcc105e9381968d847ec659244066de826d46"
+        },
+        {
+          "path": "Verification/project-commit/qualification/disposable-guidance-final-receiving-routes.json",
+          "sha256": "7b2efa1e2b9e7d99c7c42f6e599c12616ea7cd772fb07279f57f7e5147b8d585"
+        },
+        {
+          "path": "Verification/project-commit/adoption/target-readback.md",
+          "sha256": "1d40223c8bef01adca0b4ee4aa5420b43ce8b575ce17ac4e02c58eb7dbb3f132"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-003.2",
+      "criterion": "REQ-003.2: A Task that explicitly requires memory still obtains its manager’s receipt before closure. The commit review reuses the receipt. Other Curator duties retain their current entry points.",
+      "observation": "The required Task memory path retains its manager, exact receipt and timing before closure. The historical replay verified the prior completed record and journal without a second save. Curator session maintenance behavior passed.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/shear-existing-memory-receipt.json",
+          "sha256": "983945a21a27b2041a1a58b9c6366f4a0b5c0173a75d6484ec4fc382439bb7c6"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/curator-regression.log",
+          "sha256": "4560ff7e0de1395ad7d4cf358fbf668159218f7ea59c6d943aaa5cf891ff2652"
+        },
+        {
+          "path": "Verification/project-commit/qualification/adoption-candidate.json",
+          "sha256": "2a7487ad1fa7579c5f9cfaf6d5b3926d687b9c2f2b068d3cf29b9762b2c92d12"
+        },
+        {
+          "path": "Verification/project-commit/qualification/explicit-memory-owner-regression.log",
+          "sha256": "d2c68eabc60bb8c5a368df7ef7df3ea52d2af96c5c942fc20e302f7b71ae33fd"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-004.1",
+      "criterion": "REQ-004.1: A terminal or IDE commit receives review on the next skill invocation, including one with no new source selection. Repeating the invocation skips the completed review.",
+      "observation": "An independently authored Git source appeared in the next empty invocation. Repeating a recorded native review did not reserve it again.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/cli-component-readback.json",
+          "sha256": "4c6cbcfb6a13a1ac18034490f37ca6032c15d48626f1426fc945b66c812fbe0a"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-final-candidate-readback.json",
+          "sha256": "c89b335f75497c69b8fb8c2a4ee358f75c85825b421141e1b121d33e99b182ec"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-004.2",
+      "criterion": "REQ-004.2: Ordinary catch-up respects the declared baseline. The selected historical shear study can be replayed deliberately.",
+      "observation": "Ordinary catch-up respects the reachable cutoff. The historical source was explicitly selected with its original parent outside that default range.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-packet.json",
+          "sha256": "5af2df064cb2d4856827dae672dcfafecaf12e552b79c60ec80e66d473a1cb40"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-005.1",
+      "criterion": "REQ-005.1: The review binds the commit, inventories changed paths, and cites supporting diffs or permitted primary passages. It compares existing notes and graph entries and records a reason for each subject’s disposition.",
+      "observation": "One actual native reviewer partitioned all 617 changed paths, verified 20 source/version/locator references, and compared the accepted note and existing graph scope.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-packet.json",
+          "sha256": "5af2df064cb2d4856827dae672dcfafecaf12e552b79c60ec80e66d473a1cb40"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/pilot/reviewer-outcomes.json",
+          "sha256": "28f7291ea5b502512ea05b7a96493162f3e4e64bbdbbc33598056c7bc0dbef9e"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-005.2",
+      "criterion": "REQ-005.2: The two decisions can yield neither update, memory only, ontology only, or both. Missing evidence is identified. An unavailable reviewer leaves the review pending.",
+      "observation": "Separate fixtures exercised no change, memory-only, and ontology-only. The combined fixture completed both real owners, and missing reviewers/evidence held only selected work.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/combined-owner-and-overlap-final.json",
+          "sha256": "949241080eacead1600daaf7cb74051af4e3686ae1cb4b3788ee467cd6a80771"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-shear-start.json",
+          "sha256": "20042ac78f230aec39c942aee51fb72acd0f399b2b8963f80abf171ea4f7a59b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/deleted-source-readback.json",
+          "sha256": "f1819aabb26229dc6c29258b77fc8b699767f95e7f33302c6157e80792ec0f53"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-006.1",
+      "criterion": "REQ-006.1: A duplicate yields the existing note ID and zero new notes. A material correction identifies the predecessor. A routine editorial change with no lesson produces zero notes.",
+      "observation": "The historical case reused the exact active note and journal with no new note. The supersession regression verified reciprocal successor and predecessor, and the editorial case had no memory delta.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-006.2",
+      "criterion": "REQ-006.2: Automatic capture honors the project opt-out. Explicit manual capture is available without a Git change. The existing labels `work-completed`, `task-completed`, `decision-recorded`, and `failure-observed` retain their evidence meanings.",
+      "observation": "Installed memory owner tests kept all four existing event labels. A real disposable opt-out skipped capture and explicit publication completed without changing HEAD or the preference.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/adoption-candidate.json",
+          "sha256": "2a7487ad1fa7579c5f9cfaf6d5b3926d687b9c2f2b068d3cf29b9762b2c92d12"
+        },
+        {
+          "path": "Verification/project-commit/qualification/explicit-memory-owner-regression.log",
+          "sha256": "d2c68eabc60bb8c5a368df7ef7df3ea52d2af96c5c942fc20e302f7b71ae33fd"
+        },
+        {
+          "path": "Verification/project-commit/adoption/target-readback.md",
+          "sha256": "1d40223c8bef01adca0b4ee4aa5420b43ce8b575ce17ac4e02c58eb7dbb3f132"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-007.1",
+      "criterion": "REQ-007.1: A proposal identifies the existing entry or justifies a new entry, states which lookup or reader question changes, and cites an exact primary passage. A correction or deletion in the source revision triggers review of affected claims.",
+      "observation": "The science review supplied a lookup question, accepted IDs and exact passage. The deletion fixture bound the earlier evidence from the parent and reported a pending affected claim.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/source-admission.json",
+          "sha256": "1e0f2a57ce6744e01c0122121ccfa78b04a5a3cfc13f18fb01a13789f75564b4"
+        },
+        {
+          "path": "Verification/project-commit/qualification/deleted-source-readback.json",
+          "sha256": "f1819aabb26229dc6c29258b77fc8b699767f95e7f33302c6157e80792ec0f53"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-007.2",
+      "criterion": "REQ-007.2: A formatting-only change yields no semantic proposal. An already-captured memory finding may still warrant an ontology proposal grounded in its primary source.",
+      "observation": "The editorial case made no semantic proposal. The existing shear note did not suppress the distinct source-backed graph proposal.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-008.1",
+      "criterion": "REQ-008.1: The reviewer supplies a proposal. A memory grant authorizes only its memory scope. The ontology owner binds its reviewed proposal to current target bytes and an admitted file, source hash, and locator, then verifies the receipt and canonical result.",
+      "observation": "The combined fixture refused the memory grant at the ontology owner. The configured Director published the exact reviewed target, source hash and locator, and canonical reads confirmed the result.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/combined-owner-and-overlap-final.json",
+          "sha256": "949241080eacead1600daaf7cb74051af4e3686ae1cb4b3788ee467cd6a80771"
+        },
+        {
+          "path": "Verification/project-commit/qualification/ontology-publication.json",
+          "sha256": "786d7a1ad08124105c199a64843a95cfdb724a9416562fa1294483e3a5730604"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-008.2",
+      "criterion": "REQ-008.2: An unlisted source yields its exact path and a pending admission until the authorized owner admits it. A memory note, wildcard directory, or directly edited wiki page cannot substitute for the primary source. An existing grant covering the operation is sufficient.",
+      "observation": "The exact unlisted file held the source until the actual configuration owner's scope operation admitted that file. The coordinator reopened the addressed admission and exact current health.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/source-admission.json",
+          "sha256": "1e0f2a57ce6744e01c0122121ccfa78b04a5a3cfc13f18fb01a13789f75564b4"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shear-phase3-owner-readback.json",
+          "sha256": "ce14b9b9ac4deaa15ac1c0a56681c6d9a5f2fae123aed6d086dac44546b25e17"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-009.1",
+      "criterion": "REQ-009.1: Successful ontology publication supplies the graph compilation. The workflow builds the required wiki once, checks links, queries the concept, and checks that the rendered page exposes the supported claim, limits, and source.",
+      "observation": "Publication supplied compilation. The wiki was built successfully once after the recoverable conflict. Exact queries, wiki links, bounded claim and source were reopened from a fresh checkout.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/ontology-publication.json",
+          "sha256": "786d7a1ad08124105c199a64843a95cfdb724a9416562fa1294483e3a5730604"
+        },
+        {
+          "path": "Verification/project-commit/qualification/product-readbacks.json",
+          "sha256": "9d92d3b4ef96f3c19619ec860e775b93024b20e3d0c82e19dd9a30df4f94d851"
+        },
+        {
+          "path": "Verification/project-commit/qualification/fresh-checkout.md",
+          "sha256": "88f259a934913b2116b37a745749c911d2544668928f162e95d38671e6c8e078"
+        },
+        {
+          "path": "Verification/project-commit/qualification/fresh-checkout-readback.json",
+          "sha256": "d02a24dbe05fe7e96d2a7214196afdc071d20eb35b26a8ebb56a0a4d8583149e"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-009.2",
+      "criterion": "REQ-009.2: With a current wiki, a memory-only change can refresh affected memory products with zero wiki builds. A stale generator input can require a wiki refresh with zero scientific additions. The generator reports a conflict on hand-edited output.",
+      "observation": "Memory-only work with a current wiki built nothing. The generator-only fixture refreshed without scientific additions. The actual scientific run reported the unchanged hand edit as a generated conflict.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/product-readbacks.json",
+          "sha256": "9d92d3b4ef96f3c19619ec860e775b93024b20e3d0c82e19dd9a30df4f94d851"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-010.1",
+      "criterion": "REQ-010.1: A completed knowledge change produces at most one linked follow-up. With no trackable result there is no follow-up commit. An unrelated local wiki delta stays outside the follow-up.",
+      "observation": "The editorial decision yielded no follow-up. The verified knowledge follow-up included only receipt-backed deltas, and the unrelated local wiki file and staged entry survived.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shear-unrelated-fixture.json",
+          "sha256": "a20cdb6e2638a3b970f03fc525855277b1dc6fc5d99868097d20880bb6e07421"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-010.2",
+      "criterion": "REQ-010.2: A confirmed workflow-generated follow-up does not trigger a recursive review. Independent source edits still receive review.",
+      "observation": "A fresh reader with no private checkpoint recognized the exact receipt and expected Git tree. Independent or mixed-delta commits with a copied or fake marker remain reviewable.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/fresh-checkout.md",
+          "sha256": "88f259a934913b2116b37a745749c911d2544668928f162e95d38671e6c8e078"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-011.1",
+      "criterion": "REQ-011.1: If publication succeeds and the wiki build fails, the source commit and publication receipt survive. Retry completes the outstanding build and verification without a second note, graph publication, or source commit.",
+      "observation": "The actual owner receipt and unchanged source survived a generated wiki conflict. The retry completed only outstanding products and a single follow-up, with prior note and receipt unchanged.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/ontology-publication.json",
+          "sha256": "786d7a1ad08124105c199a64843a95cfdb724a9416562fa1294483e3a5730604"
+        },
+        {
+          "path": "Verification/project-commit/qualification/product-readbacks.json",
+          "sha256": "9d92d3b4ef96f3c19619ec860e775b93024b20e3d0c82e19dd9a30df4f94d851"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-011.2",
+      "criterion": "REQ-011.2: Changed inputs or intervening human edits leave affected work pending for revalidation. A repeated or overlapping invocation cannot create duplicate knowledge updates or follow-up commits.",
+      "observation": "The overlapping coordinator was refused by the real checkpoint lock without state movement. Direct index/ref races and changed source or role versions held affected work.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/combined-owner-and-overlap-final.json",
+          "sha256": "949241080eacead1600daaf7cb74051af4e3686ae1cb4b3788ee467cd6a80771"
+        },
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-012.1",
+      "criterion": "REQ-012.1: A successful push reports the destination ref and the commit ID observed there. The local-only skill performs no push. An unresolved required review, publication, or build holds the outgoing range.",
+      "observation": "Local mode retained the remote ref. The push gate held unresolved native review and owner state. Successful explicit push reported the exact delivered destination and commit.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-shear-start.json",
+          "sha256": "20042ac78f230aec39c942aee51fb72acd0f399b2b8963f80abf171ea4f7a59b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/source-admission.json",
+          "sha256": "1e0f2a57ce6744e01c0122121ccfa78b04a5a3cfc13f18fb01a13789f75564b4"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-012.2",
+      "criterion": "REQ-012.2: A rejected push preserves the local commits and reports the rejection. A later push invocation rechecks the outgoing range and destination and retries delivery without repeating completed local work or forcing an update.",
+      "observation": "A disposable local refusal preserved reviewed commits and receipt bytes. Retrying the same reviewed range observed the intended ref with ordinary hooks. The two-remote regression confirmed endpoint identity.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-013.1",
+      "criterion": "REQ-013.1: A contributor can identify which note was saved or reused, which graph change was published or deferred, whether the wiki was rebuilt or already current, and which commit reached the remote when applicable.",
+      "observation": "The workflow reports the reused note, approved graph IDs and receipt, wiki status and verified destination ref and commit.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        },
+        {
+          "path": "Verification/project-commit/qualification/product-readbacks.json",
+          "sha256": "9d92d3b4ef96f3c19619ec860e775b93024b20e3d0c82e19dd9a30df4f94d851"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-013.2",
+      "criterion": "REQ-013.2: A partial result identifies the completed operation and the specific pending step. A no-change review reports its reason.",
+      "observation": "Pending source authorization reported the already completed memory reuse and the exact next owner action. Editorial output returned explicit reasons for all three no-change decisions.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/native-editorial-readback.json",
+          "sha256": "aa2a8448d773b2a36fe5264c01f7cdde546d48261e668d5e5ff6552e201566b1"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shear-phase3-owner-readback.json",
+          "sha256": "ce14b9b9ac4deaa15ac1c0a56681c6d9a5f2fae123aed6d086dac44546b25e17"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-014.1",
+      "criterion": "REQ-014.1: The review reuses `MEM-20261126-983700C7`, distinguishes operational changes in the same commit, and proposes one scientific entry linked to **Scoped obstruction**. It identifies the exact primary source needing admission.",
+      "observation": "The native historical review reused the exact note and journal, scoped operational repairs separately and selected one study artifact with its typed link to Scoped obstruction.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/native-shear-pending-readback.json",
+          "sha256": "600d5cade1153053a4e7510f44232fb8fb70874283564be683b1e69157ba2cb0"
+        },
+        {
+          "path": "Verification/project-commit/qualification/source-admission.json",
+          "sha256": "1e0f2a57ce6744e01c0122121ccfa78b04a5a3cfc13f18fb01a13789f75564b4"
+        },
+        {
+          "path": "Verification/project-commit/qualification/ontology-publication.json",
+          "sha256": "786d7a1ad08124105c199a64843a95cfdb724a9416562fa1294483e3a5730604"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-014.2",
+      "criterion": "REQ-014.2: After authorized admission and publication, a fresh checkout exposes the result by ontology lookup and wiki page. The page identifies two transverse polarizations of one elastic field, the supplied clock, Euclidean reference, constant material parameters, and compatible placement. Its conformal class is Weyl-flat even if scaling produces Ricci curvature. The obstruction applies to a benchmark patch with nonzero Weyl curvature.",
+      "observation": "A fresh consumer queried the delivered graph and rendered page. Both reopen the one-field transverse cone, supplied clock, Euclidean reference, constant parameters, compatible placement, Weyl-flat class, possible Ricci curvature and the nonzero-Weyl benchmark obstruction.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/fresh-checkout.md",
+          "sha256": "88f259a934913b2116b37a745749c911d2544668928f162e95d38671e6c8e078"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-015.1",
+      "criterion": "REQ-015.1: The pilot covers the shear study, an editorial change, and a generator-only change. It records source selection, review outcomes, model calls, elapsed time, and unnecessary rebuilds.",
+      "observation": "The actual pilot recorded all three cases with committed selections, reasoned outcomes, observed native turns, selected read bytes, wall time, and zero qualification writes before the owner stage.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/pilot/input-inventory.json",
+          "sha256": "80682368f07b72d971dc692cf8325f236118891537a356d3160d6a0dc97c2099"
+        },
+        {
+          "path": "Verification/project-commit/pilot/reviewer-outcomes.json",
+          "sha256": "28f7291ea5b502512ea05b7a96493162f3e4e64bbdbbc33598056c7bc0dbef9e"
+        },
+        {
+          "path": "Verification/project-commit/pilot/cost-summary.md",
+          "sha256": "d851b3bf4df159072b540814af1e557fde7ad7340dbc1f3915cc75c77cebab14"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-015.2",
+      "criterion": "REQ-015.2: The disposable run exercises partial staging, an existing note, exact source admission, a stale generator, interrupted build recovery, terminal-commit catch-up, and a rejected push followed by retry. A fresh checkout reproduces the expected commit contents and wiki answer.",
+      "observation": "Together the actual historical replay and disposable Git/owner cases exercised partial staging, prior note, exact admission, stale generator, interrupted build, direct Git catch-up, and a rejected push and retry. The separate consumer reopened delivered contents.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/coordinator-final-tests.log",
+          "sha256": "b4d4c68d92fb95e67c54b6aa5277d35a2db73df4a75ca19e79984f93efeff92b"
+        },
+        {
+          "path": "Verification/project-commit/qualification/shared-shear-case.json",
+          "sha256": "6ff068bf7011b570cd9fc23e829cec7865b95622a4a355191b86728e7dae78e3"
+        },
+        {
+          "path": "Verification/project-commit/qualification/fresh-checkout.md",
+          "sha256": "88f259a934913b2116b37a745749c911d2544668928f162e95d38671e6c8e078"
+        }
+      ],
+      "result": "qualified"
+    },
+    {
+      "id": "REQ-015.3",
+      "criterion": "REQ-015.3: At adoption the updated instructions and current memory and ontology bindings agree on who may write. Existing notes, receipts, the capture preference, and unrelated Curator duties remain usable.",
+      "observation": "The live default and separately bound publication owners matched the exact qualified proposal. Protected Git, scientific bytes, existing notes/journals, current preference, and Curator behavior were independently compared.",
+      "evidence": [
+        {
+          "path": "Verification/project-commit/qualification/adoption-candidate.json",
+          "sha256": "2a7487ad1fa7579c5f9cfaf6d5b3926d687b9c2f2b068d3cf29b9762b2c92d12"
+        },
+        {
+          "path": "Verification/project-commit/adoption/target-readback.md",
+          "sha256": "1d40223c8bef01adca0b4ee4aa5420b43ce8b575ce17ac4e02c58eb7dbb3f132"
+        },
+        {
+          "path": "Verification/project-commit/adoption/target-verification.json",
+          "sha256": "38224b5cb7b82a229faede1bd8e047e23359ac1cfc01a9719f05a40362fc5ef3"
+        }
+      ],
+      "result": "verified in target"
+    }
+  ]
+}

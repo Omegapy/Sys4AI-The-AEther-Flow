@@ -26,8 +26,8 @@ No identification with the untyped source order and no extra source mode count o
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_geometry.tex>) `lines:1-16` SHA256 `140f14b3b336ea7f9f38fa20032f71f47ebe835abf1f6794d445f9de36128ef2` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex>) `lines:18-151` SHA256 `0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:22-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
+- [aether-flow-ontology/publication/aether_flow_geometry.typ](<../../aether-flow-ontology/publication/aether_flow_geometry.typ>) `section:title: "Observer Congruences and the Geometry of Flow",` SHA256 `dd2beff0f8c300dff8c32146f01386a6fb8f5ba5b3b069d7e815965d3dc1d12d` (current)
 
 ## Backlinks
 

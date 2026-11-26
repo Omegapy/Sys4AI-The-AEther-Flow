@@ -23,7 +23,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/13](<.
 
 ## Sources
 
-- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `d21145a883574c1603f79c928c31279fd671b1e6c189e6e0a897e279a4f08465` (current)
+- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `1f925d13ce86dd81364a175f0476d542b5b9b0c7d98a2185974239856246b161` (current)
 
 ## Backlinks
 

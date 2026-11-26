@@ -10,8 +10,8 @@ Before relevant new work, the Director or current confirmed manager retrieves
 accepted applicable lessons through existing memory reads and reinspects their
 source versions, limitations and current governing instructions. The optional
 learning module's review and improvement disposition use this same owner and
-the shared completion route below. Recall does not authorize an improvement or
-silently expand a child's assigned sources.
+the admitted [shared checkpoint](automatic-capture.md). Recall does not
+authorize an improvement or silently expand a child's assigned sources.
 
 ## Freeze before independent solvers
 
@@ -96,19 +96,17 @@ is added to record this decision.
 
 ## Automatic completion checkpoint
 
-When automatic capture is on, the manager evaluates useful evidence-backed
-findings after verification, before its terminal Task response while it still
-owns the execution. Include bounded `MEMORY/` and `control_records/memory/`
-writes in its original reservation. Follow [automatic capture](automatic-capture.md)
-once: compatible learning review and memory publication share the same
-checkpoint, owner, exact reviewed bytes and operation identity. The host does
-not perform a competing post-terminal capture for that execution, and ordinary
-children never acquire canonical publication scope from the review.
+When a Task explicitly requires memory, include bounded `MEMORY/` and
+`control_records/memory/` writes in its initial manager reservation. The
+confirmed manager follows the [shared checkpoint](automatic-capture.md) after
+verification and before its terminal Task response. Bind the reviewed bytes
+and operation identity to the current owner grant. With automatic capture off,
+use a separately authorized reviewed save. Ordinary children return proposals.
 
-Do not await a user reminder or publish unreviewed child proposals. Register or
-reference the actual publication receipt and verification results through the
-existing Task artifacts/response fields before the terminal response. A failure
-is reported with its actual committed boundary; optional capture does not undo
-Task acceptance, while a required successful save remains an unmet criterion.
-Later comparable work reassesses the saved lesson and observes any claimed
-behavioral benefit separately from publication and artifact adoption.
+Register or reference the verified publication receipt and result through the
+existing Task artifacts or response fields before the terminal response. Leave
+the required criterion pending if the receipt is unavailable. Report any
+failure with its actual committed boundary. The
+[project commit workflow](../../project-commit/SKILL.md) owns routine review and
+reuses the prior Task receipt. Later comparable work reassesses the saved
+lesson and checks any claimed behavioral benefit against new evidence.

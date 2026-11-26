@@ -1,0 +1,80 @@
+{
+  "subject": "local-design",
+  "source": "a73d931d041ded21c172d4643c059508cd6bac2c",
+  "followup": "ff7c0b1f8ff3589a10cd84be919917d4eb96ebfe",
+  "owner_results": {
+    "local-design/memory": {
+      "disposition": "publish",
+      "journal": ".sys4ai/memory/maintenance/transactions/MEMOP-fixture-0001.json",
+      "note_ids": {
+        "MEMORY/MEM-20260908-A1B2C3D4.md": "MEM-20260908-A1B2C3D4"
+      },
+      "operation_id": "MEMOP-fixture-0001"
+    },
+    "local-design/ontology": {
+      "compile_reused": true,
+      "lookup_ids": [
+        "urn:sys4ai:ontology:project:fixture:combined-evidence"
+      ],
+      "operation_id": "ONTOP-combined-qualify",
+      "receipt": "control_records/ontology/receipts/ONTOP-combined-qualify.json",
+      "receipt_sha256": "66ffdaf027f621de5445b8390efa8cf57544a412737693ebddf75a21601c9142"
+    },
+    "products/build-wiki": {
+      "disposition": "rebuilt",
+      "operation": "build-wiki"
+    },
+    "products/memory-index": {
+      "disposition": "current"
+    }
+  },
+  "missing_owner_hold": [
+    {
+      "code": "memory_owner_pending",
+      "component": "memory",
+      "decision": "publish",
+      "message": "Supply the exact reviewed memory payload and current owner grant.",
+      "status": "pending",
+      "subject": "local-design"
+    },
+    {
+      "affected_ids": [
+        "urn:sys4ai:ontology:project:fixture:combined-evidence"
+      ],
+      "code": "ontology_owner_pending",
+      "component": "ontology",
+      "message": "Supply the ontology owner's reviewed preview, grant or actual receipt.",
+      "sources": [
+        {
+          "locator": "line:5",
+          "path": "SPECS.md",
+          "sha256": "d1c501472f247aa043c82c9f60988df469a8157a14eae549b8c810d2af7ef4fa"
+        }
+      ],
+      "status": "pending",
+      "subject": "local-design"
+    }
+  ],
+  "wrong_grant_hold": [
+    {
+      "code": "owner_pending",
+      "component": "ontology",
+      "message": "The selected owner held the operation.",
+      "operation": "publish",
+      "owner": "ontology",
+      "owner_code": "unsupported_fields",
+      "status": "pending",
+      "status_detail": "invalid",
+      "subject": "local-design"
+    }
+  ],
+  "overlap": {
+    "code": "operation_busy",
+    "message": "Another invocation owns the repository checkpoint.",
+    "status": "pending"
+  },
+  "checkpoint_unchanged": true,
+  "repeated_followup_reused": true,
+  "elapsed_seconds": 11.375,
+  "scope": "Actual installed owner operations and real Git in an isolated miniature fixture. Native reviewer and current owner-grant envelopes are fixture data; actual host proof is reported separately."
+}

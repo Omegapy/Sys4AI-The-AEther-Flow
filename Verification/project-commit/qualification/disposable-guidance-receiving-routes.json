@@ -1,0 +1,279 @@
+{
+  "cross-document-check": {
+    "status": 1,
+    "observed": {
+      "state": "findings",
+      "findings": [
+        {
+          "document": "ROLE.md",
+          "code": "missing_literal",
+          "literal": "project-commit"
+        },
+        {
+          "document": "ROLE.md",
+          "code": "missing_literal",
+          "literal": "Task manager"
+        }
+      ],
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "84aae9598de9c2056ea22a627732f58ad44f8c074d7bcaf481a6ea32cca610ac"
+        },
+        {
+          "path": ".agents/skills/what-did-you-learn/SKILL.md",
+          "sha256": "36c9a34297b5c8cb7e83f26f9c257492f0352ff0f9d6035be4b224fad0ed17eb"
+        },
+        {
+          "path": ".agents/skills/curate/references/session-maintenance.md",
+          "sha256": "3ede43b75c478db658d625e83ea703a8c92046a7dcb5b42386f1e974e76a4988"
+        },
+        {
+          "path": "ROLE.md",
+          "sha256": "2365fa24f638c48028b6bdab4e520580b8a941afe6138e4d733c78abb7033e56"
+        },
+        {
+          "path": ".agents/skills/memory/SKILL.md",
+          "sha256": "386a64e43141f3e278799add91facf487c6d57a6fc2ae0ebdec77685bcd2f095"
+        },
+        {
+          "path": ".agents/skills/task/SKILL.md",
+          "sha256": "3799050efe92ac1d0cc504cb286c71f89f43168b0cac79568841a6c853348dda"
+        },
+        {
+          "path": ".agents/skills/memory/references/automatic-capture.md",
+          "sha256": "bdf828d750af67475cd8126f6fc908fbcc5f6d7a33a1a94270c6fd15278ac2eb"
+        },
+        {
+          "path": ".agents/skills/memory/references/task-integration.md",
+          "sha256": "6e16587f698c24eb5864d6d7da3c9caaf1a130c2a8dab4a612cabfbd05ff1c28"
+        },
+        {
+          "path": ".agents/skills/project-commit/SKILL.md",
+          "sha256": "c8349f10de48cac10448667cfc6f1dd3d9fdb7c01913fa6b9dbecdc9c7778a0a"
+        },
+        {
+          "path": ".agents/skills/project-commit/references/coordinator.md",
+          "sha256": "bc008be746d5598c1eaaa16a091f3bc442b51490f052856d52c942127e5a0101"
+        },
+        {
+          "path": ".agents/skills/project-commit-push/SKILL.md",
+          "sha256": "a7d0b47f6c2b5114710aa2e30728c1246e3db6f3788c7a44bf17463d000fb853"
+        }
+      ],
+      "canonical_writes": 0,
+      "model_calls": 0,
+      "scope": "Selected local Markdown paths; semantic descriptions still require source comparison."
+    }
+  },
+  "AGENTS.md": {
+    "status": 1,
+    "observed": {
+      "path": "AGENTS.md",
+      "baseline_sha256": "38edc0d8eee4eb237d0c5178c4ba3cd728d6d303c5bf498b1cad91522bfcb7af",
+      "candidate_sha256": "84aae9598de9c2056ea22a627732f58ad44f8c074d7bcaf481a6ea32cca610ac",
+      "owner_id": "project-instructions",
+      "range_unit": "half-open source byte offsets",
+      "changed_ranges": [
+        [
+          4985,
+          5467
+        ]
+      ],
+      "diff": "--- AGENTS.md (baseline)\n+++ AGENTS.md (candidate)\n@@ -95,12 +95,20 @@\n Keep learned records in this project's `MEMORY/`; starter setup copies only\n empty capability and never another project's records or runtime.\n \n-When project memory is configured with `integration.automatic_capture: true`,\n-perform the memory skill's [automatic completion checkpoint](./.agents/skills/memory/references/automatic-capture.md)\n-before the final handoff of substantive work. Capture useful new evidence-backed\n-findings within current scope without a user reminder. Skip trivial or read-only\n-requests and duplicate findings. Respect an explicit opt-out and preserve the\n-existing publication, privacy, Task ownership and frozen-input checks.\n+Use [$project-commit](./.agents/skills/project-commit/SKILL.md) for local\n+commits and [$project-commit-push](./.agents/skills/project-commit-push/SKILL.md)\n+when the user also authorizes remote delivery. The commit workflow is the sole\n+routine knowledge review entry. It reviews each source commit once, catches up\n+pending commits at the next invocation and reuses completed reviews and receipts.\n+Task and plan closure and session start or return follow their own workflows.\n+\n+When a Task explicitly requires memory, its confirmed manager obtains and\n+verifies the receipt before the terminal Task response. Follow the required\n+Task route in the [shared checkpoint](./.agents/skills/memory/references/automatic-capture.md).\n+The commit review reuses that receipt. The configured preference controls\n+automatic capture. Explicit review and separately authorized saves remain\n+available without a Git change. Preserve publication, privacy, Task ownership\n+and frozen-input checks.\n \n \n ## Curator session checkpoint\n",
+      "audience": "Project Director, confirmed Task managers and assigned project agents",
+      "affected_readers": [],
+      "reading_cost": {
+        "state": "unmeasured",
+        "evidence": null
+      },
+      "uncovered_obligations": [],
+      "classification": {
+        "state": "held",
+        "code": "source_changed"
+      },
+      "canonical_writes": 0,
+      "next_owner_action": "Resolve the exact ownership hold and preserve pending input."
+    }
+  },
+  "ROLE.md": {
+    "status": 1,
+    "observed": {
+      "path": "ROLE.md",
+      "baseline_sha256": "8bba9d0a6391802467967791a10f6789eefccea504ea0a9ed8cafb380e5fa375",
+      "candidate_sha256": "2365fa24f638c48028b6bdab4e520580b8a941afe6138e4d733c78abb7033e56",
+      "owner_id": "project-role",
+      "range_unit": "half-open source byte offsets",
+      "changed_ranges": [
+        [
+          14115,
+          14622
+        ]
+      ],
+      "diff": "--- ROLE.md (baseline)\n+++ ROLE.md (candidate)\n@@ -241,13 +241,15 @@\n separate scheduler or new category team. Apply the installed memory integration\n contract and retain real publication receipts, current versions and limitations.\n \n-Automatic memory capture defaults on after new memory installation. At\n-substantive work completion, evaluate durable findings through the installed\n-memory skill's automatic-capture workflow before the final handoff. An explicit\n-Task manager receives bounded `MEMORY/` and `control_records/memory/` write scopes\n-in its initial reservation when it owns this checkpoint. Preserve user opt-out,\n-current authority checks, and accepted evidence; do not require per-note user\n-approval already covered by that scope.\n+Use the [project commit workflow](AGENTS.md#project-memory) for routine\n+knowledge review. Automatic capture defaults on after new memory installation.\n+Preserve the actual capture preference, current authority checks and accepted\n+evidence. An explicitly required Task memory result needs bounded `MEMORY/` and\n+`control_records/memory/` writes in the manager's initial reservation. The\n+confirmed manager verifies its receipt before the terminal response through\n+the [shared checkpoint](.agents/skills/memory/references/automatic-capture.md).\n+The commit review reuses the completed result. A current grant covers its\n+reviewed operation without a second per-note approval.\n \n \n ## Curator session checkpoint\n",
+      "audience": "Project Director, confirmed Task managers and assigned project agents",
+      "affected_readers": [],
+      "reading_cost": {
+        "state": "unmeasured",
+        "evidence": null
+      },
+      "uncovered_obligations": [],
+      "classification": {
+        "state": "held",
+        "code": "source_changed"
+      },
+      "canonical_writes": 0,
+      "next_owner_action": "Resolve the exact ownership hold and preserve pending input."
+    }
+  },
+  "learning": {
+    "status": 0,
+    "observed": {
+      "capabilities": {
+        "authorized_publication": "not_assessed",
+        "manual_review": true,
+        "optional_backend": "not_assessed",
+        "shared_automatic_checkpoint": true
+      },
+      "errors": [],
+      "governance": {
+        "completion_routing": true,
+        "diagnostics": [],
+        "route_paths": [
+          "AGENTS.md",
+          "ROLE.md"
+        ]
+      },
+      "incompatible_resources": [],
+      "layout": "installed",
+      "memory": {
+        "capture_triggers": [
+          "work-completed",
+          "task-completed",
+          "decision-recorded",
+          "failure-observed"
+        ],
+        "checkpoint_compatible": true,
+        "helper_commands": [
+          "backend-recover",
+          "capture",
+          "capture-status",
+          "formal-status",
+          "health",
+          "propose",
+          "publish",
+          "read",
+          "recover",
+          "redact",
+          "reindex",
+          "reindex-payload",
+          "retract",
+          "search",
+          "set-capture",
+          "supersede",
+          "validate"
+        ],
+        "incompatible_resources": [],
+        "interface_compatible": true,
+        "missing_resources": [],
+        "required_resources": [
+          ".agents/skills/memory/SKILL.md",
+          ".agents/skills/memory/README.md",
+          ".agents/skills/memory/agents/openai.yaml",
+          ".agents/skills/memory/scripts/memory.py",
+          ".agents/skills/memory/scripts/memory_capture.py",
+          ".agents/skills/memory/scripts/memory_core.py",
+          ".agents/skills/memory/scripts/memory_evidence.py",
+          ".agents/skills/memory/scripts/memory_maintenance.py",
+          ".agents/skills/memory/scripts/memory_normalization.py",
+          ".agents/skills/memory/scripts/memory_normalize_html.py",
+          ".agents/skills/memory/scripts/memory_normalize_pdf.py",
+          ".agents/skills/memory/scripts/memory_normalize_tex.py",
+          ".agents/skills/memory/scripts/memory_packet.py",
+          ".agents/skills/memory/scripts/memory_paths.py",
+          ".agents/skills/memory/scripts/memory_publish.py",
+          ".agents/skills/memory/scripts/memory_recovery.py",
+          ".agents/skills/memory/scripts/memory_search.py",
+          ".agents/skills/memory/scripts/basic_memory_adapter.py",
+          ".agents/skills/memory/scripts/basic_memory_projection.py",
+          ".agents/skills/memory/references/automatic-capture.md",
+          ".agents/skills/memory/references/task-integration.md",
+          ".agents/skills/memory/references/evidence-and-lifecycle.md",
+          ".agents/skills/memory/references/publication-examples.md",
+          ".agents/skills/memory/references/operations.md",
+          ".agents/skills/memory/references/state-paths.md",
+          ".agents/skills/memory/references/basic-memory-pilot.md",
+          ".agents/skills/memory/requirements-extraction.txt",
+          ".agents/skills/memory/requirements-backend-pilot.txt",
+          "reference-assets/MEMORY-depo/README.md",
+          "reference-assets/MEMORY-depo/policy.md",
+          "reference-assets/MEMORY-depo/publication-and-recovery.md",
+          "reference-assets/MEMORY-depo/schema/record-v1.json",
+          "reference-assets/MEMORY-depo/schema/config-v1.json"
+        ],
+        "root": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/aether-project-commit-policy-7jbjgl77/policy/.agents/skills/memory"
+      },
+      "missing_resources": [],
+      "module": {
+        "compatible": true,
+        "contract_sha256": "239f18c84ad93101ae1e67185f70d0ecabe7a0ef65e6156eb5ab0d9d1539af8d",
+        "id": "what-did-you-learn",
+        "root": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/aether-project-commit-policy-7jbjgl77/policy/reference-assets/LEARNING-depo",
+        "version": "1.0.0"
+      },
+      "read_only": true,
+      "required_resources": [
+        "reference-assets/LEARNING-depo/contract.json",
+        "reference-assets/LEARNING-depo/README.md",
+        "reference-assets/LEARNING-depo/policy.md",
+        "reference-assets/LEARNING-depo/review-contract.md",
+        "reference-assets/LEARNING-depo/assets/lesson-body-template.md",
+        ".agents/skills/what-did-you-learn/SKILL.md",
+        ".agents/skills/what-did-you-learn/README.md",
+        ".agents/skills/what-did-you-learn/agents/openai.yaml",
+        ".agents/skills/what-did-you-learn/references/module-resolution.md",
+        ".agents/skills/what-did-you-learn/references/improvement-and-reuse.md",
+        ".agents/skills/what-did-you-learn/scripts/learning_contract.py"
+      ]
+    }
+  },
+  "collaboration": {
+    "status": 1,
+    "observed": {
+      "diagnostics": [
+        {
+          "code": "COLLAB_REVIEWED_INVENTORY_REQUIRED"
+        }
+      ],
+      "enabled": false,
+      "installed": true,
+      "limits": [
+        "Static package, provider and default-habit assessment only.",
+        "Task execution still needs current manager policy, native assignment and exact grants.",
+        "No background service, automatic idle wakeup or v2 broker proof from a v1 owner."
+      ],
+      "missing_files": [],
+      "owner_profile": null,
+      "project_root": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/aether-project-commit-policy-7jbjgl77/policy",
+      "ready": false,
+      "runtime": "not-exercised",
+      "schema_version": 1,
+      "status": "unavailable"
+    }
+  },
+  "capture-status": {
+    "status": 0,
+    "observed": {
+      "automatic_capture": true,
+      "config_sha256": "9ef668101e8f305a4202a3c77792fa9a5ae7c498c7a5b212fc5dda6a73de17c4",
+      "message": "Memory automatic capture is on.",
+      "read_only": true,
+      "triggers": [
+        "work-completed",
+        "task-completed",
+        "decision-recorded",
+        "failure-observed"
+      ]
+    }
+  }
+}

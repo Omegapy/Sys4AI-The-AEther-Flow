@@ -26,8 +26,8 @@ A local causal result does not automatically recover a clock, metric dynamics or
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex>) `lines:127-151` SHA256 `0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:109-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 
 ## Backlinks
 

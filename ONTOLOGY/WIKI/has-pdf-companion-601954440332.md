@@ -9,7 +9,7 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:has-pdf-companion
 Kind: predicate. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-An editable manuscript has the corresponding named PDF reading companion recorded by the family inventory. This relation alone does not establish current build or visual acceptance.
+The family inventory records the exact PDF edition associated with a selected editable manuscript.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/6](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/6`
 
@@ -18,8 +18,8 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/6](<..
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:7-22` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
 
 ## Backlinks
 

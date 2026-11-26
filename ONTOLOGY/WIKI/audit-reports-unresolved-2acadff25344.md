@@ -9,7 +9,7 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:audit-reports-unr
 Kind: relation. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-The exact result record classifies the retained audit as unresolved_search; the TeX explains that no search campaign occurred and no source derivation or negative theorem was established.
+The typed result and its Typst exposition record that the retained audit identifies a missing source derivation and leaves recovery unresolved.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/161](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/161`
 
@@ -20,8 +20,8 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/161](<
 
 ## Sources
 
-- [Research/Problems/source-boundary-audit/results.json](<../../Research/Problems/source-boundary-audit/results.json>) `json:/results/0` SHA256 `5e5b786fd80bb39af5eb39c90c4d389820362f7abc7a04fce1488adfa3d8c197` (current)
-- [Research/Problems/source-boundary-audit/source-v1/audit.tex](<../../Research/Problems/source-boundary-audit/source-v1/audit.tex>) `lines:22-74` SHA256 `f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/results.json](<../../Research/Problems/source-boundary-audit/migration-v2/results.json>) `json:/results/0` SHA256 `fbd1f5e23d56781b91f11fe7a8b1dd9ee7e7d5ed4834b59f20d6649617a4999d` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/audit-final.typ](<../../Research/Problems/source-boundary-audit/migration-v2/audit-final.typ>) `lines:69-70` SHA256 `42596cf75227f0d03321cf85d87a83cdb7a15f7dfdadac7c3afde8a687070ef0` (current)
 
 ## Backlinks
 

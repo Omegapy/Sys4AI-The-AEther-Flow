@@ -18,7 +18,9 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/10](<../../O
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex>) `lines:1-16` SHA256 `91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/1` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:13-13` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
+- [aether-flow-ontology/publication/aether_flow_consistency.typ](<../../aether-flow-ontology/publication/aether_flow_consistency.typ>) `section:title: "Gravitational Degrees of Freedom and Perturbative Consistency",` SHA256 `1469255d6716a1ceae94ec845debf649c3e1b44b89dd57bf71c0065234724645` (current)
 
 ## Backlinks
 

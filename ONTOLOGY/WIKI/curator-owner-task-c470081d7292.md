@@ -20,8 +20,8 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/24](<.
 
 ## Sources
 
-- [Roles/task-manager/AGENTS.md](<../../Roles/task-manager/AGENTS.md>) `line:1` SHA256 `e32b9ca48926cd3d9e2cdc38a0cf86e022ed43c6024cfd04779d861d00dc0027` (current)
-- [Roles/task-manager/ROLE.md](<../../Roles/task-manager/ROLE.md>) `line:1` SHA256 `b5c16cec654e20c671daef4e61308200eb2149efa2fbb1949dc259766469007d` (current)
+- [Roles/task-manager/AGENTS.md](<../../Roles/task-manager/AGENTS.md>) `line:1` SHA256 `7b65bd267bff5f7a53734b1045767610c502fb90bc09d1ef58172f0bff5448a5` (current)
+- [Roles/task-manager/ROLE.md](<../../Roles/task-manager/ROLE.md>) `line:1` SHA256 `df0f1d06a575ac604c8efebc60669862cf3fb931eb212332639ebee2959c9450` (current)
 
 ## Backlinks
 

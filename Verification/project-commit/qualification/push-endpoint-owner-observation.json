@@ -1,0 +1,25 @@
+{
+  "status": "observed capability defect before rollout",
+  "observer": "/root",
+  "tool": "functions.exec",
+  "git_version": "git version 2.50.1 (Apple Git-155)",
+  "scope": "One new disposable author and two new local bare repositories. Only local test refs were written. The original reproduction repositories were retired after ref readback.",
+  "candidate": {
+    "path": "Verification/project-commit/qualification/qualified-coordinator-candidate.json",
+    "sha256": "e9f4c8f6662ee7252e9495d3b33f0c9082e93eefc5655678f1180ce8415ad72c"
+  },
+  "selection": {
+    "named_configured_remote": "origin",
+    "resolved_destination": "selected.git",
+    "destination_ref": "refs/heads/main",
+    "second_local_repository": "rewrite.git"
+  },
+  "observations": [
+    "The named remote resolved to selected.git under the configured push URL rewrite.",
+    "The selected endpoint passed the existing explicit outbound URL readback preflight.",
+    "Pushing through the bare literal endpoint triggered a second push-only rewrite. The intended selected ref stayed absent; only the other local bare repository reported the new ref.",
+    "A unique command-scoped named remote with the same explicit url and pushurl sent the same commit to selected.git. The intended local bare repository returned the exact ref."
+  ],
+  "task_requirement": "REQ-012 exact endpoint selection, preserve configured Git LFS path and ordinary push behavior.",
+  "requested_regression": "Run the real coordinator against two distinct local bare repositories with both rewrite rules. Inspect both exact refs and preserve original Git config, selected fetch-rewrite hold, standard push hooks, and focused real LFS success and rejection/retry results."
+}

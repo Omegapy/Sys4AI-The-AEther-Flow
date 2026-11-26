@@ -15,19 +15,22 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/40](<.
 
 ## Scope and distinctions
 
-Scientific content is retained in the selected TeX. Inventory scientific_status is not_audited_in_initialization; a readable or built document does not prove its scientific claims.
+The accepted edition retains exact reviewed claim correspondence and its stated mathematical obligations.
 
 ## Examples
 
-- TeX: aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex
-- TeX SHA-256: 0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1
+- Editable Typst: aether-flow-ontology/publication/aether_flow_exact_closure_note.typ
 
 ## Relationships
 
 - [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Has PDF companion](has-pdf-companion-601954440332.md) → [The Exact-GR Benchmark — PDF companion](manuscript-aether-flow-exact-closure-note-pdf-b0271f6c6da9.md) (asserted; approved)
 - [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
-- [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; approved)
+- [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; deprecated)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
 - [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [Manuscript belongs to family](manuscript-in-family-e15ca6bc3fc2.md) → [Æther-Flow manuscript family](manuscript-family-bc85055c7947.md) (asserted; approved)
 - [The Exact-GR Benchmark](manuscript-aether-flow-exact-closure-note-a84482395bd3.md) → [describes](describes-d504cf90c8cb.md) → [Bounded research outcome](bounded-research-outcome-4f712ab1dea6.md) (asserted; approved)
@@ -45,9 +48,9 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex>) `lines:1-16` SHA256 `0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/4` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:16-16` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `section:title: "The Exact-GR Benchmark",` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 
 ## Backlinks
 
@@ -55,6 +58,8 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 - [The Exact-GR Benchmark companion](companion-aether-flow-exact-closure-note-c5c08da9378f.md)
 - [The Exact-GR Benchmark dependency](dependency-aether-flow-exact-closure-note-shared-manuscript--fbd7ab7ac0aa.md)
 - [The Exact-GR Benchmark dependency](dependency-aether-flow-exact-closure-note-shared-manuscript--2dfb46d28a36.md)
+- [Native build input](dependency-aether-flow-exact-closure-note-shared-native-nota-859d1f15d52a.md)
+- [Native build input](dependency-aether-flow-exact-closure-note-shared-native-pape-417fa15e2a56.md)
 - [The Exact-GR Benchmark family membership](family-member-aether-flow-exact-closure-note-c230d6b7f3cc.md)
 - [The Exact-GR Benchmark discusses bounded research outcome](manuscript-aether-flow-exact-closure-note-describes-bounded--19c49833ad75.md)
 - [The Exact-GR Benchmark discusses effective gr benchmark](manuscript-aether-flow-exact-closure-note-describes-effectiv-5d373520eabc.md)

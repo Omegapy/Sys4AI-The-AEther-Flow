@@ -15,19 +15,22 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/19](<.
 
 ## Scope and distinctions
 
-Scientific content is retained in the selected TeX. Inventory scientific_status is not_audited_in_initialization; a readable or built document does not prove its scientific claims.
+The accepted edition retains exact reviewed claim correspondence and its stated mathematical obligations.
 
 ## Examples
 
-- TeX: aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex
-- TeX SHA-256: 91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da
+- Editable Typst: aether-flow-ontology/publication/aether_flow_consistency.typ
 
 ## Relationships
 
 - [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Has PDF companion](has-pdf-companion-601954440332.md) → [Gravitational Degrees of Freedom and Perturbative Consistency — PDF companion](manuscript-aether-flow-consistency-pdf-ccedf71dc240.md) (asserted; approved)
 - [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
-- [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; approved)
+- [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; deprecated)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
 - [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [Manuscript belongs to family](manuscript-in-family-e15ca6bc3fc2.md) → [Æther-Flow manuscript family](manuscript-family-bc85055c7947.md) (asserted; approved)
 - [Gravitational Degrees of Freedom and Perturbative Consistency](manuscript-aether-flow-consistency-978cae2eb934.md) → [describes](describes-d504cf90c8cb.md) → [Counterexample to entailment](counterexample-to-entailment-a3ad7c18ec8c.md) (asserted; approved)
@@ -41,9 +44,9 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex>) `lines:1-16` SHA256 `91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/1` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:13-13` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
+- [aether-flow-ontology/publication/aether_flow_consistency.typ](<../../aether-flow-ontology/publication/aether_flow_consistency.typ>) `section:title: "Gravitational Degrees of Freedom and Perturbative Consistency",` SHA256 `1469255d6716a1ceae94ec845debf649c3e1b44b89dd57bf71c0065234724645` (current)
 
 ## Backlinks
 
@@ -51,6 +54,8 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 - [Gravitational Degrees of Freedom and Perturbative Consistency companion](companion-aether-flow-consistency-dd62266def4a.md)
 - [Gravitational Degrees of Freedom and Perturbative Consistency dependency](dependency-aether-flow-consistency-shared-manuscript-bibliog-b618025d0935.md)
 - [Gravitational Degrees of Freedom and Perturbative Consistency dependency](dependency-aether-flow-consistency-shared-manuscript-preambl-fba628832aba.md)
+- [Native build input](dependency-aether-flow-consistency-shared-native-notation-01471b5683fc.md)
+- [Predecessor Typst build input](dependency-aether-flow-consistency-shared-native-paper-templ-10726778f2ef.md)
 - [Gravitational Degrees of Freedom and Perturbative Consistency family membership](family-member-aether-flow-consistency-378660272cc9.md)
 - [Gravitational Degrees of Freedom and Perturbative Consistency discusses counterexample to entailment](manuscript-aether-flow-consistency-describes-counterexample--11a6142cde29.md)
 - [Gravitational Degrees of Freedom and Perturbative Consistency discusses effective gr benchmark](manuscript-aether-flow-consistency-describes-effective-gr-be-7239f955a22a.md)

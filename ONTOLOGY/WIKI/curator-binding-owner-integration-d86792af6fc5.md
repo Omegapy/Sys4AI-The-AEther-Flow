@@ -18,8 +18,8 @@ Canonical edit location: [ONTOLOGY/bindings/curator.jsonld#/@graph/3](<../../ONT
 
 ## Sources
 
-- [Roles/improvement-maintenance/AGENTS.md](<../../Roles/improvement-maintenance/AGENTS.md>) `line:1` SHA256 `e590b647865b674d8947e0b533ff99ccab873eeabf389e6c5e84eb64dd6fd2dd` (current)
-- [Roles/improvement-maintenance/ROLE.md](<../../Roles/improvement-maintenance/ROLE.md>) `line:1` SHA256 `034dd7b3ce155cd9b8576d5917f9bb208400241bfeb1599bf0d1e413b096b098` (current)
+- [Roles/improvement-maintenance/AGENTS.md](<../../Roles/improvement-maintenance/AGENTS.md>) `line:1` SHA256 `0269ee394ca513ff6cb535fc5d7bdb5a40cc72fef4bae83f7f7c64a1a9ad8c8e` (current)
+- [Roles/improvement-maintenance/ROLE.md](<../../Roles/improvement-maintenance/ROLE.md>) `line:1` SHA256 `9efb4455349563387b55b688469339c20f8f541125d5fe3d0f70fa6b54b29f0d` (current)
 
 ## Backlinks
 

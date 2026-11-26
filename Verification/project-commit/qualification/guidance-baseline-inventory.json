@@ -1,0 +1,864 @@
+{
+  "reviewer": "/root/project_commit_manager",
+  "selection_mode": "pre-candidate direct reader inventory",
+  "plan_id": "PLAN-20261126-44C2913C",
+  "scope": "prepare independent fidelity review; no change or adoption acceptance",
+  "source_versions_and_locators": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "38edc0d8eee4eb237d0c5178c4ba3cd728d6d303c5bf498b1cad91522bfcb7af",
+      "bytes": 9192,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 98,
+          "text": "When project memory is configured with `integration.automatic_capture: true`,"
+        },
+        {
+          "line": 99,
+          "text": "perform the memory skill's [automatic completion checkpoint](./.agents/skills/memory/references/automatic-capture.md)"
+        },
+        {
+          "line": 102,
+          "text": "requests and duplicate findings. Respect an explicit opt-out and preserve the"
+        },
+        {
+          "line": 106,
+          "text": "## Curator session checkpoint"
+        },
+        {
+          "line": 111,
+          "text": "bounded catch-up observations and process eligible maintenance through the"
+        },
+        {
+          "line": 113,
+          "text": "preserve pending work and original user work, and respect explicit opt-outs."
+        },
+        {
+          "line": 144,
+          "text": "Require the four participant checkpoints: before starting/resuming, before using"
+        }
+      ]
+    },
+    {
+      "path": "ROLE.md",
+      "sha256": "8bba9d0a6391802467967791a10f6789eefccea504ea0a9ed8cafb380e5fa375",
+      "bytes": 16840,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 246,
+          "text": "memory skill's automatic-capture workflow before the final handoff. An explicit"
+        },
+        {
+          "line": 248,
+          "text": "in its initial reservation when it owns this checkpoint. Preserve user opt-out,"
+        },
+        {
+          "line": 253,
+          "text": "## Curator session checkpoint"
+        },
+        {
+          "line": 258,
+          "text": "bounded catch-up observations and process eligible maintenance through the"
+        },
+        {
+          "line": 260,
+          "text": "preserve pending work and original user work, and respect explicit opt-outs."
+        }
+      ]
+    },
+    {
+      "path": ".agents/skills/memory/SKILL.md",
+      "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc",
+      "bytes": 4087,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 10,
+          "text": "at a substantive completion checkpoint with automatic capture enabled. Treat"
+        },
+        {
+          "line": 36,
+          "text": "Automatic capture defaults on for new installs. Before final handoff of"
+        },
+        {
+          "line": 37,
+          "text": "substantive work, follow [automatic capture](references/automatic-capture.md)"
+        },
+        {
+          "line": 38,
+          "text": "without a reminder. Use this shared entry for learning and memory. A compatible"
+        }
+      ]
+    },
+    {
+      "path": ".agents/skills/memory/references/automatic-capture.md",
+      "sha256": "77ce520b9fcc9e3af69acae975828755a01e53bcc97b4d27f64938b24e7209a5",
+      "bytes": 10515,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 1,
+          "text": "# Shared learning review and memory completion"
+        },
+        {
+          "line": 3,
+          "text": "<!-- sys4ai:learning-review-v1 -->"
+        },
+        {
+          "line": 5,
+          "text": "This is the single completion entry for memory and an installed compatible"
+        },
+        {
+          "line": 6,
+          "text": "What Did You Learn module. The module supplies learning judgment; this entry"
+        },
+        {
+          "line": 8,
+          "text": "review or save requests. Do not invoke the learning skill recursively or run"
+        },
+        {
+          "line": 11,
+          "text": "New memory installations enable `integration.automatic_capture` by default."
+        },
+        {
+          "line": 15,
+          "text": "These are explicit and instruction-based checkpoints, not guaranteed event"
+        },
+        {
+          "line": 23,
+          "text": "an already completed checkpoint result for the same finding/evidence instead"
+        },
+        {
+          "line": 27,
+          "text": "- Manual review: a bare \"What did you learn?\" question requests an evidence-based"
+        },
+        {
+          "line": 30,
+          "text": "  regardless of the automatic-capture setting."
+        },
+        {
+          "line": 31,
+          "text": "- Explicit save: use normal reviewed `publish` or `supersede` authority. Capture"
+        },
+        {
+          "line": 33,
+          "text": "- Automatic checkpoint: check the actual current `capture-status`. Review at"
+        },
+        {
+          "line": 41,
+          "text": "index, modify no configuration and activate no Task. The manual question is"
+        },
+        {
+          "line": 42,
+          "text": "not silently reclassified as a material-work checkpoint to permit a save."
+        },
+        {
+          "line": 48,
+          "text": "checkpoint after its verification and before committing the terminal Task"
+        },
+        {
+          "line": 54,
+          "text": "`.agents/skills/what-did-you-learn/` and `reference-assets/LEARNING-depo/`."
+        },
+        {
+          "line": 55,
+          "text": "The learning package's read-only `scripts/learning_contract.py` resolves exact"
+        },
+        {
+          "line": 58,
+          "text": "`SKILLS-depo/what-did-you-learn/`, `LEARNING-depo/` and `SKILLS-depo/memory/`"
+        },
+        {
+          "line": 67,
+          "text": "If both learning packages are absent, retain memory-only behavior: inspect"
+        },
+        {
+          "line": 73,
+          "text": "Do not manufacture a finding to satisfy the checkpoint."
+        },
+        {
+          "line": 75,
+          "text": "If learning resources are partly present or incompatible, report the exact"
+        },
+        {
+          "line": 78,
+          "text": "learning module or a required learning deliverable as complete. Resolution is"
+        },
+        {
+          "line": 80,
+          "text": "a service. Shared-checkpoint presence, actual capture setting, current"
+        },
+        {
+          "line": 86,
+          "text": "   duplicate or no-durable-lesson result completes the checkpoint with no write."
+        },
+        {
+          "line": 104,
+          "text": "   | `work-completed` | Substantive work has completed and its relevant checks ran; a verified reusable success can qualify here. |"
+        },
+        {
+          "line": 105,
+          "text": "   | `task-completed` | The confirmed manager has verified its Task and is at the checkpoint before the terminal response. |"
+        },
+        {
+          "line": 106,
+          "text": "   | `decision-recorded` | A substantive decision is actually accepted and supported by local design evidence. A correction qualifies only if it established that accepted decision. |"
+        },
+        {
+          "line": 107,
+          "text": "   | `failure-observed` | A significant failure or violated constraint was actually observed with appropriate result evidence. Its suspected cause may remain uncertain. |"
+        },
+        {
+          "line": 112,
+          "text": "   event value. Use a later fitting checkpoint, or normal publication for an"
+        },
+        {
+          "line": 120,
+          "text": "   Explicit saves use that named command with the same payload/grant/actor"
+        },
+        {
+          "line": 133,
+          "text": "and `control_records/memory/` evidence scope when this checkpoint is assigned."
+        },
+        {
+          "line": 134,
+          "text": "Use existing `fit.writes` and native activation gates. Do not add a learning"
+        },
+        {
+          "line": 157,
+          "text": "say: \"Memory automatic capture is on. Would you like to turn it off?\" Initialization"
+        },
+        {
+          "line": 164,
+          "text": "Curator uses this same completion checkpoint and capture preference; it does not"
+        }
+      ]
+    },
+    {
+      "path": ".agents/skills/task/SKILL.md",
+      "sha256": "317f45eeed84665db628f419c8cdd66f11903ddf05749c0503c297173e69fc0a",
+      "bytes": 19832,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 233,
+          "text": "When automatic capture is on, include a bounded memory/evidence write scope in"
+        },
+        {
+          "line": 235,
+          "text": "checkpoint after verification and before its terminal response, using its current"
+        },
+        {
+          "line": 301,
+          "text": "Require the four participant checkpoints: before starting/resuming, before using"
+        }
+      ]
+    },
+    {
+      "path": ".agents/skills/what-did-you-learn/SKILL.md",
+      "sha256": "0b3ed8b0f29cdc39853893ff1c916a97e43c1550b3a7091eb6b4555566214c04",
+      "bytes": 2881,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 3,
+          "text": "description: Review supported lessons from discussion or work when asked what was learned, or at material settled corrections, decisions, failures, verified successes and completion checkpoints. Connect useful findings to a concrete improvement disposition through the existing project memory workflow; ordinary inspection remains read-only."
+        },
+        {
+          "line": 11,
+          "text": "with what evidence. A manual review can find no durable lesson. The review"
+        },
+        {
+          "line": 17,
+          "text": "   resolved module's `policy.md` and `review-contract.md`; they own the learning"
+        },
+        {
+          "line": 20,
+          "text": "2. Enter the resolved memory package's `references/automatic-capture.md` once,"
+        },
+        {
+          "line": 21,
+          "text": "   identifying manual review, explicit save or automatic checkpoint. It invokes"
+        },
+        {
+          "line": 23,
+          "text": "   second learning review or capture after it returns. A bare question stays"
+        },
+        {
+          "line": 32,
+          "text": "These are explicit and instruction-based checkpoints, not guaranteed event"
+        }
+      ]
+    },
+    {
+      "path": ".agents/skills/curate/references/session-maintenance.md",
+      "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d",
+      "bytes": 7198,
+      "before_candidate": true,
+      "affected_reader": true,
+      "matched_lines": [
+        {
+          "line": 1,
+          "text": "# Maintenance during a project session"
+        },
+        {
+          "line": 9,
+          "text": "At the first assistant turn of an installed project session, and when returning"
+        },
+        {
+          "line": 39,
+          "text": "Use at most one admitted maintenance operation per checkpoint, two model calls,"
+        },
+        {
+          "line": 43,
+          "text": "checkpoint may resume with fresh current-owner usage evidence; do not reset"
+        },
+        {
+          "line": 75,
+          "text": "To opt out, set the project-owned `curator-session.yaml` `enabled` field to false."
+        },
+        {
+          "line": 84,
+          "text": "Session-off remains an explicit opt-out; no ontology record enables background AI."
+        },
+        {
+          "line": 90,
+          "text": "opt-outs, current ownership and the remaining budget. Keep routine outcomes quiet."
+        }
+      ]
+    },
+    {
+      "path": "Roles/task-manager/ROLE.md",
+      "sha256": "df0f1d06a575ac604c8efebc60669862cf3fb931eb212332639ebee2959c9450",
+      "bytes": 9595,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 145,
+          "text": "With automatic capture enabled, perform the installed memory completion"
+        },
+        {
+          "line": 146,
+          "text": "checkpoint after verification and before the terminal Task response, while the"
+        },
+        {
+          "line": 148,
+          "text": "findings; preserve the user's opt-out and report optional failures separately."
+        },
+        {
+          "line": 158,
+          "text": "Require the four participant checkpoints: before starting/resuming, before using"
+        }
+      ]
+    },
+    {
+      "path": "Roles/task-manager/AGENTS.md",
+      "sha256": "7b65bd267bff5f7a53734b1045767610c502fb90bc09d1ef58172f0bff5448a5",
+      "bytes": 4536,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 54,
+          "text": "Require the four participant checkpoints: before starting/resuming, before using"
+        }
+      ]
+    },
+    {
+      "path": "Policies/physics-research.md",
+      "sha256": "7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd",
+      "bytes": 11802,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 133,
+          "text": "solvers get the same complete frozen question and selected source/memory/ontology"
+        },
+        {
+          "line": 164,
+          "text": "Use the existing memory/learning completion checkpoint under the current grant"
+        }
+      ]
+    },
+    {
+      "path": "memory.yaml",
+      "sha256": "cc5b6a2d7f40368a73c19f4b3567bc666032ff72084ccfa9376cda3dd05bb9e7",
+      "bytes": 3151,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 58,
+          "text": "    \"automatic_capture\": true,"
+        }
+      ]
+    },
+    {
+      "path": "ontology.yaml",
+      "sha256": "6133a9f074f537d25ecc2bbcddb5386de337df5bc192dab6f3d714d92afd535f",
+      "bytes": 6436,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": []
+    },
+    {
+      "path": "ontology-advanced.yaml",
+      "sha256": "28a80ea85f12c32ac78fbeeefed1bc64c655cb9eb5012f8826babfdff158c76e",
+      "bytes": 1657,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": []
+    },
+    {
+      "path": "curator-session.yaml",
+      "sha256": "9a3eb0bc4eee633203d74126511ac73dc4e741f1d88244268a0085ff0219801f",
+      "bytes": 386,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 8,
+          "text": "  \"catch_up\": \"on-start-and-return\","
+        },
+        {
+          "line": 12,
+          "text": "  \"mode\": \"project-session\","
+        }
+      ]
+    },
+    {
+      "path": "curator.yaml",
+      "sha256": "b500f333ecab0fd4355c5cca83dae076c6d9bac38666ba85b120cc27726b3ba0",
+      "bytes": 916,
+      "before_candidate": true,
+      "affected_reader": false,
+      "matched_lines": [
+        {
+          "line": 32,
+          "text": "    \"catch_up_seconds\": null,"
+        }
+      ]
+    }
+  ],
+  "ontology_provenance_consumers": {
+    "ONTOLOGY/bindings/curator.jsonld": {
+      "file": {
+        "path": "ONTOLOGY/bindings/curator.jsonld",
+        "sha256": "08d9334e23ff1865413551246932fc0a56309ecd757caf616ea240a1e773428b"
+      },
+      "records": [
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-binding-owner-skill-memory",
+          "label": "Curator source binding owner-skill-memory",
+          "definition": "Exact current source evidence for owner-skill-memory.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-binding-session-catch-up",
+          "label": "Curator source binding session-catch-up",
+          "definition": "Exact current source evidence for session-catch-up.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        }
+      ]
+    },
+    "ONTOLOGY/bindings/bindings.jsonld": {
+      "file": {
+        "path": "ONTOLOGY/bindings/bindings.jsonld",
+        "sha256": "41896115ddc69be66a6d2ff350574ca2e1b8af293937c6a57b20c83e1d40035f"
+      },
+      "records": [
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-memory-owner-source",
+          "label": "Memory owner instruction source evidence",
+          "definition": "Exact selected source evidence describing Memory owner instruction source.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-memory-owner-skill",
+          "label": "Memory owner skill evidence",
+          "definition": "Exact selected source evidence describing Memory owner skill.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-session-maintenance-source",
+          "label": "Curator session maintenance entry evidence",
+          "definition": "Exact selected source evidence describing Curator session maintenance entry.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-memory-knowledge",
+          "label": "Memory finding review and publication evidence",
+          "definition": "Exact selected source evidence describing Memory finding review and publication.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-session-maintenance",
+          "label": "Session Curator maintenance evidence",
+          "definition": "Exact selected source evidence describing Session Curator maintenance.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        }
+      ]
+    },
+    "ONTOLOGY/modules/project/curator.jsonld": {
+      "file": {
+        "path": "ONTOLOGY/modules/project/curator.jsonld",
+        "sha256": "52bfc5264bdbf5dc15f3c36ed14b82b0401054a226e5776ced12fc946dd135f2"
+      },
+      "records": [
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-owner-skill-memory",
+          "label": "Curator memory owner skill",
+          "definition": "Installed memory public owner contract.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-source-changed-input-observation",
+          "label": "Curator category changed-input-observation",
+          "definition": "Category of input used by Curator; no actual receipt or runtime state is asserted.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-source-retained-delivery",
+          "label": "Curator category retained-delivery",
+          "definition": "Category of output used by Curator; no actual receipt or runtime state is asserted.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-source-session-enabled-budget",
+          "label": "Curator category session-enabled-budget",
+          "definition": "Selected read scope or configured session budget is required; inspection alone grants no execution authority.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-function-session-catch-up",
+          "label": "Curator session-catch-up",
+          "definition": "Collect changed-input observations at session start or return and retain deliveries; current-owner evaluation and selected dispatch are separate.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-provided",
+          "label": "Curator session-catch-up-provided",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-consumes",
+          "label": "Curator session-catch-up-consumes",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-produces",
+          "label": "Curator session-catch-up-produces",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-maintains",
+          "label": "Curator session-catch-up-maintains",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-coordinatesOwner",
+          "label": "Curator session-catch-up-coordinatesOwner",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-triggeredBy",
+          "label": "Curator session-catch-up-triggeredBy",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-requiresPrerequisite",
+          "label": "Curator session-catch-up-requiresPrerequisite",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:curator-edge-session-catch-up-public-owner",
+          "label": "Curator session-catch-up-public-owner",
+          "definition": "Declared relationship; current owner evidence is required before execution.",
+          "source_refs": [
+            {
+              "locator": "line:1",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        }
+      ]
+    },
+    "ONTOLOGY/modules/project/project.jsonld": {
+      "file": {
+        "path": "ONTOLOGY/modules/project/project.jsonld",
+        "sha256": "a9ef7ca363824408b3b8b138cef8fcaeda9d7b087dabe4afbde9bd1fb9a478b8"
+      },
+      "records": [
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:memory-owner-source",
+          "label": "Memory owner instruction source",
+          "definition": "The selected project-local source describes its existing workflow, scope and ownership boundaries.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:memory-owner-skill",
+          "label": "Memory owner skill",
+          "definition": "The selected project-local source describes its existing workflow, scope and ownership boundaries.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-maintenance-source",
+          "label": "Curator session maintenance entry",
+          "definition": "The selected project-local source describes its existing workflow, scope and ownership boundaries.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:memory-knowledge",
+          "label": "Memory finding review and publication",
+          "definition": "Workers return evidence-backed draft findings within their assignments. The current Director or confirmed manager reviews and publishes only under the memory owner’s exact grant, current authority and source/version checks; lookup remains read-only.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:memory-knowledge-defined-by",
+          "label": "Memory finding review and publication current entry",
+          "definition": "This selected project-local entry defines the existing process and its current boundaries.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:memory-knowledge-uses-owner",
+          "label": "Memory finding review and publication owner interface",
+          "definition": "The selected installed owner retains its lookup, review, publication and recovery interfaces.",
+          "source_refs": [
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-maintenance",
+          "label": "Session Curator maintenance",
+          "definition": "At session start or return, bounded catch-up observations retain pending work. The live Director evaluates eligible work through existing owners within the selected session budget, reuses current ownership and consumes a delivery only after a completed owner outcome and attributable receipt.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-maintenance-defined-by",
+          "label": "Session Curator maintenance current entry",
+          "definition": "This selected project-local entry defines the existing process and its current boundaries.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-memory-owner",
+          "label": "Session maintenance and memory owner",
+          "definition": "Session maintenance routes eligible memory work through its existing separately authorized owner and retains pending obligations.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            },
+            {
+              "locator": "lines:1-69",
+              "path": ".agents/skills/memory/SKILL.md",
+              "sha256": "f8d4587428f9c8ded9f4bfa39cc72971a59c637cf7bfedc176202049807feddc"
+            }
+          ]
+        },
+        {
+          "id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-ontology-owner",
+          "label": "Session maintenance and ontology owner",
+          "definition": "Session maintenance routes eligible ontology work through its existing separately authorized owner and retains pending obligations.",
+          "source_refs": [
+            {
+              "locator": "lines:1-83",
+              "path": ".agents/skills/curate/references/session-maintenance.md",
+              "sha256": "7c5b6bfe00c85ec8ef5ffa3c976654c6f037c15c6d79eb08118de5a0a7b1e93d"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "preserve": [
+    "Explicit manual review and explicit save stay separate. Capture preference and the four reasons keep their actual meanings.",
+    "Required Task memory remains a distinct manager-owned checkpoint before closure. Routine Task and plan closure do not request a second commit review.",
+    "Existing Curator queue, controller, budgets, operational owner routes and opt-outs persist. Preserve Project Director default and all Task ownership gates.",
+    "Use the existing stable role and helper markers. No role pair or index changes while this generation owns the canonical execution.",
+    "No network push, deployment, live scientific publication, new unattended triggers, or dependency installation."
+  ],
+  "qualify": [
+    "Compare each revised rule and every changed governance digest with this exact preimage through receiving routes.",
+    "Update affected operational graph source versions and any altered meaning through the exact separate owner and append prior record history when required. Keep proposed scientific publication separate.",
+    "Use reviewed actual project configuration owner, recover partial adoption from exact pre/post hashes, retain prior policy until candidate skill, owner readbacks and fixture workflow qualify."
+  ]
+}

@@ -2,11 +2,10 @@
 
 <!-- sys4ai:learning-review-v1 -->
 
-This is the single completion entry for memory and an installed compatible
-What Did You Learn module. The module supplies learning judgment; this entry
-coordinates the existing memory publication route. It also accepts explicit
-review or save requests. Do not invoke the learning skill recursively or run
-another capture after this procedure returns.
+Use this shared entry for the memory portion of the commit review, explicitly
+required Task memory, and explicit review or save. A compatible What Did You
+Learn module supplies learning judgment. This entry coordinates the existing
+memory publication route once per selected operation.
 
 New memory installations enable `integration.automatic_capture` by default.
 The setting is a JSON boolean (`true`/`false`); the setting command accepts
@@ -17,6 +16,12 @@ detection. A quiet period is not acceptance; an unavailable interruption or
 compaction signal is an execution limit.
 
 ## Enter once with the actual mode and work boundary
+
+Select one mode below before recall, learning judgment or an owner action.
+For ordinary Task or plan closure, session start or session return, skip this
+checkpoint. Those callers enter here for explicitly required Task memory or
+an explicit review or save request. The project commit workflow owns routine
+review and reuses completed reviews on push and retry.
 
 Identify the real owning project, responsible Director or current confirmed
 Task manager, relevant work unit, source versions and read/write scope. Reuse
@@ -30,11 +35,18 @@ result or publication journal; add no new event ledger.
   regardless of the automatic-capture setting.
 - Explicit save: use normal reviewed `publish` or `supersede` authority. Capture
   off does not prevent this separately requested operation and is not toggled.
-- Automatic checkpoint: check the actual current `capture-status`. Review at
-  substantive completion, a settled accepted decision, clear material correction,
-  significant observed failure or verified reusable success when likely to
-  affect future work. Persist only when enabled, useful, supported and currently
-  authorized. Off prohibits automatic persistence under either skill name.
+- Commit review. Use the selected [project commit workflow](../../project-commit/SKILL.md)
+  to review each source commit once, including eligible catch-up. The memory
+  decision can select a useful supported result, accepted decision, material
+  correction or significant observed failure. Check `capture-status`. Automatic
+  persistence requires an enabled preference, supported evidence and current
+  authority under either skill name.
+- Required Task memory. The confirmed manager acts within its reserved memory
+  scope after verification and before the terminal Task response. Obtain and
+  verify the publication receipt under the current exact grant. With automatic
+  capture off, use a separately authorized reviewed `publish` or `supersede`.
+  Leave the required criterion pending if the save or verified receipt is
+  unavailable. The commit review reuses the Task receipt.
 
 Ordinary status, list, readiness, lookup and inspection-only requests remain
 non-mutating. They publish no note, preserve no new draft file, maintain no
@@ -42,11 +54,6 @@ index, modify no configuration and activate no Task. The manual question is
 not silently reclassified as a material-work checkpoint to permit a save.
 Unsettled clarification remains pending; preserve concise attributed evidence
 at a known handoff only within an already granted evidence/output scope.
-
-For completion, the Director reviews after relevant verification and before
-final handoff. In an explicit Task, the confirmed manager performs the same
-checkpoint after its verification and before committing the terminal Task
-response, while it still owns the execution. No user reminder is needed.
 
 ## Select the compatible review contract
 
@@ -161,10 +168,11 @@ a scoped upgrade; never substitute an "on" readiness claim for that limitation.
 
 ### Curator completion coordination
 
-Curator uses this same completion checkpoint and capture preference; it does not
-create a parallel saver. Deduplicate by exact completion/objective/artifact/source
-identity, coordinate the current Task owner and return only remaining obligations
-for already-repaired findings. Capture off prevents equivalent automatic memory
-or ontology persistence through Curator. Explicit correction retains its own
+Route routine commit-related knowledge catch-up to the next commit workflow
+invocation. Curator retains separately selected maintenance through current
+owners and the session budget. For overlapping work, match exact completion,
+objective, artifact and source identity. Coordinate the current Task owner and
+retain only remaining obligations. Capture off prevents equivalent automatic
+memory or ontology persistence through Curator. Explicit correction retains its
 selected owner authority. Suspected causes remain bounded investigation and later
 benefit stays unobserved until evidence exists.

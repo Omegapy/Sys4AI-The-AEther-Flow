@@ -9,22 +9,27 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:manuscript-aether
 Kind: instance. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-Canonical comprehensive manuscript containing the eight scientific chapters and embedded bibliography.
+The comprehensive Æther-Flow manuscript covers eight scientific chapters and uses the shared APA bibliography.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/15](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/15`
 
 ## Scope and distinctions
 
-Scientific content is retained in the selected TeX. Inventory scientific_status is not_audited_in_initialization; a readable or built document does not prove its scientific claims.
+The accepted edition retains exact reviewed claim correspondence and its stated mathematical obligations.
 
 ## Examples
 
-- TeX: aether-flow-ontology/aether_flow_ontology.tex
-- TeX SHA-256: 80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf
+- Editable Typst: aether-flow-ontology/publication/aether_flow_ontology.typ
 
 ## Relationships
 
 - [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Has PDF companion](has-pdf-companion-601954440332.md) → [Æther-flow Ontology and Relativistic Framework — PDF companion](manuscript-aether-flow-ontology-pdf-20e6de5a1cb8.md) (asserted; approved)
+- [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
 - [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Manuscript belongs to family](manuscript-in-family-e15ca6bc3fc2.md) → [Æther-Flow manuscript family](manuscript-family-bc85055c7947.md) (asserted; approved)
 - [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [describes](describes-d504cf90c8cb.md) → [Bounded research outcome](bounded-research-outcome-4f712ab1dea6.md) (asserted; approved)
   Qualifiers: `{   "scope": "Source-described subject; no new scientific validation" }`
@@ -51,14 +56,17 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_ontology.tex](<../../aether-flow-ontology/aether_flow_ontology.tex>) `lines:169-191` SHA256 `80b23a4020ac3ec299f390520e4ebc033f9df87386e5c34b16a45828d1f692bf` (current)
-- [aether-flow-ontology/README.md](<../../aether-flow-ontology/README.md>) `lines:5-17` SHA256 `7fb54d7ec7fd6df0e3e476cba6e9d5b593089509b1bb1b468b8e8dbe52b7dc91` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/0` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/README.md](<../../aether-flow-ontology/README.md>) `lines:13-13` SHA256 `bb92b30f2fda9f0500d9361b42003093eb6de6047bfb844ae850cb2abcccb347` (current)
+- [aether-flow-ontology/publication/aether_flow_ontology.typ](<../../aether-flow-ontology/publication/aether_flow_ontology.typ>) `lines:34-40` SHA256 `b110a2b580a346d86bfdde8cb3ff5acfb411e372cd7f9cbd59a903ab722a5308` (current)
 
 ## Backlinks
 
 - [Æther-flow Ontology and Relativistic Framework evidence](binding-manuscript-aether-flow-ontology-39b981a6b412.md)
 - [Æther-flow Ontology and Relativistic Framework companion](companion-aether-flow-ontology-19eb9dc19563.md)
+- [Native build input](dependency-aether-flow-ontology-shared-manuscript-bibliograp-ddd9b85b38a5.md)
+- [Native build input](dependency-aether-flow-ontology-shared-native-notation-dea452f30058.md)
+- [Predecessor Typst build input](dependency-aether-flow-ontology-shared-native-paper-template-4696fbf059fd.md)
 - [Æther-flow Ontology and Relativistic Framework family membership](family-member-aether-flow-ontology-f8c7acfb9b72.md)
 - [Æther-flow Ontology and Relativistic Framework discusses bounded research outcome](manuscript-aether-flow-ontology-describes-bounded-research-o-876ad8ff5d42.md)
 - [Æther-flow Ontology and Relativistic Framework discusses effective gr benchmark](manuscript-aether-flow-ontology-describes-effective-gr-bench-09a6e5bc4ed1.md)

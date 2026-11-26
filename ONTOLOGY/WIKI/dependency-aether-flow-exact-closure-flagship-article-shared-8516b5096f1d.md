@@ -20,9 +20,8 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/38](<.
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex>) `lines:1-71` SHA256 `12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/3` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/publication/shared/bibliography.yml](<../../aether-flow-ontology/publication/shared/bibliography.yml>) `lines:1-146` SHA256 `28cb37b30a50ec7a5b78a0d4d0a1acc9850c42697c0949d03cd1f2edbfc97acf` (current)
 
 ## Backlinks
 

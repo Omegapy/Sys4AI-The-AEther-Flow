@@ -9,13 +9,13 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:manuscript-family
 Kind: concept. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-The canonical comprehensive manuscript and eight standalone manuscripts contain the project scientific starting point, adopted GR calculations, stated limitations and proposed research protocol.
+Nine named native research editions share stable PDF destinations and separately retained recovery copies.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/11](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/11`
 
 ## Scope and distinctions
 
-Nine manuscript identities; the comprehensive source contains eight scientific chapters and an embedded bibliography. The standalone papers share a preamble and bibliography. Scientific claims remain in TeX.
+The comprehensive edition covers eight chapters. Current build, visual review, scientific scope and distribution have separate records.
 
 ## Relationships
 
@@ -35,9 +35,9 @@ Nine manuscript identities; the comprehensive source contains eight scientific c
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/README.md](<../../aether-flow-ontology/README.md>) `lines:5-17` SHA256 `7fb54d7ec7fd6df0e3e476cba6e9d5b593089509b1bb1b468b8e8dbe52b7dc91` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/README.md](<../../aether-flow-ontology/README.md>) `lines:11-17` SHA256 `bb92b30f2fda9f0500d9361b42003093eb6de6047bfb844ae850cb2abcccb347` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:7-22` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
 
 ## Backlinks
 

@@ -241,13 +241,15 @@ Children return proposals. Memory supplies no authority, Task activation,
 separate scheduler or new category team. Apply the installed memory integration
 contract and retain real publication receipts, current versions and limitations.
 
-Automatic memory capture defaults on after new memory installation. At
-substantive work completion, evaluate durable findings through the installed
-memory skill's automatic-capture workflow before the final handoff. An explicit
-Task manager receives bounded `MEMORY/` and `control_records/memory/` write scopes
-in its initial reservation when it owns this checkpoint. Preserve user opt-out,
-current authority checks, and accepted evidence; do not require per-note user
-approval already covered by that scope.
+Use the [project commit workflow](AGENTS.md#project-memory) for routine
+knowledge review. Automatic capture defaults on after new memory installation.
+Preserve the actual capture preference, current authority checks and accepted
+evidence. An explicitly required Task memory result needs bounded `MEMORY/` and
+`control_records/memory/` writes in the manager's initial reservation. The
+confirmed manager verifies its receipt before the terminal response through
+the [shared checkpoint](.agents/skills/memory/references/automatic-capture.md).
+The commit review reuses the completed result. A current grant covers its
+reviewed operation without a second per-note approval.
 
 
 ## Curator session checkpoint

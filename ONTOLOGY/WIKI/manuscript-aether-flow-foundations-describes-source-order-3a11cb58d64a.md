@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/147](<
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex>) `lines:1-16` SHA256 `4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513` (current)
+- [aether-flow-ontology/publication/aether_flow_foundations_final.typ](<../../aether-flow-ontology/publication/aether_flow_foundations_final.typ>) `section:title: "Ontology: Foundations",` SHA256 `2953a979b3a1ddb5c270cf74d50facfc6b36bdf59c600b7a05afea31423afb1a` (current)
 
 ## Backlinks
 

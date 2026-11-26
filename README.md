@@ -6,9 +6,11 @@
 
 Last revised: 15 September 2026.
 
-Æther-Flow is a physics research proposal and an AI-assisted research case study. Its scientific goal is to determine whether General Relativity (GR) can be derived from a precisely specified development of the ontology, or whether a proposed route can be ruled out under explicit assumptions. A justified negative result is an acceptable research outcome.
+Could an underlying physical process give rise to the spacetime geometry described by general relativity (GR)? Æther-Flow proposes a four-dimensional physical reality, called the Æther, with an intrinsic order of change. The project asks whether that change can explain the geometry that governs what clocks measure and how light travels.
 
-The project has an installed **Sys4AI** governance foundation for coordinating research roles, tasks, tools, and verification. The ontology supplies the scientific starting point. Sys4AI organizes the investigation; its use does not establish the physical proposal or the capability of an AI model. This repository contains the manuscripts and supporting documentation, not a runnable evaluation system or completed performance results.
+The papers use a separately chosen GR model to calculate what a successful source theory would have to reproduce. Deriving that geometry from the proposed Æther-Flow source remains open. Showing that a particular route fails under its stated assumptions would also advance the research.
+
+Æther-Flow is also a case study in AI-assisted research. Sys4AI coordinates research roles, tasks, tools, and verification so the team can inspect the evidence behind a result. The synthesis article sets out how a future evaluation would be run.
 
 ## The source idea and its present status
 
@@ -45,9 +47,9 @@ The proposed protocol calls for independent checking, recorded sources and assum
 
 ## Reading the manuscripts
 
-Start with the [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) for the comprehensive edition and eight standalone papers. The [legacy comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) opens Part 1. The [complete editable Typst composition](aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ) and [family record](Research/manuscript-family.json) identify the current delivery. The [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
+Start with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence. Read [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) for the source assumptions or the [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) for the conceptual argument and proposed AI evaluation. The technical papers develop the GR reference calculations and explain where they apply.
 
-Start with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence, or the synthesis article for the conceptual argument and AI evaluation design. [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) defines the source proposal. The technical papers supply the adopted GR calculations and their limits.
+The [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) covers the comprehensive edition and eight standalone papers. The [family record](Research/manuscript-family.json) identifies the current delivery alongside the [complete editable Typst composition](aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ). The [legacy comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) opens Part 1, and the [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
 
 ## Project overview video
 

@@ -18,9 +18,9 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/61](<../../O
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-233` SHA256 `7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28` (current)
-- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-72` SHA256 `97924f46aa2518ba2dfb112f851807bd523fc0d1ee22b7ec43caea1f5fbb1eb1` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-256` SHA256 `42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7` (current)
+- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-66` SHA256 `386a64e43141f3e278799add91facf487c6d57a6fc2ae0ebdec77685bcd2f095` (current)
 
 ## Backlinks
 

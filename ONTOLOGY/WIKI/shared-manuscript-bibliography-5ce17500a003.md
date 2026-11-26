@@ -9,7 +9,7 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:shared-manuscript
 Kind: instance. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-The selected bibliography is the shared bibliographic dependency for the eight standalone manuscripts; the comprehensive source embeds the bibliography.
+The current native APA bibliography records the authoritative entries shared by the Typst family. The historical comprehensive TeX source preserves its embedded edition and the standalone TeX sources preserve their earlier shared bibliography.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/14](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/14`
 
@@ -33,15 +33,15 @@ Bibliography membership does not independently establish support for a scientifi
   Qualifiers: `{   "scope": "Build dependency only" }`
 - [Observer Congruences and the Geometry of Flow](manuscript-aether-flow-geometry-42b40279a9ab.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
+- [Æther-flow Ontology and Relativistic Framework](manuscript-aether-flow-ontology-5d11bf2da995.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
 - [Relativistic Recovery and Operational Predictions](manuscript-aether-flow-relativistic-recovery-48b0f1dc7fcc.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [Policies/physics-publication.md](<../../Policies/physics-publication.md>) `lines:1-112` SHA256 `aaa738c0ec248d8587667cf6b95777faa9aca41d8e3246d43519018c53f21394` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/preamble.tex>) `lines:1-71` SHA256 `12da90f3fe519c0db718ab75fcc9b0b5be335bd44a1d8c3e02af2485a9a877b5` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/references.bib](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/shared/references.bib>) `lines:1-75` SHA256 `7ec27f2077e97eb1cf2648e3714dbe459db956443debbf6c2ad98f027aeb8962` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/publication/shared/bibliography.yml](<../../aether-flow-ontology/publication/shared/bibliography.yml>) `lines:1-146` SHA256 `28cb37b30a50ec7a5b78a0d4d0a1acc9850c42697c0949d03cd1f2edbfc97acf` (current)
 
 ## Backlinks
 
@@ -53,4 +53,5 @@ Bibliography membership does not independently establish support for a scientifi
 - [Overview of the Æther-flow Framework dependency](dependency-aether-flow-exact-closure-sequence-overview-share-ee82028adb6d.md)
 - [Ontology: Foundations dependency](dependency-aether-flow-foundations-shared-manuscript-bibliog-a21c9615e7cb.md)
 - [Observer Congruences and the Geometry of Flow dependency](dependency-aether-flow-geometry-shared-manuscript-bibliograp-fdbe2dc9e6f3.md)
+- [Native build input](dependency-aether-flow-ontology-shared-manuscript-bibliograp-ddd9b85b38a5.md)
 - [Relativistic Recovery and Operational Predictions dependency](dependency-aether-flow-relativistic-recovery-shared-manuscri-e129e50d50be.md)

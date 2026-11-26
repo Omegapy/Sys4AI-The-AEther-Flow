@@ -6,12 +6,16 @@
 
 Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-shared-manuscript-preamble`
 
-Kind: binding. Lifecycle: **approved**. Fact classification: asserted.
+Kind: binding. Lifecycle: **deprecated**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
 Exact selected source evidence describing Shared manuscript preamble.
 
 Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/6](<../../ONTOLOGY/bindings/bindings.jsonld>) `/@graph/6`
+
+## Deprecation reason
+
+Historical TeX edition. The Typst family record identifies the selected native dependencies.
 
 ## Relationships
 

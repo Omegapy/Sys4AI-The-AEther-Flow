@@ -27,8 +27,10 @@ bytes alongside the retained-page limit. Read further pages with `--path-offset`
 and the exact current `--snapshot`; changed observations require a fresh first
 page. The result does not establish full source validation or reconciliation.
 
-The live Director acts on eligible pending maintenance in the current session,
-using existing owner APIs. Read-only triage creates no Task. Reuse the current
+The next invocation of the [project commit workflow](../../project-commit/SKILL.md)
+handles routine commit-related knowledge catch-up and reuses completed reviews.
+The live Director acts on separately eligible pending maintenance in the current
+session using existing owner APIs. Read-only triage creates no Task. Reuse the current
 owning Task for dependent work; route a new actionable maintenance objective
 through ordinary Task intake and the existing required role/team workflow. The
 owner retains exact candidate and current-source checks. Preserve original user

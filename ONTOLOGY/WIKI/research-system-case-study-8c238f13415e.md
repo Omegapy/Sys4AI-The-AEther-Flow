@@ -25,9 +25,9 @@ One ontology does not establish general scientific competence; the manuscripts r
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex>) `lines:1-16` SHA256 `d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb` (current)
-- [README.md](<../../README.md>) `lines:7-47` SHA256 `c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [README.md](<../../README.md>) `lines:7-52` SHA256 `b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ>) `section:title: "Æther-flow as an Interpretation\nof General Relativity",` SHA256 `a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269` (current)
 
 ## Backlinks
 

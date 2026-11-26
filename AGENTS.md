@@ -95,12 +95,20 @@ for identical frozen solver packets, scoped publication and material changes.
 Keep learned records in this project's `MEMORY/`; starter setup copies only
 empty capability and never another project's records or runtime.
 
-When project memory is configured with `integration.automatic_capture: true`,
-perform the memory skill's [automatic completion checkpoint](./.agents/skills/memory/references/automatic-capture.md)
-before the final handoff of substantive work. Capture useful new evidence-backed
-findings within current scope without a user reminder. Skip trivial or read-only
-requests and duplicate findings. Respect an explicit opt-out and preserve the
-existing publication, privacy, Task ownership and frozen-input checks.
+Use [$project-commit](./.agents/skills/project-commit/SKILL.md) for local
+commits and [$project-commit-push](./.agents/skills/project-commit-push/SKILL.md)
+when the user also authorizes remote delivery. The commit workflow is the sole
+routine knowledge review entry. It reviews each source commit once, catches up
+pending commits at the next invocation and reuses completed reviews and receipts.
+Task and plan closure and session start or return follow their own workflows.
+
+When a Task explicitly requires memory, its confirmed manager obtains and
+verifies the receipt before the terminal Task response. Follow the required
+Task route in the [shared checkpoint](./.agents/skills/memory/references/automatic-capture.md).
+The commit review reuses that receipt. The configured preference controls
+automatic capture. Explicit review and separately authorized saves remain
+available without a Git change. Preserve publication, privacy, Task ownership
+and frozen-input checks.
 
 
 ## Curator session checkpoint

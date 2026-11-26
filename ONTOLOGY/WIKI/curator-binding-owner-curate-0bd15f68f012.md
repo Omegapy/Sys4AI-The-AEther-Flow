@@ -18,8 +18,8 @@ Canonical edit location: [ONTOLOGY/bindings/curator.jsonld#/@graph/1](<../../ONT
 
 ## Sources
 
-- [Roles/curator-manager/AGENTS.md](<../../Roles/curator-manager/AGENTS.md>) `line:1` SHA256 `e7aa97f641bba5fdcadfecb36e643084ec8e96bb868e4dc67cc9c9d7aa42c610` (current)
-- [Roles/curator-manager/ROLE.md](<../../Roles/curator-manager/ROLE.md>) `line:1` SHA256 `ef9a2cd1e4f106f20a0f7ce082fb7f9865c47ee863ab16ab1829f900518ea8d2` (current)
+- [Roles/curator-manager/AGENTS.md](<../../Roles/curator-manager/AGENTS.md>) `line:1` SHA256 `1e906d251a90b35d53acc62148c8ec5a47bd42b59c706d118fe3b8163faf496b` (current)
+- [Roles/curator-manager/ROLE.md](<../../Roles/curator-manager/ROLE.md>) `line:1` SHA256 `af01107e6947ebfd954713e39202b3f2b3283017f3e319686221625fd34dd785` (current)
 
 ## Backlinks
 

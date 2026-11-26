@@ -15,19 +15,22 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/33](<.
 
 ## Scope and distinctions
 
-Scientific content is retained in the selected TeX. Inventory scientific_status is not_audited_in_initialization; a readable or built document does not prove its scientific claims.
+The accepted edition retains exact reviewed claim correspondence and its stated mathematical obligations.
 
 ## Examples
 
-- TeX: aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex
-- TeX SHA-256: d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb
+- Editable Typst: aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ
 
 ## Relationships
 
 - [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Has PDF companion](has-pdf-companion-601954440332.md) → [Æther-flow as an Interpretation of General Relativity — PDF companion](manuscript-aether-flow-exact-closure-flagship-article-pdf-05b5017bbcf4.md) (asserted; approved)
 - [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
-- [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; approved)
+- [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; deprecated)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
 - [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [Manuscript belongs to family](manuscript-in-family-e15ca6bc3fc2.md) → [Æther-Flow manuscript family](manuscript-family-bc85055c7947.md) (asserted; approved)
 - [Æther-flow as an Interpretation of General Relativity](manuscript-aether-flow-exact-closure-flagship-article-0de22baf10ca.md) → [describes](describes-d504cf90c8cb.md) → [Fixed-assumption audit](fixed-assumption-audit-647e16f32012.md) (asserted; approved)
@@ -43,9 +46,9 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_flagship_article.tex>) `lines:1-16` SHA256 `d3cc0795130812c41cb6a923ef5d596ceb4228e37e57ea9568912183f2ef2fdb` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/3` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:15-15` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ>) `section:title: "Æther-flow as an Interpretation\nof General Relativity",` SHA256 `a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269` (current)
 
 ## Backlinks
 
@@ -53,6 +56,8 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 - [Æther-flow as an Interpretation of General Relativity companion](companion-aether-flow-exact-closure-flagship-article-c15a6f1f68ee.md)
 - [Æther-flow as an Interpretation of General Relativity dependency](dependency-aether-flow-exact-closure-flagship-article-shared-8516b5096f1d.md)
 - [Æther-flow as an Interpretation of General Relativity dependency](dependency-aether-flow-exact-closure-flagship-article-shared-8250321b4819.md)
+- [Native build input](dependency-aether-flow-exact-closure-flagship-article-shared-e3a0f8d0d704.md)
+- [Predecessor Typst build input](dependency-aether-flow-exact-closure-flagship-article-shared-350daff2d275.md)
 - [Æther-flow as an Interpretation of General Relativity family membership](family-member-aether-flow-exact-closure-flagship-article-f284b2f797d3.md)
 - [Æther-flow as an Interpretation of General Relativity discusses fixed assumption audit](manuscript-aether-flow-exact-closure-flagship-article-descri-f13fc9881f27.md)
 - [Æther-flow as an Interpretation of General Relativity discusses open construction](manuscript-aether-flow-exact-closure-flagship-article-descri-7b158e730271.md)

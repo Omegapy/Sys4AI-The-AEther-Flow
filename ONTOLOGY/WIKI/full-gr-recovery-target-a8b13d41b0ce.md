@@ -28,9 +28,9 @@ A selected solution or finite comparison does not establish the full specified t
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_relativistic_recovery.tex>) `lines:1-16` SHA256 `95853bc477d93024262961951721da75ea7b23185d043e47444a42c97e7e0060` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_note.tex>) `lines:25-78` SHA256 `0ba0822738719b25c3354f8c8d3dce4fe2c6fcd0dd4db4f2e9405b93ea9794d1` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:30-70` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
+- [aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ](<../../aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ>) `section:title: "Relativistic Recovery and\nOperational Predictions",` SHA256 `f803bf1bf88416a388f16cbf12794040d2856ecd1d864eb09a0b97b6260035ce` (current)
 
 ## Backlinks
 

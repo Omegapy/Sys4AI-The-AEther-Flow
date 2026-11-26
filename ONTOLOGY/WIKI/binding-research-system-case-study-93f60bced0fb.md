@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/48](<../../O
 
 ## Sources
 
-- [README.md](<../../README.md>) `lines:7-47` SHA256 `c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570` (current)
+- [README.md](<../../README.md>) `lines:7-52` SHA256 `b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca` (current)
 
 ## Backlinks
 

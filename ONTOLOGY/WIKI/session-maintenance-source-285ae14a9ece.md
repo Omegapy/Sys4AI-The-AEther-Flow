@@ -23,7 +23,7 @@ Discovery grants no execution, write or publication authority.
 
 ## Sources
 
-- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-82` SHA256 `fe032cb4e86b80d030073ec45c70fbc84f54871dc1537d7675aba92023cedf44` (current)
+- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-85` SHA256 `3ede43b75c478db658d625e83ea703a8c92046a7dcb5b42386f1e974e76a4988` (current)
 
 ## Backlinks
 

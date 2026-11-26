@@ -18,7 +18,8 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/9](<../../ON
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/0` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/README.md](<../../aether-flow-ontology/README.md>) `lines:13-13` SHA256 `bb92b30f2fda9f0500d9361b42003093eb6de6047bfb844ae850cb2abcccb347` (current)
 
 ## Backlinks
 

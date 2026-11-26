@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/49](<../../O
 
 ## Sources
 
-- [Research/Problems/source-boundary-audit/source-v1/audit.tex](<../../Research/Problems/source-boundary-audit/source-v1/audit.tex>) `lines:22-74` SHA256 `f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/audit-final.typ](<../../Research/Problems/source-boundary-audit/migration-v2/audit-final.typ>) `lines:19-74` SHA256 `42596cf75227f0d03321cf85d87a83cdb7a15f7dfdadac7c3afde8a687070ef0` (current)
 
 ## Backlinks
 

@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/128](<
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_consistency.tex>) `lines:1-16` SHA256 `91d4b231d6a58aaceb44cd0665d6a0a4768e44b1d5cdd04aef46b0bddd2cb7da` (current)
+- [aether-flow-ontology/publication/aether_flow_consistency.typ](<../../aether-flow-ontology/publication/aether_flow_consistency.typ>) `section:title: "Gravitational Degrees of Freedom and Perturbative Consistency",` SHA256 `1469255d6716a1ceae94ec845debf649c3e1b44b89dd57bf71c0065234724645` (current)
 
 ## Backlinks
 

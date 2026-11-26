@@ -23,7 +23,7 @@ Discovery grants no execution, write or publication authority.
 
 ## Sources
 
-- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-72` SHA256 `97924f46aa2518ba2dfb112f851807bd523fc0d1ee22b7ec43caea1f5fbb1eb1` (current)
+- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-66` SHA256 `386a64e43141f3e278799add91facf487c6d57a6fc2ae0ebdec77685bcd2f095` (current)
 
 ## Backlinks
 

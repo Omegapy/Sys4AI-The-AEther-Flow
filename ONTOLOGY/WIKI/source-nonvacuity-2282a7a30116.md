@@ -26,9 +26,9 @@ The retained audit realizes the smooth-manifold clause with R^4 but leaves full 
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [Research/Problems/source-boundary-audit/source-v1/audit.tex](<../../Research/Problems/source-boundary-audit/source-v1/audit.tex>) `lines:22-74` SHA256 `f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b` (current)
-- [README.md](<../../README.md>) `lines:7-47` SHA256 `c7cf23cbd10143f6a866bb8dd90bed1232d47d4831688bc5f9ed595bb5ad3570` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/audit-final.typ](<../../Research/Problems/source-boundary-audit/migration-v2/audit-final.typ>) `lines:19-74` SHA256 `42596cf75227f0d03321cf85d87a83cdb7a15f7dfdadac7c3afde8a687070ef0` (current)
+- [README.md](<../../README.md>) `lines:7-52` SHA256 `b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca` (current)
 
 ## Backlinks
 

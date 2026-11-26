@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/37](<../../O
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_dynamics.tex>) `lines:1-16` SHA256 `78c73ad080899b13ce54834253ce1210372618e7b310ee89fdcab6d33f6e512e` (current)
+- [aether-flow-ontology/publication/aether_flow_dynamics.typ](<../../aether-flow-ontology/publication/aether_flow_dynamics.typ>) `section:title: "Effective Dynamics and Matter Coupling",` SHA256 `9148b1ae78b80a7fd1d941fd03ef0135ed0730c7a9eb31fc10d23a965244f62f` (current)
 
 ## Backlinks
 

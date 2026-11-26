@@ -26,8 +26,8 @@ A prepared native request, captured candidate or accepted review alone is not pu
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-151` SHA256 `7403a13f1d70176a80c5fba0721c4ed02edba3ce764a01c97dad78d1b52d2862` (current)
-- [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-233` SHA256 `7dedd1ef99e2c0f460d4bb23dd6f28cb6c928458ace1bd65d8c38c245af54a28` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-256` SHA256 `42870fd14680c7e73b264d0fd58879ab4ea8ddce92cab6dcd395c418662ed2c7` (current)
 - [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-26` SHA256 `6b8c22d082031a46c7cf702f6e40f4ea33537c8dad2e3bd08cfd91614676f4a7` (current)
 
 ## Backlinks

@@ -230,10 +230,13 @@ scope. Memory lookup and optional capture never activate this Task workflow or
 change its installed selection policy, and unavailable memory does not block
 ordinary Task inspection.
 
-When automatic capture is on, include a bounded memory/evidence write scope in
-the manager reservation. The manager performs the memory skill's automatic
-checkpoint after verification and before its terminal response, using its current
-publication grant. This changes neither the category team nor Task event schema.
+When the Task explicitly requires memory, reserve bounded memory and evidence
+writes for its confirmed manager. After verification and before its terminal
+response, the manager obtains and verifies the required receipt under its
+current publication grant. Follow the [required Task memory route](../memory/references/task-integration.md#automatic-completion-checkpoint).
+The [project commit workflow](../project-commit/SKILL.md) performs routine
+knowledge review and reuses the Task receipt. Preserve the category team and
+existing Task event schema.
 
 ## Explicit Curator Task provenance
 

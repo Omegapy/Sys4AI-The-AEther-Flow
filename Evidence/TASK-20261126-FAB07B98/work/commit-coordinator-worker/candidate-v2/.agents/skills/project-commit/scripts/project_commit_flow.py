@@ -1,0 +1,528 @@
+"""Coordinate scoped project commits and source-bound knowledge review."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import uuid
+
+from project_commit_git import (
+    Checkpoint, Hold, Repository, SHA256, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file,
+)
+
+
+HISTORICAL_SHEAR = "1f444460099ccaa234c45f739df6d6a2e3748886"
+ROLE_FILES = ("Roles/knowledge-curator/AGENTS.md", "Roles/knowledge-curator/ROLE.md")
+CONTEXT_FILES = (*ROLE_FILES, "Policies/agent-markdown.md", "Policies/physics-research.md",
+                 "Policies/physics-publication.md")
+SUBJECT_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
+ACTOR = re.compile(r"/root(?:/[a-z0-9_]+)+")
+
+
+def text_value(value, field, maximum=4000):
+    require(isinstance(value, str) and 0 < len(value.strip()) <= maximum and "\0" not in value,
+            "invalid_input", "Provide a bounded nonempty string.", field=field)
+    return value
+
+
+def hash_value(value, field, *, allow_none=False):
+    require((allow_none and value is None) or isinstance(value, str) and SHA256.fullmatch(value),
+            "invalid_input", "Provide an exact SHA-256 value.", field=field)
+    return value
+
+
+def resolve_destination(repo, name, ref):
+    require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", name),
+            "invalid_remote", "Select one named configured remote.")
+    require(isinstance(ref, str) and ref.startswith("refs/heads/")
+            and repo.run("check-ref-format", ref).returncode == 0,
+            "invalid_remote_ref", "Select the exact destination branch ref.")
+    mirror = repo.run("config", "--get", "--bool", f"remote.{name}.mirror")
+    require(mirror.returncode == 1 or mirror.returncode == 0 and mirror.stdout.strip() == b"false",
+            "remote_mirror", "Select a remote without mirror push enabled.")
+    raw = repo.line("remote", "get-url", "--push", "--all", name).splitlines()
+    require(len(raw) == 1 and raw[0] and not raw[0].startswith("-"),
+            "ambiguous_remote", "The selected remote must have one exact push endpoint.")
+    return {"remote": name, "ref": ref, "endpoint_sha256": digest(os.fsencode(raw[0]))}, raw[0]
+
+
+def observe_destination(repo, endpoint, ref):
+    observed_url = repo.line("ls-remote", "--get-url", "--", endpoint, timeout=20)
+    require(observed_url == endpoint, "remote_rewrite", "The resolved push endpoint would be redirected again.")
+    raw = repo.line("ls-remote", "--refs", "--", endpoint, ref, timeout=45)
+    if not raw:
+        return None
+    rows = raw.splitlines()
+    require(len(rows) == 1 and rows[0].split("\t")[1:] == [ref],
+            "remote_readback", "The selected destination ref could not be identified uniquely.")
+    return repo.oid(rows[0].split("\t")[0])
+
+
+def config_values(repo, key, *location):
+    result = repo.run("config", "--null", *location, "--get-all", key)
+    require(result.returncode in {0, 1}, "remote_config_unavailable",
+            "The selected Git transport configuration could not be read.", setting=key)
+    return tuple(os.fsdecode(value) for value in result.stdout.split(b"\0")[:-1])
+
+
+def lfs_config_values(repo, key):
+    path = safe_file(repo.root, ".lfsconfig")
+    if path.is_file():
+        return config_values(repo, key, "--no-includes", "--file", str(path))
+    for blob in (":.lfsconfig", "HEAD:.lfsconfig"):
+        if repo.run("cat-file", "-e", blob).returncode == 0:
+            return config_values(repo, key, "--no-includes", "--blob", blob)
+    return ()
+
+
+def push_remote(repo, name, endpoint):
+    # An explicit pushurl on a named remote suppresses pushInsteadOf. Passing
+    # the already selected endpoint as a literal can trigger a second rewrite.
+    alias = "sys4ai-project-commit-" + uuid.uuid4().hex
+    prefix = f"remote.{alias}."
+    configuration = [(prefix + "url", endpoint), (prefix + "pushurl", endpoint)]
+    for setting in ("receivepack", "proxy", "proxyAuthMethod", "lfsurl", "lfspushurl"):
+        key = f"remote.{name}.{setting}"
+        values = config_values(repo, key)
+        if setting == "lfsurl" and not values:
+            values = lfs_config_values(repo, key)
+        configuration.extend((prefix + setting, value) for value in values)
+    return alias, configuration
+
+
+def valid_followup(cp, source):
+    from project_commit_proof import verify_followup
+    return verify_followup(cp.repo, cp.project, source)
+
+
+def source_complete(cp, source, head):
+    row = cp.state["reviews"].get(source)
+    result = row.get("completion") if row else None
+    if not result:
+        return False
+    followup = result["followup"]
+    return followup is None or valid_followup(cp, followup) and cp.repo.ancestor(followup, head)
+
+
+def queued(cp):
+    binding = cp.run_binding()
+    _, head = cp.repo.head()
+    cutoff = cp.state["baseline"]
+    require(cp.repo.ancestor(cutoff, head), "baseline_unreachable",
+            "The recorded rollout baseline is outside the current branch history.", baseline=cutoff, head=head)
+    commits = cp.repo.descendants(cutoff, head)
+    if binding.get("replay"):
+        replay = binding["replay"]
+        require(cp.repo.ancestor(replay, head), "historical_source_unreachable",
+                "The selected historical source is outside the current branch history.", source=replay)
+        if replay not in commits:
+            commits.insert(0, replay)
+    return [commit for commit in commits if not valid_followup(cp, commit)]
+
+
+def context_files(repo):
+    return {relative: digest(file_bytes(safe_file(repo.root, relative), limit=500_000))
+            for relative in CONTEXT_FILES}
+
+
+def frozen_packet(cp, source):
+    repo = cp.repo
+    binding = cp.run_binding()
+    info = repo.commit_info(source)
+    differences = [{"parent": parent, "changes": repo.diff(parent, source)}
+                   for parent in info["parents"] or [None]]
+    paths = sorted({row["path"] for difference in differences for row in difference["changes"]})
+    return {"schema_version": 1, "project_id": cp.project, "branch": binding["branch"],
+            "worktree": cp.worktree_key, "baseline": cp.state["baseline"],
+            **info, "differences": differences, "paths": paths, "context_files": context_files(repo)}
+
+
+def review_row(cp, source):
+    cp.repo.oid(source)
+    require(source in queued(cp), "source_not_selected", "The source commit is outside the selected review queue.", source=source)
+    row = cp.state["reviews"].get(source)
+    require(row and row["packet"]["worktree"] == cp.worktree_key,
+            "review_missing", "Reserve this source's review in the current worktree first.", source=source)
+    return row
+
+
+def verified_packet(cp, row):
+    packet = row["packet"]
+    require(digest(encode(packet)) == row["packet_sha256"] and frozen_packet(cp, packet["source"]) == packet,
+            "review_stale", "The selected committed packet or role/policy inputs changed.", source=packet["source"])
+    return packet
+
+
+def begin(cp, args):
+    repo = cp.repo
+    branch, parent = repo.head()
+    repo.oid(args.baseline)
+    require(repo.ancestor(args.baseline, parent), "baseline_unreachable",
+            "Select the approved reachable rollout baseline.", baseline=args.baseline, head=parent)
+    initial = cp.state["baseline"]
+    require(initial in (None, args.baseline), "baseline_changed",
+            "An existing checkpoint already binds the rollout baseline.", baseline=initial)
+    require((args.mode == "push") == bool(args.remote and args.ref)
+            and (args.mode == "push" or not (args.remote or args.ref)),
+            "push_selection", "The push invocation requires an explicit remote and ref.")
+    require(bool(args.selection) == bool(args.message), "invalid_selection",
+            "An exact selection and its approved commit message are supplied together.")
+    replay = HISTORICAL_SHEAR if args.replay else None
+    previous = cp.state["worktrees"].get(cp.worktree_key)
+    transaction = cp.state["git_transaction"]
+    if transaction is not None:
+        require(previous and previous["branch"] == branch,
+                "git_transaction_pending", "Resume the recorded Git operation on its original worktree branch.")
+        result = cp.resume_commit()
+        cp.finish_commit(result)
+        branch, parent = repo.head()
+    else:
+        result = None
+    if previous and previous["branch"] == branch and previous.get("replay"):
+        prior = cp.state["reviews"].get(previous["replay"], {})
+        if not prior.get("completion"):
+            replay = previous["replay"]
+    if replay:
+        require(repo.ancestor(replay, parent), "historical_source_unreachable",
+                "The exact historical shear commit is outside this branch.", source=replay)
+    destination = resolve_destination(repo, args.remote, args.ref)[0] if args.mode == "push" else None
+    binding = {"branch": branch, "mode": args.mode, "replay": replay, "destination": destination}
+    if previous and previous.get("destination") == destination and previous["branch"] == branch and previous.get("last_push"):
+        binding["last_push"] = previous["last_push"]
+    cp.state["baseline"] = args.baseline
+    cp.state["worktrees"][cp.worktree_key] = binding
+    cp.save()
+    if args.selection:
+        selection = load_json(Path(args.selection))
+        require(isinstance(selection.get("entries"), list) and all(isinstance(e, dict) for e in selection["entries"]),
+                "invalid_selection", "The selection requires a list of exact file entries.")
+        text_value(args.message, "message", 100_000)
+        request = digest(encode({"selection": selection, "message": args.message}))
+        existing = next((item for item in cp.state["published_git"]
+                         if item["kind"] == "source" and item["request"] == request
+                         and item["branch"] == branch and repo.ancestor(item["source"], parent)), None)
+        if existing is None:
+            existing = cp.commit(selection, args.message, kind="source")
+            if existing is not None:
+                cp.finish_commit(existing)
+        result = existing or result
+    return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
+
+
+def next_review(cp):
+    for source in queued(cp):
+        row = cp.state["reviews"].get(source)
+        if row and row.get("decision"):
+            continue
+        if not row:
+            packet = frozen_packet(cp, source)
+            row = {"packet": packet, "packet_sha256": digest(encode(packet)), "token": uuid.uuid4().hex,
+                   "native": None, "decision": None, "actions": {}, "completion": None}
+            cp.state["reviews"][source] = row
+            cp.save()
+        verified_packet(cp, row)
+        return {"status": "review_running" if row["native"] else "review_reserved",
+                **{k: row[k] for k in ("packet", "packet_sha256", "token", "native")}}
+    return {"status": "no_review_needed", **overview(cp)}
+
+
+def native_file(path, tool):
+    value = load_json(Path(path))
+    require(value.get("tool") == tool and isinstance(value.get("result"), dict),
+            "native_receipt", "Record the actual native tool result for this handoff.", expected_tool=tool)
+    return value
+
+
+def review_lease(cp, args):
+    row = review_row(cp, args.source)
+    verified_packet(cp, row)
+    require(row["token"] == args.token, "review_lease", "The supplied token does not select the current review.")
+    return row
+
+
+def reviewer_start(cp, args):
+    row = review_lease(cp, args)
+    launch = native_file(args.receipt, "collaboration.spawn_agent")
+    actor = launch["result"].get("task_name")
+    require(isinstance(actor, str) and ACTOR.fullmatch(actor) and actor.rsplit("/", 1)[-1] == f"knowledge_{args.token}",
+            "native_receipt", "The actual launch must use the reserved knowledge reviewer task name.",
+            expected_name=f"knowledge_{args.token}")
+    reads = load_json(Path(args.role_reads))
+    expected = {p: row["packet"]["context_files"][p] for p in ROLE_FILES}
+    require(reads == {"actor": actor, "role_files": expected}, "role_reads",
+            "Record the reviewer's actual reads of both frozen role files.")
+    observed = {"actor": actor, "launch": launch, "role_reads": reads}
+    require(row["native"] in (None, observed), "review_assigned",
+            "The reservation already has a different actual native receipt.")
+    row["native"] = observed
+    cp.save()
+    return {"status": "review_running", "source": args.source, "actor": actor}
+
+
+def evidence(cp, packet, ref):
+    require(isinstance(ref, dict) and set(ref) == {"revision", "path", "sha256", "locator"},
+            "review_evidence", "Supply the exact committed revision, path, SHA-256, and line locator.")
+    revision = cp.repo.oid(ref["revision"])
+    require(revision in {packet["source"], *packet["parents"]}, "review_evidence",
+            "Use the source commit or one of its bound parents.")
+    path = path_name(ref["path"])
+    entries = cp.repo.tree_entries(revision, [path])
+    entry = entries.get(path)
+    require(entry and entry.mode in {"100644", "100755"}, "review_evidence",
+            "The cited committed file is missing or is not ordinary source.", path=path)
+    raw = cp.repo.blob(entry)
+    require(digest(raw) == hash_value(ref["sha256"], "evidence.sha256"), "review_evidence",
+            "The cited revision bytes differ from the supplied SHA-256.", path=path)
+    locator = text_value(ref["locator"], "evidence.locator", 300)
+    line = re.fullmatch(r"lines?[: ]([1-9][0-9]*)(?:-([1-9][0-9]*))?", locator)
+    if line:
+        start, end = int(line[1]), int(line[2] or line[1])
+        require(start <= end <= len(raw.splitlines()), "review_evidence",
+                "The exact cited lines are unavailable.", path=path)
+    elif locator.startswith("section:"):
+        require(locator[8:].strip() and locator[8:].strip().encode() in raw, "review_evidence",
+                "The exact cited section is unavailable.", path=path)
+    elif locator.startswith("json:"):
+        value = json.loads(raw)
+        for part in locator[5:].strip("/").split("/") if locator[5:].strip("/") else []:
+            part = part.replace("~1", "/").replace("~0", "~")
+            value = value[int(part)] if isinstance(value, list) and part.isdecimal() else value[part]
+    else:
+        raise Hold("review_evidence", "Cite an exact line, section or JSON pointer.", path=path)
+
+
+def decision_shape(cp, packet, decision):
+    subjects = decision.get("subjects")
+    require(set(decision) == {"source", "packet_sha256", "actor", "subjects"}
+            and isinstance(subjects, list), "review_shape", "Return the actor and individual subject decisions.")
+    covered = set()
+    ids = set()
+    for subject in subjects:
+        require(isinstance(subject, dict) and set(subject) == {"id", "scope", "paths", "evidence", "memory", "ontology", "wiki"},
+                "review_shape", "Each subject requires scope, changed paths, evidence, and three dispositions.")
+        sid = text_value(subject["id"], "subject.id", 80)
+        require(SUBJECT_ID.fullmatch(sid) and sid not in ids, "review_shape", "Use a unique subject identifier.")
+        ids.add(sid)
+        text_value(subject["scope"], "subject.scope")
+        paths = subject["paths"]
+        require(isinstance(paths, list) and len(paths) == len(set(paths)) and paths
+                and set(paths) <= set(packet["paths"]) and not (set(paths) & covered),
+                "review_coverage", "Subjects must partition the exact changed paths.", subject=sid)
+        covered.update(paths)
+        refs = subject["evidence"]
+        require(isinstance(refs, list), "review_evidence", "Supply committed evidence or identify why it is unavailable.")
+        for ref in refs:
+            evidence(cp, packet, ref)
+        options = {"memory": {"none", "reuse", "publish", "supersede", "blocked"},
+                   "ontology": {"none", "publish", "blocked"}, "wiki": {"none", "refresh", "blocked"}}
+        for component, acceptable in options.items():
+            value = subject[component]
+            require(isinstance(value, dict) and value.get("decision") in acceptable,
+                    "review_decision", "Use an explicit supported knowledge disposition.", component=component, subject=sid)
+            text_value(value.get("reason"), f"{component}.reason")
+        memory = subject["memory"]
+        if memory["decision"] in {"publish", "supersede", "reuse"}:
+            require(refs, "review_evidence", "A memory result needs exact committed evidence.", subject=sid)
+        if memory["decision"] in {"reuse", "supersede"}:
+            note = path_name(memory.get("note"))
+            require(note.startswith("MEMORY/"), "review_memory", "Select the exact existing memory record.", subject=sid)
+            hash_value(memory.get("sha256"), "memory.sha256")
+        ontology = subject["ontology"]
+        if ontology["decision"] == "publish":
+            text_value(ontology.get("question"), "ontology.question")
+            affected = ontology.get("affected_ids")
+            require(isinstance(affected, list) and affected and all(isinstance(value, str) and value for value in affected)
+                    and len(set(affected)) == len(affected), "review_ontology", "Select the exact affected ontology IDs.")
+            source_refs = ontology.get("sources")
+            require(isinstance(source_refs, list) and source_refs, "review_ontology", "Select an exact primary source.")
+            for ref in source_refs:
+                require(ref in refs and not ref["path"].startswith(("MEMORY/", "ONTOLOGY/WIKI/")),
+                        "review_ontology", "Use an admitted primary source from the frozen evidence.")
+    require(covered == set(packet["paths"]), "review_coverage", "Review all changed paths in the frozen packet.")
+
+
+def record_review(cp, args):
+    row = review_lease(cp, args)
+    require(row["native"], "review_unstarted", "Record the actual native launch and role reads first.")
+    result = native_file(args.receipt, "collaboration.list_agents")
+    actor = row["native"]["actor"]
+    agents = result["result"].get("agents")
+    observed = [a for a in agents if a.get("agent_name") == actor] if isinstance(agents, list) else []
+    require(len(observed) == 1 and isinstance(observed[0].get("agent_status"), dict)
+            and "completed" in observed[0]["agent_status"], "review_running",
+            "The launched reviewer has no observed native completion.")
+    raw_decision = file_bytes(Path(args.decision), limit=32_000_000)
+    decision = decode_json(raw_decision)
+    require(isinstance(decision, dict), "review_shape", "The delivered decision must be a JSON object.")
+    require(decision.get("source") == args.source and decision.get("packet_sha256") == row["packet_sha256"]
+            and decision.get("actor") == actor, "review_mismatch", "The decision differs from the assigned actor or frozen source.")
+    decision_shape(cp, row["packet"], decision)
+    sha = digest(encode(decision))
+    raw_sha = digest(raw_decision)
+    completion = observed[0]["agent_status"]["completed"]
+    require(isinstance(completion, str) and (sha in completion or raw_sha in completion),
+            "review_delivery_unbound", "The actual native completion must cite the exact delivered decision SHA-256.")
+    require(row["decision"] in (None, decision), "review_already_recorded",
+            "The source already has a different accepted review.")
+    row.update(decision=decision, decision_sha256=sha,
+               native_completion=observed[0], native_completion_sha256=digest(encode(result)))
+    cp.save()
+    return {"status": "review_recorded", "source": args.source, "actor": actor,
+            "decision_sha256": row["decision_sha256"], "decisions": decision["subjects"]}
+
+
+def source_status(row):
+    if not row:
+        return {"status": "review_pending"}
+    return {"status": "complete" if row.get("completion") else "reviewed" if row["decision"] else
+            "review_running" if row["native"] else "review_reserved",
+            "packet_sha256": row["packet_sha256"], "actor": row["native"]["actor"] if row["native"] else None,
+            "decisions": row["decision"]["subjects"] if row["decision"] else [],
+            "actions": {key: {k: v for k, v in action.items() if k in ("status", "result", "changes")}
+                        for key, action in row["actions"].items()},
+            "completion": row["completion"]}
+
+
+def overview(cp):
+    branch, head = cp.repo.head()
+    sources = [{"source": source, **source_status(cp.state["reviews"].get(source))} for source in queued(cp)]
+    for row in sources:
+        if row["status"] == "complete" and not source_complete(cp, row["source"], head):
+            row["status"] = "followup_unreachable"
+    return {"branch": branch, "head": head, "baseline": cp.state["baseline"], "sources": sources,
+            "ready": all(r["status"] == "complete" for r in sources)}
+
+
+def push(cp):
+    binding = cp.run_binding()
+    require(binding["mode"] == "push", "push_not_requested", "Use a selected push skill invocation to deliver work.")
+    _, head = cp.repo.head()
+    destination = binding["destination"]
+    require(not cp.state["git_transaction"], "git_transaction_pending", "Reconcile the saved Git operation before pushing.")
+    try:
+        resolved, endpoint = resolve_destination(cp.repo, destination["remote"], destination["ref"])
+        require(resolved == destination, "remote_changed", "The configured push endpoint changed after selection.")
+        alias, configuration = push_remote(cp.repo, destination["remote"], endpoint)
+        before = observe_destination(cp.repo, endpoint, destination["ref"])
+    except Hold as exc:
+        raise Hold("push_readback_pending", "The push destination could not be observed. Local commits remain available.",
+                   head=head, destination=destination, cause=exc.result["code"]) from exc
+    if before is not None:
+        result = cp.repo.run("cat-file", "-e", before + "^{commit}")
+        require(result.returncode == 0 and cp.repo.ancestor(before, head), "push_non_fast_forward",
+                "The destination is outside the local reviewed ancestry. Local commits remain available.",
+                head=head, observed=before, destination=destination)
+        outgoing = cp.repo.descendants(before, head)
+    else:
+        outgoing = cp.repo.line("rev-list", "--topo-order", "--reverse", head).splitlines()
+    cutoff = cp.state["baseline"]
+    # The authorized rollout cutoff covers predecessors and any side history already
+    # reachable through it. Each outgoing post-cutoff object needs exact evidence.
+    post_cutoff = set(cp.repo.descendants(cutoff, head))
+    replay = binding.get("replay")
+    needed = [commit for commit in outgoing if (commit in post_cutoff or commit == replay) and not valid_followup(cp, commit)]
+    if replay and replay not in needed:
+        needed.append(replay)
+    pending = [commit for commit in needed if not source_complete(cp, commit, head)]
+    require(not pending, "push_review_pending", "Complete the required review and knowledge steps for the outgoing range.",
+            pending=pending, head=head, destination=destination)
+    if before == head:
+        result = {"status": "delivered", "destination": destination, "observed_commit": head, "outgoing": []}
+        binding["last_push"] = result
+        cp.save()
+        return result
+    require(cp.repo.head() == (binding["branch"], head), "branch_changed", "The selected branch moved before pushing.")
+    require(os.environ.get("GIT_LFS_SKIP_PUSH", "").lower() not in {"1", "true", "yes", "on"},
+            "push_hooks_disabled", "Restore the normal Git LFS push hook environment before delivering this range.")
+    journal = {"status": "started", "head": head, "before": before, "destination": destination, "outgoing": outgoing}
+    binding["last_push"] = journal
+    cp.save()
+    exit_code = None
+    try:
+        result = cp.repo.run("push", "--porcelain", "--no-follow-tags", "--",
+                             alias, f"{head}:{destination['ref']}", timeout=180, configuration=configuration)
+        exit_code = result.returncode
+    except Hold as exc:
+        journal["push_error"] = exc.result["code"]
+        cp.save()
+    try:
+        observed = observe_destination(cp.repo, endpoint, destination["ref"])
+    except Hold as exc:
+        journal.update(status="readback_pending", exit_code=exit_code, readback_error=exc.result["code"])
+        cp.save()
+        raise Hold("push_readback_pending", "The destination readback is unavailable. Local commits remain available.",
+                   **{k: v for k, v in journal.items() if k != "status"}) from exc
+    journal.update(status="delivered" if observed == head else "rejected", exit_code=exit_code, observed_commit=observed)
+    cp.save()
+    if observed != head:
+        raise Hold("push_rejected", "The selected commit is absent at the destination. Local commits remain available.",
+                   **{k: v for k, v in journal.items() if k != "status"})
+    return journal
+
+
+def arguments(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project-root", required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser("begin")
+    command.add_argument("--mode", choices=("local", "push"), required=True)
+    command.add_argument("--baseline", required=True)
+    command.add_argument("--selection")
+    command.add_argument("--message")
+    command.add_argument("--replay", choices=("shared-shear-cone",))
+    command.add_argument("--remote")
+    command.add_argument("--ref")
+    commands.add_parser("status")
+    commands.add_parser("next-review")
+    for name in ("reviewer-start", "record-review"):
+        command = commands.add_parser(name)
+        command.add_argument("source")
+        command.add_argument("--token", required=True)
+        command.add_argument("--receipt", required=True)
+        command.add_argument("--role-reads" if name == "reviewer-start" else "--decision", required=True)
+    command = commands.add_parser("advance")
+    command.add_argument("source")
+    command.add_argument("--action")
+    commands.add_parser("push")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = arguments(argv)
+    try:
+        repo = Repository(args.project_root)
+        identity = load_json(safe_file(repo.root, "project.json"))
+        project = text_value(identity.get("project_id"), "project_id", 200)
+        cp = Checkpoint(repo, project)
+        with cp.locked():
+            if args.command == "begin":
+                value = begin(cp, args)
+            elif args.command == "status":
+                value = {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
+            elif args.command == "next-review":
+                value = next_review(cp)
+            elif args.command == "reviewer-start":
+                value = reviewer_start(cp, args)
+            elif args.command == "record-review":
+                value = record_review(cp, args)
+            elif args.command == "advance":
+                from project_commit_owners import advance
+                value = advance(cp, args)
+            else:
+                value = push(cp)
+    except Hold as exc:
+        value = exc.result
+    except (AttributeError, IndexError, KeyError, ValueError, TypeError, UnicodeError, OSError) as exc:
+        value = {"status": "pending", "code": "invalid_or_unavailable_input",
+                 "message": "A required input is malformed or unavailable. Inspect the selected files and checkpoint.",
+                 "error_type": type(exc).__name__}
+    print(json.dumps(value, ensure_ascii=True, sort_keys=True))
+    return 1 if value.get("status") == "pending" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

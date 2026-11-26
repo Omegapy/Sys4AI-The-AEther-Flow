@@ -1,0 +1,154 @@
+{
+  "archive_baseline_sha256": "614ddb8d5a39c55f8c7d517798b2d616f592c1a189858f0b4770b36d3fed591b",
+  "assignment_id": "commit-coordinator-worker",
+  "assignment_input_revision": 47,
+  "candidate_root": "candidate-v2",
+  "changed_files": [
+    {
+      "before_sha256": "b04def7f9656aea800f58d0e86ebd475da47c9494ca6fff352943bd8b67f2ea0",
+      "path": ".agents/skills/project-commit/scripts/project_commit_flow.py",
+      "sha256": "84d3ab83e9edb627a16b3d012a661d108fbe8463347f9dc0710f80a38a413119"
+    },
+    {
+      "before_sha256": "d18b4420a729f945ec031c01f5fc85ff7ba94784acd48eb6845f5fccd690ac93",
+      "path": ".agents/skills/project-commit/scripts/project_commit_git.py",
+      "sha256": "216e5fb4e4034c38b22aee33ea03589eba144c427ba7d10e18640a69c1b0b10f"
+    },
+    {
+      "before_sha256": "ce9dfa737ddf61ef7964c34f5bc5b3ead1e3889f39f39edf3c77a4fea9905f1f",
+      "path": "tests/test_project_commit.py",
+      "sha256": "f3fc2753d6c642bfd67c3884275bedecc781f43268d762e67f948441174a1b8d"
+    }
+  ],
+  "collaboration_checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "coverage": "Real disposable local bare ref, receive-pack and Git LFS behavior, archived input verification, and exact frozen review packet compatibility.",
+  "execution_id": "project-commit-FAB07B98-g1",
+  "files": [
+    {
+      "path": ".agents/skills/project-commit/SKILL.md",
+      "sha256": "c8349f10de48cac10448667cfc6f1dd3d9fdb7c01913fa6b9dbecdc9c7778a0a"
+    },
+    {
+      "path": ".agents/skills/project-commit/references/coordinator.md",
+      "sha256": "bc008be746d5598c1eaaa16a091f3bc442b51490f052856d52c942127e5a0101"
+    },
+    {
+      "path": ".agents/skills/project-commit/scripts/project_commit_flow.py",
+      "sha256": "84d3ab83e9edb627a16b3d012a661d108fbe8463347f9dc0710f80a38a413119"
+    },
+    {
+      "path": ".agents/skills/project-commit/scripts/project_commit_git.py",
+      "sha256": "216e5fb4e4034c38b22aee33ea03589eba144c427ba7d10e18640a69c1b0b10f"
+    },
+    {
+      "path": ".agents/skills/project-commit/scripts/project_commit_owners.py",
+      "sha256": "c4662a71a2cbb4fc0bacf2b030e97d720aef02be4037668eca9f27bea2e9be6f"
+    },
+    {
+      "path": ".agents/skills/project-commit/scripts/project_commit_proof.py",
+      "sha256": "17b26622ea4cf18f831f079ad3d1fb7c695d6f8dec959baadb5c555f4429712d"
+    },
+    {
+      "path": ".agents/skills/project-commit-push/SKILL.md",
+      "sha256": "a7d0b47f6c2b5114710aa2e30728c1246e3db6f3788c7a44bf17463d000fb853"
+    },
+    {
+      "path": "tests/test_project_commit.py",
+      "sha256": "f3fc2753d6c642bfd67c3884275bedecc781f43268d762e67f948441174a1b8d"
+    },
+    {
+      "path": "tools/project_commit.py",
+      "sha256": "b58c50ee4dd99f5e498bf8e5025e2582aaa49e03d700a6e81a35c7ba511b5d4c"
+    }
+  ],
+  "focused_tests": {
+    "added_tests": [
+      "test_push_preserves_named_receivepack_and_lfs_urls",
+      "test_push_suppresses_second_push_only_rewrite"
+    ],
+    "log": {
+      "path": "focused-tests-v2.log",
+      "sha256": "5234a28b6af13d00c443b39b2eea9e2d3a4f0f18f137784c402d5470fede7768"
+    },
+    "passed": 21,
+    "previous_tests_passed": 19
+  },
+  "frozen_packet": {
+    "evidence": {
+      "path": "frozen-packet-v2-check.json",
+      "sha256": "7a839e6789ab0e922219d18a94c147b99b0ab28cc38eacc3a03ac4616b2886e6"
+    },
+    "sha256": "489fda8b31ac40b4501aff9c42c72e73081f4feed4a5422c86e3f5143c6d326e"
+  },
+  "generation": 1,
+  "limits": [
+    "The normal pre-push hook receives the command-scoped alias and exact selected endpoint. The installed Git LFS hook was exercised. Custom hooks that require the original remote name were outside this fixture.",
+    "The remote proxy settings are carried into the command-scoped alias. The transport checks used local paths. HTTP proxy operation and index/HEAD fallback of missing worktree .lfsconfig were outside the runtime fixtures.",
+    "The manager retains live adoption and production operations. All observed ref updates occurred in worker-owned local fixtures."
+  ],
+  "manifest": {
+    "path": "candidate-interface-v2.json",
+    "sha256": "0cce5c4143f94ee6cf18b4c21235637c0b09bdcb6384d128f2efc56986730e36"
+  },
+  "original_reproduction": {
+    "log": {
+      "path": "endpoint-v1-reproduction.log",
+      "sha256": "7919f2dd14b36820a1ea7ed33136747a56e08b14e9e39ef39a402aa035b85f9c"
+    },
+    "refs": {
+      "fetch_rewrite_hold": "remote_rewrite",
+      "other_ref": "e358149931de62a24401ecb6a87c330f2eb7e67d",
+      "result_code": "push_rejected",
+      "reviewed": "e358149931de62a24401ecb6a87c330f2eb7e67d",
+      "selected_ref": "e3e4d7ad80e582daa4b2d1bc58f303b3060a078f",
+      "status": "pending",
+      "unchanged_git_config": true,
+      "unchanged_other": "e3e4d7ad80e582daa4b2d1bc58f303b3060a078f"
+    }
+  },
+  "owner_observation_sha256": "52d7bb3667adffd9492cc4f54758b3d93dcc2d0b4c910259635c7a9297cddcbc",
+  "protected_original": {
+    "delivery": {
+      "path": "delivery.json",
+      "sha256": "9fb735a47d33673a86eaaec5194b6fb87eb9ab4e6ef7120c64f38ff0dd49a37a"
+    },
+    "focused_tests": {
+      "path": "focused-tests.log",
+      "sha256": "68388f70fa11d01b61ddc843af212988482100df6503d4d238fd23df709db62c"
+    },
+    "manifest": {
+      "path": "candidate-interface.json",
+      "sha256": "b03715ae17dc5027b7b0bfd659838c8eee01665d358eeb4a594b40d9fc013dca"
+    }
+  },
+  "real_receivepack_and_lfs": {
+    "configured_receivepack_rejected": "push_rejected",
+    "lfs_push_override_object": "e75cbb0ec4b7611b04c70baaad17bf7c2ba0fdf4f9c0b26aa62f889afeb741e1",
+    "ordinary_hook_unchanged": true,
+    "retry_ref": "3e508120ef20d91b4d1b1e16e114fa04f172b7f4",
+    "selected_ref": "c9261c74ce592704c10b14e4d31fddac13d959f0",
+    "tracked_lfs_url_object": "d58bc70fe70220bbea430c8246857df693ce94902cef77a573225a27f28b7b05"
+  },
+  "retained_input_revalidation": {
+    "path": "retained-input-check.json",
+    "sha256": "1759f91ed114900ab954d832829304402dfd095e31848aec43f681d948b0f051"
+  },
+  "schema_version": 1,
+  "status": "candidate-tested",
+  "successor_ref_readback": {
+    "fetch_rewrite_hold": "remote_rewrite",
+    "other_ref": "cd7794cfb4d38f96b186283d8eabdf23999edd5d",
+    "result_code": null,
+    "reviewed": "fc704073741883fa07cfc8615942bbd5fee72dab",
+    "selected_ref": "fc704073741883fa07cfc8615942bbd5fee72dab",
+    "status": "delivered",
+    "unchanged_git_config": true,
+    "unchanged_other": "cd7794cfb4d38f96b186283d8eabdf23999edd5d"
+  },
+  "task_id": "TASK-20261126-FAB07B98",
+  "toolchain": {
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "git_lfs": "git-lfs/3.7.1 (GitHub; darwin arm64; go 1.25.3)",
+    "python": "3.12.13"
+  }
+}

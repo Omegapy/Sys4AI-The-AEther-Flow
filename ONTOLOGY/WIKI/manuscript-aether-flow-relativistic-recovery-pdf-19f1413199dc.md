@@ -15,16 +15,12 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/69](<.
 
 ## Scope and distinctions
 
-The PDF location and edition hash are inventory facts. Per-document build and visual status are reported as current_compatible_build and every_page_reviewed_current; the inventory-level delivery_limit also withholds a current-delivery assertion. This proposal does not resolve that disclaimer or requalify the PDF.
+The family record tracks the current local PDF and its exact review. Scientific and distribution statuses have separate records.
 
 ## Examples
 
-- Canonical companion: aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_relativistic_recovery.pdf
-- Recorded delivery edition: Verification/aether-initialization/TASK-20261002-B64A749D/work/AETHER-CORPUS/delivery/editions/corpus-v1-ffceb1105c4543e4bdd235e45cadb3b1/documents/aether-flow-relativistic-recovery/document.pdf
-- Recorded delivery PDF SHA-256: 8948b90f7f9cd4ab237eff3e0d43f401d7a6f897ed628bfd0d55301aca7210fa
-- Historical original: Verification/aether-initialization/research-records/original-pdfs/aether-flow-relativistic-recovery.pdf
-- Historical original SHA-256: 500f544af75a16d667cf9bd738fe27e342dee7ac6f63aa0a9a9a91da98c52622
-- Historical original status: historical_unqualified
+- Canonical PDF: aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_relativistic_recovery.pdf
+- Preserved original: Verification/aether-initialization/research-records/original-pdfs/aether-flow-relativistic-recovery.pdf
 
 ## Relationships
 
@@ -32,7 +28,8 @@ The PDF location and edition hash are inventory facts. Per-document build and vi
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/8` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:20-20` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
 
 ## Backlinks
 

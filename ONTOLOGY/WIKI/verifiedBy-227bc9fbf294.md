@@ -22,3 +22,5 @@ Canonical edit location: [ONTOLOGY/modules/sys4ai-core/1.0.0/core.jsonld#/@graph
 
 ## Backlinks
 
+- [Exact proof evidence for idempotent](projector-idempotent-formal-evidence-b7a691ce2b52.md)
+- [Exact proof evidence for orthogonal](projector-orthogonal-formal-evidence-421432d5a1af.md)

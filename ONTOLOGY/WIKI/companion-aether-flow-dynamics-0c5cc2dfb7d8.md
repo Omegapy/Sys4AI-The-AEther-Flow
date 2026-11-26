@@ -9,7 +9,7 @@ Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:companion-aether-
 Kind: relation. Lifecycle: **approved**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
-The inventory pairs the selected TeX entrypoint with the named canonical PDF and separately recorded delivery edition.
+The family pairs the editable Typst source and canonical PDF.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/29](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/29`
 
@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/29](<.
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/2` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
 
 ## Backlinks
 

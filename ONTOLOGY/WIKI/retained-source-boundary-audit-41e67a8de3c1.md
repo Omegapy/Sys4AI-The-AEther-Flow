@@ -19,8 +19,8 @@ The result record reports checked_within_stated_scope scientific review, support
 
 ## Examples
 
-- Editable statement: Research/Problems/source-boundary-audit/source-v1/audit.tex
-- Result record: Research/Problems/source-boundary-audit/results.json
+- Editable Typst: Research/Problems/source-boundary-audit/migration-v2/audit-final.typ
+- Typed result: Research/Problems/source-boundary-audit/migration-v2/results.json
 
 ## Relationships
 
@@ -41,8 +41,8 @@ The result record reports checked_within_stated_scope scientific review, support
 
 ## Sources
 
-- [Research/Problems/source-boundary-audit/results.json](<../../Research/Problems/source-boundary-audit/results.json>) `json:/results/0` SHA256 `5e5b786fd80bb39af5eb39c90c4d389820362f7abc7a04fce1488adfa3d8c197` (current)
-- [Research/Problems/source-boundary-audit/source-v1/audit.tex](<../../Research/Problems/source-boundary-audit/source-v1/audit.tex>) `lines:22-74` SHA256 `f82fd54449c01f49eaa516fe68983e70c18228cf0a112b75741001739cf5984b` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/results.json](<../../Research/Problems/source-boundary-audit/migration-v2/results.json>) `json:/results/0` SHA256 `fbd1f5e23d56781b91f11fe7a8b1dd9ee7e7d5ed4834b59f20d6649617a4999d` (current)
+- [Research/Problems/source-boundary-audit/migration-v2/audit-final.typ](<../../Research/Problems/source-boundary-audit/migration-v2/audit-final.typ>) `lines:19-74` SHA256 `42596cf75227f0d03321cf85d87a83cdb7a15f7dfdadac7c3afde8a687070ef0` (current)
 
 ## Backlinks
 

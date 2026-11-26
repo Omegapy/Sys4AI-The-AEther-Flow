@@ -15,19 +15,22 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/54](<.
 
 ## Scope and distinctions
 
-Scientific content is retained in the selected TeX. Inventory scientific_status is not_audited_in_initialization; a readable or built document does not prove its scientific claims.
+The accepted edition retains exact reviewed claim correspondence and its stated mathematical obligations.
 
 ## Examples
 
-- TeX: aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex
-- TeX SHA-256: 4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513
+- Editable Typst: aether-flow-ontology/publication/aether_flow_foundations_final.typ
 
 ## Relationships
 
 - [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Has PDF companion](has-pdf-companion-601954440332.md) → [Ontology: Foundations — PDF companion](manuscript-aether-flow-foundations-pdf-5171594f17e3.md) (asserted; approved)
 - [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript bibliography](shared-manuscript-bibliography-5ce17500a003.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
-- [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; approved)
+- [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (asserted; deprecated)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Build dependency only" }`
+- [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Build requires](build-requires-2c9db7999bdf.md) → [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (asserted; approved)
   Qualifiers: `{   "scope": "Build dependency only" }`
 - [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [Manuscript belongs to family](manuscript-in-family-e15ca6bc3fc2.md) → [Æther-Flow manuscript family](manuscript-family-bc85055c7947.md) (asserted; approved)
 - [Ontology: Foundations](manuscript-aether-flow-foundations-2747511a99ac.md) → [describes](describes-d504cf90c8cb.md) → [Counterexample to entailment](counterexample-to-entailment-a3ad7c18ec8c.md) (asserted; approved)
@@ -43,9 +46,9 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 
 ## Sources
 
-- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:` SHA256 `caf71bcae6357bb99c616c47b800e7239448d885593c6451b4430669b86fe9d3` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_foundations.tex>) `lines:1-16` SHA256 `4ee26b4a693c0b0cda490b343d2f67aa579ab4c2be1796791631bef0a73c3513` (current)
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md>) `lines:5-33` SHA256 `5af2a8ce67d1f1170dadba172c84b78711542aa59d9408f798e2b59f77f9f5b4` (current)
+- [Research/manuscript-family.json](<../../Research/manuscript-family.json>) `json:/documents/6` SHA256 `1291e719b597d371773632b8c24a0f3b875e0403d7f6cea6c6f724449bf40f4c` (current)
+- [aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md](<../../aether-flow-ontology/aether_flow_manuscript-sets/PDF/README.md>) `lines:18-18` SHA256 `c47e7dc6c09b57826486a200265768a5d0a30e392b48b720be2a72c659419982` (current)
+- [aether-flow-ontology/publication/aether_flow_foundations_final.typ](<../../aether-flow-ontology/publication/aether_flow_foundations_final.typ>) `section:title: "Ontology: Foundations",` SHA256 `2953a979b3a1ddb5c270cf74d50facfc6b36bdf59c600b7a05afea31423afb1a` (current)
 
 ## Backlinks
 
@@ -53,6 +56,8 @@ Scientific content is retained in the selected TeX. Inventory scientific_status 
 - [Ontology: Foundations companion](companion-aether-flow-foundations-7ed4410660d7.md)
 - [Ontology: Foundations dependency](dependency-aether-flow-foundations-shared-manuscript-bibliog-a21c9615e7cb.md)
 - [Ontology: Foundations dependency](dependency-aether-flow-foundations-shared-manuscript-preambl-1e0596bd1e4b.md)
+- [Native build input](dependency-aether-flow-foundations-shared-native-notation-188b3ea3211f.md)
+- [Predecessor Typst build input](dependency-aether-flow-foundations-shared-native-paper-templ-85b074960a6a.md)
 - [Ontology: Foundations family membership](family-member-aether-flow-foundations-1e0872bfd60a.md)
 - [Ontology: Foundations discusses counterexample to entailment](manuscript-aether-flow-foundations-describes-counterexample--4451d6a7bbc6.md)
 - [Ontology: Foundations discusses source manifold](manuscript-aether-flow-foundations-describes-source-manifold-690934054ae3.md)

@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/144](<
 
 ## Sources
 
-- [aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex](<../../aether-flow-ontology/aether_flow_manuscript-sets/TeX/aether_flow_exact_closure_sequence_overview.tex>) `lines:1-16` SHA256 `2bdb98593cb48f237af218ec2734fa128fd48cbbfcde9edeaa5cea50868eb40d` (current)
+- [aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_sequence_overview.typ>) `section:title: "Overview of the Æther-flow Framework",` SHA256 `852216549638b250ac15b7ed224e53cd08476173eee7a7108d4067397a830cfd` (current)
 
 ## Backlinks
 
