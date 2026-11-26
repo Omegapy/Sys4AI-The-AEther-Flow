@@ -168,6 +168,7 @@
 - [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md) (instance; deprecated)
 - [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md) (instance; approved)
 - [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md) (instance; approved)
+- [Shared shear cone obstruction](shared-shear-cone-obstruction-cabc00d5c575.md) (instance; approved)
 - [Source action obligations](source-action-ingredients-26973dae7f86.md) (concept; approved)
 - [Smooth source manifold](source-manifold-02b61636ae17.md) (concept; approved)
 - [Source nonvacuity obligation](source-nonvacuity-2282a7a30116.md) (concept; approved)

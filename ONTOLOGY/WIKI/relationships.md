@@ -307,6 +307,7 @@
 - [Session Curator maintenance current entry](session-maintenance-defined-by-ea5792146ec0.md) (relation; approved)
 - [Session maintenance and memory owner](session-memory-owner-b39bdf1646b6.md) (relation; approved)
 - [Session maintenance and ontology owner](session-ontology-owner-09294c03240d.md) (relation; approved)
+- [Shared shear cone study reports scoped obstruction](shared-shear-cone-reports-scoped-obstruction-3fea502c3efb.md) (relation; approved)
 - [Source obligation for source action ingredients](source-action-ingredients-source-structure-3fa8846c205b.md) (relation; approved)
 - [Source premise within source structure](source-manifold-source-structure-608166224999.md) (relation; approved)
 - [Source premise within source structure](source-order-source-structure-d849699c8ee7.md) (relation; approved)

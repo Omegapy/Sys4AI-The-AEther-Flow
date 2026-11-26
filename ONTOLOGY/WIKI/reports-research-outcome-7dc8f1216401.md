@@ -24,3 +24,4 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/9](<..
 ## Backlinks
 
 - [Audit records unresolved source recovery](audit-reports-unresolved-2acadff25344.md)
+- [Shared shear cone study reports scoped obstruction](shared-shear-cone-reports-scoped-obstruction-3fea502c3efb.md)

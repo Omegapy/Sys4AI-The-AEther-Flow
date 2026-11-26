@@ -506,6 +506,8 @@
 - [Shared manuscript preamble](shared-manuscript-preamble-4c8bd064cf74.md)
 - [Shared Typst notation](shared-native-notation-1c2ebe6eeb6a.md)
 - [Shared Typst paper template](shared-native-paper-template-3d5d4366b572.md)
+- [Shared shear cone obstruction](shared-shear-cone-obstruction-cabc00d5c575.md)
+- [Shared shear cone study reports scoped obstruction](shared-shear-cone-reports-scoped-obstruction-3fea502c3efb.md)
 - [Source action obligations](source-action-ingredients-26973dae7f86.md)
 - [Source obligation for source action ingredients](source-action-ingredients-source-structure-3fa8846c205b.md)
 - [Smooth source manifold](source-manifold-02b61636ae17.md)
