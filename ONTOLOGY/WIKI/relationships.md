@@ -312,5 +312,6 @@
 - [Source premise within source structure](source-manifold-source-structure-608166224999.md) (relation; approved)
 - [Source premise within source structure](source-order-source-structure-d849699c8ee7.md) (relation; approved)
 - [Source and effective target boundary](source-target-boundary-179a1b20a33b.md) (relation; approved)
+- [Two-signal rest-cone study reports scoped obstruction](two-signal-rest-cone-reports-scoped-obstruction-24d2b828cf78.md) (relation; approved)
 - [Outcome category unresolved search](unresolved-search-category-f692e05a604c.md) (relation; approved)
 - [Outcome category verified derivation](verified-derivation-category-6a363cc55fb8.md) (relation; approved)

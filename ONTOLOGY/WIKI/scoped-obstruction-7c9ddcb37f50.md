@@ -24,6 +24,8 @@ It does not automatically exclude every future source ontology.
 - [Scoped obstruction](scoped-obstruction-7c9ddcb37f50.md) → [broader](broader-d3089e97fdf5.md) → [Bounded research outcome](bounded-research-outcome-4f712ab1dea6.md) (asserted; approved)
 - [Shared shear cone obstruction](shared-shear-cone-obstruction-cabc00d5c575.md) → [Reports research outcome](reports-research-outcome-7dc8f1216401.md) → [Scoped obstruction](scoped-obstruction-7c9ddcb37f50.md) (asserted; approved)
   Qualifiers: `{   "scope": "Specified one-field elastic law and local supported wave regime" }`
+- [Two-signal rest-cone obstruction](two-signal-rest-cone-obstruction-281b706dbcff.md) → [Reports research outcome](reports-research-outcome-7dc8f1216401.md) → [Scoped obstruction](scoped-obstruction-7c9ddcb37f50.md) (asserted; approved)
+  Qualifiers: `{   "scope": "Homogeneous unstrained rest with positive density and elastic moduli in the specified one-field model" }`
 
 ## Sources
 
@@ -37,3 +39,4 @@ It does not automatically exclude every future source ontology.
 - [Gravitational Degrees of Freedom and Perturbative Consistency discusses scoped obstruction](manuscript-aether-flow-consistency-describes-scoped-obstruct-58eff2f36e0e.md)
 - [Outcome category scoped obstruction](scoped-obstruction-category-61b81651119a.md)
 - [Shared shear cone study reports scoped obstruction](shared-shear-cone-reports-scoped-obstruction-3fea502c3efb.md)
+- [Two-signal rest-cone study reports scoped obstruction](two-signal-rest-cone-reports-scoped-obstruction-24d2b828cf78.md)

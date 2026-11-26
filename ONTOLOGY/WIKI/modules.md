@@ -518,6 +518,8 @@
 - [Source structure](source-structure-98885bb1272d.md)
 - [Source and effective target boundary](source-target-boundary-179a1b20a33b.md)
 - [Source-to-target reconstruction](source-target-reconstruction-5789ac422b3f.md)
+- [Two-signal rest-cone obstruction](two-signal-rest-cone-obstruction-281b706dbcff.md)
+- [Two-signal rest-cone study reports scoped obstruction](two-signal-rest-cone-reports-scoped-obstruction-24d2b828cf78.md)
 - [Unresolved search](unresolved-search-5991e6ab37af.md)
 - [Outcome category unresolved search](unresolved-search-category-f692e05a604c.md)
 - [Verified derivation](verified-derivation-7ba6fd34ee66.md)

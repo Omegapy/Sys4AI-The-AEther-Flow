@@ -175,5 +175,6 @@
 - [Unresolved source order](source-order-0e1662435af5.md) (concept; approved)
 - [Source structure](source-structure-98885bb1272d.md) (concept; approved)
 - [Source-to-target reconstruction](source-target-reconstruction-5789ac422b3f.md) (concept; approved)
+- [Two-signal rest-cone obstruction](two-signal-rest-cone-obstruction-281b706dbcff.md) (instance; approved)
 - [Unresolved search](unresolved-search-5991e6ab37af.md) (concept; approved)
 - [Verified derivation](verified-derivation-7ba6fd34ee66.md) (concept; approved)
