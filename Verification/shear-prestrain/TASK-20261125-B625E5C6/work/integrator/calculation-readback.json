@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "form": "requested public entrypoint from project root",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "Research/Problems/shear-prestrain/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Frozen source SHA-256 9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de\nDirect nominal-stress/energy comparisons: 36 full tensors passed.\nDiscriminant coefficient identity: 125 exact triples passed.\nWave controls inside the primary interval: 63 nominal and 36 energy cases passed.\nCurrent stiffness, density and Jacobian readout: both oblique test states passed.\nPhysical readouts and quadratic-sheet residuals: 10 common-window cases passed.\nOutside the admitted interval: K/mu=100, lambda=99/100, axial shear stiffness = -31/3750 mu.\n",
+      "stderr": ""
+    },
+    {
+      "form": "isolated two-file reader directory using independent installed interpreter",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "verify.py"
+      ],
+      "interpreter": "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "exit_code": 0,
+      "stdout": "Frozen source SHA-256 9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de\nDirect nominal-stress/energy comparisons: 36 full tensors passed.\nDiscriminant coefficient identity: 125 exact triples passed.\nWave controls inside the primary interval: 63 nominal and 36 energy cases passed.\nCurrent stiffness, density and Jacobian readout: both oblique test states passed.\nPhysical readouts and quadratic-sheet residuals: 10 common-window cases passed.\nOutside the admitted interval: K/mu=100, lambda=99/100, axial shear stiffness = -31/3750 mu.\n",
+      "stderr": ""
+    },
+    {
+      "form": "optimized interpreter negative control",
+      "exit_code": 1,
+      "stderr": "Run without -O so every exact assertion executes.\n"
+    },
+    {
+      "form": "different source digest negative control on disposable copy",
+      "exit_code": 1,
+      "stderr": "Frozen source digest differs: e69bf5c91f36e7c466f914d295ce3d57f78923f71c1f64860abf73a91c813f9f\n"
+    }
+  ],
+  "public_program": {
+    "path": "Research/Problems/shear-prestrain/verify.py",
+    "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+  },
+  "frozen_source": {
+    "path": "Research/Problems/shear-prestrain/source-spec.md",
+    "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+  }
+}

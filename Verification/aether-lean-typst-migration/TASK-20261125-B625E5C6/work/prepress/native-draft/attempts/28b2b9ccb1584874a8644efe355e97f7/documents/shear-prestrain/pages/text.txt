@@ -1,0 +1,236 @@
+Æther-Flow research note · 25 November 2026
+Do two shear waves keep the same speed 
+under strain?
+Wavefronts in one elastic material under homogeneous uniaxial prestrain
+At rest an isotropic elastic body supports two shear polarizations at the same speed. We keep its elastic law and 
+material clock fixed and move the body slightly away from rest. In an axial extension the in-plane shear is faster 
+at every nonaxial wave normal. In compression it is slower there. The two speeds still agree along the axis in 
+both senses. The out-of-plane shear retains a quadratic wave cone, while the other two sheets belong to an 
+irreducible quartic. These are statements about infinitesimal disturbances on the same loaded body.
+The loaded body and its three displacement equations
+Both probes use the same event (𝑡, 𝑋), where 𝑋 labels a material element and increasing 𝑡 fixes the future. 
+Reference and placement spaces are oriented and Euclidean. With 𝐹= ∇𝑋𝑦, 𝐽= det 𝐹> 0 and 𝐸= 𝐹𝑇𝐹−𝐼
+2
+, 
+the energy and kinetic density per unit reference volume are
+𝑊= 1
+2𝐾(tr 𝐸)2 + 𝜇‖dev 𝐸‖2,
+1
+2𝜌|𝜕𝑡𝑦|2.
+The bulk modulus 𝐾, shear modulus 𝜇 and reference density 𝜌 are arbitrary positive constants. Write ℓ= 𝐾−
+2𝜇
+3, 𝑎= 𝐾+ 𝜇
+3, and 𝐿= 𝑎+ 𝜇. The moduli have stress units. A modulus divided by 𝜌 has units of squared 
+speed.
+Set 𝐹0 = diag(𝜆, 1, 1), 𝑑= 𝜆2 −1 and vary only 𝜆> 0. The affine placement 𝑦0 = 𝐹0𝑋 has 𝑣0 = 0, 𝐽0 = 𝜆 and 
+compatible gradient. Its second and first Piola stresses are
+𝑆0 = 𝑑
+2 diag(𝐿, ℓ, ℓ),
+𝑃0 = 𝐹0𝑆0 = 𝑑
+2 diag(𝜆𝐿, ℓ, ℓ).
+All components are constant, hence Div𝑋𝑃0 = 0. An affine boundary displacement holds the two lateral 
+stretches at one. A face with reference normal 𝑁 carries reaction 𝑃0𝑁, including a lateral normal stress ℓ𝑑
+2 
+when it is nonzero. We study the interior before reflected disturbances arrive.
+Put 𝑦= 𝐹0𝑋+ 𝜀𝑤, 𝐻= ∇𝑋𝑤. In 𝑃= 𝐹𝑆 with 𝑆= ℓ(tr 𝐸)𝐼+ 2𝜇𝐸, the terms linear in amplitude are
+𝛿𝑃= 𝐻𝑆0 + 𝐹0[ℓtr(𝐹𝑇
+0 𝐻)𝐼+ 𝜇(𝐹𝑇
+0 𝐻+ 𝐻𝑇𝐹0)].
+Keeping order 𝜀 in 𝜌𝑦𝑡𝑡= Div𝑋𝑃 discards 𝑂(𝜀2) and higher orders. No expansion in 𝑑 enters the resulting 
+symbol. For a wave with phase 𝑘⋅𝑋−𝜔𝑡 and polarization 𝑝, all three displacement components obey 𝑄(𝑘)𝑝=
+𝜌𝜔2𝑝, with
+𝑄(𝑘) = (𝑘𝑇𝑆0𝑘)𝐼+ 𝜇|𝑘|2𝐹0𝐹𝑇
+0 + 𝑎(𝐹0𝑘)(𝐹0𝑘)𝑇.
+1
+
+
+A strain interval in which the waves exist
+For 𝐶∗= max(3𝐾, 2𝜇), 𝑀= 𝐿
+2 + 3𝐶∗ and 𝑚= min(𝜇, 𝑎), choose
+𝑑∗= min(1
+2, 𝑚
+4𝑀),
+√1 −𝑑∗< 𝜆< √1 + 𝑑∗.
+This sufficient open interval exists for any fixed positive moduli. At rest the symbol for unit 𝑛 is 𝜇𝐼+ 𝑎𝑛𝑛𝑇, 
+with shear eigenvalue 𝜇 twice and compression eigenvalue 𝐿.
+To bound the change, put 𝑈𝐹= sym(𝐹𝑇𝐻) and 𝐶𝑈= ℓ(tr 𝑈)𝐼+ 2𝜇𝑈 on symmetric matrices. Its norm is 𝐶∗. 
+The energy Hessian on 𝐻 is 𝑆: (𝐻𝑇𝐻) + 𝑈𝐹: 𝐶𝑈𝐹, where the colon contracts both indices. At 𝐹0 the stress 
+norm is at most 𝐿|𝑑|
+2 , while ‖𝑈𝐹0 −𝑈𝐼‖ ≤|𝑑|‖𝐻‖ and ‖𝑈𝐹0‖ + ‖𝑈𝐼‖ ≤3‖𝐻‖. The Hessian changes by at most 
+𝑀|𝑑|‖𝐻‖2. Choosing 𝐻= 𝑝⊗𝑛 here and below means the rank-one map 𝐻𝑖𝐴= 𝑝𝑖𝑛𝐴. The change in each 
+unit-normal acoustic eigenvalue is smaller than 𝑚
+4 . Thus 𝑄(𝑘) ≥(3𝜇
+4)|𝑘|2𝐼, and the largest eigenvalue stays 
+more than 𝑎|𝑘|2
+2 above the shear pair.
+For compatible linear data the Fourier oscillators conserve 𝜌|𝜕𝑡𝑤̂|2 + 𝑤̂∗𝑄(𝑘)𝑤̂. This controls velocity and 
+displacement gradient; uniform translation at 𝑘= 0 solves 𝑤𝑡𝑡= 0. Compact interior data can be observed for a 
+time smaller than their reference distance to a support divided by √𝐿+𝑚
+4
+𝜌
+.
+A short nonlinear evolution also realizes these backgrounds. Add 𝜇tr(cof 𝐹) to the energy for the interior 
+equations. Its stress has zero divergence on gradients and its Hessian vanishes on rank-one increments. At rest 
+the augmented Hessian is 𝜇‖𝐻‖2 + 𝑎(tr 𝐻)2 on all matrices. The same bound gives a positive Hessian in a 
+neighborhood of each admitted 𝐹0. It symmetrizes the first-order system for (𝐹, 𝑣), with positive mass block 𝜌𝐼; 
+𝐹𝑡= ∇𝑋𝑣 propagates the gradient constraint. Smooth coefficients, 𝐽> 0 and small compatible data 
+(∇𝑢0, 𝑣0) ∈𝐻𝑠(ℝ3), integer 𝑠≥3, then give local existence, uniqueness and continuous dependence by the 
+symmetric-hyperbolic Cauchy theorem (Geroch, 1996). The elastodynamic Sobolev threshold is also treated by 
+(Hughes et al., 1977). The lifetime is local and depends on the data.
+The three polarizations
+Set 𝑟= 𝑘2
+1, 𝑠= 𝑘2
+2 + 𝑘2
+3, ℎ= 𝑟+ 𝑠> 0 and 𝑏= 𝜇𝑑. For 𝑠> 0 use the axial unit vector 𝑒1, the unit radial 
+direction 𝑒𝑟= 𝑘⟂
+√𝑠 and 𝑒𝜑= 𝑒1 × 𝑒𝑟. In that frame the azimuthal eigenvalue is 𝑞= 𝜇ℎ+ 𝑑(ℓℎ+2𝜇𝑟)
+2
+. The in-plane 
+block relative to 𝑞𝐼 is
+𝐵= (𝑏ℎ+ 𝑎𝜆2𝑟
+𝑎𝜆𝑘1
+√𝑠
+𝑎𝜆𝑘1
+√𝑠
+𝑎𝑠
+),
+𝑇= tr 𝐵= 𝑏ℎ+ 𝑎(𝜆2𝑟+ 𝑠).
+Its roots 𝑡± = 𝑇±
+√
+𝑇2−4𝑎𝑏ℎ𝑠
+2
+ give eigenvalues 𝑞+ 𝑡− (shear) and 𝑞+ 𝑡+ (compression). Divide each eigenvalue 
+by 𝜌ℎ to obtain squared phase speed. The gap established above gives 𝑡+ > 0.
+2
+
+
+Which wave is faster, and what does it change?
+The restoring force on 𝑒𝜑 is 𝑞. The other shear differs by 𝑡−, whose sign is the sign of 𝑑𝑠, since 𝑡−𝑡+ = det 𝐵=
+𝑎𝜇𝑑ℎ𝑠. This identity covers the sphere once the axial directions 𝑠= 0 are included. The table names the two 
+shear preparations relative to the plane of the stretch axis and the normal. Dilation below means first-order 
+volume change.
+State
+Wave normal
+Shear speeds
+Shear dilation
+Rest
+Every direction
+Equal
+Zero on both
+Either strain
+Both axial senses
+Equal
+Zero on both
+Extension
+Perpendicular
+In-plane faster
+Zero on both
+Compression
+Perpendicular
+In-plane slower
+Zero on both
+Extension
+Oblique
+In-plane faster
+In-plane nonzero
+Compression
+Oblique
+In-plane slower
+In-plane nonzero
+At rest the two-dimensional shear eigenspace is 𝑛⟂ and compression is along 𝑛. On the strained axis any basis 
+of 𝑒⟂
+1 gives shear. At a perpendicular normal the in-plane shear lies on 𝑒1, compression on 𝑒𝑟, and 𝑐2
+1 −𝑐2
+𝜑=
+𝜇𝑑
+𝜌. Among proper rotations fixing a given oriented normal, rest allows every rotation about it. A nonrest 
+background preserves the line of the strain axis. At an axial normal all rotations about that axis still act on the 
+transverse plane and enforce equality. At a perpendicular normal only identity and the half-turn about the 
+normal remain; at an oblique normal only identity remains. Neither smaller group enforces equality of the two 
+shear speeds.
+For oblique propagation the in-plane projectors are Π± = 𝐵−𝑡∓𝐼
+𝑡±−𝑡∓. A representative eigenvector is (𝐵12, 𝑡± −
+𝐵11) in the (𝑒1, 𝑒𝑟) frame. At rest their limits are respectively along and perpendicular to 𝑛 within that plane. 
+Let 𝑐= 𝑘1
+√
+ℎ and 𝑣= √𝑠
+ℎ. The fractional volume readout of a pulse 𝑝𝑓(𝑘⋅𝑋−𝜔𝑡) is 𝛿𝐽
+𝐽0 = 𝑓′√
+ℎ𝑚𝑥⋅𝑝, where 
+𝑚𝑥= ( 𝑐
+𝜆, 𝑣, 0). It vanishes on 𝑒𝜑. For a unit in-plane mode the squared coupling is 𝑚𝑇
+𝑥Π±𝑚𝑥. For 𝑢⟂=
+(−𝑣, 𝑐
+𝜆) one finds 𝑢𝑇
+⟂𝐵𝑚𝑥= −𝐿𝑑ℎ𝑐𝑣
+𝜆. At an oblique nonrest normal both eigenmodes have nonzero dilation. A 
+volume-free in-plane preparation excites both. An azimuthal preparation isolates a dilation-free eigenmode. At 
+the equator one must resolve the transverse polarization to select an individual speed.
+The same wavefront in current coordinates
+The map 𝑥= 𝐹0𝑋 sends 𝑘 to 𝜅= 𝐹−𝑇
+0
+𝑘 for both probes. For instance, 𝑘= 3,4,0
+5 becomes 𝜅=
+3
+𝜆,4,0
+5
+. With 
+𝐴𝑖𝐴𝑗𝐵= 𝜕𝑃𝑖𝐴
+𝜕𝐹𝑗𝐵 the pushed-forward stiffness and density are 𝐴′
+𝑖𝑎𝑗𝑏= 𝜆−1(𝐹0)𝑎𝐴(𝐹0)𝑏𝐵𝐴𝑖𝐴𝑗𝐵 and 𝜌′ = 𝜌
+𝜆. Hence 
+𝑄′(𝜅) = 𝑄(𝑘)
+𝜆; the same 𝑝 and 𝜔 solve each transformed eigenproblem. Both readouts give 𝛿𝐽
+𝐽0 = 𝑓′𝑝⋅𝜅. Each 
+current phase speed is its reference value times 
+5
+√9
+𝜆2+16. The common positive factor preserves the ordering. 
+This compares normals to phase fronts. A pulse trajectory would require a group-velocity calculation.
+3
+
+
+Which sheets are metric cones?
+A metric in this question specifies the zeros of a nondegenerate Lorentzian quadratic in the entire wave covector 
+(𝜔, 𝑘). Directional equality alone cannot establish a common quadratic. Put 𝑧= 𝜌𝜔2. The determinant on 
+physical displacements is
+det(𝑧𝐼−𝑄(𝑘)) = (𝑧−𝑞)[(𝑧−𝑞)2 −𝑇(𝑧−𝑞) + 𝑎𝑏ℎ𝑠].
+At rest its factors are (𝑧−𝜇ℎ)2(𝑧−𝐿ℎ). The repeated shear factor carries two independent polarizations, and 
+the compression cone is distinct. At every admitted stretch the azimuthal shear still has the quadratic
+−𝜌𝜔2 + (𝜇+ 𝐿𝑑
+2)𝑟+ (𝜇+ ℓ𝑑
+2)𝑠= 0.
+Both spatial coefficients are positive by the acoustic bound. The form therefore has one negative and three 
+positive directions. Wavefronts determine its conformal cone without setting an interval scale.
+For 𝑑≠0 let 𝐴= 𝑎+ 𝐿𝑑 and 𝐵0 = 𝑎−𝑏, positive in the admitted interval. The in-plane discriminant is
+𝑇2 −4𝑎𝑏ℎ𝑠= (𝐴𝑟+ 𝐵0𝑠)2 + 4𝜇𝐿𝑑2𝑟𝑠.
+The coefficients of 𝑟2 and 𝑠2 would fix the magnitudes of the coefficients of any squared linear form at 𝐴 and 
+𝐵0. Its mixed coefficient would have magnitude 2𝐴𝐵0. The actual mixed coefficient is strictly larger. A quadratic 
+for one complete in-plane sheet can be normalized in 𝜔2, since a pure temporal covector is never characteristic. 
+The two opposite frequencies on that sheet force time-space cross terms to vanish. Axial rotation invariance 
+leaves only 𝑟 and 𝑠 as spatial terms. This would require the square discriminant just excluded.
+Tilted factors cannot pair opposite-frequency pieces of different sheets either. The homogeneous quartic, monic 
+in 𝜔 after rescaling, has no purely spatial factor. Any real homogeneous linear factor would give zero frequency 
+at a nonzero spatial covector, violating positivity. In a factorization into two monic quadratics, connected axial 
+rotations fix each factor. Each must then have form 𝜔2 + 𝛽𝑘1𝜔+ 𝐶(𝑟, 𝑠) with 𝐶 linear. The vanishing odd 
+powers of 𝜔 force opposite tilt coefficients and either zero tilt or identical 𝐶’s. Identical 𝐶’s would give a square 
+at 𝑘1 = 0, although the two in-plane eigenvalues there are distinct. Zero tilt again requires a square 
+discriminant. This excludes real polynomial factorization for nonzero strain throughout the interval, including 
+ℓ= 0.
+What this requires of a successor
+The model grants material time and Euclidean reference and placement spaces. A single displacement field 
+produces all three branches. Rest-state agreement of its shear polarizations fails on arbitrarily close supported 
+backgrounds, even while the local evolution stays well posed. The result constrains the signals in this material 
+and remains compatible with an independently supplied spacetime geometry. The general-relativistic 
+benchmark supplies no elastic law here.
+A future source model seeking common propagation must motivate a shared Lorentzian factor for independent 
+modes throughout an open set of admitted states. Its metric could change with the state. A symmetry or 
+constraint restricting the backgrounds must itself be preserved by the dynamics and allow the perturbations 
+used as probes. Separate matter coupling and clock calibration remain open.
+References
+Geroch, R. (1996, February 27). Partial Differential Equations of Physics. arXiv. https://doi.org/10.48550/arXiv.gr-
+qc/9602055
+Hughes, T. J. R., Kato, T., & Marsden, J. E. (1977). Well-posed quasi-linear second-order hyperbolic systems with 
+applications to nonlinear elastodynamics and general relativity. Archive for Rational Mechanics and Analysis, 
+63(3), 273–294. https://doi.org/10.1007/BF00251584
+4

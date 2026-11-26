@@ -1,0 +1,1163 @@
+{
+  "task": "TASK-20261125-B625E5C6",
+  "execution": "EXEC-SHEAR-PRESTRAIN",
+  "generation": 1,
+  "canonical_revision": 62,
+  "checked_at": "2026-11-26T02:01:18.339052+00:00",
+  "plan": {
+    "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/bootstrap/approved-plan-r2.json",
+    "sha256": "5f7820418645f3212cc33394d0dfad1d0ab3bc5a13b25db7e7e389822cef9f68"
+  },
+  "approved_trd": {
+    "path": "TRDs/trd_robustness-of-shear-propagation-under-homogeneous-uniaxial-p_2026-11-25.md",
+    "sha256": "2e42c1932cbfeb36b52bea319353810eb032eea95b6d57de6fcd1b88ac9061de"
+  },
+  "plan_state_readback": {
+    "status": "ready",
+    "revision": 2,
+    "scope": "The explicit Task selects substantive execution; independent plan-tracker state follows its own activation."
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "outcome": "Specify one law and one measurement setup for the whole family of backgrounds.",
+      "criteria": [
+        {
+          "criterion": "The source-state specification fixes $E=(F^{\\mathsf T}F-I)/2$, the existing stored energy $W=\\tfrac12K(\\operatorname{tr}E)^2+\\mu\\|\\operatorname{dev}E\\|^2$, kinetic term $\\tfrac12\\rho|v|^2$, and arbitrary fixed $K,\\mu,\\rho>0$. It identifies $\\rho$ as the reference density and specifies material time, reference structures, shared event $(t,X)$, polarization preparations and readouts.",
+          "check": "The literal finite energy and kinetic term, positive fixed material data, clock, event, polarizations and volume readout agree with the pinned rest source.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/source-spec.md",
+              "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/input-and-preservation.json",
+              "sha256": "2e1d46473928a26c2f334e314c45556e30ebe948d22b6faf02965fd9c5ad0538"
+            }
+          ]
+        },
+        {
+          "criterion": "The specification identifies $\\lambda$ as the only varied input, the state and disturbance regime to be justified, and the stopping conditions. The compression-connected mode remains in the field equation.",
+          "check": "Only the positive axial stretch varies. The source specifies compatible infinitesimal waves and all three field components and sets a local interpretation boundary.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/source-spec.md",
+              "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "outcome": "Establish that the strained material patch is a compatible stationary solution with a physical loading interpretation.",
+      "criteria": [
+        {
+          "criterion": "Exhibit the affine placement, zero velocity, positive Jacobian, initial compatibility, second Piola–Kirchhoff stress $S_0$ and nominal stress $P_0=F_0S_0$. Check the full balance $\\operatorname{Div}P_0=0$ and identify the lateral stresses that holding two dimensions fixed can generate.",
+          "check": "The candidate computes the affine gradient, Jacobian, both stresses and their zero divergence. Lateral support reactions are explicit.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/first.md",
+              "sha256": "860958e5d5294639db6accf001d305e9a86d5af1ba614cec9bbed509faad7fa5"
+            }
+          ]
+        },
+        {
+          "criterion": "Justify either an interior patch with compatible data before boundary influence, or finite boundaries that maintain the prescribed deformation and stress. A free-sided uniaxial stress calculation applies only if its boundary assumptions are met.",
+          "check": "Affine boundary positions support the stationary body, and a bounded interior time excludes returning boundary signals. The selected loading holds the two lateral stretches fixed.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "outcome": "Derive the three-component principal symbol from the frozen equations at the strained state.",
+      "criteria": [
+        {
+          "criterion": "Starting from $y(t,X)=F_0X+\\varepsilon w(t,X)$, linearize in disturbance amplitude $\\varepsilon$ at fixed $\\lambda$. Show both terms in $\\delta P=(\\delta F)S_0+F_0\\,\\delta S$. Identify the dropped amplitude orders and distinguish any later expansion in $\\lambda-1$.",
+          "check": "Both terms of the nominal stress derivative appear in the note, with the omitted order in amplitude and exact dependence on the stretch.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            }
+          ]
+        },
+        {
+          "criterion": "Give the full acoustic tensor $Q(n)$ for any unit material normal $n$, its eigenproblem $Q(n)p=\\rho c^2p$, and its reduction by axial symmetry to one out-of-plane polarization and a coupled in-plane block.",
+          "check": "The exact three-component matrix, meridional block, azimuthal eigenline and reference-density frequency equation agree with the second energy variation.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/first.md",
+              "sha256": "10260f89dd533d71484639ab93e318e0d05235c67b94b19821a3aaec58f454b6"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+              "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+            }
+          ]
+        },
+        {
+          "criterion": "With $d=\\lambda^2-1$, $\\alpha=K-2\\mu/3$ and $\\beta=K+\\mu/3$, the brief proposes $Q(n)=\\tfrac{d}{2}(\\alpha+2\\mu n_x^2)I+\\mu F_0F_0^{\\mathsf T}+\\beta(F_0n)(F_0n)^{\\mathsf T}$. Check it against the derived tensor and explain any difference.",
+          "check": "The coefficients of the proposed tensor match the independently differentiated nominal stress and energy for arbitrary positive moduli by exact polynomial determination.",
+          "evidence": [
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+              "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/verification.md",
+              "sha256": "dec7c9ea8e44ea30c84684525822d042f9b170b77b99836903d605b416c24e00"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+              "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "outcome": "Establish a nonzero, two-sided strain interval around rest where all directions support stable wave propagation and the branch labels used in the comparison are valid.",
+      "criteria": [
+        {
+          "criterion": "Give a material-dependent interval and prove $Q(n)\\succeq mI$ with $m>0$ uniformly in $n$ and in that interval. Control the separation from the compression-connected branch. Every reported pulse example must lie in its stated regime.",
+          "check": "The near-rest window gives a uniform positive stiffness margin and a distinct upper branch via the operator perturbation bound. An exact negative high-bulk witness explains why a fixed percentage is insufficient.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/analytical-readback.md",
+              "sha256": "e107cf1c9198cff00a1c2a4a0a384045afebcb746e9b741c5c882a8b63033a94"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+              "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+            }
+          ]
+        },
+        {
+          "criterion": "Check the compatible-data, regularity and near-rest hypotheses of a local well-posed evolution argument. Restrict the interval or the data if needed. Distinguish this argument from the strong ellipticity bound.",
+          "check": "Compatible gradients propagate and the null Hessian gives a positive symmetrizer on the specified neighborhood. The Sobolev regularity, orientation, finite observation time and distinction from the acoustic estimate are checked.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+              "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "outcome": "Determine each branch's eigenvalue, polarization or eigenspace, first-order volume response and limiting mode at rest.",
+      "criteria": [
+        {
+          "criterion": "Recover the two shear eigenvalues $\\mu$ and the compression eigenvalue $K+4\\mu/3$ at $\\lambda=1$. Track the branches by continuity and describe the common polarization subspace at a degeneracy.",
+          "check": "The branch formulas, projectors and limiting eigenspaces show a double shear stiffness at rest and an upper compression stiffness K+4μ/3.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/direction-table.md",
+              "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            }
+          ]
+        },
+        {
+          "criterion": "For a rank-one increment $p\\otimes n$, evaluate $\\delta J=J\\,p\\cdot F_0^{-\\mathsf T}n$ on the polarizations. Identify which modes are dilation-free, whether the oblique in-plane response mixes shape and volume change, and when a zero-dilation preparation isolates an eigenmode.",
+          "check": "The Jacobian derivative is applied to each polarization, including axial degeneracy, two transverse equatorial modes and both nonzero oblique meridional volume readouts.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/direction-table.md",
+              "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "outcome": "Give an analytic classification of equality and strict speed ordering on the admitted interval, with the symmetry reason for any degeneracy.",
+      "criteria": [
+        {
+          "criterion": "A table covers rest, stretch and compression for parallel, antiparallel and every nonaxial material normal. For each case it identifies equal speeds or which polarization is faster. Identify which rotations preserve both the strained background and the chosen normal, and why those rotations do or do not enforce polarization equality.",
+          "check": "The sign table distinguishes rest, either axial sense, perpendicular and oblique propagation on both sides of rest. It identifies the continuous and finite stabilizer rotations.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/direction-table.md",
+              "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+            }
+          ]
+        },
+        {
+          "criterion": "With $\\theta$ measured from the stretch axis and $H$ the out-of-plane eigenvalue, test $\\det(Q_{\\mathrm{plane}}-H I_2)=\\mu(K+\\mu/3)(\\lambda^2-1)\\sin^2\\theta$. Test the predicted faster in-plane shear branch under extension and slower branch under compression off axis. For waves normal to $y$, recover or correct $c_x^2-c_z^2=(\\mu/\\rho)(\\lambda^2-1)$, where $x,z$ label displacement polarizations.",
+          "check": "The product of the two meridional shifts is μ(K+μ/3)d sin²θ for a unit normal. The perpendicular squared-speed difference is μd/ρ; exact calculations check both strain signs.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/verification.md",
+              "sha256": "dec7c9ea8e44ea30c84684525822d042f9b170b77b99836903d605b416c24e00"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+              "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+            }
+          ]
+        },
+        {
+          "criterion": "Show why the classification exhausts the sphere of normals. Distinguish intersection along selected normals from equality of entire characteristic surfaces. A counterexample suffices to disprove global equality, while the table requires the all-direction argument.",
+          "check": "The sign of the lower shift follows from its product with the positive upper shift. Axial rotation plus dependence on the squared axial component exhausts the sphere.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/direction-table.md",
+              "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "outcome": "Use common coordinates, time orientation and event identification for both probes and distinguish wavefront normals from pulse trajectories.",
+      "criteria": [
+        {
+          "criterion": "State the material-coordinate convention for phase speed. Show one worked consistency check under change to spatial coordinates, transforming both probes and their readouts, $\\xi_{\\mathrm{sp}}=F_0^{-\\mathsf T}\\xi_{\\mathrm{ref}}$, $\\rho_{\\mathrm{cur}}=\\rho/\\lambda$, and the elastic coefficients together. The same-event characteristic comparison must agree in both descriptions.",
+          "check": "The oblique covector example pushes both stiffness indices, the density and the geometric volume readout through the same affine map. Direct rational checks reproduce both descriptions.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+              "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+            }
+          ]
+        },
+        {
+          "criterion": "Report ordering for wavefront normals. Any additional statement about rays, group velocity or energy transport has its own derivation. A separate rescaling for each polarization cannot establish equality.",
+          "check": "The article identifies the common future and wavefront-normal speed and restricts the table to that quantity. Any packet trajectory needs a separate group-velocity calculation.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/review.md",
+              "sha256": "657a36c3c0ec050c45e860abca07c6067be861ff83ef426337e4280dd6e8ed31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "outcome": "Establish the factorization of the physical characteristic determinant needed to interpret each branch and any claimed common cone.",
+      "criteria": [
+        {
+          "criterion": "Test the proposed out-of-plane factor $-\\rho\\omega^2+(\\mu+\\alpha d/2)|\\xi|^2+\\mu d\\,\\xi_x^2$. Determine whether the sheets of the remaining quartic are null sets of Lorentzian quadratics in the full wavefront covector $(\\omega,\\xi)$. State the applicable parameter and strain conditions, including degeneracies or exceptions. A metric claim requires the quadratic form, its signature and the portion of the characteristic set it describes.",
+          "check": "The positive azimuthal quadratic has Lorentzian signature. The meridional determinant, its discriminant and the excluded positive-modulus exceptions are checked over the admitted interval.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+              "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/analytical-readback.md",
+              "sha256": "e107cf1c9198cff00a1c2a4a0a384045afebcb746e9b741c5c882a8b63033a94"
+            }
+          ]
+        },
+        {
+          "criterion": "Distinguish a general characteristic sheet, distinct quadratic factors and a repeated common factor. Justify any nonquadratic conclusion algebraically across directions. A square root in the speed formula or angular variation by itself does not settle factorization.",
+          "check": "The quartic proof treats even and tilted possible factors, including direction-axis limits; at rest the repeated factor has two independent transverse polarizations.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+              "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+              "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "outcome": "Supply a reproducible exact calculation that derives the acoustic response independently from the stored energy.",
+      "criteria": [
+        {
+          "criterion": "Compare nominal-stress differentiation with an independent differentiation of $W$, for example the second variation along $F_0+s\\,p\\otimes n$ giving $p^{\\mathsf T}Q(n)p$. Include the executable calculation, exact inputs, run command and expected output. Re-evaluating a supplied speed formula alone cannot check the derivation.",
+          "check": "Finite differences differentiate the literal quartic energy and cubic nominal stress exactly. The two first-return programs and the public reproducible script retain the data, input digest, expected outputs and direct cross-comparison.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/verification.md",
+              "sha256": "dec7c9ea8e44ea30c84684525822d042f9b170b77b99836903d605b416c24e00"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/verify.py",
+              "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+              "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+              "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+            }
+          ]
+        },
+        {
+          "criterion": "The checks cover rest, the axial eigenspace, perpendicular splitting with both strain signs, and eigenvectors and the determinant identity at an exact oblique normal such as $(3/5,4/5,0)$. They also check the uniform stability bound, reference/spatial consistency and claimed factorization. Any numerical plots illustrate the analytic result.",
+          "check": "Rest, both axes, perpendicular normals and a rational oblique normal exercise modal identities, dilation, coordinates, admissibility controls and determinant factors. Uniform inequalities and irreducibility have separate parameter-wide proofs.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/verify.py",
+              "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/verification.md",
+              "sha256": "dec7c9ea8e44ea30c84684525822d042f9b170b77b99836903d605b416c24e00"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/analytical-readback.md",
+              "sha256": "e107cf1c9198cff00a1c2a4a0a384045afebcb746e9b741c5c882a8b63033a94"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+              "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "outcome": "Obtain separate first derivations from the same frozen source and research question, then review the exact study candidate against both.",
+      "criteria": [
+        {
+          "criterion": "Preserve each first assessment before its author compares it with the candidate or the other assessment. The mathematical assessment covers differentiation, spectra, degeneracies, inequalities and factorization. The physical assessment covers loading, admissibility, preparation, conventions, approximations and interpretation.",
+          "check": "The three immutable first returns share the same neutral source and question. The same mathematical and physical authors were rebound only after their own first outputs were preserved to assess the identical candidate.",
+          "evidence": [
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+              "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/comparison-inspection.json",
+              "sha256": "4ad242fad51374ff9cbf6a3782d8b0fd5622168df8f4e2485d76a1e2f585a934"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+              "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+              "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+            }
+          ]
+        },
+        {
+          "criterion": "The synthesis identifies the reviewed version, records disagreements and their disposition against equations or evidence, and discloses shared models, project context or prior exposure that limits independence. An unresolved material objection limits the finding.",
+          "check": "The senior identifies each version, evaluates differences in bounds, notation and operational scope, and records the authorial independence limits. The accepted reader report links this evidence.",
+          "evidence": [
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/senior/synthesis.md",
+              "sha256": "128ff006c3429d799f002d9b9535a85b7db04b0a559660107fbb98f23a97f1b5"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/review.md",
+              "sha256": "657a36c3c0ec050c45e860abca07c6067be861ff83ef426337e4280dd6e8ed31"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+              "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "outcome": "Explain what the verified comparison permits this elastic source to say about shared propagation across states, and state the requirement it leaves for a future model.",
+      "criteria": [
+        {
+          "criterion": "State whether the two shear-connected branches share an entire characteristic surface at each admitted state arbitrarily close to rest. Give the domain and limits of the conclusion. The shear pair consists of two polarizations of one displacement field. The earlier compression/shear separation still matters. Different acoustic sheets are compatible with an underlying spacetime geometry. The construction assumes material time and Euclidean spatial structures.",
+          "check": "The finding names axial-only agreement at arbitrarily small nonzero admitted strain, a distinct compressional branch, the provided clock and Euclidean structures, and the separate GR target.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/scientific-finding.md",
+              "sha256": "1d37cced05b723b79eebcc7e4fb72c01b9d27c79d0e55ad63c6f839cb0ecea25"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/direction-table.md",
+              "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+            }
+          ]
+        },
+        {
+          "criterion": "State the future target of an independently motivated symmetry, constitutive identity or constraint yielding a common Lorentzian factor at each state on an open set of admitted backgrounds. A repeated factor must carry the intended independent modes in a well-posed evolution. The metric may vary with state. Imposing identical probe operators assumes the equality to be explained. Any restriction on backgrounds needs dynamical preservation and compatibility with the probes.",
+          "check": "The successor requirement allows a state-dependent common Lorentzian factor with independent modes, well-posed evolution and dynamically preserved admissible restrictions.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/scientific-finding.md",
+              "sha256": "1d37cced05b723b79eebcc7e4fb72c01b9d27c79d0e55ad63c6f839cb0ecea25"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/senior/synthesis.md",
+              "sha256": "128ff006c3429d799f002d9b9535a85b7db04b0a559660107fbb98f23a97f1b5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "outcome": "Deliver one new or clearly versioned successor research record that a reader can follow from the frozen source to the reviewed finding.",
+      "criteria": [
+        {
+          "criterion": "The packet contains the source-state specification, a short editable Typst note and its checked PDF, the classification table, the exact calculation and its reproduction instructions, and both assessments with their synthesis. Inspect all rendered pages of the delivered PDF for readable equations, tables, citations and any figures.",
+          "check": "The local reader index joins the specification, editable note and visually checked PDF, table, verifier and instructions, first assessments, comparisons and senior adjudication. Native and research readers verify the exact records.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/README.md",
+              "sha256": "353f4c9b7bf87b63508a8bf1f3eb3fa6cf317da3f6c84d519756d116332fab26"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.typ",
+              "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/note.pdf",
+              "sha256": "10f16ce91d8c90fa030751c9a176d16f20fa10ba959a8cd5272a9f5668ab8e95"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-pages-inspection.json",
+              "sha256": "de6883828e2dbd6ddc2a8aadfdab75ce80db0e7ee7f516c81f3eb11ccc3abd67"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-public-readback.json",
+              "sha256": "0ce3639e08e0b3daab7d7a758569d0f798732329b197b7f868c8f41eff09e42d"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-research-readback.json",
+              "sha256": "87fff79021c1f8e5f9729277a015106c3af9c05327c8a1980cd39b632b284678"
+            }
+          ]
+        },
+        {
+          "criterion": "A narrow finding update cites the exact reviewed version, states what was established and what remains open, and closes at the future source-model requirement. Preserve the reviewed rest-state record and identify the evidentiary status of every successor claim.",
+          "check": "The finding limits each scientific claim to the reviewed source and stated strain window, and the final byte inventory checks every protected predecessor path.",
+          "evidence": [
+            {
+              "path": "Research/Problems/shear-prestrain/scientific-finding.md",
+              "sha256": "1d37cced05b723b79eebcc7e4fb72c01b9d27c79d0e55ad63c6f839cb0ecea25"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/results.json",
+              "sha256": "ca4d2eb708a6338a41e56b55faa6a124ba12a9629ad0a9c0f2f8b5afb47c7b6e"
+            },
+            {
+              "path": "Research/Problems/shear-prestrain/correspondence.json",
+              "sha256": "7e8a500070fe3380a29a5afba59f176072eeee4612f3e539344579d67629c016"
+            },
+            {
+              "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/input-and-preservation.json",
+              "sha256": "2e1d46473928a26c2f334e314c45556e30ebe948d22b6faf02965fd9c5ad0538"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "TASK-001",
+      "title": "Freeze the source, two probes and common question",
+      "phase": "PHASE-001",
+      "checks": [
+        "Compare the source statements and measurement definitions with the pinned predecessor and all scope limits in the approved TRD.",
+        "Hash the working inputs and protected paths or their file inventories. Check packet identity, planned access separation and the actual owner at dispatch."
+      ],
+      "acceptance": [
+        "The specification fixes the stored and kinetic energies, positive K, μ and reference density ρ, Euclidean structures, material clock, event identity, probe preparations and readouts. It names the deformation family and the stopping rule. It distinguishes the elastic postulates from the four-dimensional arena supplied by the original ontology.",
+        "The same source and neutral research question are frozen for both assessors. The packet requests the complete physical problem without supplying the candidate matrix, expected sign table or anticipated factorization. The owner's separate record binds the full approved TRD and any unavoidable prior exposure."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/source-spec.md",
+          "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/question.md",
+          "sha256": "0e628dd6676fff5523c34d244b180fa9b7feee6442509bfbca360906709c2dd8"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/input-and-preservation.json",
+          "sha256": "2e1d46473928a26c2f334e314c45556e30ebe948d22b6faf02965fd9c5ad0538"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        }
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "title": "Admit the stationary constrained strain",
+      "phase": "PHASE-002",
+      "checks": [
+        "Calculate both stress measures from the frozen energy, substitute in the balance law, and examine axial and lateral components.",
+        "Trace the initial data or boundary conditions to that same affine solution, including the positive-Jacobian condition."
+      ],
+      "acceptance": [
+        "The argument exhibits y₀=F₀X, zero velocity, F₀ as a compatible gradient, det F₀=λ>0, S₀ and P₀. It checks spatially constant stress and Div P₀=0.",
+        "The loading or interior extension realizes the specified lateral dimensions, identifies possible lateral stresses and states the time and patch limits."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+          "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+          "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+        }
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "title": "Derive the three-component principal symbol",
+      "phase": "PHASE-002",
+      "checks": [
+        "Trace the derivative from the original W through P=FS to the field equation and identify the term that vanishes at rest.",
+        "Recover the full resting tensor as a limiting check and record any discrepancy from the proposed strained tensor with its algebraic source."
+      ],
+      "acceptance": [
+        "The derivation retains δF S₀ and F₀ δS, labels the discarded orders in ε and states which expressions are exact in λ.",
+        "For all unit material normals n the candidate gives Q(n), its eigenproblem with reference density and the axial reduction into an out-of-plane line and an in-plane block. The brief's proposed tensor is checked only after derivation."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+          "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+          "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+        }
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "title": "Prove the interval of validity",
+      "phase": "PHASE-002",
+      "checks": [
+        "Compare the derived bound with the proposed bound in the TRD using d=λ²−1, β=K+μ/3 and γ=K+4μ/3. An alternative justified interval is sufficient.",
+        "Test the K=100μ, λ=0.99 diagnostic against the derived symbol and exclude unadmitted examples from physical propagation claims. Match remaining examples to the stated evolution regime."
+      ],
+      "acceptance": [
+        "State a nonzero interval on both sides of λ=1 with λ>0 and a uniform margin m>0 for Q(n) over all unit normals. Prove how the compression-connected branch is separated.",
+        "Check the previous symmetrizer or an equivalent local argument at the chosen backgrounds, including regularity, compatible gradients and local time of validity. Shrink the interval if necessary and explain what each bound controls."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/analytical-readback.md",
+          "sha256": "e107cf1c9198cff00a1c2a4a0a384045afebcb746e9b741c5c882a8b63033a94"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+          "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+        }
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "title": "Identify the modes and their physical readouts",
+      "phase": "PHASE-002",
+      "checks": [
+        "Check the multiplicities μ, μ and K+4μ/3 at rest. Apply δJ=J p·F₀⁻ᵀn to representative oblique eigenvectors and to an axial degenerate subspace.",
+        "Compare the two descriptions using one time convention, event map and physical front. Require separate evidence before making any ray or group-velocity statement."
+      ],
+      "acceptance": [
+        "Each branch has a squared speed, polarization or shared eigenspace, first-order dilation and a continuous identification at rest. The calculation determines when a zero-dilation preparation excites a single mode.",
+        "A worked same-event check transforms the covector by F₀⁻ᵀ, the density by 1/λ, the elastic coefficients and both physical readouts together, and recovers the same characteristic comparison. The stated speeds refer to wavefront normals."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/direction-table.md",
+          "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+          "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+          "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+        }
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "title": "Classify coincidence and ordering over the sphere",
+      "phase": "PHASE-002",
+      "checks": [
+        "At nonaxial directions compare H with both in-plane roots and justify use of the compression gap. Handle axial degeneracies and λ=1 directly.",
+        "Check normal reversal, the perpendicular sign change and exhaustion of the sphere. Retain a proven correction if it differs from the brief."
+      ],
+      "acceptance": [
+        "The table covers rest, stretch and compression. It treats parallel and antiparallel normals, the perpendicular case and all oblique directions. Each row states equality or identifies the faster mode.",
+        "The proof tests the candidate determinant and the perpendicular squared-speed difference from REQ-006. It explains the ordering by following the shear-connected root, and identifies the rotations that fix each background and normal."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/direction-table.md",
+          "sha256": "ddfa89e608721fc5605c47b1e45b12f4286b454dc7489fe12b9a1c63f40d3b75"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+          "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+        }
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "title": "Decide which characteristic sheets are metric",
+      "phase": "PHASE-002",
+      "checks": [
+        "Reconstruct the homogeneous determinant from the complete symbol. Justify any restriction used on candidate quadratic factors, including excluded mixed terms.",
+        "Check factorization or its obstruction, the zero sets and signatures, and the rest/axis limits. Any incomplete proof is recorded as an open scientific claim."
+      ],
+      "acceptance": [
+        "The out-of-plane quadratic from REQ-008 is tested, including its signature and domain. The remaining quartic is examined for Lorentzian quadratic sheets on each relevant parameter range, including rest and any exceptional cases.",
+        "Each metric or nonmetric claim has an algebraic argument covering the full physical covector set. The stated multiplicities and polarizations distinguish a repeated common factor from surfaces meeting along a few normals."
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+          "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+          "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+        }
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "title": "Freeze a reviewable candidate",
+      "phase": "PHASE-002",
+      "checks": [
+        "Follow the project scientific-writing and local delivery policies for the checkpoint. Read the candidate from the physical setup through its most consequential claim.",
+        "Confirm that each equation and table used for review is present and readable on the bound pages. Inspect input and release records for early exposure and disclose any limit on independence."
+      ],
+      "acceptance": [
+        "The candidate ties its assumptions, three branches, validity domain, direction table, transformation and factorization to identifiable equations and cited sources. Conjectures and limitations are labeled.",
+        "The handoff binds the exact source and locally built PDF with its required all-page observations. It records the source and candidate digests before any exchange with the assessors."
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/work/prepress/delivery.json",
+          "sha256": "161c0eae0c202e1d3634c3711ed32a390da92cb65a2473616bb56794cfc6665b"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/candidate-page-inspection.json",
+          "sha256": "5c52a1448d7259a6c9b2e79cdb85faba63e35432536a94b2ca91106ee5bbeff3"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        }
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "title": "Preserve the mathematical first derivation",
+      "phase": "PHASE-003",
+      "checks": [
+        "Verify that the second-differentiation input is the frozen energy rather than the supplied speeds. Retain the exact code or algebra and a versioned first-return digest.",
+        "Check that the assessor received the phase 1 question and source and that the access record preserves the independence actually available."
+      ],
+      "acceptance": [
+        "The assessment extracts the second variation of W(F₀+s p⊗n) and reconstructs Q by polarization or coefficient comparison. It develops its own treatment of the spectrum, degeneracies, bounds and possible quadratic factors.",
+        "The mathematical assessor records exact inputs, reproducible expressions, uncertainties and actual prior exposure. The first version is identifiable and sealed before access to the candidate or physical assessment."
+      ],
+      "evidence": [
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/first.md",
+          "sha256": "10260f89dd533d71484639ab93e318e0d05235c67b94b19821a3aaec58f454b6"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/verify.py",
+          "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+        }
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "title": "Preserve the physical first derivation",
+      "phase": "PHASE-003",
+      "checks": [
+        "Check the common source and question digests against the mathematical assignment without sharing either first derivation.",
+        "Verify that the physical return contains its own argument for the loading and readouts, records independence limits and precedes the candidate comparison."
+      ],
+      "acceptance": [
+        "The physical assessment works from the source to loading, background admission, compatible disturbances, mode preparation, dilation, shared coordinates and interpretation of phase normals. It addresses what the complete result could imply for this one field.",
+        "The assessor identifies scope limits, candidate falsifiers and any prior exposure. The first version is identifiable and sealed before access to the candidate or mathematical assessment."
+      ],
+      "evidence": [
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/first.md",
+          "sha256": "860958e5d5294639db6accf001d305e9a86d5af1ba614cec9bbed509faad7fa5"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        }
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "title": "Reproduce and compare the decisive identities",
+      "phase": "PHASE-004",
+      "checks": [
+        "Run .venv/bin/python -B Research/Problems/shear-prestrain/verify.py from the project root against the frozen source. Compare its output with the recorded expectations and primary equations.",
+        "Use an exact oblique normal such as (3/5,4/5,0). Audit the proof of each global assertion. If using interpolation, justify sufficient degree bounds and nodes. Resolve discrepancies in the source calculation and preserve both original routes."
+      ],
+      "acceptance": [
+        "The verifier records the source digest, exact inputs, run command and expected output. It checks the independently reconstructed tensor, rest recovery, both axial senses, perpendicular splitting for both strain signs, and an exact oblique eigenvector and determinant test.",
+        "The verification record also addresses the uniform bound, coordinate transformation and sheet factorization. It identifies which steps follow from analytic arguments or polynomial identities and which are individual example checks."
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+          "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+          "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/verification.md",
+          "sha256": "dec7c9ea8e44ea30c84684525822d042f9b170b77b99836903d605b416c24e00"
+        }
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "title": "Adjudicate the reviews and write the bounded finding",
+      "phase": "PHASE-004",
+      "checks": [
+        "Trace every accepted claim and objection to its equation, regime and version. Require renewed review of affected claims and retain a material open obligation if evidence cannot resolve it.",
+        "Read the proposed finding against the direction table, factorization, source assumptions and rest-state record. Ensure that a common factor is never imposed as the explanation and that a contrary verified result is preserved."
+      ],
+      "acceptance": [
+        "The review identifies both first versions, candidate hash, exact comparison, mathematical and physical verdicts, material disagreements, resolutions and actual independence limits. If an equation changes, the affected assessment and checks bind to the corrected candidate.",
+        "The finding states the result for all admitted states and normals at its supported strength. It distinguishes two polarizations of one field, the compression branch, supplied material time and Euclidean spaces, and the separate GR benchmark.",
+        "The conclusion names the future target of a motivated common Lorentzian factor with the correct independent modes and well-posed evolution at each state on an open set. It allows a state-dependent metric and explains the dynamical burden of restricting backgrounds."
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/comparison-inspection.json",
+          "sha256": "4ad242fad51374ff9cbf6a3782d8b0fd5622168df8f4e2485d76a1e2f585a934"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/comparison.md",
+          "sha256": "f7d49f65d7a8fc8ae84c829918948bb5ffca345ee03b8755abb96bc3c35d1c8e"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/comparison.md",
+          "sha256": "c60b2f113885c80b0fd295971d6a7cb94e0535e8ae060039e2b2b44bc48941ca"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/senior/synthesis.md",
+          "sha256": "128ff006c3429d799f002d9b9535a85b7db04b0a559660107fbb98f23a97f1b5"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/review.md",
+          "sha256": "657a36c3c0ec050c45e860abca07c6067be861ff83ef426337e4280dd6e8ed31"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/scientific-finding.md",
+          "sha256": "1d37cced05b723b79eebcc7e4fb72c01b9d27c79d0e55ad63c6f839cb0ecea25"
+        }
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "title": "Deliver and audit the local research packet",
+      "phase": "PHASE-005",
+      "checks": [
+        "Follow the qualified local Typst/PDF route, inspect the exact delivered pages and verify the packet's source, result, reference and evidence links. Rerun or reuse exact-current verification as justified.",
+        "Use the approved TRD and traceability view to audit all 26 criteria in both directions. From the final packet, independently locate the validity interval, interpret the directional table and reproduce a stated calculation.",
+        "Compare the final protected-path inventory and digests to the entry baseline. Record exact preservation and any discrepancy through the current owner before claiming completion."
+      ],
+      "acceptance": [
+        "The packet leads from the fixed law to the all-direction result and its limits. The final source, PDF, direction table, verification, review and finding refer to the same reviewed results. Reuse candidate delivery evidence only when its source, dependencies and PDF are identical.",
+        "Every page of the delivered PDF has current visual observations covering equations, labels, tables, references and any figures. The local research record links the two first assessments, their synthesis, the calculation and its reproduction instructions.",
+        "A final inspection after the last implementation evidence accounts for every protected path against its initial working bytes, every TRD criterion against current evidence, and every delivered claim against its source. Incomplete scientific obligations retain their actual status."
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-public-readback.json",
+          "sha256": "0ce3639e08e0b3daab7d7a758569d0f798732329b197b7f868c8f41eff09e42d"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-research-readback.json",
+          "sha256": "87fff79021c1f8e5f9729277a015106c3af9c05327c8a1980cd39b632b284678"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-pages-inspection.json",
+          "sha256": "de6883828e2dbd6ddc2a8aadfdab75ce80db0e7ee7f516c81f3eb11ccc3abd67"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/README.md",
+          "sha256": "353f4c9b7bf87b63508a8bf1f3eb3fa6cf317da3f6c84d519756d116332fab26"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/note.pdf",
+          "sha256": "10f16ce91d8c90fa030751c9a176d16f20fa10ba959a8cd5272a9f5668ab8e95"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/input-and-preservation.json",
+          "sha256": "2e1d46473928a26c2f334e314c45556e30ebe948d22b6faf02965fd9c5ad0538"
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "PHASE-001",
+      "title": "Freeze the elastic law and the research question",
+      "entry": [
+        "The approved requirements are current and execution of this exact plan has separate authorization through the project workflow."
+      ],
+      "exit": [
+        "The source-state specification and neutral question are versioned. The manager can identify what each participant received and which working files must be preserved."
+      ],
+      "task_ids": [
+        "TASK-001"
+      ],
+      "evidence": [
+        {
+          "path": "Research/Problems/shear-prestrain/source-spec.md",
+          "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/question.md",
+          "sha256": "0e628dd6676fff5523c34d244b180fa9b7feee6442509bfbca360906709c2dd8"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/input-and-preservation.json",
+          "sha256": "2e1d46473928a26c2f334e314c45556e30ebe948d22b6faf02965fd9c5ad0538"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        }
+      ]
+    },
+    {
+      "id": "PHASE-002",
+      "title": "Derive propagation on the strained background",
+      "entry": [
+        "Use the phase 1 source and common question. Keep the assessors' first derivations sealed from the primary author."
+      ],
+      "exit": [
+        "A versioned candidate ties the loading, validity conditions, exact claims, proofs, conditional limits and direction table to its source and PDF."
+      ],
+      "task_ids": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008"
+      ],
+      "evidence": [
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/first.md",
+          "sha256": "8284a18f12164a86de0e697c679ac530c2c84f8035f2db528042e2bdfc9410e5"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/note.typ",
+          "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/work/prepress/delivery.json",
+          "sha256": "161c0eae0c202e1d3634c3711ed32a390da92cb65a2473616bb56794cfc6665b"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/candidate-page-inspection.json",
+          "sha256": "5c52a1448d7259a6c9b2e79cdb85faba63e35432536a94b2ca91106ee5bbeff3"
+        }
+      ]
+    },
+    {
+      "id": "PHASE-003",
+      "title": "Obtain two independent first assessments",
+      "entry": [
+        "Both assessors receive identical versioned source and question packets. Their output areas and first assessments are separate. This phase can run alongside phase 2."
+      ],
+      "exit": [
+        "Both complete first assessments are sealed against their input digests with actual limitations on independence recorded."
+      ],
+      "task_ids": [
+        "TASK-009",
+        "TASK-010"
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/first-return-index.json",
+          "sha256": "4d894c998df1cb5c927a7e165e70fed09e5d6a83d3eb32c1d20d061114204199"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/first.md",
+          "sha256": "10260f89dd533d71484639ab93e318e0d05235c67b94b19821a3aaec58f454b6"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/physical/first.md",
+          "sha256": "860958e5d5294639db6accf001d305e9a86d5af1ba614cec9bbed509faad7fa5"
+        }
+      ]
+    },
+    {
+      "id": "PHASE-004",
+      "title": "Check the candidate and adjudicate the finding",
+      "entry": [
+        "The candidate and both first assessments are fixed and identified before the manager releases them for comparison."
+      ],
+      "exit": [
+        "The final exact calculation is reproducible on its bound inputs. The synthesis identifies accepted claims, contrary evidence and open obligations at the reviewed version."
+      ],
+      "task_ids": [
+        "TASK-011",
+        "TASK-012"
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/cross-calculation.json",
+          "sha256": "4c7a97b88fb37200f537496dafd1ba25f05301432301af2200d6f5fdb7b87210"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-calculation-readback.json",
+          "sha256": "36846d8c5440c4cc189d2f4c1fe0081703e67c4a75f97b12b3efade4bf6017e0"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/comparison-inspection.json",
+          "sha256": "4ad242fad51374ff9cbf6a3782d8b0fd5622168df8f4e2485d76a1e2f585a934"
+        },
+        {
+          "path": "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/senior/synthesis.md",
+          "sha256": "128ff006c3429d799f002d9b9535a85b7db04b0a559660107fbb98f23a97f1b5"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/review.md",
+          "sha256": "657a36c3c0ec050c45e860abca07c6067be861ff83ef426337e4280dd6e8ed31"
+        }
+      ]
+    },
+    {
+      "id": "PHASE-005",
+      "title": "Deliver and verify the local study",
+      "entry": [
+        "The synthesis and exact calculations identify the source version and each claim eligible for the note."
+      ],
+      "exit": [
+        "All pages of the delivered PDF have current visual evidence. A reader can reproduce the result, locate each first assessment and trace all 12 requirements to the final record."
+      ],
+      "task_ids": [
+        "TASK-013"
+      ],
+      "evidence": [
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-public-readback.json",
+          "sha256": "0ce3639e08e0b3daab7d7a758569d0f798732329b197b7f868c8f41eff09e42d"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-research-readback.json",
+          "sha256": "87fff79021c1f8e5f9729277a015106c3af9c05327c8a1980cd39b632b284678"
+        },
+        {
+          "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/final-pages-inspection.json",
+          "sha256": "de6883828e2dbd6ddc2a8aadfdab75ce80db0e7ee7f516c81f3eb11ccc3abd67"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/README.md",
+          "sha256": "353f4c9b7bf87b63508a8bf1f3eb3fa6cf317da3f6c84d519756d116332fab26"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/note.pdf",
+          "sha256": "10f16ce91d8c90fa030751c9a176d16f20fa10ba959a8cd5272a9f5668ab8e95"
+        },
+        {
+          "path": "Research/Problems/shear-prestrain/verify.py",
+          "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+        }
+      ]
+    }
+  ],
+  "protected_counts": {
+    "TRDs/trd_robustness-of-shear-propagation-under-homogeneous-uniaxial-p_2026-11-25.md": 1,
+    "Research/Problems/two-signal-propagation": 14,
+    "aether-flow-ontology/publication/research-successors/two-signal-propagation/v1": 1,
+    "Research/manuscript-family.json": 1,
+    "aether-flow-ontology/aether_flow_ontology.pdf": 1,
+    "aether-flow-ontology/aether_flow_manuscript-sets/PDF": 9,
+    "README.md": 1
+  },
+  "protected_total": 28,
+  "source_digest_matches": 10,
+  "candidate_source": {
+    "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/work/prepress/note.typ",
+    "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+  },
+  "candidate_pdf": {
+    "path": "Verification/shear-prestrain/TASK-20261125-B625E5C6/work/prepress/note.pdf",
+    "sha256": "10f16ce91d8c90fa030751c9a176d16f20fa10ba959a8cd5272a9f5668ab8e95"
+  },
+  "final_source": {
+    "path": "Research/Problems/shear-prestrain/note.typ",
+    "sha256": "82af461fb0c1aeb8ce67be9adc3cd11cb6a285006fbdd06eacde3a4d67f5b8c8"
+  },
+  "final_pdf": {
+    "path": "Research/Problems/shear-prestrain/note.pdf",
+    "sha256": "10f16ce91d8c90fa030751c9a176d16f20fa10ba959a8cd5272a9f5668ab8e95"
+  },
+  "candidate_source_and_final_identical": true,
+  "candidate_pdf_and_final_identical": true,
+  "subtask_verifications": {
+    "candidate_delivery": 1,
+    "delivery": 1,
+    "science": 1
+  },
+  "open_material_obligations": [],
+  "scientific_status": "Analytic and exact-arithmetic mathematical physics result on the stated supported near-rest family. No formal Lean proof or physical measurement was claimed."
+}

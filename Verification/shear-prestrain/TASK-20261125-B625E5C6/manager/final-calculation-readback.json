@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-26T01:45:09.290242+00:00",
+  "public_program": {
+    "path": "Research/Problems/shear-prestrain/verify.py",
+    "sha256": "d65c28515758dbe4f9d59af293ac70afa962192301ea37f5aefdb43fccf5e0f1"
+  },
+  "source": {
+    "path": "Research/Problems/shear-prestrain/source-spec.md",
+    "sha256": "9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de"
+  },
+  "runs": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "Research/Problems/shear-prestrain/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Frozen source SHA-256 9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de\nDirect nominal-stress/energy comparisons: 36 full tensors passed.\nDiscriminant coefficient identity: 125 exact triples passed.\nWave controls inside the primary interval: 63 nominal and 36 energy cases passed.\nCurrent stiffness, density and Jacobian readout: both oblique test states passed.\nPhysical readouts and quadratic-sheet residuals: 10 common-window cases passed.\nOutside the admitted interval: K/mu=100, lambda=99/100, axial shear stiffness = -31/3750 mu.",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "Verification/shear-prestrain/TASK-20261125-B625E5C6/manager/compare-derivations.py"
+      ],
+      "exit_code": 0,
+      "stdout": "36 unisolvent direct comparisons between nominal and energy derivatives passed.\nThe pushed fourth-order moduli, current density and dilation agree at both oblique test states.\nOutside the admitted interval, K/mu=100 and lambda=99/100 give axial shear stiffness -31/3750 in shear-modulus units.",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/math/energy_check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Frozen source SHA-256 9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de\nEnergy Hessian identity: 36 unisolvent tensor comparisons.\nDiscriminant identity: 125 unisolvent triples.\nAll 36 exact state/direction controls passed.",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "Tasks/Task-execute-the-shear-prestrain-propagation-study-2026-11-25--B625E5C6/artifacts/orchestration/work/primary/nominal_check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 63 exact nominal-stress, determinant, polarization, and coordinate cases.",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "project Python",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Frozen source SHA-256 9aaf8de217221dbffd7d869ed1acf29f0a4879c0001efa3a106538f86f1be3de\nDirect nominal-stress/energy comparisons: 36 full tensors passed.\nDiscriminant coefficient identity: 125 exact triples passed.\nWave controls inside the primary interval: 63 nominal and 36 energy cases passed.\nCurrent stiffness, density and Jacobian readout: both oblique test states passed.\nPhysical readouts and quadratic-sheet residuals: 10 common-window cases passed.\nOutside the admitted interval: K/mu=100, lambda=99/100, axial shear stiffness = -31/3750 mu.",
+      "stderr": "",
+      "run_from": "Temporary reader directory with only verify.py and source-spec.md"
+    }
+  ]
+}

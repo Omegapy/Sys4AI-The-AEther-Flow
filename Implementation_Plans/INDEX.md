@@ -10,4 +10,5 @@
 | `PLAN-20261115-1065D00E` | Aether Flow human-readable research workflow implementation | `completed` | 111 | 2026-11-23T14:44:14.852385Z | `Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E` | 6 | 26 | `pass` |
 | `PLAN-20261123-84176AB6` | Compact English for Æther-Flow agent-facing Markdown | `completed` | 198 | 2026-11-25T04:46:30.018220Z | `Plan_aether-flow-compact-agent-markdown_2026-11-23_84176AB6` | 6 | 19 | `pass` |
 | `PLAN-20261125-130BB1E3` | Independent scientific review of the Æther-Flow ontology | `completed` | 65 | 2026-11-25T09:39:19.583754Z | `Plan_aether-flow-independent-scientific-review_2026-11-25_130BB1E3` | 5 | 15 | `pass` |
+| `PLAN-20261125-1F3F4EBE` | Robustness of shear propagation under homogeneous uniaxial prestrain | `ready` | 2 | 2026-11-26T00:12:38.749339Z | `Plan_aether-flow-shear-prestrain_2026-11-25_1F3F4EBE` | 5 | 13 | `pass` |
 | `PLAN-20261125-2B08B9E2` | Two-signal propagation in one local Æther-Flow source model | `completed` | 67 | 2026-11-25T20:45:59.464712Z | `Plan_aether-flow-two-signal-propagation_2026-11-25_2B08B9E2` | 5 | 15 | `pass` |

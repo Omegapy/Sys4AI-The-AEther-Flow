@@ -2,13 +2,14 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-25T09:27:24-07:00.
+Canonical snapshot: 2026-11-25T16:39:45-07:00.
 
-draft: 1 | trd_done: 6 | retired: 0
+draft: 1 | trd_done: 7 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
 | TRD-20261003-1FD50018 | [Aether Flow complete Sys4AI initialization](trd_aether-flow-complete-sys4ai-initialization_2026-10-03.md) | draft | current | 2026-10-03T15:51:38-06:00 | 2026-10-03T15:51:38-06:00 | 1 |
+| TRD-20261125-6B4C68D1 | [Robustness of shear propagation under homogeneous uniaxial prestrain](trd_robustness-of-shear-propagation-under-homogeneous-uniaxial-p_2026-11-25.md) | trd_done | current | 2026-11-25T16:37:36-07:00 | 2026-11-25T16:39:45-07:00 | 2 |
 | TRD-20261125-466C08D2 | [Two-signal propagation in one local Æther-Flow source model](trd_two-signal-propagation-in-one-local-ther-flow-source-model_2026-11-25.md) | trd_done | current | 2026-11-25T08:53:04-07:00 | 2026-11-25T09:27:24-07:00 | 2 |
 | TRD-20261124-C84B8946 | [Independent scientific review of the Æther-Flow ontology](trd_independent-scientific-review-of-the-ther-flow-ontology_2026-11-24.md) | trd_done | current | 2026-11-24T23:33:21-07:00 | 2026-11-24T23:35:31-07:00 | 2 |
 | TRD-20261123-1DC73B68 | [Compact English for Æther-Flow agent-facing Markdown](trd_compact-english-for-ther-flow-agent-facing-markdown_2026-11-23.md) | trd_done | current | 2026-11-23T16:20:00-07:00 | 2026-11-23T16:22:20-07:00 | 2 |
