@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 import shutil
+import sys
 import time
 
 from curator_policy import PolicyError, decode, digest, exact, load_policy, require
@@ -187,3 +188,91 @@ def dispatch(application, action, request, *, root, actor, observation, now):
     return {'state':'dispatched','outcome':outcome,'runtime_observed':True,
             'preserve_pending':True,'notify':actionable,
             'receipt_required':'The live owner records delivery consumption only after its attributable completed outcome.'}
+
+
+def dispatch_article(root, collection, *, authority, observation):
+    """Select one unfinished recorded article step under the live session budget."""
+    from curator_scheduler import validate_observation
+
+    root = Path(root).resolve(strict=True)
+    session = configuration(root)
+    pending = {'state': 'pending', 'preserve_pending': True, 'model_calls': 0}
+    if not session['enabled']:
+        return {**pending, 'state': 'disabled', 'reasons': ['session_disabled']}
+    if not authority or not observation:
+        return {**pending, 'reasons': ['article_owner_unavailable']}
+    if not session['iteration_limit'] or not session['event_limit']:
+        return {**pending, 'reasons': ['budget_exhausted']}
+    context = collection.get('context', {})
+    if context.get('project_id') != session['project_id'] or context.get('coordination_root') != str(root):
+        return {**pending, 'reasons': ['session_project_observation']}
+
+    scripts = Path(__file__).resolve().parents[2] / 'project-commit/scripts'
+    if str(scripts) not in sys.path:
+        sys.path.append(str(scripts))
+    from project_commit_git import Checkpoint, Hold, Repository, digest as sha256, encode
+    from project_commit_article_operations import advance, due_source, load_selected, next_step
+    from project_commit_owners import owner_budget, raw
+
+    now = datetime.now(timezone.utc).isoformat()
+    try:
+        cp = Checkpoint(Repository(str(root)), session['project_id'])
+        if not cp.path.is_file():
+            return {**pending, 'state': 'idle', 'reasons': []}
+        with cp.locked():
+            view = load_selected(cp, observation)
+            authority_value = load_selected(cp, authority)
+            require(view.get('branch') == context['branch']
+                    and authority_value.get('project_root') == str(root),
+                    'session_project', 'Session evidence must select this exact project and branch.')
+            require({'root': str(root), 'path': authority, 'sha256': sha256(raw(cp.repo, authority))} in view.get('evidence', []),
+                    'schedule_evidence', 'Bind the exact current publication owner observation.')
+            require(view.get('runtime_current') is True, 'runtime_unavailable', 'The current owner is unavailable.')
+            running = sum(item.get('agent_status') == 'running'
+                          for item in authority_value['native_receipt']['result']['agents'])
+            require(view['usage']['concurrent_agents'] >= running,
+                    'schedule_evidence', 'Session usage must include the observed active native agents.')
+            key = sha256(encode({'root': str(root), 'view': view}))
+            receipts = cp.state.get('article_sessions', {})
+            recorded = receipts.get(key)
+            source = recorded['source'] if recorded else due_source(cp)
+            if source is None:
+                return {**pending, 'state': 'idle', 'reasons': []}
+            row = cp.state['reviews'][source]
+            selected = next_step(row)
+            intent = row['article_publication']['intent']
+            candidate_bytes = len(encode(intent['proposal'] if intent else row['decision']['findings']))
+            cost = {'model_calls': 0, 'work_seconds': 1, 'candidate_bytes': candidate_bytes, 'concurrent_agents': 0}
+            policy = effective_policy(root)
+            validate_observation(view, policy=policy, now=now, cost=cost)
+            require(type(view['iterations']) is int and type(view['iteration_limit']) is int
+                    and 0 <= view['iterations'] < min(view['iteration_limit'], session['iteration_limit']),
+                    'budget_exhausted', 'The current session checkpoint has exhausted its operation budget.')
+            if recorded:
+                if recorded['outcome'] is not None:
+                    return {**recorded['outcome'], 'observation_reused': True}
+                if selected != recorded['step'] or row['article_publication']['state'] != 'due':
+                    return {**pending, 'source': source, 'reasons': ['observation_already_selected'], 'observation_reused': True}
+            else:
+                # Persist the budget selection before invoking any owner step.
+                # Expired observations cannot be replayed and need no live slot.
+                from curator_policy import moment
+                receipts = {k: item for k, item in receipts.items()
+                            if (moment(now) - moment(item['observed_at'])).total_seconds() <= 60}
+                recorded = {'source': source, 'step': selected, 'outcome': None, 'observed_at': view['observed_at']}
+                receipts[key] = recorded
+                cp.state['article_sessions'] = receipts
+                cp.save()
+            work_seconds = session['bounds']['work_seconds'] - view['usage']['work_seconds']
+            with owner_budget(work_seconds):
+                result = advance(cp, source, authority, one_step=True)
+            outcome = {**pending, 'state': 'complete' if result['status'] == 'complete' else 'pending',
+                       'preserve_pending': result['status'] != 'complete',
+                       'operation': selected, 'outcome': result, 'runtime_observed': True,
+                       'reasons': [result['pending']['code']] if result.get('pending') else []}
+            recorded['outcome'] = outcome
+            cp.save()
+            return outcome
+    except (Hold, PolicyError, OSError, ValueError, TypeError, KeyError) as error:
+        code = error.result['code'] if isinstance(error, Hold) else getattr(error, 'code', 'article_session_input')
+        return {**pending, 'reasons': [code]}

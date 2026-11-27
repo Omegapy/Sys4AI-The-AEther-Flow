@@ -330,6 +330,9 @@ class Repository:
             require(row["from"] in {"staged", "worktree", "patch"} and
                     (row["sha256"] is None or isinstance(row["sha256"], str) and SHA256.fullmatch(row["sha256"])),
                     "invalid_selection", "Each selection requires a source and exact SHA-256 or deletion.", path=path)
+            if "blob_sha256" in row:
+                require(isinstance(row["blob_sha256"], str) and SHA256.fullmatch(row["blob_sha256"]),
+                        "invalid_selection", "An exact post-filter Git blob requires a SHA-256.", path=path)
             selected[path] = row
         paths = list(selected)
         if not paths:
@@ -394,6 +397,9 @@ class Repository:
             require(actual == row.get("mode", prior if actual is not None else None),
                     "selection_mode_stale", "The Git mode differs from the approved selection.", path=path,
                     observed_mode=actual, expected_mode=row.get("mode", prior))
+            if "blob_sha256" in row:
+                require(digest(self.blob(chosen.get(path), limit=32_000_000)) == row["blob_sha256"],
+                        "selection_blob_stale", "The selected Git blob differs from the accepted bytes.", path=path)
         for path in patched:
             require(digest(self.blob(chosen.get(path))) == selected[path]["sha256"], "selection_stale",
                     "The patch post-image differs from the approved Git blob.", path=path)

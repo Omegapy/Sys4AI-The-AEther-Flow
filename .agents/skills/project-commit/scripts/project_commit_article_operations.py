@@ -1,0 +1,475 @@
+"""Advance one recorded article review through the existing local owners."""
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+from project_commit_article import article_for_source, verify_article_row
+from project_commit_flow import review_row
+from project_commit_git import Hold, atomic_bytes, decode_json, digest, encode, file_bytes, load_json, require, safe_file
+from project_commit_owners import (CONTROL, apply_ontology, article_ontology_owner, canonical, capture,
+                                   changes_from_rows, complete, complete_source, current, generated, graph_records,
+                                   memory_reuse, owner, owner_timeout, product_manifest, raw, wiki_links, wiki_page)
+
+
+ONTOLOGY_SCRIPTS = Path(__file__).resolve().parents[2] / 'ontology/scripts'
+if str(ONTOLOGY_SCRIPTS) not in sys.path:
+    sys.path.append(str(ONTOLOGY_SCRIPTS))
+
+from ontology_article_config import CONFIG, GRAPH_ROOT, admit, authorize, read_sources
+from ontology_build import WIKI_INTENT
+from ontology_core import OntologyError, atomic_write, load_project
+
+
+POLICY = 'control_records/project-commit/article-publication-policy.json'
+ADOPTION = 'control_records/project-commit/article-publication-adoption.json'
+POLICY_FIELDS = {'schema_version', 'enabled', 'project_id', 'project_root', 'acceptance_routes',
+                 'source_prefix', 'graph_root', 'operations'}
+APPROVAL_FIELDS = {'schema_version', 'operation', 'project_id', 'project_root', 'policy_sha256', 'authority_note'}
+ROUTES = {'native-v2', 'native-v3'}
+OPERATIONS = ['admit-sources', 'publish-ontology', 'build-wiki']
+ARTICLE_SUBJECT = 'article'
+ADMIT = ARTICLE_SUBJECT + '/admission'
+PUBLISH = ARTICLE_SUBJECT + '/ontology'
+WIKI = 'products/build-wiki'
+
+
+def shape(value, fields, code):
+    require(isinstance(value, dict) and set(value) == fields and type(value['schema_version']) is int
+            and value['schema_version'] == 1, code, 'Use the exact supported article publication envelope.')
+
+
+def load_selected(cp, path):
+    return load_json(safe_file(cp.repo.root, path))
+
+
+def local_policy(cp, value):
+    shape(value, POLICY_FIELDS, 'article_policy')
+    require(value['project_id'] == cp.project and value['project_root'] == str(cp.repo.root),
+            'article_policy_root', 'The selected article policy belongs to another project or checkout.')
+    require(type(value['enabled']) is bool and value['source_prefix'] == 'Research/Problems/'
+            and value['graph_root'] == GRAPH_ROOT and value['operations'] == OPERATIONS
+            and isinstance(value['acceptance_routes'], list) and value['acceptance_routes']
+            and all(isinstance(route, str) for route in value['acceptance_routes'])
+            and set(value['acceptance_routes']) <= ROUTES
+            and len(value['acceptance_routes']) == len(set(value['acceptance_routes'])),
+            'article_policy_scope', 'Select only supported local article routes, exact sources and owner operations.')
+    require(value['enabled'], 'article_policy_disabled', 'The article publication policy is disabled.')
+    return value
+
+
+def approval(cp, selected, expected, policy_hash):
+    data = raw(cp.repo, selected)
+    value = decode_json(data)
+    shape(value, APPROVAL_FIELDS, 'article_policy_approval')
+    require(digest(data) == expected and value['operation'] == 'adopt-article-publication'
+            and value['project_id'] == cp.project and value['project_root'] == str(cp.repo.root)
+            and value['policy_sha256'] == policy_hash and isinstance(value['authority_note'], str)
+            and 0 < len(value['authority_note'].strip()) <= 2000,
+            'article_policy_approval', 'This project needs exact separate authority to adopt these policy bytes.')
+
+
+def adopt(cp, args):
+    repo = cp.repo
+    policy = raw(repo, args.policy)
+    local_policy(cp, decode_json(policy))
+    policy_hash = digest(policy)
+    approval(cp, args.approval, args.approval_sha256, policy_hash)
+    authority = load_selected(cp, args.authority)
+    config = load_selected(cp, CONFIG)
+    require(authority.get('actor_kind') == 'director', 'article_policy_owner',
+            'The bound Project Director owns adoption of the separately approved policy.')
+    authorize(repo.root, config, cp.project, authority, [POLICY, ADOPTION])
+    receipt = {'schema_version': 1, 'kind': 'article-publication-policy-adoption',
+               'project_id': cp.project, 'project_root': str(repo.root), 'policy_sha256': policy_hash,
+               'project_sha256': current(repo, 'project.json'), 'director_binding': config['publication']['binding'],
+               'approval': {'path': args.approval, 'sha256': args.approval_sha256},
+               'actor_id': authority['actor_id']}
+    receipt_bytes = canonical(receipt)
+    old_policy = raw(repo, POLICY, optional=True)
+    old_receipt = raw(repo, ADOPTION, optional=True)
+    require(old_policy in (None, policy) and old_receipt in (None, receipt_bytes)
+            and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
+            'Existing unowned or changed policy bytes require their exact adoption owner.')
+    # The route can advance only with both exact files, so a stopped adoption
+    # just before the policy write remains inactive and can be replayed.
+    if old_receipt is None:
+        atomic_write(repo.root, ADOPTION, receipt_bytes, None)
+    if old_policy is None:
+        atomic_write(repo.root, POLICY, policy, None)
+    adopted(cp)
+    return {'status': 'adopted', 'policy': {'path': POLICY, 'sha256': policy_hash},
+            'receipt': {'path': ADOPTION, 'sha256': digest(receipt_bytes)}}
+
+
+def adopted(cp):
+    repo = cp.repo
+    policy_bytes = raw(repo, POLICY, optional=True)
+    require(policy_bytes is not None, 'article_policy_missing', 'The standing article policy is awaiting exact owner adoption.')
+    policy = local_policy(cp, decode_json(policy_bytes))
+    receipt_bytes = raw(repo, ADOPTION, optional=True)
+    require(receipt_bytes is not None, 'article_policy_unadopted', 'The standing policy has no exact adoption receipt.')
+    receipt = decode_json(receipt_bytes)
+    config = load_selected(cp, CONFIG)
+    policy_hash = digest(policy_bytes)
+    require(receipt['schema_version'] == 1 and receipt['kind'] == 'article-publication-policy-adoption'
+            and receipt['project_id'] == cp.project and receipt['project_root'] == str(repo.root)
+            and receipt['policy_sha256'] == policy_hash and receipt['project_sha256'] == current(repo, 'project.json')
+            and receipt['director_binding'] == config['publication']['binding']
+            and receipt['actor_id'] == receipt['director_binding']['actor_id'], 'article_policy_unadopted',
+            'The adoption receipt no longer matches this exact project, policy or Director binding.')
+    approval(cp, receipt['approval']['path'], receipt['approval']['sha256'], policy_hash)
+    return policy, policy_hash, config
+
+
+def initial_state(review):
+    findings = review['decision']['findings']
+    selected = any(item['decision'] == 'publish' for item in findings)
+    blocked = any(item['decision'] == 'blocked' for item in findings)
+    return {'review_sha256': review['decision_sha256'], 'state': 'due' if selected else 'blocked' if blocked else 'none',
+            'intent': None, 'local': None, 'git': {'state': 'not_selected'}, 'memory': {}}
+
+
+def state_for(cp, review):
+    publication = review.get('article_publication')
+    if publication is None:
+        publication = review['article_publication'] = initial_state(review)
+        cp.save()
+    require(publication['review_sha256'] == review['decision_sha256'], 'article_review_changed',
+            'Publication state belongs to another review. Preserve its original actions.')
+    return publication
+
+
+def next_step(review):
+    actions = review['actions']
+    for step in (ADMIT, PUBLISH, WIKI):
+        if actions.get(step, {}).get('status') != 'complete':
+            return step
+    return WIKI  # Durable outputs may be ready while the final reader readback is still due.
+
+
+def result_for(review, source, *, pending=None):
+    state = review['article_publication']
+    findings = [{key: value[key] for key in ('id', 'decision', 'reason')}
+                for value in review['decision']['findings']]
+    response = {'status': 'pending' if pending or state['state'] in {'due', 'blocked'} else 'complete', 'source': source,
+                'review_sha256': state['review_sha256'], 'publication': state['state'], 'local': state['local'],
+                'memory': state['memory'], 'git': state['git'], 'findings': findings}
+    if state['state'] == 'due':
+        response['next_step'] = next_step(review)
+    if pending:
+        response['pending'] = pending
+        response['code'] = pending['code']
+    return response
+
+
+def verified_memory(cp, review, accepted, request_path):
+    state = review['article_publication']
+    matches = {(ref['path'], ref['sha256']) for ref in accepted['primary_sources']}
+    request = load_selected(cp, request_path) if request_path else None
+    selected = {item['id'] for item in review['decision']['subjects']
+                if item['memory']['decision'] in {'publish', 'supersede'}}
+    if request:
+        require(request.get('kind') == 'memory' and request.get('subject') in selected,
+                'article_memory_scope', 'Select an independently authorized reviewed memory action for this article.')
+    for subject in review['decision']['subjects']:
+        identity, decision = subject['id'], subject['memory']
+        try:
+            if decision['decision'] == 'reuse':
+                note = owner(cp.repo, 'memory', 'read', decision['note'])
+                note_refs = {(ref['path'], ref['sha256']) for ref in note['metadata']['sources']}
+                reviewed_refs = {(ref['path'], ref['sha256']) for ref in subject['evidence'] if ref['revision'] == review['packet']['source']}
+                require(note_refs & matches & reviewed_refs, 'article_memory_evidence',
+                        'The selected note must match the exact committed primary evidence of this article.')
+                saved = memory_reuse(cp, review, subject)['result']
+            elif decision['decision'] in {'publish', 'supersede'}:
+                input_request = request if request and request['subject'] == identity else None
+                saved = capture(cp, review, subject, input_request)['result']
+            else:
+                saved = {'disposition': decision['decision'], 'reason': decision['reason']}
+        except Hold as error:
+            saved = {'disposition': 'pending', **error.result}
+        if state['memory'].get(identity) != saved:
+            state['memory'][identity] = saved
+            cp.save()
+
+
+def collect_findings(review):
+    findings = [value for value in review['decision']['findings'] if value['decision'] == 'publish']
+    refs = list({encode(ref): ref for value in findings for ref in value['sources']}.values())
+    sources = [{'path': ref['path'], 'sha256': ref['sha256'], 'locator': ref['locator'].replace(' ', ':', 1)} for ref in refs]
+    records = {record['@id']: record for value in findings for record in value['records']}
+    prior = {entry['id']: entry['sha256'] for value in findings for entry in value['prior']}
+    return refs, sources, records, prior
+
+
+def prepare_intent(cp, review, accepted, policy_hash, records, prior):
+    repo = cp.repo
+    project = load_project(repo.root, expected_project_id=cp.project)
+    article_id = accepted['article_id']
+    default = f'{GRAPH_ROOT}/{article_id}.jsonld'
+    new_graph = default if any(identifier not in project.by_id for identifier in records) else None
+    targets = {}
+    for identifier, candidate in records.items():
+        existing = project.by_id.get(identifier)
+        require(prior.get(identifier) == (digest(encode(existing)) if existing else None),
+                'article_prior_changed', 'Compare the exact current canonical record before publishing.', ontology_id=identifier)
+        path = default
+        if existing:
+            path = project.locations[identifier].partition('#')[0]
+            require(path in project.config['project_files'] and path.startswith('ONTOLOGY/modules/project/')
+                    and any(ref['path'].startswith(accepted['scope']) for ref in existing.get('sources', [])),
+                    'article_graph_scope', 'A correction needs the existing article-owned project graph.', ontology_id=identifier)
+        require(existing != candidate, 'article_unchanged_record', 'An unchanged answer already has a canonical record.', ontology_id=identifier)
+        targets.setdefault(path, {})[identifier] = candidate
+
+    changes = []
+    for path, updates in sorted(targets.items()):
+        if path in project.config['project_files']:
+            before = raw(repo, path)
+        else:
+            require(path == new_graph and current(repo, path) is None, 'article_graph_unowned',
+                    'A new article must start with an owner-selected empty graph.', path=path)
+            before = canonical({'@context': project.config['context']['path'], '@graph': []})
+        graph, known = graph_records(before)
+        known.update(updates)
+        graph['@graph'] = list(known.values())
+        after = canonical(graph)
+        require(len(after) <= 250000, 'article_graph_capacity', 'The selected graph exceeds the installed ontology owner’s file limit.', path=path)
+        changes.append({'path': path, 'expected_sha256': digest(before), 'content': after.decode(), 'sha256': digest(after)})
+    identity = {'project_id': cp.project, 'article_id': article_id, 'version': accepted['version'],
+                'source': review['packet']['source'], 'packet_sha256': review['packet_sha256'],
+                'review_sha256': review['decision_sha256'], 'policy_sha256': policy_hash}
+    key = digest(encode(identity))[:48]
+    proposal = {'schema_version': 1, 'operation': 'publish', 'operation_id': f'ONTOP-article-{key}',
+                'reason': 'Publish exact article findings reviewed for source ' + identity['source'] + '.',
+                'changes': changes}
+    return {'identity': {**identity, 'operation_id': f'ONTART-{key}'}, 'graph': new_graph, 'proposal': proposal}
+
+
+def admission_step(cp, review, context, sources, authority):
+    repo = cp.repo
+    received, path = admit(repo.root, context['identity'], sources, context['graph'], authority,
+                           check_budget=lambda: owner_timeout(180))
+    health = owner(repo, 'ontology', 'health', '--scope', 'canonical', accepts_degraded=True)
+    require(health.get('canonical_ready') is True, 'article_admission_not_ready',
+            'Reopen canonical readiness after the configuration owner’s exact admission.')
+    changes = changes_from_rows(received['changes'])
+    bound = {'identity': context['identity'], 'sources': sources, 'graph': context['graph']}
+    anchor = {'path': path, 'sha256': current(repo, path), 'actor': received['owner']['actor_id'],
+              'kind': received['owner']['actor_kind'], 'operation_id': received['identity']['operation_id'],
+              'evidence_sha256': received['owner']['authority_sha256']}
+    complete(cp, review, ADMIT, bound, {'receipt': anchor}, changes, local=True)
+
+
+def checkpoint_owner_input(cp, name, data):
+    path = safe_file(cp.directory, name)
+    if path.exists():
+        require(file_bytes(path, limit=4_000_000) == data, 'article_owner_input_changed', 'The exact private owner input has changed.')
+    else:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        atomic_bytes(path, data, mode=0o600)
+
+
+def publish_step(cp, review, context, refs, records, authority, config):
+    repo = cp.repo
+    proposal = context['proposal']
+    operation = proposal['operation_id']
+    paths = [item['path'] for item in proposal['changes']]
+    authorize(repo.root, config, cp.project, authority, paths)
+    subject = {'id': ARTICLE_SUBJECT, 'ontology': {'decision': 'publish', 'sources': refs,
+                                                   'affected_ids': list(records)}}
+    checkpoint_owner_input(cp, f'article-owner/{operation}/proposal.json', canonical(proposal))
+    intent_bytes = raw(repo, f'{CONTROL}/intents/{operation}.json', optional=True)
+    preview = (decode_json(intent_bytes)['preview'] if intent_bytes
+               else article_ontology_owner(repo, 'preview', proposal=proposal))
+    expected = preview['preview_sha256']
+    if raw(repo, f'{CONTROL}/receipts/{operation}.json', optional=True):
+        request = {'kind': 'ontology-receipt', 'operation_id': operation, 'preview_sha256': expected}
+    else:
+        require(preview['valid'] is True and preview['payload_sha256'] == digest(canonical(proposal)),
+                'article_ontology_preview', 'The installed owner did not validate this exact reviewed proposal.')
+        grant = {**{key: value for key, value in authority.items() if key != 'project_root'},
+                 'grant_id': 'ONTGRANT-article-' + digest(canonical([operation, authority]))[:48], 'operation': 'publish',
+                 'payload_sha256': preview['payload_sha256'], 'preview_sha256': expected,
+                 'config_sha256': current(repo, CONFIG), 'scope': paths,
+                 'reviewed_records': [{key: item[key] for key in ('path', 'sha256', 'expected_sha256')}
+                                      for item in proposal['changes']]}
+        grant_bytes = canonical(grant)
+        checkpoint_owner_input(cp, f'article-owner/{operation}/{digest(grant_bytes)}.grant.json', grant_bytes)
+        request = {'kind': 'ontology', 'operation_id': operation, 'preview_sha256': expected,
+                   'proposal': proposal, 'grant': grant}
+    apply_ontology(cp, review, subject, request, local=True)
+
+
+def verify_publication(cp, review, records):
+    repo = cp.repo
+    published = review['actions'][PUBLISH]['result']
+    require(current(repo, published['receipt']) == published['receipt_sha256'], 'article_ontology_receipt_changed',
+            'The canonical publication receipt no longer matches its verified version.')
+    project = load_project(repo.root, expected_project_id=cp.project)
+    for identifier, record in records.items():
+        require(project.by_id.get(identifier) == record, 'article_ontology_readback',
+                'The canonical entry or typed relationship differs from the reviewed record.', ontology_id=identifier)
+    return published
+
+
+def wiki_step(cp, review, records, authority, config):
+    repo = cp.repo
+    authorize(repo.root, config, cp.project, authority,
+              ['ONTOLOGY/WIKI/', '.sys4ai/ontology/manifests/build-wiki.json', WIKI_INTENT])
+    published = verify_publication(cp, review, records)
+    health = owner(repo, 'ontology', 'health', '--scope', 'selected', accepts_degraded=True)
+    require(health.get('canonical_ready') is True, 'ontology_not_ready', 'The current ontology sources require owner reconciliation.')
+    generated(cp, review, 'build-wiki', health, local=True)
+    pages, manifest = wiki_readback(cp, review, records)
+    state = review['article_publication']
+    state['local'] = {'state': 'verified', 'operation_id': published['operation_id'],
+                      'canonical_receipt': {'path': published['receipt'], 'sha256': published['receipt_sha256']},
+                      'wiki_manifest': manifest, 'pages': pages}
+    state['state'] = 'published'
+    review['completion'] = {'source': review['packet']['source'], 'review_sha256': review['decision_sha256'],
+                            'followup': None}
+    cp.save()
+
+
+def wiki_readback(cp, review, records):
+    repo = cp.repo
+    health = owner(repo, 'ontology', 'health', '--scope', 'selected', accepts_degraded=True)
+    wiki_links(repo)
+    path, sha, manifest = product_manifest(repo, 'build-wiki')
+    require(health['generated']['build-wiki']['status'] == 'current'
+            and manifest['context']['snapshot_sha256'] == health['context']['snapshot_sha256'],
+            'article_wiki_manifest', 'The installed wiki manifest does not match the current canonical snapshot.')
+    pages = []
+    for identifier in sorted(records):
+        page, data = wiki_page(repo, identifier)
+        page_sha = digest(data.encode())
+        require(manifest['outputs'].get(page) == page_sha, 'article_wiki_manifest',
+                'The exact rendered page is missing from the live wiki manifest.', path=page)
+        pages.append({'id': identifier, 'path': page, 'sha256': page_sha})
+    verify_publication(cp, review, records)
+    return pages, {'path': path, 'sha256': sha}
+
+
+def other_build_pending(cp, review, step):
+    if not current(cp.repo, WIKI_INTENT):
+        return False
+    return step != WIKI or review['actions'].get(WIKI, {}).get('status') != 'started'
+
+
+def advance(cp, source, authority_path, *, one_step=False, memory_request=None):
+    review = review_row(cp, source)
+    require(review.get('decision'), 'article_review_pending', 'Complete the exact native review before article advancement.')
+    state = state_for(cp, review)
+    try:
+        # Intake ran the native owner validator before persisting this exact
+        # accepted version. Reopen the unchanged canonical Task and owner bytes.
+        accepted = verify_article_row(cp, review, reopen_delivery=False)['accepted']
+        if not one_step:
+            verified_memory(cp, review, accepted, memory_request)
+        if state['state'] == 'published':
+            # Reopen current reader output without rewriting the original receipt.
+            _, _, records, _ = collect_findings(review)
+            pages, manifest = wiki_readback(cp, review, records)
+            return {**result_for(review, source), 'current_wiki': {'pages': pages, 'manifest': manifest}}
+        if state['state'] != 'due':
+            return result_for(review, source)
+        require(authority_path, 'article_owner_required', 'Select the actual current native publication owner.')
+        authority = load_selected(cp, authority_path)
+        policy, policy_hash, config = adopted(cp)
+        route = 'native-v2' if isinstance(accepted['scientific_acceptance'], str) else 'native-v3'
+        require(route in policy['acceptance_routes'] and accepted['scope'] == policy['source_prefix'] + accepted['article_id'] + '/',
+                'article_policy_route', 'The accepted delivery is outside this standing policy.')
+        refs, sources, records, prior = collect_findings(review)
+        read_sources(cp.repo.root, accepted['article_id'], sources)
+        step = next_step(review)
+        require(not other_build_pending(cp, review, step), 'article_wiki_recovery_pending',
+                'Resume the exact interrupted wiki owner operation before advancing another article.')
+        if not state['intent']:
+            authorize(cp.repo.root, config, cp.project, authority, [CONFIG])
+            state['intent'] = prepare_intent(cp, review, accepted, policy_hash, records, prior)
+            cp.save()
+        context = state['intent']
+        require(context['identity']['policy_sha256'] == policy_hash, 'article_policy_changed',
+                'The original operation belongs to another standing policy version.')
+        while state['state'] == 'due':
+            if step == ADMIT:
+                admission_step(cp, review, context, sources, authority)
+            elif step == PUBLISH:
+                publish_step(cp, review, context, refs, records, authority, load_selected(cp, CONFIG))
+            else:
+                wiki_step(cp, review, records, authority, load_selected(cp, CONFIG))
+            if one_step:
+                break
+            step = next_step(review)
+        if one_step and state['state'] == 'published':
+            verified_memory(cp, review, accepted, None)
+        return result_for(review, source)
+    except OntologyError as error:
+        return result_for(review, source, pending=error.as_dict())
+    except Hold as error:
+        return result_for(review, source, pending=error.result)
+
+
+def due_source(cp):
+    branch = cp.repo.head()[0]
+    for source in cp.state.get('article_review_order', []):
+        row = cp.state['reviews'][source]
+        if row.get('article_publication', {}).get('state') != 'due':
+            continue
+        article = article_for_source(cp, source)
+        if article and article['worktree'] == cp.worktree_key and article['branch'] == branch:
+            return source
+    return None
+
+
+def followup(cp, args):
+    """Commit only the selected canonical article deltas after local verification."""
+    from project_commit_proof import receipt_path, verify_followup
+
+    repo, source = cp.repo, args.source
+    review = review_row(cp, source)
+    require(article_for_source(cp, source) is not None and review.get('article_publication', {}).get('state') == 'published',
+            'article_local_pending', 'An article follow-up requires a prior verified local result.')
+    state = review['article_publication']
+    data = raw(repo, args.approval)
+    approval_value = decode_json(data)
+    fields = {'schema_version', 'operation', 'project_id', 'project_root', 'source', 'review_sha256', 'authority_note'}
+    shape(approval_value, fields, 'article_git_approval')
+    require(digest(data) == args.approval_sha256 and approval_value['operation'] == 'commit-article-followup'
+            and approval_value['project_id'] == cp.project and approval_value['project_root'] == str(repo.root)
+            and approval_value['source'] == source and approval_value['review_sha256'] == state['review_sha256']
+            and isinstance(approval_value['authority_note'], str) and 0 < len(approval_value['authority_note'].strip()) <= 2000,
+            'article_git_approval', 'Select the separate exact local Git authority for this reviewed article.')
+    authority = load_selected(cp, args.authority)
+    config = load_selected(cp, CONFIG)
+    actions = {}
+    for key in (ADMIT, PUBLISH):
+        action = review['actions'][key]
+        changes = {p: pair for p, pair in action['changes'].items() if not p.startswith('.sys4ai/')}
+        actions[key] = {**action, 'changes': changes}
+    authorize(repo.root, config, cp.project, authority,
+              sorted({receipt_path(source), *(p for value in actions.values() for p in value['changes'])}))
+    bound = {'path': args.approval, 'sha256': args.approval_sha256}
+    require(state['git'].get('approval', bound) == bound, 'article_git_approval_changed',
+            'Retry the original separately approved Git operation.')
+    if before := state['git'].get('commit'):
+        require(verify_followup(repo, cp.project, before) and repo.ancestor(before, repo.head()[1]),
+                'article_git_unreachable', 'The recorded article follow-up is unavailable on this branch.')
+        return result_for(review, source)
+    state['git'] = {'state': 'pending', 'approval': bound}
+    cp.save()
+    try:
+        if txn := cp.state['git_transaction']:
+            require(txn['kind'] == 'followup' and txn['source'] == source, 'git_transaction_pending',
+                    'Reconcile the unrelated Git operation; the verified local article remains available.')
+            cp.finish_commit(cp.resume_commit())
+        completion = complete_source(cp, {**review, 'actions': actions}, source)
+        state['git'] = {'state': 'committed', 'commit': completion['followup'], 'approval': bound}
+        cp.save()
+        return result_for(review, source)
+    except Hold as error:
+        state['git'] = {'state': 'held', 'approval': bound, 'code': error.result['code']}
+        cp.save()
+        return result_for(review, source, pending=error.result)

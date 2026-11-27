@@ -23,7 +23,7 @@ Discovery grants no execution, write or publication authority.
 
 ## Sources
 
-- [docs/physics-workflow.md](<../../docs/physics-workflow.md>) `lines:1-86` SHA256 `b02636303716c1cc84f81773e903e715ae6dc86182dcf49f766f36cd8fcbece5` (current)
+- [docs/physics-workflow.md](<../../docs/physics-workflow.md>) `lines:1-86` SHA256 `e13544162977fc155f9cdebc1bf68a8c3bdd6e2081cf4e291fdec92e9144953f` (current)
 
 ## Backlinks
 

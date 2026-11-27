@@ -129,20 +129,33 @@ def context_files(repo):
 
 
 def frozen_packet(cp, source):
+    from project_commit_article import article_for_source, verify_accepted_article, verify_article_source
+
     repo = cp.repo
     binding = cp.run_binding()
     info = repo.commit_info(source)
     differences = [{"parent": parent, "changes": repo.diff(parent, source)}
                    for parent in info["parents"] or [None]]
     paths = sorted({row["path"] for difference in differences for row in difference["changes"]})
-    return {"schema_version": 1, "project_id": cp.project, "branch": binding["branch"],
-            "worktree": cp.worktree_key, "baseline": cp.state["baseline"],
-            **info, "differences": differences, "paths": paths, "context_files": context_files(repo)}
+    packet = {"schema_version": 1, "project_id": cp.project, "branch": binding["branch"],
+              "worktree": cp.worktree_key, "baseline": cp.state["baseline"],
+              **info, "differences": differences, "paths": paths, "context_files": context_files(repo)}
+    article = article_for_source(cp, source)
+    if article:
+        verify_article_source(cp, article)
+        packet["article"] = verify_accepted_article(cp, article, reopen_delivery=False)
+    return packet
 
 
 def review_row(cp, source):
+    from project_commit_article import article_for_source, verify_article_source
+
     cp.repo.oid(source)
-    require(source in queued(cp), "source_not_selected", "The source commit is outside the selected review queue.", source=source)
+    article = article_for_source(cp, source)
+    if article:
+        verify_article_source(cp, article)
+    else:
+        require(source in queued(cp), "source_not_selected", "The source commit is outside the selected review queue.", source=source)
     row = cp.state["reviews"].get(source)
     require(row and row["packet"]["worktree"] == cp.worktree_key,
             "review_missing", "Reserve this source's review in the current worktree first.", source=source)
@@ -212,16 +225,27 @@ def begin(cp, args):
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 
-def next_review(cp):
-    for source in queued(cp):
-        row = cp.state["reviews"].get(source)
+def next_review(cp, source=None):
+    from project_commit_article import article_for_source, verify_article_source
+
+    if source is not None:
+        cp.repo.oid(source)
+        article = article_for_source(cp, source)
+        require(article, "article_source_not_selected", "Select an exact accepted article source commit.")
+        verify_article_source(cp, article)
+    for selected in [source] if source is not None else queued(cp):
+        row = cp.state["reviews"].get(selected)
         if row and row.get("decision"):
+            if source is not None:
+                verified_packet(cp, row)
+                return {**source_status(row), "status": "review_recorded", "packet": row["packet"],
+                        "token": row["token"], "decision_sha256": row["decision_sha256"]}
             continue
         if not row:
-            packet = frozen_packet(cp, source)
+            packet = frozen_packet(cp, selected)
             row = {"packet": packet, "packet_sha256": digest(encode(packet)), "token": uuid.uuid4().hex,
                    "native": None, "decision": None, "actions": {}, "completion": None}
-            cp.state["reviews"][source] = row
+            cp.state["reviews"][selected] = row
             cp.save()
         verified_packet(cp, row)
         return {"status": "review_running" if row["native"] else "review_reserved",
@@ -296,7 +320,9 @@ def evidence(cp, packet, ref):
 
 def decision_shape(cp, packet, decision):
     subjects = decision.get("subjects")
-    require(set(decision) == {"source", "packet_sha256", "actor", "subjects"}
+    article = packet.get("article")
+    fields = {"source", "packet_sha256", "actor", "subjects"}
+    require(set(decision) == fields | ({"findings"} if article else set())
             and isinstance(subjects, list), "review_shape", "Return the actor and individual subject decisions.")
     covered = set()
     ids = set()
@@ -331,6 +357,9 @@ def decision_shape(cp, packet, decision):
             require(note.startswith("MEMORY/"), "review_memory", "Select the exact existing memory record.", subject=sid)
             hash_value(memory.get("sha256"), "memory.sha256")
         ontology = subject["ontology"]
+        if article:
+            require(ontology["decision"] == "none" and subject["wiki"]["decision"] == "none",
+                    "article_findings", "Record article publication and rendering in per-finding decisions.")
         if ontology["decision"] == "publish":
             text_value(ontology.get("question"), "ontology.question")
             affected = ontology.get("affected_ids")
@@ -342,6 +371,88 @@ def decision_shape(cp, packet, decision):
                 require(ref in refs and not ref["path"].startswith(("MEMORY/", "ONTOLOGY/WIKI/")),
                         "review_ontology", "Use an admitted primary source from the frozen evidence.")
     require(covered == set(packet["paths"]), "review_coverage", "Review all changed paths in the frozen packet.")
+    if article:
+        article_findings(cp, packet, decision["findings"])
+
+
+def article_findings(cp, packet, findings):
+    require(isinstance(findings, list) and 0 < len(findings) <= 100,
+            "article_findings", "Record at least one bounded, reasoned article finding.")
+    primary = {ref["path"]: ref["sha256"] for ref in packet["article"]["primary_sources"]}
+    finding_ids, claimed_ids = set(), set()
+    base = {"id", "decision", "reason"}
+    published = {"question", "answer", "assumptions", "limits", "sources", "affected_ids", "prior", "records"}
+    for finding in findings:
+        require(isinstance(finding, dict), "article_findings", "A finding must be an object.")
+        identifier = text_value(finding.get("id"), "finding.id", 80)
+        require(SUBJECT_ID.fullmatch(identifier) and identifier not in finding_ids,
+                "article_findings", "Give each finding a distinct stable ID.")
+        finding_ids.add(identifier)
+        text_value(finding.get("reason"), "finding.reason")
+        disposition = finding.get("decision")
+        require(disposition in {"publish", "none", "blocked"}, "article_findings", "Select a supported disposition.")
+        if disposition != "publish":
+            require(base <= set(finding) <= base | {"question", "prior"}, "article_findings",
+                    "Record a precise nonpublication reason without proposed writes.")
+            if "question" in finding:
+                text_value(finding["question"], "finding.question")
+            if "prior" in finding:
+                checked_prior(finding["prior"])
+            continue
+        require(set(finding) == base | published, "article_findings",
+                "Bind the reader question, answer, scope, current source and exact graph delta.")
+        question = text_value(finding["question"], "finding.question")
+        answer = text_value(finding["answer"], "finding.answer")
+        for name in ("assumptions", "limits"):
+            values = finding[name]
+            require(isinstance(values, list) and 0 < len(values) <= 40, "article_findings",
+                    "Record the exact scientific assumptions and limits.", field=name)
+            for value in values:
+                text_value(value, "finding." + name)
+        refs = finding["sources"]
+        require(isinstance(refs, list) and 0 < len(refs) <= 100,
+                "article_findings", "Select the exact supporting primary passages.")
+        for ref in refs:
+            evidence(cp, packet, ref)
+            require(ref["revision"] == packet["source"] and primary.get(ref["path"]) == ref["sha256"],
+                    "article_findings", "A finding must cite admitted primary bytes from this accepted version.")
+        affected = finding["affected_ids"]
+        records = finding["records"]
+        require(isinstance(affected, list) and 0 < len(affected) <= 100
+                and all(isinstance(v, str) and v for v in affected) and len(set(affected)) == len(affected)
+                and not claimed_ids.intersection(affected) and isinstance(records, list)
+                and all(isinstance(record, dict) for record in records)
+                and [record.get("@id") for record in records] == affected,
+                "article_findings", "Return one reviewed record per distinct affected ID in order.")
+        require(set(checked_prior(finding["prior"])) <= set(affected),
+                "article_findings", "A prior record must be one of the affected identities.")
+        claimed_ids.update(affected)
+        primary_refs = [{**{k: ref[k] for k in ("path", "sha256")},
+                         "locator": ref["locator"].replace(" ", ":", 1)} for ref in refs]
+        require(all(isinstance(record.get("sources"), list) and record["sources"]
+                    and all(ref in primary_refs for ref in record["sources"]) for record in records),
+                "article_findings", "Each reviewed record needs an exact current supporting passage.")
+        require(any(record.get("kind") != "relation"
+                    and isinstance(record.get("definition"), str)
+                    and question in record["definition"] and answer in record["definition"]
+                    and all(isinstance(record.get("scope_note"), str) and text in record["scope_note"]
+                            for text in [*finding["assumptions"], *finding["limits"]])
+                    for record in records),
+                "article_findings", "The reader's canonical entry must carry the reviewed answer and qualifications.")
+
+
+def checked_prior(prior):
+    require(isinstance(prior, list) and len(prior) <= 100, "article_findings",
+            "List exact prior identities and record digests for corrections.")
+    selected = set()
+    for ref in prior:
+        require(isinstance(ref, dict) and set(ref) == {"id", "sha256"},
+                "article_findings", "Select an exact prior ontology record identity and digest.")
+        identifier = text_value(ref["id"], "finding.prior.id", 400)
+        hash_value(ref["sha256"], "finding.prior.sha256")
+        require(identifier not in selected, "article_findings", "Select each prior identity once.")
+        selected.add(identifier)
+    return selected
 
 
 def record_review(cp, args):
@@ -367,23 +478,36 @@ def record_review(cp, args):
             "review_delivery_unbound", "The actual native completion must cite the exact delivered decision SHA-256.")
     require(row["decision"] in (None, decision), "review_already_recorded",
             "The source already has a different accepted review.")
-    row.update(decision=decision, decision_sha256=sha,
-               native_completion=observed[0], native_completion_sha256=digest(encode(result)))
-    cp.save()
+    if row["decision"] is None:
+        row.update(decision=decision, decision_sha256=sha,
+                   native_completion=observed[0], native_completion_sha256=digest(encode(result)))
+        if "findings" in decision:
+            from project_commit_article_operations import initial_state
+            row["decision_file_sha256"] = raw_sha
+            row["article_publication"] = initial_state(row)
+            cp.state.setdefault("article_review_order", []).append(args.source)
+            if row["article_publication"]["state"] == "none":
+                row["completion"] = {"source": args.source, "review_sha256": sha, "followup": None}
+        cp.save()
     return {"status": "review_recorded", "source": args.source, "actor": actor,
-            "decision_sha256": row["decision_sha256"], "decisions": decision["subjects"]}
+            "decision_sha256": row["decision_sha256"], "decisions": decision["subjects"],
+            **({"findings": decision["findings"]} if "findings" in decision else {})}
 
 
 def source_status(row):
     if not row:
         return {"status": "review_pending"}
+    publication = row.get("article_publication")
     return {"status": "complete" if row.get("completion") else "reviewed" if row["decision"] else
             "review_running" if row["native"] else "review_reserved",
             "packet_sha256": row["packet_sha256"], "actor": row["native"]["actor"] if row["native"] else None,
             "decisions": row["decision"]["subjects"] if row["decision"] else [],
             "actions": {key: {k: v for k, v in action.items() if k in ("status", "result", "changes")}
                         for key, action in row["actions"].items()},
-            "completion": row["completion"]}
+            "completion": row["completion"],
+            **({"article_publication": {k: publication[k] for k in ("state", "local", "git", "memory")}}
+               if publication else {}),
+            **({"findings": row["decision"]["findings"]} if row["decision"] and "findings" in row["decision"] else {})}
 
 
 def overview(cp):
@@ -475,8 +599,12 @@ def arguments(argv):
     command.add_argument("--replay", choices=("shared-shear-cone",))
     command.add_argument("--remote")
     command.add_argument("--ref")
+    command = commands.add_parser("begin-article")
+    command.add_argument("--baseline", required=True)
+    command.add_argument("--handoff", required=True)
     commands.add_parser("status")
-    commands.add_parser("next-review")
+    command = commands.add_parser("next-review")
+    command.add_argument("--source")
     for name in ("reviewer-start", "record-review"):
         command = commands.add_parser(name)
         command.add_argument("source")
@@ -486,6 +614,14 @@ def arguments(argv):
     command = commands.add_parser("advance")
     command.add_argument("source")
     command.add_argument("--action")
+    command.add_argument("--article-authority")
+    for name in ("article-policy-adopt", "article-followup"):
+        command = commands.add_parser(name)
+        command.add_argument("--policy" if name == "article-policy-adopt" else "source",
+                             **({"required": True} if name == "article-policy-adopt" else {}))
+        command.add_argument("--approval", required=True)
+        command.add_argument("--approval-sha256", required=True)
+        command.add_argument("--authority", required=True)
     commands.add_parser("push")
     return parser.parse_args(argv)
 
@@ -500,17 +636,32 @@ def main(argv=None):
         with cp.locked():
             if args.command == "begin":
                 value = begin(cp, args)
+            elif args.command == "begin-article":
+                from project_commit_article import begin_article
+                value = begin_article(cp, args)
             elif args.command == "status":
                 value = {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
             elif args.command == "next-review":
-                value = next_review(cp)
+                value = next_review(cp, args.source)
             elif args.command == "reviewer-start":
                 value = reviewer_start(cp, args)
             elif args.command == "record-review":
                 value = record_review(cp, args)
             elif args.command == "advance":
-                from project_commit_owners import advance
-                value = advance(cp, args)
+                from project_commit_article import article_for_source
+                if article_for_source(cp, args.source):
+                    from project_commit_article_operations import advance
+                    value = advance(cp, args.source, args.article_authority, memory_request=args.action)
+                else:
+                    require(args.article_authority is None, "article_source_not_selected", "Select an exact accepted article source.")
+                    from project_commit_owners import advance
+                    value = advance(cp, args)
+            elif args.command in ("article-policy-adopt", "article-followup"):
+                from project_commit_article_operations import adopt, followup, OntologyError
+                try:
+                    value = adopt(cp, args) if args.command == "article-policy-adopt" else followup(cp, args)
+                except OntologyError as error:
+                    raise Hold(error.code, error.message) from error
             else:
                 value = push(cp)
     except Hold as exc:

@@ -383,6 +383,8 @@ def main():
         command=commands.add_parser(name);command.add_argument('--policy',required=True);command.add_argument('--selection',required=True)
     commands.add_parser('tick').add_argument('--selection',required=True)
     session=commands.add_parser('session-start');session.add_argument('--project-root',required=True);session.add_argument('--git-executable');session.add_argument('--path-offset',type=int,default=0);session.add_argument('--snapshot')
+    session.add_argument('--article-authority')
+    session.add_argument('--article-observation')
     register=commands.add_parser('log-register');register.add_argument('--registry',required=True)
     register.add_argument('--root',required=True);register.add_argument('--path',required=True)
     register.add_argument('--actor');register.add_argument('--format',choices=('native-jsonl','text'),default='native-jsonl');register.add_argument('--handle')
@@ -401,6 +403,10 @@ def main():
         if args.command=='session-start':
             from curator_session import collect
             result=collect(args.project_root,git_executable=args.git_executable,path_offset=args.path_offset,expected_snapshot=args.snapshot)
+            if args.article_authority is not None or args.article_observation is not None:
+                from curator_session import dispatch_article
+                result['article_publication'] = dispatch_article(args.project_root, result,
+                    authority=args.article_authority, observation=args.article_observation)
         elif args.command=='tick':result=tick_preview(args)
         elif args.command in Application.ROUTES and args.command!='review':result=operation_preview(args)
         elif args.command in ('status','review'):result=metadata_status(load_policy(args.policy),affected_paths=getattr(args,'scope',()))

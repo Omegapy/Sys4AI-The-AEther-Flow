@@ -6,6 +6,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from contextlib import contextmanager
+from contextvars import ContextVar
+from time import monotonic
 
 from project_commit_git import Hold, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file
 from project_commit_flow import ACTOR, hash_value, review_row, text_value, verified_packet
@@ -47,22 +50,78 @@ def local_json(repo, path):
     return load_json(safe_file(repo.root, path))
 
 
+_DEADLINE = ContextVar("project_commit_owner_deadline", default=None)
+
+
+@contextmanager
+def owner_budget(seconds):
+    token = _DEADLINE.set(monotonic() + seconds)
+    try:
+        yield
+    finally:
+        _DEADLINE.reset(token)
+
+
+def owner_timeout(maximum):
+    deadline = _DEADLINE.get()
+    remaining = maximum if deadline is None else min(maximum, deadline - monotonic())
+    require(remaining > 0, "budget_exhausted", "The current session budget is exhausted. Retain the exact operation.")
+    return remaining
+
+
 def owner(repo, name, *args, accepts_degraded=False):
     script = safe_file(repo.root, OWNER_SCRIPTS[name])
     require(script.is_file(), "owner_unavailable", "The installed project owner is unavailable.", owner=name)
     try:
         proc = subprocess.run([sys.executable, "-B", str(script), "--project-root", str(repo.root), *args],
-                              cwd=repo.root, capture_output=True, timeout=180)
-        value = json.loads(proc.stdout)
-    except (subprocess.TimeoutExpired, UnicodeError, ValueError) as exc:
+                              cwd=repo.root, capture_output=True, timeout=owner_timeout(180))
+    except subprocess.TimeoutExpired as exc:
         raise Hold("owner_result_unknown", "Reopen the selected owner's exact record before retrying.",
                    owner=name, operation=args[0]) from exc
+    return owner_result(proc, name, args[0], accepts_degraded=accepts_degraded)
+
+
+def owner_result(proc, name, operation, *, accepts_degraded=False):
+    try:
+        value = json.loads(proc.stdout)
+    except (UnicodeError, ValueError) as exc:
+        raise Hold("owner_result_unknown", "Reopen the selected owner's exact record before retrying.",
+                   owner=name, operation=operation) from exc
     require(isinstance(value, dict), "owner_result_unknown", "The selected owner returned no usable result.", owner=name)
     error = value.get("error", {})
     require((proc.returncode == 0 or accepts_degraded) and not error,
             "owner_pending", "The selected owner held the operation.",
-            owner=name, operation=args[0], owner_code=error.get("code"), status_detail=value.get("status"))
+            owner=name, operation=operation, owner_code=error.get("code"), status_detail=value.get("status"))
     return value
+
+
+def article_ontology_owner(repo, operation, **values):
+    """Keep the exact native grant private while calling the installed owner."""
+    skill = safe_file(repo.root, ".agents/skills/ontology/scripts/ontology_publication.py")
+    require(skill.is_file(), "owner_unavailable", "The installed ontology publication owner is unavailable.")
+    runner = """
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from ontology_core import OntologyError
+from ontology_publication import preview, publish, recover
+try:
+    data = json.load(sys.stdin)
+    route = {'preview': preview, 'publish': publish, 'recover': recover}[sys.argv[3]]
+    result = route(Path(sys.argv[2]), **data)
+except OntologyError as error:
+    print(json.dumps({'error': error.as_dict()}))
+    sys.exit(2)
+print(json.dumps(result))
+"""
+    try:
+        process = subprocess.run([sys.executable, "-I", "-B", "-c", runner, str(skill.parent), str(repo.root), operation],
+                                 input=canonical(values), cwd=repo.root, capture_output=True, timeout=owner_timeout(180))
+    except subprocess.TimeoutExpired as error:
+        raise Hold("owner_result_unknown", "Reopen the exact ontology owner intent after the bounded call.",
+                   owner="ontology", operation=operation) from error
+    return owner_result(process, "ontology", operation)
 
 
 def changes_from_rows(rows, *, before="before_sha256", after="sha256"):
@@ -95,10 +154,14 @@ def finish_action(cp, row, key, bound, result, changes=None):
     return action
 
 
-def ensure_preimages(cp, row, changes):
+def ensure_preimages(cp, row, changes, *, local=False):
     known = collect_changes(row)
-    _, head = cp.repo.head()
+    head = None if local else cp.repo.head()[1]
     for path, (before, _) in changes.items():
+        # Local article changes already passed their owning preimage checks.
+        # Compose prior actions here and defer the Git-tree check to delivery.
+        if local and path not in known:
+            continue
         expected = known[path][1] if path in known else cp.repo.tree_digest(head, path)
         require(expected == before, "owner_preimage_changed",
                 "The operation would include work outside its exact selected preimage.", path=path,
@@ -119,13 +182,13 @@ def collect_changes(row):
     return result
 
 
-def complete(cp, row, key, bound, result, changes=None):
+def complete(cp, row, key, bound, result, changes=None, *, local=False):
     action = row["actions"].get(key)
     if action is None:
         action = action_intent(cp, row, key, bound)
     if action["status"] == "complete":
         return action
-    ensure_preimages(cp, row, changes or {})
+    ensure_preimages(cp, row, changes or {}, local=local)
     action["sequence"] = max((a.get("sequence", 0) for a in row["actions"].values()), default=0) + 1
     return finish_action(cp, row, key, bound, result, changes)
 
@@ -443,7 +506,7 @@ def product_preimages(repo, operation):
     return {path: sha, **manifest.get("outputs", {})}
 
 
-def apply_ontology(cp, row, subject, request):
+def apply_ontology(cp, row, subject, request, *, local=False):
     repo = cp.repo
     decision = subject["ontology"]
     key = subject["id"] + "/ontology"
@@ -463,7 +526,7 @@ def apply_ontology(cp, row, subject, request):
     intent = json.loads(intent_raw) if intent_raw else None
     bound = {"operation_id": operation_id, "preview_sha256": preview_sha}
     if request["kind"] == "ontology":
-        proposal = local_json(repo, selected_file(repo, request["proposal"]))
+        proposal = request["proposal"] if local else local_json(repo, selected_file(repo, request["proposal"]))
         require(proposal["operation_id"] == operation_id and proposal["operation"] == "publish",
                 "ontology_operation", "The proposal does not select the reviewed publication.")
         require(not intent or intent["proposal"] == proposal, "ontology_operation",
@@ -476,7 +539,7 @@ def apply_ontology(cp, row, subject, request):
     changes, retained = graph_delta(repo, proposal, decision, sources,
                                     {p: c.encode() if c is not None else None
                                      for p, c in intent["prior_contents"].items()} if intent else None)
-    ensure_preimages(cp, row, changes)
+    ensure_preimages(cp, row, changes, local=local)
     old_compile = product_preimages(repo, "compile") if not intent else None
     # A prepared action names the original owned output preimages. An already
     # completed external owner may contribute only files in its exact compile receipt.
@@ -484,17 +547,23 @@ def apply_ontology(cp, row, subject, request):
     if not raw(repo, receipt_path, optional=True):
         require(request["kind"] == "ontology", "ontology_receipt_pending",
                 "The selected ontology owner receipt is unavailable; finish exact recovery with its owner.")
-        grant = selected_file(repo, request["grant_file"])
+        grant = request["grant"] if local else selected_file(repo, request["grant_file"])
         if intent:
             require(intent["preview"]["preview_sha256"] == preview_sha, "ontology_preview_changed",
                     "The accepted ontology review differs from the selected digest.")
-            owner(repo, "ontology", "recover", operation_id, "--grant-file", grant)
+            if local:
+                article_ontology_owner(repo, "recover", operation_id=operation_id, grant=grant)
+            else:
+                owner(repo, "ontology", "recover", operation_id, "--grant-file", grant)
         else:
-            preview = owner(repo, "ontology", "preview", request["proposal"])
-            require(preview.get("valid") is True and preview["preview_sha256"] == preview_sha,
-                    "ontology_preview_changed", "The installed owner preview differs from the selected review.")
-            owner(repo, "ontology", "publish", request["proposal"], "--grant-file", grant,
-                  "--expected-preview-sha256", preview_sha)
+            if local:
+                article_ontology_owner(repo, "publish", proposal=proposal, grant=grant, expected_preview_sha256=preview_sha)
+            else:
+                preview = owner(repo, "ontology", "preview", request["proposal"])
+                require(preview.get("valid") is True and preview["preview_sha256"] == preview_sha,
+                        "ontology_preview_changed", "The installed owner preview differs from the selected review.")
+                owner(repo, "ontology", "publish", request["proposal"], "--grant-file", grant,
+                      "--expected-preview-sha256", preview_sha)
     require(raw(repo, receipt_path, optional=True), "ontology_receipt_pending",
             "The ontology operation has no complete canonical receipt. Resume its exact owner recovery.",
             operation_id=operation_id)
@@ -527,7 +596,7 @@ def apply_ontology(cp, row, subject, request):
     changes.update({journal_path: [None, current(repo, journal_path)], receipt_path: [None, current(repo, receipt_path)]})
     return complete(cp, row, key, bound, {"operation_id": operation_id, "receipt": receipt_path,
                                           "receipt_sha256": current(repo, receipt_path),
-                                          "compile_reused": True, "lookup_ids": sorted(retained)}, changes)
+                                          "compile_reused": True, "lookup_ids": sorted(retained)}, changes, local=local)
 
 
 def wiki_page(repo, identifier):
@@ -559,7 +628,7 @@ def wiki_links(repo):
             "print(json.dumps(validate_links(root,outputs)))")
     try:
         result = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(script.parent), str(repo.root)],
-                                cwd=repo.root, capture_output=True, timeout=45)
+                                cwd=repo.root, capture_output=True, timeout=owner_timeout(45))
         value = json.loads(result.stdout)
     except (subprocess.TimeoutExpired, UnicodeError, ValueError) as exc:
         raise Hold("wiki_links_pending", "The installed generated link check could not be observed.") from exc
@@ -567,7 +636,7 @@ def wiki_links(repo):
             "The installed wiki link checker found an unresolved target.", diagnostics=value.get("diagnostics"))
 
 
-def generated(cp, row, operation, health, args=()):
+def generated(cp, row, operation, health, args=(), *, local=False):
     repo = cp.repo
     key = f"products/{operation}"
     existing = row["actions"].get(key)
@@ -580,7 +649,7 @@ def generated(cp, row, operation, health, args=()):
         bound["selection"] = list(args)
     status = products[operation]["status"]
     if status == "current" and not existing:
-        return complete(cp, row, key, bound, {"disposition": "already_current"})
+        return complete(cp, row, key, bound, {"disposition": "already_current"}, local=local)
     state = existing or action_intent(cp, row, key, bound, before=product_preimages(repo, operation))
     require(state["bound"] == bound, "product_inputs_changed", "The selected generator inputs or selection changed.")
     result = None
@@ -591,7 +660,7 @@ def generated(cp, row, operation, health, args=()):
     require(status == "current", "product_pending", "The selected generated product remains stale.", operation=operation)
     changes = product_changes(repo, operation, state["before"], result)
     return complete(cp, row, key, bound, {"disposition": "rebuilt" if result else "recovered", "operation": operation},
-                    changes)
+                    changes, local=local)
 
 
 def reindex(cp, row, request):

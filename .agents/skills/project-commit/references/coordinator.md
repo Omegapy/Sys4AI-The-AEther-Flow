@@ -108,3 +108,49 @@ Keep the selected endpoint and exact destination ref through the push and
 readback. Retry a pending delivery with the current branch, range, endpoint
 and existing receipts.
 
+## Accepted articles
+
+The research owner hands off the exact article through `begin-article
+--baseline BASELINE --handoff FILE` after scientific and delivery acceptance.
+Use the selected root and a project-relative handoff file. The coordinator
+commits only the accepted sources and delivery inputs. It reserves one native
+knowledge-curator review of that commit.
+
+For each article finding, record `publish`, `none` or `blocked` with a reason.
+A publish decision adds the reader question, supported answer, assumptions,
+limits, exact committed primary citations, affected IDs and the reviewed graph
+records. For a correction, include each prior ID and its SHA-256 over the
+`project_commit_git.encode(record)` bytes for the exact canonical record. Keep the
+current record's location. Use `none` for an unchanged answer after checking its
+current entry. Use subject dispositions for optional memory and changed-path
+coverage. Article graph and wiki decisions belong to the findings.
+
+The bound Director uses `article-policy-adopt --policy FILE --approval FILE
+--approval-sha256 SHA --authority FILE` only with separate authority for that
+exact policy. Use project-relative files. The standing policy and adoption
+receipt bind the exact project and checkout, acceptance routes and limited
+local operation chain. The configuration owner may append a reviewed primary
+path and an exact empty article graph under `ONTOLOGY/modules/project/articles/`.
+The exact owner previews the graph change and publishes or recovers it with
+a fresh native grant.
+
+Use `advance SOURCE --article-authority FILE` to continue the eligible local
+chain. The authority file names this root, the current Director or confirmed
+manager, the actual current native roster and the validity interval. A manager
+also supplies the current Task binding. The coordinator checks the selected
+source and latest review, reuses owner receipts and verifies the generated
+pages. A held result identifies the pending operation. Repeat the same command
+after that owner resolves the hold. For bounded session continuation follow the
+[Curator session contract](../../curate/references/session-maintenance.md).
+
+The memory owner can reuse an exact current note or completed Task memory
+receipt. A separate reviewed memory capture may use `--action FILE` with an
+applicable existing memory grant and the current preference. Optional capture
+has its own disposition. The ontology and wiki chain can finish independently.
+
+After verified local publication, use `article-followup SOURCE --approval FILE
+--approval-sha256 SHA --authority FILE` for exact separately approved local Git
+delivery. The portable receipt selects the reviewed configuration, canonical
+ontology and their owner receipts. It excludes memory records, journals and
+derived links. Reopen the verified local page even when Git needs reconciliation.
+

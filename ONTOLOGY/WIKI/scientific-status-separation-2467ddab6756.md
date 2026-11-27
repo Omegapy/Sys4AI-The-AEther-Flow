@@ -24,7 +24,7 @@ A graph validation, Task acceptance, compiled PDF or agent agreement does not st
 
 - [Policies/physics-publication.md](<../../Policies/physics-publication.md>) `lines:1-160` SHA256 `c00502e3d030900acf6f1a238f646537ad39c3ec903c7eaee6bf18617e78311c` (current)
 - [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
-- [docs/physics-workflow.md](<../../docs/physics-workflow.md>) `lines:1-86` SHA256 `b02636303716c1cc84f81773e903e715ae6dc86182dcf49f766f36cd8fcbece5` (current)
+- [docs/physics-workflow.md](<../../docs/physics-workflow.md>) `lines:1-86` SHA256 `e13544162977fc155f9cdebc1bf68a8c3bdd6e2081cf4e291fdec92e9144953f` (current)
 
 ## Backlinks
 

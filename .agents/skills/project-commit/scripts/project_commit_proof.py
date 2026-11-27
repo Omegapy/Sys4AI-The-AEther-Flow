@@ -12,6 +12,7 @@ from project_commit_git import Hold, SHA256, decode_json, digest, encode, file_b
 RECEIPTS = "control_records/project-commit/followups"
 MEMORY_JOURNALS = ".sys4ai/memory/maintenance/transactions"
 ONTOLOGY_CONTROL = "control_records/ontology"
+ARTICLE_RECEIPT = "project-commit-article-followup"
 PRODUCTS = {
     "compile": ".sys4ai/ontology/compiled/",
     "build-wiki": "ONTOLOGY/WIKI/",
@@ -67,10 +68,17 @@ def write_proof(cp, row, selected, parent):
                             "result_sha256": digest(encode(owner))})
     sources = {subject["id"]: subject["ontology"]["sources"] for subject in row["decision"]["subjects"]
                if subject["ontology"]["decision"] == "publish"}
+    article = packet.get("article")
+    if article:
+        sources = {"article": list({encode(ref): ref for finding in row["decision"]["findings"]
+                                   if finding["decision"] == "publish" for ref in finding["sources"]}.values())}
     proof = {"schema_version": 1, "kind": "project-commit-followup", "project_id": cp.project,
              "source": source, "source_tree": packet["tree"], "source_parents": packet["parents"], "parent": parent,
              **{k: row[k] for k in ("packet_sha256", "decision_sha256", "native_completion_sha256")},
              "actions": actions, "changes": changes, "primary_sources": sources}
+    if article:
+        proof.update(kind=ARTICLE_RECEIPT, article_id=article["article_id"])
+        article_portable(proof, {p: file_bytes(safe_file(repo.root, p), limit=4_000_000) for p in chosen})
     require(set(changes) == chosen, "followup_scope", "The portable receipt must account for each selected Git path.")
     require(repo.tree_digest(parent, path) is None, "followup_exists", "The selected parent already has a follow-up receipt.")
     target = safe_file(repo.root, path)
@@ -89,6 +97,21 @@ def write_proof(cp, row, selected, parent):
 
 def valid_hash(value, *, optional=False):
     return value is None and optional or isinstance(value, str) and SHA256.fullmatch(value)
+
+
+def article_portable(proof, evidence):
+    article_id = proof.get("article_id")
+    private = (b"MEMORY/", b".sys4ai/memory/", b"control_records/memory/",
+               b".sys4ai/ontology/links/", b"/link-memory.json", b".sys4ai/project-commit/article-owner/")
+    require(isinstance(article_id, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", article_id)
+            and set(proof["primary_sources"]) == {"article"}
+            and all(ref["path"].startswith(f"Research/Problems/{article_id}/") for ref in proof["primary_sources"]["article"])
+            and all(action["name"] in {"article/admission", "article/ontology"} for action in proof["actions"])
+            and all(path == "ontology.yaml" or path.startswith("ONTOLOGY/modules/project/")
+                    or re.fullmatch(r"control_records/ontology/(?:intents|receipts)/ONTOP-article-[a-f0-9]{48}\.json", path)
+                    for path in evidence)
+            and all(marker not in value for value in [encode(proof), *evidence.values()] for marker in private),
+            "article_followup_private", "Portable article proof may include exact public source and canonical ontology deltas only.")
 
 
 def check_product(repo, commit, op, deltas):
@@ -149,7 +172,7 @@ def check_ontology(repo, commit, deltas, receipt_path):
     return intent
 
 
-def check_admission(repo, parent, commit, source_info, sources, deltas, intents):
+def check_admission(repo, parent, commit, source_info, sources, deltas, intents, *, article_id=None):
     require("ontology.yaml" in deltas and isinstance(sources, list) and sources,
             "followup_receipt", "The source admission lacks its exact configuration and evidence.")
     before = read_object(repo, parent, "ontology.yaml")
@@ -159,7 +182,10 @@ def check_admission(repo, parent, commit, source_info, sources, deltas, intents)
     source_paths = {s["path"] for s in sources
                     if s["revision"] in {source_info["source"], *source_info["parents"]}
                     and repo.tree_digest(s["revision"], path_name(s["path"])) == s["sha256"]}
-    require(added and added <= source_paths and set(deltas) == {"ontology.yaml", *modules}
+    article_graph = f"ONTOLOGY/modules/project/articles/{article_id}.jsonld"
+    require((added or article_id and modules == {article_graph}) and added <= source_paths
+            and (not article_id or not modules or modules == {article_graph})
+            and set(deltas) == {"ontology.yaml", *modules}
             and [p for p in after["source_allowlist"] if p not in added] == before["source_allowlist"]
             and [p for p in after["project_files"] if p not in modules] == before["project_files"]
             and {k: v for k, v in before.items() if k not in {"source_allowlist", "project_files"}}
@@ -208,7 +234,8 @@ def check_actions(repo, proof, source, commit, parent):
                 before = combined[relative][0]
             combined[relative] = [before, after]
     for deltas, sources in admitted:
-        check_admission(repo, parent, commit, source, sources, deltas, intents)
+        check_admission(repo, parent, commit, source, sources, deltas, intents,
+                        article_id=proof.get("article_id") if proof["kind"] == ARTICLE_RECEIPT else None)
     require(combined == {p: [row["before_sha256"], row["sha256"]] for p, row in proof["changes"].items()},
             "followup_receipt", "Reviewed owner actions do not cover the exact complete Git delta.")
 
@@ -232,7 +259,7 @@ def verify_followup(repo, project, commit):
         require(source_id != commit and repo.ancestor(source_id, parent) and proof["parent"] == parent
                 and proof["source"] == source_id and proof["source_tree"] == source["tree"]
                 and proof["source_parents"] == source["parents"] and proof["project_id"] == project
-                and proof["schema_version"] == 1 and proof["kind"] == "project-commit-followup"
+                and proof["schema_version"] == 1 and proof["kind"] in {"project-commit-followup", ARTICLE_RECEIPT}
                 and all(valid_hash(proof[key]) for key in ("packet_sha256", "decision_sha256", "native_completion_sha256")),
                 "followup_receipt", "The reviewed source or parent does not match the follow-up proof.")
         changes = proof["changes"]
@@ -247,6 +274,8 @@ def verify_followup(repo, project, commit):
                     {"before_sha256": digest(repo.blob(before.get(p))), "sha256": digest(repo.blob(after.get(p))),
                      "before_mode": mode(before.get(p)), "mode": mode(after.get(p))},
                     "followup_receipt", "The reviewed change bytes or Git modes differ.", path=p)
+        if proof["kind"] == ARTICLE_RECEIPT:
+            article_portable(proof, {p: repo.blob(after[p], limit=4_000_000) for p in changes})
         check_actions(repo, proof, source, commit, parent)
         return True
     except (Hold, OSError, TypeError, KeyError, ValueError, AttributeError):

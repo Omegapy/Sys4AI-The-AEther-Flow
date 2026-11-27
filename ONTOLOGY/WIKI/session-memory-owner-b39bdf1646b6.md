@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/189](<
 ## Sources
 
 - [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-66` SHA256 `386a64e43141f3e278799add91facf487c6d57a6fc2ae0ebdec77685bcd2f095` (current)
-- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-85` SHA256 `3ede43b75c478db658d625e83ea703a8c92046a7dcb5b42386f1e974e76a4988` (current)
+- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-85` SHA256 `943a5b11fc621bca9b8774247d149f21091c34322265be628e1cd75b86507943` (current)
 
 ## Backlinks
 

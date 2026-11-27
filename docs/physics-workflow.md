@@ -84,3 +84,36 @@ retains historical scope. Current migration requires formal Gate A, native
 delivery Gate B, knowledge/reader Gate C and the actual nine-document batch
 with all delivered pages inspected. Both retain full team requirements, scientific
 boundaries, review and recovery gates.
+
+## Accepted article review
+
+When the research manager has recorded scientific acceptance and verified final
+delivery for the same native article, pass the exact version to the local
+[project commit coordinator](../.agents/skills/project-commit/SKILL.md). Use the
+scoped handoff only after the project has adopted the qualified article workflow.
+
+```text
+.venv/bin/python -B tools/project_commit.py --project-root ROOT begin-article \
+  --baseline BASELINE --handoff FILE
+```
+
+Use the coordinator's current approved baseline. The handoff names the project
+and stable article ID. Give the exact canonical Task, qualified final delivery
+receipt or published v3 research manifest, and accepted primary files as
+project-relative path and SHA-256 references.
+
+When a fresh qualified delivery uses an independently accepted scientific
+result, put the delivery Task in `task` and add the exact canonical
+`scientific_task` reference. Use a qualified article receipt whose current
+delivery result covers the receipt and local PDF. Reuse the exact accepted
+editable sources and primary evidence. If an editorial version changes an
+editable source, include the exact `editorial_equivalence` report from an
+independent verified assignment. The report binds the previous Git commit,
+each old and new source, the retained scientific acceptance and the unchanged
+primary evidence.
+
+The coordinator checks both acceptances, records the selected local source
+commit and reserves its review. Give the knowledge curator that frozen packet.
+Reopen its exact source with `next-review --source COMMIT` after interruption,
+then use the coordinator's recorded native review handoffs. Keep owner evidence
+in its existing scope. Use the separate authorization route for external delivery.

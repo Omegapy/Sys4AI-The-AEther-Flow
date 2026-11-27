@@ -20,7 +20,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/47](<.
 
 ## Sources
 
-- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `line:1` SHA256 `3ede43b75c478db658d625e83ea703a8c92046a7dcb5b42386f1e974e76a4988` (current)
+- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `line:1` SHA256 `943a5b11fc621bca9b8774247d149f21091c34322265be628e1cd75b86507943` (current)
 
 ## Backlinks
 

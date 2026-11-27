@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from copy import deepcopy
 import importlib.util
 import json
 import os
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -22,6 +24,7 @@ OWNERS_AVAILABLE = all((OWNER_SOURCE / ".agents/skills" / name / "scripts" / (na
                        for name in ("memory", "ontology"))
 sys.path.insert(0, str(SKILL))
 from project_commit_flow import CONTEXT_FILES, ROLE_FILES, observe_destination, push
+from project_commit_article import begin_article
 from project_commit_git import Checkpoint, Hold, Repository, digest
 from project_commit_owners import collect_changes
 
@@ -105,8 +108,9 @@ class CommitTests(unittest.TestCase):
         git(self.root, "commit", "-m", "independent source")
         return oid(self.root)
 
-    def start_review(self, source=None):
-        reserved = self.call("next-review", status="review_reserved")
+    def start_review(self, source=None, *, article=False):
+        args = ("--source", source) if article else ()
+        reserved = self.call("next-review", *args, status="review_reserved")
         if source:
             self.assertEqual(reserved["packet"]["source"], source)
         source, token = reserved["packet"]["source"], reserved["token"]
@@ -123,15 +127,17 @@ class CommitTests(unittest.TestCase):
         return {"revision": source, "path": path,
                 "sha256": digest(git(self.root, "show", source + ":" + path)), "locator": locator}
 
-    def deliver(self, reserved, actor, *, subjects=None, bind=True, finish=True):
+    def deliver(self, reserved, actor, *, subjects=None, findings=None, bind=True, finish=True):
         source, token = reserved["packet"]["source"], reserved["token"]
         if subjects is None:
             subjects = [{"id": "editorial", "scope": "Fixture wording only", "paths": reserved["packet"]["paths"],
                          "evidence": [], "memory": {"decision": "none", "reason": "No durable finding."},
                          "ontology": {"decision": "none", "reason": "Meaning stayed the same."},
                          "wiki": {"decision": "none", "reason": "No generator input changed."}}]
-        decision = self.json_file("decision.json", {"source": source, "packet_sha256": reserved["packet_sha256"],
-                                                    "actor": actor, "subjects": subjects})
+        value = {"source": source, "packet_sha256": reserved["packet_sha256"], "actor": actor, "subjects": subjects}
+        if findings is not None:
+            value["findings"] = findings
+        decision = self.json_file("decision.json", value)
         final = f"Fixture output {digest(Path(decision).read_bytes())}" if bind else "Fixture without exact output."
         receipt = self.json_file("completed.json", {"tool": "collaboration.list_agents", "result": {
             "agents": [{"agent_name": actor, "agent_status": {"completed": final}}]}})
@@ -139,6 +145,483 @@ class CommitTests(unittest.TestCase):
         if finish and result["status"] == "review_recorded":
             return self.call("advance", source)
         return result
+
+    def article_inputs(self, *, science=True):
+        """A deterministic adapter fixture. It claims no actual owner run."""
+        root = "Research/Problems/fixture-article/"
+        scope = "Verification/fixture-native/"
+        task = "Tasks/Task-fixture/task.json"
+        fixture_actor = "/root/fixture_manager"
+        binding = {"task_path": task, "execution": "fixture", "generation": 1,
+                   "actor": fixture_actor + "/build", "assignment": "build"}
+
+        def record(path, value):
+            data = json.dumps(value, sort_keys=True) + "\n"
+            self.write(path, data)
+            return {"path": path, "sha256": digest(data.encode())}
+
+        def content(path, value):
+            self.write(path, value)
+            return {"path": path, "sha256": digest(value.encode())}
+
+        source = content(root + "note.typ", "Frozen research exposition.\n")
+        primary = content(root + "primary.md", "The validation finding is scoped.\n")
+        pdf = content(root + "note.pdf", "Fixture PDF identity.\n")
+        built = content(scope + "document.pdf", "Fixture PDF identity.\n")
+        composition = record(root + "composition.json", {"entrypoint": source})
+        results = record(root + "results.json", {"findings": [primary]})
+        correspondence = record(root + "correspondence.json", {"composition": composition})
+        manifest = record(scope + "manifest.json", {"schema_version": 2, "owner": binding, "documents": [{
+            "id": "fixture-article", "canonical_pdf": pdf["path"], "composition": composition,
+            "dependencies": [{"role": "source", "non_secret": True, "source": source}],
+        }]})
+        accepted = record(scope + "accepted.json", {"manifest": manifest, "owner": binding, "state": "accepted",
+                                                   "documents": [{"id": "fixture-article", "outputs": [built]}]})
+        delivery = {"document_id": "fixture-article", "manifest": manifest, "record": accepted, "pdf": built}
+        research = record(root + "research-manifest.json", {"problem_id": "fixture-article", "documents": [{
+            "document_id": "fixture-article", "entrypoint": source, "delivery": delivery,
+        }]})
+        receipt = record(root + "delivery.json", {"kind": "qualified_local_research_delivery",
+                         "status": "accepted_local_research_draft", "validation_checkpoint": "final_delivery",
+                         "validator_status": "current", "binding": binding, "scientific_acceptance": "accept-fixture",
+                         "delivery": delivery, "entrypoint": source, "pdf": pdf, "composition": composition,
+                         "research_manifest": research, "results": results, "correspondence": correspondence})
+        approval = {"acceptance_id": "accept-fixture", "synthesis_id": "synthesize-fixture", "inspection": [primary]}
+        owner = lambda actor, function: {"native_id": actor, "function": function, "generation": 1, "state": "completed",
+                                         "role_reads": {"evidence": "Fixture metadata."}}
+        task_ref = record(task, {"orchestration": {"stage": "finished", "generation": 1, "execution_id": "fixture",
+                          "manager_id": "manager", "assignments": {
+                              "build": owner(binding["actor"], "worker"), "manager": owner(fixture_actor, "manager")},
+                          "events": [{"kind": "acceptance.record", "actor": fixture_actor, "execution_id": "fixture",
+                                      "generation": 1, "data": approval}],
+                          "syntheses": {"synthesize-fixture": {}},
+                          "acceptances": {"accept-fixture": approval} if science else {},
+                          "results": {
+                              "science": {"acceptance_id": "accept-fixture", "assignment_id": "science", "changes": [primary]},
+                              "delivery": {"assignment_id": "build", "changes": [receipt, pdf]}},
+                          "subtasks": {"accepted": {"verified": [{"result_id": "science"}, {"result_id": "delivery"}]}}}})
+        self.write("tools/physics/validate_delivery.py", """# Deterministic test-double response, not production owner proof.
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+p = argparse.ArgumentParser()
+p.add_argument("manifest")
+p.add_argument("--record")
+p.add_argument("--checkpoint")
+p.add_argument("--binding-json")
+args = p.parse_args()
+record = Path(args.record).read_bytes()
+value = json.loads(record)
+assert args.manifest == value["manifest"]["path"]
+assert json.loads(args.binding_json) == value["owner"]
+assert args.checkpoint == "final_delivery"
+print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
+                  "record": {"path": args.record, "sha256": hashlib.sha256(record).hexdigest()}}))
+""")
+        return {"schema_version": 1, "project_id": "fixture", "article_id": "fixture-article",
+                "task": task_ref, "delivery": receipt, "primary_sources": [primary]}
+
+    def separate_article_inputs(self, *, predecessor=None, editorial="verified", receipt_path=None):
+        """Exercise independent matching owner records with the deterministic delivery adapter."""
+        handoff = self.article_inputs()
+        original_task = json.loads((self.root / handoff["task"]["path"]).read_bytes())
+        original = original_task["orchestration"]
+        wrapper = json.loads((self.root / handoff["delivery"]["path"]).read_bytes())
+        before = wrapper["entrypoint"]
+        root = "Research/Problems/fixture-article/"
+        version = "v2" if predecessor else "v1"
+        clone = "Verification/fixture-" + version + "/"
+        delivered_task = "Tasks/Task-fresh-delivery/task.json"
+
+        def persist(path, value):
+            raw = json.dumps(value, sort_keys=True) + "\n"
+            self.write(path, raw)
+            return {"path": path, "sha256": digest(raw.encode())}
+
+        def actor(native_id, function, subtask=None, writes=()):
+            return {"native_id": native_id, "function": function, "generation": 1,
+                    "state": "completed", "subtask_id": subtask, "fit": {"writes": list(writes)},
+                    "role_reads": {"evidence": "Test fixture role check."},
+                    "native_receipt": {"tool": "collaboration.spawn_agent", "result": {"task_name": native_id}}}
+
+        def verify(owner, subtask, result_id, result):
+            baseline = digest(subtask.encode())
+            recorded = {**result, "baseline": baseline, "round": 1, "result_id": result_id}
+            checked = {"subtask_id": subtask, "baseline": baseline, "round": 1, "result_id": result_id}
+            owner.setdefault("subtasks", {})[subtask] = {"digest": baseline, "round": 1, "verified": [checked]}
+            owner.setdefault("results", {})[result_id] = recorded
+            for kind, data in (("result.record", recorded), ("subtask.verify", checked)):
+                owner.setdefault("events", []).append({"kind": kind, "data": data, "actor": owner["writer"],
+                                                      "execution_id": owner["execution_id"], "generation": 1})
+
+        original["writer"] = original["assignments"]["manager"]["native_id"]
+        original["assignments"]["manager"] = actor(original["writer"], "manager")
+        original["assignments"]["science"] = actor(original["writer"] + "/science", "implementer", "science")
+        verify(original, "science", "science", {**original["results"]["science"],
+                                               "changes": [before, *handoff["primary_sources"]]})
+        handoff["scientific_task"] = persist(handoff["task"]["path"], {**original_task, "schema_version": 2})
+
+        manager = "/root/new_delivery"
+        binding = {"actor": manager + "/build", "assignment": "fresh-build", "execution": "fresh-delivery",
+                   "generation": 1, "task_path": delivered_task}
+        current = {"execution_id": binding["execution"], "generation": 1, "stage": "finished",
+                   "writer": manager, "manager_id": "manager", "assignments": {
+                       "manager": actor(manager, "manager"),
+                       "fresh-build": actor(binding["actor"], "worker", "delivery", [clone, root]),
+                   }}
+        source = before
+        output_scope = root
+        if predecessor:
+            output_scope = root + "candidates/eligible-editorial/"
+            revised = b"Frozen research exposition with a more direct heading.\n"
+            self.write(output_scope + "note.typ", revised)
+            source = {"path": output_scope + "note.typ", "sha256": digest(revised)}
+            review_actor = binding["actor"] if editorial == "self" else manager + "/review"
+            reviewer_scope = root if editorial == "can_write_source" else clone
+            current["assignments"]["review"] = actor(review_actor, "worker", "independent-review", [reviewer_scope])
+            equivalence = {"schema_version": 1, "kind": "article_editorial_equivalence",
+                           "article_id": handoff["article_id"], "scientific_task": handoff["scientific_task"],
+                           "scientific_acceptance": "accept-fixture", "reviewer_assignment": "review",
+                           "predecessor": predecessor, "decision": "science_preserved",
+                           "reason": "The heading edit retains the same scoped result.",
+                           "changes": [{"before": before, "after": source}], "primary_sources": handoff["primary_sources"]}
+            handoff["editorial_equivalence"] = persist(clone + "editorial.json", equivalence)
+            verify(current, "independent-review", "review", {
+                "assignment_id": "review", "changes": [handoff["editorial_equivalence"]]})
+            if editorial == "stale":
+                current["events"].append({**current["events"][-2], "data": {**current["results"]["review"],
+                                                                            "result_id": "unverified"}})
+            if editorial == "missing":
+                del handoff["editorial_equivalence"]
+
+        pdf_bytes = ("Fresh determinate PDF fixture " + version + "\n").encode()
+        paths = (output_scope + "note.pdf", clone + "document.pdf")
+        for path in paths:
+            self.write(path, pdf_bytes)
+        pdf, built = ({"path": path, "sha256": digest(pdf_bytes)} for path in paths)
+        labels = persist(output_scope + "labels.json", {"labels": ["lemma"]})
+        composition = persist(output_scope + "composition.json", {"entrypoint": source, "label_inventory": labels})
+        manifest = persist(clone + "manifest.json", {"schema_version": 2, "owner": binding, "documents": [{
+            "id": handoff["article_id"], "entrypoint": "note.typ", "canonical_pdf": pdf["path"], "composition": composition,
+            "dependencies": [{"role": "source", "logical_path": "note.typ", "non_secret": True, "source": source},
+                             {"role": "data", "logical_path": "labels.json", "non_secret": True, "source": labels}],
+        }]})
+        accepted = persist(clone + "accepted.json", {"manifest": manifest, "owner": binding, "state": "accepted",
+                    "documents": [{"id": handoff["article_id"], "outputs": [built]}]})
+        delivery = {"document_id": handoff["article_id"], "manifest": manifest, "record": accepted, "pdf": built}
+        research = persist(root + "research-" + version + ".json", {"problem_id": handoff["article_id"], "documents": [{
+            "document_id": handoff["article_id"], "entrypoint": source, "delivery": delivery,
+        }]})
+        receipt = persist(receipt_path or root + "delivery-eligible-" + version + ".json",
+                          {**wrapper, "binding": binding, "delivery": delivery, "entrypoint": source,
+                           "pdf": pdf, "composition": composition, "research_manifest": research})
+        verify(current, "delivery", "fresh-delivery", {"assignment_id": "fresh-build", "changes": [receipt, pdf]})
+        handoff["task"] = persist(delivered_task, {"schema_version": 2, "orchestration": current})
+        handoff["delivery"] = receipt
+        self.write("article.json", json.dumps(handoff))
+        return handoff
+
+    def write_closeout_task(self, handoff, value):
+        path = handoff["task"]["path"]
+        raw = (json.dumps(value, sort_keys=True) + "\n").encode()
+        self.write(path, raw)
+        return {**handoff, "task": {"path": path, "sha256": digest(raw)}}
+
+    def accepted_open_task(self):
+        handoff = self.article_inputs()
+        task = json.loads((self.root / handoff["task"]["path"]).read_bytes())
+        task.update(schema_version=2, task_id="TASK-FIXTURE", status="open", revision=9, response_count=8)
+        orchestration = task["orchestration"]
+        manager = orchestration["assignments"]["manager"]
+        manager["native_receipt"] = {"tool": "collaboration.spawn_agent", "result": {"task_name": manager["native_id"]}}
+        orchestration.update(writer=manager["native_id"], stage="active", verifications=[])
+        return self.write_closeout_task(handoff, task), task
+
+    def closeout_task(self, task, primary, *, completed=True):
+        """Project-shaped Task events for the deterministic controller fixture."""
+        current = deepcopy(task)
+        orchestration = current["orchestration"]
+        verification = {"outcome": "delivered", "inspection": primary,
+                        "criteria": [{"criterion": "Fixture delivery.", "evidence": "Fixture evidence."}]}
+        event = {"event_id": "fixture-finish", "actor": orchestration["writer"],
+                 "execution_id": orchestration["execution_id"], "generation": orchestration["generation"],
+                 "kind": "execution.finish", "data": verification}
+        encoded = json.dumps(event, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        orchestration["events"].append({**event, "revision": task["revision"] + 1, "sha256": digest(encoded)})
+        orchestration["verifications"].append(verification)
+        orchestration["stage"] = "finished"
+        steps = 2 if completed else 1
+        current.update(status="completed" if completed else "open", next_step=None if completed else "Close.",
+                       revision=task["revision"] + steps, response_count=task["response_count"] + steps)
+        current["updated_at"] = "2026-11-26T20:00:00+00:00"
+        current["last_response"] = {"path": "responses/Task-Response-fixture.md", "sequence": current["response_count"],
+                                    "created_at": current["updated_at"]}
+        return current
+
+    def test_article_interruption_reuses_source_review_and_keeps_unrelated_git_work(self):
+        self.direct_commit("earlier.md", "Earlier ordinary review remains queued.\n")
+        handoff = self.article_inputs()
+        path = Path(self.json_file("article.json", handoff))
+        selected = self.write("article.json", path.read_bytes())
+        self.write("unrelated.md", "staged value\n")
+        git(self.root, "add", "--", "unrelated.md")
+        self.write("unrelated.md", "working value\n")
+        self.write("MEMORY/local-only.md", "Private fixture, never select.\n")
+        cp = Checkpoint(Repository(self.root), "fixture")
+        args = SimpleNamespace(handoff=selected.name, baseline=self.base)
+        with cp.locked(), patch.object(cp, "finish_commit", side_effect=InterruptedError):
+            with self.assertRaises(InterruptedError):
+                begin_article(cp, args)
+        source = oid(self.root)
+        first = self.call("begin-article", "--baseline", self.base, "--handoff", selected.name, status="article_ready")
+        self.assertEqual(first["source_commit"]["source"], source)
+        self.assertEqual(git(self.root, "show", ":unrelated.md"), b"staged value\n")
+        self.assertEqual((self.root / "unrelated.md").read_bytes(), b"working value\n")
+        self.assertEqual(git(self.root, "ls-tree", "-r", "--name-only", source, "MEMORY", "Tasks"), b"")
+        self.direct_commit("later.md", "Independent later work.\n")
+        again = self.call("begin-article", "--baseline", self.base, "--handoff", selected.name, status="article_ready")
+        self.assertEqual(again["review"]["token"], first["review"]["token"])
+        self.assertEqual(again["review"]["packet"], first["review"]["packet"])
+        lease, actor = self.start_review(source, article=True)
+        first_ref = self.file_ref(source, handoff["primary_sources"][0]["path"])
+        question, answer = "What did the fixture validate?", "A scoped validation finding."
+        finding = {"id": "first", "decision": "publish", "reason": "A distinct supported question.",
+                   "question": question, "answer": answer, "assumptions": ["Fixture conditions."],
+                   "limits": ["The local case."], "sources": [first_ref],
+                   "affected_ids": ["single-fixture-id"], "prior": [], "records": [{
+                       "@id": "single-fixture-id", "kind": "instance", "definition": question + " " + answer,
+                       "scope_note": "Fixture conditions. The local case.",
+                       "sources": [{k: first_ref[k] for k in ("locator", "path", "sha256")}],
+                   }]}
+        none = {"id": "editorial", "decision": "none", "reason": "The separate wording change adds no finding."}
+        result = self.deliver(lease, actor, findings=[finding, none], finish=False)
+        self.assertEqual(result["findings"], [finding, none])
+        review = self.call("next-review", "--source", source, status="review_recorded")
+        self.assertEqual(review["decision_sha256"], result["decision_sha256"])
+        self.assertEqual(review["token"], lease["token"])
+        self.assertEqual(self.call("advance", source)["code"], "article_owner_required")
+        self.write("unselected-owner.json", "{}\n")
+        held = self.call("advance", source, "--article-authority", "unselected-owner.json", status="pending")
+        self.assertEqual(held["code"], "article_policy_missing")
+        self.assertEqual(held["publication"], "due")
+        self.assertIsNone(held["local"])
+
+    @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
+    def test_article_admission_preserves_a_third_state(self):
+        from project_commit_article_operations import OntologyError
+        from ontology_article_config import CONFIG, GRAPH_ROOT, plan, read_sources, records
+
+        self.load_owners()
+        path = "Research/Problems/fixture-article/primary.md"
+        content = b"# Scoped primary evidence\n"
+        self.write(path, content)
+        refs = [{"path": path, "sha256": digest(content), "locator": "line:1"}]
+        read_sources(self.root, "fixture-article", refs)
+        graph = f"{GRAPH_ROOT}/fixture-article.jsonld"
+        before = (self.root / CONFIG).read_bytes()
+        after, empty = plan(before, refs, graph)
+        expected = json.loads(before)
+        expected["source_allowlist"].append(path)
+        expected["project_files"].append(graph)
+        self.assertEqual(json.loads(after), expected)
+        self.assertEqual(plan(after, refs, graph), (after, None))
+        journal = {"before": before.decode(), "status": "started", "changes": [
+            {"path": CONFIG, "before_sha256": digest(before), "sha256": digest(after)},
+            {"path": graph, "before_sha256": None, "sha256": digest(empty)}]}
+        self.write(graph, empty)
+        self.assertEqual(records(self.root, "receipt.json", journal, refs, graph), (after, empty))
+        expected["retrieval"]["default_hops"] = 1
+        edited = json.dumps(expected).encode()
+        self.write(CONFIG, edited)
+        with self.assertRaises(OntologyError) as failure:
+            records(self.root, "receipt.json", journal, refs, graph)
+        self.assertEqual(failure.exception.code, "article_admission_conflict")
+        self.assertEqual((self.root / CONFIG).read_bytes(), edited)
+        self.assertEqual((self.root / graph).read_bytes(), empty)
+
+    def test_article_portable_proof_excludes_private_memory_and_derived_links(self):
+        from project_commit_proof import article_portable
+
+        proof = {"article_id": "fixture-article", "actions": [{"name": "article/ontology"}],
+                 "primary_sources": {"article": [{"path": "Research/Problems/fixture-article/primary.md"}]}}
+        graph = "ONTOLOGY/modules/project/articles/fixture-article.jsonld"
+        article_portable(proof, {graph: b'{"source":"public"}'})
+        for evidence in ({graph: b'{"hidden":"MEMORY/private-note.md"}'},
+                         {".sys4ai/ontology/links/unselected.json": b"{}"}):
+            with self.assertRaises(Hold) as failure:
+                article_portable(proof, evidence)
+            self.assertEqual(failure.exception.result["code"], "article_followup_private")
+
+    @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
+    def test_article_owner_input_uses_the_installed_ontology_preview(self):
+        from project_commit_owners import article_ontology_owner
+
+        _, ontology = self.load_owners()
+        candidate = ontology.record("article-owner-preview", identity="fixture")
+        proposal = ontology.proposal(self.root, [candidate], operation_id="ONTOP-article-input-preview")
+        path = self.write("proposal-preview.json", ontology.canonical_bytes(proposal))
+        cli = self.owner_call("ontology", "preview", path.name)
+        private = article_ontology_owner(Repository(self.root), "preview", proposal=proposal)
+        self.assertEqual(private, cli)
+        self.assertFalse((self.root / "control_records/ontology/intents/ONTOP-article-input-preview.json").exists())
+
+    def test_article_holds_missing_science_stale_delivery_and_out_of_scope_evidence(self):
+        def begin(handoff):
+            self.write("article.json", json.dumps(handoff))
+            return self.call("begin-article", "--baseline", self.base, "--handoff", "article.json")
+
+        handoff = self.article_inputs(science=False)
+        self.assertEqual(begin(handoff)["code"], "article_scientific_acceptance")
+        handoff = self.article_inputs()
+        self.write(handoff["delivery"]["path"], "Stale receipt.\n")
+        self.assertEqual(begin(handoff)["code"], "article_stale")
+        handoff = self.article_inputs()
+        private = self.write("MEMORY/private.md", "Not a primary source.\n")
+        handoff["primary_sources"] = [{"path": "MEMORY/private.md", "sha256": digest(private.read_bytes())}]
+        self.assertEqual(begin(handoff)["code"], "article_primary_scope")
+        self.assertEqual(oid(self.root), self.base)
+
+    def test_article_joins_independent_owner_tasks_and_reviewed_versioned_source(self):
+        args = ("begin-article", "--baseline", self.base, "--handoff", "article.json")
+        first = self.separate_article_inputs()
+        accepted = self.call(*args, status="article_ready")
+        predecessor = accepted["source_commit"]["source"]
+        self.assertEqual(accepted["article"]["handoff"], first)
+        self.assertEqual(git(self.root, "ls-tree", "-r", "--name-only", predecessor, "Tasks", "Verification"), b"")
+        second = self.separate_article_inputs(predecessor=predecessor)
+        editorial = self.call(*args, status="article_ready")
+        current = editorial["source_commit"]["source"]
+        paths = [row["path"] for row in editorial["article"]["files"]]
+        self.assertIn("Research/Problems/fixture-article/candidates/eligible-editorial/note.typ", paths)
+        self.assertNotEqual(editorial["article"]["version"], accepted["article"]["version"])
+        self.assertEqual(editorial["article"]["primary_sources"], accepted["article"]["primary_sources"])
+        self.assertEqual(editorial["article"]["handoff"], second)
+        self.assertEqual(editorial["source_commit"]["parents"], [predecessor])
+        self.assertEqual(self.call(*args, status="article_ready")["source_commit"]["source"], current)
+
+    def test_article_receipt_name_resolves_a_general_direct_child_for_independent_owners(self):
+        args = ("begin-article", "--baseline", self.base, "--handoff", "article.json")
+        scope = "Research/Problems/fixture-article/"
+        for path in (
+            scope + "delivery-.json",
+            scope + "delivery-Release-7.json",
+            scope + "delivery-release_7.json",
+            scope + "delivery-" + "r" * 81 + ".json",
+            scope + "editorial/delivery-release-7.json",
+            "Research/Problems/different-article/delivery-release-7.json",
+        ):
+            with self.subTest(path=path):
+                self.separate_article_inputs(receipt_path=path)
+                self.assertEqual(self.call(*args)["code"], "article_delivery_acceptance")
+                self.assertEqual(oid(self.root), self.base)
+        selected = scope + "delivery-reviewed-2026-r17.json"
+        single = self.article_inputs()
+        receipt = self.write(selected, (self.root / single["delivery"]["path"]).read_bytes())
+        single["delivery"] = {"path": selected, "sha256": digest(receipt.read_bytes())}
+        self.write("article.json", json.dumps(single))
+        self.assertEqual(self.call(*args)["code"], "article_delivery_acceptance")
+        handoff = self.separate_article_inputs(receipt_path=selected)
+        accepted = self.call(*args, status="article_ready")
+        self.assertEqual(accepted["article"]["handoff"], handoff)
+        self.assertIn(handoff["delivery"], accepted["article"]["files"])
+
+    def test_article_holds_an_unverified_or_nonindependent_editorial_change(self):
+        args = ("begin-article", "--baseline", self.base, "--handoff", "article.json")
+        self.separate_article_inputs()
+        predecessor = self.call(*args, status="article_ready")["source_commit"]["source"]
+        for editorial in ("missing", "self", "stale", "can_write_source"):
+            with self.subTest(editorial=editorial):
+                self.separate_article_inputs(predecessor=predecessor, editorial=editorial)
+                self.assertEqual(self.call(*args)["code"], "article_editorial_equivalence")
+                self.assertEqual(oid(self.root), predecessor)
+        self.separate_article_inputs(predecessor=self.base)
+        self.assertEqual(self.call(*args)["code"], "article_editorial_equivalence")
+        self.assertEqual(oid(self.root), predecessor)
+
+    def test_article_reuses_original_source_and_review_across_delivered_task_closeout(self):
+        handoff, task = self.accepted_open_task()
+        args = ("begin-article", "--baseline", self.base, "--handoff", "article.json")
+        self.write("article.json", json.dumps(handoff))
+        initial = self.call(*args, status="article_ready")
+        source = initial["source_commit"]["source"]
+        token = initial["review"]["token"]
+        self.write_closeout_task(handoff, self.closeout_task(task, handoff["primary_sources"], completed=False))
+        lease, actor = self.start_review(source, article=True)
+        self.assertEqual(lease["token"], token)
+        closed = self.write_closeout_task(handoff, self.closeout_task(task, handoff["primary_sources"]))
+        finding = {"id": "unchanged", "decision": "none", "reason": "A fixture without new knowledge."}
+        delivered = self.deliver(lease, actor, findings=[finding], finish=False)
+        self.assertEqual(delivered["status"], "review_recorded")
+        for envelope in (handoff, closed):
+            self.write("article.json", json.dumps(envelope))
+            repeated = self.call(*args, status="article_ready")
+            self.assertEqual(repeated["source_commit"]["source"], source)
+            self.assertEqual(repeated["review"]["token"], token)
+            self.assertEqual(repeated["review"]["packet"], initial["review"]["packet"])
+            self.assertEqual(repeated["review"]["decision_sha256"], delivered["decision_sha256"])
+        self.assertEqual(oid(self.root), source)
+        cp = Checkpoint(Repository(self.root), "fixture")
+        with cp.locked():
+            self.assertEqual(len(cp.state["articles"]), 1)
+            self.assertEqual(len(cp.state["reviews"]), 1)
+
+    def test_article_requires_the_frozen_task_proof_for_closeout_continuity(self):
+        handoff, task = self.accepted_open_task()
+        args = ("begin-article", "--baseline", self.base, "--handoff", "article.json")
+        self.write("article.json", json.dumps(handoff))
+        source = self.call(*args, status="article_ready")["source_commit"]["source"]
+        closed = self.closeout_task(task, handoff["primary_sources"])
+        changes = {
+            "native owner revoked": ("assignments", "manager", "state", "revoked"),
+            "different execution": ("execution_id", "replacement"),
+            "different generation": ("generation", 2),
+            "scientific proof changed": ("acceptances", "accept-fixture", "inspection", []),
+            "delivery proof changed": ("results", "delivery", "changes", []),
+            "stopped": ("stage", "stopped"),
+            "unproved closeout": ("events", -1, "sha256", "0" * 64),
+        }
+        for name, (*parents, key, value) in changes.items():
+            with self.subTest(name=name):
+                changed = deepcopy(closed)
+                selected = changed["orchestration"]
+                for part in parents:
+                    selected = selected[part]
+                selected[key] = value
+                fresh = self.write_closeout_task(handoff, changed)
+                for envelope in (handoff, fresh):
+                    self.write("article.json", json.dumps(envelope))
+                    self.assertEqual(self.call(*args)["code"], "article_stale")
+                    self.assertEqual(oid(self.root), source)
+        fresh = self.write_closeout_task(handoff, closed)
+        primary = handoff["primary_sources"][0]["path"]
+        original = (self.root / primary).read_bytes()
+        self.write(primary, "Changed scientific evidence.\n")
+        self.write("article.json", json.dumps(fresh))
+        self.assertEqual(self.call(*args)["code"], "article_stale")
+        self.write(primary, original)
+        cp = Checkpoint(Repository(self.root), "fixture")
+        with cp.locked():
+            for row in cp.state["articles"].values():
+                row.pop("task_origins")
+            cp.save()
+        for envelope in (handoff, fresh):
+            self.write("article.json", json.dumps(envelope))
+            self.assertEqual(self.call(*args)["code"], "article_stale")
+        self.assertEqual(oid(self.root), source)
+
+    def test_exact_post_filter_git_blob_is_checked_before_source_publication(self):
+        self.direct_commit(".gitattributes", "editorial.md text eol=lf\n")
+        head = oid(self.root)
+        before = (self.root / ".git/index").read_bytes()
+        selected = b"Accepted version with CRLF.\r\n"
+        self.write("editorial.md", selected)
+        fields = [{**self.worktree_field("editorial.md"), "blob_sha256": digest(selected)}]
+        self.assertEqual(self.begin(selection=self.selection(fields))["code"], "selection_blob_stale")
+        self.assertEqual(oid(self.root), head)
+        self.assertEqual((self.root / ".git/index").read_bytes(), before)
+        self.assertEqual((self.root / "editorial.md").read_bytes(), selected)
 
     def test_exact_partial_hunk_keeps_staged_and_worktree_deltas(self):
         staged = self.original.replace("line 03", "staged 03")

@@ -115,3 +115,16 @@ holds the candidate. Route generated output and retained history to their
 source owners. An authorized owner checks the exact current version, applies
 through its existing operation and verifies the receiving route. Report an
 applied correction after the owner's receipt and readback.
+
+## Accepted article continuation
+
+For a project with an adopted article publication policy, the live owner can
+add `--article-authority FILE --article-observation FILE` to `session-start`.
+Use project-relative paths for the actual publication authority and the fresh
+session scheduler observation. The observation binds the authority file's exact
+path and SHA-256, the current full branch ref, the effective session policy and
+measured usage. The coordinator selects one due step from its retained article
+review and checks the owner and exact accepted inputs. The same observation
+reopens its recorded outcome. A disabled, exhausted or unavailable session keeps
+the due step. A completed article result includes its verified local wiki pages.
+The usual metadata collection and its delivery records retain their own owners.
