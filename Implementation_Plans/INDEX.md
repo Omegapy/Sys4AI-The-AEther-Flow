@@ -14,3 +14,4 @@
 | `PLAN-20261125-2B08B9E2` | Two-signal propagation in one local Æther-Flow source model | `completed` | 67 | 2026-11-25T20:45:59.464712Z | `Plan_aether-flow-two-signal-propagation_2026-11-25_2B08B9E2` | 5 | 15 | `pass` |
 | `PLAN-20261126-44C2913C` | Git commit workflow for project memory and the ontology wiki | `draft` | 1 | 2026-11-26T15:45:51.804251Z | `Plan_git-commit-memory-ontology-wiki_2026-11-26_44C2913C` | 5 | 14 | `pass` |
 | `PLAN-20261126-CEF8E228` | Constitutive protection, robustness, and geometric limits of a shared shear cone | `completed` | 72 | 2026-11-26T14:27:51.598159Z | `Plan_aether-flow-shared-shear-cone_2026-11-26_CEF8E228` | 5 | 16 | `pass` |
+| `PLAN-20261127-6E1D15BC` | Classify shared propagation of elastic shear and an independent scalar | `completed` | 58 | 2026-11-27T23:03:58.098037Z | `Plan_aether-flow-elastic-scalar-propagation_2026-11-27_6E1D15BC` | 5 | 14 | `pass` |

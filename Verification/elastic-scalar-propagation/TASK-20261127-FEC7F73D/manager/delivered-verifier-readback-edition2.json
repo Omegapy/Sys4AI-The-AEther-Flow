@@ -1,0 +1,130 @@
+{
+  "manager": "/root/elastic_scalar_manager",
+  "task_revision": 58,
+  "source": {
+    "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+    "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+  },
+  "pdf": {
+    "path": "Research/Problems/elastic-scalar-propagation/note.pdf",
+    "sha256": "c3935e2e42f409848d32eed784a865ede842bc2959e70aecedaaa8d8390a75e2"
+  },
+  "checks": [
+    {
+      "script": {
+        "path": "Research/Problems/elastic-scalar-propagation/verify_balance.py",
+        "sha256": "225bdc4616604cd82b310a6e9e38655d03818c27f62c1af2781c991b1fdf5b0a"
+      },
+      "producer_source": {
+        "path": "Tasks/Task-classify-shared-propagation-of-elastic-shear-and-an-independ-2026-11-27--FEC7F73D/artifacts/orchestration/work/balance/verify.py",
+        "sha256": "225bdc4616604cd82b310a6e9e38655d03818c27f62c1af2781c991b1fdf5b0a"
+      },
+      "working_directory": "Research/Problems/elastic-scalar-propagation",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify_balance.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3bcd08e3d05cf27efb1b18e12fc6c1a53d27ec241f581bd7d42dcb1808ebcc81",
+      "observed_records_match": true,
+      "observed": {
+        "VJ_rank_one_cancellation_and_VJJ_tangent": "exact",
+        "case_status": "passed",
+        "controls": {
+          "matched": {
+            "full_spatial_hessian_minimum_positive_elimination_pivot": "150928895/150994944",
+            "shear_eigenspace_dimension": 3
+          },
+          "mixed": {
+            "both_reduced_squared_speeds_above_shear_exact": true,
+            "diagonal_gap": "1/2048",
+            "full_spatial_hessian_minimum_positive_elimination_pivot": "2532166261476215/2533274790395904",
+            "normalized_coupling": "1/2048",
+            "shear_eigenspace_dimension": 2,
+            "squared_speeds_approximate": [
+              1.000488098176779,
+              2.302800972027856
+            ]
+          },
+          "stationary_split": {
+            "full_spatial_hessian_minimum_positive_elimination_pivot": "150928895/150994944",
+            "scalar_minus_shear_squared_speed": "1/2048",
+            "shear_eigenspace_dimension": 2
+          }
+        },
+        "frequencies": [
+          "-3",
+          "3",
+          "0",
+          "-11/10",
+          "11/10"
+        ],
+        "oblique_direction": [
+          "2",
+          "1",
+          "-2"
+        ],
+        "pointwise_mixed_signs_and_determinant": "exact"
+      },
+      "exact_stdout_archive": {
+        "path": "Tasks/Task-classify-shared-propagation-of-elastic-shear-and-an-independ-2026-11-27--FEC7F73D/artifacts/orchestration/work/balance/replay.json",
+        "sha256": "3bcd08e3d05cf27efb1b18e12fc6c1a53d27ec241f581bd7d42dcb1808ebcc81"
+      },
+      "replay_bytes_identical": true,
+      "matches_edition1_output": true
+    },
+    {
+      "script": {
+        "path": "Research/Problems/elastic-scalar-propagation/verify_variation.py",
+        "sha256": "10c4244fb640557407529fb3eb7a306e59757cd6e2a624a50ea5b090e0984449"
+      },
+      "producer_source": {
+        "path": "Tasks/Task-classify-shared-propagation-of-elastic-shear-and-an-independ-2026-11-27--FEC7F73D/artifacts/orchestration/work/variation/verify.py",
+        "sha256": "10c4244fb640557407529fb3eb7a306e59757cd6e2a624a50ea5b090e0984449"
+      },
+      "working_directory": "Research/Problems/elastic-scalar-propagation",
+      "command": [
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.venv/bin/python",
+        "-B",
+        "verify_variation.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "24fe143a2f7d163247b3e0ecd35555c59f6ad6118fd8e6490569d85cd5de1600",
+      "observed_records_match": true,
+      "observed": {
+        "status": "pass",
+        "matrix_and_determinant_cases": 45,
+        "rest_control_rank_both_sheets": 1,
+        "split_control_rank_both_sheets": 2,
+        "potential_dependent_nominal_stress_components": 9,
+        "affine_witness": {
+          "J": "101/100",
+          "scalar_gradient": "1/20",
+          "stress_diagonal": [
+            "16181/808000",
+            "101/800000",
+            "101/800000"
+          ],
+          "scalar_flux_on_e1": "1001/20000",
+          "constant_scalar_speed_square_split": "1/1000",
+          "mixed_block_C_squared_diagonal": [
+            "20201/10201",
+            "1001/1000"
+          ],
+          "mixed_block_off_diagonal": "1/200",
+          "frozen_squared_speeds_approx": [
+            1.0009744721237845,
+            1.9803215772831362
+          ],
+          "dimensionless_energy_lower_bound": "387899/400000"
+        }
+      },
+      "matches_edition1_output": true
+    }
+  ],
+  "unchanged_exact_inputs": {
+    "path": "Verification/elastic-scalar-propagation/TASK-20261127-FEC7F73D/manager/delivered-verifier-readback.json",
+    "sha256": "76e3efd19d1c12537b87a3494366fa91875e53b9ca1a4c14b5970f421accc854"
+  }
+}

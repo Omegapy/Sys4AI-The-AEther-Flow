@@ -1,0 +1,41 @@
+{
+  "runtime": {
+    "version": "0.171.0-alpha.13.2",
+    "originator": "Codex Desktop",
+    "manager_session": "01a21e7a-aa03-7fa3-866f-120ec482b3cf",
+    "manager_turn": "01a21e7a-aa5b-7770-8bc3-c165d6004e2a",
+    "native_id": "/root/elastic_scalar_manager",
+    "observed_effective_model": "gpt-6.2-sol",
+    "observed_effective_effort": "max",
+    "observation": "Bounded local session_meta and turn_context exact fields. The Project Director independently verified these fields and the active runtime tag."
+  },
+  "official_source": {
+    "ref": "rust-v0.171.0-alpha.13.2",
+    "commit": "ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69",
+    "sources": [
+      {
+        "source": "https://github.com/openai/codex/blob/ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69/codex-rs/core/src/tools/handlers/multi_agents_v2/spawn.rs#L202-L224",
+        "observation": "none selects no history, independently of settings."
+      },
+      {
+        "source": "https://github.com/openai/codex/blob/ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69/codex-rs/core/src/thread_spawn.rs#L124-L155",
+        "observation": "Both modes use prepare_agent_spawn_config with the invoking step."
+      },
+      {
+        "source": "https://github.com/openai/codex/blob/ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69/codex-rs/core/src/agent/child_config.rs#L108-L126",
+        "observation": "The model and effective effort are copied from invoking step settings."
+      },
+      {
+        "source": "https://github.com/openai/codex/blob/ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69/codex-rs/core/src/agent/child_config.rs#L209-L222",
+        "observation": "Omitted overrides preserve effective settings when defaults are absent."
+      },
+      {
+        "source": "https://github.com/openai/codex/blob/ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69/codex-rs/core/src/agent/role.rs#L42-L68",
+        "observation": "Default role has no changes without a configured role file."
+      }
+    ]
+  },
+  "configuration": "Director and manager looked for scoped agent default settings and role config. No effective override was observed. Omit model, effort and role arguments.",
+  "context": "Use a fresh no-history native fork with the supplied narrow actual release message. Verify the native child turn_context settings and exposure before starting dependent work. Keep the role reads, resource access and context isolation evidence separate.",
+  "observed_full_history_failure": "The initial reader logged worked ancestor material in its actual full-history fork and made no first reconstruction."
+}

@@ -1,0 +1,145 @@
+Independent derivation before the balance review
+This record was fixed from the approved open-construction inputs before the assigned reviewer opened any 
+candidate. It addresses whether a scalar field and two elastic polarizations share one material wavefront cone 
+while the longitudinal elastic response remains separate.
+Task TASK-20261127-FEC7F73D, execution generation 1, round 1, assignment check_balance. Reviewer 
+session 01a21ea4-343a-7df0-8760-a1d55e888621. Recorded 2026-11-27T20:17:50.245287+00:00. Sources are 
+TRD-20261127-FCA59028 revision 2, the immutable approved PLAN-20261127-6E1D15BC revision 2, the 
+neutral frozen-study.md work packet and the admitted additive elastic predecessor. The opening context 
+excluded drafting exchanges, candidate content and other review verdicts. The assignment supplied one 
+candidate locator and digest.
+Balance and characteristic polynomial
+Use the frozen common material time 𝑡 and Euclidean material coordinates 𝑋. For 𝐹= 𝐷𝑋𝜒, 𝐽= det 𝐹> 0, 
+𝑞= 𝜕𝑡𝜑 and 𝑟= 𝐷𝑋𝜑, set 𝐶= cof 𝐹= 𝐽𝐹−⊤. The pressure-like coefficient 𝐵= 𝑔′(𝐽) + 𝑉𝐽−𝑎′(𝐽)𝑞2
+2
++
+𝑏′(𝐽)|𝑟|2
+2
+ gives the physical nominal stress 𝑃= 𝜇𝐹+ 𝐵𝐶. Variation of the frozen action gives
+𝜌0𝜒𝑡𝑡−Div 𝑃= 0,
+𝜕𝑡(𝑎𝑞) −Div(𝑏𝑟) + 𝑉𝜑= 0.
+The kinetic derivative in 𝐵 carries a minus sign because 𝑃 is minus the placement-gradient derivative of the 
+Lagrangian. The scalar potential gives stress 𝑉𝐽𝐶, an elastic tangent proportional to 𝑉𝐽𝐽, lower-order terms 
+proportional to 𝑉𝐽𝜑 and a scalar term 𝑉𝜑𝜑.
+For the phase 𝜉⋅𝑋−𝜔𝑡, put 𝑑= 𝐶𝜉, 𝑘= |𝜉|,
+𝑇= 𝜇𝑘2 −𝜌0𝜔2,
+𝑆= 𝑏𝑘2 −𝑎𝜔2,
+ℎ= 𝑔″ + 𝑉𝐽𝐽−𝑎″𝑞2
+2
++ 𝑏″|𝑟|2
+2
+,
+𝐺= 𝑎′𝑞𝜔+ 𝑏′(𝑟⋅𝜉).
+Both terms in 𝐺 enter with the written plus signs. In the placement equation they come from −Div acting on 
+−𝑎′𝑞𝐶𝛿𝑞 and 𝑏′𝐶(𝑟⋅𝛿𝑟). In the scalar equation the same signs follow from 𝜕𝑡(𝑎′𝑞𝛿𝐽) −Div(𝑏′𝑟𝛿𝐽). The 
+rank-one determinant line is affine in its parameter, so its second derivative vanishes. By polarization this 
+removes the acoustic contraction of the whole 𝐵𝐷2𝐽 term. The frozen matrix and determinant are
+𝒫︀= (𝑇𝐼+ ℎ𝑑𝑑⊤
+𝐺𝑑⊤
+𝐺𝑑
+𝑆),
+det 𝒫︀= 𝑇2[(𝑇+ ℎ|𝑑|2)𝑆−|𝑑|2 𝐺2].
+Each displacement in 𝑑⟂ with zero scalar amplitude is a shear polarization. The remaining block acts on 
+displacement along 𝑑 and the scalar. At scalar rest, its branches are 𝑏
+𝑎 and 𝑐2
+0 + ℎ|𝐶𝑛|2
+𝜌0
+ in squared material 
+speed, where 𝑛= 𝜉
+𝑘 and 𝑐2
+0 = 𝜇
+𝜌0. For a strict rest separation and a smaller open state set, the two roots per 
+sheet in this block persist as simple real roots by continuity and the implicit function theorem. Uniform 
+separation follows by compactness of the directions and the finite sheet set. Owing to the mixed term the sign 
+of 𝜔 matters. At a generic branch root take a nonzero vector in the two-by-two kernel, for example 
+(−|𝑑|𝐺, 𝑇+ ℎ|𝑑|2) when that vector is nonzero. Use the decoupled block axes at a diagonal root. On a 
+shared sheet the mixed block must supply its own amplitude in addition to the two independent shear 
+amplitudes.
+Admissibility and physical modes
+For sufficient near-rest evolution, use momenta 𝑚= 𝜌0𝜒𝑡 and 𝑝= 𝑎𝑞 together with 𝐹, 𝑟, 𝜑. Use the 
+Hamiltonian density with potential 𝑉 and subtract 𝐵∗𝐽, with 𝐵∗= 𝑔′(1) + 𝑉𝐽(1, 𝜑∗). The Piola identity 
+removes the divergence of the subtracted stress on compatible placements. At 𝑟= 𝑝= 0, 𝐹= 𝐼, the 
+1
+
+
+remaining Hessian in (𝐹, 𝑟, 𝑚, 𝑝) has elastic block 𝜇𝐼+ (𝐾+ 𝜇
+3 + 𝑉𝐽𝐽(1, 𝜑∗))𝐼⊗𝐼 on matrix increments, 
+positive gradient block 𝑏𝐼, and positive momentum blocks 1
+𝜌0 and 1
+𝑎. A positive rest increment 𝐾+ 𝜇
+3 +
+𝑉𝐽𝐽(1, 𝜑∗), positive 𝑎, 𝑏 and continuity give a common positive Hessian in a small compact state region and 
+for sufficiently small coefficient changes there. The momentum and gradient equations pair each derivative 
+using constant symmetric exchange matrices. Multiplying by the state Hessian symmetrizes their principal 
+part. Substitute 𝐷𝑋𝜑= 𝑟 in lower-order terms and adjoin 𝜑𝑡= 𝑞. Since 𝑞=
+𝑝
+𝑎(𝐽) and 𝜒𝑡= 𝑚
+𝜌0, the gradient 
+equations enforce 𝜕𝑡(𝐹−𝐷𝑋𝜒) = 0 and 𝜕𝑡(𝑟−𝐷𝑋𝜑) = 0.
+Smooth coefficients, a uniformly positive symmetrizer and compatible Sobolev data for the first-order 
+variables with 𝑠> 3
+2 + 1 give a local symmetric-hyperbolic Cauchy problem through the standard quasilinear 
+energy estimate and iteration. These conditions support local stability and continuous dependence. A global 
+spectral or equilibrium-stability claim for arbitrary 𝑉 would need additional lower-order conditions. On the 
+short interval, continuity keeps solutions inside the state region with 𝐽> 0 and the required branch gaps. 
+Embed affine jets near an event by using smooth cutoffs that equal one on an inner ball. Prescribe the 
+placement, placement velocity, scalar value and scalar velocity independently. The compatible data realize 
+arbitrary small independent 𝑞, 𝑟 and all near-rest 𝐹 there. Constant-scalar equilibrium jets at a range of 𝐽 also 
+have exact affine stationary realizations when 𝑉𝜑(𝐽, 𝜑𝐽) = 0. The approved controls use 𝑉= 0, so any 
+constant scalar and any constant 𝐹 in the small domain satisfy balance. Constant 𝑃 is supported by tractions 
+𝑃𝑁 or affine clamps and no interior body force. For a finite patch, compare before a boundary signal reaches 
+the observation region. The local Cauchy construction can use compact disturbances on uniform reference 
+data on all of material space and so supplies a boundary-free interior alternative.
+A scalar packet can be set through independent compatible 𝜑, 𝜑𝑡 and read with 𝜑 or 𝑞. Displacement or 
+velocity projected onto two orthonormal axes in 𝑑⟂ and onto 𝑑 gives the three elastic channels. For mixed 
+modes choose the displacement and scalar amplitudes from each signed matrix kernel, and choose leading 
+velocities by multiplication by −𝑖𝜔. A smooth envelope preserves independent preparability at principal 
+order. Reading the two components at the same events and resolving their signed characteristic branches 
+recovers the mixed signals. Pure scalar or longitudinal stimuli can excite both branches.
+Coefficient test and controls
+On either shear sheet 𝑇= 0, a third amplitude requires ℎ(𝑏−𝑐2
+0𝑎)𝑘2 = 𝐺2. With scalar derivatives zero and 
+ℎ> 0 this requires 𝑏= 𝑐2
+0𝑎 on the realized interval of 𝐽. On that interval the open independent derivative 
+data then force 𝐺= 0. With 𝑟= 0, any nonzero 𝑞 and either nonzero shear frequency force 𝑎′ = 0. With 𝑞=
+0 and a direction with 𝑟⋅𝜉≠0, nonzero 𝑟 forces 𝑏′ = 0. Conversely, these constants and the matched ratio 
+leave the scalar axis and the two shear axes in the kernel on each sheet. The positive ℎ and nonzero 𝑑 keep 
+the fourth mode outside the shared cone. A match on the constant-scalar slice alone gives only the ratio. 
+Perturbing off that slice can restore mixing.
+The matched positive control with constant 𝑎= 𝐴 and 𝑏= 𝐴𝑐2
+0 has exactly the three shared modes. For the 
+small change 𝑏= 𝐴𝑐2
+0[1 + 𝜀(𝐽−1)], both laws have identical quadratic propagation at undeformed rest with 
+constant scalar because the differing coefficient multiplies a quadratic gradient term. At nearby constant-
+scalar 𝐽≠1 the two speeds differ by 𝜀𝑐2
+0(𝐽−1) in squared material speed. At 𝐹= 𝐼, 𝑞= 0, and small 
+constant 𝑟≠0, the scalar and placement equations still hold with static affine fields for this law and 𝑉= 0. 
+For 𝜉 along 𝑟, normalize the two inertia coefficients. The squared speeds are
+𝜆± = 𝐿+ 𝑠
+2
+± √(𝐿−𝑠)2
+4
++ 𝛾2,
+where 𝐿= 𝑐2
+0 + ℎ|𝐶𝑛|2
+𝜌0
+, 𝑠= 𝑏
+𝑎 and 𝛾= |𝐶𝑛|𝑏′(𝑟⋅𝑛)
+√𝜌0𝑎
+. At 𝐽= 1, nonzero 𝛾 gives 𝜆−< 𝑐2
+0 < 𝐿< 𝜆+ and 
+sufficiently small 𝑟 ensures 𝜆−> 0. The two signed sheets of each mixed branch follow from this even-in-
+2
+
+
+frequency specialization. Their inertia-normalized eigenvectors have both components. This control keeps 
+ordinary rotations and the scalar shift with 𝑉= 0. Both symmetries admit the coefficient change and 
+therefore leave the constant coefficients and matched ratio unenforced.
+The supplied clock and Euclidean reference yield ℎ𝑇= −𝑐2
+0 d𝑡2 + d𝑋⊤d𝑋. This representative has zero 
+Riemann curvature. Its conformal class has zero Weyl curvature and permits representatives with nonzero 
+Ricci curvature. An invertible compatible placement changes coordinates and preserves that geometric limit. 
+Every propagation conclusion here concerns the specified sectors of an added local material model. The 
+material clock, a physical scale selection, universal wavefronts and Einstein dynamics have distinct premises 
+and evidentiary requirements.
+3

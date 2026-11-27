@@ -1,0 +1,35 @@
+{
+  "host_turn": {
+    "turn_id": "01a21e75-9be2-7cd2-bbc4-a0d4e60b58b9",
+    "model": "gpt-6.2-sol",
+    "effort": "max",
+    "source": "Current local Codex turn_context fields observed. Saved config agrees. Scoped inspection found no subagent model or effort defaults or custom role directory."
+  },
+  "native_roster": {
+    "tool": "collaboration.list_agents",
+    "result": {
+      "agents": [
+        {
+          "agent_name": "/root",
+          "agent_status": "running"
+        }
+      ]
+    }
+  },
+  "native_tools": [
+    "spawn_agent",
+    "list_agents",
+    "send_message",
+    "followup_task",
+    "wait_agent",
+    "interrupt_agent"
+  ],
+  "native_capacity": {
+    "total": 4,
+    "roots_currently_active": 1,
+    "free_at_observation": 3,
+    "depth": 2
+  },
+  "inheritance": "The current collaboration tool contract guarantees full-history forks inherit the parent model and reasoning effort and reject overrides. Use fork_turns all or its default, with no model or effort override. Nested native collaboration is exposed to spawned agents and authorized for this execution. Recheck the live roster before each launch.",
+  "collaboration": "Installed collaboration health is enabled and ready with current provider profile. Task-specific policy, exact scope and common-store observations are manager prerequisites."
+}

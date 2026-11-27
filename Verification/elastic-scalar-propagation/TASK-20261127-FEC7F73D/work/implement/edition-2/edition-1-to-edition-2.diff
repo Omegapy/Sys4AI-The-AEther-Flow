@@ -1,0 +1,40 @@
+--- Verification/aether-lean-typst-migration/TASK-20261127-FEC7F73D/work/implement/final/edition-1/archived-study/note.typ
++++ Verification/aether-lean-typst-migration/TASK-20261127-FEC7F73D/work/implement/final/edition-2/prepared/note.typ
+@@ -14,7 +14,7 @@
+ #align(center)[
+   #text(size: 19pt, weight: "semibold")[Shear and scalar wavefronts in a neo-Hookean solid]
+   #v(0.2em)
+-  #text(size: 10pt)[Æther-Flow research note · Edition 1]
++  #text(size: 10pt)[Æther-Flow research note · Edition 2]
+ ]
+ 
+ #text(weight: "semibold")[Abstract]
+@@ -61,8 +61,9 @@
+   cal(L)=frac(rho_0,2)|v|^2-W(F)+frac(a(J),2)theta^2
+    -frac(b(J),2)|G|^2-V(J,phi) .
+ $ <action>
+-The coefficient functions $a,b$ are smooth and positive. The potential
+-$V$ is smooth and derivative-free. At the resting value $phi_*$ impose
++The coefficient functions $a,b$ are smooth and positive. The smooth potential
++$V$ is independent of scalar derivatives and can depend on the placement
++gradient through $J$. At the resting value $phi_*$ impose
+ $V_(phi) (1,phi_*)=0$ and the separated-sector condition
+ $
+   alpha_* = g''(1)+V_(J J) (1,phi_*) = K+mu/3+V_(J J) (1,phi_*)>0 .
+@@ -372,9 +373,13 @@
+ Both reduced eigenvalues exceed one, and the nonzero coupling
+ gives both eigenvectors a scalar and a longitudinal component.
+ The approximate squared speeds are $1.00097447$ and $1.98032158$,
+-each with its two signed frequency sheets. Decreasing the
+-gradient to zero at fixed stretch takes the lower eigenvalue
+-to $1001/1000$ and the upper one to $20201/10201$. This identifies
++each with its two signed frequency sheets. At fixed $s=101/100$,
++decreasing $gamma$ to zero decreases $q_+$ and the bound on the mixed
++gradient term, so the same positive energy lower bound holds along
++this segment. The positive diagonal gap depends only on the stretch
++and direction and gives a lower bound on the eigenvalue gap of the
++symmetric reduced matrix. The lower eigenvalue tends to $1001/1000$
++and the upper one to $20201/10201$. This identifies
+ the scalar-connected and longitudinal-connected responses.
+ For $n$ perpendicular to $G$ the mixing vanishes and the scalar
+ split persists. The packet and joint readout in @preparations

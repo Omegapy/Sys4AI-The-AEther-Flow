@@ -1,0 +1,68 @@
+{
+  "sealed_first_reader_account": {
+    "path": "Verification/elastic-scalar-propagation/TASK-20261127-FEC7F73D/work/reader-clean/first-reconstruction.typ",
+    "sha256": "d2ebcb34201147149b9ade118d26ed73e7909a5edd13d8c5939e08833cb25f3c"
+  },
+  "examined_edition": "2026-11-27-r1",
+  "examined_core": [
+    {
+      "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+      "sha256": "7063326f12a4b48ce7d3007705aea83bbf93d941e303643ae76009a20812e4a5"
+    },
+    {
+      "path": "Research/Problems/elastic-scalar-propagation/note.pdf",
+      "sha256": "7ba2ea1a18d8e775017cc330704fe320f32bf1c11bb741eb2e811ea4db8c2f52"
+    },
+    {
+      "path": "Research/Problems/elastic-scalar-propagation/references.bib",
+      "sha256": "42a1cfc63aaf4bc6eccb54a6ee675aa1dd984ae2be431e457f8187493188a3cc"
+    }
+  ],
+  "science_acceptance": "ACC-ELASTIC-SCIENCE",
+  "approved_target": {
+    "path": "Tasks/Task-classify-shared-propagation-of-elastic-shear-and-an-independ-2026-11-27--FEC7F73D/artifacts/orchestration/SYN-ELASTIC-R1.json",
+    "sha256": "c2548d8e418c9eddacea202f58bf8df7262fefb49d11c16ffd911e7026fc2a92"
+  },
+  "scope": "Resolve the source-comprehension findings through a narrow explanation and exact affected checks.",
+  "dispositions": [
+    {
+      "section": "1, between equations 2 and 3",
+      "kind": "clarify_writing",
+      "finding": "The first reader distinguished the scalar derivative independence of V from its placement-gradient dependence through J.",
+      "authorized_edit": "Say that V contains no scalar derivatives and may depend on the placement gradient through J. Preserve equations and assumptions."
+    },
+    {
+      "section": "7, stable path and the branch labels after equation 14",
+      "kind": "explicit_decisive_transition",
+      "finding": "The first reader supplied the stability reasoning for the fixed-stretch decrease of the gradient used to identify the eigenbranches.",
+      "authorized_edit": "At fixed s=101/100, as gamma decreases to zero, q_+ and the bound on the mixed gradient term decrease, and the positive diagonal gap is unchanged. Therefore the stated lower bound and the separated reduced branch labels continue on this segment.",
+      "verified_endpoint_data": {
+        "s": "101/100",
+        "gamma_interval": [
+          "0",
+          "1/20"
+        ],
+        "epsilon": "1/10",
+        "q_plus_range": [
+          "1/101",
+          "8101/808000"
+        ],
+        "cross_upper": "1/100",
+        "full_gradient_lower": "387899/400000",
+        "positive_uniform_diagonal_gap_lower": "9989799/10201000",
+        "justification": "With s fixed and epsilon positive both q_+ and the cross bound are nondecreasing in nonnegative gamma. The diagonal gap depends on J and direction only. For a symmetric two-by-two squared-speed matrix its eigenvalue gap is at least the absolute diagonal gap."
+      }
+    },
+    {
+      "section": "9, finite replays and the second control case",
+      "kind": "bounded_companion_evidence",
+      "finding": "The reading package exposes the finite check results and points to the reproduction companion. The first reader used the main proof and explicit first witness from the delivered article.",
+      "authorized_edit": "Keep the executable case inputs and raw results in the already declared local verification companion. Retain the reader’s assigned analytic-versus-computational scope and check the companion directly in technical fidelity."
+    }
+  ],
+  "next_checked_handoffs": [
+    "Qualified corrected edition with exact archive of the earlier article and native record.",
+    "Same independent reader checks the two affected passages against its preserved first account and confirms the current article and PDF.",
+    "A distinct technical reviewer checks the exact article, preserved first reconstruction and affected addendum against the owner-recorded scientific evidence."
+  ]
+}
