@@ -7,6 +7,7 @@ import sys
 from project_commit_article import article_for_source, verify_article_row
 from project_commit_flow import review_row
 from project_commit_git import Hold, atomic_bytes, decode_json, digest, encode, file_bytes, load_json, require, safe_file
+from project_commit_research import route
 from project_commit_owners import (CONTROL, apply_ontology, article_ontology_owner, canonical, capture,
                                    changes_from_rows, complete, complete_source, current, generated, graph_records,
                                    memory_reuse, owner, owner_timeout, product_manifest, raw, wiki_links, wiki_page)
@@ -26,7 +27,8 @@ ADOPTION = 'control_records/project-commit/article-publication-adoption.json'
 POLICY_FIELDS = {'schema_version', 'enabled', 'project_id', 'project_root', 'acceptance_routes',
                  'source_prefix', 'graph_root', 'operations'}
 APPROVAL_FIELDS = {'schema_version', 'operation', 'project_id', 'project_root', 'policy_sha256', 'authority_note'}
-ROUTES = {'native-v2', 'native-v3'}
+PREVIOUS = {'previous_policy_sha256', 'previous_adoption_sha256'}
+ROUTES = {'native-v2', 'native-v3', 'standalone-v1'}
 OPERATIONS = ['admit-sources', 'publish-ontology', 'build-wiki']
 ARTICLE_SUBJECT = 'article'
 ADMIT = ARTICLE_SUBJECT + '/admission'
@@ -61,12 +63,18 @@ def local_policy(cp, value):
 def approval(cp, selected, expected, policy_hash):
     data = raw(cp.repo, selected)
     value = decode_json(data)
-    shape(value, APPROVAL_FIELDS, 'article_policy_approval')
+    previous = set(value) & PREVIOUS if isinstance(value, dict) else set()
+    shape(value, APPROVAL_FIELDS | (PREVIOUS if previous else set()), 'article_policy_approval')
     require(digest(data) == expected and value['operation'] == 'adopt-article-publication'
             and value['project_id'] == cp.project and value['project_root'] == str(cp.repo.root)
             and value['policy_sha256'] == policy_hash and isinstance(value['authority_note'], str)
             and 0 < len(value['authority_note'].strip()) <= 2000,
             'article_policy_approval', 'This project needs exact separate authority to adopt these policy bytes.')
+    if not previous:
+        return None
+    from project_commit_flow import hash_value
+    return {POLICY: hash_value(value['previous_policy_sha256'], 'previous_policy_sha256'),
+            ADOPTION: hash_value(value['previous_adoption_sha256'], 'previous_adoption_sha256')}
 
 
 def adopt(cp, args):
@@ -74,7 +82,7 @@ def adopt(cp, args):
     policy = raw(repo, args.policy)
     local_policy(cp, decode_json(policy))
     policy_hash = digest(policy)
-    approval(cp, args.approval, args.approval_sha256, policy_hash)
+    previous = approval(cp, args.approval, args.approval_sha256, policy_hash)
     authority = load_selected(cp, args.authority)
     config = load_selected(cp, CONFIG)
     require(authority.get('actor_kind') == 'director', 'article_policy_owner',
@@ -88,22 +96,58 @@ def adopt(cp, args):
     receipt_bytes = canonical(receipt)
     old_policy = raw(repo, POLICY, optional=True)
     old_receipt = raw(repo, ADOPTION, optional=True)
-    require(old_policy in (None, policy) and old_receipt in (None, receipt_bytes)
-            and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
-            'Existing unowned or changed policy bytes require their exact adoption owner.')
-    # The route can advance only with both exact files, so a stopped adoption
-    # just before the policy write remains inactive and can be replayed.
-    if old_receipt is None:
-        atomic_write(repo.root, ADOPTION, receipt_bytes, None)
-    if old_policy is None:
-        atomic_write(repo.root, POLICY, policy, None)
+    if previous:
+        adopt_successor(cp, previous, {POLICY: policy, ADOPTION: receipt_bytes})
+    else:
+        require(str(repo.root) not in cp.state.get('article_policy_intents', {})
+                and old_policy in (None, policy) and old_receipt in (None, receipt_bytes)
+                and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
+                'Existing unowned or changed policy bytes require their exact adoption owner.')
+        if old_receipt is None:
+            atomic_write(repo.root, ADOPTION, receipt_bytes, None)
+        if old_policy is None:
+            atomic_write(repo.root, POLICY, policy, None)
     adopted(cp)
     return {'status': 'adopted', 'policy': {'path': POLICY, 'sha256': policy_hash},
             'receipt': {'path': ADOPTION, 'sha256': digest(receipt_bytes)}}
 
 
-def adopted(cp):
+def adopt_successor(cp, previous, selected):
+    root = str(cp.repo.root)
+    intents = cp.state.setdefault('article_policy_intents', {})
+    observed = {path: current(cp.repo, path) for path in selected}
+    after = {path: digest(data) for path, data in selected.items()}
+    expected = {'before': previous, 'after': after}
+    intent = intents.get(root)
+    if intent is None:
+        if observed == after:
+            return
+        require(observed == previous and previous[POLICY] != after[POLICY], 'article_policy_conflict',
+                'The reviewed predecessor policy and adoption must match the current installed pair.')
+        adopted(cp)
+        require(not current(cp.repo, WIKI_INTENT) and not any(
+                    review['packet']['worktree'] == cp.worktree_key
+                    and review.get('article_publication', {}).get('state') == 'due'
+                    and (review['article_publication'].get('intent') or {}).get('identity', {}).get('policy_sha256')
+                    == previous[POLICY] for review in cp.state['reviews'].values()),
+                'article_policy_publication_pending', 'Finish the owner work bound to the predecessor policy before adoption.')
+        intents[root] = expected
+        cp.save()
+    else:
+        require(intent == expected and observed in (previous, after, {**previous, ADOPTION: after[ADOPTION]}),
+                'article_policy_conflict', 'Resume the exact adoption intent and preserve any changed owner bytes.')
+    for path in (ADOPTION, POLICY):
+        if observed[path] != after[path]:
+            atomic_write(cp.repo.root, path, selected[path], previous[path])
+    adopted(cp, verify_successor=True)
+    del intents[root]
+    cp.save()
+
+
+def adopted(cp, *, verify_successor=False):
     repo = cp.repo
+    require(verify_successor or str(repo.root) not in cp.state.get('article_policy_intents', {}),
+            'article_policy_adoption_pending', 'Resume the exact Project Director adoption to verify the standing policy.')
     policy_bytes = raw(repo, POLICY, optional=True)
     require(policy_bytes is not None, 'article_policy_missing', 'The standing article policy is awaiting exact owner adoption.')
     policy = local_policy(cp, decode_json(policy_bytes))
@@ -148,13 +192,19 @@ def next_step(review):
     return WIKI  # Durable outputs may be ready while the final reader readback is still due.
 
 
-def result_for(review, source, *, pending=None):
+def result_for(review, *, pending=None):
     state = review['article_publication']
     findings = [{key: value[key] for key in ('id', 'decision', 'reason')}
                 for value in review['decision']['findings']]
-    response = {'status': 'pending' if pending or state['state'] in {'due', 'blocked'} else 'complete', 'source': source,
+    blocked = [finding for finding in findings if finding['decision'] == 'blocked']
+    if blocked and not pending:
+        pending = {'code': 'research_findings_pending', 'findings': blocked}
+    response = {'status': 'pending' if pending or state['state'] in {'due', 'blocked'} else 'complete',
+                'source': review['packet']['source'],
                 'review_sha256': state['review_sha256'], 'publication': state['state'], 'local': state['local'],
                 'memory': state['memory'], 'git': state['git'], 'findings': findings}
+    if 'review_id' in review['packet']:
+        response['review_id'] = review['packet']['review_id']
     if state['state'] == 'due':
         response['next_step'] = next_step(review)
     if pending:
@@ -210,6 +260,7 @@ def prepare_intent(cp, review, accepted, policy_hash, records, prior):
     default = f'{GRAPH_ROOT}/{article_id}.jsonld'
     new_graph = default if any(identifier not in project.by_id for identifier in records) else None
     targets = {}
+    correction_sources = []
     for identifier, candidate in records.items():
         existing = project.by_id.get(identifier)
         require(prior.get(identifier) == (digest(encode(existing)) if existing else None),
@@ -220,6 +271,7 @@ def prepare_intent(cp, review, accepted, policy_hash, records, prior):
             require(path in project.config['project_files'] and path.startswith('ONTOLOGY/modules/project/')
                     and any(ref['path'].startswith(accepted['scope']) for ref in existing.get('sources', [])),
                     'article_graph_scope', 'A correction needs the existing article-owned project graph.', ontology_id=identifier)
+            correction_sources.extend(existing.get('sources', []))
         require(existing != candidate, 'article_unchanged_record', 'An unchanged answer already has a canonical record.', ontology_id=identifier)
         targets.setdefault(path, {})[identifier] = candidate
 
@@ -244,18 +296,36 @@ def prepare_intent(cp, review, accepted, policy_hash, records, prior):
     proposal = {'schema_version': 1, 'operation': 'publish', 'operation_id': f'ONTOP-article-{key}',
                 'reason': 'Publish exact article findings reviewed for source ' + identity['source'] + '.',
                 'changes': changes}
-    return {'identity': {**identity, 'operation_id': f'ONTART-{key}'}, 'graph': new_graph, 'proposal': proposal}
+    return {'identity': {**identity, 'operation_id': f'ONTART-{key}'}, 'graph': new_graph, 'proposal': proposal,
+            **({'correction_sources': correction_sources} if correction_sources else {})}
 
 
 def admission_step(cp, review, context, sources, authority):
     repo = cp.repo
+    bound = {'identity': context['identity'], 'sources': sources, 'graph': context['graph']}
+    config = load_selected(cp, CONFIG)
+    if (context.get('correction_sources') and context['graph'] is None
+            and all(ref['path'] in config['source_allowlist'] for ref in sources)):
+        authorize(repo.root, config, cp.project, authority, [CONFIG])
+        read_sources(repo.root, context['identity']['article_id'], sources)
+        health = owner(repo, 'ontology', 'health', '--scope', 'canonical', accepts_degraded=True)
+        original = {encode(ref) for ref in context.get('correction_sources', [])}
+        stale = {encode({key: item[key] for key in ('path', 'sha256', 'locator')})
+                 for item in health['sources'] if item['status'] != 'current'}
+        require(health['validation']['valid'] is True and stale <= original, 'article_admission_not_ready',
+                'Reconcile canonical readiness for sources outside the exact reviewed correction.')
+        proposal = context['proposal']
+        preview = article_ontology_owner(repo, 'preview', proposal=proposal)
+        require(preview['valid'] is True and preview['payload_sha256'] == digest(canonical(proposal)),
+                'article_admission_not_ready', 'The complete corrected graph must cite current sources.')
+        complete(cp, review, ADMIT, bound, {'disposition': 'reused', 'config_sha256': current(repo, CONFIG)}, local=True)
+        return
     received, path = admit(repo.root, context['identity'], sources, context['graph'], authority,
                            check_budget=lambda: owner_timeout(180))
     health = owner(repo, 'ontology', 'health', '--scope', 'canonical', accepts_degraded=True)
     require(health.get('canonical_ready') is True, 'article_admission_not_ready',
             'Reopen canonical readiness after the configuration owner’s exact admission.')
     changes = changes_from_rows(received['changes'])
-    bound = {'identity': context['identity'], 'sources': sources, 'graph': context['graph']}
     anchor = {'path': path, 'sha256': current(repo, path), 'actor': received['owner']['actor_id'],
               'kind': received['owner']['actor_kind'], 'operation_id': received['identity']['operation_id'],
               'evidence_sha256': received['owner']['authority_sha256']}
@@ -328,8 +398,9 @@ def wiki_step(cp, review, records, authority, config):
                       'canonical_receipt': {'path': published['receipt'], 'sha256': published['receipt_sha256']},
                       'wiki_manifest': manifest, 'pages': pages}
     state['state'] = 'published'
-    review['completion'] = {'source': review['packet']['source'], 'review_sha256': review['decision_sha256'],
-                            'followup': None}
+    if not any(finding['decision'] == 'blocked' for finding in review['decision']['findings']):
+        review['completion'] = {'source': review['packet']['source'], 'review_sha256': review['decision_sha256'],
+                                'followup': None}
     cp.save()
 
 
@@ -372,15 +443,15 @@ def advance(cp, source, authority_path, *, one_step=False, memory_request=None):
             # Reopen current reader output without rewriting the original receipt.
             _, _, records, _ = collect_findings(review)
             pages, manifest = wiki_readback(cp, review, records)
-            return {**result_for(review, source), 'current_wiki': {'pages': pages, 'manifest': manifest}}
+            return {**result_for(review), 'current_wiki': {'pages': pages, 'manifest': manifest}}
         if state['state'] != 'due':
-            return result_for(review, source)
+            return result_for(review)
         require(authority_path, 'article_owner_required', 'Select the actual current native publication owner.')
         authority = load_selected(cp, authority_path)
         policy, policy_hash, config = adopted(cp)
-        route = 'native-v2' if isinstance(accepted['scientific_acceptance'], str) else 'native-v3'
-        require(route in policy['acceptance_routes'] and accepted['scope'] == policy['source_prefix'] + accepted['article_id'] + '/',
-                'article_policy_route', 'The accepted delivery is outside this standing policy.')
+        require(route(accepted) in policy['acceptance_routes']
+                and accepted['scope'] == policy['source_prefix'] + accepted['article_id'] + '/',
+                'article_policy_route', 'The accepted work requires adoption of its publication route and scope.')
         refs, sources, records, prior = collect_findings(review)
         read_sources(cp.repo.root, accepted['article_id'], sources)
         step = next_step(review)
@@ -405,11 +476,11 @@ def advance(cp, source, authority_path, *, one_step=False, memory_request=None):
             step = next_step(review)
         if one_step and state['state'] == 'published':
             verified_memory(cp, review, accepted, None)
-        return result_for(review, source)
+        return result_for(review)
     except OntologyError as error:
-        return result_for(review, source, pending=error.as_dict())
+        return result_for(review, pending=error.as_dict())
     except Hold as error:
-        return result_for(review, source, pending=error.result)
+        return result_for(review, pending=error.result)
 
 
 def due_source(cp):
@@ -428,10 +499,14 @@ def followup(cp, args):
     """Commit only the selected canonical article deltas after local verification."""
     from project_commit_proof import receipt_path, verify_followup
 
-    repo, source = cp.repo, args.source
-    review = review_row(cp, source)
-    require(article_for_source(cp, source) is not None and review.get('article_publication', {}).get('state') == 'published',
+    repo = cp.repo
+    review = review_row(cp, args.source)
+    source, review_id = review['packet']['source'], review['packet'].get('review_id')
+    require(article_for_source(cp, args.source) is not None and review.get('article_publication', {}).get('state') == 'published',
             'article_local_pending', 'An article follow-up requires a prior verified local result.')
+    require(review['completion'], 'research_findings_pending', 'Resolve all findings before Git delivery of this review.')
+    require(repo.ancestor(source, repo.head()[1]), 'article_git_source_unreachable',
+            'Git follow-up delivery requires the accepted source in the checked-out branch history.')
     state = review['article_publication']
     data = raw(repo, args.approval)
     approval_value = decode_json(data)
@@ -450,26 +525,27 @@ def followup(cp, args):
         changes = {p: pair for p, pair in action['changes'].items() if not p.startswith('.sys4ai/')}
         actions[key] = {**action, 'changes': changes}
     authorize(repo.root, config, cp.project, authority,
-              sorted({receipt_path(source), *(p for value in actions.values() for p in value['changes'])}))
+              sorted({receipt_path(source, review_id), *(p for value in actions.values() for p in value['changes'])}))
     bound = {'path': args.approval, 'sha256': args.approval_sha256}
     require(state['git'].get('approval', bound) == bound, 'article_git_approval_changed',
             'Retry the original separately approved Git operation.')
     if before := state['git'].get('commit'):
         require(verify_followup(repo, cp.project, before) and repo.ancestor(before, repo.head()[1]),
                 'article_git_unreachable', 'The recorded article follow-up is unavailable on this branch.')
-        return result_for(review, source)
+        return result_for(review)
     state['git'] = {'state': 'pending', 'approval': bound}
     cp.save()
     try:
         if txn := cp.state['git_transaction']:
-            require(txn['kind'] == 'followup' and txn['source'] == source, 'git_transaction_pending',
+            require(txn['kind'] == 'followup' and txn['source'] == source and txn.get('review_id') == review_id,
+                    'git_transaction_pending',
                     'Reconcile the unrelated Git operation; the verified local article remains available.')
             cp.finish_commit(cp.resume_commit())
         completion = complete_source(cp, {**review, 'actions': actions}, source)
         state['git'] = {'state': 'committed', 'commit': completion['followup'], 'approval': bound}
         cp.save()
-        return result_for(review, source)
+        return result_for(review)
     except Hold as error:
         state['git'] = {'state': 'held', 'approval': bound, 'code': error.result['code']}
         cp.save()
-        return result_for(review, source, pending=error.result)
+        return result_for(review, pending=error.result)

@@ -120,7 +120,18 @@ def queued(cp):
                 "The selected historical source is outside the current branch history.", source=replay)
         if replay not in commits:
             commits.insert(0, replay)
-    return [commit for commit in commits if not valid_followup(cp, commit)]
+    ordinary = [commit for commit in commits if not valid_followup(cp, commit)]
+    return [*ordinary, *(row["review_id"] for row in research_rows(cp))]
+
+
+def research_rows(cp):
+    from project_commit_research import superseded_here
+
+    branch = cp.run_binding()["branch"]
+    _, head = cp.repo.head()
+    return [row for row in cp.state.get("articles", {}).values()
+            if "review_id" in row and row["source"] and row["worktree"] == cp.worktree_key and row["branch"] == branch
+            and not superseded_here(cp, row, head)]
 
 
 def context_files(repo):
@@ -133,28 +144,40 @@ def frozen_packet(cp, source):
 
     repo = cp.repo
     binding = cp.run_binding()
-    info = repo.commit_info(source)
-    differences = [{"parent": parent, "changes": repo.diff(parent, source)}
+    article = article_for_source(cp, source)
+    commit = article["source"] if article else source
+    info = repo.commit_info(commit)
+    differences = [{"parent": parent, "changes": repo.diff(parent, commit)}
                    for parent in info["parents"] or [None]]
+    scoped = article and "review_id" in article
+    if scoped:
+        accepted_paths = {ref["path"] for ref in article["accepted"]["files"]}
+        for difference in differences:
+            difference["changes"] = [row for row in difference["changes"] if row["path"] in accepted_paths]
     paths = sorted({row["path"] for difference in differences for row in difference["changes"]})
     packet = {"schema_version": 1, "project_id": cp.project, "branch": binding["branch"],
               "worktree": cp.worktree_key, "baseline": cp.state["baseline"],
               **info, "differences": differences, "paths": paths, "context_files": context_files(repo)}
-    article = article_for_source(cp, source)
     if article:
         verify_article_source(cp, article)
         packet["article"] = verify_accepted_article(cp, article, reopen_delivery=False)
+        if scoped:
+            packet["review_id"] = source
+            if "source_ref" in article:
+                packet["source_ref"] = article["source_ref"]
+            if article.get("finding_ids"):
+                packet["article"] = {**packet["article"], "finding_ids": article["finding_ids"]}
     return packet
 
 
 def review_row(cp, source):
     from project_commit_article import article_for_source, verify_article_source
 
-    cp.repo.oid(source)
     article = article_for_source(cp, source)
     if article:
         verify_article_source(cp, article)
     else:
+        cp.repo.oid(source)
         require(source in queued(cp), "source_not_selected", "The source commit is outside the selected review queue.", source=source)
     row = cp.state["reviews"].get(source)
     require(row and row["packet"]["worktree"] == cp.worktree_key,
@@ -164,7 +187,7 @@ def review_row(cp, source):
 
 def verified_packet(cp, row):
     packet = row["packet"]
-    require(digest(encode(packet)) == row["packet_sha256"] and frozen_packet(cp, packet["source"]) == packet,
+    require(digest(encode(packet)) == row["packet_sha256"] and frozen_packet(cp, packet.get("review_id", packet["source"])) == packet,
             "review_stale", "The selected committed packet or role/policy inputs changed.", source=packet["source"])
     return packet
 
@@ -222,6 +245,8 @@ def begin(cp, args):
             if existing is not None:
                 cp.finish_commit(existing)
         result = existing or result
+    from project_commit_research import catch_up
+    catch_up(cp, selection if args.selection else None)
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 
@@ -229,7 +254,6 @@ def next_review(cp, source=None):
     from project_commit_article import article_for_source, verify_article_source
 
     if source is not None:
-        cp.repo.oid(source)
         article = article_for_source(cp, source)
         require(article, "article_source_not_selected", "Select an exact accepted article source commit.")
         verify_article_source(cp, article)
@@ -283,7 +307,9 @@ def reviewer_start(cp, args):
             "The reservation already has a different actual native receipt.")
     row["native"] = observed
     cp.save()
-    return {"status": "review_running", "source": args.source, "actor": actor}
+    packet = row["packet"]
+    return {"status": "review_running", "source": packet["source"], "actor": actor,
+            **({"review_id": packet["review_id"]} if "review_id" in packet else {})}
 
 
 def evidence(cp, packet, ref):
@@ -381,7 +407,7 @@ def article_findings(cp, packet, findings):
     primary = {ref["path"]: ref["sha256"] for ref in packet["article"]["primary_sources"]}
     finding_ids, claimed_ids = set(), set()
     base = {"id", "decision", "reason"}
-    published = {"question", "answer", "assumptions", "limits", "sources", "affected_ids", "prior", "records"}
+    support = {"question", "answer", "assumptions", "limits", "sources", "affected_ids", "prior"}
     for finding in findings:
         require(isinstance(finding, dict), "article_findings", "A finding must be an object.")
         identifier = text_value(finding.get("id"), "finding.id", 80)
@@ -391,7 +417,7 @@ def article_findings(cp, packet, findings):
         text_value(finding.get("reason"), "finding.reason")
         disposition = finding.get("decision")
         require(disposition in {"publish", "none", "blocked"}, "article_findings", "Select a supported disposition.")
-        if disposition != "publish":
+        if disposition != "publish" and "review_id" not in packet:
             require(base <= set(finding) <= base | {"question", "prior"}, "article_findings",
                     "Record a precise nonpublication reason without proposed writes.")
             if "question" in finding:
@@ -399,33 +425,26 @@ def article_findings(cp, packet, findings):
             if "prior" in finding:
                 checked_prior(finding["prior"])
             continue
-        require(set(finding) == base | published, "article_findings",
-                "Bind the reader question, answer, scope, current source and exact graph delta.")
-        question = text_value(finding["question"], "finding.question")
-        answer = text_value(finding["answer"], "finding.answer")
-        for name in ("assumptions", "limits"):
-            values = finding[name]
-            require(isinstance(values, list) and 0 < len(values) <= 40, "article_findings",
-                    "Record the exact scientific assumptions and limits.", field=name)
-            for value in values:
-                text_value(value, "finding." + name)
-        refs = finding["sources"]
-        require(isinstance(refs, list) and 0 < len(refs) <= 100,
-                "article_findings", "Select the exact supporting primary passages.")
-        for ref in refs:
-            evidence(cp, packet, ref)
-            require(ref["revision"] == packet["source"] and primary.get(ref["path"]) == ref["sha256"],
-                    "article_findings", "A finding must cite admitted primary bytes from this accepted version.")
-        affected = finding["affected_ids"]
+        fields = set(finding)
+        if disposition == "blocked":
+            require(base | {"question"} <= fields <= base | support, "article_findings",
+                    "Record the reader question and missing evidence for the blocked finding.")
+        elif disposition == "none":
+            require(fields == base | support, "article_findings",
+                    "Record the scoped evidence and affected records for the nonpublication disposition.")
+        else:
+            require(fields == base | support | {"records"}, "article_findings",
+                    "Bind the reader question, answer, scope, current source and exact graph delta.")
+        check_finding_support(cp, packet, finding, primary)
+        if disposition != "publish":
+            continue
+        question, answer = finding["question"], finding["answer"]
+        refs, affected = finding["sources"], finding["affected_ids"]
         records = finding["records"]
-        require(isinstance(affected, list) and 0 < len(affected) <= 100
-                and all(isinstance(v, str) and v for v in affected) and len(set(affected)) == len(affected)
-                and not claimed_ids.intersection(affected) and isinstance(records, list)
+        require(affected and not claimed_ids.intersection(affected) and isinstance(records, list)
                 and all(isinstance(record, dict) for record in records)
                 and [record.get("@id") for record in records] == affected,
                 "article_findings", "Return one reviewed record per distinct affected ID in order.")
-        require(set(checked_prior(finding["prior"])) <= set(affected),
-                "article_findings", "A prior record must be one of the affected identities.")
         claimed_ids.update(affected)
         primary_refs = [{**{k: ref[k] for k in ("path", "sha256")},
                          "locator": ref["locator"].replace(" ", ":", 1)} for ref in refs]
@@ -439,6 +458,38 @@ def article_findings(cp, packet, findings):
                             for text in [*finding["assumptions"], *finding["limits"]])
                     for record in records),
                 "article_findings", "The reader's canonical entry must carry the reviewed answer and qualifications.")
+
+    registered = packet["article"].get("finding_ids", [])
+    require(not registered or finding_ids == set(registered), "research_finding_coverage",
+            "Record exactly one disposition for every stable result ID in the registered research version.")
+
+
+def check_finding_support(cp, packet, finding, primary):
+    for name in ("question", "answer"):
+        if name in finding:
+            text_value(finding[name], "finding." + name)
+    for name in ("assumptions", "limits"):
+        if name in finding:
+            values = finding[name]
+            require(isinstance(values, list) and 0 < len(values) <= 40, "article_findings",
+                    "Record the exact scientific assumptions and limits.", field=name)
+            for value in values:
+                text_value(value, "finding." + name)
+    if "sources" in finding:
+        refs = finding["sources"]
+        require(isinstance(refs, list) and 0 < len(refs) <= 100,
+                "article_findings", "Select the exact supporting primary passages.")
+        for ref in refs:
+            evidence(cp, packet, ref)
+            require(ref["revision"] == packet["source"] and primary.get(ref["path"]) == ref["sha256"],
+                    "article_findings", "A finding must cite primary bytes from this exact accepted version.")
+    affected = finding.get("affected_ids", [])
+    require(isinstance(affected, list) and len(affected) <= 100
+            and all(isinstance(identifier, str) and identifier for identifier in affected)
+            and len(set(affected)) == len(affected),
+            "article_findings", "Record each affected ontology identity once.")
+    require(checked_prior(finding.get("prior", [])) <= set(affected),
+            "article_findings", "A prior record must be one of the affected identities.")
 
 
 def checked_prior(prior):
@@ -468,7 +519,8 @@ def record_review(cp, args):
     raw_decision = file_bytes(Path(args.decision), limit=32_000_000)
     decision = decode_json(raw_decision)
     require(isinstance(decision, dict), "review_shape", "The delivered decision must be a JSON object.")
-    require(decision.get("source") == args.source and decision.get("packet_sha256") == row["packet_sha256"]
+    source = row["packet"]["source"]
+    require(decision.get("source") == source and decision.get("packet_sha256") == row["packet_sha256"]
             and decision.get("actor") == actor, "review_mismatch", "The decision differs from the assigned actor or frozen source.")
     decision_shape(cp, row["packet"], decision)
     sha = digest(encode(decision))
@@ -487,10 +539,11 @@ def record_review(cp, args):
             row["article_publication"] = initial_state(row)
             cp.state.setdefault("article_review_order", []).append(args.source)
             if row["article_publication"]["state"] == "none":
-                row["completion"] = {"source": args.source, "review_sha256": sha, "followup": None}
+                row["completion"] = {"source": source, "review_sha256": sha, "followup": None}
         cp.save()
-    return {"status": "review_recorded", "source": args.source, "actor": actor,
+    return {"status": "review_recorded", "source": source, "actor": actor,
             "decision_sha256": row["decision_sha256"], "decisions": decision["subjects"],
+            **({"review_id": args.source} if "review_id" in row["packet"] else {}),
             **({"findings": decision["findings"]} if "findings" in decision else {})}
 
 
@@ -501,6 +554,7 @@ def source_status(row):
     return {"status": "complete" if row.get("completion") else "reviewed" if row["decision"] else
             "review_running" if row["native"] else "review_reserved",
             "packet_sha256": row["packet_sha256"], "actor": row["native"]["actor"] if row["native"] else None,
+            **({"review_id": row["packet"]["review_id"]} if "review_id" in row["packet"] else {}),
             "decisions": row["decision"]["subjects"] if row["decision"] else [],
             "actions": {key: {k: v for k, v in action.items() if k in ("status", "result", "changes")}
                         for key, action in row["actions"].items()},
@@ -511,13 +565,30 @@ def source_status(row):
 
 
 def overview(cp):
+    from project_commit_research import superseded_here
+
     branch, head = cp.repo.head()
-    sources = [{"source": source, **source_status(cp.state["reviews"].get(source))} for source in queued(cp)]
-    for row in sources:
-        if row["status"] == "complete" and not source_complete(cp, row["source"], head):
+    research = {row["review_id"]: row["source"] for row in research_rows(cp)}
+    sources = []
+    for key in queued(cp):
+        row = {"source": research.get(key, key), **source_status(cp.state["reviews"].get(key))}
+        if key in research:
+            row["review_id"] = key
+        if row["status"] == "complete" and not source_complete(cp, key, head):
             row["status"] = "followup_unreachable"
+        sources.append(row)
+    selected = cp.run_binding().get("research_intake", [])
+    superseded = sorted(({"review_id": row["review_id"], "source": row["source"],
+                          "successor": row["superseded_by"]}
+                         for row in cp.state.get("articles", {}).values()
+                         if (row["worktree"], row["branch"]) == (cp.worktree_key, branch)
+                         and superseded_here(cp, row, head)),
+                        key=lambda row: row["review_id"])
     return {"branch": branch, "head": head, "baseline": cp.state["baseline"], "sources": sources,
-            "ready": all(r["status"] == "complete" for r in sources)}
+            **({"research_intake": selected} if selected else {}),
+            **({"superseded_research": superseded} if superseded else {}),
+            "ready": all(r["status"] == "complete" for r in sources)
+            and not any(item["status"] != "registered" for item in selected)}
 
 
 def push(cp):
@@ -551,6 +622,17 @@ def push(cp):
     if replay and replay not in needed:
         needed.append(replay)
     pending = [commit for commit in needed if not source_complete(cp, commit, head)]
+    selected = binding.get("research_intake", [])
+    review_ids = {item["review_id"] for item in selected
+                  if item["status"] == "registered" and item.get("selected", True)}
+    pending.extend(row["review_id"] for row in research_rows(cp)
+                   if (row["source"] in outgoing or row["review_id"] in review_ids)
+                   and not source_complete(cp, row["review_id"], head))
+    outgoing_set = set(outgoing)
+    held = [item for item in selected if item["status"] != "registered"
+            and (item.get("source") in outgoing_set or outgoing_set.intersection(item.get("related_sources", [])))]
+    require(not held, "push_research_intake_pending", "Resolve the exact owner gate for each affected outgoing research item.",
+            pending=held, head=head, destination=destination)
     require(not pending, "push_review_pending", "Complete the required review and knowledge steps for the outgoing range.",
             pending=pending, head=head, destination=destination)
     if before == head:
@@ -602,6 +684,10 @@ def arguments(argv):
     command = commands.add_parser("begin-article")
     command.add_argument("--baseline", required=True)
     command.add_argument("--handoff", required=True)
+    command = commands.add_parser("register-research")
+    command.add_argument("--baseline", required=True)
+    command.add_argument("--handoff", required=True)
+    command.add_argument("--source-ref", help="Use an existing Git tracking ref for local publication recovery.")
     commands.add_parser("status")
     command = commands.add_parser("next-review")
     command.add_argument("--source")
@@ -639,6 +725,9 @@ def main(argv=None):
             elif args.command == "begin-article":
                 from project_commit_article import begin_article
                 value = begin_article(cp, args)
+            elif args.command == "register-research":
+                from project_commit_research import register_explicit
+                value = register_explicit(cp, args)
             elif args.command == "status":
                 value = {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
             elif args.command == "next-review":

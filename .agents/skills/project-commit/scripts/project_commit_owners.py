@@ -707,7 +707,9 @@ def link_args(request):
 
 def complete_source(cp, row, source):
     repo = cp.repo
-    prior = next((g for g in cp.state["published_git"] if g["kind"] == "followup" and g["linked_source"] == source), None)
+    review_id = row["packet"].get("review_id")
+    prior = next((g for g in cp.state["published_git"] if g["kind"] == "followup"
+                  and g["linked_source"] == source and g.get("linked_review") == review_id), None)
     branch, head = repo.head()
     if prior:
         require(repo.ancestor(prior["source"], head), "followup_unreachable",
@@ -734,9 +736,11 @@ def complete_source(cp, row, source):
         if selected:
             from project_commit_proof import write_proof
             selected.append(write_proof(cp, row, selected, head))
+            message = f"Record project knowledge for {source[:12]}\n\nProject-Knowledge-Source: {source}\n"
+            if review_id is not None:
+                message += f"Project-Knowledge-Review: {review_id}\n"
             result = cp.commit({"branch": branch, "head": head, "entries": selected},
-                               f"Record project knowledge for {source[:12]}\n\nProject-Knowledge-Source: {source}\n",
-                               kind="followup", source=source)
+                               message, kind="followup", source=source, review_id=review_id)
             if result:
                 cp.finish_commit(result)
         followup = result["source"] if result else None

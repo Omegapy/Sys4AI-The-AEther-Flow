@@ -203,6 +203,12 @@ class Repository:
     def ref_oid(self, ref):
         return self.oid(self.line("rev-parse", "--verify", ref + "^{commit}"))
 
+    def tracking_tip(self, ref):
+        require(isinstance(ref, str) and ref.startswith("refs/remotes/")
+                and self.run("check-ref-format", ref).returncode == 0,
+                "research_source_ref", "Select a full, existing Git tracking ref for local research publication.")
+        return self.ref_oid(ref)
+
     def head(self):
         ref = self.run("symbolic-ref", "--quiet", "HEAD")
         require(ref.returncode == 0, "detached_head", "Select a checked-out local branch.")
@@ -471,7 +477,7 @@ class Checkpoint:
         require(path.is_dir() and not path.is_symlink(), "checkpoint_corrupt", "Transaction workspace is unavailable.")
         return path
 
-    def commit(self, selection, message, *, kind, source=None):
+    def commit(self, selection, message, *, kind, source=None, review_id=None):
         require(self.state["git_transaction"] is None, "git_transaction_pending",
                 "Reconcile the prior Git transaction first.")
         require(isinstance(message, str) and message.strip(), "missing_message", "Supply an approved commit message.")
@@ -490,6 +496,8 @@ class Checkpoint:
             "source": source, "request": digest(encode({"selection": selection, "message": message})),
             "message_sha256": digest(message.encode()), "step": "prepared", "candidate": None,
         }
+        if review_id is not None:
+            transaction["review_id"] = review_id
         atomic_bytes(directory / "message", message.encode())
         self.state["git_transaction"] = transaction
         self.save()
@@ -573,6 +581,9 @@ class Checkpoint:
             message = self.repo.line("show", "--no-show-signature", "-s", "--format=%B", detached_head)
             require(f"Project-Knowledge-Source: {txn['source']}" in message.splitlines(),
                     "followup_link_changed", "A commit hook changed the follow-up source link.")
+            review_lines = [line for line in message.splitlines() if line.startswith("Project-Knowledge-Review: ")]
+            expected = [f"Project-Knowledge-Review: {txn['review_id']}"] if "review_id" in txn else []
+            require(review_lines == expected, "followup_link_changed", "A commit hook changed the follow-up review link.")
         txn.update(candidate=detached_head, step="candidate")
         self.save()
 
@@ -597,7 +608,8 @@ class Checkpoint:
                 mode = stat.S_IMODE(self.repo.index.stat().st_mode) if self.repo.index.exists() else None
                 atomic_bytes(self.repo.index, index_next, mode=mode)
         return {**info, "branch": branch, "kind": txn["kind"], "linked_source": txn["source"],
-                "request": txn["request"], "paths": txn["paths"]}
+                "request": txn["request"], "paths": txn["paths"],
+                **({"linked_review": txn["review_id"]} if "review_id" in txn else {})}
 
     def finish_commit(self, rendered):
         txn = self.state["git_transaction"]
@@ -607,7 +619,7 @@ class Checkpoint:
         self.state["git_transaction"] = None
         if rendered["kind"] == "followup":
             source = rendered["linked_source"]
-            row = self.state["reviews"][source]
+            row = self.state["reviews"][rendered.get("linked_review", source)]
             row["completion"] = {"source": source, "review_sha256": row["decision_sha256"],
                                  "followup": rendered["source"]}
         self.save()

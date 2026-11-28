@@ -464,8 +464,114 @@ def verify_separate_science(repo, handoff, receipt, declaration, orchestration, 
                          science, changed, evidence, scope)
 
 
+
+def verified_result_inspection(orchestration, result):
+    assignment = orchestration["assignments"][result["assignment_id"]]
+    checked = orchestration["subtasks"][assignment["subtask_id"]]["verified"][-1]
+    require(checked["result_id"] == result["result_id"],
+            "research_approval", "Select the inspection of the exact verified result.")
+    return checked["inspection"]
+
+
+def reviewed_science_and_delivery(repo, task, receipt, primary, verified):
+    """Open the independently recorded science and final delivery of one implementation."""
+    science = receipt["scientific_acceptance"]
+    require(set(science) == {"id", "task_revision", "inspection"} and type(science["task_revision"]) is int,
+            "article_scientific_acceptance", "Select an exact recorded scientific acceptance.")
+    orchestration = task["orchestration"]
+    manager = task_manager(orchestration, current=True)
+    scientific = orchestration["acceptances"].get(science["id"], {})
+    events = [event for event in orchestration["events"]
+              if event["kind"] == "acceptance.record" and event["actor"] == manager
+              and event["execution_id"] == orchestration["execution_id"]
+              and event["generation"] == orchestration["generation"]
+              and event["revision"] == science["task_revision"] and event["data"] == scientific]
+    require(len(events) == 1 and scientific.get("acceptance_id") == science["id"]
+            and science["inspection"] in scientific.get("inspection", [])
+            and scientific.get("synthesis_id") in orchestration["syntheses"],
+            "article_scientific_acceptance", "The exact scientific acceptance is missing or superseded.")
+    read_reference(repo, science["inspection"])
+    review = receipt["local_acceptance"]
+    approval = read_record(repo, review)
+    exact = [result for result in verified if result["assignment_id"] == receipt["binding"]["assignment"]
+             and result["acceptance_id"] == science["id"]
+             and all(ref in result["changes"] for ref in [*primary, receipt["results"], receipt["pdf"]])]
+    require(len(exact) == 1 and review in verified_result_inspection(orchestration, exact[0]),
+            "article_delivery_acceptance", "The owner did not verify the final approval against the exact scientific result.")
+    require(approval.get("accepted_local_research_draft") is True
+            and approval["manager"] == manager and approval["task"] == task["task_id"]
+            and approval["execution"] == orchestration["execution_id"]
+            and approval["generation"] == orchestration["generation"]
+            and approval["edition"] == receipt["edition"]
+            and approval["scientific_acceptance"] == science["id"]
+            and approval["science_acceptance_inspection"] == science["inspection"]
+            and not approval["unresolved_material_findings"]
+            and all(ref in approval["fixed_edition_core"] for ref in (receipt["entrypoint"], receipt["pdf"])),
+            "article_delivery_acceptance", "The final approval does not bind the accepted science and exact edition.")
+    reader, fidelity = receipt["final_reader"], receipt["final_technical_fidelity"]
+    participants = {a.get("native_id"): a for a in orchestration["assignments"].values()
+                    if a.get("native_receipt") and a.get("role_reads") and a["state"] in {"active", "completed"}
+                    and a["generation"] == orchestration["generation"]}
+    require(reader["status"] == fidelity["status"] == "passed"
+            and reader["edition"] == fidelity["edition"] == receipt["edition"]
+            and len({manager, receipt["binding"]["actor"], reader["observer"], fidelity["observer"]}) == 4
+            and reader["observer"] in participants and fidelity["observer"] in participants
+            and approval["reader_first"] == reader["first_account"]
+            and approval["reader_current_affected_review"] == reader["affected_recheck"]
+            and approval["technical_fidelity"] == fidelity["report"],
+            "article_scientific_acceptance", "The exact edition needs its independent reader and fidelity evidence.")
+    for ref in (approval["native_delivery"], reader["first_account"], reader["affected_recheck"], fidelity["report"]):
+        read_reference(repo, ref)
+    return science["id"]
+
+
+def accepted_finding(cp, handoff, *, origins=None):
+    repo = cp.repo
+    fields = {"schema_version", "kind", "project_id", "article_id", "finding_id", "task",
+              "result_id", "approval", "primary_sources"}
+    identity = handoff.get("article_id")
+    finding_id = handoff.get("finding_id")
+    require(set(handoff) == fields and type(handoff["schema_version"]) is int
+            and handoff["schema_version"] == 1 and handoff["project_id"] == cp.project
+            and isinstance(identity, str) and ARTICLE_ID.fullmatch(identity)
+            and isinstance(finding_id, str) and ARTICLE_ID.fullmatch(finding_id),
+            "finding_handoff", "Use this project's exact standalone scientific finding handoff.")
+    scope = f"Research/Problems/{identity}/"
+    primary = primary_references(repo, handoff, scope)
+    task = read_article_task(repo, handoff["task"], origins)
+    require(task.get("schema_version") == 2, "research_approval", "Select the exact canonical scientific Task.")
+    orchestration = task["orchestration"]
+    task_manager(orchestration, current=True)
+    results = [result for result in verified_results(orchestration, current=True)
+               if result["result_id"] == handoff["result_id"] and all(ref in result["changes"] for ref in primary)]
+    require(len(results) == 1 and handoff["approval"] in verified_result_inspection(orchestration, results[0]),
+            "research_approval", "The current Task owner must verify this exact finding and its approval evidence.")
+    read_reference(repo, handoff["approval"])
+    version = digest(encode({"article_id": identity, "finding_id": finding_id, "primary_sources": primary}))
+    return {"article_id": identity, "version": version, "handoff": handoff, "scope": scope,
+            "files": committed_files(repo, scope, primary, metadata=[]), "primary_sources": primary,
+            "scientific_acceptance": handoff["approval"], "native_delivery": None, "route": "standalone-v1",
+            "finding_ids": [finding_id]}
+
+
+def result_ids(repo, ref, identity):
+    register = read_record(repo, ref)
+    rows = register.get("results")
+    if not isinstance(rows, list):
+        return []
+    selected = [row["result_id"] for row in rows
+                if isinstance(row, dict) and row.get("document_id", identity) == identity
+                and row.get("lifecycle", {}).get("state", "current") == "current"]
+    require(all(isinstance(name, str) and ARTICLE_ID.fullmatch(name) for name in selected)
+            and len(set(selected)) == len(selected) <= 100,
+            "research_finding_inventory", "Select the exact current result identifiers for the research review.")
+    return sorted(selected)
+
+
 def accepted_article(cp, handoff, *, reopen_delivery=True, origins=None):
     repo = cp.repo
+    if handoff.get("kind") == "scientific-finding":
+        return accepted_finding(cp, handoff, origins=origins)
     require(ARTICLE_SCHEMA <= set(handoff) <= (ARTICLE_SCHEMA | SEPARATE_SCIENCE)
             and ("editorial_equivalence" not in handoff or "scientific_task" in handoff)
             and type(handoff["schema_version"]) is int
@@ -498,8 +604,9 @@ def accepted_article(cp, handoff, *, reopen_delivery=True, origins=None):
             "article_acceptance_owner", "Select the delivery owner's exact canonical Task.")
     primary = primary_references(repo, handoff, scope)
     orchestration = task.get("orchestration", {})
-    current_results = delivery_results(orchestration, binding, receipt, delivery_ref, current=separate)
     scientific = receipt.get("scientific_acceptance")
+    rich = isinstance(scientific, dict)
+    current_results = delivery_results(orchestration, binding, receipt, delivery_ref, current=separate or rich)
     native = receipt.get("delivery", {})
     require(set(native) == {"document_id", "manifest", "record", "pdf"} and native["document_id"] == identity,
             "article_delivery", "The receipt does not select exactly this native article.")
@@ -527,6 +634,8 @@ def accepted_article(cp, handoff, *, reopen_delivery=True, origins=None):
             "The accepted delivery composition differs.")
     if separate:
         verify_separate_science(repo, handoff, receipt, declaration, orchestration, current_results, scope, origins)
+    elif rich:
+        scientific = reviewed_science_and_delivery(repo, task, receipt, primary, current_results)
     else:
         scientific_claim(orchestration, scientific, primary, delivery_assignment=binding["assignment"], current=False)
     metadata = [delivery_ref, manifest_ref, receipt["composition"], receipt["results"], receipt["correspondence"]]
@@ -544,11 +653,13 @@ def accepted_article(cp, handoff, *, reopen_delivery=True, origins=None):
     version = digest(encode({"article_id": identity, "editable": editable, "artifact": receipt["pdf"]}))
     return {"article_id": identity, "version": version, "handoff": handoff, "scope": scope,
             "files": files, "primary_sources": primary,
-            "scientific_acceptance": scientific, "native_delivery": native}
+            "scientific_acceptance": scientific, "native_delivery": native,
+            **({"finding_ids": result_ids(repo, receipt["results"], identity)} if rich else {})}
 
 
 def article_for_source(cp, source):
-    selected = [row for row in cp.state.get("articles", {}).values() if row["source"] == source]
+    selected = [row for row in cp.state.get("articles", {}).values()
+                if row.get("review_id", row["source"]) == source and row["source"]]
     require(len(selected) <= 1, "article_source_conflict", "A source commit has multiple article handoffs.")
     return selected[0] if selected else None
 
@@ -587,10 +698,15 @@ def verify_article_source(cp, row):
     binding = cp.run_binding()
     _, head = repo.head()
     require(row["branch"] == binding["branch"] and row["worktree"] == cp.worktree_key
-            and repo.ancestor(source, head),
+            and ("review_id" not in row or source != cp.state["baseline"] and repo.ancestor(cp.state["baseline"], source)),
             "article_source_unreachable", "The accepted article source belongs to another worktree or branch.")
+    if not repo.ancestor(source, head):
+        source_ref = row.get("source_ref")
+        require(source_ref is not None and repo.ancestor(source, repo.tracking_tip(source_ref)),
+                "article_source_unreachable", "The accepted source is outside the branch and its selected tracking history.")
     info = repo.commit_info(source)
-    require(info["parents"] == [row["selection"]["head"]],
+    parents = row["parents"] if "review_id" in row else [row["selection"]["head"]]
+    require(info["parents"] == parents,
             "article_source_changed", "The committed source has an unexpected parent.")
     refs = {file["path"]: file["sha256"] for file in accepted["files"]}
     observed = repo.tree_entries(source, list(refs))
@@ -598,8 +714,9 @@ def verify_article_source(cp, row):
     for path, entry in observed.items():
         require(entry.mode in {"100644", "100755"} and digest(repo.blob(entry, limit=MAX_INPUT)) == refs[path],
                 "article_source_changed", "The committed blob differs from its accepted article bytes.", path=path)
-    require(all(change["path"] in refs for change in repo.diff(info["parents"][0], source)),
-            "article_source_scope", "The committed source includes non-article inputs.")
+    if "review_id" not in row:
+        require(all(change["path"] in refs for change in repo.diff(info["parents"][0], source)),
+                "article_source_scope", "The committed source includes non-article inputs.")
     return info
 
 
@@ -614,7 +731,7 @@ def verify_article_row(cp, review, *, reopen_delivery=True):
     from project_commit_flow import verified_packet
 
     packet = verified_packet(cp, review)
-    row = article_for_source(cp, packet["source"])
+    row = article_for_source(cp, packet.get("review_id", packet["source"]))
     decision = review.get("decision")
     native = review.get("native")
     completion = review.get("native_completion")
@@ -640,7 +757,9 @@ def begin_article(cp, args):
         info = verify_article_source(cp, row)
         verify_accepted_article(cp, row, reopen_delivery=False)
         return {"status": "article_ready", "article": row["accepted"], "source_commit": info,
-                "review": next_review(cp, row["source"])}
+                "review": next_review(cp, row.get("review_id", row["source"]))}
+    require(not row or "review_id" not in row, "research_source_uncommitted",
+            "Select the registered research source bytes in a normal project commit.")
     accepted = verify_accepted_article(cp, row) if row else accepted_article(cp, handoff)
     repo = cp.repo
     branch, parent = repo.head()

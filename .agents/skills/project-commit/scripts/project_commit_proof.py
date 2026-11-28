@@ -20,8 +20,11 @@ PRODUCTS = {
 }
 
 
-def receipt_path(source):
-    return f"{RECEIPTS}/{source}.json"
+def receipt_path(source, review_id=None):
+    if review_id is not None:
+        require(re.fullmatch(r"research-[0-9a-f]{64}", review_id), "followup_receipt",
+                "The publication review handle is invalid.")
+    return f"{RECEIPTS}/{source}{'-' + review_id if review_id else ''}.json"
 
 
 def read_blob(repo, tree, relative):
@@ -44,7 +47,8 @@ def write_proof(cp, row, selected, parent):
     repo = cp.repo
     packet = row["packet"]
     source = packet["source"]
-    path = receipt_path(source)
+    review_id = packet.get("review_id")
+    path = receipt_path(source, review_id)
     prior = repo.tree_entries(parent, [p["path"] for p in selected])
     chosen = {p["path"] for p in selected}
     actions = []
@@ -79,6 +83,8 @@ def write_proof(cp, row, selected, parent):
     if article:
         proof.update(kind=ARTICLE_RECEIPT, article_id=article["article_id"])
         article_portable(proof, {p: file_bytes(safe_file(repo.root, p), limit=4_000_000) for p in chosen})
+    if review_id is not None:
+        proof["review_id"] = review_id
     require(set(changes) == chosen, "followup_scope", "The portable receipt must account for each selected Git path.")
     require(repo.tree_digest(parent, path) is None, "followup_exists", "The selected parent already has a follow-up receipt.")
     target = safe_file(repo.root, path)
@@ -248,7 +254,11 @@ def verify_followup(repo, project, commit):
         if len(source_lines) != 1:
             return False
         source_id = repo.oid(source_lines[0].split(" ", 1)[1])
-        path = receipt_path(source_id)
+        review_lines = [line for line in message.splitlines() if line.startswith("Project-Knowledge-Review: ")]
+        if len(review_lines) > 1:
+            return False
+        review_id = review_lines[0].split(" ", 1)[1] if review_lines else None
+        path = receipt_path(source_id, review_id)
         if not repo.tree_entries(commit, [path]):
             return False
         proof = read_object(repo, commit, path)
@@ -260,6 +270,7 @@ def verify_followup(repo, project, commit):
                 and proof["source"] == source_id and proof["source_tree"] == source["tree"]
                 and proof["source_parents"] == source["parents"] and proof["project_id"] == project
                 and proof["schema_version"] == 1 and proof["kind"] in {"project-commit-followup", ARTICLE_RECEIPT}
+                and proof.get("review_id") == review_id and (review_id is None or proof["kind"] == ARTICLE_RECEIPT)
                 and all(valid_hash(proof[key]) for key in ("packet_sha256", "decision_sha256", "native_completion_sha256")),
                 "followup_receipt", "The reviewed source or parent does not match the follow-up proof.")
         changes = proof["changes"]
