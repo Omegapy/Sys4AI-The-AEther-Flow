@@ -1,0 +1,315 @@
+{
+  "@context": "ONTOLOGY/contexts/context-v1.jsonld",
+  "@graph": [
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-material-balance",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "How does the independent scalar enter the material balance and the loads that hold a background? The placement momentum satisfies ρ₀ ∂ₜv = Div_X P in material coordinates, and scalar momentum satisfies ∂ₜ(aθ) = Div_X(bG) − ∂V/∂φ. The nominal stress is P = μF + q cof F, where q = g′ + ∂V/∂J − a′θ²/2 + b′|G|²/2. Both scalar derivative terms and the potential contribute to stress. For reference unit normal N, the holding traction and outward scalar flux are PN and bG·N.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Material balance with an independent scalar",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The model uses the specified additive neo-Hookean elastic energy and smooth positive coefficients a(J) and b(J), with J = det F > 0, θ = ∂ₜφ and G = ∇_Xφ in material coordinates. The potential V(J,φ) is independent of scalar derivatives. The function g(J) is the volume term of the stored energy, and primes denote volume-ratio derivatives. The equations and support fluxes apply to this local material law. The study leaves general loaded-body boundary evolution and lower-order stability for arbitrary potentials open.",
+      "sources": [
+        {
+          "locator": "lines:77-87",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-73",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:154-169",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/0",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-compatible-short-time-evolution",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Can the coupled material realize independently chosen small scalar and placement states in actual local solutions? Yes. Compatible cutoff data realize the chosen small states at an initial event. A determinant null term leaves the compatible bulk equations unchanged and gives a uniformly positive time matrix on a smaller neighborhood. The resulting symmetric-hyperbolic system preserves the gradient constraints and yields unique short-time interior evolution with continuous dependence on the data.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Compatible short-time evolution of the coupled material",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The specified model has positive density, shear modulus and scalar kinetic coefficients, a smooth potential, and a positive longitudinal gap at the reference rest. The argument uses compatible initial gradients and sufficiently regular Sobolev data on a flat material torus with periodic deviations. A smaller interior observation patch has a finite propagation-speed bound. The interval is short enough to preserve the positive margins and the admitted state domain. General loaded-body boundary evolution and lower-order stability for arbitrary potentials remain open.",
+      "sources": [
+        {
+          "locator": "lines:154-180",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-73",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:101-152",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/1",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-four-physical-wavefront-modes",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which physical wavefront modes propagate in the compatible elastic–scalar system? Two pure elastic shear polarizations propagate at material speed c₀ = √(μ/ρ₀) on each signed frequency sheet. A two-by-two longitudinal–scalar block supplies the other two polarizations. The compatible first-order system has four positive and four negative frequencies counted with multiplicity. Its auxiliary variables add no propagating polarization.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Four physical wavefront modes of the coupled material",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The count uses a nonzero material covector, an invertible compatible deformation and positive principal energy in the specified elastic–scalar model. The labels scalar-connected and longitudinal-connected follow distinct decoupled roots on each signed sheet within the separated sector. Coincident reduced roots outside the separated sector can invalidate individual branch labels. Temporal and spatial mixing can give the two signs unequal frequency magnitudes at a fixed covector. The result concerns the principal wavefront operator. Lower-order propagation and amplitude transport are separate questions.",
+      "sources": [
+        {
+          "locator": "lines:184-235",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-73",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:132-169",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:236-250",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/2",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-physical-preparation-and-readout",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "How can the model prepare and distinguish shear, scalar and longitudinal wavefronts? Specify the placement and scalar configurations and velocities as separate compatible data. Align a localized high-frequency packet with the mode kernel and the chosen signed frequency. Read the scalar or its rate separately from displacement, project displacement onto the transverse and longitudinal axes, and use the volume increment as a second longitudinal readout. For a mixed mode, set both inputs in its eigenvector ratio and measure both outputs with the signed characteristic.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Preparing and reading elastic–scalar wavefront modes",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The model supplies independent scalar and placement preparations, a nonzero wavefront covector and the corresponding polarization axes of the principal operator. The affine zero-potential controls have a constant principal symbol. For a general potential the readout uses the symbol frozen at the event. These preparations describe leading local wavefronts in the model. A pure scalar pulse can excite both reduced branches when they mix. The procedure leaves laboratory validation open.",
+      "sources": [
+        {
+          "locator": "lines:290-315",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:154-169",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:216-235",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/3",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-open-state-coefficient-classification",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "When does the scalar share the shear cone in every direction on both frequency sheets throughout the tested open neighborhood? This happens exactly when a(J) and b(J) are positive constants on the tested volume interval and b/a = c₀² = μ/ρ₀. At each volume, the zero-derivative state fixes the ratio. Independent nonzero scalar velocity and gradient at that volume force a′ and b′ to vanish. Under these conditions the scalar is a third polarization and the longitudinal mode remains separate.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Conditions for a shared shear–scalar cone on an open state set",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The specified additive elastic law couples to an independent scalar through smooth positive a(J) and b(J) with J = det F. Positive principal energy and α > 0 hold in the admitted separated sector. The connected open interval around J = 1 admits actual compatible local states with independently variable small scalar velocity and gradient at each volume. The classification is local to the admitted state set and tests infinitesimal wavefronts. A fixed state or the constant-scalar restriction satisfies a different criterion. A general admitted potential can still affect the longitudinal branch and lower-order equations. Universal propagation and Einstein dynamics remain open.",
+      "sources": [
+        {
+          "locator": "lines:254-273",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-73",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:132-180",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:275-286",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:420-427",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/4",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-restricted-fixed-state-classification",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What condition gives shear–scalar wavefront agreement at one fixed state in every direction on both sheets? Agreement at that state is equivalent to b′G = 0 and α(b − c₀²a) = c₀²(a′θ)². When scalar velocity θ and gradient G both vanish, the condition reduces to b/a = c₀². If the scalar force vanishes at the chosen constant scalar value across the realized volume interval, uniqueness preserves that restriction under pure elastic preparations.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Fixed-state conditions for a shared shear–scalar cone",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The state lies in the local separated sector of the specified coupled law. The longitudinal coefficient α = g″ + ∂²V/∂J² − a″θ²/2 + b″|G|²/2 is positive. Coefficients and their volume derivatives are evaluated at that state's J. The comparison uses the two signed shear sheets for every direction of a nonzero material covector. The ratio test on constant-scalar preparations leaves the behavior under independent scalar derivative perturbations open. The open-state classification requires those additional preparations.",
+      "sources": [
+        {
+          "locator": "lines:275-286",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:132-137",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:154-169",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:254-262",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/5",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-symmetry-preserving-scalar-split",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Do proper rotations and scalar shifts protect a rest-matched scalar from splitting away from the shear cone? The symmetries allow the change from b = Ac₀² to b(J) = Ac₀²[1 + ε(J − 1)] with a = A and V = 0. It preserves the rest match and splits the squared speeds by εc₀²(J − 1) on a constant-scalar stretch. At the supported mixed witness, the modes directed along the nonzero scalar gradient have both scalar and longitudinal components, and both squared speeds exceed the shear value.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Scalar cone splitting with rotation and shift invariance",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Both controls use the specified additive elastic law, a positive constant A, zero potential and a sufficiently small nonzero ε. The finite witness uses units with ρ₀ = μ = A = 1, K = 2/3, ε = 1/10, F = diag(101/100,1,1), θ = 0 and G = e₁/20. Holding traction and scalar flux support the affine state, and the tested path has positive principal energy. This counterexample concerns the stated law and local admissible states. The finite calculation identifies the mixed modes in the stated direction, and the paper also checks the split with vanishing mixing perpendicular to G. The result leaves open a source principle that enforces coefficient constancy and the required ratio.",
+      "sources": [
+        {
+          "locator": "lines:319-397",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-73",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:154-169",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:439-452",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/6",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:elastic-scalar-flat-representative-and-weyl-limit",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What geometry is shared by the two shear modes and the matched independent scalar? Their common cone selects a positive conformal class with a flat Lorentzian representative in material coordinates. A smooth invertible placement expresses the same tensor in current coordinates. Every representative in this class has zero four-dimensional Weyl curvature, so this cone cannot match a benchmark patch with nonzero Weyl curvature. A varying conformal factor can change Ricci and Riemann curvature.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Conformal geometry of the shared shear–scalar cone",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The model supplies material time, Euclidean reference rulers, a constant positive shear speed and a smooth compatible placement with J > 0. The scalar matches on the admitted sector of the specified model, and the longitudinal branch remains separate. The wavefront cone leaves a physical conformal scale undetermined. Calibrated proper time, universal propagation, an operational equivalence principle and Einstein dynamics remain open.",
+      "sources": [
+        {
+          "locator": "lines:401-427",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:38-55",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:216-235",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "lines:264-273",
+          "path": "Research/Problems/elastic-scalar-propagation/note.typ",
+          "sha256": "861fd78714e6428a3182d92bbd56cb2137f00f5fa6ffdb5556a31c02515c1fa7"
+        },
+        {
+          "locator": "json:/results/7",
+          "path": "Research/Problems/elastic-scalar-propagation/results.json",
+          "sha256": "ded248bb1e9fa08c1988ed390aece7a69c8aadf2bbc049730bee93395c8838d5"
+        }
+      ]
+    }
+  ]
+}
