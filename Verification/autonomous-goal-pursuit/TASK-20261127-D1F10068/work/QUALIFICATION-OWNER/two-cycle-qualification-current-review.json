@@ -1,0 +1,763 @@
+{
+  "actor": "/root/goal_plan_manager/goal_native_qualification_review",
+  "assignment": "QUALIFICATION-OWNER",
+  "assignment_packet": {
+    "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task015-r208-qualification-review-inputs.json",
+    "sha256": "d22d178581352ceddc0521bdd3481c157ab65a5b5c79a0776b8335c43d6bfacf"
+  },
+  "collaboration": {
+    "checkpoints": {
+      "before_final_handoff": {
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "items": [],
+        "limits": {
+          "output_bytes": 32768,
+          "page_items": 20,
+          "record_bytes": 65536
+        },
+        "offset": 0,
+        "remaining": 0,
+        "returned": 0,
+        "total": 0,
+        "version": 1
+      },
+      "before_result": {
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "items": [],
+        "limits": {
+          "output_bytes": 32768,
+          "page_items": 20,
+          "record_bytes": 65536
+        },
+        "offset": 0,
+        "remaining": 0,
+        "returned": 0,
+        "total": 0,
+        "version": 1
+      },
+      "before_shared_interface": {
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "items": [],
+        "limits": {
+          "output_bytes": 32768,
+          "page_items": 20,
+          "record_bytes": 65536
+        },
+        "offset": 0,
+        "remaining": 0,
+        "returned": 0,
+        "total": 0,
+        "version": 1
+      },
+      "before_start": {
+        "checkpoint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "items": [],
+        "limits": {
+          "output_bytes": 32768,
+          "page_items": 20,
+          "record_bytes": 65536
+        },
+        "offset": 0,
+        "remaining": 0,
+        "returned": 0,
+        "total": 0,
+        "version": 1
+      }
+    },
+    "policy": {
+      "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-plan-collaboration.json",
+      "sha256": "c530cba6c1266f469d1cfcbb077208a641fcf958b8095fcb682f9e57a6f1917d"
+    }
+  },
+  "criteria": [
+    {
+      "criterion": "One explicit goal invocation yields two live scoped cycles with no repeated routine approvals. The trace shows immutable recommendation versions, exact document and execution decisions, real Task writer handoffs, current findings and authorized destination readback.",
+      "disposition": "partial",
+      "evidence": [
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/goal.json",
+          "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4.json",
+          "sha256": "807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/mandates/dccb761bdfc95c1451cccf8cf2f05c490bfa27f6317211436b29e768a992acb9.json",
+          "sha256": "dccb761bdfc95c1451cccf8cf2f05c490bfa27f6317211436b29e768a992acb9"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/RECOMMENDATIONS/GOAL-QUALIFICATION-D1F10068/QUAL-MODES-RECOMMENDATION/e12fad64ccabeda55ea57ae3074a2f892c967e84ac707316d011a998df03ad93.json",
+          "sha256": "e12fad64ccabeda55ea57ae3074a2f892c967e84ac707316d011a998df03ad93"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/RECOMMENDATIONS/GOAL-QUALIFICATION-D1F10068/QUAL-ENERGY-RECOMMENDATION/f1c521e71ba7d0a4fd80968428fd0a69cee41da02c16ff90e05a8d2bbafefcf0.json",
+          "sha256": "f1c521e71ba7d0a4fd80968428fd0a69cee41da02c16ff90e05a8d2bbafefcf0"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201.json",
+          "sha256": "287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd.json",
+          "sha256": "2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd"
+        }
+      ],
+      "finding": "The recorded start led to two real completed consecutive cycles in the same Goal. Each has an accepted immutable recommendation, a matched TRD and Plan decision, a real Task writer transfer, an accepted standalone finding and the authorized destination readback. The owner records show one material mandate amendment and one explicit resume, with no repeated routine approval step. The first turn ended before Plan closeout. The amendment added plan/update and changed the time limit, and exact resume continued in the same process and boot.",
+      "remaining": "Ordinary uninterrupted progression through both live cycles under an adequate existing mandate remains unexercised. Retain the trace as evidence for the two completed cycles and the material-authority recovery path."
+    },
+    {
+      "criterion": "Actual native evidence verifies required settings, independence and assignment gates. The goal manager inspects an independent assessment of the original goal and stops dispatch only after required evidence and delivery pass.",
+      "disposition": "met_in_isolated_live_run",
+      "evidence": [
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/native/bc2dc6ea7833db13c75dee39cc684dd4268b50d0897c66555cef5c86364438af.json",
+          "sha256": "bc2dc6ea7833db13c75dee39cc684dd4268b50d0897c66555cef5c86364438af"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/final-independent-assessment.json",
+          "sha256": "8eba097e7a6713b33e084aa41a4a6822086f45a6ab25e7cd71b136a51af34930"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/normal-mode-task/scientific-approval.json",
+          "sha256": "4a8e77426767237082245e1fb816a6cde09f61a6b70f86bf45725a64d0e9267c"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-task/scientific-approval.json",
+          "sha256": "70264cb37d184d6053d35cd6e2278648e21487a02d7e2887bda059ba2a1e2c26"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/goal.json",
+          "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7"
+        }
+      ],
+      "finding": "All 15 committed Goal-level native launches joined distinct actual actors and gpt-6.2-sol/max. The two scientific acceptance records preserve their distinct first-pass checks and zero eligible Collaboration objections. For the energy study, the initial contaminated startup produced no calculation and its replacement used the exact frozen independent packet. The distinct final assessor's current native completion digest matches the exact passing verdict for both original criteria. Goal completion bound the verdict and second delivery after both had been observed and cleared the next action."
+    },
+    {
+      "criterion": "Functionally distinct article or other local knowledge checks reuse the scoped owner's qualified evidence when not needed by the scientific fixture itself.",
+      "disposition": "met_reusing_qualified_owner_evidence",
+      "evidence": [
+        {
+          "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-current-installed-compatibility-r166-review.json",
+          "sha256": "88d43ad4c3a8b2f59d32c3761eabef976e5fe6a344a149d1b8d885cee5993248"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task013-inspection.json",
+          "sha256": "013331a3dc07e02ccb092ce1ef790b42be63548caadcb5d02037dc4a2b94f3b2"
+        }
+      ],
+      "finding": "Both live science studies used the standalone-v1 route. The exact current TASK-013 review reuses the qualified article and other local owner checks. Earlier deterministic fixtures cover delegated article follow-up, pre-commit registration, same-source identity, scoped and superseded recovery, tracking refs, and selected holds. The same-source owner fixture produced actual local Git and ontology/wiki effects with synthetic science and native review inputs."
+    },
+    {
+      "criterion": "A live accepted-research path shows the actual research-owner handoff, the independent review's native receipt, eligible standing local publication with verified wiki result, and separately bound selected Git readback. Routine per-item publication prompts are absent.",
+      "disposition": "met_for_both_live_standalone_findings",
+      "evidence": [
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/7c011f95102605d9ccbb4f483929cfda103a93ed4f596590252c193cc42545f6.json",
+          "sha256": "7c011f95102605d9ccbb4f483929cfda103a93ed4f596590252c193cc42545f6"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/8a8e4a2ae506f5ec1de4fee8aee3739d2558e840be3e5243b6ead33731c2e53b.json",
+          "sha256": "8a8e4a2ae506f5ec1de4fee8aee3739d2558e840be3e5243b6ead33731c2e53b"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/60c001d0806adcde8453ced30e7fea384e66dfbb41db4d4030f8ea6acc3698e9.json",
+          "sha256": "60c001d0806adcde8453ced30e7fea384e66dfbb41db4d4030f8ea6acc3698e9"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/6fdd71d3d606d885ae3fbec504e88687c2edceb8ec78af377f8e7c3a1e9ce6ec.json",
+          "sha256": "6fdd71d3d606d885ae3fbec504e88687c2edceb8ec78af377f8e7c3a1e9ce6ec"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/43db98acdb33df0f75053d421e4bb98131023e11e138e82d601ec33452145c14.json",
+          "sha256": "43db98acdb33df0f75053d421e4bb98131023e11e138e82d601ec33452145c14"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/4cdcc0b11f6298e9969f005a5a9976d4b1c6b5ae54d8920d1dcf9239a6565f5d.json",
+          "sha256": "4cdcc0b11f6298e9969f005a5a9976d4b1c6b5ae54d8920d1dcf9239a6565f5d"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/project-commit/article-publication-policy.json",
+          "sha256": "054a64fb5c302dc33ce5c52ccd245bd9568410b62d6d8f8b3137c271de57e928"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/project-commit/article-publication-adoption.json",
+          "sha256": "3c8f60c3532fa7810d40cf461a44862d88c3b3aac7f505bc0ce6ba81dc4a5a9b"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/ontology/receipts/ONTOP-article-e33ba39a07b4dc5c70f674df410114a7e1e05dd19be5d133.json",
+          "sha256": "230a3ab07bc48d579cd0b0f51f4598de72f0405c29738b5f3930311898015bfc"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/ONTOLOGY/WIKI/qualification-two-mass-normal-modes-8be35c3fc576.md",
+          "sha256": "d2c6023222812022e0ca1d5dfba2d8ef6858067fe44253f3945e34cbc13bba82"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/f984e58259af85076b91ae341fa86a15e3d22f852cc1da7d0b5e42e2c293202c.json",
+          "sha256": "f984e58259af85076b91ae341fa86a15e3d22f852cc1da7d0b5e42e2c293202c"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201.json",
+          "sha256": "287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/ontology/receipts/ONTOP-article-fec625409827464c71ddac92d5c68bcee6026ccc96795766.json",
+          "sha256": "e33c38629eeaa3c8ac6ebad5ac6ca26b3ce948a979effe3bab140eff8a24f460"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/ONTOLOGY/WIKI/qualification-two-mass-energy-exchange-538ec61565d5.md",
+          "sha256": "ff4e550c8c8bdbc8b95154d49b3fcef6bd514dac99f21aba7eb0ee549627a883"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/795d44020c410af0100d77d8edeb3e0f61738483d4b20739b9938e3eec151855.json",
+          "sha256": "795d44020c410af0100d77d8edeb3e0f61738483d4b20739b9938e3eec151855"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd.json",
+          "sha256": "2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd"
+        },
+        {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe.json",
+          "sha256": "79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe"
+        }
+      ],
+      "finding": "Each accepted scientific Task supplied its exact standalone handoff and registration. The second registration initially waited for its source commit and retained its identity. Both ordinary and registered reviews joined four distinct native Knowledge Curators. The registered reviewers selected publish, and one adopted standing policy authorized source admission, graph publication and wiki verification. Both canonical publications and both exact wiki pages reopened. Each local Git follow-up and selected destination push has a separate authorization and receipt. The direct bare readback puts both verified deliveries in the expected order. Routine per-item publication prompts are absent from the reviewed records.",
+      "remaining": "The first intake replay on an appended closeout snapshot still reports pending article_stale. Its original completed registered review, local publication and verified Git delivery remain effective. A fresh resume from an in-flight publication remains a separate TASK-016 exercise."
+    }
+  ],
+  "disposition": "partial_pending_ordinary_uninterrupted_progression",
+  "execution": "EXEC-GOAL-PLAN-E866DB7E",
+  "generation": 1,
+  "observed_at": "2026-11-29T00:00:50.700719+00:00",
+  "role_reads": {
+    "agents": {
+      "path": "Roles/project-sub-agent/AGENTS.md",
+      "sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72"
+    },
+    "compact_english": {
+      "path": "Policies/agent-markdown.md",
+      "sha256": "86f38a63c65c22fd008236bbd218febebbd4296c1663a1ae0b7fa63d7af9a147"
+    },
+    "effective_settings": {
+      "guarantee": "Native full-history fork with omitted overrides.",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "max"
+    },
+    "role": {
+      "path": "Roles/project-sub-agent/ROLE.md",
+      "sha256": "fbea91bafacc0dec9b18bbc770af7032c74af25510e8c1f78113c5fd4a9222d5"
+    },
+    "soul": {
+      "path": "SOUL.md",
+      "sha256": "ee4109fff6b218fd2005afc3151cc02120f32fbf96a228b7a009df303de23148"
+    }
+  },
+  "round": 2,
+  "schema_version": 1,
+  "subtask": "TASK-015",
+  "task": "TASK-20261127-D1F10068",
+  "task016": {
+    "dependency_owner_code": "ORCH_DEPENDENCY_PENDING",
+    "disposition": "open",
+    "evidence": [
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4.json",
+        "sha256": "807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4"
+      },
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/native/994e11208cfc95efb0d90dc7042c6e9195fdd2d608bea188d95562a6bde713ff.json",
+        "sha256": "994e11208cfc95efb0d90dc7042c6e9195fdd2d608bea188d95562a6bde713ff"
+      },
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/goal.json",
+        "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7"
+      },
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe.json",
+        "sha256": "79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe"
+      }
+    ],
+    "observed_scope": "The prior native turn ended and an unrelated continuation left Goal r98 unchanged with no native action. An exact later user resume joined a distinct native turn on the same host, process and boot. The selected history retained the earlier delivery and added one later delivery. Each study has one committed TRD create, Plan create and Task writer activation. Fifteen committed Goal-level launch targets are distinct.",
+    "open_requirements": [
+      "Observe actual Codex app closure and a fresh reopen. Check that reopening or entering unrelated input leaves the goal dormant, then observe exact user resume and owner reconciliation.",
+      "An actual boot boundary remains unexercised. Compare pre/post process, ownership and durable checkpoint evidence in an authorized isolated environment.",
+      "Qualify pause, cancellation and revocation against the preserved operation boundary and accepted effects. The present native run exercised material amendment and explicit resume.",
+      "At a safe interruption point in a research operation, reopen the exact registration, immutable source and owner receipts. Qualify the resumed graph publication as a single effect. The actual suspension here was at Plan closeout after first delivery."
+    ],
+    "plan_dependencies": [
+      "TASK-013",
+      "TASK-015"
+    ],
+    "prior_no_dispatch": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/e92c7e80d9bbb4872e9b8d4680497da0f12a3069df466ca1ff11023719f196fb.json",
+      "sha256": "e92c7e80d9bbb4872e9b8d4680497da0f12a3069df466ca1ff11023719f196fb"
+    },
+    "required_scope": "The existing r208 Goal is completed with no pending operation or next action. A separately authorized isolated app or host and an eligible nonterminal fixture at a safe persisted boundary are required for further native interruption qualification."
+  },
+  "verification": {
+    "accepted_recommendations": [
+      {
+        "cycle": 1,
+        "disposition": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/recommendations/a11d5e06d77af896e33f1cb4255ba8c0ecca72dd05cdd3afe573bffd261cd5c6.json",
+          "sha256": "a11d5e06d77af896e33f1cb4255ba8c0ecca72dd05cdd3afe573bffd261cd5c6"
+        },
+        "version": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/RECOMMENDATIONS/GOAL-QUALIFICATION-D1F10068/QUAL-MODES-RECOMMENDATION/e12fad64ccabeda55ea57ae3074a2f892c967e84ac707316d011a998df03ad93.json",
+          "sha256": "e12fad64ccabeda55ea57ae3074a2f892c967e84ac707316d011a998df03ad93"
+        }
+      },
+      {
+        "cycle": 2,
+        "disposition": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/recommendations/86f7801785c22d722038b52862d27a39b31ff49cbcc1242a05d9df2bd0d33ae8.json",
+          "sha256": "86f7801785c22d722038b52862d27a39b31ff49cbcc1242a05d9df2bd0d33ae8"
+        },
+        "version": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/RECOMMENDATIONS/GOAL-QUALIFICATION-D1F10068/QUAL-ENERGY-RECOMMENDATION/f1c521e71ba7d0a4fd80968428fd0a69cee41da02c16ff90e05a8d2bbafefcf0.json",
+          "sha256": "f1c521e71ba7d0a4fd80968428fd0a69cee41da02c16ff90e05a8d2bbafefcf0"
+        }
+      }
+    ],
+    "accepted_research": [
+      {
+        "cycle": 1,
+        "handoff": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/normal-mode-task/standalone-handoff.json",
+          "sha256": "33f35af32255eecfc7e671d5747d9991e663977a91a868b8856e69128c3fcf71"
+        },
+        "knowledge": [
+          {
+            "actor": "/root/knowledge_d2b4fe96261348ae9fee52f7ee325ded",
+            "actual_native_receipt": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/8a8e4a2ae506f5ec1de4fee8aee3739d2558e840be3e5243b6ead33731c2e53b.json",
+              "sha256": "8a8e4a2ae506f5ec1de4fee8aee3739d2558e840be3e5243b6ead33731c2e53b"
+            },
+            "decision": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/normal-mode-source-review.json",
+              "sha256": "56be74ca40a182a83441eb0afb19b3308b661726de0345fb924e95b66b94ab79"
+            },
+            "kind": "ordinary",
+            "native_launch": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/a4d515fc2f8146e5955180bb1c367128e77c0b3b686caf19cd42337e17efdb83.json",
+              "sha256": "a4d515fc2f8146e5955180bb1c367128e77c0b3b686caf19cd42337e17efdb83"
+            }
+          },
+          {
+            "actor": "/root/knowledge_0abdc9bf7cdf46f7b00bbef1f1e68ed9",
+            "actual_native_receipt": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/60c001d0806adcde8453ced30e7fea384e66dfbb41db4d4030f8ea6acc3698e9.json",
+              "sha256": "60c001d0806adcde8453ced30e7fea384e66dfbb41db4d4030f8ea6acc3698e9"
+            },
+            "decision": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/normal-mode-finding-review.json",
+              "sha256": "0030c42c74b7661fefa5e2b145f21a0fc9229f61da3a7bac8354bde1b027ef81"
+            },
+            "kind": "registered",
+            "native_launch": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/83044a925c1d581725b53e00b2dab89b388a5fb7d407e46c3a35f9288a354763.json",
+              "sha256": "83044a925c1d581725b53e00b2dab89b388a5fb7d407e46c3a35f9288a354763"
+            }
+          }
+        ],
+        "registration_receipt": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/7c011f95102605d9ccbb4f483929cfda103a93ed4f596590252c193cc42545f6.json",
+          "sha256": "7c011f95102605d9ccbb4f483929cfda103a93ed4f596590252c193cc42545f6"
+        },
+        "review_id": "research-4085565cd8cf3e76faf2ac95b72a56dbd7c5c117e079023db15e0ccab36643e5"
+      },
+      {
+        "cycle": 2,
+        "handoff": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-task/standalone-handoff.json",
+          "sha256": "1a4ac2780bc784ef12a0cae1303b372f95af070b464acb2c65b9dfc762053633"
+        },
+        "knowledge": [
+          {
+            "actor": "/root/knowledge_540f6ccf520c4d74b14c070d8a642ef7",
+            "actual_native_receipt": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/43db98acdb33df0f75053d421e4bb98131023e11e138e82d601ec33452145c14.json",
+              "sha256": "43db98acdb33df0f75053d421e4bb98131023e11e138e82d601ec33452145c14"
+            },
+            "decision": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-ordinary-source-review.json",
+              "sha256": "ed978e7de42a3d1e2bbc5b6c313e781608fd694b666fc4bd9895a2c05a11da4c"
+            },
+            "kind": "ordinary",
+            "native_launch": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/c64c273c27764db02db92d58739dc72bf21e39b7707b69b908c2ccf89e3e9973.json",
+              "sha256": "c64c273c27764db02db92d58739dc72bf21e39b7707b69b908c2ccf89e3e9973"
+            }
+          },
+          {
+            "actor": "/root/knowledge_1b0702601d25453881e6aaa8a172bc44",
+            "actual_native_receipt": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/4cdcc0b11f6298e9969f005a5a9976d4b1c6b5ae54d8920d1dcf9239a6565f5d.json",
+              "sha256": "4cdcc0b11f6298e9969f005a5a9976d4b1c6b5ae54d8920d1dcf9239a6565f5d"
+            },
+            "decision": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-registered-finding-review.json",
+              "sha256": "90eb8f520830a2b6c77edd104a5e31a279b8f1133a76de6ced47a60610508c48"
+            },
+            "kind": "registered",
+            "native_launch": {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/cbd53736aad1594dd0d1e46bcddfe6e6df530dd14995e1bec63fbb0111143655.json",
+              "sha256": "cbd53736aad1594dd0d1e46bcddfe6e6df530dd14995e1bec63fbb0111143655"
+            }
+          }
+        ],
+        "registration_receipt": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/6fdd71d3d606d885ae3fbec504e88687c2edceb8ec78af377f8e7c3a1e9ce6ec.json",
+          "sha256": "6fdd71d3d606d885ae3fbec504e88687c2edceb8ec78af377f8e7c3a1e9ce6ec"
+        },
+        "review_id": "research-1a4ac2780bc784ef12a0cae1303b372f95af070b464acb2c65b9dfc762053633"
+      }
+    ],
+    "adopted_policy": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/project-commit/article-publication-policy.json",
+      "sha256": "054a64fb5c302dc33ce5c52ccd245bd9568410b62d6d8f8b3137c271de57e928"
+    },
+    "adoption_receipt": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/project-commit/article-publication-adoption.json",
+      "sha256": "3c8f60c3532fa7810d40cf461a44862d88c3b3aac7f505bc0ce6ba81dc4a5a9b"
+    },
+    "attributed_study_acceptance": {
+      "CRIT-001": [
+        {
+          "independence_snapshot": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Tasks/Task-qualify-the-exact-normal-modes-of-the-two-mass-spring-fixtur-2026-11-28--110BA849/artifacts/orchestration/manager-collaboration/collaboration/snapshots/modes-science-acceptance.json",
+            "sha256": "ef50ad11596292469ad96a016d96dcb4f22ced46b4f5b55b56607ca8365a646b"
+          },
+          "retained_independence_evidence": [],
+          "scientific_approval": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/normal-mode-task/scientific-approval.json",
+            "sha256": "4a8e77426767237082245e1fb816a6cde09f61a6b70f86bf45725a64d0e9267c"
+          }
+        },
+        {
+          "id": "TASK-20261128-110BA849",
+          "ref": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Tasks/Task-qualify-the-exact-normal-modes-of-the-two-mass-spring-fixtur-2026-11-28--110BA849/task.json",
+            "sha256": "6ef0a851de9b44ca61a1e28799515474944a3a01c96d02a4f894533fbeee23b7"
+          },
+          "revision": 30,
+          "status": "completed"
+        },
+        {
+          "id": "PLAN-20261128-290FA16E",
+          "ref": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Implementation_Plans/Plan_qualify-the-normal-modes-of-the-isolated-two-mass-spring-fixture_2026-11-28_290FA16E/plan.json",
+            "sha256": "d6fe4e90bbc868142d7fdbc92d19475d3cd36b0d51ae19a40475c5655770afd0"
+          },
+          "revision": 9,
+          "status": "completed"
+        }
+      ],
+      "CRIT-002": [
+        {
+          "independence_snapshot": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Tasks/Task-qualify-energy-conservation-and-exchange-in-the-two-mass-spr-2026-11-28--6172FE0E/artifacts/orchestration/manager-collaboration/collaboration/snapshots/energy-science-acceptance.json",
+            "sha256": "63f6fccd54fc25291355d1f2d58b33afc91d2d2506455a3aede0bde77dcc4ceb"
+          },
+          "retained_independence_evidence": [
+            {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-task/native-science-completion.json",
+              "sha256": "1f0930f18d18458d44ab25f7981344025516cca9c6d30c6ba8843881ab5a466f"
+            },
+            {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-task/context-isolation-stop.json",
+              "sha256": "9694e055fdfcf56560c9db58fa1e09b7d6b5993406676420895819359110830e"
+            },
+            {
+              "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/TASK-20261128-6172FE0E/work/ENERGY-CHECK-WORKER/first-pass/independent-check.typ",
+              "sha256": "61a704c3011d56dd05bed4c31208d045b4de711300f0c7d2b8bdd09daf2fbec1"
+            }
+          ],
+          "scientific_approval": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/energy-task/scientific-approval.json",
+            "sha256": "70264cb37d184d6053d35cd6e2278648e21487a02d7e2887bda059ba2a1e2c26"
+          }
+        },
+        {
+          "id": "TASK-20261128-6172FE0E",
+          "ref": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Tasks/Task-qualify-energy-conservation-and-exchange-in-the-two-mass-spr-2026-11-28--6172FE0E/task.json",
+            "sha256": "4d9d38fa95bf98752fc37907208fc134d1eb88f33348ce18a7354609d4fdc55e"
+          },
+          "revision": 47,
+          "status": "completed"
+        },
+        {
+          "id": "PLAN-20261128-F30FB0AA",
+          "ref": {
+            "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Implementation_Plans/Plan_qualify-energy-conservation-and-exchange-in-the-isolated-two-mas_2026-11-28_F30FB0AA/plan.json",
+            "sha256": "7bbc12f416301cf99785ef7804240c7dfafc59efff82c8f7f7250db22d9133b1"
+          },
+          "revision": 9,
+          "status": "completed"
+        }
+      ]
+    },
+    "bound_dependencies": {
+      "TASK-013": "7e07d2108530aff2f114c82ea63b2b7d20442acd078d8955a92d181b7015277f",
+      "TASK-014": "6708593130b6646238ad8cf6b63b1bf4a4b168746c37150a6de68274737f9b86"
+    },
+    "criteria": [
+      "One explicit goal invocation yields two live scoped cycles with no repeated routine approvals. The trace shows immutable recommendation versions, exact document and execution decisions, real Task writer handoffs, current findings and authorized destination readback.",
+      "Actual native evidence verifies required settings, independence and assignment gates. The goal manager inspects an independent assessment of the original goal and stops dispatch only after required evidence and delivery pass.",
+      "Functionally distinct article or other local knowledge checks reuse the scoped owner's qualified evidence when not needed by the scientific fixture itself.",
+      "A live accepted-research path shows the actual research-owner handoff, the independent review's native receipt, eligible standing local publication with verified wiki result, and separately bound selected Git readback. Routine per-item publication prompts are absent."
+    ],
+    "exact_approved_plan": {
+      "path": "Implementation_Plans/Plan_autonomous-goal-pursuit_2026-11-27_E866DB7E/plan.json",
+      "sha256": "ebfea63a0fbe1fe3f67d8b921e9d01578b37d4e82d5e70539fd194875f0f151c"
+    },
+    "exact_source_handoff": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/82741efcd637d37c840ed6c20a50506101dc6192fad0e62b9168c168cde2a4c0.json",
+      "sha256": "82741efcd637d37c840ed6c20a50506101dc6192fad0e62b9168c168cde2a4c0"
+    },
+    "first_intake_reopen_hold": {
+      "code": "article_stale",
+      "first_committed_source": "79b3647904ad2970d7dbdbdf8eca7f893bca5dfc",
+      "first_verified_delivery": "8498f968e66dafec8d3b5b6c3dbc5cfa4074a861",
+      "reference": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe.json",
+        "sha256": "79183adb58d9113e6a4ef135fb1b55b2d97f6cb79e91aa6db1452c3301d146fe"
+      },
+      "state": "pending"
+    },
+    "goal": {
+      "id": "GOAL-QUALIFICATION-D1F10068",
+      "next_action": null,
+      "pending_operation": null,
+      "reference": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/goal.json",
+        "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7"
+      },
+      "revision": 208,
+      "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7",
+      "status": "completed"
+    },
+    "immutable_operation_outcomes": {
+      "committed": 57,
+      "no_effect": 2
+    },
+    "native_launches": {
+      "/root/knowledge_0abdc9bf7cdf46f7b00bbef1f1e68ed9": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/83044a925c1d581725b53e00b2dab89b388a5fb7d407e46c3a35f9288a354763.json",
+        "sha256": "83044a925c1d581725b53e00b2dab89b388a5fb7d407e46c3a35f9288a354763"
+      },
+      "/root/knowledge_1b0702601d25453881e6aaa8a172bc44": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/cbd53736aad1594dd0d1e46bcddfe6e6df530dd14995e1bec63fbb0111143655.json",
+        "sha256": "cbd53736aad1594dd0d1e46bcddfe6e6df530dd14995e1bec63fbb0111143655"
+      },
+      "/root/knowledge_540f6ccf520c4d74b14c070d8a642ef7": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/c64c273c27764db02db92d58739dc72bf21e39b7707b69b908c2ccf89e3e9973.json",
+        "sha256": "c64c273c27764db02db92d58739dc72bf21e39b7707b69b908c2ccf89e3e9973"
+      },
+      "/root/knowledge_d2b4fe96261348ae9fee52f7ee325ded": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/a4d515fc2f8146e5955180bb1c367128e77c0b3b686caf19cd42337e17efdb83.json",
+        "sha256": "a4d515fc2f8146e5955180bb1c367128e77c0b3b686caf19cd42337e17efdb83"
+      },
+      "/root/qual_energy_closeout": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/e0b353707732212939b2f8573c77f63bdb3f44853ec2103ee9d7cc5d9ef34cbc.json",
+        "sha256": "e0b353707732212939b2f8573c77f63bdb3f44853ec2103ee9d7cc5d9ef34cbc"
+      },
+      "/root/qual_energy_plan": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/ea1ae25ea6ab1a28b1d363e28204afaceab3154570daaecae58ccdb30bc3de92.json",
+        "sha256": "ea1ae25ea6ab1a28b1d363e28204afaceab3154570daaecae58ccdb30bc3de92"
+      },
+      "/root/qual_energy_recommend": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/00129b7fd0392fa1318c6b3dc8ef7b01a7c7d2cdb375b62f395cc7dce33e3832.json",
+        "sha256": "00129b7fd0392fa1318c6b3dc8ef7b01a7c7d2cdb375b62f395cc7dce33e3832"
+      },
+      "/root/qual_energy_task": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/e2a56daaec28063d29c4769aaca0ced3d2eecff5f15da057f002615e5ac71df9.json",
+        "sha256": "e2a56daaec28063d29c4769aaca0ced3d2eecff5f15da057f002615e5ac71df9"
+      },
+      "/root/qual_energy_trd": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/e400a40d3c64b25a2cfcb650f2f75eadac8be39da8e61850e9c8bacc9f8c5b5d.json",
+        "sha256": "e400a40d3c64b25a2cfcb650f2f75eadac8be39da8e61850e9c8bacc9f8c5b5d"
+      },
+      "/root/qual_modes_closeout": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/ad6930d564e86c2f038cf5c7b779231b6f68cfb1c5d4a39534825fc4106ca3f6.json",
+        "sha256": "ad6930d564e86c2f038cf5c7b779231b6f68cfb1c5d4a39534825fc4106ca3f6"
+      },
+      "/root/qual_modes_manager": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/adfb9e6c9db401af9f775cddc159da3c5f90a2fee714415a6ccd59332802f9a5.json",
+        "sha256": "adfb9e6c9db401af9f775cddc159da3c5f90a2fee714415a6ccd59332802f9a5"
+      },
+      "/root/qual_modes_plan": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/6eba8b85b5fff7ef718fdd78a980d7e86b9e96028d7b442b3efeaf23ed44eef6.json",
+        "sha256": "6eba8b85b5fff7ef718fdd78a980d7e86b9e96028d7b442b3efeaf23ed44eef6"
+      },
+      "/root/qual_modes_recommend": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/fc56f816a3e37affb81cda57e1e7e906228e4ee73bb5653f1738bde11ae6c69b.json",
+        "sha256": "fc56f816a3e37affb81cda57e1e7e906228e4ee73bb5653f1738bde11ae6c69b"
+      },
+      "/root/qual_modes_trd": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/edf35d6cb1f9447b6b0a989f8b9175030bc8d027ed675823be785fbc8e88393c.json",
+        "sha256": "edf35d6cb1f9447b6b0a989f8b9175030bc8d027ed675823be785fbc8e88393c"
+      },
+      "/root/qual_two_cycle_assess": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/4dababb9decb87fabc89c3062ec1ba2dd51550f73e8e72a302d844b3a933b35f.json",
+        "sha256": "4dababb9decb87fabc89c3062ec1ba2dd51550f73e8e72a302d844b3a933b35f"
+      }
+    },
+    "prior_no_effect_push": [
+      {
+        "cycle": 1,
+        "evidence": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/decisions/results/f833a8ce919701025cf92509b1ae870f9cb717b901acf3a56b7b9cfaec58af40.json",
+          "sha256": "f833a8ce919701025cf92509b1ae870f9cb717b901acf3a56b7b9cfaec58af40"
+        },
+        "operation": "push",
+        "owner": "project-commit",
+        "previous_effect": "no_effect"
+      }
+    ],
+    "registered_manager_readback": {
+      "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-task015-two-cycle-owner-handoff.json",
+      "sha256": "2549883b9a30669eb70c5897dc6ac5cd98100ce8e88f04b1fa276d909553fc3e"
+    },
+    "resume": {
+      "added_operation": "plan/update",
+      "current_mandate": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/mandates/dccb761bdfc95c1451cccf8cf2f05c490bfa27f6317211436b29e768a992acb9.json",
+        "sha256": "dccb761bdfc95c1451cccf8cf2f05c490bfa27f6317211436b29e768a992acb9"
+      },
+      "distinct_native_turn": true,
+      "mandate_amend_event": "9bf01eb8-a3bb-4c41-a2be-11abf6eb9441",
+      "native_turn_ended": true,
+      "old_native_stop": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/native/994e11208cfc95efb0d90dc7042c6e9195fdd2d608bea188d95562a6bde713ff.json",
+        "sha256": "994e11208cfc95efb0d90dc7042c6e9195fdd2d608bea188d95562a6bde713ff"
+      },
+      "owner_observation": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4.json",
+        "sha256": "807954d8b926dc6a62d08c241ad1dc87f9556a1f2a52fd96def320e5263fecd4"
+      },
+      "resource_limits_fields_amended": [
+        "time_seconds"
+      ],
+      "resume_event": "07fadb09-ecf1-457d-8cc4-b2afd1a98593",
+      "same_host_process_boot": true,
+      "scope_criteria_destination_preserved": true,
+      "start_event": "4bb8fd14-bf4e-40a6-ae88-aa62ecbbbf2a",
+      "start_mandate": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/mandate.json",
+        "sha256": "f799f8ccf84a8eb826b5a97abd70c8f09c3ca51311399fb1a0a5fa68381cd33b"
+      }
+    },
+    "reused_article_owner_coverage": {
+      "current_task013_review": {
+        "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-current-installed-compatibility-r166-review.json",
+        "sha256": "88d43ad4c3a8b2f59d32c3761eabef976e5fe6a344a149d1b8d885cee5993248"
+      },
+      "fixture_same_source_disposition": "Local Git and ontology/wiki owner effects. Synthetic scientific and native review evidence.",
+      "recorded_checks": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task013-inspection.json",
+        "sha256": "013331a3dc07e02ccb092ce1ef790b42be63548caadcb5d02037dc4a2b94f3b2"
+      },
+      "selected_passed_counts": {
+        "delegated-article-followup": 1,
+        "project-commit": 32,
+        "research-intake": 12,
+        "tracking-source": 1
+      }
+    },
+    "reviewed_task": {
+      "reference": {
+        "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/task.json",
+        "sha256": "eeef70d8b521f93bdf8fcc1e088287c6ec9b46a37374b2ccbc6837bf5d6c2656"
+      },
+      "response": "RESP-0177",
+      "revision": 178,
+      "writer": "/root/goal_plan_manager"
+    },
+    "scientific_assessment": {
+      "actor": "/root/qual_two_cycle_assess",
+      "actual_current_completed_roster_sha256": "7bafca50cee81bdee8118a42a04149655a690d6d46a39e0191df0a46b769647a",
+      "artifact": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/Verification/goal-qualification/final-independent-assessment.json",
+        "sha256": "8eba097e7a6713b33e084aa41a4a6822086f45a6ab25e7cd71b136a51af34930"
+      },
+      "assessed_goal_revision": 207,
+      "criteria_status": {
+        "CRIT-001": "met",
+        "CRIT-002": "met"
+      },
+      "native_receipt": {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/native/bc2dc6ea7833db13c75dee39cc684dd4268b50d0897c66555cef5c86364438af.json",
+        "sha256": "bc2dc6ea7833db13c75dee39cc684dd4268b50d0897c66555cef5c86364438af"
+      },
+      "verdict": "pass"
+    },
+    "selected_destination": {
+      "bare_tip": "06bf87006a56ede2b595f8d11e4a2a07eb2d1b50",
+      "endpoint_sha256": "a6c0a773a0fec6be3342c8382602286555c6b5342e8cae10cf133382df25ce73",
+      "first_parent_chain_after_seed": [
+        "79b3647904ad2970d7dbdbdf8eca7f893bca5dfc",
+        "8498f968e66dafec8d3b5b6c3dbc5cfa4074a861",
+        "5c139123017e955151fc6ce4bba3cdf98fcd678d",
+        "06bf87006a56ede2b595f8d11e4a2a07eb2d1b50"
+      ],
+      "main_head_and_staged_entries_match": true,
+      "ref": "refs/heads/codex/goal-qualification",
+      "remote": "goal-qualification"
+    },
+    "verified_local_publication_and_git": [
+      {
+        "canonical_publication": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/ontology/receipts/ONTOP-article-e33ba39a07b4dc5c70f674df410114a7e1e05dd19be5d133.json",
+          "sha256": "230a3ab07bc48d579cd0b0f51f4598de72f0405c29738b5f3930311898015bfc"
+        },
+        "cycle": 1,
+        "immutable_source": "79b3647904ad2970d7dbdbdf8eca7f893bca5dfc",
+        "local_git_followup": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/f984e58259af85076b91ae341fa86a15e3d22f852cc1da7d0b5e42e2c293202c.json",
+          "sha256": "f984e58259af85076b91ae341fa86a15e3d22f852cc1da7d0b5e42e2c293202c"
+        },
+        "publication": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/65d927e5885c7d817806789078d1c38987249991872ff9707b61df52369387d8.json",
+          "sha256": "65d927e5885c7d817806789078d1c38987249991872ff9707b61df52369387d8"
+        },
+        "selected_delivery": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201.json",
+          "sha256": "287efd179989000d837e9ef53621453d819e78869be3520347926ef196ca3201"
+        },
+        "verified_commit": "8498f968e66dafec8d3b5b6c3dbc5cfa4074a861",
+        "wiki": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/ONTOLOGY/WIKI/qualification-two-mass-normal-modes-8be35c3fc576.md",
+          "sha256": "d2c6023222812022e0ca1d5dfba2d8ef6858067fe44253f3945e34cbc13bba82"
+        }
+      },
+      {
+        "canonical_publication": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/control_records/ontology/receipts/ONTOP-article-fec625409827464c71ddac92d5c68bcee6026ccc96795766.json",
+          "sha256": "e33c38629eeaa3c8ac6ebad5ac6ca26b3ce948a979effe3bab140eff8a24f460"
+        },
+        "cycle": 2,
+        "immutable_source": "5c139123017e955151fc6ce4bba3cdf98fcd678d",
+        "local_git_followup": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/795d44020c410af0100d77d8edeb3e0f61738483d4b20739b9938e3eec151855.json",
+          "sha256": "795d44020c410af0100d77d8edeb3e0f61738483d4b20739b9938e3eec151855"
+        },
+        "publication": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/a75202cd6cbff48e4984178cf41276b5bc903f66e68e97099194930ae3cd17f8.json",
+          "sha256": "a75202cd6cbff48e4984178cf41276b5bc903f66e68e97099194930ae3cd17f8"
+        },
+        "selected_delivery": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/.sys4ai/pursue-goal/owner-observations/2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd.json",
+          "sha256": "2691504684653acf9996f1e663a0b5962d8b2d068eb333b0e6f6f98b661f37cd"
+        },
+        "verified_commit": "06bf87006a56ede2b595f8d11e4a2a07eb2d1b50",
+        "wiki": {
+          "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/ONTOLOGY/WIKI/qualification-two-mass-energy-exchange-538ec61565d5.md",
+          "sha256": "ff4e550c8c8bdbc8b95154d49b3fcef6bd514dac99f21aba7eb0ee549627a883"
+        }
+      }
+    ]
+  },
+  "verification_scope": "Direct read-only reopening of exact prior runtime and owner artifacts, current native roster observation and local Git readback. Reused deterministic owner checks retain their recorded scope. This review records the current qualifier evidence for the existing Task manager."
+}

@@ -1,0 +1,202 @@
+{
+  "assignment_id": "DELIVERY-OWNER",
+  "baseline": "79dad7c4b0e47b10a0bb3c0cc9180b4a28d7f00e11019273c3d300feed895e5f",
+  "changes": [
+    {
+      "before_sha256": "2c600a4b1cfe6df99700a4ae834492d11e78903f648696105d046ec3737db3c6",
+      "bytes": 10561,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/references/coordinator.md",
+      "sha256": "789a701b4c9369bd9b89049cff4242c38bbd223cfa5e6e201da13a3416ca4a85"
+    },
+    {
+      "before_sha256": "1d019fa09a9e59ccebffa117bd8cfc10ebd8638bcb63f17511d785e023df73b7",
+      "bytes": 7569,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/references/research-intake.md",
+      "sha256": "c157fabf705138aba43470a3a5784204b39ca94e19658117fd83bf611d92730c"
+    },
+    {
+      "before_sha256": "e939e95fdcbb8e735d7a0956002bbca32a9b8f4a947e7a9bb8d4f901b54834ae",
+      "bytes": 35117,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/scripts/project_commit_article_operations.py",
+      "sha256": "89af9ea80550b486f48452d4bd8a47704497fc57b6fa99e5d5afb04f6c09e865"
+    },
+    {
+      "before_sha256": "09ffb0d90db6f545ed2efc6cfa5cd98236f793fa9e9403c0bf0bd82828a1c49c",
+      "bytes": 44418,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/scripts/project_commit_flow.py",
+      "sha256": "53f1157a28572601b16dc52dd0e78f0320acb985457c9360bf735363dc9f36dd"
+    },
+    {
+      "before_sha256": "bb02a4efddf347af376dcc6a59ed392e0269fdda130d158c4a38381a2d70eb1d",
+      "bytes": 32793,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/scripts/project_commit_git.py",
+      "sha256": "4698e6be4bbd6c3ed9696133539375864f7721e6121146977b07df97f50ed000"
+    },
+    {
+      "before_sha256": "a36fdf5fda3868473d1c459df94c8613d9baa38202a2e28cb9e559856b96b2cd",
+      "bytes": 20305,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/project-commit/scripts/project_commit_research.py",
+      "sha256": "e7cf9720ec575c6bd517b1448445f799ee40da705050ffdb85557c56e9ad0a0d"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 6855,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/pursue-goal/references/selected-delivery.md",
+      "sha256": "564bf6b7152daee1f4efecb34a28bf1019e340958810d74a5239e293bf8d6d30"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 16485,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/pursue-goal/scripts/goal_delivery.py",
+      "sha256": "1c17bfd1623d0391f0c73b534020d6b447ef2760f4f3f8ea3ab2ef42aca731b0"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 19597,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/pursue-goal/tests/test_goal_delivery.py",
+      "sha256": "2e965da1c219d54627d1ab58d795fc0a7c5c89c78b0ee7b2d44f255c92481832"
+    },
+    {
+      "before_sha256": "b58c50ee4dd99f5e498bf8e5025e2582aaa49e03d700a6e81a35c7ba511b5d4c",
+      "bytes": 1417,
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/tools/project_commit.py",
+      "sha256": "34332b6026d1147d43df5f22baa05f9fe8afd341653a9a13ce7113326e47c658"
+    }
+  ],
+  "checks": {
+    "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/DELIVERY-OWNER/delivery-checks.json",
+    "sha256": "782a7fe6e4b198b9deda8cc8eabd0b35fdcaec651b439bba876b0d5d38e9066b"
+  },
+  "criteria": [
+    {
+      "criterion": "Delivery uses the existing source-review baseline and receipts, an exact staged or working selection, normal hooks, fast-forward rules and readback of the intended destination commit. Unrelated staged and working files remain preserved.",
+      "finding": "Exact working selection, normal hooks, unrelated stage/worktree preservation, LFS, fast-forward and destination checks.",
+      "observed_checks": [
+        "ordinary_postimages",
+        "protected_delivery_postimages",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "Rejected or unobserved delivery keeps the cycle pending. A recovered acknowledgement binds the existing commit. Complete one optional final closeout commit before local final status without recursive receipt commits.",
+      "finding": "Actual rejection, recovered readback of the original push, interrupted commit reconciliation and one closeout commit.",
+      "observed_checks": [
+        "protected_delivery_postimages",
+        "ordinary_postimages"
+      ]
+    },
+    {
+      "criterion": "A changed verified input reopens affected checks before selection. Default sequencing holds the next recommendation until the exact cycle delivery is reconciled.",
+      "finding": "Current selected inputs rechecked and changed endpoint held. The caller contract withholds the next recommendation until delivery reconciliation.",
+      "observed_checks": [
+        "protected_delivery_postimages"
+      ]
+    },
+    {
+      "criterion": "Inspect research_intake on the normal coordinator path. Resolve applicable acceptance or intake holds affecting outgoing sources and complete the required reviews and owner steps for outgoing or explicitly selected registered research. Reuse an ordinary review already completed for the immutable source.",
+      "finding": "Outgoing approval holds and independent research scopes reopened. The same immutable source's completed ordinary review was retained.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "A blocked selected finding holds the applicable operation. Unselected remote-present historical work leaves an otherwise eligible selected push available. Any required publication, separately authorized local Git follow-up and remote delivery each retain their own owner receipts.",
+      "finding": "A blocked finding held its selected operation and unselected remote-present research left a valid push eligible. Local owner and Git receipts were distinct.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "At scientific acceptance, the research owner registers each standalone finding with its exact verified result and approval evidence. An article also requires final article delivery acceptance before registration. Use register-research, reuse existing registrations and coordinator catch-up, and reopen a previously scoped article from its existing receipt.",
+      "finding": "Exact scientific acceptance, article acceptance and pre-commit registration were checked through the existing owners, including prior scoped handoffs.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "ordinary_postimages",
+        "protected_delivery_postimages"
+      ]
+    },
+    {
+      "criterion": "If registered before commit, the same registration waits as awaiting_source_commit. Once the exact committed packet exists in the active workflow, the independent Knowledge Curator uses review_id for reservation, review, advance and any selected follow-up. Decisions and citations bind the immutable source. Every finding has a supported publish, none or blocked disposition.",
+      "finding": "The registration maintained one identity before and after commit. Distinct same-commit items used distinct review IDs and finding dispositions.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_delivery_postimages"
+      ]
+    },
+    {
+      "criterion": "For eligible publish findings, current owners admit exact sources, publish the ontology change and verify the wiki under the adopted standing policy without another per-item user or goal-manager approval. Verify standalone-v1 coverage when applicable. Honor memory preferences and retain the affected operation pending if a required grant or owner check is missing.",
+      "finding": "The established standing policy and current publication owners supplied exact graph and wiki receipts, standalone coverage, opt-out and holds.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "Policy adoption or successor, scientific and final article acceptance, independent review, local publication, local Git follow-up and remote delivery retain distinct evidence and receipts. Policy adoption or revision, local Git follow-up and remote delivery each keep their applicable authority gates. A successor binds previous_policy_sha256 and previous_adoption_sha256. Recover an interrupted adoption from its original inputs and receipt.",
+      "finding": "Policy and Git follow-up used separate existing owner authority. Partial policy, successor, prior authority and delivery evidence were separately checked.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_delivery_postimages",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "Local publication recovery reopens the same registered item and owner operation, retains current graph and wiki evidence, and completes only remaining or invalidated steps. An accepted successor preserves prior handoffs and receipts and reconciles in-progress older mutations through their original operations.",
+      "finding": "The interrupted wiki route kept the original graph and admission receipts. The existing successor preserved the predecessor operation and history.",
+      "observed_checks": [
+        "approved_accepted_research",
+        "protected_article_followup"
+      ]
+    },
+    {
+      "criterion": "When relevant, register-research --source-ref binds the exact accepted commit on another full local tracking ref while retaining the checkout. Git follow-up requires the checked-out branch to contain the accepted source.",
+      "finding": "Exact tracking-ref registration and preserved checkout/index were observed. The owner retained the checked-out ancestry prerequisite for Git follow-up.",
+      "observed_checks": [
+        "approved_tracking_source",
+        "protected_article_followup"
+      ]
+    }
+  ],
+  "execution_id": "EXEC-GOAL-PLAN-E866DB7E",
+  "generation": 1,
+  "handoff_evidence": {
+    "board_notice": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/DELIVERY-OWNER/collaboration/messages/goalDeliveryInterfaceCurrent.json",
+      "sha256": "d925a6163ccf3c80f7643279bd5b1e1f99802b09e7357177fcfe48421685b845"
+    },
+    "board_transport_attempt": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/DELIVERY-OWNER/collaboration/receipts/goalDeliveryInterfaceNoticeAttempt.json",
+      "sha256": "1ad70fa379c8a43c0ac68ddc4ff68fa2c17497d5ba2bdd52b65b82c3b9f069fa"
+    },
+    "compact_english": {
+      "path": "Policies/agent-markdown.md",
+      "sha256": "86f38a63c65c22fd008236bbd218febebbd4296c1663a1ae0b7fa63d7af9a147"
+    },
+    "contract": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/candidate/.agents/skills/pursue-goal/references/selected-delivery.md",
+      "sha256": "564bf6b7152daee1f4efecb34a28bf1019e340958810d74a5239e293bf8d6d30"
+    },
+    "postimages": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/DELIVERY-OWNER/delivery-postimages.json",
+      "sha256": "06827f5326454d9d6af445ce0a07a10bb7dcdbe4824be9da53f72fb719f17711"
+    }
+  },
+  "limits": [
+    "Integrated native loop and main goal qualification remain with the subsequent assignments.",
+    "The standalone and article scientific and independent review evidence are deterministic fixture inputs.",
+    "The coordinator retains the existing owner checkpoint. A missing or superseded exact journal requires current owner reconciliation."
+  ],
+  "native_actor": "/root/goal_plan_manager/goal_delivery_owner",
+  "role_reads": {
+    "agents_sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72",
+    "evidence": "The actual native delivery owner independently acknowledged complete current assigned pair, first SOUL, exact Compact English and inherited gpt-6.2-sol/max without overrides.",
+    "role_sha256": "fbea91bafacc0dec9b18bbc770af7032c74af25510e8c1f78113c5fd4a9222d5"
+  },
+  "round": 2,
+  "schema_version": 1,
+  "status": "ready_for_manager_verification",
+  "subtask_id": "TASK-009",
+  "task_revision_at_return": 51
+}

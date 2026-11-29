@@ -1,0 +1,218 @@
+{
+  "authority": {
+    "decision": "Skip the live Codex app stop, reopen and explicit checkpoint recovery test.",
+    "director_observation": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/director/task016-profile-adapter/app-stop-test-exception-observation.json",
+      "sha256": "68c765c9fea9457bfa0d43c4dad7d792cb6462092779920cee29a4a632975412"
+    },
+    "user_event": {
+      "event_id": "35af8283-b0b1-4c1b-97b9-b450f4a984dc",
+      "message_sha256": "07bbb3eeda6bb2c3bc76111aa429ecb03b794040003db7ed0fcb7bac58d64874",
+      "observed_at": "2026-11-29T14:31:50.636Z",
+      "thread_id": "01a22063-9f1b-7e40-8231-a39b8622fa15",
+      "turn_id": "01a227b3-cf0c-71c2-8177-089a0e960b69"
+    }
+  },
+  "classification": "User-directed exception for one live qualification test",
+  "isolated_attempt": {
+    "goal_checkpoint_exists": false,
+    "observation_scope": "The isolated turn ended before creating a Goal or a recovery checkpoint.",
+    "receiver": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/restart-receiver",
+    "receiver_goal_paths_absent_on_manager_readback": true,
+    "reported_by": "Current Project Director",
+    "terminal_event": {
+      "at": "2026-11-29T14:27:40.557Z",
+      "event": "task_complete",
+      "turn_id": "01a227b3-7149-7d10-863a-beb6eabb8a1b"
+    },
+    "thread_id": "01a227b3-7077-7f82-a2c3-71e0712129c5"
+  },
+  "manager_current_role": {
+    "agents": {
+      "path": "Roles/task-manager/AGENTS.md",
+      "sha256": "7b65bd267bff5f7a53734b1045767610c502fb90bc09d1ef58172f0bff5448a5"
+    },
+    "role": {
+      "path": "Roles/task-manager/ROLE.md",
+      "sha256": "df0f1d06a575ac604c8efebc60669862cf3fb931eb212332639ebee2959c9450"
+    }
+  },
+  "observed_at": "2026-11-29T14:38:10.295125+00:00",
+  "original_plan": {
+    "id": "PLAN-20261127-E866DB7E",
+    "revision": 4,
+    "scope": {
+      "path": "Implementation_Plans/Plan_autonomous-goal-pursuit_2026-11-27_E866DB7E/plan.json",
+      "sha256": "ebfea63a0fbe1fe3f67d8b921e9d01578b37d4e82d5e70539fd194875f0f151c"
+    },
+    "status": "ready"
+  },
+  "original_trd": {
+    "id": "TRD-20261127-2BB33FA9",
+    "revision": 4,
+    "scope": {
+      "path": "TRDs/trd_autonomous-goal-pursuit_2026-11-27.md",
+      "sha256": "dd436f919c056f7b0448f31a101ff79b53eb69dabbab3593e4e328d00097d0ae"
+    }
+  },
+  "plan_owner": {
+    "inspected_skip_gates": {
+      "retained_ready_ed": {
+        "category": "unmet_gate",
+        "message": "Task lifecycle changes require the exact plan to be in_progress.",
+        "targets": [
+          "TASK-016",
+          "PLAN-20261127-E866DB7E"
+        ]
+      },
+      "simulated_in_progress_without_other_changes": {
+        "category": "unmet_gate",
+        "message": "Skipping this task requires accepted dispositions for its requirement coverage.",
+        "targets": [
+          "REQ-001",
+          "REQ-009",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-017",
+          "REQ-018",
+          "REQ-022",
+          "REQ-023",
+          "REQ-024"
+        ]
+      }
+    },
+    "phase_dependencies": [
+      "PHASE-005"
+    ],
+    "smallest_scope_disposition": "Use the authorized Plan owner to obtain an approved exact material revision limited to the excluded live app-stop test and its coverage. Retain the recovery feature and every other unwaived criterion. Classify the omitted verification as not_exercised and collect current evidence for the remaining criteria. Rebind the affected Task baseline and dependency only after exact scope approval. A whole-item skip would require broader explicit authority covering all ten linked requirement dispositions.",
+    "tracked_plan_tasks": {
+      "TASK-013": "planned",
+      "TASK-014": "planned",
+      "TASK-015": "planned",
+      "TASK-016": "planned"
+    }
+  },
+  "protected": {
+    "bare_refs": [
+      {
+        "ref": "refs/heads/codex/goal-qualification-restart",
+        "repository": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/task016-restart-delivery.git",
+        "tip": "ba6ece01dc4830ee1f117b1a22de7fc55f3ce1f1"
+      },
+      {
+        "ref": "refs/heads/codex/goal-qualification",
+        "repository": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/qualification-delivery.git",
+        "tip": "06bf87006a56ede2b595f8d11e4a2a07eb2d1b50"
+      },
+      {
+        "ref": "refs/heads/codex/goal-qualification-continuous",
+        "repository": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/qualification-delivery.git",
+        "tip": "3ee41bc07029f68896b57693664cf8ca5a3ad925"
+      }
+    ],
+    "completed_goal_records": [
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/guard-receiver/GOALS/GOAL-QUALIFICATION-D1F10068/goal.json",
+        "sha256": "47372901073c121c62a6a9ad223601bc4bd96d8c8b2df2299aadacefdca3c0b7"
+      },
+      {
+        "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/continuous-receiver/GOALS/GOAL-QUALIFICATION-D1F10068-CONTINUOUS/goal.json",
+        "sha256": "79a2ee9ec583b8b757a15cb294bbafcc84db8bca0f6979a2ff2c8a71958b6226"
+      }
+    ],
+    "main_head": "b383359e44b1104794c0f9406523e2b0d6e1dcfb",
+    "main_staged_entries_sha256": "368d79786c07d6227c577e47ecd6ee362245d69fd1abc9c0e364f4e769bfec2d",
+    "receiver_index": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/work/AUTHORITY-OWNER/restart-receiver/.git/index",
+      "sha256": "719d9c0575829d6b29463f45e4a20088f6fd8642f61afc5f77a7f8008727f836"
+    }
+  },
+  "release_preparation": "The existing traceability and owner preflights are available for release preparation. Exact selected candidate and allowed diff, independent review, current capacity/guard/Collaboration/App and standing article policy owner readbacks, explicit adoption authority and final later preservation inspection remain open.",
+  "result_status": "not_exercised",
+  "retained_evidence": {
+    "deterministic_publication_boundary_replay": {
+      "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-task016-publication-boundary-replay-partial-evidence.json",
+      "sha256": "b320d6cc7a10adf9667211695d6ad417bb4214d5ef5400d1e61ce20f28402f56"
+    },
+    "prepared_restart_receiver": {
+      "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-task016-selected-restart-receiver-preparation.json",
+      "sha256": "cac0ded7c939842db5b63813bea05e5e1b55f91d6e95c8b3fe0c2f6d42d30175"
+    },
+    "prior_same_process_and_release_handoff": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task016-task017-current-qualification-handoff.json",
+      "sha256": "f17aaad246bda68703e9a7da00017eab815b7f9c303582ef2f573372ae23ca75"
+    },
+    "release_capacity_and_owner_readers": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task017-capacity-and-reader-compatibility-preflight.json",
+      "sha256": "70aee2020978293661f62029f984651a4f67e0af0c20f6ecbcc1952cad75d959"
+    },
+    "release_guard_and_collaboration": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task017-guard-and-collaboration-owner-preflight.json",
+      "sha256": "918cb19f78af8c2dd67949d0cbf633eb8c44597e4c0df7c5d3355cedb1f6df4d"
+    },
+    "release_scope_traceability": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/director/task017-structural-and-preservation-preflight.json",
+      "sha256": "30558af810602bb1186c86ee1c57b3e962f0274f641acb516f0e99a1344b6d32"
+    },
+    "release_standing_article_policy": {
+      "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/manager/task017-standing-policy-renewal-preflight.json",
+      "sha256": "4c958437c9fdbef3623eb2eb7a9fca989442ae6bbb50c6dde8b18cc8895d4dd5"
+    },
+    "separate_current_two_cycle_completion": {
+      "path": "Tasks/Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/artifacts/orchestration/goal-task015-continuous-finished-owner-handoff.json",
+      "sha256": "2121612200c6acc697ae0e78211d1cf8c0398a9f38918b3575a3ca622d9dd244"
+    }
+  },
+  "schema_version": 1,
+  "scope_remaining": {
+    "boot": "Fresh-boot qualification remains unexercised.",
+    "native_qualification": "The two completed scientific Goal fixtures and current TASK-015 verification retain their existing status.",
+    "other_controls": "Existing deterministic pause, cancellation and revocation evidence retains its original level. Separate actual controls remain unexercised.",
+    "partial_recovery": "The prior same-process resumption, pre-Goal app reopen and deterministic process replay retain their distinct actual evidence levels.",
+    "release_authority": "The decision changes the selected test only. Other approved behavior, evidence and external authority remain at their current status."
+  },
+  "task": {
+    "before_revision": 203,
+    "before_sha256": "dd51e95c156a3db879af73e61170d0ba06e21c4861d819ae04d21b4308158d31",
+    "execution": "EXEC-GOAL-PLAN-E866DB7E",
+    "generation": 1,
+    "id": "TASK-20261127-D1F10068",
+    "manager_assignment": "GOAL-PLAN-MANAGER",
+    "subtask": "TASK-016",
+    "writer": "/root/goal_plan_manager"
+  },
+  "task_owner": {
+    "binding": "The existing release dependency needs current verification of TASK-016. A user direction artifact carries an exception but does not replace that verification.",
+    "current_subtasks": {
+      "TASK-013": {
+        "sha256": "7e07d2108530aff2f114c82ea63b2b7d20442acd078d8955a92d181b7015277f",
+        "status": "current"
+      },
+      "TASK-014": {
+        "sha256": "6708593130b6646238ad8cf6b63b1bf4a4b168746c37150a6de68274737f9b86",
+        "status": "current"
+      },
+      "TASK-015": {
+        "sha256": "d87ff353567d4251d5dd8a7a0a7c9f6c0e8508da9a8e059d7d54beeeb1a6bace",
+        "status": "current"
+      },
+      "TASK-016": {
+        "code": "ORCH_COMPLETION",
+        "detail": "Subtask verification is stale or absent.",
+        "status": "held"
+      },
+      "TASK-017": {
+        "code": "ORCH_DEPENDENCY_PENDING",
+        "detail": "Dependency is not currently verified.",
+        "status": "held"
+      }
+    },
+    "release_predecessors": [
+      "TASK-013",
+      "TASK-014",
+      "TASK-015",
+      "TASK-016"
+    ]
+  }
+}

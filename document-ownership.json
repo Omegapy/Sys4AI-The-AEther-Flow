@@ -223,6 +223,296 @@
       "interfaces": [
         "Compact English authoring and translation. Route changes through protected project review."
       ]
+    },
+    {
+      "id": "goal-pursuit-policy",
+      "path": "Policies/goal-pursuit.md",
+      "pattern": false,
+      "sha256": "a8cd2b405c5e79c13b94641e3154fdb5283a179215e7fadce88644f91db654b5",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Project-owned goal mode and delegated action boundaries. Changes require protected project review."
+      ]
+    },
+    {
+      "id": "goal-manager-instructions",
+      "path": "Roles/goal-manager/AGENTS.md",
+      "pattern": false,
+      "sha256": "d184466c2ae39e4e95f904cdfd8dd455d532bbed506004574778dca718f53679",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Role owner pair. Read the matching ROLE.md after verified host selection."
+      ]
+    },
+    {
+      "id": "goal-manager-role",
+      "path": "Roles/goal-manager/ROLE.md",
+      "pattern": false,
+      "sha256": "2d09d304973dfd7a0e28821db52841f0b89a228c870014bb6433b63b9d3ba540",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Role owner pair. Explicit host selection and separately admitted current mandate."
+      ]
+    },
+    {
+      "id": "recommendations-formulator-instructions",
+      "path": "Roles/recommendations-formulator/AGENTS.md",
+      "pattern": false,
+      "sha256": "a193e2423bee274d3d2ce0a63e8e7f70ce539c7c3f1594b6006cfd76d725343b",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Role owner pair. Read the matching ROLE.md for the exact child assignment."
+      ]
+    },
+    {
+      "id": "recommendations-formulator-role",
+      "path": "Roles/recommendations-formulator/ROLE.md",
+      "pattern": false,
+      "sha256": "26a60650ff015df59053338b9520b5e45384f3eb16d5485a61427a1c477ee5b2",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Role owner pair. Bounded native recommendation child assignment."
+      ]
+    },
+    {
+      "id": "paired-role-index",
+      "path": "Roles/INDEX.md",
+      "pattern": false,
+      "sha256": null,
+      "class": "generated",
+      "owner": "project",
+      "generator": "role_catalog.reindex",
+      "sources": [
+        "Roles",
+        ".agents/skills/manage-subagent-roles/scripts/role_catalog.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Derived navigation from exact paired role sources. Publish or repair through the role owner."
+      ]
+    },
+    {
+      "id": "goal-skill-entry",
+      "path": ".agents/skills/pursue-goal/SKILL.md",
+      "pattern": false,
+      "sha256": "cd17094a59a19acefc16d31cbff06df71ad16c363c2e171d66eda0546e78e3ac",
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [],
+      "sections": [],
+      "interfaces": [
+        "Explicit goal invocation and host ownership. Change through the current project owner."
+      ]
+    },
+    {
+      "id": "goal-mandate-original",
+      "path": "GOALS/*/mandate.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_state.py",
+        ".agents/skills/pursue-goal/references/goal-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable original mandate. The goal-state owner verifies exact user origin and scope."
+      ]
+    },
+    {
+      "id": "goal-mandate-versions",
+      "path": "GOALS/*/mandates/*.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_state.py",
+        ".agents/skills/pursue-goal/references/goal-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable mandate versions. Only an admitted user amendment can add a successor."
+      ]
+    },
+    {
+      "id": "goal-canonical-state",
+      "path": "GOALS/*/goal.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_state.py",
+        ".agents/skills/pursue-goal/references/goal-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Canonical goal state. Mutate through the current goal-state owner under its exact revision checks."
+      ]
+    },
+    {
+      "id": "goal-cycle-checkpoints",
+      "path": "GOALS/*/cycles/*.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_state.py",
+        ".agents/skills/pursue-goal/references/goal-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable prior checkpoints. Retain the exact goal owner evidence."
+      ]
+    },
+    {
+      "id": "goal-decisions-and-results",
+      "path": "GOALS/*/decisions/*.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_state.py",
+        ".agents/skills/pursue-goal/scripts/goal_authority.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable goal decisions and operation results, including files below decisions/results. Reconcile effects through the original owners."
+      ]
+    },
+    {
+      "id": "goal-recommendation-dispositions",
+      "path": "GOALS/*/recommendations/*.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_recommendations.py",
+        ".agents/skills/pursue-goal/references/recommendation-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable dispositions linked to the current goal. The goal owner verifies the exact submitted version and attributable disposition."
+      ]
+    },
+    {
+      "id": "goal-recommendation-versions",
+      "path": "RECOMMENDATIONS/*/*/*.json",
+      "pattern": true,
+      "sha256": null,
+      "class": "governance",
+      "owner": "project",
+      "generator": null,
+      "sources": [
+        ".agents/skills/pursue-goal/scripts/goal_recommendations.py",
+        ".agents/skills/pursue-goal/references/recommendation-contract.md"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Immutable recommendation versions. The current goal host verifies the exact scoped native child submission before publication."
+      ]
+    },
+    {
+      "id": "goal-readable-view",
+      "path": "GOALS/*/GOAL.md",
+      "pattern": true,
+      "sha256": null,
+      "class": "generated",
+      "owner": "project",
+      "generator": "goal_state.GoalStore.repair_projections",
+      "sources": [
+        "GOALS/*/goal.json",
+        ".agents/skills/pursue-goal/scripts/goal_state.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Derived goal status. Repair through the exact current goal-state owner."
+      ]
+    },
+    {
+      "id": "goal-navigation-index",
+      "path": "GOALS/INDEX.md",
+      "pattern": false,
+      "sha256": null,
+      "class": "generated",
+      "owner": "project",
+      "generator": "goal_state.GoalStore.repair_projections",
+      "sources": [
+        "GOALS/*/goal.json",
+        ".agents/skills/pursue-goal/scripts/goal_state.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Derived goal navigation. Repair through the exact current goal-state owner."
+      ]
+    },
+    {
+      "id": "goal-recommendation-navigation",
+      "path": "RECOMMENDATIONS/*/INDEX.md",
+      "pattern": true,
+      "sha256": null,
+      "class": "generated",
+      "owner": "project",
+      "generator": "goal_recommendations.rebuild_recommendation_indexes",
+      "sources": [
+        "GOALS/*/goal.json",
+        "RECOMMENDATIONS/*/*/*.json",
+        ".agents/skills/pursue-goal/scripts/goal_recommendations.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Derived per-goal recommendation navigation. Preserve submitted bytes and use the current recommendation owner for repair."
+      ]
+    },
+    {
+      "id": "goal-recommendation-index",
+      "path": "RECOMMENDATIONS/INDEX.md",
+      "pattern": false,
+      "sha256": null,
+      "class": "generated",
+      "owner": "project",
+      "generator": "goal_recommendations.rebuild_recommendation_indexes",
+      "sources": [
+        "GOALS/*/goal.json",
+        "RECOMMENDATIONS/*/*/*.json",
+        ".agents/skills/pursue-goal/scripts/goal_recommendations.py"
+      ],
+      "sections": [],
+      "interfaces": [
+        "Derived recommendation navigation. Use the current recommendation owner for repair."
+      ]
     }
   ]
 }

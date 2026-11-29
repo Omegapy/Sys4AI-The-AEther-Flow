@@ -52,6 +52,8 @@ policy across projects.
 
 ## Bootstrap and the real manager
 
+For a cycle under an active, explicitly invoked project goal, read the [delegated Task entry](references/goal-entry.md) before reserving a decision or creating the Task. The goal manager handles bootstrap through the existing Task owner and ends its writes on confirmed activation.
+
 For authorized execution, use a Task created with `orchestration_enabled: true` and
 [orchestration contract](../agent-task/references/orchestration-contract.md).
 Historical schema-1 records remain readable; upgrade only an explicitly selected

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -192,7 +193,7 @@ def verified_packet(cp, row):
     return packet
 
 
-def begin(cp, args):
+def begin(cp, args, *, admission=nullcontext, selected=None):
     repo = cp.repo
     branch, parent = repo.head()
     repo.oid(args.baseline)
@@ -206,6 +207,12 @@ def begin(cp, args):
             "push_selection", "The push invocation requires an explicit remote and ref.")
     require(bool(args.selection) == bool(args.message), "invalid_selection",
             "An exact selection and its approved commit message are supplied together.")
+    with admission():
+        return begin_selected(cp, args, branch, parent, selected)
+
+
+def begin_selected(cp, args, branch, parent, selected):
+    repo = cp.repo
     replay = HISTORICAL_SHEAR if args.replay else None
     previous = cp.state["worktrees"].get(cp.worktree_key)
     transaction = cp.state["git_transaction"]
@@ -232,7 +239,7 @@ def begin(cp, args):
     cp.state["worktrees"][cp.worktree_key] = binding
     cp.save()
     if args.selection:
-        selection = load_json(Path(args.selection))
+        selection = selected if selected is not None else load_json(Path(args.selection))
         require(isinstance(selection.get("entries"), list) and all(isinstance(e, dict) for e in selection["entries"]),
                 "invalid_selection", "The selection requires a list of exact file entries.")
         text_value(args.message, "message", 100_000)
@@ -591,11 +598,13 @@ def overview(cp):
             and not any(item["status"] != "registered" for item in selected)}
 
 
-def push(cp):
+def delivery_context(cp, *, selected_destination=None):
     binding = cp.run_binding()
     require(binding["mode"] == "push", "push_not_requested", "Use a selected push skill invocation to deliver work.")
-    _, head = cp.repo.head()
+    branch, head = cp.repo.head()
     destination = binding["destination"]
+    require(selected_destination is None or destination == selected_destination,
+            "push_selection_changed", "The selected destination differs from the authorized destination.")
     require(not cp.state["git_transaction"], "git_transaction_pending", "Reconcile the saved Git operation before pushing.")
     try:
         resolved, endpoint = resolve_destination(cp.repo, destination["remote"], destination["ref"])
@@ -613,6 +622,17 @@ def push(cp):
         outgoing = cp.repo.descendants(before, head)
     else:
         outgoing = cp.repo.line("rev-list", "--topo-order", "--reverse", head).splitlines()
+    return {"branch": branch, "head": head, "destination": destination, "before": before,
+            "outgoing": outgoing}, endpoint, alias, configuration
+
+
+def push(cp, *, admission=nullcontext, expected=None):
+    binding = cp.run_binding()
+    context, endpoint, alias, configuration = delivery_context(
+        cp, selected_destination=expected["destination"] if expected else None)
+    require(expected is None or expected == context, "push_selection_changed",
+            "The selected branch, destination or actual outgoing range changed before delivery.")
+    head, destination, before, outgoing = (context[k] for k in ("head", "destination", "before", "outgoing"))
     cutoff = cp.state["baseline"]
     # The authorized rollout cutoff covers predecessors and any side history already
     # reachable through it. Each outgoing post-cutoff object needs exact evidence.
@@ -635,15 +655,29 @@ def push(cp):
             pending=held, head=head, destination=destination)
     require(not pending, "push_review_pending", "Complete the required review and knowledge steps for the outgoing range.",
             pending=pending, head=head, destination=destination)
+    with admission():
+        if expected is not None:
+            current, current_endpoint, alias, configuration = delivery_context(
+                cp, selected_destination=destination)
+            require(current == context and current_endpoint == endpoint, "push_selection_changed",
+                    "The selected branch, destination or actual outgoing range changed at admission.")
+        return publish_delivery(cp, binding, context, endpoint, alias, configuration)
+
+
+def publish_delivery(cp, binding, context, endpoint, alias, configuration):
+    head, destination, before, outgoing = (context[k] for k in ("head", "destination", "before", "outgoing"))
+    goal_link = {"goal_intent": cp.goal_intent} if cp.goal_intent is not None else {}
     if before == head:
-        result = {"status": "delivered", "destination": destination, "observed_commit": head, "outgoing": []}
+        result = {"status": "delivered", "destination": destination, "observed_commit": head, "outgoing": [],
+                  **goal_link}
         binding["last_push"] = result
         cp.save()
         return result
     require(cp.repo.head() == (binding["branch"], head), "branch_changed", "The selected branch moved before pushing.")
     require(os.environ.get("GIT_LFS_SKIP_PUSH", "").lower() not in {"1", "true", "yes", "on"},
             "push_hooks_disabled", "Restore the normal Git LFS push hook environment before delivering this range.")
-    journal = {"status": "started", "head": head, "before": before, "destination": destination, "outgoing": outgoing}
+    journal = {"status": "started", "head": head, "before": before, "destination": destination, "outgoing": outgoing,
+               **goal_link}
     binding["last_push"] = journal
     cp.save()
     exit_code = None
@@ -712,47 +746,54 @@ def arguments(argv):
     return parser.parse_args(argv)
 
 
+def checkpoint(project_root):
+    repo = Repository(project_root)
+    identity = load_json(safe_file(repo.root, "project.json"))
+    return Checkpoint(repo, text_value(identity.get("project_id"), "project_id", 200))
+
+
+def execute_locked(cp, args, *, admission=nullcontext, expected_push=None, inputs=None):
+    inputs = inputs or {}
+    if args.command == "begin":
+        return begin(cp, args, admission=admission, selected=inputs.get("selection"))
+    if args.command == "begin-article":
+        from project_commit_article import begin_article
+        return begin_article(cp, args)
+    if args.command == "register-research":
+        from project_commit_research import register_explicit
+        return register_explicit(cp, args, admission=admission, handoff=inputs.get("handoff"))
+    if args.command == "status":
+        return {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
+    if args.command == "next-review":
+        return next_review(cp, args.source)
+    if args.command == "reviewer-start":
+        return reviewer_start(cp, args)
+    if args.command == "record-review":
+        return record_review(cp, args)
+    if args.command == "advance":
+        from project_commit_article import article_for_source
+        if article_for_source(cp, args.source):
+            from project_commit_article_operations import advance
+            return advance(cp, args.source, args.article_authority, memory_request=args.action)
+        require(args.article_authority is None, "article_source_not_selected", "Select an exact accepted article source.")
+        from project_commit_owners import advance
+        return advance(cp, args)
+    if args.command in ("article-policy-adopt", "article-followup"):
+        from project_commit_article_operations import adopt, followup, OntologyError
+        try:
+            owner = adopt if args.command == "article-policy-adopt" else followup
+            return owner(cp, args, admission=admission)
+        except OntologyError as error:
+            raise Hold(error.code, error.message) from error
+    return push(cp, admission=admission, expected=expected_push)
+
+
 def main(argv=None):
     args = arguments(argv)
     try:
-        repo = Repository(args.project_root)
-        identity = load_json(safe_file(repo.root, "project.json"))
-        project = text_value(identity.get("project_id"), "project_id", 200)
-        cp = Checkpoint(repo, project)
+        cp = checkpoint(args.project_root)
         with cp.locked():
-            if args.command == "begin":
-                value = begin(cp, args)
-            elif args.command == "begin-article":
-                from project_commit_article import begin_article
-                value = begin_article(cp, args)
-            elif args.command == "register-research":
-                from project_commit_research import register_explicit
-                value = register_explicit(cp, args)
-            elif args.command == "status":
-                value = {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
-            elif args.command == "next-review":
-                value = next_review(cp, args.source)
-            elif args.command == "reviewer-start":
-                value = reviewer_start(cp, args)
-            elif args.command == "record-review":
-                value = record_review(cp, args)
-            elif args.command == "advance":
-                from project_commit_article import article_for_source
-                if article_for_source(cp, args.source):
-                    from project_commit_article_operations import advance
-                    value = advance(cp, args.source, args.article_authority, memory_request=args.action)
-                else:
-                    require(args.article_authority is None, "article_source_not_selected", "Select an exact accepted article source.")
-                    from project_commit_owners import advance
-                    value = advance(cp, args)
-            elif args.command in ("article-policy-adopt", "article-followup"):
-                from project_commit_article_operations import adopt, followup, OntologyError
-                try:
-                    value = adopt(cp, args) if args.command == "article-policy-adopt" else followup(cp, args)
-                except OntologyError as error:
-                    raise Hold(error.code, error.message) from error
-            else:
-                value = push(cp)
+            value = execute_locked(cp, args)
     except Hold as exc:
         value = exc.result
     except (AttributeError, IndexError, KeyError, ValueError, TypeError, UnicodeError, OSError) as exc:

@@ -437,6 +437,17 @@ class Checkpoint:
         self.project = project
         self.directory = repo.common / STATE_NAME
         self.path = self.directory / "state.json"
+        self.goal_intent = None
+
+    def read_state(self):
+        require(not self.directory.is_symlink(), "unsafe_checkpoint", "The Git checkpoint is a symlink.")
+        self.state = load_json(self.path) if self.path.exists() else {
+            "schema_version": 1, "project": self.project, "baseline": None, "reviews": {},
+            "worktrees": {}, "published_git": [], "git_transaction": None,
+        }
+        require(self.state.get("schema_version") == 1 and self.state.get("project") == self.project,
+                "checkpoint_identity", "The checkpoint belongs to another project or version.")
+        self.worktree_key = str(self.repo.git_dir)
 
     @contextmanager
     def locked(self):
@@ -448,13 +459,7 @@ class Checkpoint:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
                 raise Hold("operation_busy", "Another invocation owns the repository checkpoint.") from exc
-            self.state = load_json(self.path) if self.path.exists() else {
-                "schema_version": 1, "project": self.project, "baseline": None, "reviews": {},
-                "worktrees": {}, "published_git": [], "git_transaction": None,
-            }
-            require(self.state.get("schema_version") == 1 and self.state.get("project") == self.project,
-                    "checkpoint_identity", "The checkpoint belongs to another project or version.")
-            self.worktree_key = str(self.repo.git_dir)
+            self.read_state()
             try:
                 yield
             finally:
@@ -498,6 +503,8 @@ class Checkpoint:
         }
         if review_id is not None:
             transaction["review_id"] = review_id
+        if self.goal_intent is not None:
+            transaction["goal_intent"] = self.goal_intent
         atomic_bytes(directory / "message", message.encode())
         self.state["git_transaction"] = transaction
         self.save()
@@ -542,6 +549,8 @@ class Checkpoint:
             return None
         require(txn["worktree"] == self.worktree_key, "other_worktree",
                 "The saved Git transaction belongs to a different worktree.")
+        require("goal_intent" not in txn or txn["goal_intent"] == self.goal_intent,
+                "goal_recovery_required", "Reconcile this Git transaction under its exact original goal intent.")
         directory = self.dir_for(txn)
         require(file_bytes(directory / "message").decode().strip()
                 and digest(file_bytes(directory / "message")) == txn["message_sha256"],
@@ -609,7 +618,8 @@ class Checkpoint:
                 atomic_bytes(self.repo.index, index_next, mode=mode)
         return {**info, "branch": branch, "kind": txn["kind"], "linked_source": txn["source"],
                 "request": txn["request"], "paths": txn["paths"],
-                **({"linked_review": txn["review_id"]} if "review_id" in txn else {})}
+                **({"linked_review": txn["review_id"]} if "review_id" in txn else {}),
+                **({"goal_intent": txn["goal_intent"]} if "goal_intent" in txn else {})}
 
     def finish_commit(self, rendered):
         txn = self.state["git_transaction"]

@@ -136,6 +136,44 @@ class OrchestrationTests(unittest.TestCase):
         self.event('manager.reserve',self.manager_data('other'),fail='ORCH_DUPLICATE_MANAGER')
         self.event('manager.reconnect',{'assignment_id':'manager1','receipt':self.roster(self.actor,'running')})
         self.event('manager.reconnect',{'assignment_id':'manager1','receipt':self.roster(self.actor,'completed')},fail='ORCH_MANAGER_NOT_LIVE')
+    def test_retained_role_accepts_only_additions_and_fresh_assignment_stays_strict(self):
+        original = self.root / 'Roles/fixture-role'
+        helper = self.root / '.agents/skills/manage-subagent-roles/scripts/role_catalog.py'
+
+        def add_role(name):
+            destination = original.parent / name
+            destination.mkdir()
+            (destination / 'AGENTS.md').write_bytes((original / 'AGENTS.md').read_bytes())
+            content = (original / 'ROLE.md').read_text().replace('fixture-role', name)
+            (destination / 'ROLE.md').write_text(content)
+            return destination
+
+        def catalog_command(*arguments):
+            call = subprocess.run([sys.executable, str(helper), '--repo-root', str(self.root), *arguments],
+                                  capture_output=True, text=True, check=True)
+            return call.stdout
+
+        incumbent = add_role('other-incumbent')
+        catalog_command('reindex')
+        (self.root / 'catalog.json').write_text(catalog_command('list', '--format', 'json'))
+        self.role['catalog'] = self.ref('catalog.json')
+        add_role('new-role')
+        catalog_command('reindex')
+        task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
+        self.define()
+        self.event('assignment.reserve', self.assignment_data('worker1', 'worker'), fail='ORCH_CATALOG_STALE')
+
+        role = incumbent / 'ROLE.md'
+        role.write_text(role.read_text().replace('Bounded deterministic test role only.', 'Use this incumbent only for a changed bounded fixture.'))
+        catalog_command('reindex')
+        with self.assertRaisesRegex(task_state.orch.OrchestrationError, 'fresh matching filesystem catalog'):
+            task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
+
+        shutil.rmtree(incumbent)
+        catalog_command('reindex')
+        with self.assertRaisesRegex(task_state.orch.OrchestrationError, 'fresh matching filesystem catalog'):
+            task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
+
     def test_native_role_and_settings_substitution(self):
         self.define();d=self.assignment_data('worker1','worker');d['role']=copy.deepcopy(self.role);d['role']['role_sha256']='0'*64
         self.event('assignment.reserve',d,fail='ORCH_ROLE_CHANGED')

@@ -13,6 +13,7 @@ import copy
 import dataclasses
 import datetime as dt
 import errno
+import fcntl
 import hashlib
 import json
 import math
@@ -23,7 +24,7 @@ import stat
 import sys
 import unicodedata
 import uuid
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Sequence
 
@@ -294,6 +295,44 @@ class AppError(Exception):
         self.message = message
         self.details = dict(details or {})
         self.exit_code = EXIT_CODES[category]
+
+
+def _goal_bridge():
+    bridge = sys.modules.get("goal_owner_bridge")
+    if bridge is None or not bridge.active():
+        return None
+    installed = Path(__file__).resolve().parents[2] / "agent-task/scripts/goal_owner_bridge.py"
+    if Path(bridge.__file__).resolve() != installed:
+        raise AppError("unmet_gate", "The goal host is bound to a different owner installation.")
+    return bridge
+
+
+@contextmanager
+def _goal_commit(context, operation, arguments, *, current=None, checks=(), proposed=None, original=None):
+    bridge = _goal_bridge()
+    if bridge is None:
+        yield
+        return
+    if arguments is None:
+        raise AppError("unmet_gate", "This plan operation requires its ordinary authority.")
+    catalog = context.plans_root.relative_to(context.project_root).as_posix()
+    try:
+        if current is None:
+            call = bridge.create_call("plan", operation, arguments, catalog)
+        else:
+            call = bridge.existing_call(
+                "plan", operation, current.plan["plan_id"],
+                current.canonical_path.relative_to(context.project_root).as_posix(),
+                current.plan["revision"], current.sha256, arguments,
+                paths=(current.path.relative_to(context.project_root).as_posix(), catalog + "/INDEX.md"),
+            )
+        details = {"before": current.plan if current else None, "after": proposed}
+        if original is not None:
+            details["original"] = original
+        with bridge.commit(context.project_root, call, checks=("current_plan_steward", *checks), details=details):
+            yield
+    except bridge.DelegationError as exc:
+        raise AppError("unmet_gate", str(exc)) from exc
 
 
 class DuplicateKeyError(ValueError):
@@ -1044,6 +1083,13 @@ def read_lock_owner_from_fd(
             os.close(owner_fd)
 
 
+def _serialize_lock_parent(parent_fd):
+    try:
+        fcntl.flock(parent_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as exc:
+        raise AppError("active_lock", "Lock acquisition or recovery is already in progress.") from exc
+
+
 def acquire_lock(lock_path: Path, command: str) -> LockHandle:
     token = uuid.uuid4().hex.upper()
     owner = {
@@ -1060,7 +1106,11 @@ def acquire_lock(lock_path: Path, command: str) -> LockHandle:
     parent_info = os.fstat(parent_fd)
     parent_identity = (parent_info.st_dev, parent_info.st_ino)
     try:
+        _serialize_lock_parent(parent_fd)
         os.mkdir(lock_path.name, 0o700, dir_fd=parent_fd)
+    except AppError:
+        os.close(parent_fd)
+        raise
     except FileExistsError as exc:
         os.close(parent_fd)
         raise AppError(
@@ -1104,6 +1154,9 @@ def acquire_lock(lock_path: Path, command: str) -> LockHandle:
             os.fsync(handle.fileno())
         os.fsync(lock_fd)
         os.fsync(parent_fd)
+        bridge = _goal_bridge()
+        if bridge is not None:
+            bridge.record_owner_lock(lock_path)
     except (Exception, KeyboardInterrupt) as exc:
         if descriptor is not None:
             try:
@@ -7279,6 +7332,8 @@ def mutate_existing_plan(
     command: str,
     action_id: str,
     mutator: Any,
+    goal_arguments: dict[str, Any] | None = None,
+    goal_checks: tuple[str, ...] = (),
 ) -> tuple[dict[str, Any], int]:
     before = select_plan(context, selector)
     validate_expected(before, expected_revision, expected_sha256)
@@ -7328,7 +7383,8 @@ def mutate_existing_plan(
                         status_before=proposal.status_before,
                         status_after=proposal.status_after,
                         summary=proposal.summary,
-                        authority_basis=proposal.authority_basis,
+                        authority_basis=("Current exact delegated goal decision for the existing owner."
+                                         if _goal_bridge() else proposal.authority_basis),
                     )
                 except AppError:
                     raise
@@ -7339,13 +7395,15 @@ def mutate_existing_plan(
                     ) from exc
                 committed: PlanRecord | None = None
                 try:
-                    committed = commit_canonical_with_probe(
-                        context,
-                        canonical_path=current.canonical_path,
-                        plan_directory=current.path,
-                        canonical=canonical,
-                        expected_parent_identity=current.directory_identity,
-                    )
+                    with _goal_commit(context, command, goal_arguments, current=current,
+                                      checks=goal_checks, proposed=proposal.plan):
+                        committed = commit_canonical_with_probe(
+                            context,
+                            canonical_path=current.canonical_path,
+                            plan_directory=current.path,
+                            canonical=canonical,
+                            expected_parent_identity=current.directory_identity,
+                        )
                 except AppError as exc:
                     if not exc.details.get("replacement_completed"):
                         raise
@@ -7554,7 +7612,8 @@ def handle_create(context: Context, args: argparse.Namespace) -> tuple[dict[str,
             status_before=None,
             status_after="draft",
             summary="Created the initial tracked implementation-plan draft.",
-            authority_basis="Current explicit create operation for this project root.",
+            authority_basis=("Current exact delegated goal decision for this project root."
+                             if _goal_bridge() else "Current explicit create operation for this project root."),
         )
     ]
     recompute_phase_statuses(plan)
@@ -7599,12 +7658,13 @@ def handle_create(context: Context, args: argparse.Namespace) -> tuple[dict[str,
         plan_dir = context.plans_root / directory
         committed: PlanRecord | None = None
         try:
-            committed = create_and_commit_new_plan(
-                context,
-                catalog_identity=catalog_handle.parent_identity,
-                directory=directory,
-                canonical=canonical,
-            )
+            with _goal_commit(context, "create", payload, checks=("approved_trd",), proposed=plan):
+                committed = create_and_commit_new_plan(
+                    context,
+                    catalog_identity=catalog_handle.parent_identity,
+                    directory=directory,
+                    canonical=canonical,
+                )
         except AppError as exc:
             if exc.details.get("replacement_completed"):
                 committed_record = committed_record_from_known_bytes(
@@ -7857,7 +7917,8 @@ def handle_rebuild_projections(
     ):
         current = load_plan_record(context, before.path)
         try:
-            changed = write_plan_projections(current)
+            with _goal_projection_commit(context, args, current, "plan"):
+                changed = write_plan_projections(current)
         except AppError as exc:
             changed = [
                 str(item)
@@ -7910,6 +7971,42 @@ def handle_rebuild_projections(
     return outcome, exit_code
 
 
+@contextmanager
+def _goal_projection_commit(context, args, current, scope, payload=None):
+    operand = getattr(args, "goal_repair_input", None)
+    goal = _goal_bridge()
+    if goal is None:
+        if operand is not None:
+            raise AppError("unmet_gate", "Delegated projection repair needs the protected goal host.")
+        yield
+        return
+    if operand is None:
+        raise AppError("unmet_gate", "Supply the exact projection repair decision inputs.")
+    if payload is None:
+        payload = read_input(operand)
+    guard_prohibited_content(payload)
+    required = {"original", "plan_id", "revision", "sha256", "scope", "preimages"}
+    if set(payload) != required or payload["scope"] != scope or payload["plan_id"] != current.plan["plan_id"]:
+        raise AppError("invalid_input", "Delegated projection repair must identify one exact owning plan and scope.")
+    validate_expected(current, payload["revision"], parse_expected_hash(payload["sha256"]))
+    if scope == "plan":
+        paths = projection_paths_for_plan(current.path, current.plan)
+    else:
+        paths = [context.plans_root / "INDEX.md"]
+    observed = {}
+    for path in paths:
+        path = Path(path)
+        ensure_no_symlink_components(context.project_root, path, "generated projection")
+        observed[path.relative_to(context.project_root).as_posix()] = (
+            sha256_bytes(read_local_file_without_symlinks(path, label="generated projection")) if path.is_file() else None
+        )
+    if payload["preimages"] != observed:
+        raise AppError("stale_state", "The actual generated projection preimages changed.")
+    with _goal_commit(context, "recover-projections", payload, current=current,
+                      checks=("owner_projection_readback",), original=payload["original"]):
+        yield
+
+
 def handle_reindex(context: Context, args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     ensure_catalog_for_write(context)
     partial = False
@@ -7919,7 +8016,16 @@ def handle_reindex(context: Context, args: argparse.Namespace) -> tuple[dict[str
     with held_lock(catalog_lock_path(context), "reindex", lambda: outcome):
         records, unmanaged = discover_managed_plans(context)
         try:
-            changed = write_index(context, records)
+            operand = getattr(args, "goal_repair_input", None)
+            current = None
+            payload = None
+            if _goal_bridge() is not None:
+                if operand is None:
+                    raise AppError("unmet_gate", "Supply the exact projection repair decision inputs.")
+                payload = read_input(operand)
+                current = select_plan(context, payload.get("plan_id"))
+            with _goal_projection_commit(context, args, current, "catalog", payload):
+                changed = write_index(context, records)
         except AppError as exc:
             if not exc.details.get("replacement_completed"):
                 raise
@@ -8156,6 +8262,7 @@ def handle_update(context: Context, args: argparse.Namespace) -> tuple[dict[str,
         command="update",
         allowed_patch_fields=BASELINE_PATCH_FIELDS,
     )
+    confirmed = confirmed or _goal_bridge() is not None
     validate_patch_value_types(patch, BASELINE_PATCH_TYPES, "update")
 
     def mutate(current: PlanRecord) -> ProposedMutation | None:
@@ -8214,6 +8321,8 @@ def handle_update(context: Context, args: argparse.Namespace) -> tuple[dict[str,
         command="update",
         action_id="TO-IP-004",
         mutator=mutate,
+        goal_arguments=payload,
+        goal_checks=("current_source_baseline",),
     )
 
 
@@ -8284,6 +8393,8 @@ def handle_update_phase(context: Context, args: argparse.Namespace) -> tuple[dic
         command="update-phase",
         action_id="TO-IP-005",
         mutator=mutate,
+        goal_arguments={"phase_id": args.phase_id, "input": payload},
+        goal_checks=("current_source_baseline",),
     )
 
 
@@ -8528,6 +8639,7 @@ def handle_update_task(context: Context, args: argparse.Namespace) -> tuple[dict
         command="update-task",
         allowed_patch_fields=TASK_PATCH_FIELDS,
     )
+    confirmed = confirmed or _goal_bridge() is not None
     validate_patch_value_types(patch, TASK_PATCH_TYPES, "update-task")
 
     def mutate(current: PlanRecord) -> ProposedMutation | None:
@@ -8598,6 +8710,8 @@ def handle_update_task(context: Context, args: argparse.Namespace) -> tuple[dict
         command="update-task",
         action_id="TO-IP-006",
         mutator=mutate,
+        goal_arguments={"task_id": args.task_id, "input": payload},
+        goal_checks=("current_task_evidence",),
     )
 
 
@@ -8629,6 +8743,7 @@ def handle_record_evidence(
             "invalid_input",
             f"record-evidence input has {len(unknown)} unsupported field(s).",
         )
+    goal_arguments = {"target_id": args.target_id, "input": dict(payload)}
     authority = payload.pop(
         "authority_basis", "Current explicit evidence-recording instruction."
     )
@@ -8707,6 +8822,8 @@ def handle_record_evidence(
         command="record-evidence",
         action_id="TO-IP-007",
         mutator=mutate,
+        goal_arguments=goal_arguments,
+        goal_checks=("current_evidence_readback",),
     )
 
 
@@ -8716,7 +8833,8 @@ def handle_set_status(context: Context, args: argparse.Namespace) -> tuple[dict[
         raise AppError("invalid_input", "--reason must be concise and nonblank.")
     if is_readiness_placeholder(args.reason):
         raise AppError("invalid_input", "--reason cannot be placeholder text.")
-    if not args.confirmed:
+    delegated = _goal_bridge() is not None
+    if not args.confirmed and not delegated:
         raise AppError("unmet_gate", "Plan lifecycle changes require --confirmed.")
 
     def mutate(current: PlanRecord) -> ProposedMutation | None:
@@ -8751,7 +8869,7 @@ def handle_set_status(context: Context, args: argparse.Namespace) -> tuple[dict[
                     "unmet_gate",
                     "Execution cannot start from a plan whose validation is not pass.",
                 )
-        if old_status == "completed" and new_status == "in_progress" and not args.confirmed:
+        if old_status == "completed" and new_status == "in_progress" and not args.confirmed and not delegated:
             raise AppError("unmet_gate", "Reopening a completed plan requires confirmation.")
         if new_status == "completed":
             blockers = completion_findings(current.plan)
@@ -8845,6 +8963,11 @@ def handle_set_status(context: Context, args: argparse.Namespace) -> tuple[dict[
             ),
         )
 
+    checks = {
+        "ready": ("approved_trd", "plan_baseline_review"),
+        "in_progress": ("approved_trd", "plan_execution_authority"),
+        "completed": ("completed_task", "scientific_review", "independent_plan_assessment", "delivery_readback"),
+    }
     return mutate_existing_plan(
         context,
         selector=args.selector,
@@ -8853,6 +8976,8 @@ def handle_set_status(context: Context, args: argparse.Namespace) -> tuple[dict[
         command="set-status",
         action_id="TO-IP-008",
         mutator=mutate,
+        goal_arguments={"status": args.status_value, "reason": args.reason},
+        goal_checks=checks.get(args.status_value, ("plan_lifecycle",)),
     )
 
 
@@ -8872,12 +8997,28 @@ def _pid_is_active(owner: Mapping[str, Any]) -> bool | None:
     return True
 
 
-def _remove_reviewed_lock(lock_path: Path, token: str) -> bool:
+def goal_lock_transaction(context, record=None):
+    if record is None:
+        records, unmanaged = discover_managed_plans(context)
+        folders = [context.plans_root, *(item.path for item in records)]
+    else:
+        records = [load_plan_record(context, record.path)]
+        folders = [record.path]
+        unmanaged = []
+    if any(path.name.endswith(".tmp") or ".tmp-" in path.name
+           for folder in folders for path in folder.iterdir()):
+        raise AppError("active_lock", "Inspect preserved plan temporary files before releasing this lock.")
+    return {"plans": {item.plan["plan_id"]: item.sha256 for item in records},
+            "unmanaged": sorted(unmanaged)}
+
+
+def _remove_reviewed_lock(lock_path: Path, token: str, *, goal=None) -> bool:
     parent_fd = open_directory_without_symlinks(
         lock_path.parent, label="reviewed-lock parent"
     )
     lock_fd: int | None = None
     try:
+        _serialize_lock_parent(parent_fd)
         parent_info = os.fstat(parent_fd)
         parent_identity = (parent_info.st_dev, parent_info.st_ino)
         try:
@@ -8936,6 +9077,19 @@ def _remove_reviewed_lock(lock_path: Path, token: str) -> bool:
                 "unsafe_or_corrupt",
                 "The reviewed lock path changed before removal; it was preserved.",
             )
+        if goal is not None:
+            context, record, payload, release = goal
+            bridge = _goal_bridge()
+            lock_id = record.plan["plan_id"] if record else "plan-catalog-lock"
+            try:
+                transaction = goal_lock_transaction(context, record)
+                with bridge.recover_owner_lock(context.project_root, "plan", lock_path, lock_id, payload,
+                                               transaction=transaction) as remove:
+                    _ontology_checkpoint(targets=False)
+                    release.update(remove())
+                return True
+            except bridge.DelegationError as exc:
+                raise AppError("active_lock", str(exc)) from exc
         released_name = f"{lock_path.name}.released-{token}"
         released_path = lock_path.parent / released_name
         removal_completed = False
@@ -9294,12 +9448,15 @@ def catalog_path_is_absent(context: Context) -> bool:
 
 
 def handle_reconcile(context: Context, args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    if not args.confirmed:
+    goal = _goal_bridge()
+    if not args.confirmed and goal is None:
         raise AppError("unmet_gate", "reconcile requires --confirmed.")
     payload = read_input(args.input)
     guard_prohibited_content(payload)
     action = payload.get("action")
     scope = payload.get("scope", "plan")
+    if goal and action != "remove_abandoned_lock":
+        raise AppError("unmet_gate", "This repair requires its existing ordinary owner authority.")
     if not isinstance(action, str) or not isinstance(scope, str):
         raise AppError("invalid_input", "Recovery action and scope must be strings.")
     if scope not in {"plan", "catalog"}:
@@ -9342,7 +9499,9 @@ def handle_reconcile(context: Context, args: argparse.Namespace) -> tuple[dict[s
         )
 
     if action == "remove_abandoned_lock":
-        allowed = {"action", "scope", "token"}
+        allowed = {"action", "scope", "token"} | ({"lock_proof"} if goal else set())
+        if goal and "lock_proof" not in payload:
+            raise AppError("unmet_gate", "Delegated recovery requires the exact lock proof.")
         unknown = set(payload) - allowed
         if unknown:
             raise AppError("invalid_input", "Lock recovery input has unsupported fields.")
@@ -9366,8 +9525,13 @@ def handle_reconcile(context: Context, args: argparse.Namespace) -> tuple[dict[s
             # Validate every managed canonical record before removing the lock;
             # recovery must not expose an already-corrupt catalog to writers.
             discover_managed_plans(context)
+        release = {}
+        selected = (context, record, payload, release) if goal else None
+        acquire_catalog = held_lock(catalog_lock_path(context), "reconcile") if goal and record else nullcontext()
         try:
-            changed = _remove_reviewed_lock(lock_path, token)
+            with acquire_catalog:
+                changed = (_remove_reviewed_lock(lock_path, token, goal=selected) if goal
+                           else _remove_reviewed_lock(lock_path, token))
         except AppError as exc:
             if not exc.details.get("removal_completed"):
                 raise
@@ -9424,16 +9588,17 @@ def handle_reconcile(context: Context, args: argparse.Namespace) -> tuple[dict[s
                     ),
                     EXIT_CODES["io_error"],
                 )
+        sync_pending = release.get("status") == "release_sync_pending"
         return (
             make_envelope(
                 context,
                 "reconcile",
-                status="ok" if changed else "no_op",
+                status="partial" if sync_pending else ("ok" if changed else "no_op"),
                 mutation=changed,
                 receipt=receipt_for(record),
-                data={"action": action, "scope": scope, "target": str(lock_path)},
+                data={"action": action, "scope": scope, "target": str(lock_path), **release},
             ),
-            0,
+            EXIT_CODES["io_error"] if sync_pending else 0,
         )
     if action == "remove_released_lock":
         allowed = {"action", "scope", "relative_name", "token", "owner_sha256"}
@@ -9876,7 +10041,7 @@ def build_parser() -> JsonArgumentParser:
     add_stale_arguments(set_status)
     set_status.add_argument("--status", dest="status_value", choices=sorted(PLAN_STATES), required=True)
     set_status.add_argument("--reason", required=True)
-    set_status.add_argument("--confirmed", action="store_true", required=True)
+    set_status.add_argument("--confirmed", action="store_true", required=_goal_bridge() is None)
 
     validate = subparsers.add_parser("validate", help="Validate one plan or the managed catalog.")
     validate.add_argument("selector", nargs="?")
@@ -9885,13 +10050,15 @@ def build_parser() -> JsonArgumentParser:
         "rebuild-projections", help="Rebuild one plan's generated Markdown only."
     )
     rebuild.add_argument("selector")
+    rebuild.add_argument("--goal-repair-input")
 
-    subparsers.add_parser("reindex", help="Rebuild the generated catalog index only.")
+    reindex = subparsers.add_parser("reindex", help="Rebuild the generated catalog index only.")
+    reindex.add_argument("--goal-repair-input")
 
     reconcile = subparsers.add_parser("reconcile", help="Apply one reviewed bounded recovery.")
     reconcile.add_argument("selector")
     reconcile.add_argument("--input", required=True, help="JSON file or - for standard input.")
-    reconcile.add_argument("--confirmed", action="store_true", required=True)
+    reconcile.add_argument("--confirmed", action="store_true", required=_goal_bridge() is None)
     return parser
 
 

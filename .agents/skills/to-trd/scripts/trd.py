@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 import hashlib
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,50 @@ import tempfile
 import unicodedata
 import uuid
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+
+def _goal_bridge():
+    bridge = sys.modules.get('goal_owner_bridge')
+    if bridge is None or not bridge.active():
+        return None
+    installed = Path(__file__).resolve().parents[2] / 'agent-task/scripts/goal_owner_bridge.py'
+    if Path(bridge.__file__).resolve() != installed:
+        raise TrdError(8, 'lifecycle', 'The goal host is bound to a different owner installation.')
+    return bridge
+
+
+@contextmanager
+def _catalog_lock_gate(folder):
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise TrdError(7, 'busy', 'Catalog lock acquisition or recovery is already in progress.') from exc
+        yield
+    finally:
+        os.close(fd)
+
+
+@contextmanager
+def _goal_commit(root, operation, arguments, *, current=None, checks=(), details=None):
+    bridge = _goal_bridge()
+    if bridge is None:
+        yield
+        return
+    require(operation is not None, 'This TRD operation requires its ordinary authority.', 8, 'lifecycle')
+    try:
+        if current is None:
+            call = bridge.create_call('trd', operation, arguments, 'TRDs')
+        else:
+            call = bridge.existing_call(
+                'trd', operation, current.meta['trd_id'], current.path.relative_to(root).as_posix(),
+                current.meta['revision'], current.sha256, arguments, paths=('TRDs/INDEX.md',))
+        with bridge.commit(root, call, checks=checks, details=details):
+            yield
+    except bridge.DelegationError as exc:
+        raise TrdError(8, 'lifecycle', str(exc)) from exc
+
 
 SCHEMA_VERSION = 2
 MAX_BYTES = 1_048_576
@@ -537,25 +582,40 @@ class Store:
             self.folder.mkdir(exist_ok=True)
         require(self.folder.exists(), 'TRDs is not initialized.', 3, 'not_found')
         self._check_folder()
-        try:
-            self.lock_path.mkdir()
-        except FileExistsError:
-            self._busy_check()
-            raise TrdError(7, 'busy', 'Catalog lock could not be acquired.') from None
         owner = self.lock_path / 'owner.json'
+        acquired = False
         try:
-            owner.write_text(json.dumps({'process_id': os.getpid(), 'acquired_at': now(self.timezone), 'command': command},
-                                        indent=2) + '\n', encoding='utf-8')
+            with _catalog_lock_gate(self.folder):
+                try:
+                    self.lock_path.mkdir()
+                except FileExistsError:
+                    self._busy_check()
+                    raise TrdError(7, 'busy', 'Catalog lock could not be acquired.') from None
+                acquired = True
+                with owner.open('x', encoding='utf-8') as handle:
+                    json.dump({'process_id': os.getpid(), 'acquired_at': now(self.timezone), 'command': command},
+                              handle, indent=2)
+                    handle.write('\n')
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                bridge = _goal_bridge()
+                if bridge is not None:
+                    try:
+                        bridge.record_owner_lock(self.lock_path)
+                    except bridge.DelegationError as exc:
+                        raise TrdError(8, 'lifecycle', str(exc)) from exc
             self._check_file(self.folder / 'INDEX.md')
             _ontology_checkpoint()
             yield
         finally:
-            try:
-                if owner.exists() and not owner.is_symlink():
-                    owner.unlink()
-                self.lock_path.rmdir()
-            except OSError:
-                self.cleanup_warnings.append(f'Lock cleanup needs inspection: {self.lock_path}')
+            if acquired:
+                try:
+                    with _catalog_lock_gate(self.folder):
+                        if owner.exists() and not owner.is_symlink():
+                            owner.unlink()
+                        self.lock_path.rmdir()
+                except (OSError, TrdError):
+                    self.cleanup_warnings.append(f'Lock cleanup needs inspection: {self.lock_path}')
 
     def atomic_write(self, path: Path, text: str, expected: str | None = None, new: bool = False) -> None:
         """Publish one file atomically; the caller holds the cooperative catalog lock."""
@@ -585,10 +645,13 @@ class Store:
                 'A lowercase SHA-256 from show is required.')
         require(record.sha256 == expected, 'Stale document hash; reread and reconsider the edit.', 6, 'stale')
 
-    def _commit(self, meta: dict, body: str, path: Path, records: list[Record], expected: str | None = None) -> dict:
+    def _commit(self, meta: dict, body: str, path: Path, records: list[Record], expected: str | None = None,
+                *, operation=None, arguments=None, current=None, checks=()) -> dict:
         raw = render_document(meta, body)
         committed = parse_document(path, raw.encode('utf-8'))
-        self.atomic_write(path, raw, expected=expected, new=expected is None)
+        with _goal_commit(self.root, operation, arguments, current=current, checks=checks,
+                          details={'before': current, 'after': committed}):
+            self.atomic_write(path, raw, expected=expected, new=expected is None)
         receipt = committed.summary()
         updated = [r for r in records if r.path != path] + [committed]
         try:
@@ -627,8 +690,10 @@ class Store:
             meta = dict(schema_version=SCHEMA_VERSION, trd_id=identifier, title=title, slug=slug,
                         created_at=created, updated_at=created, status='draft', revision=1,
                         last_action_id=ACTIONS['create'],
-                        status_reason='Created as a draft from an explicit user request.')
-            result = self._commit(meta, body, path, records)
+                        status_reason=('Created as a draft under the current delegated goal decision.'
+                                       if _goal_bridge() else 'Created as a draft from an explicit user request.'))
+            result = self._commit(meta, body, path, records, operation='create', arguments=payload,
+                                  checks=('current_recommendation',))
         result['warnings'].extend(self.cleanup_warnings)
         return result
 
@@ -662,7 +727,8 @@ class Store:
                     meta['status_reason'] = 'Document content or title revised; the requirements baseline needs renewed review.'
                 meta.update(title=title, updated_at=now(self.timezone, meta['updated_at']),
                             revision=meta['revision']+1, last_action_id=ACTIONS['update'])
-                result = self._commit(meta, body, record.path, records, expected)
+                result = self._commit(meta, body, record.path, records, expected, operation='update',
+                                      arguments=payload, current=record, checks=('current_recommendation',))
                 result['scope_changed'] = changed_scope
         result['warnings'].extend(self.cleanup_warnings)
         return result
@@ -671,7 +737,8 @@ class Store:
         require(status in STATUSES, 'Unknown target status.')
         text_value(reason, 'reason', 1024)
         secret_guard(reason)
-        require(confirmed is True, 'Explicit user confirmation must be attested with --confirmed.', 8, 'lifecycle')
+        require(confirmed is True or _goal_bridge() is not None,
+                'Explicit user confirmation must be attested with --confirmed.', 8, 'lifecycle')
         with self.locked(command='set-status'):
             records = self._scan()
             record = self.resolve(selector, records)
@@ -694,7 +761,10 @@ class Store:
                 meta = dict(record.meta, status=status, status_reason=reason.strip(),
                             updated_at=now(self.timezone, record.meta['updated_at']),
                             revision=record.meta['revision']+1, last_action_id=action)
-                result = self._commit(meta, record.body, record.path, records, expected)
+                checks = ('trd_baseline_review',) if status == 'trd_done' else ('trd_lifecycle',)
+                result = self._commit(meta, record.body, record.path, records, expected,
+                                      operation='set-status', arguments={'status': status, 'reason': reason},
+                                      current=record, checks=checks)
         result['warnings'].extend(self.cleanup_warnings)
         return result
 
@@ -738,15 +808,55 @@ class Store:
         result['warnings'].extend(self.cleanup_warnings)
         return result
 
-    def reindex(self) -> dict:
+    def goal_lock_transaction(self):
+        self._check_folder()
+        if any(self.folder.glob('.to-trd-tmp-*')):
+            raise TrdError(7, 'busy', 'Inspect preserved TRD temporary files before releasing this lock.')
+        records = self._scan()
+        index = self.folder / 'INDEX.md'
+        self._check_file(index)
+        return {'documents': {record.meta['trd_id']: record.sha256 for record in records},
+                'index_sha256': digest(index.read_bytes()) if index.is_file() else None}
+
+    def reindex(self, *, recovery=None) -> dict:
+        bridge = _goal_bridge()
+        if recovery is not None:
+            require(bridge is not None and isinstance(recovery, dict),
+                    'Delegated TRD recovery requires the exact owner evidence.', 8, 'lifecycle')
+        if recovery is not None and set(recovery) == {'lock_proof'}:
+            self._check_folder()
+            try:
+                with _catalog_lock_gate(self.folder):
+                    transaction = self.goal_lock_transaction()
+                    with bridge.recover_owner_lock(self.root, 'trd', self.lock_path, 'trd-catalog-lock',
+                                                   recovery, transaction=transaction) as remove:
+                        _ontology_checkpoint(targets=False)
+                        released = remove()
+                return {**released, 'mutated': True, 'index_updated': False, 'warnings': []}
+            except bridge.DelegationError as exc:
+                raise TrdError(7, 'busy', str(exc)) from exc
         with self.locked(initialize=True, command='reindex'):
             records = self._scan()
             index = self.folder / 'INDEX.md'
             self._check_file(index)
             rendered = render_index(records)
-            unchanged = index.exists() and index.read_bytes() == rendered.encode('utf-8')
+            before = index.read_bytes() if index.is_file() else None
+            unchanged = before == rendered.encode('utf-8')
+            if bridge is not None:
+                require(isinstance(recovery, dict) and set(recovery) == {
+                    'original', 'document_id', 'document_sha256', 'index_sha256',
+                }, 'TRD projection repair requires exact current evidence.', 8, 'lifecycle')
+                selected = self.resolve(recovery['document_id'], records)
+                self._expect(selected, recovery['document_sha256'])
+                require(recovery['index_sha256'] == (digest(before) if before is not None else None),
+                        'The actual projection preimage changed.', 6, 'stale')
             if not unchanged:
-                self.atomic_write(index, rendered)
+                if bridge is None:
+                    self.atomic_write(index, rendered)
+                else:
+                    with _goal_commit(self.root, 'recover-projections', recovery, current=selected,
+                                      checks=('owner_projection_readback',), details={'original': recovery['original']}):
+                        self.atomic_write(index, rendered)
             result = {'status': 'no_op' if unchanged else 'ok', 'mutated': not unchanged,
                       'index_updated': True, 'document_count': len(records), 'warnings': []}
         result['warnings'].extend(self.cleanup_warnings)

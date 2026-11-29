@@ -1,0 +1,37 @@
+{
+  "git_heads": {
+    "bare": "8498f968e66dafec8d3b5b6c3dbc5cfa4074a861",
+    "live": "b383359e44b1104794c0f9406523e2b0d6e1dcfb",
+    "receiver": "8498f968e66dafec8d3b5b6c3dbc5cfa4074a861"
+  },
+  "observed_at": "2026-11-28T20:09:11.181830+00:00",
+  "passed": 15,
+  "protected_files_verified": 25,
+  "receiving_receipt": {
+    "path": "Verification/autonomous-goal-pursuit/TASK-20261127-D1F10068/director/task-capacity-r149/cycle-contract-reviewed-receiving-readback.json",
+    "sha256": "61e8fb66fcbf23d1984524f6f95d5d34cfa6c9415c7ace777485ce4431b517c4"
+  },
+  "runner": ".venv/bin/python -B -m unittest discover -s .agents/skills/pursue-goal/tests",
+  "scope": "Deterministic local receiver regressions after the reviewed one-file documentation installation.",
+  "stage_entry_digests": {
+    "live": "368d79786c07d6227c577e47ecd6ee362245d69fd1abc9c0e364f4e769bfec2d",
+    "receiver": "06de1e11316db47a00c4aa7bb5480b9de10a333a7180dd426ff84bfda3251d30"
+  },
+  "tests": [
+    {
+      "expected": 12,
+      "output": "test_failed_gate_stale_evidence_and_bounded_successor (test_goal_cycle.CycleTests.test_failed_gate_stale_evidence_and_bounded_successor) ... ok\ntest_inspection_and_wrong_user_event_do_not_admit_work (test_goal_cycle.CycleTests.test_inspection_and_wrong_user_event_do_not_admit_work) ... ok\ntest_new_native_reservation_requires_binding_and_preserves_legacy_no_effect (test_goal_cycle.CycleTests.test_new_native_reservation_requires_binding_and_preserves_legacy_no_effect) ... ok\ntest_retry_backoff_and_unchanged_failure_hold (test_goal_cycle.CycleTests.test_retry_backoff_and_unchanged_failure_hold) ... ok\ntest_stop_resume_and_reconcile_same_admitted_git_effect (test_goal_cycle.CycleTests.test_stop_resume_and_reconcile_same_admitted_git_effect) ... ok\ntest_two_cycles_registered_research_closeout_and_independent_final_verdict (test_goal_cycle.CycleTests.test_two_cycles_registered_research_closeout_and_independent_final_verdict) ... ok\ntest_exact_live_source_shape_and_closed_turn (test_goal_cycle.NativeSourceTests.test_exact_live_source_shape_and_closed_turn) ... ok\ntest_role_catalog_modes_and_invalid_responses (test_goal_cycle.NativeSourceTests.test_role_catalog_modes_and_invalid_responses) ... ok\ntest_ambiguous_mismatched_and_stale_encrypted_bindings_hold (test_goal_cycle.RecordedNativeLaunchTests.test_ambiguous_mismatched_and_stale_encrypted_bindings_hold) ... ok\ntest_encrypted_ack_reopens_original_roster_after_followup_and_new_session (test_goal_cycle.RecordedNativeLaunchTests.test_encrypted_ack_reopens_original_roster_after_followup_and_new_session) ... ok\ntest_plaintext_uses_original_exact_arguments_digest (test_goal_cycle.RecordedNativeLaunchTests.test_plaintext_uses_original_exact_arguments_digest) ... ok\ntest_predecessor_plaintext_reopens_its_original_read_and_assignment_proof (test_goal_cycle.RecordedNativeLaunchTests.test_predecessor_plaintext_reopens_its_original_read_and_assignment_proof) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 29.105s\n\nOK\n",
+      "pattern": "test_goal_cycle.py",
+      "returncode": 0,
+      "selection": "native cycle"
+    },
+    {
+      "expected": 3,
+      "filter": "plan",
+      "output": "test_plan_requires_current_approved_source_and_separate_execution (test_goal_owner_integration.OwnerIntegrationTests.test_plan_requires_current_approved_source_and_separate_execution) ... ok\ntest_task_creation_reopens_in_progress_plan_and_publishes_schema_two (test_goal_owner_integration.OwnerIntegrationTests.test_task_creation_reopens_in_progress_plan_and_publishes_schema_two) ... ok\ntest_task_creation_requires_exact_executing_plan (test_goal_owner_integration.OwnerIntegrationTests.test_task_creation_requires_exact_executing_plan) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 1.147s\n\nOK\n",
+      "pattern": "test_goal_owner_integration.py",
+      "returncode": 0,
+      "selection": "Plan owner integration"
+    }
+  ]
+}

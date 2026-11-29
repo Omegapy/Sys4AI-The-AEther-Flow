@@ -13,6 +13,7 @@ import base64
 import importlib.util
 import contextlib
 import datetime as dt
+import fcntl
 import hashlib
 import json
 import os
@@ -129,6 +130,8 @@ MIGRATION_CAPACITY_POLICY_SHA256 = "a70d387e2159c19a5bb076d0642089f3b1fed8a6edf7
 MIGRATION_CAPACITY_TASK_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 EDITION_CAPACITY_POLICY_SHA256 = "c2fa990673d40b801d5c1211ec798c004d65c4d6a1189f7bed330045a36bb837"
 EDITION_CAPACITY_TASK_FOLDER = "Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8"
+GOAL_PLAN_CAPACITY_POLICY_SHA256 = "25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd"
+GOAL_PLAN_CAPACITY_TASK_FOLDER = "Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068"
 MAX_RESPONSE_BYTES = 250_000
 MAX_NAME = 300
 MAX_DESCRIPTION = 20_000
@@ -160,6 +163,46 @@ class TaskError(Exception):
         finding: dict[str, Any] = {"code": self.code, "message": self.message}
         finding.update(self.details)
         return finding
+
+
+_GOAL_BOOTSTRAP = {
+    "manager.reserve": ("manager-reserve", ("plan_execution_authority", "actual_native_roster")),
+    "manager.receipt": ("manager-receipt", ("actual_native_launch_receipt",)),
+    "manager.activate": ("manager-activate", ("actual_native_launch_receipt", "current_manager_role_reads")),
+}
+
+
+def _goal_bridge():
+    bridge = sys.modules.get("goal_owner_bridge")
+    if bridge is None or not bridge.active():
+        return None
+    if Path(bridge.__file__).resolve() != Path(__file__).resolve().with_name("goal_owner_bridge.py"):
+        raise TaskError(EXIT_LIFECYCLE, "GOAL_OWNER", "The goal host binds a different owner installation.")
+    return bridge
+
+
+@contextlib.contextmanager
+def _goal_commit(project_root, tasks_root, operation, arguments, *, state=None, folder=None,
+                 checks=(), details=None):
+    bridge = _goal_bridge()
+    if bridge is None:
+        yield
+        return
+    catalog = tasks_root.relative_to(project_root).as_posix()
+    try:
+        if state is None:
+            call = bridge.create_call("task", operation, arguments, catalog)
+        else:
+            path = folder / "task.json"
+            call = bridge.existing_call(
+                "task", operation, state["task_id"], path.relative_to(project_root).as_posix(),
+                state["revision"], hashlib.sha256(path.read_bytes()).hexdigest(), arguments,
+                paths=(folder.relative_to(project_root).as_posix(), catalog + "/INDEX.md"),
+            )
+        with bridge.commit(project_root, call, checks=checks, details=details):
+            yield
+    except bridge.DelegationError as exc:
+        raise TaskError(EXIT_LIFECYCLE, "GOAL_OWNER", str(exc)) from exc
 
 
 def orchestration_call(fn, *args, **kwargs):
@@ -496,6 +539,8 @@ def capacity_policy(folder: Path | None) -> dict[str, Any] | None:
         filename, expected, task_id = ("task-capacity-TASK-20261010-66C3AADA.json", MIGRATION_CAPACITY_POLICY_SHA256, "TASK-20261010-66C3AADA")
     elif folder.name == EDITION_CAPACITY_TASK_FOLDER:
         filename, expected, task_id = ("task-capacity-TASK-20261115-13533EC8-round-eight-science-g3.json", EDITION_CAPACITY_POLICY_SHA256, "TASK-20261115-13533EC8")
+    elif folder.name == GOAL_PLAN_CAPACITY_TASK_FOLDER:
+        filename, expected, task_id = ("task-capacity-TASK-20261127-D1F10068.json", GOAL_PLAN_CAPACITY_POLICY_SHA256, "TASK-20261127-D1F10068")
     else:
         return None
     path = Path(__file__).resolve().parent.parent / "assets" / filename
@@ -872,7 +917,8 @@ def read_transaction_intent(path: Path, tasks_root: Path) -> tuple[dict[str, Any
         raise TaskError(EXIT_INTEGRITY, "TRANSACTION_INTENT_SCHEMA", "Transaction intent path is invalid.")
     check_regular_file(path, "transaction intent")
     selected = {}
-    for name in (CAPACITY_TASK_FOLDER, MIGRATION_CAPACITY_TASK_FOLDER, EDITION_CAPACITY_TASK_FOLDER):
+    for name in (CAPACITY_TASK_FOLDER, MIGRATION_CAPACITY_TASK_FOLDER, EDITION_CAPACITY_TASK_FOLDER,
+                 GOAL_PLAN_CAPACITY_TASK_FOLDER):
         folder = tasks_root / name
         entry = capacity_policy(folder) if folder.is_dir() else None
         if entry is not None:
@@ -1992,6 +2038,20 @@ def ensure_runtime_directories(tasks_root: Path) -> tuple[Path, Path]:
 
 
 @contextlib.contextmanager
+def _task_lock_gate(locks):
+    fd = os.open(locks, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise TaskError(EXIT_LOCK, "LOCK_CONFLICT", "Task lock acquisition or recovery is already in progress.",
+                            recovery_required=True) from exc
+        yield
+    finally:
+        os.close(fd)
+
+
+@contextlib.contextmanager
 def acquire_lock(
     tasks_root: Path,
     lock_name: str,
@@ -2002,40 +2062,38 @@ def acquire_lock(
 ) -> Iterator[Path]:
     locks, _ = ensure_runtime_directories(tasks_root)
     lock_dir = locks / f"{lock_name}.lock"
-    if lock_dir.exists():
-        owner = read_lock_owner(lock_dir) if lock_dir.is_dir() and not lock_dir.is_symlink() else {"owner_state": "unsafe"}
-        raise TaskError(
-            EXIT_LOCK,
-            "LOCK_CONFLICT",
-            "Task ledger lock could not be acquired.",
-            details={"lock": str(lock_dir), "owner": owner},
-            recovery_required=True,
-        )
+    acquired = False
     try:
-        lock_dir.mkdir(mode=0o700)
-    except FileExistsError as exc:
-        raise TaskError(EXIT_LOCK, "LOCK_CONFLICT", "Task ledger lock was acquired by another writer.", recovery_required=True) from exc
-    owner = {
-        "operation_id": operation_id,
-        "command": command,
-        "task_id": task_id,
-        "acquired_at": now_local(),
-        "process_id": os.getpid(),
-    }
-    try:
-        atomic_write_json(lock_dir / "owner.json", owner)
+        with _task_lock_gate(locks):
+            try:
+                lock_dir.mkdir(mode=0o700)
+            except FileExistsError as exc:
+                owner = read_lock_owner(lock_dir) if lock_dir.is_dir() and not lock_dir.is_symlink() else {"owner_state": "unsafe"}
+                raise TaskError(EXIT_LOCK, "LOCK_CONFLICT", "Task ledger lock could not be acquired.",
+                                details={"lock": str(lock_dir), "owner": owner}, recovery_required=True) from exc
+            acquired = True
+            owner = {"operation_id": operation_id, "command": command, "task_id": task_id,
+                     "acquired_at": now_local(), "process_id": os.getpid()}
+            atomic_write_json(lock_dir / "owner.json", owner)
+            bridge = _goal_bridge()
+            if bridge is not None:
+                try:
+                    bridge.record_owner_lock(lock_dir)
+                except bridge.DelegationError as exc:
+                    raise TaskError(EXIT_LOCK, "GOAL_LOCK", str(exc), recovery_required=True) from exc
         _ontology_checkpoint()
         yield lock_dir
     finally:
-        owner_path = lock_dir / "owner.json"
-        if owner_path.is_file() and not owner_path.is_symlink():
-            owner_path.unlink(missing_ok=True)
-        try:
-            lock_dir.rmdir()
-        except OSError:
-            # An unexpected entry makes ownership ambiguous. Leave the lock for
-            # explicit recovery rather than deleting it recursively.
-            pass
+        if acquired:
+            owner_path = lock_dir / "owner.json"
+            try:
+                with _task_lock_gate(locks):
+                    if owner_path.is_file() and not owner_path.is_symlink():
+                        owner_path.unlink(missing_ok=True)
+                    lock_dir.rmdir()
+            except (OSError, TaskError):
+                # Leave ambiguous or conflicting locks to exact owner recovery.
+                pass
 
 
 def allocate_identity(states: dict[str, dict[str, Any]], name: str, timestamp: str) -> tuple[str, str, str]:
@@ -2077,6 +2135,8 @@ def write_index(tasks_root: Path, states: list[dict[str, Any]]) -> None:
 
 def command_new(project_root: Path, tasks_root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     validated = validate_new_payload(payload)
+    if _goal_bridge() and not validated["orchestration_enabled"]:
+        raise TaskError(EXIT_LIFECYCLE, "GOAL_TASK_SCHEMA", "Delegated Task work requires native orchestration.")
     initial_catalog = scan_catalog(tasks_root)
     require_valid_catalog(initial_catalog)
     operation_id = new_operation_id()
@@ -2128,7 +2188,9 @@ def command_new(project_root: Path, tasks_root: Path, payload: dict[str, Any]) -
             validation_errors = validate_state_shape(state, final_folder, task_json_text(state))
             if validation_errors:
                 raise TaskError(EXIT_INTEGRITY, "INITIAL_STATE_INVALID", "Generated initial task state failed validation.", details={"findings": validation_errors})
-            os.replace(temp_folder, final_folder)
+            with _goal_commit(project_root, tasks_root, "new", payload,
+                              checks=("plan_execution_authority",), details={"proposed_task": state}):
+                os.replace(temp_folder, final_folder)
         except Exception:
             cleanup_temp_task(temp_folder)
             raise
@@ -2362,6 +2424,8 @@ def response_transaction(
     expected_revision: int,
     raw_payload: dict[str, Any],
 ) -> dict[str, Any]:
+    delegated_payload = raw_payload
+    goal = _goal_bridge()
     initial_catalog = scan_catalog(tasks_root)
     require_valid_catalog(initial_catalog)
     initial_state, _ = resolve_task(selector, initial_catalog)
@@ -2374,6 +2438,9 @@ def response_transaction(
         raw_payload = raw_payload["response"]
         if initial_state["schema_version"] != 2:
             raise TaskError(EXIT_INVALID, "ORCH_UPGRADE_REQUIRED", "Enable orchestration on a new record or explicitly upgrade this selected legacy Task.")
+    goal_route = _GOAL_BOOTSTRAP.get(event.get("kind")) if isinstance(event, dict) and isinstance(event.get("kind"), str) else None
+    if goal and goal_route is None:
+        raise TaskError(EXIT_LIFECYCLE, "GOAL_TASK_WRITER", "The confirmed native Task manager owns these operations.")
     payload = validate_response_payload(raw_payload, command, initial_state, project_root)
     operation_id = new_operation_id()
     result = base_result(command, project_root, tasks_root)
@@ -2479,17 +2546,27 @@ def response_transaction(
                 if state["schema_version"] == 2 or command == "upgrade-orchestration":
                     intent.update(schema_version=2, pre_state_sha256=hashlib.sha256((folder / "task.json").read_bytes()).hexdigest(), post_state_sha256=hashlib.sha256(task_json_text(updated, folder).encode()).hexdigest(), actor=event["actor"] if event else payload.get("actor"), execution_id=event["execution_id"] if event else payload.get("execution_id"), generation=event["generation"] if event else payload.get("generation"), event_id=event["event_id"] if event else None, event_sha256=orch.hash_json(event) if event else None, artifacts=[{"path": w["path"], "sha256": hashlib.sha256(w["content"]).hexdigest(), "content_base64": base64.b64encode(w["content"]).decode()} for w in artifact_writes])
                 intent_content = transaction_intent_text(intent, folder)
-                intent_path = tmp_root / f"{operation_id}.json"
-                atomic_write_text(intent_path, intent_content)
-                inject_fault("before_response_publish")
-                publish_orchestration_artifacts(folder, intent, allow_existing=False)
-                inject_fault("after_artifact_publish")
-                _ontology_checkpoint(targets=False)
-                os.replace(staged_response, response_path)
-                staged_response = None
-                inject_fault("after_response_publish")
-                atomic_write_text(folder / "task.json", task_json_text(updated, folder))
-                core_committed = True
+                window = contextlib.nullcontext()
+                if goal:
+                    operation, checks = goal_route
+                    window = _goal_commit(project_root, tasks_root, operation, delegated_payload,
+                                          state=state, folder=folder, checks=checks,
+                                          details={"native_actor": event["actor"], "event": event,
+                                                   "before": state, "after": updated})
+                with window:
+                    intent_path = tmp_root / f"{operation_id}.json"
+                    if goal:
+                        goal.record_transaction(intent_path, hashlib.sha256(intent_content.encode("utf-8")).hexdigest())
+                    atomic_write_text(intent_path, intent_content)
+                    inject_fault("before_response_publish")
+                    publish_orchestration_artifacts(folder, intent, allow_existing=False)
+                    inject_fault("after_artifact_publish")
+                    _ontology_checkpoint(targets=False)
+                    os.replace(staged_response, response_path)
+                    staged_response = None
+                    inject_fault("after_response_publish")
+                    atomic_write_text(folder / "task.json", task_json_text(updated, folder))
+                    core_committed = True
                 inject_fault("after_state_publish")
                 atomic_write_text(folder / "TASK.md", render_task_markdown(updated))
                 inject_fault("after_task_projection")
@@ -2625,6 +2702,8 @@ def command_validate(project_root: Path, tasks_root: Path, selector: str | None)
 
 
 def command_rebuild(project_root: Path, tasks_root: Path, selector: str | None, actor_payload=None) -> dict[str, Any]:
+    if _goal_bridge():
+        raise TaskError(EXIT_LIFECYCLE, "GOAL_TASK_WRITER", "Task projections retain their current recovery owner.")
     catalog = scan_catalog(tasks_root)
     require_valid_catalog(catalog)
     selected_id: str | None = None
@@ -2665,20 +2744,26 @@ def validate_reconcile_payload(payload: dict[str, Any]) -> dict[str, Any]:
 
     repair_type = payload.get("repair_type")
     if repair_type == "transaction":
-        require_object_keys(payload, required={"repair_type", "operation_id"}, optional=set(), label="transaction reconcile payload")
+        goal = _goal_bridge()
+        require_object_keys(payload, required={"repair_type", "operation_id"} | ({"intent_sha256"} if goal else set()),
+                            optional=set(), label="transaction reconcile payload")
         operation_id = require_text(payload["operation_id"], "operation_id", max_length=40)
         assert isinstance(operation_id, str)
         if not OPERATION_ID_RE.fullmatch(operation_id):
             raise TaskError(EXIT_INVALID, "OPERATION_ID", "operation_id is not canonical.")
-        return {"repair_type": repair_type, "operation_id": operation_id}
+        if goal and (not isinstance(payload["intent_sha256"], str)
+                     or not re.fullmatch(r"[0-9a-f]{64}", payload["intent_sha256"])):
+            raise TaskError(EXIT_INVALID, "GOAL_INTENT_HASH", "Delegated repair needs the exact current intent bytes.")
+        return dict(payload, operation_id=operation_id)
     if repair_type == "remove-lock":
+        goal = _goal_bridge()
         require_object_keys(
             payload,
-            required={"repair_type", "lock_name", "expected_owner", "user_authorized"},
-            optional=set(),
+            required={"repair_type", "lock_name", "expected_owner"} | ({"lock_proof"} if goal else {"user_authorized"}),
+            optional={"user_authorized"} if goal else set(),
             label="lock reconcile payload",
         )
-        if payload["user_authorized"] is not True:
+        if not goal and payload["user_authorized"] is not True:
             raise TaskError(EXIT_INVALID, "USER_AUTHORIZATION_REQUIRED", "Lock recovery requires explicit user authorization.")
         lock_name = require_text(payload["lock_name"], "lock_name", max_length=100)
         assert isinstance(lock_name, str)
@@ -2686,12 +2771,7 @@ def validate_reconcile_payload(payload: dict[str, Any]) -> dict[str, Any]:
             raise TaskError(EXIT_INVALID, "LOCK_NAME", "lock_name must be catalog or an exact task ID.")
         if not isinstance(payload["expected_owner"], dict):
             raise TaskError(EXIT_INVALID, "EXPECTED_OWNER", "expected_owner must be an exact object.")
-        return {
-            "repair_type": repair_type,
-            "lock_name": lock_name,
-            "expected_owner": payload["expected_owner"],
-            "user_authorized": True,
-        }
+        return dict(payload, lock_name=lock_name)
     if repair_type == "redact-response":
         require_object_keys(
             payload,
@@ -2931,6 +3011,7 @@ def reconcile_transaction(
     operation_id: str,
     actor_payload=None,
 ) -> dict[str, Any]:
+    goal = _goal_bridge()
     result = base_result("reconcile", project_root, tasks_root)
     _, tmp_root = ensure_runtime_directories(tasks_root)
     intent_path = tmp_root / f"{operation_id}.json"
@@ -2941,10 +3022,12 @@ def reconcile_transaction(
             result.update({"status": "already_reconciled", "task_id": receipt.get("task_id"), "reconciliation_receipt": str(receipt_path)})
             return result
         raise TaskError(EXIT_NOT_FOUND, "TRANSACTION_INTENT_NOT_FOUND", "Exact transaction intent was not found.")
-    intent, _ = read_transaction_intent(intent_path, tasks_root)
+    intent, raw_intent = read_transaction_intent(intent_path, tasks_root)
     if intent.get("operation_id") != operation_id:
         raise TaskError(EXIT_INTEGRITY, "TRANSACTION_INTENT_SCHEMA", "Transaction intent identity is invalid.", recovery_required=True)
     if intent.get("kind") == "redaction_transaction":
+        if goal:
+            raise TaskError(EXIT_LIFECYCLE, "GOAL_TASK_WRITER", "Response redaction requires ordinary owner authority.")
         return reconcile_redaction_intent(
             project_root,
             tasks_root,
@@ -3014,87 +3097,130 @@ def reconcile_transaction(
             if not isinstance(response_content, str) or hashlib.sha256(response_content.encode("utf-8")).hexdigest() != intent.get("response_sha256"):
                 raise TaskError(EXIT_INTEGRITY, "TRANSACTION_RESPONSE_HASH", "Transaction response evidence is missing or changed.", recovery_required=True)
 
-            expected = intent["expected_revision"]
-            planned_revision = planned["revision"]
-            artifacts_published = any((folder / a["path"]).exists() for a in intent.get("artifacts", []))
-            if state["revision"] == expected and not response_path.exists() and not artifacts_published:
+            window = contextlib.nullcontext()
+            if goal:
+                _, current_intent = read_transaction_intent(intent_path, tasks_root)
+                checksum = hashlib.sha256(current_intent.encode("utf-8")).hexdigest()
+                if intent.get("schema_version") != 2 or current_intent != raw_intent or checksum != (actor_payload or {}).get("intent_sha256"):
+                    raise TaskError(EXIT_REVISION, "GOAL_INTENT_HASH", "The qualified schema-2 intent changed or is unavailable.")
+                try:
+                    original = goal.transaction_lineage(intent_path, checksum)
+                except goal.DelegationError as exc:
+                    raise TaskError(EXIT_LIFECYCLE, "GOAL_OWNER", str(exc)) from exc
+                window = _goal_commit(project_root, tasks_root, "recover-transaction", actor_payload,
+                                      state=state, folder=folder,
+                                      checks=("exact_task_transaction", "current_task_writer"),
+                                      details={"original": original, "native_actor": actor_payload.get("actor"),
+                                               "before": state, "intent": intent})
+
+            with window:
+                expected = intent["expected_revision"]
+                planned_revision = planned["revision"]
+                artifacts_published = any((folder / a["path"]).exists() for a in intent.get("artifacts", []))
+                if state["revision"] == expected and not response_path.exists() and not artifacts_published:
+                    cleanup_staged_response(tasks_root, intent.get("staged_response_path"))
+                    receipt = write_reconcile_receipt(tasks_root, operation_id, task_id, "aborted_transaction_cleaned")
+                    intent_path.unlink(missing_ok=True)
+                    result.update(
+                        {
+                            "status": "aborted_transaction_cleaned",
+                            "mutated": True,
+                            "task_id": task_id,
+                            "revision_before": state["revision"],
+                            "revision_after": state["revision"],
+                            "reconciliation_receipt": str(receipt),
+                        }
+                    )
+                    return result
+
+                if intent.get("schema_version") == 2 and intent.get("artifacts"):
+                    publish_orchestration_artifacts(folder, intent, allow_existing=True)
+                    if state["revision"] == expected and not response_path.exists():
+                        staged = write_staged_text(response_path, response_content)
+                        _ontology_checkpoint(targets=False)
+                        os.replace(staged, response_path)
+                if state["revision"] == expected and response_path.is_file() and not response_path.is_symlink():
+                    if hashlib.sha256(response_path.read_bytes()).hexdigest() != intent["response_sha256"]:
+                        raise TaskError(EXIT_INTEGRITY, "ORPHAN_RESPONSE_HASH", "Published orphan response differs from transaction evidence.", recovery_required=True)
+                    atomic_write_text(folder / "task.json", task_json_text(planned, folder))
+                    state = planned
+                elif state["revision"] == planned_revision and not response_path.exists():
+                    staged = write_staged_text(response_path, response_content)
+                    _ontology_checkpoint(targets=False)
+                    os.replace(staged, response_path)
+                    state = planned
+                elif state["revision"] == planned_revision and response_path.is_file() and not response_path.is_symlink():
+                    if hashlib.sha256(response_path.read_bytes()).hexdigest() != intent["response_sha256"]:
+                        raise TaskError(EXIT_INTEGRITY, "COMMITTED_RESPONSE_HASH", "Committed response differs from transaction evidence.", recovery_required=True)
+                    state = planned
+                else:
+                    raise TaskError(
+                        EXIT_INTEGRITY,
+                        "RECONCILE_STATE_MISMATCH",
+                        "Current state does not match the transaction's recoverable classes.",
+                        details={"current_revision": state["revision"], "expected_revision": expected, "planned_revision": planned_revision},
+                        recovery_required=True,
+                    )
+
+                atomic_write_text(folder / "TASK.md", render_task_markdown(state))
+                refreshed = scan_catalog(
+                    tasks_root,
+                    ignore_catalog_lock=True,
+                    check_projections=False,
+                    check_transactions=False,
+                )
+                require_valid_catalog(refreshed)
+                write_index(tasks_root, list(refreshed["states"].values()))
                 cleanup_staged_response(tasks_root, intent.get("staged_response_path"))
-                receipt = write_reconcile_receipt(tasks_root, operation_id, task_id, "aborted_transaction_cleaned")
+                receipt = write_reconcile_receipt(tasks_root, operation_id, task_id, "transaction_reconciled")
                 intent_path.unlink(missing_ok=True)
                 result.update(
                     {
-                        "status": "aborted_transaction_cleaned",
+                        "status": "transaction_reconciled",
                         "mutated": True,
                         "task_id": task_id,
-                        "revision_before": state["revision"],
+                        "revision_before": expected,
                         "revision_after": state["revision"],
+                        "response_id": intent.get("response_id"),
+                        "response_path": str(response_path),
                         "reconciliation_receipt": str(receipt),
                     }
                 )
                 return result
 
-            if intent.get("schema_version") == 2 and intent.get("artifacts"):
-                publish_orchestration_artifacts(folder, intent, allow_existing=True)
-                if state["revision"] == expected and not response_path.exists():
-                    staged = write_staged_text(response_path, response_content)
-                    _ontology_checkpoint(targets=False)
-                    os.replace(staged, response_path)
-            if state["revision"] == expected and response_path.is_file() and not response_path.is_symlink():
-                if hashlib.sha256(response_path.read_bytes()).hexdigest() != intent["response_sha256"]:
-                    raise TaskError(EXIT_INTEGRITY, "ORPHAN_RESPONSE_HASH", "Published orphan response differs from transaction evidence.", recovery_required=True)
-                atomic_write_text(folder / "task.json", task_json_text(planned, folder))
-                state = planned
-            elif state["revision"] == planned_revision and not response_path.exists():
-                staged = write_staged_text(response_path, response_content)
-                _ontology_checkpoint(targets=False)
-                os.replace(staged, response_path)
-                state = planned
-            elif state["revision"] == planned_revision and response_path.is_file() and not response_path.is_symlink():
-                if hashlib.sha256(response_path.read_bytes()).hexdigest() != intent["response_sha256"]:
-                    raise TaskError(EXIT_INTEGRITY, "COMMITTED_RESPONSE_HASH", "Committed response differs from transaction evidence.", recovery_required=True)
-                state = planned
-            else:
-                raise TaskError(
-                    EXIT_INTEGRITY,
-                    "RECONCILE_STATE_MISMATCH",
-                    "Current state does not match the transaction's recoverable classes.",
-                    details={"current_revision": state["revision"], "expected_revision": expected, "planned_revision": planned_revision},
-                    recovery_required=True,
-                )
 
-            atomic_write_text(folder / "TASK.md", render_task_markdown(state))
-            refreshed = scan_catalog(
-                tasks_root,
-                ignore_catalog_lock=True,
-                check_projections=False,
-                check_transactions=False,
-            )
-            require_valid_catalog(refreshed)
-            write_index(tasks_root, list(refreshed["states"].values()))
-            cleanup_staged_response(tasks_root, intent.get("staged_response_path"))
-            receipt = write_reconcile_receipt(tasks_root, operation_id, task_id, "transaction_reconciled")
-            intent_path.unlink(missing_ok=True)
-            result.update(
-                {
-                    "status": "transaction_reconciled",
-                    "mutated": True,
-                    "task_id": task_id,
-                    "revision_before": expected,
-                    "revision_after": state["revision"],
-                    "response_id": intent.get("response_id"),
-                    "response_path": str(response_path),
-                    "reconciliation_receipt": str(receipt),
-                }
-            )
-            return result
+def goal_lock_transaction(tasks_root, owner):
+    catalog = scan_catalog(tasks_root, ignore_catalog_lock=True, check_transactions=False, check_projections=False)
+    operation_id = owner.get("operation_id")
+    if not isinstance(operation_id, str) or not OPERATION_ID_RE.fullmatch(operation_id):
+        raise TaskError(EXIT_LOCK, "GOAL_LOCK", "The lock lacks a canonical transaction identity.")
+    intent = tasks_root / ".tmp" / f"{operation_id}.json"
+    result = {"operation_id": operation_id, "intent_sha256": None, "disposition": []}
+    if intent.exists() or intent.is_symlink():
+        content, raw = read_transaction_intent(intent, tasks_root)
+        if content["operation_id"] != operation_id or content["task_id"] != owner.get("task_id"):
+            raise TaskError(EXIT_LOCK, "GOAL_LOCK", "The current transaction does not belong to the lock.")
+        errors, warnings = inspect_transaction_intents(tasks_root, catalog["states"])
+        result["disposition"] = sorted(item["code"] for item in errors + warnings if item.get("operation_id") == operation_id)
+        if len(result["disposition"]) != 1 or any("UNKNOWN" in item for item in result["disposition"]):
+            raise TaskError(EXIT_LOCK, "GOAL_LOCK", "The lock transaction has no qualified current disposition.")
+        result["intent_sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    task_id = owner.get("task_id")
+    folder = catalog["folders"].get(task_id)
+    result["task_sha256"] = hashlib.sha256((folder / "task.json").read_bytes()).hexdigest() if folder else None
+    return result
 
 
 def reconcile_lock(project_root: Path, tasks_root: Path, payload: dict[str, Any]) -> dict[str, Any]:
-    lock_name = payload["lock_name"]
     locks_root = tasks_root / ".locks"
     if locks_root.is_symlink() or not locks_root.is_dir():
         raise TaskError(EXIT_INTEGRITY, "LOCK_ROOT_UNSAFE", "Tasks/.locks is not a safe directory.")
-    lock_dir = locks_root / f"{lock_name}.lock"
+    with _task_lock_gate(locks_root):
+        return _reconcile_lock(project_root, tasks_root, payload, locks_root / f"{payload['lock_name']}.lock")
+
+
+def _reconcile_lock(project_root, tasks_root, payload, lock_dir):
+    lock_name = payload["lock_name"]
     if lock_dir.is_symlink() or not lock_dir.is_dir():
         raise TaskError(EXIT_NOT_FOUND, "LOCK_NOT_FOUND", "Exact lock directory was not found.")
     owner_path = lock_dir / "owner.json"
@@ -3118,17 +3244,30 @@ def reconcile_lock(project_root: Path, tasks_root: Path, payload: dict[str, Any]
             details={"actual_owner": actual_owner},
             recovery_required=True,
         )
-    if lock_name != "catalog":
+    bridge = _goal_bridge()
+    current_task_id = actual_owner.get("task_id") if bridge else (None if lock_name == "catalog" else lock_name)
+    if current_task_id is not None:
         catalog = scan_catalog(tasks_root, ignore_catalog_lock=True, check_transactions=False, check_projections=False)
-        if lock_name in catalog["states"]:
-            orchestration_call(orch.auth, catalog["states"][lock_name], payload, allow_unassigned=True)
+        if current_task_id in catalog["states"]:
+            orchestration_call(orch.auth, catalog["states"][current_task_id], payload, allow_unassigned=True)
     entries = list(lock_dir.iterdir())
     if len(entries) != 1 or entries[0].name != "owner.json" or entries[0].is_symlink() or not entries[0].is_file():
         raise TaskError(EXIT_LOCK, "LOCK_CONTENT_AMBIGUOUS", "Lock directory contains unexpected data and was not removed.", recovery_required=True)
-    entries[0].unlink()
-    lock_dir.rmdir()
+    released = {"status": "lock_removed"}
+    if bridge:
+        try:
+            transaction = goal_lock_transaction(tasks_root, actual_owner)
+            with bridge.recover_owner_lock(project_root, "task", lock_dir, lock_name, payload,
+                                           transaction=transaction) as remove:
+                _ontology_checkpoint(targets=False)
+                released = remove()
+        except bridge.DelegationError as exc:
+            raise TaskError(EXIT_LOCK, "GOAL_LOCK", str(exc), recovery_required=True) from exc
+    else:
+        entries[0].unlink()
+        lock_dir.rmdir()
     result = base_result("reconcile", project_root, tasks_root)
-    result.update({"status": "lock_removed", "mutated": True, "task_id": None if lock_name == "catalog" else lock_name})
+    result.update({**released, "mutated": True, "task_id": None if lock_name == "catalog" else lock_name})
     return result
 
 
@@ -3373,6 +3512,8 @@ def command_reconcile(
     if payload["repair_type"] == "remove-lock":
         return reconcile_lock(project_root, tasks_root, payload)
     if payload["repair_type"] == "redact-response":
+        if _goal_bridge():
+            raise TaskError(EXIT_LIFECYCLE, "GOAL_TASK_WRITER", "Response redaction requires ordinary owner authority.")
         return reconcile_response_redaction(
             project_root,
             tasks_root,

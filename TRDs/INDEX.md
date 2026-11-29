@@ -2,13 +2,14 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-27T11:12:11-07:00.
+Canonical snapshot: 2026-11-29T08:05:05-07:00.
 
-draft: 1 | trd_done: 10 | retired: 0
+draft: 1 | trd_done: 11 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
 | TRD-20261003-1FD50018 | [Aether Flow complete Sys4AI initialization](trd_aether-flow-complete-sys4ai-initialization_2026-10-03.md) | draft | current | 2026-10-03T15:51:38-06:00 | 2026-10-03T15:51:38-06:00 | 1 |
+| TRD-20261127-2BB33FA9 | [Autonomous goal pursuit](trd_autonomous-goal-pursuit_2026-11-27.md) | trd_done | current | 2026-11-27T13:20:31-07:00 | 2026-11-29T08:05:05-07:00 | 6 |
 | TRD-20261127-FCA59028 | [Shared propagation of elastic shear and an independent scalar](trd_shared-propagation-of-elastic-shear-and-an-independent-scala_2026-11-27.md) | trd_done | current | 2026-11-27T11:10:19-07:00 | 2026-11-27T11:12:11-07:00 | 2 |
 | TRD-20261126-25907405 | [Git commit workflow for project memory and the ontology wiki](trd_git-commit-workflow-for-project-memory-and-the-ontology-wiki_2026-11-26.md) | trd_done | current | 2026-11-26T08:22:56-07:00 | 2026-11-26T08:29:12-07:00 | 2 |
 | TRD-20261125-BEB83C40 | [Constitutive protection, robustness, and geometric limits of a shared shear cone](trd_constitutive-protection-robustness-and-geometric-limits-of-a_2026-11-25.md) | trd_done | current | 2026-11-25T20:38:26-07:00 | 2026-11-25T20:40:24-07:00 | 2 |

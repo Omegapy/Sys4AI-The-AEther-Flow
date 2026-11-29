@@ -3,6 +3,8 @@
 Use the project Python and resolved project root. Follow the
 [coordinator contract](coordinator.md) for Git selection, native
 Knowledge Curator receipts and ordinary review.
+For an active goal, retain the current registration and owner evidence through
+the [selected delivery contract](../../pursue-goal/references/selected-delivery.md).
 
 ## Standing AI workflow
 

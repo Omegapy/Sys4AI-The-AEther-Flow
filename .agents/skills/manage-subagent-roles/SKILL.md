@@ -26,6 +26,20 @@ supervision use authorized native tools. Inventory alone creates no role, index,
 manager, worker, Task or chat. Report missing prerequisites and stop the
 affected operation without installing a parser or dependency.
 
+## Select the goal host
+
+After explicit `$pursue-goal` invocation or exact authorized resume, the Project
+Director follows the [goal policy](../../../Policies/goal-pursuit.md) and uses
+the current active catalog:
+
+```text
+.venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . show goal-manager --mode host --format json
+```
+
+Read both exact selected role files. The goal owner admits the current host
+and mandate separately. This selector provides role evidence. Ordinary child
+selectors reject `goal-manager`.
+
 ## Inventory before other modes
 
 Refresh inventory before each selection, creation and assignment, including
@@ -67,7 +81,8 @@ Use `create --help` and the existing helper to render a complete new pair and
 publish its index. Never overwrite an existing target. Verify the returned pair,
 index and fresh catalog before assignment. A committed valid bundle with a
 pending index returns explicit recovery. Run `reindex`. Do not create the role again.
-Creation-only requests stop after validation and do not spawn.
+Creating `goal-manager` requires `--mode host`. Ordinary creation uses the child
+template. Creation-only requests stop after validation and do not spawn.
 
 ## Validate and repair navigation
 

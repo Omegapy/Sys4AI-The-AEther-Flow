@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover, validate, show, and safely create project sub-agent roles."""
+"""Discover, validate, show, and safely create paired project roles."""
 
 from __future__ import annotations
 
@@ -28,7 +28,10 @@ ROLE_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MAX_ROLE_NAME_LENGTH = 63
 MAX_FRONTMATTER_LINES = 64
 MAX_FRONTMATTER_BYTES = 8192
-ALLOWED_METADATA_FIELDS = {"name", "description"}
+REQUIRED_METADATA_FIELDS = {"name", "description"}
+ALLOWED_METADATA_FIELDS = REQUIRED_METADATA_FIELDS | {"mode"}
+ROLE_MODES = ("child", "host")
+GOAL_HOST_ROLE = "goal-manager"
 BOUNDARY_PATTERN = re.compile(
     r"\b(when|not|only|unless|outside|avoid|except|rather than)\b",
     flags=re.IGNORECASE,
@@ -66,6 +69,23 @@ REQUIRED_AGENT_FRAGMENTS = (
     "project director",
 )
 
+REQUIRED_HOST_HEADINGS = (
+    "# Project Director Host Instructions",
+    "## Required first reads",
+    "## Host-mode rules",
+)
+
+REQUIRED_HOST_FRAGMENTS = (
+    "project director",
+    "explicit",
+    "$pursue-goal",
+    "current mandate",
+    "native task manager",
+    "model and reasoning effort",
+    "evidence",
+    "stopping condition",
+)
+
 
 class CatalogError(RuntimeError):
     """Raised when the role catalog cannot be used safely."""
@@ -91,6 +111,7 @@ class RoleEntry:
     diagnostics: list[str] = field(default_factory=list)
     agents_sha256: str | None = None
     role_sha256: str | None = None
+    mode: str = "child"
 
     @property
     def valid(self) -> bool:
@@ -101,7 +122,7 @@ class RoleEntry:
             self.diagnostics.append(message)
 
     def to_dict(self) -> dict[str, object]:
-        return {
+        result = {
             "name": self.name,
             "description": self.description,
             "folder": self.folder,
@@ -112,6 +133,9 @@ class RoleEntry:
             "agents_sha256": self.agents_sha256,
             "role_sha256": self.role_sha256,
         }
+        if self.mode == "host":
+            result["mode"] = self.mode
+        return result
 
 
 @dataclass
@@ -307,11 +331,22 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
             raise CatalogError(f"duplicate ROLE.md metadata field: {key}")
         metadata[key] = decode_yaml_scalar(raw_value, key)
 
-    missing = sorted(ALLOWED_METADATA_FIELDS - metadata.keys())
+    missing = sorted(REQUIRED_METADATA_FIELDS - metadata.keys())
     if missing:
         raise CatalogError("missing ROLE.md metadata field(s): " + ", ".join(missing))
+    if "mode" in metadata and metadata["mode"] != "host":
+        raise CatalogError("ROLE.md mode must be host when specified")
 
     return metadata, "".join(lines[closing_index + 1 :])
+
+
+def validate_role_mode(name: str, mode: str) -> None:
+    """Keep the optional host specialization reserved to the goal manager."""
+
+    if mode not in ROLE_MODES:
+        raise CatalogError(f"unsupported role mode: {mode}")
+    if (name == GOAL_HOST_ROLE) != (mode == "host"):
+        raise CatalogError("only goal-manager uses host mode and goal-manager requires it")
 
 
 def validate_description(description: str) -> None:
@@ -381,19 +416,28 @@ def validate_agents_file(
     role_dir: Path,
     role_file: Path,
     root: Path,
+    *,
+    mode: str = "child",
 ) -> list[str]:
     """Validate the role-specific AGENTS.md contract and links."""
 
     diagnostics: list[str] = []
-    for heading in REQUIRED_AGENT_HEADINGS:
+    headings = REQUIRED_HOST_HEADINGS if mode == "host" else REQUIRED_AGENT_HEADINGS
+    for heading in headings:
         if heading not in agents_text:
             diagnostics.append(f"AGENTS.md is missing required heading: {heading}")
 
     lowered = agents_text.lower()
-    for fragment in REQUIRED_AGENT_FRAGMENTS:
+    fragments = REQUIRED_AGENT_FRAGMENTS
+    requirement = "delegated-work"
+    if mode == "host":
+        lowered = " ".join(lowered.split())
+        fragments = REQUIRED_HOST_FRAGMENTS
+        requirement = "host-mode"
+    for fragment in fragments:
         if fragment not in lowered:
             diagnostics.append(
-                f"AGENTS.md is missing delegated-work requirement: {fragment}"
+                f"AGENTS.md is missing {requirement} requirement: {fragment}"
             )
 
     targets = markdown_link_targets(agents_text)
@@ -401,6 +445,8 @@ def validate_agents_file(
         "../../SOUL.md": root / "SOUL.md",
         "./ROLE.md": role_file,
     }
+    if mode == "host":
+        expected_links["../../Policies/goal-pursuit.md"] = root / "Policies/goal-pursuit.md"
     for target, expected in expected_links.items():
         if target not in targets:
             diagnostics.append(f"AGENTS.md is missing required link: {target}")
@@ -472,7 +518,9 @@ def validate_role_directory(role_dir: Path, root: Path) -> RoleEntry:
             metadata, body = parse_frontmatter(role_text)
             entry.name = metadata["name"]
             entry.description = metadata["description"]
+            entry.mode = metadata.get("mode", "child")
             validate_role_name(entry.name)
+            validate_role_mode(entry.name, entry.mode)
             validate_description(entry.description)
             if entry.name != role_dir.name:
                 entry.add_diagnostic(
@@ -489,7 +537,7 @@ def validate_role_directory(role_dir: Path, root: Path) -> RoleEntry:
             agents_text = agents_bytes.decode("utf-8")
             entry.agents_sha256 = digest_bytes(agents_bytes)
             for diagnostic in validate_agents_file(
-                agents_text, role_dir, role_file, root
+                agents_text, role_dir, role_file, root, mode=entry.mode
             ):
                 entry.add_diagnostic(diagnostic)
         except (OSError, UnicodeError) as exc:
@@ -554,7 +602,8 @@ def render_index(catalog: RoleCatalog) -> str:
              "| --- | --- | --- | --- | --- | --- |"]
     for entry in catalog.valid_roles:
         name = Path(entry.folder).name
-        lines.append(f"| {entry.name} | {markdown_escape(entry.description)} | [AGENTS.md](./{name}/AGENTS.md) | [ROLE.md](./{name}/ROLE.md) | `{entry.agents_sha256}` | `{entry.role_sha256}` |")
+        selection = f"Host mode. {entry.description}" if entry.mode == "host" else entry.description
+        lines.append(f"| {entry.name} | {markdown_escape(selection)} | [AGENTS.md](./{name}/AGENTS.md) | [ROLE.md](./{name}/ROLE.md) | `{entry.agents_sha256}` | `{entry.role_sha256}` |")
     lines.extend(["", "## Invalid bundles", ""])
     if not catalog.invalid_roles:
         lines.append("None.")
@@ -669,7 +718,7 @@ def catalog_markdown(catalog: RoleCatalog) -> str:
                         entry.folder,
                         entry.agents_file,
                         entry.role_file,
-                        "valid",
+                        "valid (host mode)" if entry.mode == "host" else "valid",
                     )
                 )
                 + " |"
@@ -725,7 +774,7 @@ def print_catalog(catalog: RoleCatalog, output_format: str) -> None:
         print(catalog_markdown(catalog))
 
 
-def find_valid_role(catalog: RoleCatalog, role_name: str) -> RoleEntry:
+def _valid_role_entry(catalog: RoleCatalog, role_name: str) -> RoleEntry:
     """Return one valid role or raise an exact catalog error."""
 
     for entry in catalog.valid_roles:
@@ -743,6 +792,19 @@ def find_valid_role(catalog: RoleCatalog, role_name: str) -> RoleEntry:
         )
         raise CatalogError(f"role is invalid: {role_name}: {diagnostics}")
     raise CatalogError(f"role not found: {role_name}")
+
+
+def find_valid_role(catalog: RoleCatalog, role_name: str, *, mode: str = "child") -> RoleEntry:
+    """Select a valid pair for the requested mode without granting authority."""
+
+    if mode not in ROLE_MODES:
+        raise CatalogError(f"unsupported role mode: {mode}")
+    entry = _valid_role_entry(catalog, role_name)
+    if entry.mode != mode:
+        raise CatalogError(f"role {role_name} requires {entry.mode} mode")
+    if mode == "host" and (catalog.role_root != ROLE_ROOT_NAME or catalog.index_status != "current"):
+        raise CatalogError("host selection requires a current active role catalog")
+    return entry
 
 
 def clean_single_line(value: str, field_name: str, maximum: int = 500) -> str:
@@ -794,6 +856,8 @@ def render_role_bundle(args: argparse.Namespace) -> tuple[str, str]:
 
     name = args.name
     validate_role_name(name)
+    mode = getattr(args, "mode", "child")
+    validate_role_mode(name, mode)
     title = clean_single_line(args.title, "title", maximum=120)
     description = clean_single_line(args.description, "description")
     validate_description(description)
@@ -818,11 +882,13 @@ def render_role_bundle(args: argparse.Namespace) -> tuple[str, str]:
         required_skills = ["None by default."]
 
     skill_root = Path(__file__).resolve().parents[1]
-    agents_text = read_template(skill_root, "AGENTS.md.template")
+    agents_template = "AGENTS.host.md.template" if mode == "host" else "AGENTS.md.template"
+    agents_text = read_template(skill_root, agents_template)
     role_template = read_template(skill_root, "ROLE.md.template")
     replacements = {
         "{{ROLE_NAME}}": name,
         "{{ROLE_DESCRIPTION}}": json.dumps(description, ensure_ascii=False),
+        "{{ROLE_MODE}}": "mode: host\n" if mode == "host" else "",
         "{{ROLE_TITLE}}": title,
         "{{ROLE_PURPOSE}}": purpose,
         "{{SUITABLE_TASKS}}": markdown_list(suitable_tasks),
@@ -921,7 +987,7 @@ def _create_role(root: Path, args: argparse.Namespace) -> tuple[RoleEntry, RoleC
 
         temporary.rmdir()
         catalog = build_catalog(root, inspect_index=False)
-        entry = find_valid_role(catalog, args.name)
+        entry = _valid_role_entry(catalog, args.name)
         return entry, catalog
     except Exception:
         if target_created:
@@ -1386,6 +1452,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     show_parser = subparsers.add_parser("show", help="show one valid role")
     show_parser.add_argument("name", help="role metadata name")
+    show_parser.add_argument("--mode", choices=ROLE_MODES, default=argparse.SUPPRESS,
+                             help="select host mode explicitly for goal-manager")
     add_format_argument(show_parser)
 
     for command, help_text in (("reindex", "regenerate role navigation from current pairs"),
@@ -1402,6 +1470,8 @@ def build_parser() -> argparse.ArgumentParser:
         "create", help="create, validate, and relist one reusable role"
     )
     create_parser.add_argument("name", help="descriptive lowercase-hyphenated name")
+    create_parser.add_argument("--mode", choices=ROLE_MODES, default=argparse.SUPPRESS,
+                               help="render the host pair for goal-manager")
     create_parser.add_argument("--title", required=True)
     create_parser.add_argument("--description", required=True)
     create_parser.add_argument("--purpose", required=True)
@@ -1460,7 +1530,7 @@ def run(args: argparse.Namespace) -> int:
         return 1 if catalog.invalid_roles or catalog.index_status != "current" else 0
 
     if args.command == "show":
-        entry = find_valid_role(catalog, args.name)
+        entry = find_valid_role(catalog, args.name, mode=getattr(args, "mode", "child"))
         if args.format == "json":
             print(json.dumps(entry.to_dict(), indent=2, sort_keys=True))
         else:

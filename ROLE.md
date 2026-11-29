@@ -42,13 +42,30 @@ and results without becoming a competing manager or writer. Ordinary children
 own only their delegated work and evidence. Reading this root file does not
 promote a child to manager or authorize a state write.
 
+## Goal-manager host mode
+
+After explicit `$pursue-goal` invocation or exact authorized resume, the host
+Project Director applies the [goal policy](Policies/goal-pursuit.md). Use a
+fresh role catalog and the explicit host selector. Read both exact
+[`goal-manager` instructions](Roles/goal-manager/AGENTS.md) and
+[role definition](Roles/goal-manager/ROLE.md). Verify the selected project,
+current mandate and actual host binding through the goal owner. The host
+transition produces no child launch receipt.
+
+The goal manager chooses studies and records delegated decisions within the
+current mandate. A distinct native `task-manager` owns each activated Task.
+An ordinary child keeps its assigned role and write scope when it reads the
+host pair.
+
 ## Task activation and ownership
 
 Use the installed [Task skill](.agents/skills/task/SKILL.md) only under its
-explicit activation contract. Keep a project Task separate from internal
-subtasks, roles, native instances, Codex conversations, native goals, managed
-TRDs, implementation plans, Git, deployment and release state. Document approval
-and read-only helper continuation do not start execution.
+explicit activation contract. For an active, explicitly admitted goal,
+follow the [delegated Task entry](.agents/skills/task/references/goal-entry.md)
+with the exact current mandate and executing plan. Keep a project Task
+separate from internal subtasks, roles, native instances, Codex conversations,
+native goals, managed TRDs, implementation plans, Git, deployment and release
+state. Document approval and read-only helper continuation do not start execution.
 
 Normalize prompt, file and authorized skill handoffs without changing their
 objective, criteria, constraints or action authority. Retain inspected source

@@ -1,6 +1,8 @@
 # Coordinator contract
 
 Run commands with the project Python and an absolute resolved project root.
+For an active delegated goal, the [protected coordinator route](../../pursue-goal/references/selected-delivery.md)
+uses the same selections, reviews and owner operations.
 
 ```text
 .venv/bin/python -B tools/project_commit.py --project-root ROOT begin --mode local --baseline BASELINE
@@ -129,7 +131,11 @@ The bound Director uses `article-policy-adopt --policy FILE --approval FILE
 --approval-sha256 SHA --authority FILE` only with separate authority for that
 exact policy. Use project-relative files. The standing policy and adoption
 receipt bind the exact project and checkout, acceptance routes and limited
-local operation chain. The configuration owner may append a reviewed primary
+local operation chain. Use the ordinary Director route to renew an unchanged
+policy after a reviewed change to the Director's governing hashes. Supply both
+exact predecessor digests and retain the same Director and scope.
+The coordinator retains the prior receipt and existing publication intents.
+The configuration owner may append a reviewed primary
 path and an exact empty article graph under `ONTOLOGY/modules/project/articles/`.
 The exact owner previews the graph change and publishes or recovers it with
 a fresh native grant.

@@ -990,6 +990,124 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
+    def article_policy_fixture(self):
+        from datetime import datetime, timedelta, timezone
+        from project_commit_article_operations import GRAPH_ROOT, OPERATIONS
+
+        _, ontology = self.load_owners()
+        now = datetime.now(timezone.utc)
+        authority = {"schema_version": 1, "project_id": "fixture", "project_root": str(self.root),
+                     "actor_id": "/root", "actor_kind": "director", "task": None,
+                     "observed_at": now.isoformat(), "expires_at": (now + timedelta(minutes=4)).isoformat(),
+                     "native_receipt": {"tool": "collaboration.list_agents", "result": {
+                         "agents": [{"agent_name": "/root", "agent_status": "running"}]}}}
+        self.write("fixture-article-authority.json", json.dumps(authority))
+        policy = {"schema_version": 1, "enabled": True, "project_id": "fixture", "project_root": str(self.root),
+                  "acceptance_routes": ["standalone-v1"], "source_prefix": "Research/Problems/",
+                  "graph_root": GRAPH_ROOT, "operations": OPERATIONS}
+        policy_bytes = json.dumps(policy, sort_keys=True).encode()
+        self.write("fixture-article-policy.json", policy_bytes)
+        approval = {"schema_version": 1, "operation": "adopt-article-publication", "project_id": "fixture",
+                    "project_root": str(self.root), "policy_sha256": digest(policy_bytes),
+                    "authority_note": "Separately approved deterministic fixture."}
+        args = self.article_policy_args(approval)
+        self.call("article-policy-adopt", "--policy", args.policy, "--approval", args.approval,
+                  "--approval-sha256", args.approval_sha256, "--authority", args.authority, status="adopted")
+        return ontology, approval
+
+    def article_policy_args(self, approval, name="fixture-article-approval.json"):
+        content = json.dumps(approval, sort_keys=True).encode()
+        self.write(name, content)
+        return SimpleNamespace(policy="fixture-article-policy.json", approval=name,
+                               approval_sha256=digest(content), authority="fixture-article-authority.json")
+
+    @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
+    def test_article_policy_binding_renewal_recovers_same_policy_and_preserves_pending_work(self):
+        from project_commit_article_operations import ADOPTION, POLICY, WIKI_INTENT, adopt, adopted, atomic_write
+
+        ontology, approval = self.article_policy_fixture()
+        original_policy = (self.root / POLICY).read_bytes()
+        original_adoption = (self.root / ADOPTION).read_bytes()
+        expected = {**approval, "previous_policy_sha256": digest(original_policy),
+                    "previous_adoption_sha256": digest(original_adoption)}
+        arguments = self.article_policy_args(expected, name="fixture-article-successor.json")
+        self.write("AGENTS.md", "# Reviewed current fixture governance\n")
+        ontology.bind_director(self.root)
+        original_wiki_intent = b"retained fixture publication work\n"
+        self.write(WIKI_INTENT, original_wiki_intent)
+        cp = Checkpoint(Repository(self.root), "fixture")
+        retained_review = {"packet": {"worktree": str(cp.repo.git_dir)}, "article_publication": {
+            "state": "due", "intent": {"identity": {"policy_sha256": digest(original_policy)}}}}
+
+        def interrupt(root, path, content, previous):
+            atomic_write(root, path, content, previous)
+            if path == ADOPTION:
+                raise InterruptedError("Interrupted exact receipt replacement.")
+
+        with cp.locked():
+            cp.state["reviews"]["retained-fixture-review"] = retained_review
+            cp.save()
+            with self.assertRaises(Hold) as old_binding:
+                adopted(cp)
+            self.assertEqual(old_binding.exception.result["code"], "article_policy_unadopted")
+            with patch.object(cp, "goal_intent", {"fixture": "delegated adoption"}):
+                with self.assertRaises(Hold) as delegated:
+                    adopt(cp, arguments)
+            self.assertEqual(delegated.exception.result["code"], "article_policy_conflict")
+            with patch("project_commit_article_operations.atomic_write", side_effect=interrupt):
+                with self.assertRaises(InterruptedError):
+                    adopt(cp, arguments)
+
+        self.assertEqual((self.root / POLICY).read_bytes(), original_policy)
+        recorded = cp.directory / "article-adoption-history" / f"{digest(original_adoption)}.json"
+        self.assertEqual(recorded.read_bytes(), original_adoption)
+        with cp.locked():
+            with self.assertRaises(Hold) as staged:
+                adopted(cp)
+            self.assertEqual(staged.exception.result["code"], "article_policy_adoption_pending")
+            stale = self.article_policy_args({**expected, "previous_adoption_sha256": "0" * 64},
+                                             name="fixture-article-stale.json")
+            with self.assertRaises(Hold) as held:
+                adopt(cp, stale)
+            self.assertEqual(held.exception.result["code"], "article_policy_conflict")
+            result = adopt(cp, arguments)
+            self.assertEqual(adopt(cp, arguments), result)
+            self.assertEqual(adopted(cp)[1], digest(original_policy))
+            self.assertEqual(cp.state["reviews"]["retained-fixture-review"], retained_review)
+            self.assertNotIn(str(self.root), cp.state["article_policy_intents"])
+            recorded.write_bytes(original_adoption + b" ")
+            with self.assertRaises(Hold) as altered:
+                adopt(cp, arguments)
+            self.assertEqual(altered.exception.result["code"], "article_policy_conflict")
+            recorded.write_bytes(original_adoption)
+        self.assertEqual((self.root / POLICY).read_bytes(), original_policy)
+        self.assertEqual((self.root / WIKI_INTENT).read_bytes(), original_wiki_intent)
+        self.assertEqual(recorded.read_bytes(), original_adoption)
+
+    @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
+    def test_article_policy_binding_renewal_cannot_change_director_scope(self):
+        from project_commit_article_operations import ADOPTION, POLICY, adopt
+
+        _, approval = self.article_policy_fixture()
+        original_policy = (self.root / POLICY).read_bytes()
+        original_adoption = (self.root / ADOPTION).read_bytes()
+        arguments = self.article_policy_args({
+            **approval, "previous_policy_sha256": digest(original_policy),
+            "previous_adoption_sha256": digest(original_adoption)},
+            name="fixture-article-out-of-scope.json")
+        config = json.loads((self.root / "ontology.yaml").read_bytes())
+        config["publication"]["binding"]["scope"].append("Unrelated")
+        self.write("ontology.yaml", json.dumps(config))
+        cp = Checkpoint(Repository(self.root), "fixture")
+        with cp.locked():
+            with self.assertRaises(Hold) as held:
+                adopt(cp, arguments)
+            self.assertEqual(held.exception.result["code"], "article_policy_conflict")
+            self.assertNotIn(str(self.root), cp.state.get("article_policy_intents", {}))
+        self.assertEqual((self.root / POLICY).read_bytes(), original_policy)
+        self.assertEqual((self.root / ADOPTION).read_bytes(), original_adoption)
+        self.assertFalse((cp.directory / "article-adoption-history").exists())
+
     def memory_subject(self, source, path, decision, **extra):
         return {"id": "local-design", "scope": "Selected fixture design implication", "paths": [path],
                 "evidence": [self.file_ref(source, path, "line:2")],

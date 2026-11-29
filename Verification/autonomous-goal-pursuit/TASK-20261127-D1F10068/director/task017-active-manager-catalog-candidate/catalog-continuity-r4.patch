@@ -1,0 +1,167 @@
+--- a/.agents/skills/agent-task/scripts/orchestration_state.py
++++ b/.agents/skills/agent-task/scripts/orchestration_state.py
+@@ -2507,7 +2507,7 @@
+     evidence_list(value['evidence'], root, nonempty=True)
+ 
+ 
+-def role(value, root=None, *, roles_root=None):
++def role(value, root=None, *, roles_root=None, allow_catalog_additions=False):
+     keys(value, ('name', 'agents_path', 'role_path', 'agents_sha256', 'role_sha256', 'catalog'))
+     ident(value['name']); digest(value['agents_sha256']); digest(value['role_sha256']); evidence(value['catalog'], root)
+     # Stored provenance keeps its original spelling. Only a fresh Roles pair
+@@ -2535,6 +2535,15 @@
+     current = catalog.as_dict() if hasattr(catalog, 'as_dict') else catalog.to_dict()
+     need(current.get('role_root') == 'Roles' and entry.agents_file == value['agents_path'] and entry.role_file == value['role_path'], 'ORCH_ROLE_PAIR', 'The live catalog must identify the exact Roles pair.')
+     need(current.get('index_status') == 'current', 'ORCH_ROLE_INDEX', 'Publish a current role index before assignment.')
++    if allow_catalog_additions and isinstance(saved, dict) and saved.keys() == current.keys():
++        prior_roles = saved['valid_roles']
++        prior_names = {entry['name'] for entry in prior_roles}
++        current_roles = current['valid_roles']
++        metadata = saved.keys() - {'valid_roles', 'fingerprint'}
++        if (value['name'] in prior_names and len(current_roles) > len(prior_roles)
++                and all(saved[key] == current[key] for key in metadata)
++                and [entry for entry in current_roles if entry['name'] in prior_names] == prior_roles):
++            return
+     need(saved == current, 'ORCH_CATALOG_STALE', 'Role selection requires a fresh matching filesystem catalog.')
+ 
+ 
+--- a/.agents/skills/collaborate/scripts/collaboration_task.py
++++ b/.agents/skills/collaborate/scripts/collaboration_task.py
+@@ -94,9 +94,35 @@
+                                      '.agents/skills/agent-task/scripts/publication_evidence.py': 'b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c',
+                                      '.agents/skills/agent-task/scripts/goal_owner_bridge.py': '10907902924d96a43173c8aaa85d7ec61457c6662dd45b8ec7cc1f437b874c23',
+                                      '.agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json': '25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd'},
++                           'versions': [1, 2]},
++ 'current-goal-capacity-manager': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '3d034ba6bfd716aa1b310570127f15a3e3db6ce164d422429392a52639858700',
++                                     '.agents/skills/agent-task/scripts/orchestration_state.py': '918d7d7f41fb6b60429d29533a8d6c9519f6dfde94259e174b647e306f449ba7',
++                                     '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31',
++                                     '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': '9151693c83e7a9de4b51054a9c34acd33d122f968df83fe40c5be082264ad4cf',
++                                     '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': 'a70d387e2159c19a5bb076d0642089f3b1fed8a6edf78d4c6b40af48bf4d7251',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8.json': '674793dc24c28f72502407d89dbda95b500bef207eef2f3042db75a90231f278',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-successor.json': '389859a645da869d5808c148e8f3a6fe870db39bfff48c0653614f07155705a6',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-analytical.json': 'c5e339e1f2df0d2d7ee6d0d66e5be1eae12fbfb3179ade04e8f154ba8d07b50d',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family.json': '82362bbd4904d1fc0c6e81092c01160d7171c267ff789639f978626c5745db5c',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-final.json': '97b356367ebccb3be13cd569758de12d6a2eeaa675320d1bbc3fc982ee3fd075',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-closeout.json': 'c90a785d5dab8592971770f115fa6cc012c8b7c5cda274eaea8c72094c2dc6dc',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-settings-g3.json': '191ef08b6148d8a8bf8a3220b9fadec12f701819d83fa37ffe19a742f44af5a5',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-delivery.json': '565112d30f35da51f917e663a56285443812b79fcf8469397461437eba008440',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-correction-g3.json': '7f7ac4993158b6a31703f8034f560d52d6f8a860f2d2fc13c152c19f50d13b0e',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-followup-g3.json': '2b944ceb2404d2250e3321cbc831d22622ee3e6fb96efe817c2ac8996c895876',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-sequence-attribution-g3.json': '42f0743b2635631b2c120eb0ac694928eef7c8deee2b7e64b8db976830f3c81d',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-r5-findings-g3.json': '98eb3ebb6ee2365ed2680991687c3024735f706daaa4a2f8aae51a911ff15c93',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-page-break-g3.json': '07dd6f140b98c757ee8ee834bf30ab4fd780dc7e4555ad1b86e97da2708e8bb8',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-six-science-g3.json': '56d5ea81fef50f72457ff832566e67d975c29a26e3879ca638ed3200a7f38092',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-seven-science-g3.json': '8ccb7e3db9eddf9ea419a1b0c10f69a0a85cf54fec830de91f42bc206547aa9b',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-eight-science-g3.json': 'c2fa990673d40b801d5c1211ec798c004d65c4d6a1189f7bed330045a36bb837',
++                                     '.agents/skills/agent-task/scripts/publication_evidence.py': 'b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c',
++                                     '.agents/skills/agent-task/scripts/goal_owner_bridge.py': '10907902924d96a43173c8aaa85d7ec61457c6662dd45b8ec7cc1f437b874c23',
++                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json': '25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd'},
+                            'versions': [1, 2]}}
+ OWNER_PROFILE = OWNER_PROFILES['current']['files']
+-CURRENT_OWNER_PROFILES = frozenset({'current', 'current-goal', 'current-goal-capacity'})
++CURRENT_OWNER_PROFILES = frozenset({'current', 'current-goal', 'current-goal-capacity', 'current-goal-capacity-manager'})
+ 
+ 
+ def provider_profile(root):
+@@ -327,7 +353,19 @@
+ 
+     def validate_actor(self):
+         def check(task):
+-            self.orch.role(self.a['role'], self.root)
++            # A confirmed running manager can retain its role selection after
++            # additive changes to the catalog. Other assignments stay strict.
++            retained_manager = (
++                self.profile == 'current-goal-capacity-manager'
++                and self.o['version'] == 1 and self.o['stage'] == 'active'
++                and self.a['state'] == 'active' and self.a['function'] == 'manager'
++                and self.a['subtask_id'] is None and self.a['assignment_id'] == self.o['manager_id']
++                and self.a['native_id'] == self.o['writer']
++            )
++            if retained_manager:
++                self.orch.role(self.a['role'], self.root, allow_catalog_additions=True)
++            else:
++                self.orch.role(self.a['role'], self.root)
+             if self.profile == 'depot-v1':
+                 # The pinned v1 owner acknowledges its role pair; it does not
+                 # expose the v2 current-input acknowledgement API. Preserve
+--- a/.agents/skills/collaborate/scripts/collaboration_install.py
++++ b/.agents/skills/collaborate/scripts/collaboration_install.py
+@@ -9,7 +9,7 @@
+ OWNER_MARKER = '<!-- sys4ai:collaboration-owner-gates-v1 -->'
+ PACKAGE = '.agents/skills/collaborate'
+ # Fixed reviewed provider declaration, independent of selected-project code.
+-PROFILES_SHA256 = 'f0a3f38aa6de9fc17c0fa896e6358621c9c60c9bf73e002964d6442191b400b2'
++PROFILES_SHA256 = '025ea5dec30721991f5cd08006c92b76ce0ea036e677f0c04121ff408c4ded5f'
+ REQUIRED_FILES = (
+     'SKILL.md', 'README.md',
+     'references/collaboration-contract.md', 'references/commands.md',
+--- a/.agents/skills/ontology/assets/project-app/owner-compatibility.json
++++ b/.agents/skills/ontology/assets/project-app/owner-compatibility.json
+@@ -130,7 +130,7 @@
+         ".agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json": "25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd",
+         ".agents/skills/agent-task/assets/task-capacity-exceptions.json": "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967",
+         ".agents/skills/agent-task/scripts/native_observations.py": "cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31",
+-        ".agents/skills/agent-task/scripts/orchestration_state.py": "fee4cb359bd1598888769ac95687128eb010936b9be722168e5cac73bfe100f6",
++        ".agents/skills/agent-task/scripts/orchestration_state.py": "918d7d7f41fb6b60429d29533a8d6c9519f6dfde94259e174b647e306f449ba7",
+         ".agents/skills/agent-task/scripts/publication_evidence.py": "b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c",
+         ".agents/skills/agent-task/scripts/task_state.py": "3d034ba6bfd716aa1b310570127f15a3e3db6ce164d422429392a52639858700"
+       }
+--- a/.agents/skills/agent-task/tests/test_orchestration_state.py
++++ b/.agents/skills/agent-task/tests/test_orchestration_state.py
+@@ -136,6 +136,44 @@
+         self.event('manager.reserve',self.manager_data('other'),fail='ORCH_DUPLICATE_MANAGER')
+         self.event('manager.reconnect',{'assignment_id':'manager1','receipt':self.roster(self.actor,'running')})
+         self.event('manager.reconnect',{'assignment_id':'manager1','receipt':self.roster(self.actor,'completed')},fail='ORCH_MANAGER_NOT_LIVE')
++    def test_retained_role_accepts_only_additions_and_fresh_assignment_stays_strict(self):
++        original = self.root / 'Roles/fixture-role'
++        helper = self.root / '.agents/skills/manage-subagent-roles/scripts/role_catalog.py'
++
++        def add_role(name):
++            destination = original.parent / name
++            destination.mkdir()
++            (destination / 'AGENTS.md').write_bytes((original / 'AGENTS.md').read_bytes())
++            content = (original / 'ROLE.md').read_text().replace('fixture-role', name)
++            (destination / 'ROLE.md').write_text(content)
++            return destination
++
++        def catalog_command(*arguments):
++            call = subprocess.run([sys.executable, str(helper), '--repo-root', str(self.root), *arguments],
++                                  capture_output=True, text=True, check=True)
++            return call.stdout
++
++        incumbent = add_role('other-incumbent')
++        catalog_command('reindex')
++        (self.root / 'catalog.json').write_text(catalog_command('list', '--format', 'json'))
++        self.role['catalog'] = self.ref('catalog.json')
++        add_role('new-role')
++        catalog_command('reindex')
++        task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
++        self.define()
++        self.event('assignment.reserve', self.assignment_data('worker1', 'worker'), fail='ORCH_CATALOG_STALE')
++
++        role = incumbent / 'ROLE.md'
++        role.write_text(role.read_text().replace('Bounded deterministic test role only.', 'Use this incumbent only for a changed bounded fixture.'))
++        catalog_command('reindex')
++        with self.assertRaisesRegex(task_state.orch.OrchestrationError, 'fresh matching filesystem catalog'):
++            task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
++
++        shutil.rmtree(incumbent)
++        catalog_command('reindex')
++        with self.assertRaisesRegex(task_state.orch.OrchestrationError, 'fresh matching filesystem catalog'):
++            task_state.orch.role(self.role, self.root, allow_catalog_additions=True)
++
+     def test_native_role_and_settings_substitution(self):
+         self.define();d=self.assignment_data('worker1','worker');d['role']=copy.deepcopy(self.role);d['role']['role_sha256']='0'*64
+         self.event('assignment.reserve',d,fail='ORCH_ROLE_CHANGED')
+--- a/.agents/skills/pursue-goal/tests/test_goal_owner_integration.py
++++ b/.agents/skills/pursue-goal/tests/test_goal_owner_integration.py
+@@ -234,7 +234,7 @@
+         declared = owner_profiles((SKILLS / "collaborate/scripts/collaboration_task.py").read_bytes())
+         self.assertEqual(declared, OWNER_PROFILES)
+         profile, _ = provider_profile(SKILLS.parents[1])
+-        self.assertIn(profile, {"current-goal", "current-goal-capacity"})
++        self.assertIn(profile, {"current-goal", "current-goal-capacity", "current-goal-capacity-manager"})
+         self.assertEqual(declared[profile]["versions"], [1, 2])
+         for path, checksum in declared[profile]["files"].items():
+             source = SKILLS.parents[1] / path

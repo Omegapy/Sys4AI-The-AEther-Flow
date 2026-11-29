@@ -107,7 +107,9 @@ description: State when this role fits and an important boundary that prevents m
 ---
 ```
 
-Only `name` and `description` are permitted in this initial schema.
+`name` and `description` are required. The `goal-manager` definition
+also requires the supported field `mode: host`. The ordinary child schema
+retains its two fields. Any other host name or stored mode is invalid.
 
 - Both values are single-line, non-empty strings.
 - The description must identify when to use the role.
@@ -161,6 +163,12 @@ The role-specific `AGENTS.md` must:
 
 Both links must resolve to regular files inside the project.
 
+The goal-manager host pair uses H1 `Project Director Host Instructions` and
+sections `Required first reads` and `Host-mode rules`. Its first reads
+include both exact links above and `../../Policies/goal-pursuit.md`. Its
+rules bind explicit invocation, the current mandate, native Task manager
+ownership, settings, evidence and the stopping condition.
+
 Codex does not recursively load every descendant `AGENTS.md`. A nested role
 file is automatically discovered only when it is on the path from the project
 root to the session's current working directory. Role-based children spawned
@@ -206,7 +214,9 @@ Example command shape:
   --format json
 ```
 
-The helper renders `assets/role-bundle/AGENTS.md.template` and
+Ordinary creation uses `assets/role-bundle/AGENTS.md.template`. Use
+`create goal-manager --mode host` with the same inputs to render
+`assets/role-bundle/AGENTS.host.md.template`. The helper renders
 `assets/role-bundle/ROLE.md.template`, validates both files, reserves a new role
 directory with a fail-if-present operation, and publishes its index. It removes
 only its own invalid incomplete pair on creation failure. A valid committed
@@ -307,6 +317,13 @@ Re-read the catalog and assess the function-specific fit before each assignment.
 Reservation precedes launch; an uncertain outcome is reconciled against the
 original reservation before any replacement. Follow the Task contract's current
 generation, artifact, stopping and recovery gates.
+
+For the explicit goal host route, `show goal-manager --mode host --format json`
+or `find_valid_role(catalog, "goal-manager", mode="host")` selects that exact
+pair in the current active catalog. JSON evidence adds `mode: host` for the host
+record. Ordinary child lookup rejects the host name. The goal owner checks
+the actual Project Director host and current mandate before activation.
+Selection produces no child launch receipt.
 
 ## Curator roles
 

@@ -2507,7 +2507,7 @@ def runtime(value, root=None):
     evidence_list(value['evidence'], root, nonempty=True)
 
 
-def role(value, root=None, *, roles_root=None):
+def role(value, root=None, *, roles_root=None, allow_catalog_additions=False):
     keys(value, ('name', 'agents_path', 'role_path', 'agents_sha256', 'role_sha256', 'catalog'))
     ident(value['name']); digest(value['agents_sha256']); digest(value['role_sha256']); evidence(value['catalog'], root)
     # Stored provenance keeps its original spelling. Only a fresh Roles pair
@@ -2535,6 +2535,15 @@ def role(value, root=None, *, roles_root=None):
     current = catalog.as_dict() if hasattr(catalog, 'as_dict') else catalog.to_dict()
     need(current.get('role_root') == 'Roles' and entry.agents_file == value['agents_path'] and entry.role_file == value['role_path'], 'ORCH_ROLE_PAIR', 'The live catalog must identify the exact Roles pair.')
     need(current.get('index_status') == 'current', 'ORCH_ROLE_INDEX', 'Publish a current role index before assignment.')
+    if allow_catalog_additions and isinstance(saved, dict) and saved.keys() == current.keys():
+        prior_roles = saved['valid_roles']
+        prior_names = {entry['name'] for entry in prior_roles}
+        current_roles = current['valid_roles']
+        metadata = saved.keys() - {'valid_roles', 'fingerprint'}
+        if (value['name'] in prior_names and len(current_roles) > len(prior_roles)
+                and all(saved[key] == current[key] for key in metadata)
+                and [entry for entry in current_roles if entry['name'] in prior_names] == prior_roles):
+            return
     need(saved == current, 'ORCH_CATALOG_STALE', 'Role selection requires a fresh matching filesystem catalog.')
 
 

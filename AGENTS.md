@@ -45,6 +45,12 @@ Every role-based sub-agent must inherit the Project Director's exact model and
 reasoning effort. Do not use a spawn argument, sub-agent default, or
 custom-agent configuration that replaces either value.
 
+Explicit `$pursue-goal` invocation or exact authorized resume may activate the
+Project Director's `goal-manager` host mode under the
+[goal policy](./Policies/goal-pursuit.md). Use the role owner's explicit host
+selector, read both current role files, and verify current goal authority before
+acting. Each study's Task retains its distinct native manager and normal gates.
+
 ## Task-system workflow
 
 - On the first assistant turn of a new project thread, run the Agent Task
@@ -54,9 +60,13 @@ custom-agent configuration that replaces either value.
   notice. With one, answer the user's prompt and then give a concise,
   non-blocking resume offer with its ID, name, and description. With multiple,
   give the count and the `$task list` route without selecting one.
-- Enter task creation or selection only after explicit `$task` activation or
-  an explicit user continuation decision. Continuation language triggers a
-  candidate check; it does not prove task identity.
+- Enter ordinary Task creation or selection only after explicit `$task`
+  activation or an explicit user continuation decision. A continuation
+  request triggers a candidate check. Confirm the exact Task identity
+  before selection.
+- For an active, explicitly admitted goal, use the
+  [delegated Task entry](./.agents/skills/task/references/goal-entry.md)
+  with the exact current mandate and executing plan.
 - Before a Task state operation, read and follow the project-local
   [Task skill](./.agents/skills/task/SKILL.md) and
   [Agent Task skill](./.agents/skills/agent-task/SKILL.md). Use the Agent Task

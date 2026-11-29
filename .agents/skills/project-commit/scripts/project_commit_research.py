@@ -1,6 +1,7 @@
 """Register approved research and recover exact sources already in Git history."""
 from __future__ import annotations
 
+from contextlib import nullcontext
 import os
 import re
 
@@ -12,6 +13,7 @@ from project_commit_git import Hold, decode_json, digest, encode, file_bytes, lo
 
 ITEM_PATH = re.compile(r"(Research/Problems/[a-z0-9][a-z0-9-]{0,79})/(.+)")
 PROOF_FILE = re.compile(r"publication-handoff(?:-[a-z0-9-]{1,80})?\.json")
+ARTICLE_SHAPED = (".typ", ".pdf", "research-manifest.json", "results.json")
 MAX_RECORD = 32_000_000
 
 
@@ -99,7 +101,7 @@ def retire_replaced_reviews(cp, successor):
     return changed
 
 
-def register(cp, handoff, *, source_ref=None):
+def register(cp, handoff, *, source_ref=None, admission=nullcontext):
     require(isinstance(handoff, dict), "research_handoff", "Supply the exact accepted research handoff object.")
     key = digest(encode(handoff))
     row = article_for_handoff(cp, handoff, key)
@@ -112,8 +114,9 @@ def register(cp, handoff, *, source_ref=None):
                 "research_source_ref_changed", "Reuse the research handoff's original committed source selection.")
         verify_article_source(cp, row)
         verify_accepted_article(cp, row, reopen_delivery=False)
-        if retire_replaced_reviews(cp, row):
-            cp.save()
+        with admission():
+            if retire_replaced_reviews(cp, row):
+                cp.save()
         return registration_status(row)
     accepted = accepted_article(cp, row["accepted"]["handoff"] if row else handoff,
                                 reopen_delivery=False, origins=row.get("task_origins") if row else None)
@@ -129,7 +132,8 @@ def register(cp, handoff, *, source_ref=None):
     source = find_source(cp, accepted, tip=tip)
     require(source_ref is None or source is not None, "research_source_unavailable",
             "The selected tracking ref has no commit containing the exact accepted research files.", ref=source_ref)
-    if not row:
+    new = row is None
+    if new:
         # Every first intake retains the existing fresh native delivery gate.
         # The structural read above identifies the exact affected Git source
         # before this gate, so a held owner check stays attributable to it.
@@ -145,13 +149,15 @@ def register(cp, handoff, *, source_ref=None):
         if "delivery" in handoff and not accepted.get("finding_ids"):
             receipt = read_record(cp.repo, handoff["delivery"])
             row["finding_ids"] = result_ids(cp.repo, receipt["results"], accepted["article_id"])
-        cp.state.setdefault("articles", {})[key] = row
-    if source and "review_id" in row:
-        row.update(source=source, parents=cp.repo.commit_info(source)["parents"])
-        if source_ref is not None:
-            row["source_ref"] = source_ref
-        retire_replaced_reviews(cp, row)
-    cp.save()
+    with admission():
+        if new:
+            cp.state.setdefault("articles", {})[key] = row
+        if source and "review_id" in row:
+            row.update(source=source, parents=cp.repo.commit_info(source)["parents"])
+            if source_ref is not None:
+                row["source_ref"] = source_ref
+            retire_replaced_reviews(cp, row)
+        cp.save()
     return registration_status(row)
 
 
@@ -164,7 +170,7 @@ def registration_status(row):
     return reply
 
 
-def register_explicit(cp, args):
+def register_explicit(cp, args, *, admission=nullcontext, handoff=None):
     branch, head = cp.repo.head()
     baseline = cp.repo.oid(args.baseline)
     require(cp.repo.ancestor(baseline, head) and cp.state["baseline"] in (None, baseline),
@@ -177,7 +183,9 @@ def register_explicit(cp, args):
     cp.state["baseline"] = baseline
     cp.state["worktrees"].setdefault(cp.worktree_key,
                                    {"branch": branch, "mode": "local", "replay": None, "destination": None})
-    return register(cp, load_json(safe_file(cp.repo.root, args.handoff)), source_ref=args.source_ref)
+    if handoff is None:
+        handoff = load_json(safe_file(cp.repo.root, args.handoff))
+    return register(cp, handoff, source_ref=args.source_ref, admission=admission)
 
 
 def article_candidate(cp, root, receipt_pair):
@@ -267,6 +275,30 @@ def held_result(item, exc, related_sources):
     return {"item": item, "related_sources": list(related_sources), **result}
 
 
+def registered_standalone_archive(cp, known, root, head, current_tree, selected):
+    current = {path: entry for path, entry in current_tree.items() if path.endswith(ARTICLE_SHAPED)}
+    ordinary = selected <= current.keys() and all(entry.mode in {"100644", "100755"} for entry in current.values())
+    deleted = set()
+    for row in known:
+        accepted = row["accepted"]
+        if (not row["source"] or not row.get("review_id") or accepted.get("route") != "standalone-v1"
+                or accepted["scope"] != root + "/" or accepted["handoff"]["project_id"] != cp.project):
+            continue
+        try:
+            if not cp.repo.ancestor(row["source"], head):
+                continue
+            verify_article_source(cp, row)
+            archive = {path: entry for path, entry in cp.repo.tree_entries(row["source"], [root]).items()
+                       if path.endswith(ARTICLE_SHAPED)}
+            if ordinary and archive == current and accepts_tree(cp.repo, head, accepted):
+                return True, set()
+        except (Hold, OSError, KeyError, TypeError, ValueError):
+            # The registration reopening below still reports its actual owner result.
+            continue
+        deleted.update(archive.keys() - current.keys())
+    return False, deleted
+
+
 def catch_up(cp, selection):
     branch, head = cp.repo.head()
     known = [row for row in cp.state.get("articles", {}).values()
@@ -338,10 +370,17 @@ def catch_up(cp, selection):
         if "scientific-finding.md" in paths and (has_default_owner or not (explicit_current_standalone or standalone_registered)):
             results.append(intake_result(cp, default_source,
                                          lambda: standalone_candidate(cp, head, root), related_sources=related))
-        if not has_article and not markers and not awaiting_source and "scientific-finding.md" not in paths and any(
-                path.endswith((".typ", ".pdf", "research-manifest.json", "results.json")) for path in paths):
-            results.append({"item": root, "status": "pending", "code": "research_approval", "related_sources": list(related),
-                            "message": "The selected research awaits scientific approval and final article delivery evidence."})
+        if not has_article and not markers and not awaiting_source and "scientific-finding.md" not in paths:
+            article_paths = {root + "/" + path for path in paths if path.endswith(ARTICLE_SHAPED)}
+            if article_paths:
+                archived, deleted = registered_standalone_archive(cp, known, root, head, tree, article_paths)
+                if not archived:
+                    # A later deletion can be absent from the net baseline-to-HEAD diff.
+                    if missing_from_diff := deleted - {root + "/" + path for path in paths}:
+                        related.update(commits_touching(cp, sorted(missing_from_diff)))
+                    results.append({"item": root, "status": "pending", "code": "research_approval",
+                                    "related_sources": list(related),
+                                    "message": "The selected research awaits scientific approval and final article delivery evidence."})
 
     # Reopen a registered handoff in the selected scope and attach its source
     # if the owner registered before committing the accepted version.

@@ -1,0 +1,678 @@
+"""Read the live Codex app session used by the goal owner."""
+
+from dataclasses import dataclass, field
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import stat
+import subprocess
+import sys
+from uuid import UUID
+
+from goal_recovery import _process_identity, _process_start
+from goal_state import (
+    ACTOR, ActorObservation, GoalError, RUNTIME, UserInvocation, canonical_bytes, digest,
+    identifier, require, sha256, sha_value, strict_keys, text, timestamp, unique_object,
+    validate_reference,
+)
+
+
+_ACTIONS = {"start", "resume", "pause", "cancel", "revoke", "amend"}
+_TURN_END = {"task_complete", "task_finished", "turn_aborted"}
+_EVENT_BYTES = 64 * 1024 * 1024
+_ROLE_FIELDS = ("agents_sha256", "role_sha256")
+NATIVE_DISPATCH = f"{RUNTIME}/native-dispatch"
+_STARTUP = "Codex goal startup v1"
+_STARTUP_FIELDS = ("project_root", "task_name", "assignment_id", "role", "reads", "explicit_fork")
+_STARTUP_INSTRUCTIONS = (
+    "This is the read-only startup turn. Read SOUL.md first and read both assigned role files in the "
+    "selected checkout. Independently hash both full files. Import startup_ack from goal_native_host. "
+    "Pass the exact delivered payload, your actual native actor path and both observed read digests. "
+    "Return only its JSON as your final answer. Wait for the parent to send the exact work packet."
+)
+
+
+def _uuid(value):
+    try:
+        return isinstance(value, str) and str(UUID(value)) == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _json(raw):
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+
+def _session_file(thread):
+    require(_uuid(thread), "native_session", "The Codex tool context has no exact thread ID.")
+    configured = os.environ.get("CODEX_HOME")
+    home = Path(configured) if configured else Path.home() / ".codex"
+    require(home.is_absolute(), "native_session", "Use the attached runtime's absolute Codex home.")
+    base = home / "sessions"
+    matches = list(base.rglob(f"rollout-*-{thread}.jsonl"))
+    require(len(matches) == 1 and matches[0].resolve() == matches[0],
+            "native_session", "A unique supported Codex-owned session record was not found.")
+    return matches[0]
+
+
+def _events(path):
+    try:
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and info.st_nlink == 1,
+                    "native_session", "The Codex session record has an unsupported file binding.")
+            remaining = info.st_size
+            while remaining:
+                line = stream.readline(min(remaining, _EVENT_BYTES + 1))
+                require(line and len(line) <= _EVENT_BYTES, "native_session",
+                        "The Codex session record contains an unsupported event size.")
+                remaining -= len(line)
+                if not line.endswith(b"\n"):
+                    break
+                event = _json(line)
+                require(isinstance(event, dict) and isinstance(event.get("payload"), dict),
+                        "native_session", "The Codex session event format changed.")
+                yield event
+    except (OSError, ValueError, UnicodeError) as exc:
+        raise GoalError("native_session", "The Codex-owned session record could not be reopened.") from exc
+
+
+@dataclass
+class _Turn:
+    meta: dict | None = None
+    start: dict | None = None
+    context: dict | None = None
+    ended: dict | None = None
+    user: dict | None = None
+    calls: dict = field(default_factory=dict)
+    activities: dict = field(default_factory=dict)
+
+
+def _read_turn(path, thread, *, selected=None):
+    current = _Turn()
+    pending = {}
+    for event in _events(path):
+        kind, payload = event["type"], event["payload"]
+        if kind == "session_meta" and payload.get("id") == thread:
+            current.meta = payload
+        elif kind == "event_msg" and payload.get("type") == "task_started":
+            if selected is None or payload.get("turn_id") == selected:
+                current = _Turn(meta=current.meta, start=payload)
+                pending.clear()
+        if current.start is None:
+            continue
+        turn_id = current.start.get("turn_id")
+        if kind == "turn_context" and payload.get("turn_id") == turn_id:
+            current.context = payload
+        elif kind == "event_msg" and payload.get("turn_id") == turn_id:
+            if payload.get("type") in _TURN_END:
+                current.ended = event
+            elif payload.get("type") == "item_completed" and payload.get("thread_id") == thread:
+                item = payload.get("item", {})
+                if item.get("type") == "UserMessage":
+                    current.user = event
+                elif item.get("type") == "SubAgentActivity" and item.get("kind") == "started":
+                    call_id = text(item.get("id"), "native call identity", 160)
+                    require(call_id not in current.activities and current.ended is None,
+                            "native_tools", "The native turn contains an ambiguous launch activity.")
+                    current.activities[call_id] = event
+        elif kind == "response_item":
+            metadata = payload.get("internal_chat_message_metadata_passthrough")
+            if not isinstance(metadata, dict) or metadata.get("turn_id") != turn_id or current.ended is not None:
+                continue
+            call_id = payload.get("call_id")
+            if (payload.get("type") == "function_call" and payload.get("namespace") == "collaboration"
+                    and isinstance(call_id, str)):
+                require(call_id not in pending and call_id not in current.calls,
+                        "native_tools", "The current turn contains an ambiguous native tool call.")
+                pending[call_id] = payload
+            elif payload.get("type") == "function_call_output" and call_id in pending:
+                current.calls[call_id] = (pending.pop(call_id), event)
+    return current
+
+
+def _app_ancestor():
+    runtime = os.environ.get("CODEX_APP_RUNTIME_CLI_PATH")
+    require(runtime and Path(runtime).is_file() and os.environ.get("CODEX_TOOL_CALL_ID"),
+            "native_session", "Use an attached Codex app tool invocation.")
+    executable = Path(runtime).resolve()
+    pid = os.getppid()
+    try:
+        while pid > 1:
+            result = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "ppid=,comm="],
+                                    capture_output=True, text=True, timeout=3, check=True)
+            parent, command = result.stdout.strip().split(maxsplit=1)
+            if Path(command).resolve() == executable:
+                return _process_identity(pid)
+            next_pid = int(parent)
+            require(next_pid != pid, "native_session", "The Codex process ancestry could not be verified.")
+            pid = next_pid
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise GoalError("native_session", "The live Codex process ancestry could not be verified.") from exc
+    raise GoalError("native_session", "This process has no live Codex app ancestor.")
+
+
+def _role(store, name, mode):
+    helper = store.root / ".agents/skills/manage-subagent-roles/scripts/role_catalog.py"
+    try:
+        result = subprocess.run(
+            [sys.executable, "-B", str(helper), "--repo-root", str(store.root),
+             "show", name, "--mode", mode, "--format", "json"],
+            capture_output=True, text=True, timeout=20, check=True,
+        )
+        # The catalog omits its default child mode after successful selection.
+        entry = {"mode": "child", **_json(result.stdout)}
+        require(entry["name"] == name and entry["mode"] == mode and entry["valid"] is True,
+                "native_role", "The current role owner did not select the required role and mode.")
+        for kind, field in (("agents", "agents_file"), ("role", "role_file")):
+            store.check_reference({"path": entry[field], "sha256": entry[f"{kind}_sha256"]})
+        return {field: entry[field] for field in ("name", "mode", *_ROLE_FIELDS)}
+    except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError) as exc:
+        raise GoalError("native_role", "The current role owner could not verify the exact role pair.") from exc
+
+
+def _native_pair(pair):
+    call, output = pair
+    try:
+        result = _json(output["payload"]["output"])
+        require(isinstance(result, dict), "native_tools", "The native tool result has an unsupported shape.")
+        return call, result, timestamp(output["timestamp"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise GoalError("native_tools", "The current native tool result could not be read.") from exc
+
+
+def _roster_result(pair):
+    call, result, observed = _native_pair(pair)
+    rows = result.get("agents")
+    require(isinstance(rows, list) and all(isinstance(row, dict) and
+            isinstance(row.get("agent_name"), str) and ACTOR.fullmatch(row["agent_name"])
+            and "agent_status" in row for row in rows), "native_tools",
+            "The current Codex roster has an unsupported shape.")
+    names = {row["agent_name"]: row["agent_status"] for row in rows}
+    require(len(names) == len(rows) and names.get("/root") == "running", "native_tools",
+            "The current Codex roster does not observe the running root host.")
+    return names, {"call_id": call["call_id"], "sha256": digest(result), "observed_at": observed}
+
+
+def _unfiltered_roster(call):
+    return call.get("name") == "list_agents" and _json(call.get("arguments", "{}")) == {}
+
+
+def _roster(turn):
+    for pair in reversed(tuple(turn.calls.values())):
+        if _unfiltered_roster(pair[0]):
+            return _roster_result(pair)
+    raise GoalError("native_tools", "Obtain an actual unfiltered list_agents result in the current turn.")
+
+
+def _spawn_arguments(binding):
+    strict_keys(binding, _STARTUP_FIELDS, "native startup binding")
+    root = text(binding["project_root"], "native project root", 1024)
+    name = identifier(binding["task_name"], "native task name")
+    require(Path(root).is_absolute() and re.fullmatch(r"[a-z0-9_]+", name)
+            and type(binding["explicit_fork"]) is bool, "native_tools",
+            "Use the exact project root, native task name and fork selection.")
+    identifier(binding["assignment_id"], "native assignment identity")
+    identifier(binding["role"], "native child role")
+    strict_keys(binding["reads"], _ROLE_FIELDS, "native child role reads")
+    for key in _ROLE_FIELDS:
+        sha_value(binding["reads"][key])
+    message = f"{_STARTUP}\n{canonical_bytes(binding).decode('utf-8')}{_STARTUP_INSTRUCTIONS}"
+    arguments = {"task_name": name, "message": message}
+    if binding["explicit_fork"]:
+        arguments["fork_turns"] = "all"
+    return arguments
+
+
+def spawn_arguments(project_root, task_name, *, role, assignment_id, reads, explicit_fork=False):
+    """Build the single read-only launch frame for the actual native tool."""
+    return _spawn_arguments({"project_root": str(project_root), "task_name": task_name, "role": role,
+                             "assignment_id": assignment_id, "reads": reads, "explicit_fork": explicit_fork})
+
+
+def _startup_binding(message):
+    try:
+        header, raw, _ = message.split("\n", 2)
+        binding = _json(raw)
+        require(header == _STARTUP and message == _spawn_arguments(binding)["message"],
+                "native_tools", "Use the exact read-only native startup payload.")
+        return binding
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise GoalError("native_tools", "Use the exact read-only native startup payload.") from exc
+
+
+def _ack(binding, arguments_sha256):
+    return {"kind": "goal-native-startup-ack-v1", "actor": f"/root/{binding['task_name']}",
+            "assignment_id": binding["assignment_id"], "role": binding["role"],
+            **binding["reads"], "arguments_sha256": arguments_sha256}
+
+
+def startup_ack(delivered_message, *, actor, reads):
+    """Compute the digest from the recipient's exact delivered plaintext."""
+    binding = _startup_binding(delivered_message)
+    strict_keys(reads, _ROLE_FIELDS, "observed child role reads")
+    require(f"/root/{binding['task_name']}" == actor and binding["reads"] == reads, "native_role",
+            "The actual recipient or full paired reads differ from the delivered startup binding.")
+    return _ack(binding, digest(_spawn_arguments(binding)))
+
+
+def _at(event):
+    return datetime.fromisoformat(timestamp(event["timestamp"]))
+
+
+def _origin_roster(turn, actor, call_id, terminal_text, ended):
+    after_spawn = False
+    for pair in turn.calls.values():
+        call = pair[0]
+        if call["call_id"] == call_id:
+            after_spawn = True
+            continue
+        if not after_spawn:
+            continue
+        if call.get("name") in {"send_message", "followup_task"}:
+            arguments = _json(call["arguments"])
+            if arguments.get("target") == actor:
+                break
+        if _unfiltered_roster(call) and _at(pair[1]) >= _at(ended):
+            if pair[1]["payload"].get("output") == "aborted before dispatch":
+                continue
+            roster, receipt = _roster_result(pair)
+            if roster.get(actor) == {"completed": terminal_text}:
+                return receipt
+    raise GoalError("native_tools", "The original native turn lacks a settled startup roster before follow-up.")
+
+
+def _receiver_meta(meta, parent, actor):
+    require(meta is not None, "native_tools", "The exact native receiver session is unavailable.")
+    try:
+        source = meta["source"]["subagent"]["thread_spawn"]
+    except (KeyError, TypeError) as exc:
+        raise GoalError("native_tools", "The native receiver source is unavailable.") from exc
+    require(isinstance(source, dict), "native_tools", "The native receiver source is unavailable.")
+    require(meta.get("thread_source") == "subagent" and meta.get("agent_path") == actor
+            and meta.get("session_id") == parent["session_id"] and meta.get("parent_thread_id") == parent["id"]
+            and meta.get("forked_from_id") == parent["id"]
+            and type(meta.get("subagent_history_start_ordinal")) is int
+            and meta["subagent_history_start_ordinal"] >= 0 and source.get("parent_thread_id") == parent["id"]
+            and source.get("agent_path") == actor and source.get("depth") == 1,
+            "native_tools", "The native receiver did not inherit the exact root thread and full history.")
+
+
+def _first_receiver(thread, actor, parent, settings):
+    meta = start = ended = None
+    contexts, deliveries, finals = [], [], []
+    for ordinal, event in enumerate(_events(_session_file(thread))):
+        kind, payload = event["type"], event["payload"]
+        event_type = payload.get("type")
+        if kind == "session_meta" and payload.get("id") == thread:
+            require(meta is None, "native_tools", "The native receiver session identity is ambiguous.")
+            meta = payload
+            _receiver_meta(meta, parent, actor)
+        if meta is None or ordinal < meta["subagent_history_start_ordinal"]:
+            continue
+        if kind == "event_msg" and event_type == "task_started":
+            if ended is not None:
+                break
+            require(start is None, "native_tools", "The first native receiver turn is still unsettled.")
+            start = event
+        if start is None:
+            continue
+        turn_id = start["payload"]["turn_id"]
+        if kind == "turn_context" and payload.get("turn_id") == turn_id:
+            contexts.append(payload)
+        elif kind == "response_item" and event_type == "agent_message":
+            metadata = payload.get("internal_chat_message_metadata_passthrough")
+            content = payload.get("content")
+            if (isinstance(metadata, dict) and metadata.get("turn_id") == turn_id
+                    and isinstance(content, list) and content and isinstance(content[0], dict)
+                    and content[0].get("type") == "input_text" and isinstance(content[0].get("text"), str)
+                    and content[0]["text"].startswith("Message Type: NEW_TASK\n")):
+                deliveries.append(event)
+        elif kind == "event_msg" and payload.get("turn_id") == turn_id:
+            if event_type in _TURN_END:
+                require(ended is None, "native_tools", "The first native receiver terminal state is ambiguous.")
+                ended = event
+            elif event_type == "item_completed":
+                item = payload.get("item", {})
+                if item.get("type") == "AgentMessage" and item.get("phase") == "final_answer":
+                    finals.append(event)
+    require(meta and start and ended and contexts and len(deliveries) == len(finals) == 1,
+            "native_tools", "Reopen the first delivered and completed native receiver turn.")
+    origin_root, origin_turn = parent["root_turn_id"], parent["turn_id"]
+    body = start["payload"]
+    attribution = body.get("turn_attribution", {})
+    expected = {"parent_turn_id": origin_turn, "root_turn_id": origin_root,
+                "turn_id": body["turn_id"], "initiating_agent_path": "/root"}
+    require(body.get("root_turn_id") == origin_root and _uuid(body["turn_id"]) and body["turn_id"] != origin_turn
+            and all(attribution.get(key) == value for key, value in expected.items())
+            and all(context.get("root_turn_id") == origin_root and
+                    all(context.get(key) == value for key, value in settings.items()) for context in contexts),
+            "native_settings", "The first receiver turn differs from the original launch or inherited settings.")
+    delivery, final = deliveries[0], finals[0]
+    finished = ended["payload"]
+    content = final["payload"]["item"].get("content")
+    terminal_text = finished.get("last_agent_message")
+    require(finished.get("type") == "task_complete" and finished.get("root_turn_id") == origin_root
+            and final["payload"].get("thread_id") == thread and isinstance(terminal_text, str)
+            and content == [{"type": "Text", "text": terminal_text}]
+            and _at(start) <= _at(delivery) <= _at(final) <= _at(ended),
+            "native_tools", "The first native terminal message and completion do not agree.")
+    return delivery, final, ended, terminal_text
+
+
+def _encrypted_launch(turn, call, arguments, binding, arguments_sha256):
+    actor = f"/root/{binding['task_name']}"
+    event = turn.activities.get(call["call_id"])
+    require(event is not None, "native_tools", "Reopen the actual native launch activity for the call.")
+    activity = event["payload"]["item"]
+    thread = activity.get("agent_thread_id")
+    settings = {name: turn.context.get(name) for name in ("model", "effort")}
+    require(activity.get("agent_path") == actor and _uuid(thread) and
+            (activity.get("model"), activity.get("reasoning_effort")) == (settings["model"], settings["effort"]),
+            "native_settings", "The observed launched actor, receiver or inherited settings differ.")
+    parent = {key: turn.meta[key] for key in ("id", "session_id")}
+    parent["turn_id"] = turn.start["turn_id"]
+    parent["root_turn_id"] = turn.start.get("root_turn_id", parent["turn_id"])
+    require(parent["root_turn_id"] == parent["turn_id"], "native_tools",
+            "The launched child must belong to the selected user-facing root turn.")
+    delivery, final, ended, terminal_text = _first_receiver(thread, actor, parent, settings)
+    payload = delivery["payload"]
+    metadata = payload.get("internal_chat_message_metadata_passthrough", {})
+    content = [
+        {"type": "input_text",
+         "text": f"Message Type: NEW_TASK\nTask name: {actor}\nSender: /root\nPayload:\n"},
+        {"type": "encrypted_content", "encrypted_content": arguments["message"]},
+    ]
+    provenance = {"provenance": {"type": "tool", "namespace": "collaboration"}}
+    require(payload.get("author") == "/root" and payload.get("recipient") == actor
+            and metadata.get("turn_id") == ended["payload"]["turn_id"]
+            and metadata.get("content_item_metadata") == [provenance, provenance]
+            and payload.get("content") == content and _at(event) <= _at(delivery),
+            "native_tools", "The actual receiver envelope or opaque startup payload does not match.")
+    try:
+        ack = _json(terminal_text)
+    except (TypeError, ValueError) as exc:
+        raise GoalError("native_tools", "Require the native child's structured first acknowledgement.") from exc
+    require(ack == _ack(binding, arguments_sha256), "native_tools",
+            "The native child did not acknowledge the exact received argument digest and role binding.")
+    roster = _origin_roster(turn, actor, call["call_id"], terminal_text, ended)
+    return {"thread": thread, "turn": ended["payload"]["turn_id"], "settings": settings,
+            "activity_sha256": digest(event), "delivery_sha256": digest(delivery),
+            "final_sha256": digest(final), "terminal_sha256": digest(ended),
+            "ack_sha256": sha256(terminal_text.encode("utf-8")),
+            "completed_at": timestamp(ended["timestamp"]), "roster": roster}
+
+
+def _explicit_request(event, store, cwd):
+    require(event is not None, "invocation", "Await an explicit user request in the current Codex turn.")
+    item = event["payload"]["item"]
+    content = item.get("content")
+    require(isinstance(content, list) and all(isinstance(part, dict) for part in content),
+            "invocation", "The current user event has an unsupported content format.")
+    body = "\n".join(part["text"] for part in content if part.get("type") in {"text", "input_text"}
+                     and isinstance(part.get("text"), str))
+    first, _, detail = body.strip().partition("\n")
+    # The app may serialize an explicit skill chip as a Markdown link.
+    first = re.sub(r"^\[\$pursue-goal\]\([^)]*pursue-goal/SKILL\.md\)", "$pursue-goal", first, count=1)
+    try:
+        argv = shlex.split(first)
+    except ValueError as exc:
+        raise GoalError("invocation", "Use the exact goal command on the first line.") from exc
+    require(len(argv) >= 3 and len(argv) % 2 == 1 and argv[0] == "$pursue-goal" and argv[1] in _ACTIONS,
+            "invocation", "Use an explicit goal command and exact goal ID on the first line.")
+    action, goal_id = argv[1:3]
+    options = dict(zip(argv[3::2], argv[4::2]))
+    require(len(options) == len(argv[3::2]) and set(options) <= {"--project-root", "--mandate"},
+            "invocation", "Use each supported goal command option at most once.")
+    if "--project-root" in options:
+        require(options["--project-root"] == str(store.root),
+                "project", "The user command selects another resolved project root.")
+    else:
+        require(str(store.root) == cwd, "project",
+                "Select this checkout explicitly with --project-root in the user command.")
+    mandate = None
+    if "--mandate" in options:
+        require(action in {"start", "amend"}, "invocation", "Choose a mandate only for start or amend.")
+        path, separator, checksum = options["--mandate"].rpartition("@")
+        require(bool(separator), "invocation", "Use the project-relative mandate path followed by @SHA256.")
+        mandate = validate_reference({"path": path, "sha256": checksum})
+    require(action not in {"start", "amend"} or mandate is not None or bool(detail.strip()), "invocation",
+            "The exact goal command needs the user's mandate or scope change.")
+    return action, identifier(goal_id, "goal identity"), item, digest(content), mandate
+
+
+class CodexHost:
+    """Transport for the root host. Native calls stay with the live Codex tool."""
+
+    def __init__(self, store, role_reads):
+        self.store = store
+        self.thread = os.environ.get("CODEX_THREAD_ID")
+        self.session = os.environ.get("CODEX_SESSION_ID")
+        require(_uuid(self.session), "native_session", "The Codex app context has no exact session ID.")
+        self.rollout = _session_file(self.thread)
+        self.process = _app_ancestor()
+        self.turn_id = None
+        turn = self.current_turn()
+        self.turn_id = turn.context["turn_id"]
+        strict_keys(role_reads, _ROLE_FIELDS, "goal host role reads")
+        self.role = _role(store, "goal-manager", "host")
+        require(all(self.role[key] == role_reads[key] for key in _ROLE_FIELDS),
+                "native_role", "Reopen both exact selected host role files before activation.")
+        self.identity = digest({"thread": self.thread, "session": self.session, "turn": self.turn_id,
+                                "process": self.process, "root": str(store.root)})
+
+    def current_turn(self):
+        require(_app_ancestor() == self.process, "native_session", "The Codex app process binding changed.")
+        turn = _read_turn(self.rollout, self.thread)
+        meta, context = turn.meta, turn.context
+        require(meta and meta.get("session_id") == self.session and meta.get("thread_source") == "user"
+                and not meta.get("parent_thread_id") and not meta.get("agent_path"),
+                "native_session", "Only the actual Codex user-facing root can enter the goal host mode.")
+        require(turn.start and context and turn.ended is None and (
+                self.turn_id is None or context.get("turn_id") == self.turn_id)
+                and isinstance(context.get("model"), str) and isinstance(context.get("effort"), str),
+                "native_session", "The exact observed Codex turn or its effective settings are unavailable.")
+        roots = meta.get("runtime_workspace_roots")
+        require(isinstance(roots, list) and any(isinstance(root, str) and Path(root).is_absolute()
+                and self.store.root.is_relative_to(Path(root)) for root in roots),
+                "project", "This checkout is outside the current Codex workspace roots.")
+        return turn
+
+    def invocation(self, action, goal_id, request):
+        turn = self.current_turn()
+        selected, goal, item, message_sha, mandate = _explicit_request(turn.user, self.store, turn.context["cwd"])
+        require((selected, goal) == (action, goal_id), "invocation",
+                "The current explicit user event selects another goal or action.")
+        if mandate is not None:
+            value, checksum = self.store._json(mandate["path"], canonical=False)
+            scope = request["scope"] if action == "amend" else request
+            require(checksum == mandate["sha256"] and value == scope, "invocation",
+                    "The requested scope differs from the user's exact mandate bytes.")
+        event_id = item.get("client_id") or item.get("id")
+        return UserInvocation(action=action, goal_id=goal_id, event_id=text(event_id, "user event ID", 160),
+                              message_sha256=message_sha, request_sha256=digest(request),
+                              observed_at=timestamp(turn.user["timestamp"]))
+
+    def actor(self, generation, *, actor="/root", native=None):
+        turn = self.current_turn()
+        require(self.role == _role(self.store, "goal-manager", "host"), "native_role",
+                "The selected host role pair changed.")
+        _, roster = _roster(turn)
+        require(actor == "/root" or native and native["actor"] == actor, "native_tools",
+                "Use the observed native child assignment.")
+        observation = {
+            "thread": self.thread, "session": self.session, "turn": self.turn_id,
+            "process": self.process, "root": str(self.store.root), "role": self.role, "actor": actor,
+            "settings": {name: turn.context[name] for name in ("model", "effort")}, "roster": roster,
+        }
+        if native is not None:
+            observation["child"] = native
+        ref = self.store._object(f"{RUNTIME}/native/{digest(observation)}.json", observation)
+        return ActorObservation(actor=actor, generation=generation, session=self.identity,
+                                observed_at=roster["observed_at"], evidence=ref)
+
+    def bound(self, snapshot, *, active=True):
+        turn = self.current_turn()
+        state = snapshot.state
+        old = self.store._json(state["execution"]["evidence"]["path"])[0]
+        if active:
+            action, goal, item, message_sha, _ = _explicit_request(turn.user, self.store, turn.context["cwd"])
+            require(action in {"start", "resume"} and goal == state["goal_id"]
+                    and state["control"]["event_id"] == (item.get("client_id") or item.get("id"))
+                    and state["control"]["message_sha256"] == message_sha,
+                    "invocation", "New work needs the exact active goal invocation or explicit resume.")
+        require(old.get("settings") == {name: turn.context[name] for name in ("model", "effort")}
+                and old.get("role") == self.role, "native_settings",
+                "Reopen and reconcile existing writers before changing settings or the host role.")
+        actor = self.actor(state["execution"]["generation"])
+        self.store._authorize_actor(snapshot, actor, active=active)
+        return actor
+
+    def observe(self, store, reference, call):
+        """Current actor callback for the existing delegated owner bridge."""
+        require(store is self.store, "project", "The owner call selects another goal store.")
+        return self.bound(store.show(reference["goal_id"]))
+
+    def prepare_launch(self, arguments):
+        """Verify the role-backed startup frame without retaining its plaintext."""
+        require(isinstance(arguments, dict), "native_tools", "Supply the exact native arguments.")
+        binding = _startup_binding(arguments.get("message"))
+        require(_spawn_arguments(binding) == arguments and binding["project_root"] == str(self.store.root),
+                "native_settings", "Use the exact project and a full-history native launch with inherited settings.")
+        self._check_child_binding(binding)
+        return {"kind": "goal-native-dispatch-v1", "binding": binding, "arguments_sha256": digest(arguments)}
+
+    def _check_child_binding(self, binding):
+        entry = _role(self.store, binding["role"], "child")
+        require(binding["reads"] == {key: entry[key] for key in _ROLE_FIELDS}, "native_role",
+                "The startup binding differs from the current exact child role pair.")
+        return entry
+
+    def launch(self, actor, *, arguments_sha256, origin=None, dispatch=None, historical_role=None):
+        """Join the exact direct native launch to its original host turn."""
+        turn = self.current_turn()
+        if origin is not None:
+            self.store.check_reference(origin)
+            saved, _ = self.store._json(origin["path"])
+            require(saved.get("root") == str(self.store.root) and saved.get("actor") == "/root",
+                    "native_tools", "The saved native intent belongs to another host or checkout.")
+            turn = _read_turn(_session_file(saved["thread"]), saved["thread"], selected=saved["turn"])
+            require(turn.meta and turn.start and turn.context and turn.meta.get("session_id") == saved["session"]
+                    and turn.meta.get("thread_source") == "user" and not turn.meta.get("parent_thread_id")
+                    and not turn.meta.get("agent_path") and
+                    {key: turn.context.get(key) for key in ("model", "effort")} == saved.get("settings"),
+                    "native_tools", "Reopen the exact original native launch session.")
+        expected = None
+        if dispatch is not None:
+            expected = _spawn_arguments(dispatch["binding"])
+            require(self.prepare_launch(expected) == dispatch and dispatch["arguments_sha256"] == arguments_sha256
+                    and actor == f"/root/{expected['task_name']}", "native_tools",
+                    "The launch differs from the admitted role, actor and arguments.")
+        found = []
+        for pair in turn.calls.values():
+            if pair[0].get("name") != "spawn_agent":
+                continue
+            call, result, observed_at = _native_pair(pair)
+            if result.get("task_name") == actor:
+                arguments = _json(call["arguments"])
+                require(isinstance(arguments, dict) and set(arguments) <= {"task_name", "message", "fork_turns"}
+                        and arguments.get("fork_turns", "all") == "all"
+                        and actor == f"/root/{arguments.get('task_name')}"
+                        and isinstance(arguments.get("message"), str),
+                        "native_tools", "The actual native launch differs from its original admitted intent.")
+                receipt = {"actor": actor, "call_id": call["call_id"], "sha256": digest(result),
+                           "call_sha256": digest(call), "result_event_sha256": digest(pair[1]),
+                           "observed_at": observed_at, "arguments_sha256": arguments_sha256}
+                if digest(arguments) == arguments_sha256:
+                    if historical_role is not None:
+                        require(all(re.search(rf"(?<![\w-]){re.escape(value)}(?![\w-])", arguments["message"])
+                                    for value in historical_role),
+                                "native_role", "The predecessor plaintext did not bind this exact child assignment.")
+                    receipt["transport"] = "plaintext"
+                else:
+                    require(expected is not None and arguments == {**expected, "message": arguments["message"]},
+                            "native_tools", "The actual native launch differs from its original admitted intent.")
+                    receipt["transport"] = "encrypted"
+                    receipt["startup"] = _encrypted_launch(turn, call, arguments, dispatch["binding"],
+                                                          arguments_sha256)
+                if dispatch is not None:
+                    receipt["dispatch"] = dispatch
+                found.append(receipt)
+        require(len(found) == 1, "native_tools", "Reconcile the exact original launch without repeating it.")
+        return found[0]
+
+    def child(self, actor, *, role, reads, returned, assignment_id, launch, legacy_origin=None):
+        """Join the saved startup receipt to the current native work completion."""
+        turn = self.current_turn()
+        roster, roster_ref = _roster(turn)
+        state = roster.get(actor)
+        require(isinstance(actor, str) and actor.count("/") == 2 and actor.startswith("/root/")
+                and isinstance(state, dict) and set(state) == {"completed"}
+                and isinstance(state["completed"], str), "native_tools",
+                "Observe the exact distinct child complete in the current native roster.")
+        strict_keys(reads, _ROLE_FIELDS, "native child role reads")
+        entry = self._check_child_binding({"role": role, "reads": reads})
+        self.store.check_reference(returned)
+        dispatch = launch.get("dispatch")
+        if dispatch is None:
+            require(legacy_origin is not None, "native_tools", "Reopen the exact predecessor plaintext origin.")
+            previous = self.launch(actor, arguments_sha256=launch["arguments_sha256"], origin=legacy_origin,
+                                   historical_role=(role, assignment_id, *reads.values()))
+            require(all(previous[key] == launch[key] for key in ("actor", "call_id", "sha256", "observed_at")),
+                    "native_tools", "The original plaintext launch receipt differs from the saved observation.")
+            launch = previous
+        else:
+            binding = dispatch["binding"]
+            require(launch["actor"] == actor == f"/root/{binding['task_name']}"
+                    and (binding["assignment_id"], binding["role"], binding["reads"]) == (assignment_id, role, reads)
+                    and self.prepare_launch(_spawn_arguments(binding)) == dispatch,
+                    "native_role", "Reopen the exact reconciled launch of this child assignment and role.")
+        require(all(reads[key] in state["completed"] for key in _ROLE_FIELDS)
+                and returned["sha256"] in state["completed"] and assignment_id in state["completed"],
+                "native_tools", "The actual child completion lacks the exact read and result acknowledgement.")
+        completion = sha256(state["completed"].encode("utf-8"))
+        if launch["transport"] == "encrypted":
+            startup = launch["startup"]
+            require(startup["ack_sha256"] != completion and
+                    datetime.fromisoformat(roster_ref["observed_at"]) >= datetime.fromisoformat(startup["completed_at"]),
+                    "native_tools", "The current roster has no distinct completed work result after startup.")
+        return {"actor": actor, "role": entry, "assignment_id": assignment_id, "result": returned,
+                "launch": launch, "roster": roster_ref, "completion_sha256": completion}
+
+    def prior_stop(self, snapshot):
+        """Observe the exact previous turn ended, or its same-host process ended."""
+        self.current_turn()
+        reference = snapshot.state["execution"]["evidence"]
+        self.store.check_reference(reference)
+        old, _ = self.store._json(reference["path"])
+        require(old.get("root") == str(self.store.root) and old.get("actor") == "/root",
+                "native_session", "The previous goal host evidence does not match this checkout.")
+        process = old.get("process", {})
+        require(process.get("host") == self.process["host"] and _uuid(process.get("boot")),
+                "native_session", "The previous host is foreign or uncertain.")
+        stop = None
+        if process["boot"] != self.process["boot"]:
+            stop = "previous_boot_ended"
+        else:
+            try:
+                pid = process["pid"]
+                require(type(pid) is int and pid > 1 and isinstance(process.get("start"), list)
+                        and process["start"], "native_session", "The previous process evidence is incomplete.")
+                os.kill(pid, 0)
+                if _process_start(pid) != process["start"]:
+                    stop = "previous_process_ended"
+            except ProcessLookupError:
+                stop = "previous_process_ended"
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                raise GoalError("native_session", "The previous Codex owner liveness is uncertain.") from exc
+            if stop is None:
+                prior = _read_turn(_session_file(old.get("thread")), old["thread"], selected=old.get("turn"))
+                if (prior.meta and prior.meta.get("session_id") == old.get("session") and prior.ended
+                        and prior.start.get("turn_id") == old.get("turn")):
+                    stop = "native_turn_ended"
+        require(stop is not None, "native_session", "The previous Codex owner is still live or uncertain.")
+        value = {"prior": reference, "current_turn": self.turn_id, "observation": stop}
+        return self.store._object(f"{RUNTIME}/native/{digest(value)}.json", value)

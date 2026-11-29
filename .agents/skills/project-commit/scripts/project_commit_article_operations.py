@@ -1,6 +1,7 @@
 """Advance one recorded article review through the existing local owners."""
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
 import sys
 
@@ -77,7 +78,7 @@ def approval(cp, selected, expected, policy_hash):
             ADOPTION: hash_value(value['previous_adoption_sha256'], 'previous_adoption_sha256')}
 
 
-def adopt(cp, args):
+def adopt(cp, args, *, admission=nullcontext):
     repo = cp.repo
     policy = raw(repo, args.policy)
     local_policy(cp, decode_json(policy))
@@ -93,23 +94,59 @@ def adopt(cp, args):
                'project_sha256': current(repo, 'project.json'), 'director_binding': config['publication']['binding'],
                'approval': {'path': args.approval, 'sha256': args.approval_sha256},
                'actor_id': authority['actor_id']}
-    receipt_bytes = canonical(receipt)
     old_policy = raw(repo, POLICY, optional=True)
     old_receipt = raw(repo, ADOPTION, optional=True)
-    if previous:
-        adopt_successor(cp, previous, {POLICY: policy, ADOPTION: receipt_bytes})
-    else:
-        require(str(repo.root) not in cp.state.get('article_policy_intents', {})
-                and old_policy in (None, policy) and old_receipt in (None, receipt_bytes)
-                and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
-                'Existing unowned or changed policy bytes require their exact adoption owner.')
-        if old_receipt is None:
-            atomic_write(repo.root, ADOPTION, receipt_bytes, None)
-        if old_policy is None:
-            atomic_write(repo.root, POLICY, policy, None)
-    adopted(cp)
+    with admission():
+        if cp.goal_intent is not None:
+            receipt['goal_intent'] = cp.goal_intent
+        receipt_bytes = canonical(receipt)
+        if cp.goal_intent is None and old_policy == policy and old_receipt is not None:
+            retained = decode_json(old_receipt)
+            if isinstance(retained, dict) and 'goal_intent' in retained and {
+                    key: value for key, value in retained.items() if key != 'goal_intent'} == receipt:
+                receipt_bytes = old_receipt
+        if previous:
+            adopt_successor(cp, previous, {POLICY: policy, ADOPTION: receipt_bytes})
+        elif cp.goal_intent is not None:
+            adopt_first_goal_policy(cp, policy, receipt_bytes, old_policy, old_receipt)
+        else:
+            require(str(repo.root) not in cp.state.get('article_policy_intents', {})
+                    and old_policy in (None, policy) and old_receipt in (None, receipt_bytes)
+                    and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
+                    'Existing unowned or changed policy bytes require their exact adoption owner.')
+            if old_receipt is None:
+                atomic_write(repo.root, ADOPTION, receipt_bytes, None)
+            if old_policy is None:
+                atomic_write(repo.root, POLICY, policy, None)
+        adopted(cp)
     return {'status': 'adopted', 'policy': {'path': POLICY, 'sha256': policy_hash},
             'receipt': {'path': ADOPTION, 'sha256': digest(receipt_bytes)}}
+
+
+def adopt_first_goal_policy(cp, policy, receipt, old_policy, old_receipt):
+    repo = cp.repo
+    key = str(repo.root)
+    intents = cp.state.setdefault('article_policy_intents', {})
+    expected = {'kind': 'first-adoption', 'goal_intent': cp.goal_intent,
+                'after': {POLICY: digest(policy), ADOPTION: digest(receipt)}}
+    recorded = intents.get(key)
+    require(recorded is None or recorded == expected, 'goal_recovery_required',
+            'Resume the exact adopted-policy operation under its original goal intent.')
+    require(old_policy in (None, policy) and old_receipt in (None, receipt)
+            and (old_policy is None or old_receipt is not None), 'article_policy_conflict',
+            'Existing unowned or changed policy bytes require their exact adoption owner.')
+    if recorded is None and old_policy == policy and old_receipt == receipt:
+        return
+    if recorded is None:
+        intents[key] = expected
+        cp.save()
+    if old_receipt is None:
+        atomic_write(repo.root, ADOPTION, receipt, None)
+    if old_policy is None:
+        atomic_write(repo.root, POLICY, policy, None)
+    adopted(cp, verify_successor=True)
+    del intents[key]
+    cp.save()
 
 
 def adopt_successor(cp, previous, selected):
@@ -117,31 +154,80 @@ def adopt_successor(cp, previous, selected):
     intents = cp.state.setdefault('article_policy_intents', {})
     observed = {path: current(cp.repo, path) for path in selected}
     after = {path: digest(data) for path, data in selected.items()}
+    renew_binding = previous[POLICY] == after[POLICY] and previous[ADOPTION] != after[ADOPTION]
+    if renew_binding:
+        require(cp.goal_intent is None, 'article_policy_conflict',
+                'Renew the standing policy binding through the ordinary Director adoption route.')
+    retained_path = f"article-adoption-history/{previous[ADOPTION]}.json"
     expected = {'before': previous, 'after': after}
+    if cp.goal_intent is not None:
+        expected['goal_intent'] = cp.goal_intent
     intent = intents.get(root)
     if intent is None:
         if observed == after:
+            if renew_binding:
+                verify_retained_adoption(cp, retained_path, previous[ADOPTION])
             return
-        require(observed == previous and previous[POLICY] != after[POLICY], 'article_policy_conflict',
+        require(observed == previous, 'article_policy_conflict',
                 'The reviewed predecessor policy and adoption must match the current installed pair.')
-        adopted(cp)
-        require(not current(cp.repo, WIKI_INTENT) and not any(
-                    review['packet']['worktree'] == cp.worktree_key
-                    and review.get('article_publication', {}).get('state') == 'due'
-                    and (review['article_publication'].get('intent') or {}).get('identity', {}).get('policy_sha256')
-                    == previous[POLICY] for review in cp.state['reviews'].values()),
-                'article_policy_publication_pending', 'Finish the owner work bound to the predecessor policy before adoption.')
+        if renew_binding:
+            prior, prior_bytes = read_adoption_receipt(cp, previous[POLICY])
+            desired_binding = decode_json(selected[ADOPTION])['director_binding']
+            require('goal_intent' not in prior and digest(prior_bytes) == previous[ADOPTION]
+                    and desired_binding == load_selected(cp, CONFIG)['publication']['binding'],
+                    'article_policy_conflict', 'The reviewed adoption or current Director binding changed.')
+            require_same_director_scope(prior['director_binding'], desired_binding)
+            checkpoint_owner_input(cp, retained_path, prior_bytes)
+        else:
+            adopted(cp)
+            require(not current(cp.repo, WIKI_INTENT) and not any(
+                        review['packet']['worktree'] == cp.worktree_key
+                        and review.get('article_publication', {}).get('state') == 'due'
+                        and (review['article_publication'].get('intent') or {}).get('identity', {}).get('policy_sha256')
+                        == previous[POLICY] for review in cp.state['reviews'].values()),
+                    'article_policy_publication_pending', 'Finish the owner work bound to the predecessor policy before adoption.')
         intents[root] = expected
         cp.save()
     else:
         require(intent == expected and observed in (previous, after, {**previous, ADOPTION: after[ADOPTION]}),
                 'article_policy_conflict', 'Resume the exact adoption intent and preserve any changed owner bytes.')
+    if renew_binding:
+        verify_retained_adoption(cp, retained_path, previous[ADOPTION])
     for path in (ADOPTION, POLICY):
         if observed[path] != after[path]:
             atomic_write(cp.repo.root, path, selected[path], previous[path])
     adopted(cp, verify_successor=True)
     del intents[root]
     cp.save()
+
+
+def require_same_director_scope(prior, selected):
+    fields = {'actor_id', 'authority', 'scope'}
+    require(set(prior) == set(selected) == fields
+            and prior != selected
+            and prior['actor_id'] == selected['actor_id'] and prior['scope'] == selected['scope']
+            and [ref['path'] for ref in prior['authority']] == [ref['path'] for ref in selected['authority']],
+            'article_policy_conflict', 'Renew only changed governing hashes for the same Director and scope.')
+
+
+def verify_retained_adoption(cp, path, expected_sha256):
+    data = file_bytes(safe_file(cp.directory, path), optional=True, limit=4_000_000)
+    require(data is not None and digest(data) == expected_sha256, 'article_policy_conflict',
+            'The exact predecessor adoption receipt is unavailable in owner history.')
+
+
+def read_adoption_receipt(cp, policy_hash):
+    repo = cp.repo
+    receipt_bytes = raw(repo, ADOPTION, optional=True)
+    require(receipt_bytes is not None, 'article_policy_unadopted', 'The standing policy has no exact adoption receipt.')
+    receipt = decode_json(receipt_bytes)
+    require(receipt['schema_version'] == 1 and receipt['kind'] == 'article-publication-policy-adoption'
+            and receipt['project_id'] == cp.project and receipt['project_root'] == str(repo.root)
+            and receipt['policy_sha256'] == policy_hash and receipt['project_sha256'] == current(repo, 'project.json')
+            and receipt['actor_id'] == receipt['director_binding']['actor_id'], 'article_policy_unadopted',
+            'The adoption receipt no longer matches this exact project or policy.')
+    approval(cp, receipt['approval']['path'], receipt['approval']['sha256'], policy_hash)
+    return receipt, receipt_bytes
 
 
 def adopted(cp, *, verify_successor=False):
@@ -151,18 +237,11 @@ def adopted(cp, *, verify_successor=False):
     policy_bytes = raw(repo, POLICY, optional=True)
     require(policy_bytes is not None, 'article_policy_missing', 'The standing article policy is awaiting exact owner adoption.')
     policy = local_policy(cp, decode_json(policy_bytes))
-    receipt_bytes = raw(repo, ADOPTION, optional=True)
-    require(receipt_bytes is not None, 'article_policy_unadopted', 'The standing policy has no exact adoption receipt.')
-    receipt = decode_json(receipt_bytes)
     config = load_selected(cp, CONFIG)
     policy_hash = digest(policy_bytes)
-    require(receipt['schema_version'] == 1 and receipt['kind'] == 'article-publication-policy-adoption'
-            and receipt['project_id'] == cp.project and receipt['project_root'] == str(repo.root)
-            and receipt['policy_sha256'] == policy_hash and receipt['project_sha256'] == current(repo, 'project.json')
-            and receipt['director_binding'] == config['publication']['binding']
-            and receipt['actor_id'] == receipt['director_binding']['actor_id'], 'article_policy_unadopted',
-            'The adoption receipt no longer matches this exact project, policy or Director binding.')
-    approval(cp, receipt['approval']['path'], receipt['approval']['sha256'], policy_hash)
+    receipt, _ = read_adoption_receipt(cp, policy_hash)
+    require(receipt['director_binding'] == config['publication']['binding'], 'article_policy_unadopted',
+            'The adoption receipt no longer matches the current Director binding.')
     return policy, policy_hash, config
 
 
@@ -495,7 +574,16 @@ def due_source(cp):
     return None
 
 
-def followup(cp, args):
+def followup_actions(review):
+    actions = {}
+    for key in (ADMIT, PUBLISH):
+        action = review['actions'][key]
+        changes = {p: pair for p, pair in action['changes'].items() if not p.startswith('.sys4ai/')}
+        actions[key] = {**action, 'changes': changes}
+    return actions
+
+
+def followup(cp, args, *, admission=nullcontext):
     """Commit only the selected canonical article deltas after local verification."""
     from project_commit_proof import receipt_path, verify_followup
 
@@ -519,11 +607,7 @@ def followup(cp, args):
             'article_git_approval', 'Select the separate exact local Git authority for this reviewed article.')
     authority = load_selected(cp, args.authority)
     config = load_selected(cp, CONFIG)
-    actions = {}
-    for key in (ADMIT, PUBLISH):
-        action = review['actions'][key]
-        changes = {p: pair for p, pair in action['changes'].items() if not p.startswith('.sys4ai/')}
-        actions[key] = {**action, 'changes': changes}
+    actions = followup_actions(review)
     authorize(repo.root, config, cp.project, authority,
               sorted({receipt_path(source, review_id), *(p for value in actions.values() for p in value['changes'])}))
     bound = {'path': args.approval, 'sha256': args.approval_sha256}
@@ -533,6 +617,15 @@ def followup(cp, args):
         require(verify_followup(repo, cp.project, before) and repo.ancestor(before, repo.head()[1]),
                 'article_git_unreachable', 'The recorded article follow-up is unavailable on this branch.')
         return result_for(review)
+    with admission():
+        return commit_article_followup(cp, review, actions, source, review_id, bound)
+
+
+def commit_article_followup(cp, review, actions, source, review_id, bound):
+    state = review['article_publication']
+    txn = cp.state['git_transaction'] or {}
+    require('goal_intent' not in txn or txn['goal_intent'] == cp.goal_intent,
+            'goal_recovery_required', 'Reconcile this Git transaction under its exact original goal intent.')
     state['git'] = {'state': 'pending', 'approval': bound}
     cp.save()
     try:
