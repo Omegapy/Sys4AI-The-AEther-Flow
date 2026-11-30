@@ -1,0 +1,197 @@
+{
+  "all_page_evidence": {
+    "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/manager/manager-article-pages-edition2.json",
+    "sha256": "365edf2c33489c21d5d5703fb9dd68aaa63e60213c84b24bbe50e036732d1b4d"
+  },
+  "commands": {
+    "arithmetic": {
+      "agrees_with_r2": true,
+      "arithmetic_programs": 6,
+      "authored_r2_output": {
+        "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/work/implement/edition2/arithmetic-replay.json",
+        "sha256": "08ce64410637d080eb23b8a2fe004051223ad7610bfaa4aa9cfb4ef66a9b8794"
+      },
+      "command": [
+        "-I",
+        "-B",
+        "Research/Problems/gr-observer-flow/verify.py"
+      ],
+      "congruence": "C^2-S^2 = 1; L dC/dx = S; L dS/dx = C; L^2 (nabla V)^2 = 1",
+      "entry": {
+        "path": "Research/Problems/gr-observer-flow/verify.py",
+        "sha256": "767dda6adbd6efcd6d71e5fac1d6011dd4c520d5c25c4b590d1ac061d87a9a87"
+      },
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "08ce64410637d080eb23b8a2fe004051223ad7610bfaa4aa9cfb4ef66a9b8794"
+    },
+    "lean": {
+      "agrees_with_r2": true,
+      "authored_r2_output": {
+        "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/work/implement/edition2/direct-lean-replay.log",
+        "sha256": "de55de0793665b6db20e636e0db30f331f1c138fa8dac63258e8562ffce2b343"
+      },
+      "command": [
+        "-I",
+        "-B",
+        "Research/Problems/gr-observer-flow/verify_lean.py"
+      ],
+      "entry": {
+        "path": "Research/Problems/gr-observer-flow/verify_lean.py",
+        "sha256": "3a4718841dc6096483169ba3768150059ddf3119f58f6703b410b1f6448d7bd8"
+      },
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "de55de0793665b6db20e636e0db30f331f1c138fa8dac63258e8562ffce2b343",
+      "theorem": "AEtherFlow.GRBenchmark.VacuumObserverBoost.noTimelikeFixedBoost (u v y z : \u211d) (timelike : y * y + z * z < u * v) :\n  (u + u, v / 2, y, z) \u2260 (u, v, y, z)"
+    },
+    "lean_with_historical_evidence": {
+      "agrees_with_r2": true,
+      "authored_r2_output": {
+        "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/work/implement/edition2/lean-replay.log",
+        "sha256": "f2beb1c686e42d2a88ffea0b0ddec8118645a4662ab8b45136a56434c2819e42"
+      },
+      "command": [
+        "-I",
+        "-B",
+        "Research/Problems/gr-observer-flow/verify_lean.py",
+        "--records"
+      ],
+      "entry": {
+        "path": "Research/Problems/gr-observer-flow/verify_lean.py",
+        "sha256": "3a4718841dc6096483169ba3768150059ddf3119f58f6703b410b1f6448d7bd8"
+      },
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "AEtherFlow.GRBenchmark.VacuumObserverBoost.noTimelikeFixedBoost",
+        "record": {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261129-6E0E3A36/work/kernel_candidate/native-boost-formal-check-r3b/formal-check.json",
+          "sha256": "4ac33adf3e62e6a4a56bedc459faabbb618d126884a682197fe5963ba1a4166f"
+        },
+        "status": "current",
+        "validators": [
+          "structural",
+          "declaration locator"
+        ]
+      },
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "f2beb1c686e42d2a88ffea0b0ddec8118645a4662ab8b45136a56434c2819e42",
+      "theorem": "AEtherFlow.GRBenchmark.VacuumObserverBoost.noTimelikeFixedBoost (u v y z : \u211d) (timelike : y * y + z * z < u * v) :\n  (u + u, v / 2, y, z) \u2260 (u, v, y, z)"
+    }
+  },
+  "edition": "2026-11-29-r2",
+  "edition_corrections": {
+    "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/work/implement/edition2/source-change-register.json",
+    "sha256": "0bd6a4b01e4658cd93efb500d59c9d1e4b8b952bd4cbf3393e8603e2a0ef8226"
+  },
+  "fresh_tilted_control": {
+    "A_on_u": [
+      "-35/9",
+      "-28/9",
+      "0",
+      "0"
+    ],
+    "H": "13/6",
+    "P_on_u": [
+      "5/3",
+      "4/3",
+      "0",
+      "0"
+    ],
+    "P_squared_equals_P": true,
+    "curvature_input": false,
+    "p": "-1/6",
+    "q_in_coordinate_time_frame": [
+      "0",
+      "130/27",
+      "0",
+      "0"
+    ],
+    "rho": "7/3",
+    "unit_norm": "-1"
+  },
+  "goal_id": "GOAL-AETHER-GR-20261129",
+  "historical_first_edition": {
+    "archive_inventory_sha256": "4440ae434d72502065b1e00cced681a5ce18bf7109a38c1174ec7c06693636cc",
+    "count": 21,
+    "directory": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/manager/frozen-reading-packages/science-check-2026-11-29-r1",
+    "paper": {
+      "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/manager/frozen-reading-packages/science-check-2026-11-29-r1/note.pdf",
+      "sha256": "56c30ab221e73b3db115dfdb081d38221bf198cf0f6e4e624fc9ec946b6f6026"
+    },
+    "source": {
+      "path": "Verification/gr-observer-flow/TASK-20261129-6E0E3A36/manager/frozen-reading-packages/science-check-2026-11-29-r1/note.typ",
+      "sha256": "835f105fa614fd9b4443003f1b04ef0d862824efdd1d6ae4d145737b6ab0a5f6"
+    }
+  },
+  "mathematical_inputs": [
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/congruences.py",
+      "sha256": "2a08f1b96e5c26ee14ae23447e4bfa5b4191adb34e57c8376b288cf4686933b2"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/dust.py",
+      "sha256": "a6397591adb1dfd409fc96b1aa976888b97b9c767984376a8f5ddc480e9b3a07"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/expected.json",
+      "sha256": "14f0560d9817db775c80571447cd18837a5fe020e61d34cb7f600c72ff87fc35"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/invariants/verify.py",
+      "sha256": "627c4d46cc6aeed8c54779abdf5a01611b4bc7f5a589a542850a347d0678ceaf"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/observers/check.py",
+      "sha256": "89cb7c494698c9e0287a50b416fb3a18b0ac9e933e864cc7f5b70c026978c3b4"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/observers/exact-results.json",
+      "sha256": "b49f67a7c436565f1bd6381b3070fbd0e7f5a6af24a58f99909cffcb36299d73"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/power_laws.py",
+      "sha256": "fed270c910dc670b63dd3f10709cc7bc5778f50a12e3f89d482b71b5027e30b9"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/review_invariants/verify.py",
+      "sha256": "472323fc478e88ba4f750c8b807361ab2b9392de7cfb1373b331fe92381e0d5f"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/arithmetic/review_observers/check.py",
+      "sha256": "bd6f516309a94319c57b939a5953f666b5f251e4147f2803b33d772e6be6d8af"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/lean/AEtherFlow/GRBenchmark/VacuumObserverBoost.lean",
+      "sha256": "8b9e8c812665c2f99936aed5461bf1ac0133425e53e92c7f6951e6e9b2c7a336"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/verify.py",
+      "sha256": "767dda6adbd6efcd6d71e5fac1d6011dd4c520d5c25c4b590d1ac061d87a9a87"
+    },
+    {
+      "path": "Research/Problems/gr-observer-flow/verify_lean.py",
+      "sha256": "3a4718841dc6096483169ba3768150059ddf3119f58f6703b410b1f6448d7bd8"
+    }
+  ],
+  "paper": {
+    "path": "Research/Problems/gr-observer-flow/note.pdf",
+    "sha256": "1cc8c8f1860c9ba3c8d7c37cf356baa0234b90360079b3b01ad6326f825bcfd1"
+  },
+  "previous_standalone_test": {
+    "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-02/reader-edition-1-reproduction.json",
+    "sha256": "7cba9b1095fd8b003ca74d8ae5bad96bf5c2ace8675df6f769552ae6adf71107"
+  },
+  "reproduced_by": "Project Director acting as plan steward",
+  "scope": "Each published command ran in a fresh Python process against the cited second-edition PDF and source. The arithmetic, portable finite Lean proof and optional local provenance-validator outputs agreed byte for byte with the author. All twelve mathematical code and expected-value files match the first edition. The changed tilted-stress discussion received a separate exact rational check.",
+  "source": {
+    "path": "Research/Problems/gr-observer-flow/note.typ",
+    "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+  },
+  "task_id": "TASK-20261129-6E0E3A36"
+}
