@@ -1,0 +1,60 @@
+{
+  "goal_id": "GOAL-AETHER-GR-20261129",
+  "task_id": "TASK-20261129-EE8ADC61",
+  "role": "Project Director acting as plan steward",
+  "start_utc": "2026-11-30T00:40:18+00:00",
+  "finish_utc": "2026-11-30T00:45:06+00:00",
+  "duration_seconds": 288.051,
+  "working_directory": "project root",
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "-B",
+    "Research/Problems/flow-symmetry-conformal-geometry/verify_lean.py",
+    "--records"
+  ],
+  "entry": {
+    "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_lean.py",
+    "sha256": "b29bc5cefd2107538dffce32a610147a0e3ca75c49518307c6e55c4349bb6a8e"
+  },
+  "project_audit": {
+    "path": "aether-flow-ontology/lean/AEtherFlow/Source/RegularFlowConformal.lean",
+    "sha256": "bdce8d39c330c9bab27663fd217d30b56c9e8335c1cf83d6ac93291947fff577"
+  },
+  "proof_sources": [
+    {
+      "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowConformal.lean",
+      "sha256": "18758a8cfea7341caf0a0c29311bd437c853e0457cc756411eed30b8eed6a7d6"
+    },
+    {
+      "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowRealMatrix.lean",
+      "sha256": "d3ebdd124f5016b29b8fd3213d22658539fef5591da5791f5b0a6ea774beaf55"
+    }
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "1de4ba6aaa59a17eae27404d1a47d1a321a6ee24bbf49527c17e3398cb01fedd",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "replayed_modules": [
+    "AEtherFlow.Countermodels.RegularFlowConformal",
+    "AEtherFlow.Countermodels.RegularFlowRealMatrix"
+  ],
+  "qualified_records": [
+    {
+      "declaration": "AEtherFlow.Countermodels.RegularFlowConformal.noConformalNonzeroRows",
+      "formal_check": "022ad413233be8637a67d978e0dbc7ec775fe8b9a12a60c6c76166e0a8eb4dd8",
+      "status": "current",
+      "axioms": []
+    },
+    {
+      "declaration": "AEtherFlow.Countermodels.RegularFlowRealMatrix.noRealMatrixConformal",
+      "formal_check": "aeba47f1397efb2291e5dac3eccd9c9ce1becd9b35f88ea2bf7ffb6de77f6bbb",
+      "status": "current",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "meaning": "Two new Lean compilations and kernel replays used the published editable sources and an empty object directory. The project audit read both theorem types and axiom lists. The structural and independent scientific records were also reopened."
+}

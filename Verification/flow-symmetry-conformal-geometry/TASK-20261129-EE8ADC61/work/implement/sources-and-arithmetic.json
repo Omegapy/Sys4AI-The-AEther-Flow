@@ -1,0 +1,238 @@
+{
+  "binding": {
+    "task_path": "Tasks/Task-test-conformal-geometry-from-a-regular-flow-2026-11-29--EE8ADC61/task.json",
+    "assignment": "implement",
+    "actor": "/root/flow_geometry_manager/implement",
+    "execution": "EXEC-FLOW-C01-20261129",
+    "generation": 1
+  },
+  "matches": [
+    {
+      "qualified_source": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261129-EE8ADC61/work/kernel_candidate/proof-v1/AEtherFlow/Countermodels/RegularFlowConformal.lean",
+        "sha256": "18758a8cfea7341caf0a0c29311bd437c853e0457cc756411eed30b8eed6a7d6"
+      },
+      "portable_copy": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowConformal.lean",
+        "sha256": "18758a8cfea7341caf0a0c29311bd437c853e0457cc756411eed30b8eed6a7d6"
+      }
+    },
+    {
+      "qualified_source": {
+        "path": "Verification/aether-lean-typst-migration/TASK-20261129-EE8ADC61/work/real_candidate/proof-v2/AEtherFlow/Countermodels/RegularFlowRealMatrix.lean",
+        "sha256": "d3ebdd124f5016b29b8fd3213d22658539fef5591da5791f5b0a6ea774beaf55"
+      },
+      "portable_copy": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowRealMatrix.lean",
+        "sha256": "d3ebdd124f5016b29b8fd3213d22658539fef5591da5791f5b0a6ea774beaf55"
+      }
+    },
+    {
+      "qualified_source": {
+        "path": "Tasks/Task-test-conformal-geometry-from-a-regular-flow-2026-11-29--EE8ADC61/artifacts/orchestration/work/isotropy/check.py",
+        "sha256": "4aa8549cf5299f6a9a556e28c4896ca6f5162f29b1aa8265dcb864bb59349302"
+      },
+      "portable_copy": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_weights.py",
+        "sha256": "4aa8549cf5299f6a9a556e28c4896ca6f5162f29b1aa8265dcb864bb59349302"
+      }
+    },
+    {
+      "qualified_source": {
+        "path": "Tasks/Task-test-conformal-geometry-from-a-regular-flow-2026-11-29--EE8ADC61/artifacts/orchestration/work/naturality/control.py",
+        "sha256": "28a54b5ba9384068650764e75535d345f2e6aa337bff9febaf91e95cfdd51b66"
+      },
+      "portable_copy": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_geometry.py",
+        "sha256": "28a54b5ba9384068650764e75535d345f2e6aa337bff9febaf91e95cfdd51b66"
+      }
+    }
+  ],
+  "python": "3.12.13",
+  "checks": [
+    {
+      "original_author": "isotropy",
+      "source": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_weights.py",
+        "sha256": "4aa8549cf5299f6a9a556e28c4896ca6f5162f29b1aa8265dcb864bb59349302"
+      },
+      "command": [
+        ".venv/bin/python",
+        "-I",
+        "-B",
+        "Research/Problems/flow-symmetry-conformal-geometry/verify_weights.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3b0a87da4736da302dedf5d8aad0ce0b67aa863e9ad84ae74e7512f4000f9b0f",
+      "values": {
+        "diagonal": [
+          "1",
+          "2",
+          "2",
+          "1/4"
+        ],
+        "entry_weights": [
+          [
+            "1",
+            "2",
+            "2",
+            "1/4"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "1/2"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "1/2",
+            "1/16"
+          ]
+        ],
+        "invariant_entries_at_unit_scale": [
+          [
+            0,
+            0
+          ]
+        ],
+        "permutation_counts_by_multiplier": {
+          "1/16": 0,
+          "1/4": 0,
+          "1/2": 0,
+          "1": 0,
+          "2": 0,
+          "4": 0
+        },
+        "reciprocal_stretch_control": {
+          "determinant": "-1",
+          "preserved": true
+        },
+        "fixed_volume_ruler_control": {
+          "metric_determinants": [
+            "-1",
+            "-1"
+          ],
+          "same_vector_squared_norms": [
+            "0",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "original_author": "naturality",
+      "source": {
+        "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_geometry.py",
+        "sha256": "28a54b5ba9384068650764e75535d345f2e6aa337bff9febaf91e95cfdd51b66"
+      },
+      "command": [
+        ".venv/bin/python",
+        "-I",
+        "-B",
+        "Research/Problems/flow-symmetry-conformal-geometry/verify_geometry.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2f636a57553135912395ed3013cc0143835e61b32828630cd789f6b2d92e3df1",
+      "values": {
+        "source_preserved": [
+          "vector",
+          "clock covector",
+          "oriented volume"
+        ],
+        "determinant_D": "1",
+        "entry_weights": [
+          [
+            "1",
+            "2",
+            "2",
+            "1/4"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "1/2"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "1/2",
+            "1/16"
+          ]
+        ],
+        "zero_rows_by_possible_scale": {
+          "1/16": [
+            0,
+            1,
+            2
+          ],
+          "1/4": [
+            1,
+            2
+          ],
+          "1/2": [
+            0
+          ],
+          "1": [
+            1,
+            2,
+            3
+          ],
+          "2": [
+            3
+          ],
+          "4": [
+            0,
+            3
+          ]
+        },
+        "perfect_matchings_per_scale": {
+          "1/16": 0,
+          "1/4": 0,
+          "1/2": 0,
+          "1": 0,
+          "2": 0,
+          "4": 0
+        },
+        "equal_volume_metric_pair_on_test_vector": [
+          "0",
+          "3"
+        ],
+        "spatial_leading_minors": [
+          "2",
+          "5",
+          "8"
+        ],
+        "control_metric_determinant": "-18",
+        "transformed_vector": [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "transformed_covector": [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        "covariance_under_mixed_change_of_basis": true,
+        "scope": "Exact finite controls; the smooth local argument is supplied by the manuscript."
+      }
+    }
+  ]
+}
