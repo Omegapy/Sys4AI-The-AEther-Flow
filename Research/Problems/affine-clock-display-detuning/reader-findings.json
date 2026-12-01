@@ -1,0 +1,376 @@
+{
+  "actor": "/root/gr_c05_science_manager/implement",
+  "complete_semantic_audit": "evidence/source-pointer-check.json",
+  "edition": "2026-12-01-r2",
+  "findings": [
+    {
+      "author_disposition": "corrected_in_r2_pending_independent_current_assessment",
+      "id": "D1",
+      "package_evidence": [
+        "arithmetic/programs/turns.py",
+        "arithmetic/expected/turns.json",
+        "evidence/reader-corrections.json",
+        "arithmetic/review-fidelity.py",
+        "arithmetic/review-fidelity-output.json"
+      ],
+      "r1_assessment": {
+        "artifacts": [
+          {
+            "path": "Tasks/Task-count-detuned-material-clocks-at-a-shared-light-arrival-2026-11-30--377A440B/artifacts/orchestration/work/judge_clock/article-2026-12-01-r1/independent-fidelity-check.json",
+            "sha256": "5de3bdfe4c00e7c6c0cb3d458be2d4a2a393b13f565e038d44ceabdc439626f0"
+          },
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/reader/first-account.json",
+            "sha256": "be53c8b6c1b942039bbfff3e4ddf840d86658f17fb7346ddeef8e9ccafe2f7ba"
+          }
+        ],
+        "disposition": "required scientific wording correction",
+        "evidence": "At r=513/256, e=sin(pi/128)/(8r)>0, alpha=1/4, X(128)=0<e<X(129)=2e when the argument is slow cycles. Monotonicity and the proven sign change of the two distinct integer windows give roots in (128,128+1/26) and (129-1/26,129). Numerical roots are 128.00024364042133 and 128.99975634352552. Both occur before the coupled B ideal stop at more than 131.25 cycles.",
+        "id": "D1",
+        "impact": "An unrestricted one-turn assertion is false even for the usual integer-edge interval (128,129). The integer-window proof and both recorded arrival pairs survive.",
+        "locator": "R1 note.typ line 89, final sentence of §5, printed p. 5, compared with §6 lines 93–95, printed p. 6.",
+        "origin": "sealed first reader, confirmed independently",
+        "printed_claim": "One rising crossing occurs per fundamental cycle for every allowed fixed mark even under detuning.",
+        "required_repair": "State one upward crossing in each integer-centered window and no upward crossing elsewhere. If a whole-cycle formulation is retained, define the phase origin (e.g. alpha+n to alpha+n+1) and give an endpoint rule when appropriate. Reserve exact recurring spacing for resonance.",
+        "status": "open_on_R1"
+      },
+      "r1_origin": "sealed first reader, confirmed independently",
+      "r1_reader_issue": {
+        "category": "wording affects the scope of a mathematical statement",
+        "consequence": "The counts and §6 proof survive. An unqualified claim covering arbitrary one-turn windows would be false.",
+        "disposition_requested": "State the integer-centered window or the arming-origin convention where the phrase first appears.",
+        "evidence": "r=513/256, e=sin(π/128)/(8r), α=1/4, scalar B at its ideal stop: X(2π·128)=0<e<X(2π·129)=2e. Both respective rising roots occur in (128,129). This interval ends before the B stop.",
+        "finding": "The printed phrase ‘one rising crossing occurs per fundamental cycle’ leaves the phase origin implicit. A cycle starting at any specified admissible arming phase, or an integer-centered phase cell, works. An arbitrary interval spanning one slow turn can contain two rising crossings.",
+        "id": "D1",
+        "location": "§5, p. 5, last sentence; §6, p. 6, integer-centered windows"
+      },
+      "r2_article_sources": [
+        {
+          "end_line": 91,
+          "path": "note.typ",
+          "span_sha256": "b396a609bc819d72f725cfe912c61d77674503366b7c9a751291663aabc40fde",
+          "start_line": 89
+        },
+        {
+          "end_line": 97,
+          "path": "note.typ",
+          "span_sha256": "cb9fb2df0c6fefc176273fe76e00196b93eb4a2669a5894f2b3f93953c233d49",
+          "start_line": 95
+        },
+        {
+          "end_line": 141,
+          "path": "note.typ",
+          "span_sha256": "cc2efa520852fee9d2affd25c399547a6f891794df82698848f903457d84584e",
+          "start_line": 137
+        }
+      ],
+      "related_claim_ids": [
+        "full-box-count",
+        "nonuniform-detuned-tick"
+      ],
+      "resolution": "Sections 5 and 6 restrict the universal one-crossing claim to integer-centered windows. Section 8 gives zero and two rising crossings on a single detuned trajectory with a fixed rational mark. The first reader had first shown two crossings with a different positive fixed mark.",
+      "type": "required"
+    },
+    {
+      "author_disposition": "corrected_in_r2_pending_independent_current_assessment",
+      "id": "D2",
+      "package_evidence": [
+        "evidence/trace-and-rounding.json"
+      ],
+      "r1_assessment": {
+        "artifacts": [
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/first-edition/reader-package/note.typ",
+            "sha256": "c8bce82942e8f698d9b0c8eb80f5a5e4bfa408962ca2a54d5028b16b65f51352"
+          },
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/reader/first-account.json",
+            "sha256": "be53c8b6c1b942039bbfff3e4ddf840d86658f17fb7346ddeef8e9ccafe2f7ba"
+          }
+        ],
+        "disposition": "required explanatory correction",
+        "evidence": "Apart from its constant factor, the torsion-free parallel momentum is the weight-one density sqrt(-h)h^(ab). With C the difference from Levi-Civita and C_c=C^d_cd, metric contraction of C^a_cd h^db + C^b_cd h^ad - C_c h^ab=0 gives (2-4)C_c=0. The remaining equation is metric compatibility, and torsion freedom fixes the connection.",
+        "id": "D2",
+        "impact": "The connection and common source solution are correct. The isolated reader supplied a decisive mathematical transition absent from the printed text.",
+        "locator": "R1 §3 lines 50–52, p. 3, to §4 line 61, p. 4.",
+        "origin": "sealed first reader, confirmed independently",
+        "required_repair": "Print the short trace or explicitly state the dimension-dependent density-compatibility theorem with its hypotheses at the transition.",
+        "status": "open_on_R1"
+      },
+      "r1_origin": "sealed first reader, confirmed independently",
+      "r1_reader_issue": {
+        "category": "short reader-supplied derivation",
+        "consequence": "The missing explanation can be supplied from standard Lorentzian geometry. No new premise or change to the common solution is needed.",
+        "disposition_requested": "Include the trace, or explicitly declare the metric-density compatibility result at that step.",
+        "evidence": "Subtract the Levi–Civita connection, contract the two-index density equation, and use (2−4)C^d_cd=0. The resulting metric-compatible torsion-free connection is unique.",
+        "finding": "The paper states the weight-one compatibility, dimension, torsion condition and Levi–Civita result. It skips the trace that turns density compatibility into metric compatibility.",
+        "id": "D2",
+        "location": "§3, p. 3, final connection equation to §4, p. 4, first paragraph"
+      },
+      "r2_article_sources": [
+        {
+          "end_line": 52,
+          "path": "note.typ",
+          "span_sha256": "8fa13f0d3548a26eb449709f67e0619c263faf1242fbe08f9ced50f9411dcd36",
+          "start_line": 50
+        },
+        {
+          "end_line": 65,
+          "path": "note.typ",
+          "span_sha256": "4846317d7b49bc7aa9ff444568d88c655bd4899fb13c50c32147d495f1aea619",
+          "start_line": 61
+        }
+      ],
+      "related_claim_ids": [
+        "shared-source-variations",
+        "common-history"
+      ],
+      "resolution": "Section 4 subtracts the Levi-Civita density derivative, retains the minus trace term for weight one and contracts with the metric. The resulting (2−4) factor removes the connection-difference trace. Metric compatibility and torsion freedom give uniqueness.",
+      "type": "required"
+    },
+    {
+      "author_disposition": "corrected_in_r2_pending_independent_current_assessment",
+      "id": "D3",
+      "package_evidence": [
+        "arithmetic/programs/timing.py",
+        "arithmetic/reader_arithmetic.py",
+        "evidence/trace-and-rounding.json",
+        "evidence/reviews/r1-technical-findings.json",
+        "arithmetic/review-fidelity.py",
+        "arithmetic/review-fidelity-output.json"
+      ],
+      "r1_assessment": {
+        "artifacts": [
+          {
+            "path": "Tasks/Task-count-detuned-material-clocks-at-a-shared-light-arrival-2026-11-30--377A440B/artifacts/orchestration/work/judge_clock/article-2026-12-01-r1/independent_fidelity.py",
+            "sha256": "0301c70ff9274808c68b87e385f8c01785bf3e5796e8567387a992c9e76b12d2"
+          },
+          {
+            "path": "Tasks/Task-count-detuned-material-clocks-at-a-shared-light-arrival-2026-11-30--377A440B/artifacts/orchestration/work/judge_clock/article-2026-12-01-r1/independent-fidelity-check.json",
+            "sha256": "5de3bdfe4c00e7c6c0cb3d458be2d4a2a393b13f565e038d44ceabdc439626f0"
+          },
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/first-edition/reader-package/arithmetic/programs/timing.py",
+            "sha256": "5b1324f151e77c6b5227620866c70d36ea27dab4450a0c20a0f6ccfd0c262756"
+          },
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/reader/first-account.json",
+            "sha256": "be53c8b6c1b942039bbfff3e4ddf840d86658f17fb7346ddeef8e9ccafe2f7ba"
+          }
+        ],
+        "disposition": "required first-reading precision and provenance correction",
+        "evidence": "The primitive derivative reduces identically to the stated integrand. The public timing program uses y=0,...,6 plus 80 series terms, the blind reader used y=1,...,7 and 96 terms, and the reviewer expanded the residual polynomial and used 64 terms. The new interval width for S is 5.0265e-22 cycles. All printed strict digits, all six safe enclosures, both witness bounds and both strict stop margins pass.",
+        "id": "D3",
+        "impact": "The numeric certificate and conclusions are correct. The isolated reading required reviewer-supplied choices to support the precision printed.",
+        "locator": "R1 §6 lines 97–102, p. 6, and §7 lines 114–128, p. 7.",
+        "origin": "sealed first reader, confirmed independently",
+        "required_repair": "Give finite verification points (or a polynomial-identity reference), ln(578/585)=-2 atanh(7/1163), ln(17/3)=2 atanh(7/10), a cutoff, the alternating arctangent and positive atanh remainder bounds, and outward propagation. Link arithmetic/programs/timing.py directly. A properly supported looser paper precision that still certifies the reported strict margins is also possible.",
+        "status": "open_on_R1"
+      },
+      "r1_origin": "sealed first reader, confirmed independently",
+      "r1_reader_issue": {
+        "category": "numerical certificate detail",
+        "consequence": "All tested enclosures hold. This affects independent reproduction of the printed endpoint precision from the paper alone.",
+        "disposition_requested": "A brief cutoff and tail statement would allow a reader to reproduce the final decimals directly. A coarser stated interval adequate to the counts would also suffice.",
+        "evidence": "At y=1,…,7 the exact derivative residual vanishes. Ninety-six alternating arctangent and logarithmic-series terms with exact rational remainder bounds certify the strict enclosure, six printed safe intervals, and both unsafe-witness margins.",
+        "finding": "The paper gives an analytic primitive and names the convergent bounds. To certify the quoted final decimals within the first-reading packet, I selected the finite evaluation locations, series transforms, truncation counts and remainder sizes.",
+        "id": "D3",
+        "location": "§6, p. 6, W integral, seven-evaluation argument, S decimal bounds; §7 p. 7, last-digit timing margins"
+      },
+      "r2_article_sources": [
+        {
+          "end_line": 104,
+          "path": "note.typ",
+          "span_sha256": "cef0e3ab54ec5dcc847e2f049dff20f00c74ef298b61eb8fda5c2d8ba6513658",
+          "start_line": 97
+        },
+        {
+          "end_line": 118,
+          "path": "note.typ",
+          "span_sha256": "1427aa7a021e01fcbb5b783db1bc7f4ead695f7d1ebe555ca7fbf558466569cd",
+          "start_line": 116
+        },
+        {
+          "end_line": 130,
+          "path": "note.typ",
+          "span_sha256": "4206a8297052a6372dbfc1633a84256700a18f65f10745d0b9470e772b259ea4",
+          "start_line": 125
+        }
+      ],
+      "related_claim_ids": [
+        "full-box-count",
+        "extended-timing"
+      ],
+      "resolution": "Section 6 gives the seven derivative evaluation points, both transformed logarithm arguments, the 96-term cutoff, geometric and alternating remainders and the enclosure width. The source links the original producer's 80-term program. The independent reader's separate 96-term script and the first technical reviewer's 64-term comparison have distinct provenance.",
+      "type": "required"
+    },
+    {
+      "author_disposition": "corrected_in_r2_pending_independent_current_assessment",
+      "id": "F4",
+      "package_evidence": [
+        "claim-map.json",
+        "results.json",
+        "evidence/source-pointer-check.json"
+      ],
+      "r1_assessment": {
+        "artifacts": [
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/first-edition/reader-package/claim-map.json",
+            "sha256": "4c411b1ba06ee5ff99137bdf1db8837b81943471fe9030784c9c301eacbb6566"
+          },
+          {
+            "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/first-edition/reader-package/results.json",
+            "sha256": "3e603dd238fbc3e3b223e4779e1309b935a93c83992f1a6e42cca74a6fbf619e"
+          },
+          {
+            "path": "Tasks/Task-count-detuned-material-clocks-at-a-shared-light-arrival-2026-11-30--377A440B/artifacts/orchestration/work/judge_clock/article-2026-12-01-r1/claim-by-claim.json",
+            "sha256": "6c7319697f1ab97438c6cf6fb833a0ecbe0a1ec9fe4da72a713f4b9752394b4e"
+          }
+        ],
+        "disposition": "required precision of scientific statement/proof pointers",
+        "evidence": "All frozen span hashes match. The shared-source proof selects only line 54, whose sentence ends at “obeys,” and the two other proof spans 50–54 and 61–63 still exclude the two displayed equations at 55–56 and the complete deformation product rule 43–48. The finite modal narrative statement at 148 ends before the actual identities at 149–151. The typed Lean declaration locator is already correct.",
+        "id": "F4",
+        "impact": "The equations and verdicts are present in the printed article. A proof or claim pointer that terminates before its defining formula fails exact source-to-claim navigation. Positive technical correspondence should wait for corrected exact pointers.",
+        "locator": "Public claim-map.json, shared-source-variations/proof and finite-modal-algebra/statement; results.json, shared-source-variations/support[0]; the other listed entries cover only part of their scientific statements.",
+        "origin": "technical reviewer comparison of the complete public companions",
+        "required_repair": "Rebind the affected narrative spans and corresponding public typed support to meaningful full passages on the revision. Use the R1 locations below as semantic guides after repagination. Re-run content and byte-level checks on each new location.",
+        "semantic_guides_R1": {
+          "clock-and-gauge/statement": "Line 144 alone covers canonical relabeling. Also supply the calibrated rates at 78–80 and the two-front ratio at 139–142.",
+          "common-history/statement": "Line 65 alone omits the first light arrival. Include the shared dynamical solution and first front at 65–71.",
+          "extended-timing/statement": "Line 128 alone omits the explicit 1/1125 statement. Include 114–116 as well as the 1/1080 witness at 118–128.",
+          "finite-modal-algebra/statement": "Include 148–151 or 148–152 in the human map. Preserve the typed result’s correct exact Lean locator.",
+          "scope-of-ontology/statement": "Line 164 alone omits the explicit original and reverse questions and limits at 166. Include the brief interpretation and its domain.",
+          "shared-source-variations/proof": "Include lines 43–57, especially 46–48 and 54–57, with the on-sector consequence 61–67. Update its public map and typed results support."
+        },
+        "status": "open_on_R1"
+      },
+      "r1_origin": "technical reviewer comparison of the complete public companions",
+      "r1_reader_issue": null,
+      "r2_article_sources": [
+        {
+          "end_line": 57,
+          "path": "note.typ",
+          "span_sha256": "2feab7395d4d40531a793da18bcc013c1cf52b57465ad6ca04d2a0f5391925d0",
+          "start_line": 43
+        },
+        {
+          "end_line": 73,
+          "path": "note.typ",
+          "span_sha256": "e05eb1dab6d6d0a60452cddc560bd1f66c32a8dbc218dee8c1b15eafbdfd85de",
+          "start_line": 61
+        },
+        {
+          "end_line": 82,
+          "path": "note.typ",
+          "span_sha256": "82fea7b15a8c325b14d1e889e6cf95ed2dde613618166f83a040f16f7a6d2cd9",
+          "start_line": 80
+        },
+        {
+          "end_line": 130,
+          "path": "note.typ",
+          "span_sha256": "7b093e356ca3182cbf70acc6932ce1e36db48de73b9481bdc69bade3ccc12052",
+          "start_line": 118
+        },
+        {
+          "end_line": 148,
+          "path": "note.typ",
+          "span_sha256": "8f94ffa1615d955a55b1aebd2dba236f59d7330d75e4cbf0d6b1f17fcbacd1bb",
+          "start_line": 143
+        },
+        {
+          "end_line": 156,
+          "path": "note.typ",
+          "span_sha256": "a57cf945867804b4d814d6137e949e13fe1a541ba42cb2ec86d0f91da7893972",
+          "start_line": 152
+        },
+        {
+          "end_line": 170,
+          "path": "note.typ",
+          "span_sha256": "c2d5f5b995ebefb13b288721ecccff32005b5013617922919042d6da6e26a262",
+          "start_line": 168
+        }
+      ],
+      "related_claim_ids": [
+        "source-and-branches",
+        "shared-source-variations",
+        "common-history",
+        "clock-and-gauge",
+        "nonuniform-detuned-tick",
+        "full-box-count",
+        "extended-timing",
+        "finite-modal-algebra",
+        "model-inhabitation",
+        "velocity-at-test-phases",
+        "scope-of-ontology"
+      ],
+      "resolution": "Rebound and semantically checked all eleven human statements, principal proofs and typed locators. The shared-source proof includes the full deformation product rule, both canonical equations, their multiplier and cancellation. The finite modal statement includes all five equations. Compound statements now include light arrival, both calibrated rates and their ratio, both timing tests, and both open ontology questions.",
+      "type": "required"
+    },
+    {
+      "author_disposition": "corrected_in_r2_pending_independent_current_assessment",
+      "id": "A1",
+      "package_evidence": [
+        "evidence/case-study.json",
+        "evidence/case-study-original.json",
+        "verification.md"
+      ],
+      "r1_assessment": {
+        "correction": "Make the combined attribution explicit on revision. This qualifies provenance and does not alter the scientific construction.",
+        "disposition": "attribution clarification",
+        "finding": "The original Director count note explicitly prescribes translating the complete trajectory at exact resonance. The recommender applied this same full-state rule to each independently detuned Hamiltonian.",
+        "id": "A1",
+        "locator": "R1 §10, line 168, p. 10, and the starting-design summary in the public case study.",
+        "sources": [
+          {
+            "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-04/prospective-clock-count-readout.md",
+            "sha256": "fffda0c81b7662a8ea76d5afc199d328145af2352ce3f69edd021618da70dd61"
+          },
+          {
+            "path": "RECOMMENDATIONS/GOAL-AETHER-GR-20261129/REC-C05-OPERATIONAL-MEASUREMENT/ed2d225f31bb0ab91acca5996857591f762721c7c5d0cd46b2eb9e25792bcd09.json",
+            "sha256": "ed2d225f31bb0ab91acca5996857591f762721c7c5d0cd46b2eb9e25792bcd09"
+          }
+        ]
+      },
+      "r1_origin": "first technical reviewer",
+      "r1_reader_issue": null,
+      "r2_article_sources": [
+        {
+          "end_line": 172,
+          "path": "note.typ",
+          "span_sha256": "be3a3cf5b1e75e4a9f23cb991264e862ab5d9ba88cce166f878a919395027202",
+          "start_line": 172
+        }
+      ],
+      "related_claim_ids": [
+        "scope-of-ontology"
+      ],
+      "resolution": "Section 10 credits the Director with whole-trajectory preparation at resonance. The separate recommendation applied that preparation to each independently detuned Hamiltonian. The case-study guide preserves the original source and identifies both inputs.",
+      "type": "attribution clarification"
+    }
+  ],
+  "kind": "author_response_to_initial_reader_and_technical_findings",
+  "numerical_replays": "evidence/reader-correction-runs.json",
+  "r1": {
+    "eleven_claims": "evidence/reviews/r1-technical-claim-checks.json",
+    "frozen": {
+      "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/reader-edition-r1.json",
+      "sha256": "6c5a49b1d7d6fcc6e3e575f658c26336cf92acc80e12a88903bf17affd6bb09e"
+    },
+    "initial_technical_verdict": "required_corrections",
+    "reader_account": "evidence/reviews/r1-reader-account.json",
+    "technical_decision": "evidence/reviews/r1-technical-verdict.json",
+    "technical_findings": "evidence/reviews/r1-technical-findings.json"
+  },
+  "r2_article": {
+    "print": {
+      "path": "Research/Problems/affine-clock-display-detuning/note.pdf",
+      "sha256": "ef59fea3394dd9373a821d03547cf64492d80a6e8aa2ba931284538bde9c5420"
+    },
+    "source": {
+      "path": "Research/Problems/affine-clock-display-detuning/note.typ",
+      "sha256": "bfcd3ac035f5328b4fcd3b436784f504b36b7e77649cb7bcbaed4a543685f40d"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Author dispositions identify repairs. The independent current reader and technical reviewer decide the corrected edition on its exact bytes."
+}

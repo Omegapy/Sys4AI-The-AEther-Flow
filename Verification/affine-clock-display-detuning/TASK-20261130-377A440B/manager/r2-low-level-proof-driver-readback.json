@@ -1,0 +1,72 @@
+{
+  "controls": {
+    "low_level_default": {
+      "argv": [
+        "python",
+        "-I",
+        "-B",
+        "lean/verify_source.py",
+        "--project-root",
+        "<prepared-checkout>"
+      ],
+      "exit": 1,
+      "output": "",
+      "relative_workdir": ".",
+      "stderr_excerpt": "Traceback (most recent call last):\n  File \"/private/tmp/c4-portable-5ibaimuw/paper/lean/verify_source.py\", line 95, in <module>\n    main()\n  File \"/private/tmp/c4-portable-5ibaimuw/paper/lean/verify_source.py\", line 43, in main\n    verified(source, PROOF_HASH)\n  File \"/private/tmp/c4-portable-5ibaimuw/paper/lean/verify_source.py\", line 27, in verified\n    with path.open(\"rb\") as source:\n         ^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/c4-portable-5ibaimuw/paper/lean/AffineClockDisplay.lean'\n",
+      "stderr_sha256": "b3cd9be9b910b11c3eb93383c6a03842ba9aa91b9f6cb01fc0d73124617f62e1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "low_level_explicit": {
+      "argv": [
+        "python",
+        "-I",
+        "-B",
+        "lean/verify_source.py",
+        "--project-root",
+        "<prepared-checkout>",
+        "--source",
+        "lean/AEtherFlow/GRBenchmark/AffineClockDisplay.lean"
+      ],
+      "exit": 0,
+      "output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "AEtherFlow.GRBenchmark.AffineClockDisplay.detuned_energy_forces_and_readout",
+        "fresh_kernel": "passed",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_version": "4.34.0",
+        "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "module": "AEtherFlow.GRBenchmark.AffineClockDisplay",
+        "package_library_directories": 8,
+        "source_sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde",
+        "verified_runtime_roots": 4
+      },
+      "relative_workdir": ".",
+      "stderr_excerpt": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5e877c17cc80c8a16e1547d855ae452fd91bd09bd4b96afc8a4e652620d3618e"
+    }
+  },
+  "edition": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/reader-edition-r2.json",
+    "sha256": "7a1950d6a0072c081922ea49b5aaff8fad8675d42de67f53bbd7546a77e9e4c1"
+  },
+  "manager": "/root/gr_c05_science_manager",
+  "official_documented_route": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/manager/r2-frozen-72-lean-consumer.json",
+    "sha256": "488d9895724cbeea01d3467b5251a569568de479cc76d1efea4a1784b2330bd9"
+  },
+  "packaged_source": {
+    "path": "Research/Problems/affine-clock-display-detuning/lean/AEtherFlow/GRBenchmark/AffineClockDisplay.lean",
+    "sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde"
+  },
+  "preserved_original_driver": {
+    "path": "Research/Problems/affine-clock-display-detuning/lean/verify_source.py",
+    "sha256": "c093419403ad9bd85f59d1632b4641673b2f741ed93c484e85f262d454ece2f0"
+  },
+  "scope": "The indexed public top-level replay supplies the released module pathname and works. Direct invocation of the archived low-level driver in the article requires --source with that module path because its no-argument source default is relative to the original producer layout. This concerns the optional direct command, not the documented proof or its fresh-kernel result.",
+  "task": "TASK-20261130-377A440B"
+}

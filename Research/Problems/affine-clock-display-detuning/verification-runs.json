@@ -1,0 +1,259 @@
+{
+  "actor": "/root/gr_c05_science_manager/implement",
+  "edition": "2026-12-01-r2",
+  "kind": "reader_package_computation_observations",
+  "method": "The arithmetic and proof drivers were run from a sibling directory using detached copies of only their inputs. The optional raw archive was available only to the separate archive check. Typst separately compiled the paper and bibliography using the bundled fonts.",
+  "reader_and_technical_standalone_program_replays": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/reader-and-technical-program-replay.json",
+    "sha256": "ab964bbbe476f577ddc061ed1715a7740e66cc2316ae79c2f38e5be5183e605f"
+  },
+  "reader_correction_checks": {
+    "path": "Research/Problems/affine-clock-display-detuning/evidence/reader-correction-runs.json",
+    "sha256": "16f04b0ca6a9252bb685541f17969808ed7f165bed24967db06383ad9b297c4c"
+  },
+  "runs": {
+    "archive": {
+      "command": [
+        "<qualified-checkout>/.venv/bin/python",
+        "-I",
+        "-B",
+        "<paper>/verify_lean.py",
+        "--project-root",
+        "<qualified-checkout>",
+        "--records"
+      ],
+      "exit": 0,
+      "negative_controls": null,
+      "observation": {
+        "archived_formal_record": {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261130-377A440B/work/kernel/native-detuned-clock-integrated-v1/formal-check.json",
+          "sha256": "b784e22a50f8ddba319e6ada1abe1b72398b3321668ef916eeb46ea27d3f4924"
+        },
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "AEtherFlow.GRBenchmark.AffineClockDisplay.detuned_energy_forces_and_readout",
+        "declaration_and_formal_validators": "current",
+        "fresh_kernel": "passed",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_version": "4.34.0",
+        "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "module": "AEtherFlow.GRBenchmark.AffineClockDisplay",
+        "package_library_directories": 8,
+        "source_sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde",
+        "verified_runtime_roots": 4
+      },
+      "original_receipt": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/detached-archive.json",
+        "sha256": "75c35a2c4f9ae68e41bfeceb402ac712d553331200c81ae7e10bde761f8a6e20"
+      }
+    },
+    "arithmetic": {
+      "command": [
+        "<qualified-checkout>/.venv/bin/python",
+        "-I",
+        "-B",
+        "<paper>/verify.py"
+      ],
+      "exit": 0,
+      "negative_controls": {
+        "altered_expected_file": 1
+      },
+      "observation": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      },
+      "original_receipt": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/detached-arithmetic.json",
+        "sha256": "8d86c85eb5e3e7b83dc8b96cffdb5bca728ec2493018aac86368d4efd2eb05eb"
+      }
+    },
+    "extended": {
+      "command": [
+        "<qualified-checkout>/.venv/bin/python",
+        "-I",
+        "-B",
+        "<paper>/verify.py",
+        "--extended"
+      ],
+      "exit": 0,
+      "negative_controls": null,
+      "observation": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "affine",
+          "volume",
+          "meter",
+          "winding",
+          "variations",
+          "readings",
+          "director",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      },
+      "original_receipt": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/detached-extended.json",
+        "sha256": "06c56de4d519e9b6889d3e140600a0eeeb9df03bd0c781f01acba878d8d57bf2"
+      }
+    },
+    "lean": {
+      "command": [
+        "<qualified-checkout>/.venv/bin/python",
+        "-I",
+        "-B",
+        "<paper>/verify_lean.py",
+        "--project-root",
+        "<qualified-checkout>"
+      ],
+      "exit": 0,
+      "negative_controls": {
+        "changed_declaration": 1,
+        "missing_runtime": 2
+      },
+      "observation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "AEtherFlow.GRBenchmark.AffineClockDisplay.detuned_energy_forces_and_readout",
+        "fresh_kernel": "passed",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_version": "4.34.0",
+        "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "module": "AEtherFlow.GRBenchmark.AffineClockDisplay",
+        "package_library_directories": 8,
+        "source_sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde",
+        "verified_runtime_roots": 4
+      },
+      "original_receipt": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/detached-lean.json",
+        "sha256": "11d2992063eda40f24404279dc9745dd25201334c406e7851479e7cfb2eef0ca"
+      }
+    },
+    "typst": {
+      "command": [
+        "typst",
+        "compile",
+        "--ignore-system-fonts",
+        "--root",
+        ".",
+        "note.typ",
+        "note.pdf"
+      ],
+      "exit": 0,
+      "negative_controls": null,
+      "observation": {
+        "font_mode": "Only the standard font assets in the Typst executable were available; the ordinary print has independent font selection and metadata.",
+        "output_sha256": "ef59fea3394dd9373a821d03547cf64492d80a6e8aa2ba931284538bde9c5420",
+        "version": "typst 0.15.1 (9dfd3a08)"
+      },
+      "original_receipt": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/second-edition/detached-typst.json",
+        "sha256": "f6af360ebf00b7099cdda7dd7ad58a0ad17d969fb371b6abb41bf7ad8a938879"
+      }
+    }
+  },
+  "substantive_locators": {
+    "path": "Research/Problems/affine-clock-display-detuning/evidence/source-pointer-check.json",
+    "sha256": "01aa421727668b1c461a04aae9bcc8f38046e5c89d1af4ed34a6e5b164653c80"
+  }
+}

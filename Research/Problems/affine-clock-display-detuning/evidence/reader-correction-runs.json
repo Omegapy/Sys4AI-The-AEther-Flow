@@ -1,0 +1,205 @@
+{
+  "actor": "/root/gr_c05_science_manager/implement",
+  "atan_errors_less_than": "5e-61",
+  "derivative_sample_points": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "detached_runs": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "verify.py"
+      ],
+      "exit": 0,
+      "result": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "verify.py",
+        "--extended"
+      ],
+      "exit": 0,
+      "result": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "affine",
+          "volume",
+          "meter",
+          "winding",
+          "variations",
+          "readings",
+          "director",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "arithmetic/reader_arithmetic.py"
+      ],
+      "exit": 0,
+      "result": [
+        "Printed primitive derivative: seven exact zero residuals, y = 1 through 7.",
+        "S: printed strict 15-decimal enclosure verified with rational intervals.",
+        "All six outward intervals and both count boxes passed; expanded clearance > 0.0002534 cycle.",
+        "Larger-error test phases, both outward stop intervals and both strict margins passed."
+      ]
+    }
+  ],
+  "log_remainders_less_than": [
+    "3e-431",
+    "3e-32"
+  ],
+  "method": "Replayed the unchanged original certificates, reader-origin example and the Director's independent rational-mark variant in an isolated reader-package copy.",
+  "minimum_certified_rational_margin_to_printed_S_bounds": "3e-16",
+  "reader_two_crossing_example": "At integer 128 the fast sine is zero and at 129 it is minus sin(pi/128), so the signed displacements have opposite signs around the positive fixed mark and both rising roots lie in the open interval.",
+  "same_run_zero_two": {
+    "counts_in_open_one_turn_intervals": {
+      "(1,2)": 0,
+      "(126,127)": 2
+    },
+    "frequency_ratio": "513/256",
+    "illustrative_upward_root_cycles": {
+      "1": 0.9997311979871443,
+      "126": 126.00035266560307,
+      "127": 126.9998655706645,
+      "2": 2.0007046347720134
+    },
+    "integer_dial_minus_mark_signs": {
+      "1": 1,
+      "126": -1,
+      "127": 1,
+      "2": -1
+    },
+    "minimal_run_phase": [
+      "1/4",
+      "257/2"
+    ],
+    "strict_sine_controls": [
+      "11/448",
+      "513/16384",
+      "3159757/67436544"
+    ],
+    "threshold": "-1/256",
+    "upward_count_over_full_run": 128
+  },
+  "shift_interval_width_less_than": "5e-32",
+  "terms": 96,
+  "unaffected_qualified_formal_source": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/first-edition/reader-package/lean/AEtherFlow/GRBenchmark/AffineClockDisplay.lean",
+    "sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde"
+  }
+}

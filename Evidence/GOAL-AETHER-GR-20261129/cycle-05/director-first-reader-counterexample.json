@@ -1,0 +1,72 @@
+{
+  "cycle": 5,
+  "exact_experiment": {
+    "counts_in_open_one_turn_intervals": {
+      "(1,2)": 0,
+      "(126,127)": 2
+    },
+    "frequency_ratio": "513/256",
+    "illustrative_upward_root_cycles": {
+      "1": 0.9997311979871443,
+      "126": 126.00035266560307,
+      "127": 126.9998655706645,
+      "2": 2.0007046347720134
+    },
+    "integer_dial_minus_mark_signs": {
+      "1": 1,
+      "126": -1,
+      "127": 1,
+      "2": -1
+    },
+    "minimal_run_phase": [
+      "1/4",
+      "257/2"
+    ],
+    "strict_sine_controls": [
+      "11/448",
+      "513/16384",
+      "3159757/67436544"
+    ],
+    "threshold": "-1/256",
+    "upward_count_over_full_run": 128
+  },
+  "executions": {
+    "independent_rational_mark": {
+      "output": "{\n  \"counts_in_open_one_turn_intervals\": {\n    \"(1,2)\": 0,\n    \"(126,127)\": 2\n  },\n  \"frequency_ratio\": \"513/256\",\n  \"illustrative_upward_root_cycles\": {\n    \"1\": 0.9997311979871443,\n    \"126\": 126.00035266560307,\n    \"127\": 126.9998655706645,\n    \"2\": 2.0007046347720134\n  },\n  \"integer_dial_minus_mark_signs\": {\n    \"1\": 1,\n    \"2\": -1,\n    \"126\": -1,\n    \"127\": 1\n  },\n  \"minimal_run_phase\": [\n    \"1/4\",\n    \"257/2\"\n  ],\n  \"strict_sine_controls\": [\n    \"11/448\",\n    \"513/16384\",\n    \"3159757/67436544\"\n  ],\n  \"threshold\": \"-1/256\",\n  \"upward_count_over_full_run\": 128\n}",
+      "program": {
+        "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-05/director-one-cycle-counterexample.py",
+        "sha256": "cb24851963c35b3de8d2795e1d61f887cb27d17e09159a598bc1ed7e84022a4d"
+      },
+      "stdout_sha256": "29e15c993aebb0b27634227a90fbc8d70ad6e80c2a8a5ed93371cb83cdf16175"
+    },
+    "reader": {
+      "output": "Printed primitive derivative: seven exact zero residuals, y = 1 through 7.\nS: printed strict 15-decimal enclosure verified with rational intervals.\nAll six outward intervals and both count boxes passed; expanded clearance > 0.0002534 cycle.\nLarger-error test phases, both outward stop intervals and both strict margins passed.",
+      "program": {
+        "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/reader/reader_arithmetic.py",
+        "sha256": "3ebc35a7016d3bbf7a84fb54cd284124c28df760103c3acdef30be80bfd70b58"
+      },
+      "stdout_sha256": "e219be9c86b9f84abac09ce0735b5843c07202aab8e32b0458a5157cbcd25b6c"
+    }
+  },
+  "first_edition_sentence": {
+    "line": 89,
+    "text": "Section 6 checks that one rising crossing occurs per fundamental cycle for every allowed fixed mark, even when the waveform is detuned."
+  },
+  "frozen_manuscript": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/manager/reader/input-r1/edition/note.typ",
+    "sha256": "c8bce82942e8f698d9b0c8eb80f5a5e4bfa408962ca2a54d5028b16b65f51352"
+  },
+  "goal_id": "GOAL-AETHER-GR-20261129",
+  "independence": "The reader found the overstatement. This targeted check knew its finding and its original mark. The focus here is a different fixed mark and two intervals within the same physical run. The original first account discloses that the reader saw the public README headline before opening the scientific paper.",
+  "manager_reproduction": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/manager/reader-counterexample-manager-check.json",
+    "sha256": "5b291c6d306ff8a3e9ccdc8da75f730422c86704fb2d6485fcd24510e134c8e3"
+  },
+  "method": "After reading the first account, the Director chose a different rational fixed mark. At integer n the dial reads minus sin(2 pi n/256) divided by 4r. At 1 and 127 that sine is sin(pi/128), below r/64. At 2 and 126 it is sin(pi/64), above r/64. Each integer strip has one increasing root and every increasing root is in such a strip. The zero and double occur on the same admissible minimally coupled run, from arming at 1/4 to the nominal reception at 128.5 cycles. The full count remains 128.",
+  "original_reader": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/reader/first-account.json",
+    "sha256": "be53c8b6c1b942039bbfff3e4ddf840d86658f17fb7346ddeef8e9ccafe2f7ba"
+  },
+  "root_window_argument_line": 95,
+  "task": "TASK-20261130-377A440B"
+}

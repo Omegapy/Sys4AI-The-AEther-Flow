@@ -1,0 +1,284 @@
+{
+  "author": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/final-article-handoff.json",
+    "sha256": "4a2ff38fdb127b4445d946f29a142062fd655dcba82f4174cda8f3d1b1435198"
+  },
+  "changed_from_reader": [
+    "correspondence.json",
+    "delivery.json",
+    "files.json",
+    "research-manifest.json",
+    "results.json"
+  ],
+  "confirmed_technical": {
+    "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-05/director-r2-signed-technical-replay.json",
+    "sha256": "6d04e87fe86d26f26586235fd711af5e4218adf657412d261f98c3ee4ab27c5e"
+  },
+  "first_technical": {
+    "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-05/director-first-technical-locator-readback.json",
+    "sha256": "63a30aa2840ca5b3135577d61c60b1706a3e3245de20611d8cc9938db4970eba"
+  },
+  "local_approval": {
+    "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/manager/local-article-acceptance-2026-12-01-r2.json",
+    "sha256": "af045d695c4a01c7445b0ac11235494a917d2577239440502720faf1e2a4ddf0"
+  },
+  "low_level_archive_limit": {
+    "actual_current_replay": {
+      "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/work/implement/final/fresh-print-and-u1.json",
+      "sha256": "791f43c6251ad49097bdcc0e8f11a078bdd5cb29b3ba049fa163c48f8ff22069"
+    },
+    "archived_lower_level_entry_with_explicit_source": [
+      "python3",
+      "-I",
+      "-B",
+      "lean/verify_source.py",
+      "--project-root",
+      "/path/to/prepared-checkout",
+      "--source",
+      "lean/AEtherFlow/GRBenchmark/AffineClockDisplay.lean"
+    ],
+    "earlier_evidence": {
+      "path": "Verification/affine-clock-display-detuning/TASK-20261130-377A440B/manager/r2-low-level-proof-driver-readback.json",
+      "sha256": "7559985ceb19a93a910bc3df1fb2902df47cf3009ab79ed268d1fbd18ad9d82a"
+    },
+    "exact_public_module": {
+      "path": "Research/Problems/affine-clock-display-detuning/lean/AEtherFlow/GRBenchmark/AffineClockDisplay.lean",
+      "sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde"
+    },
+    "explanation": "The top-level wrapper supplies the released module path. Direct use of the preserved lower-level driver requires --source for that module hierarchy.",
+    "ordinary_entry": [
+      "python3",
+      "-I",
+      "-B",
+      "verify_lean.py",
+      "--project-root",
+      "/path/to/prepared-checkout"
+    ],
+    "preserved_driver": {
+      "path": "Research/Problems/affine-clock-display-detuning/lean/verify_source.py",
+      "sha256": "c093419403ad9bd85f59d1632b4641673b2f741ed93c484e85f262d454ece2f0"
+    },
+    "scope": "Run these commands from the article folder.",
+    "status": "nonblocking, verified"
+  },
+  "pdf": {
+    "path": "Research/Problems/affine-clock-display-detuning/note.pdf",
+    "sha256": "ef59fea3394dd9373a821d03547cf64492d80a6e8aa2ba931284538bde9c5420"
+  },
+  "runs": {
+    "extended": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify.py",
+        "--extended"
+      ],
+      "result": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "affine",
+          "volume",
+          "meter",
+          "winding",
+          "variations",
+          "readings",
+          "director",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      },
+      "stdout_sha256": "d2a8625d48c04cd116aad8ac35ff4ff39d72b09bc581c03b8ff7999c3c783ffd"
+    },
+    "lean": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify_lean.py",
+        "--project-root",
+        "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow"
+      ],
+      "result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declaration": "AEtherFlow.GRBenchmark.AffineClockDisplay.detuned_energy_forces_and_readout",
+        "fresh_kernel": "passed",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_version": "4.34.0",
+        "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "module": "AEtherFlow.GRBenchmark.AffineClockDisplay",
+        "package_library_directories": 8,
+        "source_sha256": "db8fd05ba63f8116bfe646686f5b229e90dcbc360b22b9ccc2f4de748174dcde",
+        "verified_runtime_roots": 4
+      },
+      "stdout_sha256": "71a3696c1ca5e2495b39681b970e5df209bc6cf66cfa09e66899ca990ad29a9f"
+    },
+    "preflight": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify.py",
+        "--preflight"
+      ],
+      "result": {
+        "algorithm": "SHA-256",
+        "self_binding": "The separate edition descriptor pins the digest of files.json.",
+        "status": "passed",
+        "verified_artifacts": 71
+      },
+      "stdout_sha256": "32872837ea058022cdd206dd4d89b13d5892f3883f436807d6147d2fe426e795"
+    },
+    "standard": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify.py"
+      ],
+      "result": {
+        "larger_stop_example": [
+          126,
+          130
+        ],
+        "matched_programs": [
+          "timing",
+          "velocity",
+          "spacing",
+          "current",
+          "modes",
+          "geometry",
+          "turns"
+        ],
+        "physical_examples": [
+          {
+            "arming_cycles": "256/1025",
+            "crossing_in_cycles": 1,
+            "delta": "1/512",
+            "positive_velocity": true
+          },
+          {
+            "arming_cycles": "256/1023",
+            "crossing_in_cycles": 1,
+            "delta": "-1/512",
+            "positive_velocity": true
+          }
+        ],
+        "scope": "The grid integrations are numerical checks. The analytic inequalities cover the entire tolerance box.",
+        "status": "passed",
+        "uniform_counts": {
+          "1/1125": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          },
+          "1/2500": {
+            "minimal": [
+              128,
+              128
+            ],
+            "scalar_dependent": [
+              125,
+              131
+            ]
+          }
+        }
+      },
+      "stdout_sha256": "d6490654f7aca02d90427a05990e21c36709f842d516ee78445a6e2920292eb2"
+    }
+  },
+  "semantic_locator_review": {
+    "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-05/director-r2-technical-source-passages.json",
+    "sha256": "8522de6f3bf2ae83273e0d1b54cae1653475ddab36f4f85294d416d07764bbb2"
+  },
+  "source_files": 72,
+  "source_inventory": {
+    "path": "Research/Problems/affine-clock-display-detuning/files.json",
+    "sha256": "25045fec5a090a3eeed9b51fa4386974aa310e45c5130097d7a4bdd55c95d63b"
+  },
+  "stable_from_reader": 67,
+  "typst": {
+    "command": [
+      "typst",
+      "compile",
+      "--ignore-system-fonts",
+      "--root",
+      ".",
+      "note.typ",
+      "out.pdf"
+    ],
+    "compiler": {
+      "path": ".sys4ai/physics/runtime/typst-aarch64-apple-darwin/typst",
+      "sha256": "7c4a136b377f3689400afe37b4f0fe3528d50faaa55cbb1106ac8a128f86ba1a"
+    },
+    "pdf": {
+      "path": "Research/Problems/affine-clock-display-detuning/note.pdf",
+      "sha256": "ef59fea3394dd9373a821d03547cf64492d80a6e8aa2ba931284538bde9c5420"
+    },
+    "pdf_bytes": 249742,
+    "references": {
+      "path": "Research/Problems/affine-clock-display-detuning/references.bib",
+      "sha256": "e4cef7d66dbc07defb10d4889f80ddd15288f1a3c5099994a95801156f41a04a"
+    },
+    "source": {
+      "path": "Research/Problems/affine-clock-display-detuning/note.typ",
+      "sha256": "bfcd3ac035f5328b4fcd3b436784f504b36b7e77649cb7bcbaed4a543685f40d"
+    },
+    "stderr": ""
+  }
+}

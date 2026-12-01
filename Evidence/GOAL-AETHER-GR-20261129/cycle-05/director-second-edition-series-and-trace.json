@@ -1,0 +1,41 @@
+{
+  "actual": {
+    "arctangent_tail_bound": 4.1271811169234516e-61,
+    "log_tail_bound": 2.581215315526953e-32,
+    "metric_density_dimension_controls": {
+      "2": [
+        8,
+        0
+      ],
+      "4": [
+        64,
+        64
+      ]
+    },
+    "rational_bounds_passed": true,
+    "s_interval_width": 4.0979755112732765e-32
+  },
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "-I",
+    "-B",
+    "-"
+  ],
+  "method": "Recomputed the stated arctangent and logarithm truncations using exact fractions, including their joint rounding width. Contracted an arbitrary numerical connection difference against nondiagonal metric data. An analytic Weyl difference tests the dimension coefficient and distinguishes two dimensions from four. This is a check of the reader-supplied bridges in the second edition.",
+  "paper": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261130-377A440B/work/implement/edition-2-final/delivery/attempts/14262e3a4d4c4dd9ba8362dfeb45bc55/documents/affine-clock-display-detuning/document.pdf",
+    "sha256": "ef59fea3394dd9373a821d03547cf64492d80a6e8aa2ba931284538bde9c5420"
+  },
+  "program": "from fractions import Fraction as Q\n\ndef atanh_log(u):\n    # log((1+u)/(1-u)) for nonnegative u; interval at term 96.\n    mid = sum(2*u**(2*j+1)/(2*j+1) for j in range(96))\n    tail = 2*u**193 / (193*(1-u*u))\n    return mid, mid+tail\n\ndef atan(x):\n    base = sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(96))\n    return base,base+x**193/193\n\nL0,L1=atanh_log(Q(7,10))\ns0,s1=atanh_log(Q(7,1163))\na0,a1=atan(Q(1,2));b0,b1=atan(Q(1,5))\nwlo=-Q(6,125)*s1+Q(73,375)*(a0+b0)-Q(1309,12675)\nwhi=-Q(6,125)*s0+Q(73,375)*(a1+b1)-Q(1309,12675)\nassert 0 < wlo <= whi and 0 < L0 < L1\nlo=Q(3*513,8)*wlo/L1\nhi=Q(3*513,8)*whi/L0\nassert L1-L0<Q(3,10**32) and s1-s0<Q(3,10**32) and max(a1-a0,b1-b0)<Q(5,10**61)\nassert Q('2.753878223195834')<lo<hi<Q('2.753878223195835') and hi-lo<Q(5,10**32)\n\nimport sympy as sp\nfrom itertools import product\ndef density_control(n):\n    metric=sp.diag(-1,*([1]*(n-1)))\n    # Use a nondiagonal Lorentz frame and an arbitrary symmetric connection difference.\n    basis=sp.eye(n)\n    for a in range(1,n):basis[a-1,a]=a\n    h=basis.T*metric*basis;hi=h.inv()\n    def C(a,b,c):return (a+1)*(b+c+2)+(b+2)*(c+2)\n    for c in range(n):\n        trace=sum(C(d,c,d) for d in range(n))\n        variation=sp.Matrix(n,n,lambda a,b:sum(C(a,c,d)*hi[d,b]+C(b,c,d)*hi[a,d] for d in range(n))-trace*hi[a,b])\n        assert sp.trace(h*variation)==(2-n)*trace\n    w=sp.Matrix(range(1,n+1));raised=hi*w\n    def weyl(a,b,c):return (int(a==b)*w[c]+int(a==c)*w[b]-h[b,c]*raised[a])\n    residual=[]\n    for c,a,b in product(range(n),repeat=3):\n        T=sum(weyl(d,c,d) for d in range(n))\n        value=sum(weyl(a,c,d)*hi[d,b]+weyl(b,c,d)*hi[a,d] for d in range(n))-T*hi[a,b]\n        assert value==(2-n)*w[c]*hi[a,b]\n        residual.append(value)\n    return len(residual),sum(v!=0 for v in residual)\ncontrols={str(n):density_control(n) for n in (2,4)}\nassert controls['2'][1]==0 and controls['4'][1]>0\nimport json\nprint(json.dumps({'s_interval_width':float(hi-lo),'log_tail_bound':float(L1-L0),'arctangent_tail_bound':float(a1-a0),'rational_bounds_passed':True,'metric_density_dimension_controls':controls},sort_keys=True))\n",
+  "source": {
+    "path": "Research/Problems/affine-clock-display-detuning/note.typ",
+    "sha256": "bfcd3ac035f5328b4fcd3b436784f504b36b7e77649cb7bcbaed4a543685f40d"
+  },
+  "stdout_sha256": "168d8aafbfae320dc641d471c85e6ee200cc504c20b8c42455be63b6d10856b3",
+  "study": "affine-clock-display-detuning"
+}
