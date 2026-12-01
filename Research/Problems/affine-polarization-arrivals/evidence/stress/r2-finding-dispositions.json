@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "kind": "independent_article_fidelity_finding_disposition",
+  "edition": "2026-11-30-r2",
+  "task_id": "TASK-20261130-DB8FA758",
+  "execution_id": "EXEC-GR-OPTICS-C04-20261130",
+  "generation": 1,
+  "reviewer": "/root/gr_c04_science_manager/judge_optics",
+  "native_thread": "01a22e2c-5100-7751-af51-e30edb2ad0f9",
+  "assignment_id": "judge_optics",
+  "baseline": "ece4964b788951471264cce4b01bba98d959b0f38e4cefbb0cf341bc170116a9",
+  "exact_article": {
+    "path": "Verification/affine-polarization-arrivals/TASK-20261130-DB8FA758/work/implement/reader-edition-r2.json",
+    "sha256": "44c0a4f5c46778181e1f961f153c65379248cdd44d478f1821f3a291b6a287f9"
+  },
+  "paper_source": {
+    "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+    "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+  },
+  "paper_pdf": {
+    "path": "Research/Problems/affine-polarization-arrivals/note.pdf",
+    "sha256": "92fcbbcd4ff1b2d2bfda97c30da13b1c54d9f24951a4d5dec0dd52c5d046db5c"
+  },
+  "reader_first_account": {
+    "path": "Verification/affine-polarization-arrivals/TASK-20261130-DB8FA758/work/reader/first-account.json",
+    "sha256": "7609360a03919dc23c6b80df980bc5c54429b45cf5c1abaf44597de818cf6907"
+  },
+  "former_source_only_observation": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-preflight-r2/technical-source-preflight.json",
+    "sha256": "eb4a028fcc497907bb6348d5d7e7c2a61b7b023cb9863932b60c18bc90fde57a"
+  },
+  "prior_disposition_correction": "The provisional source worksheet limited its TT stress check to a metric-fixed control. That supported the intended off-diagonal transfer but missed the literal full tensor equality on R2 page 7. F1 supersedes its provisional defect-free observation. Its arithmetic and unaffected source checks remain version-bound.",
+  "decision": "changes_needed",
+  "mandatory_issue_ids": [
+    "F1"
+  ],
+  "findings": [
+    {
+      "reader_finding": {
+        "effect": "Lower-order metric-only contribution does not shift the two characteristic sheets, finite receiver timing or the displayed reciprocal cross-sector coefficients.",
+        "finding": "At fixed background coordinates the literal full covariant Maxwell-stress variation is B b₁−u h₊. The printed B b₁ is its correct cross-sector part. Name that restriction or display the additional metric-only term.",
+        "id": "F1",
+        "location": "§7 p. 7, transverse-traceless stress equality preceding the wave force",
+        "status": "material qualification for technical disposition"
+      },
+      "issue": "F1",
+      "science_claims": [
+        "C04-C6"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 118,
+        "end_line": 120,
+        "span_sha256": "8acf60daa965e57eb57796fb376ab77de3bc9891d111a4b979629c8e327dfbab"
+      },
+      "scope": "material scientific and fidelity defect",
+      "disposition": "upheld; return R2 for correction",
+      "technical_finding": "The total fixed-coordinate stress varies both F and g. It equals B b1−u h+ in the plus screen and B zeta−u c in the cross screen. Its field-only plus variation is B b1. On the actual crossing with h=1 and b1=0 the former is −1/4 and the latter is zero. The metric term has no derivative of the metric increment. The two reciprocal off-diagonal coefficients and their weighted cancellation, both principal sheets and the finite reception result survive.",
+      "testable_remedy": "Publish a new article version with the full plus formula and the explicitly fixed-metric cross response next to the projected force. Add an attributable correction linked to the original signed synthesis p.4 line 67, C04-C6 and both attributed new tests. Preserve the predecessor and the signed original. Recheck pure metric and pure field perturbations, the printed formula and affected first-reading/fidelity evidence.",
+      "mandatory_for_R2_article": true
+    },
+    {
+      "reader_finding": {
+        "effect": "Ancillary negative control becomes checkable from the printed constitutive equations; two-chart provenance remains outside this account.",
+        "finding": "The paper reports rank five and two lost oblique roots without giving the intervening fixed-K coefficients. A simple one-chart independent calculation supports both.",
+        "id": "F2",
+        "location": "§4 p. 4, final two-chart paragraph",
+        "status": "reader-supplied algebra for a reported diagnostic"
+      },
+      "issue": "F2",
+      "science_claims": [
+        "C04-C3",
+        "C04-C4"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 79,
+        "end_line": 81,
+        "span_sha256": "b6450a1af2e879c9c9086729ccc10bb7c37e2743c86c45299920f635876f0953"
+      },
+      "scope": "nonblocking expository omission in a reported auxiliary diagnostic",
+      "disposition": "upheld as reader-supplied algebra; reported control validated",
+      "technical_finding": "At fixed K the magnetic-frame electric and inverse magnetic diagonals are (A,A,alpha) and (A,A,A²), A=(1+u)/(1−u). At u=1/4 the spurious transverse coefficients are 5/3 and 25/31. The second chart and lost oblique roots were independently reproduced in the released symbolic program. The main constrained lift is already in the printed article.",
+      "testable_remedy": "Expose the two fixed-K diagonals or point from section 4 to arithmetic/programs/connection-response.py. Verify that the incorrect held-K modes and the correct two physical sheets remain clearly distinguished.",
+      "mandatory_for_R2_article": false
+    },
+    {
+      "reader_finding": {
+        "effect": "The regular common estimate is supported; no numerical energy constant or invariant local gravitational energy was inferred.",
+        "finding": "The mathematical common-energy estimate is stated after the symmetrizers. Integration by parts, the flux or compact support and coefficient bounds supply the differential inequality.",
+        "id": "F3",
+        "location": "§5 p. 5, last paragraph",
+        "status": "reader-supplied standard inference"
+      },
+      "issue": "F3",
+      "science_claims": [
+        "C04-C5"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 86,
+        "end_line": 94,
+        "span_sha256": "3aa8580ddda577a2582a2dbce7998589cc48070cec0c5747ff5b931057556060"
+      },
+      "scope": "nonblocking omitted intermediate energy-estimate step",
+      "disposition": "upheld as reader-supplied standard inference",
+      "technical_finding": "Symmetrization and integration by parts identify boundary flux. For compact support, bounded coefficient derivatives and lower-order terms give |Udot|≤C0 U. With boundary use the appropriate flux term. Grönwall yields the printed estimate without a numerical C0. The frame electromagnetic energy is physical; the harmonic norm is for the linear reduced system.",
+      "testable_remedy": "Add the single differential inequality with its compact-support or boundary-flux condition if revising the exposition. Do not convert C0 into a measured numerical bound.",
+      "mandatory_for_R2_article": false
+    },
+    {
+      "reader_finding": {
+        "effect": "The uniform 14ε² estimate and finite sign inequality hold with margin at every permitted ε.",
+        "finding": "The paper states the three threshold bounds after giving M′ and u″. The missing endpoint calculation was reproduced with exact rational upper bounds.",
+        "id": "F4",
+        "location": "§9 p. 9, continued Taylor derivative bounds",
+        "status": "reader-supplied numerical derivation"
+      },
+      "issue": "F4",
+      "science_claims": [
+        "C04-C8"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 148,
+        "end_line": 153,
+        "span_sha256": "aba27e1fa49b171f56cdbb305eb77e39df3354c40a0e6ef4457568cad07fab65"
+      },
+      "scope": "nonblocking quantitative exposition defect with independently verified bounds",
+      "disposition": "upheld as reader-supplied interval arithmetic",
+      "technical_finding": "The logarithmic derivative of v and the identities for M prime and u double prime give reader upper bounds 15.173, 4.118 and 25.759 for |U double prime|, |W prime| and |W double prime|. Each lies within the printed threshold 16, 4.2 and 26. The rational 14ε² remainder and strict deficit are valid.",
+      "testable_remedy": "Place the logarithmic derivative of v and an explicit local reference to arithmetic/programs/reviewed-bound.py alongside the bounds in section 9. Reproduce the supplied interval margins and strict deficit, retaining the distinction between an all-gap value bound and a derivative sign.",
+      "mandatory_for_R2_article": false
+    },
+    {
+      "reader_finding": {
+        "effect": "This affects the optional high-precision enclosure reconstruction. The real-variable finite-interval proof is independent.",
+        "finding": "The disk contraction, analytic square root and Cauchy coefficient estimate extend beyond elementary ODE and Taylor expansion in the profile. The supplied optional companion gives the necessary bounds. Its relative path appears in reading-order.json, but not at the point of use in the article.",
+        "id": "F5",
+        "location": "§10 p. 10, complex disk argument and optional volume-time-bounds.md",
+        "status": "additional prerequisite and navigation"
+      },
+      "issue": "F5",
+      "science_claims": [
+        "C04-C8"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 170,
+        "end_line": 172,
+        "span_sha256": "0ad0767a2f6782d52909a1d57da753e32085a684a8b6a1861fbaec013b075024"
+      },
+      "scope": "nonblocking prerequisite and navigation gap for the optional high-precision certificate",
+      "disposition": "upheld as a genuine omission in the stated reader profile",
+      "technical_finding": "Complex analytic fixed-point and Cauchy coefficient estimates are beyond the expressly elementary ODE and Taylor prerequisites. The named companion gives the disk, the analytic square-root branch, positive real derivative bounds and tail. It is available in navigation but the article does not give the local filename at this point. The real-variable uniform timing bound is separate.",
+      "testable_remedy": "Name the optional complex-analysis prerequisite and link the offline evidence/volume-time-bounds.md at the volume-time argument in section 10. Verify the cited companion and endpoint still resolve in the detached package.",
+      "mandatory_for_R2_article": false
+    },
+    {
+      "reader_finding": {
+        "effect": "Optional higher-order check agrees. Maxwell coefficients vanish.",
+        "finding": "The cubic distance-balance check in scalar coordinates reproduces the quoted +0.203036103499265… coefficient, whose scalar conversion is compressed in the paper.",
+        "id": "F6",
+        "location": "§10 p. 10, signed-distance coefficient",
+        "status": "reader-supplied cross-check"
+      },
+      "issue": "F6",
+      "science_claims": [
+        "C04-C7",
+        "C04-C8"
+      ],
+      "article_source_span": {
+        "source": {
+          "path": "Research/Problems/affine-polarization-arrivals/note.typ",
+          "sha256": "b5af893e186240febca18ad190433cd68f9d9fa5192e9b98db4c4db9f618e5bc"
+        },
+        "start_line": 170,
+        "end_line": 176,
+        "span_sha256": "0c1341a5af6fecbafdd16afa16bdc33eab70fb28a4bacdc77097af15117ad515"
+      },
+      "scope": "nonblocking compressed optional higher-order calculation",
+      "disposition": "upheld as reader-supplied conversion; coefficient validated",
+      "technical_finding": "The printed signed-distance step and three scalar derivatives support the next normalized coefficient. The independent scalar formula [U double prime/6−W prime d ell−W double prime(1+d³)/6]/W, evaluated at crossing, yields +0.203036103499265… and zero for Maxwell. The formal determinant does not certify this coefficient.",
+      "testable_remedy": "Print the one-step cubic scalar balance or an exact local locator to transport-and-jets.py. Recheck the positive quadratic coefficient and the Maxwell zero. No change is required to the leading finite error bound.",
+      "mandatory_for_R2_article": false
+    }
+  ],
+  "additional_material_defects": [],
+  "senior_scientific_register": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/senior/final/claims.json",
+    "sha256": "89cc11372b854285502dd4eafcef6cafcb0400d1c2e81e49dc380d98310883d9"
+  },
+  "upstream_senior_editable": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/senior/final/editions/r2/source/synthesis.typ",
+    "sha256": "cacbe6cd17931096a52df875bc07a16ded4001cd00b8ac1ed3135e866de0c399"
+  },
+  "upstream_locator": "C04-C6 premises and decisive_support, synthesis page 4, source line 67. The accepted claim is for off-diagonal coefficients; the signed narrative repeats the unqualified full stress equality. Attach an attributable clarification without overwriting signed history.",
+  "manager_complete_variation": {
+    "path": "Verification/affine-polarization-arrivals/TASK-20261130-DB8FA758/manager/manager-control/covariant-maxwell-screen.json",
+    "sha256": "2f3c28e1c63b95e998f11cbefd772fd45d87868b6dd6cc0ebd644139e7045f7a"
+  },
+  "director_complete_variation": {
+    "path": "Evidence/GOAL-AETHER-GR-20261129/cycle-04/director-reader-stress-finding.json",
+    "sha256": "190c3594ee92f8577767793095dd38b4e49ad4ed493b395d8ae32918dfbb9842"
+  },
+  "attributed_control_replays": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/independent-owner-stress-replays.json",
+    "sha256": "49d44c757397455060ec32067960542c07c79697ec68c1740f007430e5d53a35"
+  },
+  "reviewer_full_variation_program": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/screen_test.py",
+    "sha256": "c694928315dcc42c70c707083f15ff9ad91a3e69f1e2ac9e2e1451ffac137828"
+  },
+  "reviewer_full_variation": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/screen_result.json",
+    "sha256": "13aee4c31301adab62a8fea72348171853f25dddb1d1464f556cb35352908dc9"
+  },
+  "all_reader_transitions": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/preserved-reader-comparison.json",
+    "sha256": "ca3c2faed40433f2cd48ce74b56bd03332538997c6bd90d73d2f249f345c90c0"
+  },
+  "reader_arithmetic_replay": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/reader-arithmetic-replays.json",
+    "sha256": "c956659c3cb870eaa7471f54f848033a8e76e81d636f6ed4ee6c33c0cc6f426b"
+  },
+  "normal_correspondence": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/correspondence.json",
+    "sha256": "50350d691b9fa540e4ae52c574a2f2a5971539173035fc70facc247b10c8f345"
+  },
+  "normal_correspondence_validation": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/correspondence-validation.json",
+    "sha256": "c098793a16aedefd4496519d453330d9ef717c5faf5ba978b09b37c836fff050"
+  },
+  "assessment_source": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/source/fidelity.typ",
+    "sha256": "c766b5a0be310218a9f2d4168f13a8e11ec68cab9f42c5a808b57b2afd34b47c"
+  },
+  "assessment_pdf": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/fidelity.pdf",
+    "sha256": "4e1b7c80692980333c96613cbe44b37d54b22c27d84b61c141080c6e80e45c9d"
+  },
+  "print_observations": {
+    "path": "Tasks/Task-trace-polarized-fronts-across-a-ricci-rank-change-2026-11-30--DB8FA758/artifacts/orchestration/work/judge_optics/article-2026-11-30-r2/final-print-observations.json",
+    "sha256": "c3a2e44d154b519e5410785bc4f599a4dfd867d4e5e2e9ec6c969997665782a6"
+  },
+  "publication": "Return the immutable R2 edition for correction. No publication or article revision executed by this reviewer.",
+  "signed_at": "2026-11-30T23:12:49.273909+00:00"
+}
