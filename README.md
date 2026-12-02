@@ -117,14 +117,8 @@ The technical papers also qualify the geometric shorthand. An observer congruenc
 
 <p>
    Overview of The Æther-Flow Ontology Video:<br />
-  <a href="https://www.youtube.com/watch?v=psbk97rd9T8">
-    <img src="https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=COiwrNUG&rs=AOn4CLBdV0XNTvN2oQmF33VCC7r_RavO7g" alt="The Æther-Flow Ontology">
-  </a>
-</p>
-<p>
-   Overview of The Æther-Flow Project Video:<br />
-  <a href="https://www.youtube.com/watch?v=qp5vEEbI2kk">
-    <img src="https://i9.ytimg.com/vi_webp/qp5vEEbI2kk/mq1.webp?sqp=CLyurNUG-oaymwEmCMACELQB8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgZShlMA8=&rs=AOn4CLD77Jyp5Tb4o9wr5CAJwDMCplqlIA" alt="The Æther-Flow Project">
+  <a href="https://youtu.be/psbk97rd9T8">
+    <img src="https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=CKTJvtgG&rs=AOn4CLBHlaEc324SiJ3NGn78JF-iSGmtYQ" alt="The Æther-Flow Ontology">
   </a>
 </p>
 
