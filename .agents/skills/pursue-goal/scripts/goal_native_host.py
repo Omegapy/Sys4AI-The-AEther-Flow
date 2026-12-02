@@ -1,6 +1,6 @@
 """Read the live Codex app session used by the goal owner."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 import json
 import os
@@ -12,6 +12,10 @@ import subprocess
 import sys
 from uuid import UUID
 
+from goal_codex_selection import (
+    continuation_steps, editor_message, inspect_selection, match_editor, post_task_edit,
+    root_goal_turn, selected_attachment, selection_mandate,
+)
 from goal_recovery import _process_identity, _process_start
 from goal_state import (
     ACTOR, ActorObservation, GoalError, RUNTIME, UserInvocation, canonical_bytes, digest,
@@ -24,6 +28,13 @@ _ACTIONS = {"start", "resume", "pause", "cancel", "revoke", "amend"}
 _TURN_END = {"task_complete", "task_finished", "turn_aborted"}
 _EVENT_BYTES = 64 * 1024 * 1024
 _ROLE_FIELDS = ("agents_sha256", "role_sha256")
+_MEMORY_RELEASE_CHOICE = {
+    "title": ("The research goal is active. The registered memory helper exceeded its five-minute grant in two "
+              "stable runs, which holds the Git push. Installing the tested indexing change requires a separate "
+              "project-wide integrity update outside the research mandate. Do you authorize qualification and "
+              "installation of that one helper through the project’s existing guarded release process?"),
+    "options": ["Qualify and install the scoped helper update", "Keep the current helper and queue the push"],
+}
 NATIVE_DISPATCH = f"{RUNTIME}/native-dispatch"
 _STARTUP = "Codex goal startup v1"
 _STARTUP_FIELDS = ("project_root", "task_name", "assignment_id", "role", "reads", "explicit_fork")
@@ -46,12 +57,16 @@ def _json(raw):
     return json.loads(raw, object_pairs_hook=unique_object)
 
 
-def _session_file(thread):
-    require(_uuid(thread), "native_session", "The Codex tool context has no exact thread ID.")
+def _codex_home():
     configured = os.environ.get("CODEX_HOME")
     home = Path(configured) if configured else Path.home() / ".codex"
     require(home.is_absolute(), "native_session", "Use the attached runtime's absolute Codex home.")
-    base = home / "sessions"
+    return home
+
+
+def _session_file(thread):
+    require(_uuid(thread), "native_session", "The Codex tool context has no exact thread ID.")
+    base = _codex_home() / "sessions"
     matches = list(base.rglob(f"rollout-*-{thread}.jsonl"))
     require(len(matches) == 1 and matches[0].resolve() == matches[0],
             "native_session", "A unique supported Codex-owned session record was not found.")
@@ -87,20 +102,42 @@ class _Turn:
     context: dict | None = None
     ended: dict | None = None
     user: dict | None = None
+    user_events: list = field(default_factory=list)
+    thread_goal: dict | None = None
+    goal_editor: dict | None = None
     calls: dict = field(default_factory=dict)
+    questions: dict = field(default_factory=dict)
     activities: dict = field(default_factory=dict)
 
 
 def _read_turn(path, thread, *, selected=None):
     current = _Turn()
     pending = {}
+    pending_editor = None
     for event in _events(path):
         kind, payload = event["type"], event["payload"]
+        if kind == "response_item" and payload.get("role") == "user":
+            if message := editor_message(event):
+                pending_editor = message
         if kind == "session_meta" and payload.get("id") == thread:
             current.meta = payload
+        elif (kind == "event_msg" and payload.get("threadId") == thread and (selected is None or current.ended is None)
+              and payload.get("type") in {"thread_goal_updated", "thread_goal_cleared"}):
+            if payload.get("type") == "thread_goal_updated":
+                goal = payload.get("goal")
+                observed = match_editor(pending_editor, goal, event["timestamp"])
+                prior = current.thread_goal or {}
+                if observed or any(prior.get(k) != (goal or {}).get(k)
+                                   for k in ("threadId", "createdAt", "objective", "status")):
+                    current.goal_editor = observed
+                current.thread_goal = goal
+            else:
+                current.thread_goal = current.goal_editor = None
+            pending_editor = None
         elif kind == "event_msg" and payload.get("type") == "task_started":
             if selected is None or payload.get("turn_id") == selected:
-                current = _Turn(meta=current.meta, start=payload)
+                current = _Turn(meta=current.meta, start=payload, thread_goal=current.thread_goal,
+                                goal_editor=current.goal_editor)
                 pending.clear()
         if current.start is None:
             continue
@@ -114,6 +151,7 @@ def _read_turn(path, thread, *, selected=None):
                 item = payload.get("item", {})
                 if item.get("type") == "UserMessage":
                     current.user = event
+                    current.user_events.append(event)
                 elif item.get("type") == "SubAgentActivity" and item.get("kind") == "started":
                     call_id = text(item.get("id"), "native call identity", 160)
                     require(call_id not in current.activities and current.ended is None,
@@ -124,13 +162,17 @@ def _read_turn(path, thread, *, selected=None):
             if not isinstance(metadata, dict) or metadata.get("turn_id") != turn_id or current.ended is not None:
                 continue
             call_id = payload.get("call_id")
-            if (payload.get("type") == "function_call" and payload.get("namespace") == "collaboration"
-                    and isinstance(call_id, str)):
-                require(call_id not in pending and call_id not in current.calls,
+            is_question = (payload.get("name") == "request_user_input_async"
+                           and payload.get("namespace") in (None, "functions"))
+            if (payload.get("type") == "function_call" and isinstance(call_id, str)
+                    and (payload.get("namespace") == "collaboration" or is_question)):
+                require(call_id not in pending and call_id not in current.calls and call_id not in current.questions,
                         "native_tools", "The current turn contains an ambiguous native tool call.")
                 pending[call_id] = payload
             elif payload.get("type") == "function_call_output" and call_id in pending:
-                current.calls[call_id] = (pending.pop(call_id), event)
+                call = pending.pop(call_id)
+                collection = current.calls if call.get("namespace") == "collaboration" else current.questions
+                collection[call_id] = (call, event)
     return current
 
 
@@ -406,7 +448,7 @@ def _encrypted_launch(turn, call, arguments, binding, arguments_sha256):
             "completed_at": timestamp(ended["timestamp"]), "roster": roster}
 
 
-def _explicit_request(event, store, cwd):
+def _user_request(event):
     require(event is not None, "invocation", "Await an explicit user request in the current Codex turn.")
     item = event["payload"]["item"]
     content = item.get("content")
@@ -414,7 +456,14 @@ def _explicit_request(event, store, cwd):
             "invocation", "The current user event has an unsupported content format.")
     body = "\n".join(part["text"] for part in content if part.get("type") in {"text", "input_text"}
                      and isinstance(part.get("text"), str))
-    first, _, detail = body.strip().partition("\n")
+    return item, digest(content), body.strip()
+
+
+def _command(body, store, cwd, *, saved_start_id=None):
+    first, newline, detail = body.strip().partition("\n")
+    # The composer also serializes a Markdown hard line break as a backslash.
+    if newline and first.endswith("\\") and not first.endswith("\\\\"):
+        first = first[:-1].rstrip()
     # The app may serialize an explicit skill chip as a Markdown link.
     first = re.sub(r"^\[\$pursue-goal\]\([^)]*pursue-goal/SKILL\.md\)", "$pursue-goal", first, count=1)
     try:
@@ -439,16 +488,69 @@ def _explicit_request(event, store, cwd):
         path, separator, checksum = options["--mandate"].rpartition("@")
         require(bool(separator), "invocation", "Use the project-relative mandate path followed by @SHA256.")
         mandate = validate_reference({"path": path, "sha256": checksum})
-    require(action not in {"start", "amend"} or mandate is not None or bool(detail.strip()), "invocation",
+    saved_start = action == "start" and goal_id == saved_start_id
+    require(action not in {"start", "amend"} or mandate is not None or bool(detail.strip()) or saved_start, "invocation",
             "The exact goal command needs the user's mandate or scope change.")
-    return action, identifier(goal_id, "goal identity"), item, digest(content), mandate
+    return action, identifier(goal_id, "goal identity"), mandate
+
+
+def _explicit_request(event, store, cwd):
+    item, message_sha, body = _user_request(event)
+    action, goal_id, mandate = _command(body, store, cwd)
+    return action, goal_id, item, message_sha, mandate
+
+
+def _selected_option(turn, body):
+    """Resolve a real root UserMessage reply to the exact option offered in this turn."""
+    opening, closing = "<send_user_message_question_reply>", "</send_user_message_question_reply>"
+    if not body.startswith(opening):
+        return body, None
+    require(body.endswith(closing), "invocation", "Incomplete goal selection reply.")
+    try:
+        replies = _json(body[len(opening):-len(closing)])
+        require(isinstance(replies, list) and len(replies) == 1, "invocation", "Select one exact goal mandate.")
+        reply = replies[0]
+        strict_keys(reply, ("questionItemId", "question", "answer"), "goal selection reply")
+        tool, call_id, index = _json(reply["questionItemId"])
+        require(tool == "request_user_input_async" and isinstance(call_id, str) and type(index) is int and index >= 0
+                and call_id in turn.questions, "invocation", "The selection has no matching question in this turn.")
+        call, output = turn.questions[call_id]
+        questions = _json(call["arguments"])["questions"]
+        offered = questions[index]
+        require(_json(output["payload"]["output"]).get("accepted") is True and _at(output) <= _at(turn.user)
+                and offered["title"] == reply["question"] and isinstance(offered["options"], list)
+                and isinstance(reply["answer"], str) and reply["answer"] in offered["options"],
+                "invocation", "The user reply must select an exact offered mandate.")
+        return reply["answer"], {"call_id": call_id, "index": index, "question_sha256": digest(offered)}
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:
+        raise GoalError("invocation", "The native goal selection reply could not be verified.") from exc
+
+
+def _science_input(turn, control_id):
+    """Reopen the original human invocation and any separate, same-turn delivery decision."""
+    events = turn.user_events
+    anchor = [i for i, event in enumerate(events)
+              if (event["payload"]["item"].get("client_id") or event["payload"]["item"].get("id")) == control_id]
+    require(len(anchor) == 1, "invocation", "Reopen the exact human research invocation.")
+    selected = replace(turn, user=events[anchor[0]])
+    choices = []
+    for event in events[anchor[0] + 1:]:
+        item, message_sha, body = _user_request(event)
+        answer, offered = _selected_option(replace(turn, user=event), body)
+        require(offered and offered["question_sha256"] == digest(_MEMORY_RELEASE_CHOICE),
+                "invocation", "Handle the intervening human instruction before dispatch.")
+        choices.append({"event_id": item.get("client_id") or item.get("id"), "message_sha256": message_sha,
+                        "choice": answer, "question": offered})
+    return selected, choices
 
 
 class CodexHost:
     """Transport for the root host. Native calls stay with the live Codex tool."""
 
-    def __init__(self, store, role_reads):
+    def __init__(self, store, role_reads, *, codex_goal=None):
         self.store = store
+        # The readback from get_goal is a selector, never a user invocation.
+        self.codex_goal = codex_goal
         self.thread = os.environ.get("CODEX_THREAD_ID")
         self.session = os.environ.get("CODEX_SESSION_ID")
         require(_uuid(self.session), "native_session", "The Codex app context has no exact session ID.")
@@ -481,9 +583,169 @@ class CodexHost:
                 "project", "This checkout is outside the current Codex workspace roots.")
         return turn
 
+    def saved_goal(self):
+        """Inspect the current native selection without reserving or starting work."""
+        return self._saved_goal(self.current_turn())
+
+    def start_option(self, mandate):
+        """Prepare a version choice. Only the user's subsequent selection can activate it."""
+        selection = self.saved_goal()
+        ref = self.store.check_reference(mandate)
+        require(all(pin is None or ref == pin for pin in (selection["document_mandate"], selection["native_mandate"])),
+                "codex_goal", "The proposed scope differs from the selected goal.")
+        return f"Start {selection['goal_id']} using {ref['path']}@{ref['sha256']}"
+
+    def _saved_goal(self, turn):
+        return inspect_selection(turn.thread_goal, self.codex_goal, self.thread, _codex_home(),
+                                 _command, self.store, turn.context["cwd"])
+
+    def _edited_selection(self, admitted, turn):
+        selected = self._saved_goal(turn)
+        previous, receipt = post_task_edit(_events(self.rollout), admitted, self.codex_goal, selected,
+                                           _codex_home(), self.store.root)
+        return selected, previous, receipt
+
+    def _resumed_selection(self, turn, goal_id, command):
+        """Carry a matching native selection into a new, explicitly resumed generation."""
+        snapshot = self.store.show(goal_id)
+        prior = self.store.check_reference(snapshot.state["execution"]["evidence"])
+        old = self.store._json(prior["path"])[0].get("codex_goal")
+        live = self.codex_goal
+        if not old or not isinstance(live, dict):
+            return None
+        if (live.get("threadId"), live.get("createdAt"), live.get("status")) != (
+                old["thread_id"], old["created_at"], "active"):
+            return None
+        if digest(live.get("objective")) == old["objective_sha256"]:
+            selected = self._saved_goal(turn)
+            require(all(old.get(k) == v for k, v in selected.items()), "codex_goal",
+                    "The saved native brief differs from the previously selected version.")
+            if old.get("post_task_delivery"):
+                selected["post_task_delivery"] = old["post_task_delivery"]
+        else:
+            selected, _, receipt = self._edited_selection(old, turn)
+            selected["post_task_delivery"] = receipt
+        require(selected["goal_id"] == goal_id, "codex_goal", "Resume the originally admitted research goal.")
+        pin = selection_mandate(old)
+        if pin is not None:
+            scope, _ = self.store._json(self.store.check_reference(pin)["path"], canonical=False)
+            if scope != snapshot.mandate["scope"]:
+                return None
+        elif snapshot.state["mandate"] != snapshot.state["original_mandate"]:
+            return None
+        if old.get("user_mandate"):
+            selected["user_mandate"] = old["user_mandate"]
+        if old.get("attachment_editor"):
+            selected["attachment_editor"] = old["attachment_editor"]
+        item = command[2]
+        selected.update(activation_action="resume", project_mandate=snapshot.state["mandate"],
+                        user_event_id=text(item.get("client_id") or item.get("id"), "user event ID", 160),
+                        user_message_sha256=command[3])
+        return selected
+
+    def _resume_checkpoint(self, goal_id, target, selection):
+        """Bind a user-linked pause checkpoint to the matching native resume."""
+        path = Path(target)
+        if path.is_absolute():
+            require(path.is_relative_to(self.store.root), "project",
+                    "Select a checkpoint in the current project.")
+            path = path.relative_to(self.store.root)
+        try:
+            checkpoint, checksum = self.store._json(path.as_posix(), canonical=False)
+        except OSError as exc:
+            raise GoalError("resume_checkpoint", "The selected project checkpoint could not be opened.") from exc
+        reference = {"path": path.as_posix(), "sha256": checksum}
+        saved = checkpoint.get("project_goal")
+        native = checkpoint.get("native_goal")
+        require(checkpoint.get("goal") == goal_id and isinstance(saved, dict) and saved.get("status") == "paused"
+                and isinstance(native, dict) and native.get("thread") == self.thread and native.get("status") == "paused",
+                "resume_checkpoint", "The checkpoint must identify this paused project goal and Codex chat.")
+        snapshot = self.store.show(goal_id)
+        if snapshot.state["status"] == "paused":
+            require((saved.get("revision"), saved.get("sha256")) == (snapshot.revision, snapshot.sha256),
+                    "resume_checkpoint", "Select the checkpoint for the current paused revision.")
+        else:
+            prior = self.store.check_reference(snapshot.state["execution"]["evidence"])
+            admitted = self.store._json(prior["path"])[0].get("codex_goal") or {}
+            control = snapshot.state["control"]
+            require(snapshot.state["status"] == "active" and control["action"] == "resume"
+                    and control["event_id"] == selection["user_event_id"]
+                    and control["message_sha256"] == selection["user_message_sha256"]
+                    and admitted.get("resume_checkpoint") == reference,
+                    "resume_checkpoint", "The active resume must retain the same user event and checkpoint bytes.")
+        return reference
+
+    def _request(self, turn, action, goal_id):
+        if action == "resume" and self.codex_goal is not None:
+            item, message_sha, body = _user_request(turn.user)
+            linked = re.fullmatch(r"(?i:resume from) \[[^\]\r\n]+\]\((?:<([^<>\r\n]+)>|([^()<>\r\n]+))\)[.!]?", body)
+            if linked or body.casefold() in {"resume", "resume."}:
+                require(turn.context["cwd"] == str(self.store.root), "project",
+                        "Resume the saved Codex goal in its selected checkout.")
+                command = ("resume", goal_id, item, message_sha, None)
+                selection = self._resumed_selection(turn, goal_id, command)
+                require(selection is not None, "codex_goal",
+                        "A short resume needs the same previously authorized Codex goal and mandate.")
+                if linked:
+                    selection["resume_checkpoint"] = self._resume_checkpoint(goal_id, linked[1] or linked[2], selection)
+                return command, selection
+        if self.codex_goal is None or action != "start":
+            command = _explicit_request(turn.user, self.store, turn.context["cwd"])
+            if self.codex_goal is not None and action == "resume" and command[:2] == ("resume", goal_id):
+                return command, self._resumed_selection(turn, goal_id, command)
+            return command, None
+        selection = self._saved_goal(turn)
+        require(selection["goal_id"] == goal_id, "codex_goal", "The active Codex goal selects another project goal.")
+        item, message_sha, body = _user_request(turn.user)
+        selection["user_event_id"] = text(item.get("client_id") or item.get("id"), "user event ID", 160)
+        selection["user_message_sha256"] = message_sha
+        mandate = selection["native_mandate"]
+        has_native_scope = selection["source"] == "inline" or mandate is not None
+        native_set = body == "/goal " + self.codex_goal["objective"]
+        named = re.fullmatch(r"(?:[Pp]lease )?[Ss]tart ([A-Za-z0-9][A-Za-z0-9_-]{0,95})[.!]?", body)
+        answer, question = _selected_option(turn, body)
+        offered = re.fullmatch(r"Start ([A-Za-z0-9][A-Za-z0-9_-]{0,95}) using ([^\r\n]+)@([0-9a-f]{64})", answer)
+        if body.startswith(("$pursue-goal", "[$pursue-goal]")):
+            selected, selected_id, explicit_ref = _command(
+                body, self.store, turn.context["cwd"], saved_start_id=goal_id)
+            command = (selected, selected_id, item, message_sha, explicit_ref)
+        elif offered:
+            ref = validate_reference({"path": offered[2], "sha256": offered[3]})
+            command = ("start", offered[1], item, message_sha, ref)
+        else:
+            command = None
+        unpinned_start = command is not None and command[:2] == ("start", goal_id) and command[4] is None
+        short_start = unpinned_start and not body.partition("\n")[2].strip()
+        needs_brief = (native_set or (named and named[1] == goal_id) or short_start
+                       or (unpinned_start and selection["document_mandate"] is not None))
+        if not has_native_scope and needs_brief:
+            editor = getattr(turn, "goal_editor", None)
+            if selected_attachment(self.codex_goal, selection, editor, _codex_home()):
+                selection["attachment_editor"] = editor
+                mandate = selection_mandate(selection)
+                has_native_scope = True
+        if command is not None:
+            require(not short_start or has_native_scope, "codex_mandate_unbound",
+                    "Reopen the selected attachment version or the user's exact mandate.")
+            effective_ref = command[4] or mandate
+            require(command[:2] == ("start", goal_id) and
+                    all(ref is None or effective_ref == ref for ref in (mandate, selection["document_mandate"])),
+                    "codex_goal", "The user start and Codex goal must select the same mandate.")
+            if command[4] is not None:
+                selection["user_mandate"] = command[4]
+            if question is not None:
+                selection["question"] = question
+            return (*command[:4], effective_ref), selection
+        require(has_native_scope, "codex_mandate_unbound",
+                "The saved Codex goal is recognized. Its native revision has no exact mandate pin "
+                "and the selected attachment version could not be verified.")
+        require(native_set or (named and named[1] == goal_id), "invocation",
+                "This turn has no explicit user start for the saved Codex goal.")
+        return ("start", goal_id, item, message_sha, mandate), selection
+
     def invocation(self, action, goal_id, request):
         turn = self.current_turn()
-        selected, goal, item, message_sha, mandate = _explicit_request(turn.user, self.store, turn.context["cwd"])
+        (selected, goal, item, message_sha, mandate), selection = self._request(turn, action, goal_id)
         require((selected, goal) == (action, goal_id), "invocation",
                 "The current explicit user event selects another goal or action.")
         if mandate is not None:
@@ -491,10 +753,38 @@ class CodexHost:
             scope = request["scope"] if action == "amend" else request
             require(checksum == mandate["sha256"] and value == scope, "invocation",
                     "The requested scope differs from the user's exact mandate bytes.")
+        self._start_selection = selection
+        self._continuing = None
+        self._edited = None
         event_id = item.get("client_id") or item.get("id")
         return UserInvocation(action=action, goal_id=goal_id, event_id=text(event_id, "user event ID", 160),
                               message_sha256=message_sha, request_sha256=digest(request),
                               observed_at=timestamp(turn.user["timestamp"]))
+
+    def _continuation(self, turn, old, control_id, *, edited=None):
+        require(self.codex_goal is not None and old.get("codex_goal") and root_goal_turn(turn.start)
+                and turn.user is None and old.get("actor") == "/root"
+                and (old.get("thread"), old.get("session"), old.get("process"), old.get("root"))
+                == (self.thread, self.session, self.process, str(self.store.root)),
+                "codex_continuation", "Continue an admitted goal only in the same running app, chat and checkout.")
+        selected = self._saved_goal(turn)
+        require(edited is not None or all(old["codex_goal"].get(k) == v for k, v in selected.items()),
+                "codex_goal", "The live goal or its brief differs from the admitted version.")
+        identity = (self.thread, selected["created_at"], self.codex_goal["objective"], "active")
+        original = _read_turn(self.rollout, self.thread, selected=old["turn"])
+        require(original.meta and original.meta.get("session_id") == self.session and original.context
+                and original.context.get("turn_id") == old["turn"] and original.ended,
+                "codex_continuation", "The original user authorization turn could not be reopened.")
+        choices = []
+        if edited or old["codex_goal"].get("post_task_delivery"):
+            original, choices = _science_input(original, control_id)
+        count = continuation_steps(_events(self.rollout), self.thread, old["turn"], self.turn_id,
+                                   control_id, identity, old["settings"], edited=edited,
+                                   delivery_replies={row["event_id"] for row in choices})
+        observed = {"activation_turn": old["turn"], "user_event_id": control_id, "goal_turns": count}
+        if choices:
+            observed["delivery_maintenance_choices"] = choices
+        return original, observed
 
     def actor(self, generation, *, actor="/root", native=None):
         turn = self.current_turn()
@@ -508,18 +798,91 @@ class CodexHost:
             "process": self.process, "root": str(self.store.root), "role": self.role, "actor": actor,
             "settings": {name: turn.context[name] for name in ("model", "effort")}, "roster": roster,
         }
+        source_turn = turn
+        session_identity = self.identity
+        if edited_binding := getattr(self, "_edited", None):
+            old, control, mandate_ref = edited_binding
+            admitted = old["codex_goal"]
+            selected, previous, receipt = self._edited_selection(admitted, turn)
+            if self.turn_id != old["turn"]:
+                old_identity = (self.thread, selected["created_at"], previous, "active")
+                source_turn, observed = self._continuation(turn, old, control["event_id"],
+                                                          edited=(old_identity, receipt["announced_at"]))
+                observation["continuation"] = observed
+                session_identity = digest({k: old[k] for k in ("thread", "session", "turn", "process", "root")})
+            else:
+                source_turn, choices = _science_input(turn, control["event_id"])
+                if choices:
+                    observation["delivery_maintenance_choices"] = choices
+            item, message_sha, _ = _user_request(source_turn.user)
+            require((item.get("client_id") or item.get("id")) == admitted["user_event_id"] == control["event_id"]
+                    and message_sha == admitted["user_message_sha256"] == control["message_sha256"],
+                    "invocation", "Reopen the human invocation that selected this research mandate.")
+            pin = selection_mandate(admitted)
+            if pin:
+                scope, _ = self.store._json(self.store.check_reference(pin)["path"], canonical=False)
+                require(self.store._mandate(admitted["goal_id"], mandate_ref)["scope"] == scope,
+                        "codex_goal", "The native edit must retain the complete approved scientific mandate.")
+            else:
+                require(admitted.get("attachment_editor")
+                        and mandate_ref == self.store.show(admitted["goal_id"]).state["original_mandate"],
+                        "codex_goal", "The editor append must preserve the original admitted prose mandate.")
+            observation.update(codex_goal=admitted, current_codex_selection=selected, post_task_delivery=receipt)
+        elif binding := getattr(self, "_continuing", None):
+            old, control = binding
+            source_turn, observed = self._continuation(turn, old, control["event_id"])
+            observation["continuation"] = observed
+            session_identity = digest({k: old[k] for k in ("thread", "session", "turn", "process", "root")})
+        if getattr(self, "_start_selection", None) is not None:
+            action = self._start_selection.get("activation_action", "start")
+            if self._start_selection.get("post_task_delivery"):
+                source_turn, choices = _science_input(source_turn, self._start_selection["user_event_id"])
+                if choices:
+                    observation["delivery_maintenance_choices"] = choices
+            _, current = self._request(source_turn, action, self._start_selection["goal_id"])
+            require(current == self._start_selection, "codex_goal",
+                    "The selected Codex goal changed after the start was admitted.")
+            if ref := selection_mandate(current):
+                self.store.check_reference(ref)
+            observation["codex_goal"] = self._start_selection
         if native is not None:
             observation["child"] = native
         ref = self.store._object(f"{RUNTIME}/native/{digest(observation)}.json", observation)
-        return ActorObservation(actor=actor, generation=generation, session=self.identity,
+        return ActorObservation(actor=actor, generation=generation, session=session_identity,
                                 observed_at=roster["observed_at"], evidence=ref)
 
     def bound(self, snapshot, *, active=True):
         turn = self.current_turn()
         state = snapshot.state
-        old = self.store._json(state["execution"]["evidence"]["path"])[0]
-        if active:
-            action, goal, item, message_sha, _ = _explicit_request(turn.user, self.store, turn.context["cwd"])
+        activation = self.store.check_reference(state["execution"]["evidence"])
+        old = self.store._json(activation["path"])[0]
+        self._continuing = self._edited = self._start_selection = None
+        if (active and old.get("codex_goal") and isinstance(self.codex_goal, dict) and
+                digest(self.codex_goal.get("objective")) != old["codex_goal"]["objective_sha256"]):
+            require(old["codex_goal"]["goal_id"] == state["goal_id"], "codex_goal", "Reopen the admitted goal.")
+            self._edited = old, state["control"], state["mandate"]
+        elif (old.get("turn") != self.turn_id and old.get("codex_goal")
+                and state["status"] == "active" and not state["revoked"]):
+            selection = old["codex_goal"]
+            require(selection.get("goal_id") == state["goal_id"]
+                    and selection.get("user_event_id") == state["control"]["event_id"]
+                    and selection.get("user_message_sha256") == state["control"]["message_sha256"],
+                    "invocation", "The original human start and the active project mandate must agree.")
+            self._continuing = old, state["control"]
+            self._start_selection = selection
+        elif active:
+            if old.get("codex_goal") is not None:
+                action = old["codex_goal"].get("activation_action", "start")
+                source = (_science_input(turn, state["control"]["event_id"])[0]
+                          if old["codex_goal"].get("post_task_delivery") else turn)
+                (action, goal, item, message_sha, _), selection = self._request(source, action, state["goal_id"])
+                require(selection == old["codex_goal"], "codex_goal",
+                        "The active Codex goal differs from the admitted native selection.")
+                if ref := selection_mandate(selection):
+                    self.store.check_reference(ref)
+                self._start_selection = selection
+            else:
+                action, goal, item, message_sha, _ = _explicit_request(turn.user, self.store, turn.context["cwd"])
             require(action in {"start", "resume"} and goal == state["goal_id"]
                     and state["control"]["event_id"] == (item.get("client_id") or item.get("id"))
                     and state["control"]["message_sha256"] == message_sha,
@@ -672,6 +1035,13 @@ class CodexHost:
                 prior = _read_turn(_session_file(old.get("thread")), old["thread"], selected=old.get("turn"))
                 if (prior.meta and prior.meta.get("session_id") == old.get("session") and prior.ended
                         and prior.start.get("turn_id") == old.get("turn")):
+                    if selection := old.get("codex_goal"):
+                        latest = _read_turn(_session_file(old["thread"]), old["thread"])
+                        current_goal = latest.thread_goal or {}
+                        require(latest.ended is not None or not root_goal_turn(latest.start)
+                                or current_goal.get("status") != "active"
+                                or current_goal.get("createdAt") != selection["created_at"],
+                                "native_session", "A later automatic turn of the previous goal is still active.")
                     stop = "native_turn_ended"
         require(stop is not None, "native_session", "The previous Codex owner is still live or uncertain.")
         value = {"prior": reference, "current_turn": self.turn_id, "observation": stop}

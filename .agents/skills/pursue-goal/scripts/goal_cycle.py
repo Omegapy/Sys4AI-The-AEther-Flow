@@ -105,6 +105,11 @@ class GoalCycle:
         require(self.verify(name, snapshot, observations) is True, name,
                 f"The current owner did not establish {name.replace('_', ' ')}.")
 
+    def _post_task_delivery(self, actor):
+        ref = self.store.check_reference(actor.evidence)
+        observed, _ = self.store._json(ref["path"])
+        return observed.get("post_task_delivery") or (observed.get("codex_goal") or {}).get("post_task_delivery")
+
     def _active(self, goal_id, *, resource=False, new_operation=False):
         snapshot = self.store.show(goal_id)
         actor = self.host.bound(snapshot)
@@ -546,6 +551,11 @@ class GoalCycle:
                     research=checkpoint["research"], delivery=checkpoint["delivery"])
         checkpoint["stage"] = NEXT[stage] if stage in NEXT else "assessment"
         checkpoint["next_action"] = ACTIONS[checkpoint["stage"]]
+        if stage == "owner-closeout" and self._post_task_delivery(actor):
+            checkpoint["next_action"] = (
+                "Run project-commit-push for the completed Task and reopen its remote ref. "
+                "Retain any held delivery and evaluate the scientific outcome against the original criteria."
+            )
         return self.store.checkpoint(goal_id, snapshot.revision, snapshot.sha256, actor=actor, checkpoint=checkpoint)
 
     def evaluate(self, goal_id, *, criteria, claim, next_basis=None):
@@ -628,7 +638,10 @@ class GoalCycle:
                 and report["verdict"] == "pass" and report["criteria"] == snapshot.state["checkpoint"]["criteria"],
                 "independent_verdict", "Require an actual passing assessment of every exact original criterion.")
         self._check("independent_final_assessment", snapshot, native=proof, assessment=assessment)
-        self._check("all_required_delivery_readbacks", snapshot, assessment=assessment)
+        delivery_checks = {"assessment": assessment}
+        if directive := self._post_task_delivery(actor):
+            delivery_checks["post_task_delivery"] = directive
+        self._check("all_required_delivery_readbacks", snapshot, **delivery_checks)
         delivery_stage = "closeout" if snapshot.mandate["scope"].get("closeout_required") else "delivery"
         observed = self._delivery(snapshot, stage=delivery_stage)
         require(observed == snapshot.state["checkpoint"]["delivery"], "delivery_pending",

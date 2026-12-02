@@ -17,16 +17,28 @@ operation, next action and blocker. Opening Codex, status and unrelated input
 leave goal dispatch dormant.
 
 For start, resume or control, read [the cycle contract](references/cycle-contract.md)
-and [goal state](references/goal-contract.md). Start or resume from the actual
-user event in the live Codex app. Use the role owner to select `goal-manager`
+and [goal state](references/goal-contract.md). A saved Codex goal can supply
+the research brief. Follow the cycle contract to match the active native
+selection and bind the actual user start. Use the unchanged brief selected
+in the goal editor directly. The Director formulates and runs subsequent prompts.
+Use the role owner to select `goal-manager`
 in host mode and read both exact files. The Project Director remains the host.
 Use actual native tools for each separate assignment.
 
 Work through the existing owners and reopen their exact results. Continue the
-same active session while a justified next study fits the mandate. Pause new
-dispatch when the user stops the goal or a material gate is held. Reconcile
-admitted effects before retry or transfer. Use explicit resume for the saved
-goal after the active turn or app ends.
+same active session while a justified next study fits the mandate. On a
+Codex goal-triggered turn, reopen the active goal and take its saved next
+action. The host checks the original user selection and the intervening native
+turns. Pause new dispatch when the user stops the goal or a material gate is
+held. Reconcile admitted effects before retry or transfer. Use explicit
+resume after application closure, reboot or loss of session continuity.
+The user's `Resume` reuses the matching saved Codex goal and mandate.
+When the user links a saved pause checkpoint after `Resume from`, verify
+its exact revision in the same project and chat.
+When the goal editor appends a project-commit-push instruction for completed
+Tasks, retain the admitted scientific scope and the separate editor receipt.
+After Task completion, use the configured Git destination and normal commit
+and push reviews. Reopen the observed remote ref before reporting delivery.
 
 Evaluate every original criterion with current evidence and an independent
 assessment. Keep scientific acceptance, local publication, Git delivery and

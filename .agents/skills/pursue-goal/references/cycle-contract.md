@@ -9,7 +9,7 @@ guidance. Before a study decision read the current
 
 ## Admit the exact request
 
-Use the first line of the actual user message.
+For direct skill commands, use the first line of the actual user message.
 
 ```text
 $pursue-goal start GOAL-ID --project-root '/absolute/checkout'
@@ -30,6 +30,85 @@ defaults separately. Use the turn's checkout when `--project-root` is absent.
 An explicit path binds the exact resolved checkout inside the owning
 workspace. Select the same exact checkout for resume and controls.
 
+### Start from an active Codex goal
+
+Read the current chat's goal with `get_goal`. Supply the returned `goal`
+object to `CodexHost(store, role_reads, codex_goal=goal)`. Use
+`host.saved_goal()` for read-only recognition. The adapter matches the
+current root chat, its latest native goal notification and the active
+readback. It reads an inline directive or the objective file under the
+selected Codex profile's attachments. It reports the goal ID, source digest,
+and any mandate reference pinned by the native objective itself.
+
+A user-issued `/goal`, `$pursue-goal start GOAL-ID` or `Start GOAL-ID` can
+select the saved brief directly. For a file selected in the goal editor,
+the adapter matches the attributed editor event and its native notification,
+then reopens the file version present at selection. Use its mandate pin when
+present. For a prose brief, the Director formulates the project scope from
+the selected text and records its generated instructions in the project goal
+or study handoff. Preserve the user-selected attachment. Inline objectives
+and native file pointers with a pinned project start on the next line retain
+their ordinary routes.
+
+Use an existing exact user mandate when the file changed after selection or
+the original editor event is unavailable. If the version is still ambiguous,
+prepare the local scope and present a single version choice with
+`request_user_input_async`. Generate its option with `host.start_option(mandate_ref)`.
+It contains the goal ID, project-relative scope path and SHA-256. The Director reads
+the actual user selection and calls `cycle.start` with the selected
+scope. The adapter joins the live user reply to its original question,
+offered option, thread and turn. A question being displayed or
+preselected supplies no approval. Reopen the same active goal and
+verified mandate for later owner calls. A changed research brief or mandate
+holds scientific dispatch. Keep the human selection and the agent's work prompts separately
+attributable. A valid selection needs no further copy-and-paste step.
+
+### Continue a goal-triggered turn
+
+Read the active native goal with `get_goal`. Use the same checkout, select
+the current host role and obtain an unfiltered `collaboration.list_agents`
+observation. Open `CodexHost(store, role_reads, codex_goal=goal)` and call
+`host.bound(store.show(goal_id))`. Continue from the saved checkpoint with
+its current owners. Reopen any pending operation before new dispatch.
+
+The host joins the original human selection to the desktop's consecutive
+goal-triggered turns in the same chat, app process and boot. It checks the
+active native goal, original brief, scope, role and settings. Each observation
+retains its actual turn and the original execution generation. A fresh start,
+pause, changed selection, intervening human turn or interrupted session uses
+its applicable existing entry or recovery route.
+
+For an editor append selecting project-commit-push after Task completion,
+the host reopens the previous brief, the new attachment, the native user
+edit, its revision notification and the original human mandate selection.
+It retains the original scientific grant and records the delivery instruction
+with its own provenance. The Director reopens the terminal Task and accepted
+sources, then runs the project-commit-push workflow. Record its observed
+destination and commit before reporting delivery. On retry, reopen the actual
+outgoing range and verify completion for every study it contains. A later
+study still in progress keeps that range pending until its own completion.
+Reopen the supplemental
+delivery receipts at the final `all_required_delivery_readbacks` check.
+Preserve a held delivery alongside the research checkpoint and continue
+independent science while the Git owner reconciles it. Other scope changes
+use the amendment route.
+
+A same-turn choice about the separately scoped memory-helper release stays
+attributed to its own human event. Reopen the actual offered question and
+selected option. Keep the original research control, mandate and generation
+for subsequent science. Other intervening human instructions receive their
+own handling before dispatch.
+
+In the same checkout, the user's `Resume` selects the previously admitted
+goal when the active Codex chat, goal, brief and mandate still match. Pass
+the active `codex_goal` readback to the host. Reconnect existing owners and
+reconcile their work before resuming. Subsequent automatic turns use the
+actual human resume event and new goal generation.
+
+`Resume from` followed by a Markdown link selects a saved project pause
+checkpoint in the same chat. Match its goal ID, chat, paused revision and
+digest before resuming. Reopen the same checkpoint bytes on continuation.
+
 Use `time_seconds` for elapsed wall time from the original invocation, including
 time away from the app. `cycles` and `owner_operations` apply only when the
 mandate selects them. Owner operations count distinct normal decisions and
@@ -42,7 +121,9 @@ attributable mandate when a resource or scope change is needed.
 2. Import `goal_native_host.CodexHost` and `goal_cycle.GoalCycle` from the
    selected checkout's skill with its project Python. Construct
    `store = GoalStore(exact_root)`, then
-   `host = CodexHost(store, role_reads)`. Pass both claimed full-read digests
+   `host = CodexHost(store, role_reads)` for a direct invocation. For a saved
+   Codex start, pass the current `codex_goal` readback on each new host in that
+   execution. Pass both claimed full-read digests
    as `agents_sha256` and `role_sha256`. Construct
    `cycle = GoalCycle(store, host, verify=reopen_current_owner)`.
 3. Call `cycle.start(goal_id, scope)` or the selected exact control. Read-only
