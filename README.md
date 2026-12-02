@@ -1,8 +1,7 @@
 # Sys4AI and the Æther-Flow Ontology
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/aac9e81a-321f-4952-9e84-10a8c41555dc" alt="The Æther-Flow research program" width="100%" />
-</p>
+<img width="2172" height="724" alt="Æther-Flow Spacetime Research Banner" src="https://github.com/user-attachments/assets/dd20efb8-9f91-4ae8-a34b-b0e839b8f60e" />
+
 
 Last revised: 1 December 2026.
 
