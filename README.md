@@ -74,22 +74,3 @@ The technical papers also qualify the video's geometric shorthand. An observer c
 
 Read [the project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the required scientific and engineering duties. The exact physics-writing specialization is installed and verified. See [current workflow status and capabilities](docs/physics-status-and-capabilities.md) for build and verification evidence. Installed governance does not establish current PDFs or a completed scientific evaluation.
 
-## File map
-
-Selected files and folders at the repository root are shown here. The ontology folder's README maps its contents.
-
-```text
-Sys4AI-The-AEther-Flow/
-├── .gitignore               # Git exclusions for local and generated files
-├── README.md                # Purpose, research status, outcomes, and reading guide
-├── SPECS.md                 # Project duties and technical specifications
-├── Policies/                # Physics research and publication requirements
-├── docs/                    # Operational workflow
-├── Roles/                   # Current paired role definitions and generated catalog
-├── TRDs/                    # Managed requirements
-├── Implementation_Plans/    # Managed implementation plans
-├── LICENSE                  # Repository licensing notice
-├── LICENSE-CODE             # License terms for code
-├── LICENSE-DOCS             # License terms for documentation
-└── aether-flow-ontology/    # Canonical manuscript and eight standalone manuscripts
-```
