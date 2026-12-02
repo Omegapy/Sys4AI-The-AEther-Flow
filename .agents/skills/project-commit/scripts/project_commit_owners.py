@@ -308,6 +308,10 @@ def admission(cp, row, subject, request):
 
 def memory_record(repo, path, sha, *, successor=None, predecessor=None):
     found = owner(repo, "memory", "read", path)
+    return checked_memory_record(found, path, sha, successor=successor, predecessor=predecessor)
+
+
+def checked_memory_record(found, path, sha, *, successor=None, predecessor=None):
     metadata = found["metadata"]
     state = "superseded" if successor else "active"
     lifecycle = metadata["lifecycle"]
@@ -322,15 +326,8 @@ def memory_record(repo, path, sha, *, successor=None, predecessor=None):
     return metadata["id"]
 
 
-def memory_reuse(cp, row, subject):
-    decision = subject["memory"]
-    key = subject["id"] + "/memory"
-    repo = cp.repo
-    existing = row["actions"].get(key)
-    if existing:
-        return existing
+def reuse_reference(repo, decision, record_id):
     note = decision["note"]
-    record_id = memory_record(repo, note, decision["sha256"])
     require(decision.get("id", record_id) == record_id, "memory_readback", "The reopened memory ID differs.")
     journal_path = decision.get("journal")
     if journal_path:
@@ -339,9 +336,20 @@ def memory_reuse(cp, row, subject):
         require(journal["state"] == "complete" and any(
             record["path"] == note and record["sha256"] == decision["sha256"] and record["state"] == "committed"
             for record in journal["receipt"]["records"]), "memory_readback", "The memory journal lacks the exact completed note.")
-    return complete(cp, row, key, {"operation": "reuse"},
-                    {"disposition": "reused", "note_id": record_id, "path": note,
-                     "sha256": decision["sha256"], "journal": journal_path})
+    return {"note_id": record_id, "path": note, "sha256": decision["sha256"], "journal": journal_path}
+
+
+def read_memory_reuse(repo, decision):
+    return reuse_reference(repo, decision, memory_record(repo, decision["note"], decision["sha256"]))
+
+
+def memory_reuse(cp, row, subject):
+    key = subject["id"] + "/memory"
+    existing = row["actions"].get(key)
+    if existing:
+        return existing
+    result = read_memory_reuse(cp.repo, subject["memory"])
+    return complete(cp, row, key, {"operation": "reuse"}, {"disposition": "reused", **result})
 
 
 def memory_payload(repo, subject, request):

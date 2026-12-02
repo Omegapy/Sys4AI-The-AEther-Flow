@@ -535,6 +535,9 @@ def record_review(cp, args):
     completion = observed[0]["agent_status"]["completed"]
     require(isinstance(completion, str) and (sha in completion or raw_sha in completion),
             "review_delivery_unbound", "The actual native completion must cite the exact delivered decision SHA-256.")
+    if getattr(args, "supersedes", None) is not None:
+        from project_commit_review_correction import correct_memory_reuse
+        correct_memory_reuse(cp, row, args.supersedes, decision, raw_sha, observed[0], digest(encode(result)))
     require(row["decision"] in (None, decision), "review_already_recorded",
             "The source already has a different accepted review.")
     if row["decision"] is None:
@@ -731,6 +734,9 @@ def arguments(argv):
         command.add_argument("--token", required=True)
         command.add_argument("--receipt", required=True)
         command.add_argument("--role-reads" if name == "reviewer-start" else "--decision", required=True)
+        if name == "record-review":
+            command.add_argument("--supersedes", metavar="DECISION_SHA256",
+                                 help="Select the sealed predecessor of a historical-role memory reuse correction.")
     command = commands.add_parser("advance")
     command.add_argument("source")
     command.add_argument("--action")

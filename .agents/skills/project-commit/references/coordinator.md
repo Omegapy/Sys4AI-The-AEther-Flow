@@ -51,6 +51,14 @@ primary passage for ontology. Report separate subject decisions.
 | `reviewer-start SOURCE --token TOKEN --receipt FILE --role-reads FILE` | Save the actual native spawn return as `{"tool":"collaboration.spawn_agent","result":ACTUAL_RESULT}`. Save the actual role reads as `{"actor":ACTOR,"role_files":{PATH:SHA256,...}}` for both exact role files. |
 | `record-review SOURCE --token TOKEN --decision FILE --receipt FILE` | The reviewer's final native text cites the delivered decision file SHA-256. Save the actual completion roster as `{"tool":"collaboration.list_agents","result":ACTUAL_RESULT}`. |
 
+For an unfinished ordinary review, the same reviewer may withdraw one unacted
+memory reuse when its exact active note retains durable historical support and
+the memory owner reports only `role_changed`. Preserve the decision, update only
+that memory disposition to `none`, and explain why the subject needs no reuse.
+Submit the new file and actual completion with the original token and
+`record-review ... --supersedes PREDECESSOR_DECISION_SHA256`. The owner reopens
+the remaining reuses and archives the original decision and native completion.
+
 The decision JSON has `source`, `packet_sha256`, `actor`, and `subjects`.
 Each subject has `id`, `scope`, `paths`, `evidence`, `memory`, `ontology`,
 and `wiki`. Assign every changed path to one subject. An evidence row has
