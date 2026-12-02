@@ -285,6 +285,20 @@ canonical state subject to the existing output limit. Preserve the original
 provider as rollback evidence. Once selected-only bytes are durable, retain
 capacity support for current Task state and pending intents through any repair.
 
+### Selected vacuum chronology Task capacity
+
+The reviewed policy `assets/task-capacity-TASK-20261201-17166D9E.json` grants
+1,250,000 canonical state bytes and 1,250,000 transaction intent bytes to
+the vacuum chronology Task. It binds the project, canonical Task path,
+revision 128, identity fields, full admitted event prefix and history, and
+the generation-1 manager and execution. The ordinary state and intent caps
+and the fixed formatting cutover remain 1,000,000 bytes.
+
+The Task owner checks ancestry and exact intent ownership during append and
+recovery. Collaboration and the Project App pin the selected provider and
+policy. After a larger append, retain this provider or a reviewed successor
+that can read the current state and pending intents.
+
 Schema version 1 contains these fields in this order:
 
 ```json

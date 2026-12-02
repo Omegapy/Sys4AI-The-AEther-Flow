@@ -120,9 +120,64 @@ OWNER_PROFILES = {'current': {'files': {'.agents/skills/agent-task/scripts/task_
                                      '.agents/skills/agent-task/scripts/publication_evidence.py': 'b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c',
                                      '.agents/skills/agent-task/scripts/goal_owner_bridge.py': '10907902924d96a43173c8aaa85d7ec61457c6662dd45b8ec7cc1f437b874c23',
                                      '.agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json': '25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd'},
+                           'versions': [1, 2]},
+ 'current-vacuum-clock-capacity': {'files': {'.agents/skills/agent-task/scripts/task_state.py': 'f64a6edbd57a10ea8b7036e16e2adf26711187113909c87cab3eef1da407d38c',
+                                     '.agents/skills/agent-task/scripts/orchestration_state.py': '918d7d7f41fb6b60429d29533a8d6c9519f6dfde94259e174b647e306f449ba7',
+                                     '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31',
+                                     '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': '9151693c83e7a9de4b51054a9c34acd33d122f968df83fe40c5be082264ad4cf',
+                                     '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': 'a70d387e2159c19a5bb076d0642089f3b1fed8a6edf78d4c6b40af48bf4d7251',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8.json': '674793dc24c28f72502407d89dbda95b500bef207eef2f3042db75a90231f278',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-successor.json': '389859a645da869d5808c148e8f3a6fe870db39bfff48c0653614f07155705a6',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-analytical.json': 'c5e339e1f2df0d2d7ee6d0d66e5be1eae12fbfb3179ade04e8f154ba8d07b50d',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family.json': '82362bbd4904d1fc0c6e81092c01160d7171c267ff789639f978626c5745db5c',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-final.json': '97b356367ebccb3be13cd569758de12d6a2eeaa675320d1bbc3fc982ee3fd075',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-closeout.json': 'c90a785d5dab8592971770f115fa6cc012c8b7c5cda274eaea8c72094c2dc6dc',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-settings-g3.json': '191ef08b6148d8a8bf8a3220b9fadec12f701819d83fa37ffe19a742f44af5a5',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-delivery.json': '565112d30f35da51f917e663a56285443812b79fcf8469397461437eba008440',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-correction-g3.json': '7f7ac4993158b6a31703f8034f560d52d6f8a860f2d2fc13c152c19f50d13b0e',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-followup-g3.json': '2b944ceb2404d2250e3321cbc831d22622ee3e6fb96efe817c2ac8996c895876',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-sequence-attribution-g3.json': '42f0743b2635631b2c120eb0ac694928eef7c8deee2b7e64b8db976830f3c81d',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-r5-findings-g3.json': '98eb3ebb6ee2365ed2680991687c3024735f706daaa4a2f8aae51a911ff15c93',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-page-break-g3.json': '07dd6f140b98c757ee8ee834bf30ab4fd780dc7e4555ad1b86e97da2708e8bb8',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-six-science-g3.json': '56d5ea81fef50f72457ff832566e67d975c29a26e3879ca638ed3200a7f38092',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-seven-science-g3.json': '8ccb7e3db9eddf9ea419a1b0c10f69a0a85cf54fec830de91f42bc206547aa9b',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-eight-science-g3.json': 'c2fa990673d40b801d5c1211ec798c004d65c4d6a1189f7bed330045a36bb837',
+                                     '.agents/skills/agent-task/scripts/publication_evidence.py': 'b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c',
+                                     '.agents/skills/agent-task/scripts/goal_owner_bridge.py': '10907902924d96a43173c8aaa85d7ec61457c6662dd45b8ec7cc1f437b874c23',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json': '25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261201-17166D9E.json': '5d7dcd03aa6637305b4fc857f6f9b0cb095667312fec2ec58f16fa6e60a16753'},
+                           'versions': [1, 2]},
+ 'current-publication-read-v2': {'files': {'.agents/skills/agent-task/scripts/task_state.py': '40a5ad8bf2e8f77488efa04884105ff95a8a77ecb640fbd773d1e8da416c72fb',
+                                     '.agents/skills/agent-task/scripts/orchestration_state.py': '918d7d7f41fb6b60429d29533a8d6c9519f6dfde94259e174b647e306f449ba7',
+                                     '.agents/skills/agent-task/scripts/native_observations.py': 'cc3bf1eaad4ac248c44c84da356d35a9a8186a181d214ff3fb15ed0ca0436e31',
+                                     '.agents/skills/manage-subagent-roles/scripts/role_catalog.py': '9151693c83e7a9de4b51054a9c34acd33d122f968df83fe40c5be082264ad4cf',
+                                     '.agents/skills/agent-task/assets/task-capacity-exceptions.json': 'a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261010-66C3AADA.json': 'a70d387e2159c19a5bb076d0642089f3b1fed8a6edf78d4c6b40af48bf4d7251',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8.json': '674793dc24c28f72502407d89dbda95b500bef207eef2f3042db75a90231f278',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-successor.json': '389859a645da869d5808c148e8f3a6fe870db39bfff48c0653614f07155705a6',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-analytical.json': 'c5e339e1f2df0d2d7ee6d0d66e5be1eae12fbfb3179ade04e8f154ba8d07b50d',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family.json': '82362bbd4904d1fc0c6e81092c01160d7171c267ff789639f978626c5745db5c',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-final.json': '97b356367ebccb3be13cd569758de12d6a2eeaa675320d1bbc3fc982ee3fd075',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-closeout.json': 'c90a785d5dab8592971770f115fa6cc012c8b7c5cda274eaea8c72094c2dc6dc',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-settings-g3.json': '191ef08b6148d8a8bf8a3220b9fadec12f701819d83fa37ffe19a742f44af5a5',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-delivery.json': '565112d30f35da51f917e663a56285443812b79fcf8469397461437eba008440',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-correction-g3.json': '7f7ac4993158b6a31703f8034f560d52d6f8a860f2d2fc13c152c19f50d13b0e',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-family-followup-g3.json': '2b944ceb2404d2250e3321cbc831d22622ee3e6fb96efe817c2ac8996c895876',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-sequence-attribution-g3.json': '42f0743b2635631b2c120eb0ac694928eef7c8deee2b7e64b8db976830f3c81d',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-r5-findings-g3.json': '98eb3ebb6ee2365ed2680991687c3024735f706daaa4a2f8aae51a911ff15c93',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-layout-page-break-g3.json': '07dd6f140b98c757ee8ee834bf30ab4fd780dc7e4555ad1b86e97da2708e8bb8',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-six-science-g3.json': '56d5ea81fef50f72457ff832566e67d975c29a26e3879ca638ed3200a7f38092',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-seven-science-g3.json': '8ccb7e3db9eddf9ea419a1b0c10f69a0a85cf54fec830de91f42bc206547aa9b',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261115-13533EC8-round-eight-science-g3.json': 'c2fa990673d40b801d5c1211ec798c004d65c4d6a1189f7bed330045a36bb837',
+                                     '.agents/skills/agent-task/scripts/publication_evidence.py': 'b59c8072e519c33b4327f34f50158786434462b3b5f198ba8e818d6567c1b91c',
+                                     '.agents/skills/agent-task/scripts/goal_owner_bridge.py': '10907902924d96a43173c8aaa85d7ec61457c6662dd45b8ec7cc1f437b874c23',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261127-D1F10068.json': '25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd',
+                                     '.agents/skills/agent-task/assets/task-capacity-TASK-20261201-17166D9E.json': '5d7dcd03aa6637305b4fc857f6f9b0cb095667312fec2ec58f16fa6e60a16753'},
                            'versions': [1, 2]}}
 OWNER_PROFILE = OWNER_PROFILES['current']['files']
-CURRENT_OWNER_PROFILES = frozenset({'current', 'current-goal', 'current-goal-capacity', 'current-goal-capacity-manager'})
+CURRENT_OWNER_PROFILES = frozenset({'current', 'current-goal', 'current-goal-capacity', 'current-goal-capacity-manager',
+                                    'current-vacuum-clock-capacity', 'current-publication-read-v2'})
 
 
 def provider_profile(root):
@@ -250,6 +305,22 @@ class _CurrentTaskRead:
         return getattr(self._owner, name)
 
 
+class _PublicationTaskReadV2(_CurrentTaskRead):
+    """Expose the signed owner's publication input contract on its read-only interface."""
+
+    def __init__(self, owner, root):
+        super().__init__(owner, root)
+        require(owner.PUBLICATION_READ_VERSION == 2 and callable(owner.check_publication_capture),
+                'COLLAB_OWNER_UNSUPPORTED')
+        self.PUBLICATION_READ_VERSION = owner.PUBLICATION_READ_VERSION
+        self.MAX_JSON_BYTES = owner.PUBLICATION_READ_MAX_BYTES
+        self.canonical_default_bytes = owner.MAX_JSON_BYTES
+
+    def validate_state_shape(self, state, folder, raw_text):
+        self._owner.check_publication_capture(state, folder, raw_text)
+        return super().validate_state_shape(state, folder, raw_text)
+
+
 def task_module(root):
     """Load only frozen, reviewed bytes from the selected project's actual owner."""
     profile_name, buffers = provider_profile(root)  # Recheck actual bytes before using cached code.
@@ -281,7 +352,12 @@ def task_module(root):
             spec.loader.exec_module(loaded)
             loaded._collaboration_profile = profile_name
             owner_interface(loaded)
-            _TASK_MODULES[key] = _CurrentTaskRead(loaded, root) if profile_name in CURRENT_OWNER_PROFILES else loaded
+            if profile_name == 'current-publication-read-v2':
+                _TASK_MODULES[key] = _PublicationTaskReadV2(loaded, root)
+            elif profile_name in CURRENT_OWNER_PROFILES:
+                _TASK_MODULES[key] = _CurrentTaskRead(loaded, root)
+            else:
+                _TASK_MODULES[key] = loaded
         return _TASK_MODULES[key]
 
 
@@ -309,7 +385,11 @@ def task_read_limit(owner, folder):
     """Only the exact selected provider can grant a larger canonical read."""
     try:
         policy = owner.capacity_policy(folder) if owner._collaboration_profile in CURRENT_OWNER_PROFILES else None
-        return policy['state_max_bytes'] if policy is not None else owner.MAX_JSON_BYTES
+        if policy is not None:
+            return policy['state_max_bytes']
+        if isinstance(owner, _PublicationTaskReadV2):
+            return owner.canonical_default_bytes
+        return owner.MAX_JSON_BYTES
     except owner.TaskError as exc:
         raise CollaborationError('COLLAB_TASK') from exc
 
@@ -356,7 +436,7 @@ class Context:
             # A confirmed running manager can retain its role selection after
             # additive changes to the catalog. Other assignments stay strict.
             retained_manager = (
-                self.profile == 'current-goal-capacity-manager'
+                self.profile in {'current-goal-capacity-manager', 'current-vacuum-clock-capacity', 'current-publication-read-v2'}
                 and self.o['version'] == 1 and self.o['stage'] == 'active'
                 and self.a['state'] == 'active' and self.a['function'] == 'manager'
                 and self.a['subtask_id'] is None and self.a['assignment_id'] == self.o['manager_id']

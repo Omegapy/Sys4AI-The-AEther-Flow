@@ -26,6 +26,7 @@ from goal_state import (
 
 _ACTIONS = {"start", "resume", "pause", "cancel", "revoke", "amend"}
 _TURN_END = {"task_complete", "task_finished", "turn_aborted"}
+_EDITOR_ACTIVE = '<codex_internal_context source="user_goal">\nUser set goal status: "active".\n</codex_internal_context>'
 _EVENT_BYTES = 64 * 1024 * 1024
 _ROLE_FIELDS = ("agents_sha256", "role_sha256")
 _MEMORY_RELEASE_CHOICE = {
@@ -105,9 +106,43 @@ class _Turn:
     user_events: list = field(default_factory=list)
     thread_goal: dict | None = None
     goal_editor: dict | None = None
+    editor_reactivation: dict | None = None
     calls: dict = field(default_factory=dict)
     questions: dict = field(default_factory=dict)
     activities: dict = field(default_factory=dict)
+
+
+def _status_reactivation(turn, message, prior, goal, announced_at):
+    """Join a status-only editor action to its composer turn and a fresh native readback."""
+    if not message or message[2] != _EDITOR_ACTIVE or not isinstance(goal, dict) or goal.get("status") != "active":
+        return None
+    start = turn.start or {}
+    attr = start.get("turn_attribution") or {}
+    identity = ("threadId", "createdAt", "objective")
+    if (turn.ended or len(turn.user_events) != 1 or attr.get("turn_trigger") != "composer"
+            or not start.get("turn_id") or attr.get("turn_id") != attr.get("root_turn_id")
+            or attr.get("turn_id") != start["turn_id"]
+            or attr.get("parent_turn_id", False) is not None or attr.get("initiating_agent_path", False) is not None
+            or prior.get("status") not in {"blocked", "paused", "active"}
+            or any(prior.get(k) != goal.get(k) for k in identity)):
+        return None
+    # A host tool stop need not emit a desktop announcement. An active-to-active
+    # announcement must carry a newer update in addition to the explicit user action.
+    if prior["status"] == "active" and (type(prior.get("updatedAt")) is not int
+            or type(goal.get("updatedAt")) is not int or goal["updatedAt"] <= prior["updatedAt"]):
+        return None
+    editor_at, editor_id, _ = message
+    companion = turn.user_events[0]
+    at = datetime.fromisoformat(editor_at)
+    if not (datetime.fromisoformat(companion["timestamp"]) <= at <= datetime.fromisoformat(announced_at)
+            and int(at.timestamp()) == goal.get("updatedAt")):
+        return None
+    item, checksum, _ = _user_request(companion)
+    return {"turn_id": start["turn_id"], "previous_announced_status": prior["status"],
+            "editor_event_id": editor_id, "editor_observed_at": editor_at, "announced_at": announced_at,
+            "editor_message_sha256": digest([{"type": "input_text", "text": message[2]}]),
+            "companion_event_id": text(item.get("client_id") or item.get("id"), "user event ID", 160),
+            "companion_sha256": checksum, "companion_observed_at": companion["timestamp"]}
 
 
 def _read_turn(path, thread, *, selected=None):
@@ -119,6 +154,8 @@ def _read_turn(path, thread, *, selected=None):
         if kind == "response_item" and payload.get("role") == "user":
             if message := editor_message(event):
                 pending_editor = message
+                if message[2] == _EDITOR_ACTIVE and (current.ended or len(current.user_events) != 1):
+                    pending_editor = None
         if kind == "session_meta" and payload.get("id") == thread:
             current.meta = payload
         elif (kind == "event_msg" and payload.get("threadId") == thread and (selected is None or current.ended is None)
@@ -127,14 +164,18 @@ def _read_turn(path, thread, *, selected=None):
                 goal = payload.get("goal")
                 observed = match_editor(pending_editor, goal, event["timestamp"])
                 prior = current.thread_goal or {}
-                if observed or any(prior.get(k) != (goal or {}).get(k)
-                                   for k in ("threadId", "createdAt", "objective", "status")):
+                reactivated = _status_reactivation(current, pending_editor, prior, goal, event["timestamp"])
+                if observed or reactivated or any(prior.get(k) != (goal or {}).get(k)
+                                                  for k in ("threadId", "createdAt", "objective", "status")):
                     current.goal_editor = observed
+                    current.editor_reactivation = reactivated
                 current.thread_goal = goal
             else:
-                current.thread_goal = current.goal_editor = None
+                current.thread_goal = current.goal_editor = current.editor_reactivation = None
             pending_editor = None
         elif kind == "event_msg" and payload.get("type") == "task_started":
+            if pending_editor and pending_editor[2] == _EDITOR_ACTIVE:
+                pending_editor = None
             if selected is None or payload.get("turn_id") == selected:
                 current = _Turn(meta=current.meta, start=payload, thread_goal=current.thread_goal,
                                 goal_editor=current.goal_editor)
@@ -818,6 +859,31 @@ class CodexHost:
                   "source": source, "delivery": delivery}
         return self.store._object(f"{RUNTIME}/handled-delivery/{digest(message)}.json", record)
 
+    def _editor_resume(self, turn, goal_id, item, checksum, body):
+        observed = getattr(turn, "editor_reactivation", None)
+        if (not observed or observed["companion_event_id"] != (item.get("client_id") or item.get("id"))
+                or observed["companion_sha256"] != checksum or body.startswith(("$pursue-goal", "[$pursue-goal", "/goal"))
+                or re.search(r"\b(?:pause|stop|cancel|revoke|suspend|halt)\b"
+                             r"|\b(?:do not|don['’]t|never)\s+(?:resume|restart|continue|reactivate)\b", body, re.I)):
+            return None
+        snapshot = self.store.show(goal_id)
+        prior = self.store.check_reference(snapshot.state["execution"]["evidence"])
+        admitted = self.store._json(prior["path"])[0].get("codex_goal") or {}
+        require(admitted.get("objective_sha256") == digest(self.codex_goal["objective"]),
+                "codex_goal", "Reopen the originally admitted brief for the native status change.")
+        earlier = admitted.get("editor_reactivation")
+        if earlier and earlier["transition"] == observed:
+            require(snapshot.state["status"] == "active" and snapshot.state["control"]["action"] == "resume"
+                    and snapshot.state["control"]["event_id"] == observed["companion_event_id"],
+                    "invocation", "The previous editor action cannot resume a later stop.")
+            return earlier
+        require(snapshot.state["status"] in {"paused", "blocked"}
+                and observed["previous_announced_status"] in {snapshot.state["status"], "active"}
+                and datetime.fromisoformat(snapshot.state["updated_at"]) <= datetime.fromisoformat(observed["editor_observed_at"]),
+                "invocation", "The native reactivation must follow the current project stop.")
+        return {"transition": observed, "stopped_project": {"revision": snapshot.revision, "sha256": snapshot.sha256,
+                                                           "status": snapshot.state["status"]}}
+
     def _request(self, turn, action, goal_id):
         if action == "resume" and self.codex_goal is not None:
             if turn.user is not None and _status_question(_user_request(turn.user)[2]):
@@ -830,7 +896,9 @@ class CodexHost:
                 turn, _ = _science_input(turn, handled["resume_event_id"], self._handled_steering)
             item, message_sha, body = _user_request(turn.user)
             linked = re.fullmatch(r"(?i:resume from) \[[^\]\r\n]+\]\((?:<([^<>\r\n]+)>|([^()<>\r\n]+))\)[.!]?", body)
-            if linked or body.casefold() in {"resume", "resume."}:
+            explicit_resume = linked or body.casefold() in {"resume", "resume."}
+            reactivation = None if explicit_resume else self._editor_resume(turn, goal_id, item, message_sha, body)
+            if explicit_resume or reactivation:
                 require(turn.context["cwd"] == str(self.store.root), "project",
                         "Resume the saved Codex goal in its selected checkout.")
                 command = ("resume", goal_id, item, message_sha, None)
@@ -839,6 +907,8 @@ class CodexHost:
                         "A short resume needs the same previously authorized Codex goal and mandate.")
                 if linked:
                     selection["resume_checkpoint"] = self._resume_checkpoint(goal_id, linked[1] or linked[2], selection)
+                if reactivation:
+                    selection["editor_reactivation"] = reactivation
                 return command, selection
         if self.codex_goal is None or action != "start":
             command = _explicit_request(turn.user, self.store, turn.context["cwd"])

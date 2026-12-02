@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import uuid
 
 from basic_memory_projection import canonical_json, digest, render_projection
@@ -214,6 +215,74 @@ def _write(root, relative, data):
     atomic_replace(root, relative, data, prior)
 
 
+def _clone_projection(root, source, target):
+    """Create a new, independent staging tree with one filesystem operation on APFS."""
+    if sys.platform != "darwin":
+        return False
+    import ctypes
+    import errno
+    from contextlib import ExitStack
+    from memory_recovery import _parent_fd
+
+    clone = getattr(ctypes.CDLL(None, use_errno=True), "fclonefileat", None)
+    if clone is None:
+        return False
+    clone.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+    clone.restype = ctypes.c_int
+    with ExitStack() as stack:
+        _ontology_checkpoint(targets=False)
+        source_parent, source_name = _parent_fd(root, source)
+        stack.callback(os.close, source_parent)
+        source_fd = os.open(source_name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=source_parent)
+        stack.callback(os.close, source_fd)
+        parent, name = _parent_fd(root, target)
+        stack.callback(os.close, parent)
+        _ontology_checkpoint(targets=False)
+        # The source directory is already open and the destination is a fresh basename.
+        # Darwin clonefile.h: CLONE_NOOWNERCOPY | CLONE_NOFOLLOW_ANY.
+        if clone(source_fd, parent, os.fsencode(name), 0x0002 | 0x0008) != 0:
+            error = ctypes.get_errno()
+            if error in {errno.ENOTSUP, errno.EXDEV, errno.ENOSYS, errno.EINVAL, errno.EISDIR}:
+                require(not safe_path(root, target, must_exist=False, kind="dir").exists(),
+                        "maintenance_stage_changed", "Inspect the existing projection staging directory.")
+                return False
+            raise OSError(error, os.strerror(error))
+        os.fsync(parent)
+    return True
+
+
+def _stage_projection(root, config, stage, files, manifest, before):
+    """Stage the exact requested bytes while retaining the classified canonical input."""
+    target = stage + "/projection"
+    contents = {**files, "manifest.json": canonical_json(manifest)}
+    expected = {name: digest(data) for name, data in contents.items()}
+    common = {name for name in files if before.get(name) == expected[name]}
+    copied = bool(common) and _clone_projection(root, config["state"]["projection"], target)
+    if copied:
+        from memory_recovery import _parent_fd
+        directory = safe_path(root, target, kind="dir")
+        require({p.name for p in directory.iterdir()} == set(before) and _files(root, target) == before,
+                "source_changed", "The private projection copy differs from its classified preimage.")
+        for name in sorted(before.keys() - contents.keys()):
+            _ontology_checkpoint(targets=False)
+            rel = target + "/" + name
+            require(digest(safe_read_bytes(root, rel)) == before[name], "source_changed",
+                    "The obsolete private projection entry changed.")
+            parent, leaf = _parent_fd(root, rel)
+            try:
+                os.unlink(leaf, dir_fd=parent)
+                os.fsync(parent)
+            finally:
+                os.close(parent)
+    for name, data in contents.items():
+        if not copied or before.get(name) != expected[name]:
+            _write(root, target + "/" + name, data)
+    require({p.name for p in safe_path(root, target, kind="dir").iterdir()} == set(expected)
+            and _files(root, target) == expected, "projection_changed",
+            "Staged projection bytes differ from the full render of the reviewed inputs.")
+    return len(common) if copied else 0
+
+
 def verify_build_request(root, config, request):
     """Worker repeats the actual authority and exact staging checks."""
     from memory_publish import authorize
@@ -268,9 +337,8 @@ def reindex(root, *, grant_file, actor, expected_payload_sha256, config=None):
             documents, limitations = collect_documents(root, config)
             files, manifest = render_projection(root, config, documents)
             require(manifest == payload["projection_manifest"], "source_changed", "Projection inputs changed.")
-            for name, raw in files.items():
-                _write(root, stage + "/projection/" + name, raw)
-            _write(root, stage + "/projection/manifest.json", canonical_json(manifest))
+            journal["reused_projection_documents"] = _stage_projection(
+                root, config, stage, files, manifest, payload["before"]["projection"])
             safe_path(root, stage + "/index", must_exist=False, kind="dir").mkdir(parents=True, exist_ok=False)
             journal["status"] = "building"
             _write(root, journal_rel, canonical_json(journal))

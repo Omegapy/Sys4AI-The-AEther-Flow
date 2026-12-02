@@ -122,6 +122,8 @@ SECRET_PATTERNS = (
 
 MAX_PAYLOAD_BYTES = 1_000_000
 MAX_JSON_BYTES = 1_000_000
+PUBLICATION_READ_VERSION = 2
+PUBLICATION_READ_MAX_BYTES = 2_000_000
 TASK_ENCODING_CUTOVER_BYTES = 1_000_000
 # Exact selected-project maintenance input; no caller-controlled capacity flag.
 CAPACITY_POLICY_SHA256 = "a6257cbfe05fc80a53de2c05566e22c9b77c57b41c8051a0cfd3ba7296f3c967"
@@ -132,6 +134,8 @@ EDITION_CAPACITY_POLICY_SHA256 = "c2fa990673d40b801d5c1211ec798c004d65c4d6a1189f
 EDITION_CAPACITY_TASK_FOLDER = "Task-ther-flow-human-readable-research-workflow-plan-20261115-106-2026-11-15--13533EC8"
 GOAL_PLAN_CAPACITY_POLICY_SHA256 = "25d5d9ebe70d425b164ed171644973c5da90faee39c974f72b3dd95de4bceebd"
 GOAL_PLAN_CAPACITY_TASK_FOLDER = "Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068"
+VACUUM_CLOCK_CAPACITY_POLICY_SHA256 = "5d7dcd03aa6637305b4fc857f6f9b0cb095667312fec2ec58f16fa6e60a16753"
+VACUUM_CLOCK_CAPACITY_TASK_FOLDER = "Task-test-vacuum-chronology-with-marked-clocks-2026-12-01--17166D9E"
 MAX_RESPONSE_BYTES = 250_000
 MAX_NAME = 300
 MAX_DESCRIPTION = 20_000
@@ -541,6 +545,8 @@ def capacity_policy(folder: Path | None) -> dict[str, Any] | None:
         filename, expected, task_id = ("task-capacity-TASK-20261115-13533EC8-round-eight-science-g3.json", EDITION_CAPACITY_POLICY_SHA256, "TASK-20261115-13533EC8")
     elif folder.name == GOAL_PLAN_CAPACITY_TASK_FOLDER:
         filename, expected, task_id = ("task-capacity-TASK-20261127-D1F10068.json", GOAL_PLAN_CAPACITY_POLICY_SHA256, "TASK-20261127-D1F10068")
+    elif folder.name == VACUUM_CLOCK_CAPACITY_TASK_FOLDER:
+        filename, expected, task_id = ("task-capacity-TASK-20261201-17166D9E.json", VACUUM_CLOCK_CAPACITY_POLICY_SHA256, "TASK-20261201-17166D9E")
     else:
         return None
     path = Path(__file__).resolve().parent.parent / "assets" / filename
@@ -639,6 +645,20 @@ def state_capacity(state: dict[str, Any], folder: Path | None) -> int:
         if hashlib.sha256(raw.encode("utf-8")).hexdigest() != entry["admitted_sha256"]:
             raise TaskError(EXIT_INTEGRITY, "TASK_CAPACITY_PREIMAGE", "The admitted Task revision differs from its exact preimage.")
     return entry["state_max_bytes"]
+
+
+def check_publication_capture(state: dict[str, Any], folder: Path, raw_text: str) -> None:
+    """Authenticate the live Task and its storage limit before using a captured publication input.
+
+    The scientific caller separately authenticates retained bytes, their exact production
+    scope and native admission. Earlier small admissions keep their historical edition.
+    """
+    _, current_text = read_task_json(folder)
+    if raw_text == current_text:
+        return
+    size = len(raw_text.encode("utf-8"))
+    if size > MAX_JSON_BYTES and size > state_capacity(state, folder):
+        raise TaskError(EXIT_INTEGRITY, "JSON_TOO_LARGE", "Retained Task exceeds its authorized storage capacity.")
 
 
 def retained_task_verifications(state: dict[str, Any], folder: Path):
@@ -918,7 +938,7 @@ def read_transaction_intent(path: Path, tasks_root: Path) -> tuple[dict[str, Any
     check_regular_file(path, "transaction intent")
     selected = {}
     for name in (CAPACITY_TASK_FOLDER, MIGRATION_CAPACITY_TASK_FOLDER, EDITION_CAPACITY_TASK_FOLDER,
-                 GOAL_PLAN_CAPACITY_TASK_FOLDER):
+                 GOAL_PLAN_CAPACITY_TASK_FOLDER, VACUUM_CLOCK_CAPACITY_TASK_FOLDER):
         folder = tasks_root / name
         entry = capacity_policy(folder) if folder.is_dir() else None
         if entry is not None:

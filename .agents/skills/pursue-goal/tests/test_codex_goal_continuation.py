@@ -197,6 +197,121 @@ class ContinuationTests(unittest.TestCase):
         self.edit_delivery()
         self.check_resume_and_continuation("Resume")
 
+    def stop_for_editor(self):
+        self.snapshot = GoalCycle(self.store, self.host(), verify=lambda *_: False).hold("GOAL-local", "Await owner.")
+        self.event("event_msg", type="thread_goal_updated", threadId=self.thread,
+                   goal={**self.live, "status": "blocked"})
+        self.end(self.origin)
+        return self.start_turn("composer")
+
+    def status_editor(self, *, provenance="harness", identifier="msg_reactivated", goal=None, timestamp=None):
+        when = datetime.now(timezone.utc)
+        self.live = {**(goal or self.live), "updatedAt": timestamp or int(when.timestamp())}
+        metadata = {"content_item_kinds": ["user.goal"],
+                    "content_item_metadata": [{"provenance": {"type": provenance, "hook": False}}]}
+        self.event("response_item", type="message", role="user", id=identifier,
+                   content=[{"type": "input_text", "text": '<codex_internal_context source="user_goal">\n'
+                            'User set goal status: "active".\n</codex_internal_context>'}],
+                   internal_chat_message_metadata_passthrough=metadata)
+        self.event("event_msg", type="thread_goal_updated", threadId=self.thread, goal=self.live)
+
+    def test_attributable_editor_resume_with_separate_companion_then_automatic_turn(self):
+        turn = self.stop_for_editor()
+        self.user(turn, "owner-steering", "Release the approved dataset with its updated field names.")
+        self.status_editor()
+        host = self.host()
+        cycle = GoalCycle(self.store, host, verify=lambda key, *_: key == "resume_ownership_and_effects")
+        with patch("goal_native_host._process_start", return_value=self.process["start"]):
+            resumed = cycle.resume("GOAL-local", "Resume by the user's native goal control.",
+                                   ownership_evidence=[self.scope_ref])
+        self.assertEqual(resumed.mandate, self.snapshot.mandate)
+        self.assertEqual(resumed.state["control"]["event_id"], "owner-steering")
+        observation = self.store._json(host.bound(resumed).evidence["path"])[0]
+        proof = observation["codex_goal"]["editor_reactivation"]
+        self.assertEqual(proof["stopped_project"], {"revision": self.snapshot.revision,
+                                                     "sha256": self.snapshot.sha256, "status": "blocked"})
+        self.assertEqual(proof["transition"]["editor_event_id"], "msg_reactivated")
+        self.assertEqual(proof["transition"]["companion_sha256"], resumed.state["control"]["message_sha256"])
+        self.assertEqual(proof["transition"]["companion_event_id"], "owner-steering")
+        self.end(turn)
+        next_turn = self.start_turn("goal")
+        actor = self.host().bound(resumed)
+        replay = self.store._json(actor.evidence["path"])[0]
+        self.assertEqual(actor.generation, 2)
+        self.assertEqual(replay["turn"], next_turn)
+        self.assertEqual(replay["codex_goal"]["editor_reactivation"], proof)
+
+    def test_status_editor_can_reopen_an_unannounced_tool_stop_only_with_a_new_native_update(self):
+        self.edit_delivery()
+        self.end(self.origin)
+        earlier = self.start_turn("composer")
+        self.user(earlier, "first-resume", "Resume")
+        cycle = GoalCycle(self.store, self.host(), verify=lambda key, *_: key == "resume_ownership_and_effects")
+        with patch("goal_native_host._process_start", return_value=self.process["start"]):
+            self.snapshot = cycle.resume("GOAL-local", "Resume the selected brief.", ownership_evidence=[self.scope_ref])
+        self.live = {**self.live, "updatedAt": 2}
+        self.event("event_msg", type="thread_goal_updated", threadId=self.thread, goal=self.live)
+        self.snapshot = GoalCycle(self.store, self.host(), verify=lambda *_: False).hold("GOAL-local", "Await owner.")
+        self.end(earlier)
+        turn = self.start_turn("composer")
+        self.user(turn, "human", "Apply the chosen change.")
+        baseline, original = self.record.read_bytes(), self.live
+        self.status_editor(timestamp=2)
+        self.assertIsNone(self.host().current_turn().editor_reactivation)
+        self.record.write_bytes(baseline)
+        self.live = original
+        self.status_editor()
+        host = self.host()
+        request = control_request("GOAL-local", "resume", self.snapshot.revision, self.snapshot.sha256, "Continue.")
+        self.assertEqual(host.invocation("resume", "GOAL-local", request).event_id, "human")
+        observed = host._start_selection["editor_reactivation"]
+        self.assertEqual(observed["transition"]["previous_announced_status"], "active")
+        self.assertEqual(observed["stopped_project"]["status"], "blocked")
+        cycle = GoalCycle(self.store, host, verify=lambda key, *_: key == "resume_ownership_and_effects")
+        with patch("goal_native_host._process_start", return_value=self.process["start"]):
+            resumed = cycle.resume("GOAL-local", "Continue.", ownership_evidence=[self.scope_ref])
+        self.end(turn)
+        self.start_turn("goal")
+        actor = self.host().bound(resumed)
+        proof = self.store._json(actor.evidence["path"])[0]
+        self.assertEqual(actor.generation, 3)
+        self.assertEqual(proof["codex_goal"]["editor_reactivation"], observed)
+        self.assertEqual(proof["codex_goal"]["post_task_delivery"]["condition"], "after-task-completion")
+
+    def test_editor_reactivation_needs_this_goal_and_human_companion(self):
+        turn = self.stop_for_editor()
+        baseline, original = self.record.read_bytes(), self.live
+        request = control_request("GOAL-local", "resume", self.snapshot.revision, self.snapshot.sha256, "Resume.")
+        for control, options, extra in [
+            ("Inspect the dataset.", None, None),
+            ("Please pause this research.", {}, None),
+            ("Do not resume the current work.", {}, None),
+            ("$pursue-goal cancel GOAL-local", {}, None),
+            ("Approve the data.", {"provenance": "tool"}, None),
+            ("Approve the data.", {"timestamp": 3}, None),
+            ("Approve the data.", {"goal": {**original, "createdAt": 2}}, None),
+            ("Approve the data.", {}, "Stop the current task."),
+            (None, {}, None),
+        ]:
+            with self.subTest(control=control, options=options, extra=extra):
+                self.record.write_bytes(baseline)
+                self.live = original
+                if control:
+                    self.user(turn, "human", control)
+                if options is not None:
+                    self.status_editor(**options)
+                if extra:
+                    self.user(turn, "later", extra)
+                with self.assertRaises(GoalError):
+                    self.host().invocation("resume", "GOAL-local", request)
+        self.record.write_bytes(baseline)
+        self.live = original
+        self.user(turn, "earlier", "Pause the work.")
+        self.user(turn, "latest", "Consider changing the dataset.")
+        self.status_editor()
+        with self.assertRaises(GoalError):
+            self.host().invocation("resume", "GOAL-local", request)
+
     def test_handled_push_retains_the_distinct_resume_across_automatic_turns(self):
         self.edit_delivery()
         self.end(self.origin)

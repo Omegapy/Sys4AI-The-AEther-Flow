@@ -7,6 +7,22 @@ reviews, acceptance, implementation targets and completion. A done-post, vote,
 claimed approval, answered thread or acknowledgement decides none of them.
 Preserve original candidates and reviews.
 
+## Publication reader version 2
+
+The authenticated `current-publication-read-v2` provider declares a shared
+publication input maximum of 2,000,000 UTF-8 bytes. Its read-only interface
+exposes the owner's `PUBLICATION_READ_VERSION` and its published byte maximum
+as `MAX_JSON_BYTES`. The underlying Task writer retains its own storage and
+transaction limits. Use `task_read_limit(owner, folder)` for the applicable
+canonical capture, including previously approved larger editions.
+
+Pass decoded captured text through `validate_state_shape`. The storage owner
+reopens the canonical Task with its own per-Task bound and checks the signed
+ancestry. Enlarged retained inputs also require their own selected capacity.
+The original shape and canonical encoding checks still apply. Scientific
+consumers authenticate each retained admission's exact path, digest,
+historical assignment and scope before using its observations.
+
 ## Binding and storage
 
 The manager registers the policy with artifact.register and binds its path/hash
