@@ -25,9 +25,9 @@ The original source assumptions specify a smooth four-dimensional manifold, a se
 The foundational manuscripts use a separately adopted GR model as a quantitative reference. **Exact closure** names that choice in the papers. Calculations within the reference model identify targets a source theory would need to reproduce. Adding a gravitational law as a premise, or constructing a model from an Einstein–matter action, does not count as deriving that law from the original ontology. See [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) and the [research policy](Policies/physics-research.md) for these boundaries.
 
 <p>
-   Overview of The Æther-Flow Ontology Video:<br />
-  <a href="https://youtu.be/psbk97rd9T8">
-    <img src="https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=CKTJvtgG&rs=AOn4CLBHlaEc324SiJ3NGn78JF-iSGmtYQ" alt="The Æther-Flow Ontology">
+   Overview of Sys4AI and The Æther-Flow Ontology Video:<br />
+  <a href="https://youtu.be/yazZIZCTCqM">
+    <img src="https://i9.ytimg.com/vi_webp/yazZIZCTCqM/mqdefault.webp?v=6b0fb5d4&sqp=CLjsvtgG&rs=AOn4CLALhQcQxu_tXw-Wvfc9UddDkYm9WQ" alt="The Sys4AI and Æther-Flow Ontology">
   </a>
 </p>
 
