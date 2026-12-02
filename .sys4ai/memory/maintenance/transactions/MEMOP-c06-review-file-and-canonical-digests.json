@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".sys4ai/pursue-goal/knowledge-reviews/c06-clock-publication/repair-review-file-and-canonical-digests/call_343f605008f1416db668f94d2ec8fb0d-grant.json",
+    "sha256": "888139cfb073a2a5cbb529d06b11d5be9e85ee13027502ebb433e0e704c315f7"
+  },
+  "operation_id": "MEMOP-c06-review-file-and-canonical-digests",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261202-02F4EC55.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"When recording or revisiting a signed or attributed structured review, retain the identity of the original serialization and the identity used to compare its decoded decision.\"\n  ],\n  \"claim\": {\n    \"level\": \"verified_outcome\",\n    \"summary\": \"Identical JSON decisions can have different file digests. A later correction that must authenticate the first submission needs the digest cited by its original reviewer as well as the canonical decision hash.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-02T18:47:04+00:00\",\n  \"id\": \"MEM-20261202-02F4EC55\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"The observed compatibility failure applies to the first correction implementation at commit 7cf0c24b. Each later owner version needs its own check. The sixth scientific paper’s original decision had matching raw and canonical digests.\"\n  ],\n  \"modified\": \"2026-12-02T18:47:04+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-02T18:47:04+00:00\",\n    \"operation_id\": \"MEMOP-c06-review-file-and-canonical-digests\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"verification\",\n      \"locator\": \"document\",\n      \"path\": \"Evidence/GOAL-AETHER-GR-20261129/cycle-06/memory/review-file-and-canonical-digests-verification.json\",\n      \"sha256\": \"df4b5feb5530602d0c5e1a8e6766575297ec0385a113244ae6b3702b274478ab\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"lines:63-74\",\n      \"path\": \"tests/test_project_commit_review_correction.py\",\n      \"sha256\": \"5839190e9613471e3d4587263a49738ea3f2aafcfcc26a2d66f81ae692714a82\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"lines:87-120\",\n      \"path\": \"tests/test_project_commit_review_correction.py\",\n      \"sha256\": \"5839190e9613471e3d4587263a49738ea3f2aafcfcc26a2d66f81ae692714a82\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"lines:179-202\",\n      \"path\": \"tests/test_project_commit_review_correction.py\",\n      \"sha256\": \"5839190e9613471e3d4587263a49738ea3f2aafcfcc26a2d66f81ae692714a82\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"Retain the received bytes and the canonical identity of a review\",\n  \"type\": \"lesson\"\n}\n---\nThe same two-step command was run against an independently exported source revision. Ordinary intake accepted each initial review. When the predecessor used canonical bytes, its correction succeeded. A compact encoding with only its file digest in the reviewer’s initial return reached the predecessor check and left its checkpoint unchanged. This supplies a regression case for retaining both identities and for reopening a legacy decision with its actual original file.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261202-02F4EC55.md",
+        "reviewed_record_sha256": "fe33c8e1cbf208ec4329a21898fb138d336725b60c8985645a5232cfcc74b193"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-c06-review-file-and-canonical-digests",
+    "reason": "Publish the project lesson selected in the independent review of its committed evidence."
+  },
+  "payload_sha256": "9e87aad348a44cc7e3d0ffdb0b70e49dfb1c5ec5c817b14ab539ce8bfa541dc0",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-c06-review-file-and-canonical-digests.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-c06-review-file-and-canonical-digests",
+    "reason": "Publish the project lesson selected in the independent review of its committed evidence.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261202-02F4EC55.md",
+        "sha256": "fe33c8e1cbf208ec4329a21898fb138d336725b60c8985645a5232cfcc74b193",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
