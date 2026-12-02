@@ -1,7 +1,6 @@
+<img width="2172" height="724" alt="Æther-Flow Earthrise_ Sys4AI Horizon" src="https://github.com/user-attachments/assets/d6702f34-8b77-4b2a-a83b-0fa7909e8c6d" />
+
 # Sys4AI and the Æther-Flow Ontology
-
-<img width="2172" height="724" alt="Æther-Flow Spacetime Research Banner" src="https://github.com/user-attachments/assets/dd20efb8-9f91-4ae8-a34b-b0e839b8f60e" />
-
 
 Last revised: 1 December 2026.
 
