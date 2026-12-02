@@ -535,17 +535,21 @@ def record_review(cp, args):
     completion = observed[0]["agent_status"]["completed"]
     require(isinstance(completion, str) and (sha in completion or raw_sha in completion),
             "review_delivery_unbound", "The actual native completion must cite the exact delivered decision SHA-256.")
-    if getattr(args, "supersedes", None) is not None:
+    supersedes = getattr(args, "supersedes", None)
+    previous_file = getattr(args, "previous_decision", None)
+    require(previous_file is None or supersedes is not None, "correction_predecessor",
+            "Select the sealed predecessor SHA-256 when supplying the original decision file.")
+    if supersedes is not None:
         from project_commit_review_correction import correct_memory_reuse
-        correct_memory_reuse(cp, row, args.supersedes, decision, raw_sha, observed[0], digest(encode(result)))
+        correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observed[0], digest(encode(result)),
+                             previous_file=previous_file)
     require(row["decision"] in (None, decision), "review_already_recorded",
             "The source already has a different accepted review.")
     if row["decision"] is None:
-        row.update(decision=decision, decision_sha256=sha,
+        row.update(decision=decision, decision_sha256=sha, decision_file_sha256=raw_sha,
                    native_completion=observed[0], native_completion_sha256=digest(encode(result)))
         if "findings" in decision:
             from project_commit_article_operations import initial_state
-            row["decision_file_sha256"] = raw_sha
             row["article_publication"] = initial_state(row)
             cp.state.setdefault("article_review_order", []).append(args.source)
             if row["article_publication"]["state"] == "none":
@@ -737,6 +741,8 @@ def arguments(argv):
         if name == "record-review":
             command.add_argument("--supersedes", metavar="DECISION_SHA256",
                                  help="Select the sealed predecessor of a historical-role memory reuse correction.")
+            command.add_argument("--previous-decision", metavar="FILE",
+                                 help="Reopen original bytes cited by a legacy reviewer's native completion.")
     command = commands.add_parser("advance")
     command.add_argument("source")
     command.add_argument("--action")

@@ -1,8 +1,9 @@
 """Withdraw an unacted memory reuse from an unfinished ordinary source review."""
+from pathlib import Path
 import re
 
 from project_commit_flow import ACTOR, ROLE_FILES, hash_value
-from project_commit_git import Hold, digest, encode, require
+from project_commit_git import Hold, decode_json, digest, encode, file_bytes, require
 from project_commit_owners import checked_memory_record, owner, read_memory_reuse, reuse_reference
 
 
@@ -52,7 +53,28 @@ def rejected_reuse(repo, memory):
             "diagnostics": ["role_changed"], "evidence_sha256": digest(encode(evidence))}
 
 
-def correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observation, receipt_sha):
+def predecessor_file_sha256(version, actor, previous_file):
+    prior = version["native_completion"]
+    canonical = encode(version["decision"])
+    sealed = version["decision_sha256"]
+    require(digest(canonical) == sealed and prior["agent_name"] == actor, "correction_predecessor",
+            "Reopen the sealed predecessor decision and its original reviewer.")
+    completion = prior["agent_status"]["completed"]
+    file_sha = hash_value(version.get("decision_file_sha256"), "previous_decision_file_sha256", allow_none=True)
+    if previous_file is not None:
+        raw = file_bytes(Path(previous_file), limit=32_000_000)
+        supplied = digest(raw)
+        bound = (file_sha == supplied) if file_sha is not None else cites(completion, supplied)
+        require(encode(decode_json(raw)) == canonical and bound,
+                "correction_predecessor", "The original file must match the sealed decision and its recorded delivery.")
+        file_sha = supplied
+    require(cites(completion, sealed) or file_sha is not None and cites(completion, file_sha),
+            "correction_predecessor", "Reopen the predecessor's bound native completion. For an older raw-only receipt, "
+            "supply the original file with --previous-decision.")
+    return file_sha
+
+
+def correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observation, receipt_sha, *, previous_file=None):
     hash_value(supersedes, "supersedes")
     packet, native = row["packet"], row["native"]
     require(row["decision"] and "article" not in packet and "review_id" not in packet
@@ -75,12 +97,10 @@ def correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observation, re
     if history and sealed == sha and history[-1]["decision_sha256"] == supersedes:
         require(row["decision_file_sha256"] == raw_sha and row["native_completion"] == observation,
                 "correction_retry", "Retry the exact recorded successor file and native completion.")
+        predecessor_file_sha256(history[-1], actor, previous_file)
         return
     require(supersedes == sealed, "correction_predecessor", "Select the exact current predecessor decision SHA-256.")
-    prior = row["native_completion"]
-    require(prior["agent_name"] == actor and (cites(prior["agent_status"]["completed"], sealed)
-            or cites(prior["agent_status"]["completed"], row.get("decision_file_sha256", sealed))),
-            "correction_predecessor", "Reopen the predecessor's bound native completion.")
+    previous_sha = predecessor_file_sha256(row, actor, previous_file)
     require(row["completion"] is None and cp.state.get("git_transaction") is None
             and not any(g["kind"] == "followup" and g.get("linked_source") == packet["source"]
                         for g in cp.state["published_git"]), "correction_source",
@@ -94,8 +114,8 @@ def correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observation, re
             read_memory_reuse(cp.repo, other["memory"])
 
     revision = {key: row[key] for key in ("decision", "decision_sha256", "native_completion", "native_completion_sha256")}
-    if "decision_file_sha256" in row:
-        revision["decision_file_sha256"] = row["decision_file_sha256"]
+    if previous_sha is not None:
+        revision["decision_file_sha256"] = previous_sha
     row.setdefault("decision_revisions", []).append({**revision, "subject": subject["id"], "readback": evidence,
                                                     "successor_sha256": sha, "successor_file_sha256": raw_sha})
     row.update(decision=decision, decision_sha256=sha, decision_file_sha256=raw_sha,

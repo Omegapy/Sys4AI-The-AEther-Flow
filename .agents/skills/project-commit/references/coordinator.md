@@ -58,6 +58,9 @@ that memory disposition to `none`, and explain why the subject needs no reuse.
 Submit the new file and actual completion with the original token and
 `record-review ... --supersedes PREDECESSOR_DECISION_SHA256`. The owner reopens
 the remaining reuses and archives the original decision and native completion.
+If an older review stored only the canonical decision digest and its completion
+cites different original file bytes, supply those exact bytes with
+`--previous-decision FILE`. New reviews retain both digests.
 
 The decision JSON has `source`, `packet_sha256`, `actor`, and `subjects`.
 Each subject has `id`, `scope`, `paths`, `evidence`, `memory`, `ontology`,
