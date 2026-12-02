@@ -526,7 +526,13 @@ def _selected_option(turn, body):
         raise GoalError("invocation", "The native goal selection reply could not be verified.") from exc
 
 
-def _science_input(turn, control_id):
+def _status_question(body):
+    return body.casefold().removesuffix("?") in {
+        "status", "what is happening", "what's happening", "what is the status", "what's the status",
+    }
+
+
+def _science_input(turn, control_id, handled_steering=None):
     """Reopen the original human invocation and any separate, same-turn delivery decision."""
     events = turn.user_events
     anchor = [i for i, event in enumerate(events)
@@ -536,6 +542,16 @@ def _science_input(turn, control_id):
     choices = []
     for event in events[anchor[0] + 1:]:
         item, message_sha, body = _user_request(event)
+        if _status_question(body):
+            choices.append({"event_id": item.get("client_id") or item.get("id"),
+                            "message_sha256": message_sha, "status_inquiry": True})
+            continue
+        completed = handled_steering(turn, event, control_id) if handled_steering else None
+        if completed is not None:
+            kind = completed.get("kind", "completed_push")
+            choices.append({"event_id": item.get("client_id") or item.get("id"), "message_sha256": message_sha,
+                            kind: completed})
+            continue
         answer, offered = _selected_option(replace(turn, user=event), body)
         require(offered and offered["question_sha256"] == digest(_MEMORY_RELEASE_CHOICE),
                 "invocation", "Handle the intervening human instruction before dispatch.")
@@ -675,8 +691,143 @@ class CodexHost:
                     "resume_checkpoint", "The active resume must retain the same user event and checkpoint bytes.")
         return reference
 
+    def _push_message(self, turn, event):
+        if event is None:
+            return None
+        item, checksum, body = _user_request(event)
+        skill = self.store.root / ".agents/skills/project-commit-push/SKILL.md"
+        link = f"[$project-commit-push]({skill})"
+        if link not in body:
+            if not re.fullmatch(r"(?i:(?:(?:can|could) you |please )?push to (?:the )?remote)[.!?]?", body):
+                return None
+            earlier = turn.user_events[:turn.user_events.index(event)]
+            if not any(link in _user_request(prior)[2] for prior in earlier):
+                return None
+        return {"thread": self.thread, "turn": turn.context["turn_id"], "project": self.store.project_id,
+                "event_id": text(item.get("client_id") or item.get("id"), "user event ID", 160),
+                "message_sha256": checksum}
+
+    def _handled_steering(self, turn, event, control_id=None):
+        message = self._push_message(turn, event)
+        if message is None:
+            return self._capacity_choice(turn, event, control_id)
+        path = f"{RUNTIME}/handled-delivery/{digest(message)}.json"
+        if self.store._missing(path):
+            return None
+        record, checksum = self.store._json(path)
+        strict_keys(record, ("message", "resume_event_id", "goal_id", "source", "delivery"), "handled delivery")
+        require(record["message"] == message and record["goal_id"] == self._saved_goal(turn)["goal_id"]
+                and (control_id is None or record["resume_event_id"] == control_id),
+                "invocation", "Reopen the same handled delivery instruction and original resume.")
+        receipt, _ = self.store._json(self.store.check_reference(record["delivery"])["path"])
+        require(receipt.get("status") == "delivered" and receipt.get("exit_code") == 0
+                and receipt.get("head") == receipt.get("observed_commit") and record["source"] in receipt.get("outgoing", []),
+                "delivery_pending", "Reopen the verified source in the completed delivery.")
+        return {"handled": {"path": path, "sha256": checksum}, "resume_event_id": record["resume_event_id"]}
+
+    def _capacity_choice(self, turn, event, control_id):
+        if event is None:
+            return None
+        item, checksum, body = _user_request(event)
+        if not body.startswith("<send_user_message_question_reply>"):
+            return None
+        answer, question = _selected_option(replace(turn, user=event), body)
+        if answer != "Authorize the Task-specific capacity update" or question is None:
+            return None
+        key = {"thread": self.thread, "turn": turn.context["turn_id"], "event": item.get("client_id") or item.get("id"),
+               "message_sha256": checksum, "question": question}
+        path = f"{RUNTIME}/handled-maintenance/{digest(key)}.json"
+        if self.store._missing(path):
+            return None
+        value, checksum = self.store._json(path)
+        require(value["key"] == key and value["goal_id"] == self._saved_goal(turn)["goal_id"]
+                and (control_id is None or value["resume_event_id"] == control_id),
+                "invocation", "Reopen the separate maintenance decision for this goal and resume.")
+        self.store.check_reference(value["authority"])
+        return {"kind": "task_capacity_choice", "handled": {"path": path, "sha256": checksum},
+                "resume_event_id": value["resume_event_id"]}
+
+    def record_capacity_choice(self, goal_id, *, resume_event_id, authority):
+        """Attribute a scoped Task maintenance choice separately from research consent."""
+        turn = self.current_turn()
+        item, checksum, body = _user_request(turn.user)
+        answer, question = _selected_option(turn, body)
+        record, _ = self.store._json(self.store.check_reference(authority)["path"], canonical=False)
+        identity = item.get("client_id") or item.get("id")
+        require(question and answer == record.get("answer") == "Authorize the Task-specific capacity update"
+                and record.get("native_question_binding") == question and digest(record.get("offered_question")) == question["question_sha256"]
+                and (record.get("actual_user_event"), record.get("user_message_sha256"), record.get("native_thread"),
+                     record.get("turn"), record.get("goal_id")) == (identity, checksum, self.thread, turn.context["turn_id"], goal_id),
+                "invocation", "Reopen the actual user selection recorded by the scoped Task maintenance owner.")
+        task, _ = self.store._json(self.store.check_reference(record["frozen_task"])["path"], canonical=False)
+        snapshot = self.store.show(goal_id)
+        execution = task.get("orchestration", {})
+        require(record.get("project") == self.store.project_id and task["task_id"] == record["task_id"]
+                and (execution.get("writer"), execution.get("execution_id"), execution.get("generation")) ==
+                    (record["manager"], record["current_execution"], record["task_generation"])
+                and record["canonical_task"]["sha256"] == record["frozen_task"]["sha256"]
+                and any(link["owner"] == "task" and link["target_id"] == task["task_id"]
+                        and link["receipt"]["path"] == record["canonical_task"]["path"] for link in snapshot.state["checkpoint"]["owner_links"]),
+                "invocation", "Bind the maintenance decision to the existing study Task.")
+        earlier = [e for e in turn.user_events[:-1] if
+                   (e["payload"]["item"].get("client_id") or e["payload"]["item"].get("id")) == resume_event_id]
+        require(len(earlier) == 1, "invocation", "Reopen the earlier human resume in this turn.")
+        command, selected = self._request(replace(turn, user=earlier[0]), "resume", goal_id)
+        require(command[:2] == ("resume", goal_id) and selected, "invocation", "Select the original human resume.")
+        key = {"thread": self.thread, "turn": turn.context["turn_id"], "event": identity,
+               "message_sha256": checksum, "question": question}
+        return self.store._object(f"{RUNTIME}/handled-maintenance/{digest(key)}.json",
+                                  {"key": key, "resume_event_id": resume_event_id, "goal_id": goal_id, "authority": authority})
+
+    def record_handled_push(self, goal_id, *, resume_event_id, source, push_event_id=None):
+        """Acknowledge a separately fulfilled user Git instruction after its real resume."""
+        from goal_delivery import _open
+
+        turn = self.current_turn()
+        if push_event_id is not None:
+            positions = [i for i, event in enumerate(turn.user_events) if
+                         (event["payload"]["item"].get("client_id") or event["payload"]["item"].get("id")) == push_event_id]
+            require(len(positions) == 1, "invocation", "Select the exact handled user push instruction.")
+            events = turn.user_events[:positions[0] + 1]
+            turn = replace(turn, user=events[-1], user_events=events)
+        message = self._push_message(turn, turn.user)
+        require(message is not None and message["event_id"] != resume_event_id,
+                "invocation", "Select the distinct user instruction that requested this project push.")
+        earlier = [event for event in turn.user_events[:-1] if
+                   (event["payload"]["item"].get("client_id") or event["payload"]["item"].get("id")) == resume_event_id]
+        require(len(earlier) == 1, "invocation", "Reopen the earlier human resume in this turn.")
+        preceding = replace(turn, user=earlier[0], user_events=turn.user_events[:-1])
+        _science_input(preceding, resume_event_id, self._handled_steering)
+        command, selected = self._request(preceding, "resume", goal_id)
+        require(command[:2] == ("resume", goal_id) and selected and selected.get("post_task_delivery"),
+                "invocation", "The native resume must retain the originally selected goal and Git direction.")
+        flow, coordinator = _open(self.store.root)
+        with coordinator.locked():
+            run = coordinator.run_binding()
+            observed = run.get("last_push") or {}
+            head = observed.get("observed_commit")
+            require(run["mode"] == "push" and observed.get("status") == "delivered"
+                    and observed.get("exit_code") == 0 and head == observed.get("head")
+                    and observed.get("destination") == run["destination"] and source in observed.get("outgoing", [])
+                    and flow.source_complete(coordinator, source, head),
+                    "delivery_pending", "Reopen the completed coordinator push for the selected source.")
+            current, _, _, _ = flow.delivery_context(coordinator, selected_destination=run["destination"])
+            require(current["before"] == head, "delivery_pending", "Reopen the observed destination commit.")
+        delivery = self.store._object(f"{RUNTIME}/handled-delivery/receipts/{digest(observed)}.json", observed)
+        record = {"message": message, "resume_event_id": resume_event_id, "goal_id": goal_id,
+                  "source": source, "delivery": delivery}
+        return self.store._object(f"{RUNTIME}/handled-delivery/{digest(message)}.json", record)
+
     def _request(self, turn, action, goal_id):
         if action == "resume" and self.codex_goal is not None:
+            if turn.user is not None and _status_question(_user_request(turn.user)[2]):
+                previous = next((event for event in reversed(turn.user_events[:-1])
+                                 if not _status_question(_user_request(event)[2])), None)
+                require(previous is not None, "invocation", "A status question alone cannot resume a goal.")
+                turn = replace(turn, user=previous)
+            handled = self._handled_steering(turn, turn.user)
+            if handled is not None:
+                turn, _ = _science_input(turn, handled["resume_event_id"], self._handled_steering)
             item, message_sha, body = _user_request(turn.user)
             linked = re.fullmatch(r"(?i:resume from) \[[^\]\r\n]+\]\((?:<([^<>\r\n]+)>|([^()<>\r\n]+))\)[.!]?", body)
             if linked or body.casefold() in {"resume", "resume."}:
@@ -757,9 +908,12 @@ class CodexHost:
         self._continuing = None
         self._edited = None
         event_id = item.get("client_id") or item.get("id")
+        observed = turn.user
+        if observed["payload"]["item"] != item:
+            observed = next(event for event in turn.user_events if event["payload"]["item"] == item)
         return UserInvocation(action=action, goal_id=goal_id, event_id=text(event_id, "user event ID", 160),
                               message_sha256=message_sha, request_sha256=digest(request),
-                              observed_at=timestamp(turn.user["timestamp"]))
+                              observed_at=timestamp(observed["timestamp"]))
 
     def _continuation(self, turn, old, control_id, *, edited=None):
         require(self.codex_goal is not None and old.get("codex_goal") and root_goal_turn(turn.start)
@@ -777,7 +931,7 @@ class CodexHost:
                 "codex_continuation", "The original user authorization turn could not be reopened.")
         choices = []
         if edited or old["codex_goal"].get("post_task_delivery"):
-            original, choices = _science_input(original, control_id)
+            original, choices = _science_input(original, control_id, self._handled_steering)
         count = continuation_steps(_events(self.rollout), self.thread, old["turn"], self.turn_id,
                                    control_id, identity, old["settings"], edited=edited,
                                    delivery_replies={row["event_id"] for row in choices})
@@ -811,7 +965,7 @@ class CodexHost:
                 observation["continuation"] = observed
                 session_identity = digest({k: old[k] for k in ("thread", "session", "turn", "process", "root")})
             else:
-                source_turn, choices = _science_input(turn, control["event_id"])
+                source_turn, choices = _science_input(turn, control["event_id"], self._handled_steering)
                 if choices:
                     observation["delivery_maintenance_choices"] = choices
             item, message_sha, _ = _user_request(source_turn.user)
@@ -836,7 +990,7 @@ class CodexHost:
         if getattr(self, "_start_selection", None) is not None:
             action = self._start_selection.get("activation_action", "start")
             if self._start_selection.get("post_task_delivery"):
-                source_turn, choices = _science_input(source_turn, self._start_selection["user_event_id"])
+                source_turn, choices = _science_input(source_turn, self._start_selection["user_event_id"], self._handled_steering)
                 if choices:
                     observation["delivery_maintenance_choices"] = choices
             _, current = self._request(source_turn, action, self._start_selection["goal_id"])
@@ -873,7 +1027,7 @@ class CodexHost:
         elif active:
             if old.get("codex_goal") is not None:
                 action = old["codex_goal"].get("activation_action", "start")
-                source = (_science_input(turn, state["control"]["event_id"])[0]
+                source = (_science_input(turn, state["control"]["event_id"], self._handled_steering)[0]
                           if old["codex_goal"].get("post_task_delivery") else turn)
                 (action, goal, item, message_sha, _), selection = self._request(source, action, state["goal_id"])
                 require(selection == old["codex_goal"], "codex_goal",

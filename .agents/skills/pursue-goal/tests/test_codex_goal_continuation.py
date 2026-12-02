@@ -2,13 +2,14 @@
 
 import json
 import os
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -195,6 +196,129 @@ class ContinuationTests(unittest.TestCase):
     def test_edited_goal_can_resume_then_continue_in_new_generation(self):
         self.edit_delivery()
         self.check_resume_and_continuation("Resume")
+
+    def test_handled_push_retains_the_distinct_resume_across_automatic_turns(self):
+        self.edit_delivery()
+        self.end(self.origin)
+        resumed_turn = self.start_turn("composer")
+        self.user(resumed_turn, "resume", "Resume")
+        skill = self.root / ".agents/skills/project-commit-push/SKILL.md"
+        self.user(resumed_turn, "push", f"Please use [$project-commit-push]({skill}) for the checkpoint.")
+        self.user(resumed_turn, "followup", "Can you push to the remote?")
+        reason = "Resume the existing study."
+        request = control_request("GOAL-local", "resume", self.snapshot.revision, self.snapshot.sha256, reason)
+        host = self.host()
+        with self.assertRaises(GoalError):
+            host.invocation("resume", "GOAL-local", request)
+        source = "a" * 40
+        destination = {"remote": "origin", "ref": "refs/heads/main"}
+        pushed = {"status": "delivered", "destination": destination, "exit_code": 0,
+                  "head": source, "observed_commit": source, "outgoing": [source]}
+        flow, coordinator = Mock(), Mock()
+        coordinator.locked.side_effect = nullcontext
+        coordinator.run_binding.return_value = {"mode": "push", "last_push": pushed, "destination": destination}
+        flow.source_complete.return_value = True
+        with patch("goal_delivery._open", return_value=(flow, coordinator)):
+            with self.assertRaisesRegex(GoalError, "completed coordinator push"):
+                host.record_handled_push("GOAL-local", resume_event_id="resume", source="b" * 40, push_event_id="push")
+            flow.delivery_context.return_value = ({"before": "b" * 40}, None, None, None)
+            with self.assertRaisesRegex(GoalError, "observed destination commit"):
+                host.record_handled_push("GOAL-local", resume_event_id="resume", source=source, push_event_id="push")
+            flow.delivery_context.return_value = ({"before": source}, None, None, None)
+            handled = host.record_handled_push("GOAL-local", resume_event_id="resume", source=source, push_event_id="push")
+            followup = host.record_handled_push("GOAL-local", resume_event_id="resume", source=source, push_event_id="followup")
+        self.user(resumed_turn, "progress", "What is happening?")
+        original = host.current_turn().user_events[0]
+        self.assertEqual(host.invocation("resume", "GOAL-local", request).observed_at, original["timestamp"])
+        cycle = GoalCycle(self.store, host, verify=lambda check, *_: check == "resume_ownership_and_effects")
+        with patch("goal_native_host._process_start", return_value=self.process["start"]):
+            resumed = cycle.resume("GOAL-local", reason, ownership_evidence=[handled])
+        self.assertEqual(resumed.state["control"]["event_id"], "resume")
+        admitted = self.store._json(host.bound(resumed).evidence["path"])[0]
+        self.assertEqual(admitted["delivery_maintenance_choices"][0]["completed_push"]["handled"], handled)
+        self.assertEqual(admitted["delivery_maintenance_choices"][1]["completed_push"]["handled"], followup)
+        inquiry = admitted["delivery_maintenance_choices"][2]
+        self.assertEqual(inquiry["event_id"], "progress")
+        self.assertTrue(inquiry["status_inquiry"])
+        self.end(resumed_turn)
+        self.start_turn("goal")
+        continued = self.store._json(self.host().bound(resumed).evidence["path"])[0]
+        self.assertEqual(continued["continuation"]["delivery_maintenance_choices"], admitted["delivery_maintenance_choices"])
+
+    def test_a_push_cannot_consume_an_intervening_stop(self):
+        self.edit_delivery()
+        self.end(self.origin)
+        turn = self.start_turn("composer")
+        self.user(turn, "resume", "Resume")
+        self.user(turn, "stop", "Pause this research.")
+        skill = self.root / ".agents/skills/project-commit-push/SKILL.md"
+        self.user(turn, "push", f"Use [$project-commit-push]({skill}) for the previous checkpoint.")
+        with self.assertRaisesRegex(GoalError, "intervening human instruction"):
+            self.host().record_handled_push("GOAL-local", resume_event_id="resume", source="a" * 40)
+
+    def test_status_cannot_start_a_resume_or_consume_a_stop(self):
+        self.edit_delivery()
+        self.end(self.origin)
+        turn = self.start_turn("composer")
+        self.user(turn, "status", "Status?")
+        request = control_request("GOAL-local", "resume", self.snapshot.revision, self.snapshot.sha256, "Continue the study.")
+        with self.assertRaises(GoalError):
+            self.host().invocation("resume", "GOAL-local", request)
+        self.user(turn, "resume", "Resume")
+        self.user(turn, "stop", "What is happening? Pause the research.")
+        self.user(turn, "latest-status", "What's the status?")
+        with self.assertRaises(GoalError):
+            self.host().invocation("resume", "GOAL-local", request)
+
+    def test_task_capacity_choice_stays_bound_to_its_study_and_original_resume(self):
+        from goal_native_host import _selected_option, _user_request
+
+        self.edit_delivery()
+        record = {"task_id": "TASK-fixture", "orchestration": {"writer": "/root/manager",
+                  "execution_id": "EXEC-fixture", "generation": 1}}
+        frozen = self.store._object("Verification/frozen-task.json", record)
+        canonical = self.store._object("Tasks/Task-fixture/task.json", record)
+        link = {"owner": "task", "target_id": record["task_id"], "revision": 8,
+                "observed_at": utc_now(), "receipt": canonical}
+        checkpoint = {**self.snapshot.state["checkpoint"], "owner_links": [link]}
+        self.snapshot = self.store.checkpoint("GOAL-local", self.snapshot.revision, self.snapshot.sha256,
+                                              actor=self.host().bound(self.snapshot), checkpoint=checkpoint)
+        self.end(self.origin)
+        turn = self.start_turn("composer")
+        self.user(turn, "resume", "Resume")
+        answer = "Authorize the Task-specific capacity update"
+        question = {"title": "May the exact Task receive its qualified capacity update?",
+                    "options": [answer, "Keep the current capacity limit"]}
+        metadata = {"turn_id": turn}
+        self.event("response_item", type="function_call", namespace="functions", name="request_user_input_async",
+                   call_id="capacity", arguments=json.dumps({"questions": [question]}),
+                   internal_chat_message_metadata_passthrough=metadata)
+        self.event("response_item", type="function_call_output", call_id="capacity", output='{"accepted":true}',
+                   internal_chat_message_metadata_passthrough=metadata)
+        reply = [{"questionItemId": json.dumps(["request_user_input_async", "capacity", 0]),
+                  "question": question["title"], "answer": answer}]
+        self.user(turn, "capacity-choice", "<send_user_message_question_reply>\n" + json.dumps(reply)
+                  + "\n</send_user_message_question_reply>")
+        host = self.host()
+        observed = host.current_turn()
+        _, checksum, body = _user_request(observed.user)
+        selected, binding = _selected_option(observed, body)
+        proof = {"project": self.store.project_id, "goal_id": "GOAL-local", "task_id": record["task_id"],
+                 "canonical_task": canonical, "frozen_task": frozen, "native_thread": self.thread, "turn": turn,
+                 "actual_user_event": "capacity-choice", "user_message_sha256": checksum,
+                 "native_question_binding": binding, "offered_question": question, "answer": selected,
+                 "manager": "/root/manager", "current_execution": "EXEC-fixture", "task_generation": 1}
+        wrong = self.store._object("Verification/foreign-choice.json", {**proof, "task_id": "TASK-elsewhere"})
+        with self.assertRaisesRegex(GoalError, "existing study Task"):
+            host.record_capacity_choice("GOAL-local", resume_event_id="resume", authority=wrong)
+        auth = self.store._object("Verification/capacity-authority.json", proof)
+        handled = host.record_capacity_choice("GOAL-local", resume_event_id="resume", authority=auth)
+        cycle = GoalCycle(self.store, host, verify=lambda check, *_: check == "resume_ownership_and_effects")
+        with patch("goal_native_host._process_start", return_value=self.process["start"]):
+            resumed = cycle.resume("GOAL-local", "Resume the science.", ownership_evidence=[handled])
+        attestation = self.store._json(host.bound(resumed).evidence["path"])[0]
+        self.assertEqual(resumed.state["control"]["event_id"], "resume")
+        self.assertEqual(attestation["delivery_maintenance_choices"][0]["task_capacity_choice"]["handled"], handled)
 
     def test_same_turn_release_choice_preserves_the_original_research_control(self):
         self.edit_delivery()

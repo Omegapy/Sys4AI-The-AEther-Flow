@@ -99,6 +99,25 @@ selected option. Keep the original research control, mandate and generation
 for subsequent science. Other intervening human instructions receive their
 own handling before dispatch.
 
+If the user resumes and then separately selects `project-commit-push` in
+the same turn, complete that Git instruction through its owner. Once the
+Director has handled the entire instruction and verified the destination,
+call `host.record_handled_push` with the goal ID, original `resume_event_id`,
+actual outgoing `source` and exact `push_event_id`. A same-turn request to
+push to the remote can refer back to the explicit skill selection. Bind each
+fulfilled request to its own user event and include the returned receipts in
+the normal resume evidence.
+
+Answer a same-turn status question and keep the original resume event and
+timestamp. A status question alone grants no authority. Handle any additional
+instruction before continuing.
+
+Use `host.record_capacity_choice` for a separately approved Task-specific
+capacity change. Supply the goal ID, original `resume_event_id` and authority
+record. The host checks the offered question, selected answer, frozen Task
+and existing manager against the active goal's Task link. A later resume
+reopens that decision under its original scope.
+
 In the same checkout, the user's `Resume` selects the previously admitted
 goal when the active Codex chat, goal, brief and mandate still match. Pass
 the active `codex_goal` readback to the host. Reconnect existing owners and
