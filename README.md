@@ -1,28 +1,83 @@
-# Æther-Flow Ontology
+# Sys4AI and the Æther-Flow Ontology
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/aac9e81a-321f-4952-9e84-10a8c41555dc" alt="The Æther-Flow research program" width="100%" />
 </p>
 
-Last revised: 15 September 2026.
+Last revised: 1 December 2026.
 
-Could an underlying physical process give rise to the spacetime geometry described by general relativity (GR)? Æther-Flow proposes a four-dimensional physical reality, called the Æther, with an intrinsic order of change. The project asks whether that change can explain the geometry that governs what clocks measure and how light travels.
+Sys4AI is an agentic scientific research system: AI agents use assigned roles, tools, and review procedures to investigate a question and preserve the evidence behind their results. This repository develops and uses that system to study the **Æther-Flow ontology**, a proposal about the physical origin of spacetime.
 
-The papers use a separately chosen GR model to calculate what a successful source theory would have to reproduce. Deriving that geometry from the proposed Æther-Flow source remains open. Showing that a particular route fails under its stated assumptions would also advance the research.
+The project has two related objectives:
 
-Æther-Flow is also a case study in AI-assisted research. Sys4AI coordinates research roles, tasks, tools, and verification so the team can inspect the evidence behind a result. The synthesis article sets out how a future evaluation would be run.
+1. **Physics research:** investigate whether a defined Æther-Flow source model can give rise to the spacetime geometry, light propagation, clock behavior, and gravitational dynamics described by general relativity (GR).
+2. **AI research:** develop and assess a research workflow that produces reproducible, traceable, and independently checkable scientific work.
+
+The repository now contains internally reviewed studies, reproducible calculations, selected Lean 4 proofs, and research papers with editable Typst sources. A derivation of GR from the original Æther-Flow assumptions remains open. The controlled comparative evaluation of Sys4AI is also still proposed.
 
 ## The source idea and its present status
 
-The project asks what physical reality could underlie the spacetime geometry described by GR. Its working hypothesis is a four-dimensional substrate called the **Æther**, whose intrinsic ordered motion is **Æther-Flow**. "Substrate" means a proposed underlying physical reality, not an observed material. The intended explanation would preserve GR rather than introduce different predictions for their own sake.
+Could an underlying physical process give rise to spacetime? Æther-Flow proposes a four-dimensional physical reality, called the **Æther**, with an intrinsic order of change. **Æther-Flow** names that ordered change. Observers are part of the proposed reality and register its local effects. Experienced three-dimensional space and **S-time**, the proposed connection between ordered change and temporal experience, are among the things the research seeks to explain.
 
-In this picture, observers are part of the underlying reality and register its local effects. Experienced three-dimensional space and **S-time**, the proposed connection between ordered change and temporal experience, describe what the research seeks to explain. The flow is not intended as a wind through an already existing space. The question is whether it can produce the metric, the structure that assigns spacetime intervals and causal relations, together with the measurement rules used by observers.
+The flow is not intended as a wind through an already existing space. The question is whether a physical source can produce a **metric**, the mathematical structure that assigns spacetime intervals, together with the laws governing signals, matter, and clocks.
 
-This physical intent is distinct from its mathematical specification. At present, the source assumptions provide a smooth four-dimensional manifold, a setting described locally by four coordinates, and an unresolved symbol for source order or evolution. They do not yet define source dynamics, physical clocks, or a rule that produces spacetime geometry. Calling the source four-dimensional does not complete those steps.
+The original source assumptions specify a smooth four-dimensional manifold, a setting described locally by four coordinates, and leave the source-order structure unresolved. They do not determine a physical evolution law or a unique spacetime metric. Later studies introduce explicit elastic and affine candidate laws and test what follows from them. Those additions are recorded assumptions; their consequences do not establish that the original ontology already contained them.
 
-The quantitative calculations use a separately adopted GR model. Its metric describes spacetime intervals, its equations connect geometry to matter, and its measurement rules describe clocks and light. Reproducing those calculations is not a derivation of GR from the ontology. They provide explicit targets against which a future source construction can be checked. In the manuscripts, **exact closure** names this choice of a GR reference model. In source research, agreement with that model is a target to demonstrate, not a result guaranteed by the ontology. A candidate that fails the target can be rejected without abandoning GR as the reference.
+The foundational manuscripts use a separately adopted GR model as a quantitative reference. **Exact closure** names that choice in the papers. Calculations within the reference model identify targets a source theory would need to reproduce. Adding a gravitational law as a premise, or constructing a model from an Einstein–matter action, does not count as deriving that law from the original ontology. See [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) and the [research policy](Policies/physics-research.md) for these boundaries.
 
-No source-to-GR derivation or theorem excluding every possible source completion is established in these manuscripts. The first research milestone is a defined source model and a checkable claim, not another restatement of the GR equations.
+## Current research
+
+The studies now address more specific questions than the initial proposal: which assumptions make different signals share a causal cone, whether a flow determines geometry, and whether a common gravitational history fixes what light and clocks do. A **causal cone** describes the local directions in spacetime along which signals can propagate.
+
+### Signal propagation
+
+The [two-signal study](Research/Problems/two-signal-propagation/README.md) found different cones for compression and shear in its elastic model. The [prestrain study](Research/Problems/shear-prestrain/README.md) then showed that a small deformation can split two shear speeds that agree at rest. These results make agreement in an undeformed material an insufficient test of a common causal geometry.
+
+A [compressible neo-Hookean model](Research/Problems/shared-shear-cone/README.md) preserves a shared cone for its two transverse polarizations. That construction still has a conformally flat geometry and does not supply general GR curvature or calibrated physical clocks. The subsequent [elastic–scalar study](Research/Problems/elastic-scalar-propagation/README.md) adds an independent scalar field. Its wavefront shares the two shear wavefronts only under specific restrictions on the scalar kinetic coefficients. A symmetry-preserving change of the law can separate the cones, and the longitudinal mode remains distinct.
+
+### Geometry and observer selection
+
+[Can a regular flow determine a spacetime light cone?](Research/Problems/flow-symmetry-conformal-geometry/README.md) establishes a scoped obstruction: a regular flow alone cannot select a Lorentzian light-cone geometry while respecting every local symmetry required by the study. A metric can be constructed after adding a clock covector, a spatial ruler, and a positive conversion speed. Those are extra inputs whose physical origin still needs explanation.
+
+The reverse question is examined in [Does general relativity select an observer flow?](Research/Problems/gr-observer-flow/README.md). Flat vacuum rules out a universal choice from the metric alone. In a nondegenerate perfect fluid, the matter can select the unique observer who measures zero energy flux. This identifies conditions for observer selection within GR; it does not establish an equivalence between GR and the Æther-Flow proposal.
+
+### Affine dynamics, light, and clocks
+
+The newer studies use explicit **affine models**, in which a connection describing parallel transport is an initial variable and a metric is reconstructed on a declared branch. Their actions, fields, and couplings are additional assumptions.
+
+| Study | Supported result | Scope |
+| --- | --- | --- |
+| [Scalar waves through a change of Ricci rank](Research/Problems/affine-scalar-rank-crossing/README.md) | A physical scalar mode retains a positive, finite kinetic weight through the specified change in the rank of the Ricci curvature tensor. | An added affine Einstein–scalar law on its stated expanding Lorentzian branch. |
+| [Polarized light fronts](Research/Problems/affine-polarization-arrivals/README.md) | Two laws produce the same expanding magnetized spacetime but predict different arrival events for polarized light fronts. | A local comparison of infinitesimal fronts, with specified emission and scalar-field normalization. |
+| [Two material clocks at one light arrival](Research/Problems/affine-clock-display-detuning/README.md) | Two laws share the specified gravitational and optical histories but give different material-clock counts at the same reception event. | Idealized mechanical clocks within explicit preparation, detuning, and timing-error bounds. |
+
+In the clock study, the minimally coupled displays both count **128** crossings. The scalar-dependent law gives **125 and 131** under the stated bounds. These are modeled predictions, not experimental measurements. The result shows why reproducing a gravitational history is insufficient to establish how material clocks measure time.
+
+Together, the studies constrain particular constructions and identify additional laws that a physical account must justify. They neither derive GR from the original source assumptions nor exclude every possible extension of Æther-Flow.
+
+## How Sys4AI conducts the work
+
+The current implementation uses the Codex agent environment. Its [research workflow](docs/physics-workflow.md) assigns bounded responsibilities for investigation, independent review, synthesis, implementation, and delivery. Separate agents can work in parallel, while the responsible manager records decisions and checks the accepted result.
+
+The implemented capabilities include:
+
+- **Autonomous goal pursuit.** An explicitly authorized goal can guide successive studies, with recommendations, review, retained findings, and reassessment against the original criteria. The [goal policy](Policies/goal-pursuit.md) defines the scope and stopping conditions. This runs within an active agent session; it is not an unattended service that continues after the host stops.
+- **Project memory.** Source-backed records preserve findings, decisions, and lessons. Local lexical, vector, and hybrid retrieval help recover relevant material. Retrieved information retains its provenance and must be checked against current sources.
+- **A software ontology.** A separate knowledge system records sourced concepts and relationships, with validation, bounded inference, and a generated wiki. This is distinct from the Æther-Flow physical ontology. A valid knowledge graph does not prove the physics it describes.
+- **Curator maintenance.** Session maintenance is enabled to identify eligible documentation and knowledge work and route it through the responsible owner. Pending work and active research remain subject to their existing ownership and review requirements.
+- **Human-readable research.** Typst sources provide editable scientific exposition and produce PDF papers. A local browser-based Project app gives access to manuscripts, recorded work, knowledge, lessons, and source evidence.
+
+The [runtime guide](docs/sys4ai-runtime.md) documents the recorded operational checks, setup, and recovery procedures. The qualified full runtime is macOS on Apple Silicon. Portability to another host or agent environment requires its own integration and verification. The Project app is a reader; opening it does not start research or approve a result.
+
+## Verification and reproducibility
+
+The research records distinguish analytic arguments, computational checks, formal proofs, scientific review, manuscript readability, and PDF delivery. Each supports a different claim.
+
+**Lean 4 checks selected mathematical statements.** It does not certify the complete ontology, every equation in every paper, or the physical interpretation of a model. For example, the clock study's formal theorem checks algebraic identities; its light-arrival calculation and finite clock counts depend on separate analytic and computational evidence. Study guides and claim maps identify the exact scope.
+
+The papers retain editable **Typst** sources, bibliographies, calculation programs, and links to their evidence. The newer study packages include reproduction instructions and file hashes. Many arithmetic checks use only Python's standard library. Formal replays require the prepared, pinned Lean and mathlib environment; deeper historical audits can also require archived evidence beyond a detached paper folder.
+
+Start with a study's README before running its checks. The [verification and capability guide](docs/physics-status-and-capabilities.md) describes formal coverage and manuscript delivery, and the [runtime guide](docs/sys4ai-runtime.md) explains environment requirements. Internal agent review and proof checking remain distinct from independent external scientific assessment or experimental validation.
 
 ## What would count as a result?
 
@@ -35,27 +90,31 @@ Each research task must specify its assumptions, permitted reconstructions, targ
 | Scoped obstruction | A proof excludes recovery within the defined model or reconstruction class and stated conditions. It does not automatically exclude every future version of the ontology. |
 | Unresolved search | Neither a verified derivation nor a valid negative argument has been obtained. Failure to find a proof is not proof of impossibility. |
 
-A source specification must also have admissible models, or identify existence as an unresolved condition. An inconsistent set of assumptions cannot earn physical recovery credit through a vacuous implication. Likewise, adding Einstein's equations as a premise cannot count as deriving them.
+A source specification must also have admissible models, or identify existence as an unresolved condition. An inconsistent set of assumptions cannot earn physical recovery credit through a vacuous implication.
 
 ## How AI research would be assessed
 
 A **fixed-assumption audit** checks what follows from the proposal as given. **Open construction** permits new definitions or laws, but each addition must be recorded and the resulting claim must name the strengthened assumptions. AI can help develop the missing mathematics; it must not silently change the question.
 
-The physical outcome and the correctness of the reasoning are assessed separately. A valid obstruction can count as successful AI-assisted research even when it rules out a candidate source model. Repeating a gap already described in these manuscripts is an audit finding, not new research. Credit for progress requires an inspectable construction, implication, counterexample, or other result beyond the supplied material.
+The physical outcome and the correctness of the reasoning are assessed separately. A valid obstruction can count as successful AI-assisted research when it rules out a candidate source model. Repeating a known gap is an audit finding; research progress requires an inspectable result beyond the supplied material.
 
-The proposed protocol calls for independent checking, recorded sources and assumptions, comparable tools and resource budgets, and disclosure of human intervention. A result from a multi-agent Sys4AI workflow measures that whole arrangement unless a controlled comparison isolates the model's contribution. One ontology is a case study, not a validated measure of general scientific competence. The [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) gives the full protocol; it reports no benchmark scores or completed evaluation runs.
+The proposed evaluation compares research workflows under controlled conditions, with frozen tasks, comparable tools and resource budgets, independent checking, and records of model settings, computational cost, and human intervention. The [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) describes the protocol. The [clock study's internal case record](Research/Problems/affine-clock-display-detuning/evidence/case-study.json) documents actual review and correction work, but it is not a controlled comparison against another workflow.
+
+No completed comparative evaluation, validated benchmark score, model ranking, or demonstrated cost advantage is reported. A result from the multi-agent Sys4AI workflow measures that whole arrangement unless a controlled comparison isolates a component's contribution. One ontology remains a case study, not a validated measure of general scientific competence.
 
 ## Reading the manuscripts
 
-Start with the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf) for the research sequence. Read [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) for the source assumptions or the [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) for the conceptual argument and proposed AI evaluation. The technical papers develop the GR reference calculations and explain where they apply.
+For the project's starting point, read the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf), then [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf). The [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) connects the physical proposal to the proposed AI evaluation.
 
-The [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) covers the comprehensive edition and eight standalone papers. The [family record](Research/manuscript-family.json) identifies the current delivery alongside the [complete editable Typst composition](aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ). The [legacy comprehensive PDF](aether-flow-ontology/aether_flow_ontology.pdf) opens Part 1, and the [original TeX manuscript](aether-flow-ontology/aether_flow_ontology.tex) preserves the historical edition.
+The [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) covers the comprehensive work in four parts and eight standalone companion papers. The [family record](Research/manuscript-family.json) identifies their current editions and editable sources. The [comprehensive PDF entry](aether-flow-ontology/aether_flow_ontology.pdf) opens **Part 1**, not the entire four-part work. Original TeX sources remain historical records; current editable manuscript compositions use Typst.
+
+For research beyond that foundational family, use the study links under [Current research](#current-research). Each guide connects its question and result to the paper, calculations, formal evidence where available, and reproduction instructions.
 
 ## Project overview video
 
-The video communicates the project's physical intent: a deeper account of spacetime through intrinsic ordered motion, with observers inside the proposed source and GR retained as the target. Its statements that the flow generates the metric or supplies a complete physical explanation describe the intended outcome, not an established derivation. The AI research objective and its evaluation protocol are specified separately in the manuscripts.
+The videos communicate the project's physical intent: a deeper account of spacetime through intrinsic ordered motion, with observers inside the proposed source and GR retained as the target. Statements that the flow generates the metric or supplies a complete physical explanation describe the intended outcome, not an established derivation.
 
-The technical papers also qualify the video's geometric shorthand. An observer congruence is a family of worldlines defined within an existing spacetime, not yet a reconstruction of that spacetime. The [Geometry paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf) distinguishes frame dragging from congruence vorticity, tidal curvature from shear, and local inertial coordinates from vanishing curvature. The [Dynamics paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_dynamics.pdf) explains why coupling matter to one metric does not by itself verify the full source theory. Read the video as a conceptual introduction and the manuscripts as the statement of assumptions, calculations, and current research status.
+The technical papers also qualify the geometric shorthand. An observer congruence is a family of worldlines defined within an existing spacetime, not yet a reconstruction of that spacetime. The [Geometry paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf) distinguishes frame dragging from congruence vorticity, tidal curvature from shear, and local inertial coordinates from vanishing curvature. Read the videos as conceptual introductions and the current manuscripts and studies as the evidence for research claims.
 
 <p>
    Overview of The Æther-Flow Ontology Video:<br />
@@ -72,5 +131,9 @@ The technical papers also qualify the video's geometric shorthand. An observer c
 
 ## Research operations
 
-Read [the project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the required scientific and engineering duties. The exact physics-writing specialization is installed and verified. See [current workflow status and capabilities](docs/physics-status-and-capabilities.md) for build and verification evidence. Installed governance does not establish current PDFs or a completed scientific evaluation.
+Read the [project specifications](SPECS.md) and [physics workflow](docs/physics-workflow.md) for research intake, source boundaries, roles, and delivery. The [research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) define the scientific and engineering duties. Current study records identify the assumptions, evidence, accepted scope, and remaining questions for each investigation.
+
+## License
+
+Code, scripts, executable tests, configuration, and code examples use [Apache License 2.0](LICENSE-CODE). Documentation and non-code prose use [Creative Commons Attribution 4.0 International](LICENSE-DOCS). See the [license notice](LICENSE) for scope, attribution, and separately licensed material.
 
