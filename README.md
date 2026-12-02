@@ -24,6 +24,13 @@ The original source assumptions specify a smooth four-dimensional manifold, a se
 
 The foundational manuscripts use a separately adopted GR model as a quantitative reference. **Exact closure** names that choice in the papers. Calculations within the reference model identify targets a source theory would need to reproduce. Adding a gravitational law as a premise, or constructing a model from an Einstein–matter action, does not count as deriving that law from the original ontology. See [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf) and the [research policy](Policies/physics-research.md) for these boundaries.
 
+<p>
+   Overview of The Æther-Flow Ontology Video:<br />
+  <a href="https://youtu.be/psbk97rd9T8">
+    <img src="https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=CKTJvtgG&rs=AOn4CLBHlaEc324SiJ3NGn78JF-iSGmtYQ" alt="The Æther-Flow Ontology">
+  </a>
+</p>
+
 ## Current research
 
 The studies now address more specific questions than the initial proposal: which assumptions make different signals share a causal cone, whether a flow determines geometry, and whether a common gravitational history fixes what light and clocks do. A **causal cone** describes the local directions in spacetime along which signals can propagate.
@@ -109,18 +116,6 @@ The [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992a
 
 For research beyond that foundational family, use the study links under [Current research](#current-research). Each guide connects its question and result to the paper, calculations, formal evidence where available, and reproduction instructions.
 
-## Project overview video
-
-The videos communicate the project's physical intent: a deeper account of spacetime through intrinsic ordered motion, with observers inside the proposed source and GR retained as the target. Statements that the flow generates the metric or supplies a complete physical explanation describe the intended outcome, not an established derivation.
-
-The technical papers also qualify the geometric shorthand. An observer congruence is a family of worldlines defined within an existing spacetime, not yet a reconstruction of that spacetime. The [Geometry paper](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_geometry.pdf) distinguishes frame dragging from congruence vorticity, tidal curvature from shear, and local inertial coordinates from vanishing curvature. Read the videos as conceptual introductions and the current manuscripts and studies as the evidence for research claims.
-
-<p>
-   Overview of The Æther-Flow Ontology Video:<br />
-  <a href="https://youtu.be/psbk97rd9T8">
-    <img src="https://i9.ytimg.com/vi_webp/psbk97rd9T8/mqdefault.webp?v=6a414816&sqp=CKTJvtgG&rs=AOn4CLBHlaEc324SiJ3NGn78JF-iSGmtYQ" alt="The Æther-Flow Ontology">
-  </a>
-</p>
 
 ## Research operations
 
