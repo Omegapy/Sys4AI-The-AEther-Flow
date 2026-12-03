@@ -140,10 +140,16 @@ def evidence(value, root=None):
         need(sha(p.read_bytes()) == value['sha256'], 'ORCH_EVIDENCE_CHANGED', 'Inspected evidence bytes changed: ' + value['path'])
 
 
-def evidence_list(values, root=None, nonempty=False):
+def evidence_list(values, root=None, nonempty=False, *, research=None):
     need(isinstance(values, list) and len(values) <= 200 and (not nonempty or values), 'ORCH_EVIDENCE', 'Expected bounded evidence references.')
     for value in values:
-        evidence(value, root)
+        try:
+            evidence(value, root)
+        except OrchestrationError as exc:
+            if (exc.code != 'ORCH_FILE' or not research or not _publication_evidence.approved_research_pdf(
+                    value, root, *research, record=_edition_json, read=_edition_read,
+                    need=need, receipt=receipt, hash_json=hash_json)):
+                raise
 
 
 _FAMILY_TASK_ID = 'TASK-20261010-66C3AADA'
@@ -162,32 +168,11 @@ _FAMILY_PDFS = {
 }
 
 
-@contextmanager
 def _open_family_file(root, raw):
-    path = Path(raw)
-    need(not path.is_absolute() and path.parts and '..' not in path.parts and path.as_posix() == raw
-         and '\\' not in raw and not any(ord(char) < 32 for char in raw),
-         'ORCH_PATH', 'Expected a confined publication evidence path.')
-    directory = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-    fd = os.open(root, directory)
-    try:
-        for part in path.parts[:-1]:
-            need(part in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
-            child = os.open(part, directory, dir_fd=fd)
-            os.close(fd)
-            fd = child
-        need(path.name in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
-        child = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
-        os.close(fd)
-        fd = child
-        yield fd
-    finally:
-        os.close(fd)
+    return _publication_evidence.open_publication_file(root, raw, need)
 
 
-def _family_identity(info):
-    return (info.st_dev, info.st_ino, info.st_size, info.st_nlink, info.st_mode,
-            info.st_mtime_ns, info.st_ctime_ns)
+_family_identity = _publication_evidence.file_identity
 
 
 def _read_family_file(root, raw, expected=None, *, pdf=False, mode=None):
@@ -1579,7 +1564,7 @@ def _delivery_reader_references(values, result, task, o, root, folder, *, field,
     if (edge is None or task.get('task_id') != _FAMILY_TASK_ID or folder != root / 'Tasks' / _FAMILY_TASK_FOLDER
             or o['version'] != 1 or o['execution_id'] != _FAMILY_EXECUTION
             or field not in ({'checks', 'inspection'} if edge[0] == 6 else {'changes'})):
-        evidence_list(values, root, nonempty)
+        evidence_list(values, root, nonempty, research=(task, o, folder, (result,)))
         return
     generation, round_number, producer_id, result_sha, verification_sha, paths = edge
     current = _native_cutover_task.get() if generation == 5 else task
@@ -2400,7 +2385,7 @@ def result_changes(result, task, o, assignment, root, folder, nonempty, *, retai
                 _current_result_references(result['changes'], result, task, o, root, folder,
                                             field='changes', nonempty=nonempty)
             else:
-                evidence_list(result['changes'], root, nonempty=nonempty)
+                evidence_list(result['changes'], root, nonempty, research=(task, o, folder, (result,)))
         return
     evidence_list(result['changes'], nonempty=nonempty)
     evidence_list(result['checks'], nonempty=True)
@@ -3282,13 +3267,14 @@ def apply(task, event, root, folder, other_tasks=()):
             strings(data['artifact_ids'], True)
             for aid in data['artifact_ids']: need(evidence_current(o, aid, folder)['assignment_id'] == a['assignment_id'], 'ORCH_ARTIFACT_OWNER', 'Deliverable owner differs.')
             result_changes(data, task, o, a, root, folder, s['baseline']['implementation_required'])
-            evidence_list(data['checks'], root, True); strings(data['limitations'])
+            evidence_list(data['checks'], root, True, research=(task, o, folder, (data,))); strings(data['limitations'])
             ident(data['result_id']); need(data['result_id'] not in o['results'], 'ORCH_DUPLICATE_RESULT', 'Result ID exists.'); o['results'][data['result_id']] = data
         elif kind == 'subtask.verify':
             s = current_subtask(o, data['subtask_id'], task, root, folder)
             need(data['baseline'] == s['digest'] and data['round'] == s['round'], 'ORCH_VERIFICATION_STALE', 'Verification uses a stale baseline/round.')
             need(not any(a['subtask_id'] == data['subtask_id'] for a in unresolved(o)), 'ORCH_VERIFY_OWNERS', 'Observe every child stopped/completed before final subtask verification.')
-            criteria_cover(data['criteria'], s['baseline']['criteria']); evidence_list(data['inspection'], root, True)
+            criteria_cover(data['criteria'], s['baseline']['criteria'])
+            evidence_list(data['inspection'], root, True, research=(task, o, folder, (o['results'].get(data['result_id']),)))
             for aid in data['artifacts']: evidence_current(o, aid, folder)
             need(data['artifacts'], 'ORCH_DELIVERY', 'Direct inspected artifacts are required.')
             if s['baseline']['category'] == 'generic' or s['baseline']['implementation_required']:
@@ -3314,7 +3300,9 @@ def apply(task, event, root, folder, other_tasks=()):
             o.update(generation=o['generation'] + 1, writer=o['bootstrap'], manager_id=None, stage='stopped')
             # A new reservation is required through the explicit replacement reservation event.
         elif kind == 'execution.finish':
-            need(data['outcome'] in ('delivered', 'stopped', 'cancelled'), 'ORCH_OUTCOME', 'Invalid finish outcome.'); need(not unresolved(o, manager=False), 'ORCH_STOP_UNCONFIRMED', 'All workers require native reconciliation.'); evidence_list(data['inspection'], root, True)
+            need(data['outcome'] in ('delivered', 'stopped', 'cancelled'), 'ORCH_OUTCOME', 'Invalid finish outcome.'); need(not unresolved(o, manager=False), 'ORCH_STOP_UNCONFIRMED', 'All workers require native reconciliation.')
+            refs = _publication_evidence.verified_delivery_results(o) if data['outcome'] == 'delivered' else ()
+            evidence_list(data['inspection'], root, True, research=(task, o, folder, refs))
             if data['outcome'] == 'delivered':
                 criteria_cover(data['criteria'], task['definition_of_done']); need(o['subtasks'], 'ORCH_COMPLETION', 'At least one bounded subtask is required.')
                 for sid in o['subtasks']:

@@ -240,8 +240,13 @@ A `status_after` field cannot bypass them.
 | `block` | `reason`, `next_step` |
 
 An evidence reference has exactly `path` (project-relative) and `sha256`
-(lowercase 64-digit digest). Evidence files are regular, bounded to 250,000
-bytes, and cannot traverse symlinks. A role is exactly `name`, `agents_path`,
+(lowercase 64-digit digest). Ordinary evidence files are regular, bounded to
+250,000 bytes, and cannot traverse symlinks. In this project an independently
+approved research PDF can occupy up to 2,000,000 bytes. The Task owner checks
+the implementing assignment, accepted science, independent reader and technical
+referee, native final delivery, exact file and digest. Retained result checks
+reopen the approved version. Earlier edition-specific allowances retain their
+own bindings. A role is exactly `name`, `agents_path`,
 `role_path`, `agents_sha256`, `role_sha256`, and `catalog`; the last is an
 evidence reference to the current complete catalog JSON. The live paired role
 and current index must agree with that catalog at dispatch. A role-read receipt

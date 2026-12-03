@@ -29,6 +29,10 @@ _TURN_END = {"task_complete", "task_finished", "turn_aborted"}
 _EDITOR_ACTIVE = '<codex_internal_context source="user_goal">\nUser set goal status: "active".\n</codex_internal_context>'
 _EVENT_BYTES = 64 * 1024 * 1024
 _ROLE_FIELDS = ("agents_sha256", "role_sha256")
+_CAPACITY_CHOICES = {
+    "Authorize the Task-specific capacity update": "task_capacity_choice",
+    "Allow independently approved research PDFs in this project up to 2,000,000 bytes": "research_pdf_capacity_choice",
+}
 _MEMORY_RELEASE_CHOICE = {
     "title": ("The research goal is active. The registered memory helper exceeded its five-minute grant in two "
               "stable runs, which holds the Git push. Installing the tested indexing change requires a separate "
@@ -773,7 +777,7 @@ class CodexHost:
         if not body.startswith("<send_user_message_question_reply>"):
             return None
         answer, question = _selected_option(replace(turn, user=event), body)
-        if answer != "Authorize the Task-specific capacity update" or question is None:
+        if answer not in _CAPACITY_CHOICES or question is None:
             return None
         key = {"thread": self.thread, "turn": turn.context["turn_id"], "event": item.get("client_id") or item.get("id"),
                "message_sha256": checksum, "question": question}
@@ -784,9 +788,22 @@ class CodexHost:
         require(value["key"] == key and value["goal_id"] == self._saved_goal(turn)["goal_id"]
                 and (control_id is None or value["resume_event_id"] == control_id),
                 "invocation", "Reopen the separate maintenance decision for this goal and resume.")
-        self.store.check_reference(value["authority"])
-        return {"kind": "task_capacity_choice", "handled": {"path": path, "sha256": checksum},
+        record, _ = self.store._json(self.store.check_reference(value["authority"])["path"], canonical=False)
+        kind = self._capacity_kind(answer, record)
+        return {"kind": kind, "handled": {"path": path, "sha256": checksum},
                 "resume_event_id": value["resume_event_id"]}
+
+    def _capacity_kind(self, answer, record):
+        kind = _CAPACITY_CHOICES.get(answer)
+        require(kind is not None and record.get("answer") == answer,
+                "invocation", "Reopen the recorded Task maintenance choice.")
+        if kind == "research_pdf_capacity_choice":
+            policy = record.get("approved_research_pdf_policy")
+            require(policy == {"project_id": self.store.project_id,
+                               "document_type": "independently-approved-research-pdf",
+                               "maximum_bytes": 2_000_000} and type(policy["maximum_bytes"]) is int,
+                    "invocation", "Bind the research PDF allowance to this project and exact byte limit.")
+        return kind
 
     def record_capacity_choice(self, goal_id, *, resume_event_id, authority):
         """Attribute a scoped Task maintenance choice separately from research consent."""
@@ -795,11 +812,12 @@ class CodexHost:
         answer, question = _selected_option(turn, body)
         record, _ = self.store._json(self.store.check_reference(authority)["path"], canonical=False)
         identity = item.get("client_id") or item.get("id")
-        require(question and answer == record.get("answer") == "Authorize the Task-specific capacity update"
+        require(question and answer in _CAPACITY_CHOICES and answer == record.get("answer")
                 and record.get("native_question_binding") == question and digest(record.get("offered_question")) == question["question_sha256"]
                 and (record.get("actual_user_event"), record.get("user_message_sha256"), record.get("native_thread"),
                      record.get("turn"), record.get("goal_id")) == (identity, checksum, self.thread, turn.context["turn_id"], goal_id),
                 "invocation", "Reopen the actual user selection recorded by the scoped Task maintenance owner.")
+        self._capacity_kind(answer, record)
         task, _ = self.store._json(self.store.check_reference(record["frozen_task"])["path"], canonical=False)
         snapshot = self.store.show(goal_id)
         execution = task.get("orchestration", {})

@@ -1,8 +1,9 @@
-"""Reopen the selected family predecessor after its approved local release."""
+"""Verify retained publication evidence and independently approved project research PDFs."""
 
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
+import os
 import re
 
 
@@ -377,3 +378,321 @@ def admission_history(current, saved, assignment_id, *, require):
                 and all(old[k] == live[k] for k in ('native_id', 'native_receipt', 'role_reads',
                                                    'baseline', 'round', 'role', 'fit', 'context', 'generation')),
                 'Captured edition admission changes a canonical native, role, or input binding.')
+
+
+@contextmanager
+def open_publication_file(root, raw, need):
+    path = Path(raw)
+    need(not path.is_absolute() and path.parts and '..' not in path.parts and path.as_posix() == raw
+         and '\\' not in raw and not any(ord(char) < 32 for char in raw),
+         'ORCH_PATH', 'Expected a confined publication evidence path.')
+    directory = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(root, directory)
+    try:
+        for part in path.parts[:-1]:
+            need(part in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
+            child = os.open(part, directory, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        need(path.name in os.listdir(fd), 'ORCH_PATH', 'Publication path casing differs from the current file.')
+        child = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+        os.close(fd)
+        fd = child
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def file_identity(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_nlink, info.st_mode,
+            info.st_mtime_ns, info.st_ctime_ns)
+
+
+_RESEARCH_PDF_BYTES = 2_000_000
+_ARTICLE_ID = r'[a-z0-9][a-z0-9-]{0,79}'
+_RESEARCH_PDF_PATH = re.compile(rf'Research/Problems/({_ARTICLE_ID})/(.+\.pdf)\Z')
+_VERSIONED_DELIVERY = re.compile(rf'delivery-{_ARTICLE_ID}\.json\Z')
+
+
+def verified_delivery_results(orchestration):
+    """Reopen only results selected by the latest verification of a current subtask."""
+    return tuple(orchestration['results'].get(verified['result_id'])
+                 for subtask in orchestration['subtasks'].values()
+                 for verified in subtask['verified'][-1:]
+                 if verified.get('baseline') == subtask['digest'] and verified.get('round') == subtask['round'])
+
+
+def _within(path, scope):
+    child, parent = Path(path), Path(scope)
+    return (not child.is_absolute() and not parent.is_absolute() and '..' not in child.parts
+            and '..' not in parent.parts and child.as_posix() == path and parent.as_posix() == scope
+            and child != parent and child.is_relative_to(parent))
+
+
+def _grants(assignment, path):
+    return any(path == grant or _within(path, grant) for grant in assignment['fit']['writes'])
+
+
+def _reviewed_pdf(report, digest):
+    """Match the article under review. Earlier reports use different primary-subject fields."""
+    subjects = []
+    for name in ('current_article', 'public_article', 'exact_article'):
+        if isinstance(report.get(name), dict) and 'pdf' in report[name]:
+            subjects.append(report[name]['pdf'])
+    for name in ('article', 'paper', 'pdf', 'article_pdf', 'paper_pdf', 'current_pdf',
+                 'current_public_pdf', 'public_current_pdf'):
+        if isinstance(report.get(name), dict) and ('path' in report[name] or 'sha256' in report[name]):
+            subjects.append(report[name])
+    return bool(subjects) and all(isinstance(subject, dict) and set(subject) == {'path', 'sha256'}
+                                  and isinstance(subject['path'], str) and subject['path'].endswith('.pdf')
+                                  and subject['sha256'] == digest for subject in subjects)
+
+
+def _nonpassing_disposition(value):
+    negatives = ('reject', 'rejected', 'fail', 'failed', 'incomplete', 'unresolved', 'pending', 'withdrawn',
+                 'superseded', 'revise', 'changes needed', 'changes requested', 'changes required',
+                 'needs changes', 'not accepted', 'not approved', 'not passed')
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, dict):
+            pending.extend(item[key] for key in ('status', 'decision', 'verdict') if key in item)
+        elif item is False:
+            return True
+        elif isinstance(item, str):
+            label = ' '.join(item.casefold().replace('_', ' ').replace('-', ' ').split())
+            if any(label == word or label.startswith((word + ':', word + '.', word + ',')) for word in negatives):
+                return True
+    return False
+
+
+def _research_delivery(ref, release, task, o, folder, root, result, slug, *, record, read, need, receipt, hash_json):
+    def require(condition, message):
+        need(condition, 'ORCH_RESEARCH_PDF', message)
+
+    def exact(value):
+        require(isinstance(value, dict) and set(value) == {'path', 'sha256'}
+                and isinstance(value['path'], str) and isinstance(value['sha256'], str)
+                and re.fullmatch('[0-9a-f]{64}', value['sha256']), 'Expected an exact research evidence reference.')
+        return value
+
+    def metadata(value):
+        return record(root, exact(value), limit=_LIMIT)
+
+    def current_bytes(value):
+        exact(value)
+        read(root, value['path'], limit=_LIMIT, expected=value['sha256'])
+
+    def owner_event(kind):
+        for event in o['events']:
+            if (event['kind'] == kind and event['actor'] == o['writer']
+                    and event['execution_id'] == o['execution_id'] and event['generation'] == o['generation']):
+                original = {k: event[k] for k in ('event_id', 'actor', 'execution_id', 'generation', 'kind', 'data')}
+                require(hash_json(original) == event['sha256'], 'Current manager event digest differs.')
+                yield event
+
+    protocol = o.get('native_protocol') or {}
+    options = {'version': o.get('version', 1), 'native_protocol': o.get('native_protocol'),
+               'session': protocol.get('broker_run_id', protocol.get('session_id'))}
+
+    def participant(assignment):
+        actor = assignment['native_id']
+        require(isinstance(actor, str) and assignment['generation'] == o['generation']
+                and assignment['state'] in ('active', 'completed') and assignment['role_reads']
+                and assignment['role_reads']['role_sha256'] == assignment['role']['role_sha256']
+                and assignment['role_reads']['agents_sha256'] == assignment['role']['agents_sha256']
+                and receipt(assignment['native_receipt'], launch=True,
+                            parent=o['bootstrap'] if assignment['function'] == 'manager' else o['writer'],
+                            **options) == actor, 'Research participant lacks current native and role admission.')
+        return actor
+
+    def completed_returns(assignment):
+        for event in owner_event('assignment.observe'):
+            data = event['data']
+            if (data['assignment_id'] == assignment['assignment_id']
+                    and {'receipt': data['receipt'], 'changes': data['changes']} in assignment['observations']
+                    and receipt(data['receipt'], subject=assignment['native_id'], **options) == 'completed'):
+                yield data['changes']
+
+    def author_returned_article():
+        for changes in reversed(tuple(completed_returns(author))):
+            if release in changes or (ref in changes and native['record'] in changes):
+                return True
+            for candidate in changes:
+                if not candidate['path'].endswith('.json') or not _grants(author, candidate['path']):
+                    continue
+                try:
+                    handoff = metadata(candidate)
+                except (OSError, ValueError):
+                    # An earlier native return can describe a superseded draft.
+                    continue
+                if (handoff.get('binding') == binding and handoff.get('edition') == edition
+                        and handoff.get('delivery') == release and handoff.get('pdf') == ref
+                        and handoff.get('native_delivery') == native and handoff.get('local_acceptance') == approval_ref):
+                    return True
+        return False
+
+    def review(section, report_ref, *, technical):
+        require(section['status'] == 'passed' and section['edition'] == edition and section['pdf'] == ref
+                and not section.get('remaining_material_findings') and not section.get('remaining_material_issues'),
+                'Review does not pass this exact edition.')
+        actors = [a for a in o['assignments'].values() if a.get('native_id') == section['observer']]
+        require(len(actors) == 1, 'Review must select one native assignment.')
+        reviewer = actors[0]
+        actor = participant(reviewer)
+        require(reviewer['function'] in ('worker', 'reviewer', 'senior') and reviewer['state'] == 'completed'
+                and _grants(reviewer, exact(report_ref)['path']), 'Review report is outside its independent assignment.')
+        require(any(report_ref in changes for changes in completed_returns(reviewer)),
+                'Current review report lacks a completed native return in the canonical Task.')
+        report = metadata(report_ref)
+        attributions = [report] + [report[k] for k in ('binding', 'producer', 'owner', 'assignment')
+                                   if isinstance(report.get(k), dict)]
+        if isinstance(report.get('owner'), dict) and isinstance(report['owner'].get('binding'), dict):
+            attributions.append(report['owner']['binding'])
+        expected = {'actor': actor, 'native_actor': actor, 'assignment': reviewer['assignment_id'],
+                    'assignment_id': reviewer['assignment_id'], 'task': task['task_id'], 'task_id': task['task_id'],
+                    'task_path': binding['task_path'], 'execution': o['execution_id'], 'execution_id': o['execution_id'],
+                    'generation': o['generation']}
+        require(all(row[key] == value for row in attributions for key, value in expected.items()
+                    if key in row and not (key == 'assignment' and isinstance(row[key], dict))),
+                'Report attribution differs from its current Task or native participant.')
+        passes = ('accepted', 'approved', 'pass', 'passed')
+        require(report.get('edition') == edition and _reviewed_pdf(report, ref['sha256'])
+                and report.get('passed') is not False and report.get('accepted') is not False
+                and ('verdict' not in report or report['verdict'] in passes)
+                and ('technical_verdict' not in report or report['technical_verdict'] in passes)
+                and ('status' not in report or report['status'] in passes + ('reviewed', 'complete', 'completed',
+                                                                             'affected reading complete'))
+                and not any(_nonpassing_disposition(report.get(key)) for key in
+                            ('decision', 'disposition', 'scientific_disposition', 'scientific_verdict', 'review_state'))
+                and not report.get('mandatory_defects') and not report.get('remaining_material_findings')
+                and not report.get('remaining_material_issues')
+                and (not technical or report.get('verdict', report.get('status')) in passes
+                     or ('verdict' not in report and (report.get('passed') is True or report.get('accepted') is True))),
+                'The returned report does not support the current paper bytes.')
+        return actor
+
+    require(record(root, {'path': 'project.json'}, limit=_LIMIT).get('project_id') == 'sys4ai-the-aether-flow'
+            and folder.parent == root / 'Tasks' and folder.name == task['folder_name'] and task['schema_version'] == 2
+            and o['stage'] in ('active', 'finished'), 'Research PDF requires its current project and canonical Task.')
+    manager = o['assignments'][o['manager_id']]
+    author = o['assignments'][result['assignment_id']]
+    manager_actor, author_actor = participant(manager), participant(author)
+    require(manager['function'] == 'manager' and manager_actor == o['writer'] and author['function'] == 'implementer'
+            and author['state'] == 'completed' and _grants(author, ref['path']) and _grants(author, release['path']),
+            'Manager or publication author is outside the selected Task grant.')
+    subtask = o['subtasks'][author['subtask_id']]
+    require(result['baseline'] == author['baseline'] == subtask['digest']
+            and result['round'] == author['round'] == subtask['round'], 'Research result no longer has its accepted baseline.')
+    binding = {'task_path': (folder.relative_to(root) / 'task.json').as_posix(), 'assignment': author['assignment_id'],
+               'actor': author_actor, 'execution': o['execution_id'], 'generation': o['generation']}
+    delivery = metadata(release)
+    edition = delivery['edition']
+    require(delivery['kind'] == 'qualified_local_research_delivery' and delivery['status'] == 'accepted_local_research_draft'
+            and delivery['validation_checkpoint'] == 'final_delivery' and delivery['validator_status'] == 'current'
+            and delivery.get('article_id', slug) == slug and isinstance(edition, str) and edition.strip()
+            and delivery['binding'] == binding and delivery['pdf'] == exact(ref)
+            and delivery.get('unresolved_material_findings', []) == [], 'Canonical article delivery differs from the Task or PDF.')
+    science = delivery['scientific_acceptance']
+    accepted = o['acceptances'][science['id']]
+    synthesis = o['syntheses'][accepted['synthesis_id']]
+    current = [e for e in owner_event('acceptance.record')
+               if o['assignments'][o['syntheses'][e['data']['synthesis_id']]['assignment_id']]['subtask_id'] == author['subtask_id']]
+    require(result['acceptance_id'] == author['acceptance_id'] == science['id'] == accepted['acceptance_id']
+            and o['assignments'][synthesis['assignment_id']]['subtask_id'] == author['subtask_id']
+            and synthesis['baseline'] == author['baseline'] and synthesis['round'] == author['round']
+            and science['inspection'] in accepted['inspection']
+            and current and current[-1]['revision'] == science['task_revision'] and current[-1]['data'] == accepted,
+            'Scientific acceptance does not match its current owner event.')
+    current_bytes(science['inspection'])
+    approval_ref = exact(delivery['local_acceptance'])
+    inputs = (event['data'] for kind in ('assignment.inputs', 'assignment.reserve') for event in owner_event(kind))
+    admitted = approval_ref in author['context'] and any(
+        data['assignment_id'] == author['assignment_id'] and approval_ref in data.get('context', []) for data in inputs)
+    if not admitted:
+        admitted = any(form['result_id'] == result['result_id'] and form['baseline'] == author['baseline']
+                       and form['round'] == author['round'] and approval_ref in form['inspection']
+                       and any(event['data'] == {'subtask_id': author['subtask_id'], **form}
+                               for event in owner_event('subtask.verify')) for form in subtask['verified'][-1:])
+    require(_grants(manager, approval_ref['path']) and admitted,
+            'The canonical manager has not bound these local approval bytes to the publication result.')
+    approval = metadata(approval_ref)
+    native = delivery['delivery']
+    require(author_returned_article(), 'The native author did not return this publication result.')
+    source = exact(delivery['entrypoint'])
+    reader, technical = delivery['final_reader'], delivery['final_technical_fidelity']
+    require(approval['kind'] == 'local_scientific_article_acceptance' and approval['accepted_local_research_draft'] is True
+            and approval['task'] == task['task_id'] and approval['execution'] == o['execution_id']
+            and approval['generation'] == o['generation'] and approval['manager'] == manager_actor
+            and approval['edition'] == edition and approval['scientific_acceptance'] == accepted['acceptance_id']
+            and approval['science_acceptance_inspection'] == science['inspection'] and approval['native_delivery'] == native['record']
+            and approval['unresolved_material_findings'] == [] and ref in approval['fixed_edition_core']
+            and source in approval['fixed_edition_core'] and _within(source['path'], f'Research/Problems/{slug}')
+            and approval['reader_first'] == reader['first_account']
+            and approval['reader_current_affected_review'] == reader['affected_recheck']
+            and approval['technical_fidelity'] == technical['report'], 'Manager approval does not select the exact reports and paper.')
+    current_bytes(source)
+    current_bytes(reader['first_account'])
+    reader_actor = review(reader, reader['affected_recheck'], technical=False)
+    technical_actor = review(technical, technical['report'], technical=True)
+    require(len({manager_actor, author_actor, reader_actor, technical_actor}) == 4, 'The four publication participants must be distinct.')
+    manifest = metadata(native['manifest'])
+    accepted_record = metadata(native['record'])
+    scope = manifest['delivery_root']
+    pointer_ref = exact(delivery['current_pointer'])
+    pointer = metadata(pointer_ref)
+    native_pdf = exact(native['pdf'])
+    require(set(native) == {'document_id', 'manifest', 'record', 'pdf'}
+            and native['document_id'] == slug and native_pdf['sha256'] == ref['sha256']
+            and manifest['schema_version'] == 2 and manifest['owner'] == accepted_record['owner'] == binding
+            and accepted_record['kind'] == 'native_delivery' and accepted_record['state'] == 'accepted'
+            and accepted_record['manifest'] == native['manifest'] and _grants(author, scope)
+            and _grants(author, native['manifest']['path']) and _within(native_pdf['path'], scope)
+            and _within(native['record']['path'], scope) and pointer_ref['path'] == scope + '/current.json'
+            and pointer['state'] == 'current' and pointer['latest_failure'] is None
+            and pointer['record'] == native['record'] and pointer['manifest'] == native['manifest'],
+            'The accepted native build, current pointer, document and public PDF do not agree.')
+    final = approval['current_native_final_check']
+    require(final['checkpoint'] == 'final_delivery' and final['status'] == 'current' and final['record'] == native['record'],
+            'Manager approval lacks the matching final native check.')
+    declarations = [row for row in manifest['documents'] if row['id'] == slug]
+    outputs = [row for row in accepted_record['documents'] if row['id'] == slug]
+    require(len(declarations) == len(outputs) == 1 and declarations[0]['owner'] == author['assignment_id']
+            and declarations[0]['canonical_pdf'] == ref['path'] and native_pdf in outputs[0]['outputs'],
+            'Native document does not declare and produce this exact public PDF.')
+    for pdf in (native_pdf, ref):
+        _, _, identity = read(root, pdf['path'], limit=_RESEARCH_PDF_BYTES, expected=pdf['sha256'], pdf=True)
+        require(identity[2] > 0, 'Expected nonempty research PDF bytes.')
+    metadata(pointer_ref)
+    return True
+
+
+def approved_research_pdf(ref, root, task, orchestration, folder, results, *, record, read, need, receipt, hash_json):
+    """Select a canonical research PDF from its actual result and independently approved native delivery."""
+    if root is None or not isinstance(ref, dict) or not isinstance(ref.get('path'), str):
+        return False
+    match = _RESEARCH_PDF_PATH.fullmatch(ref['path'])
+    if not match:
+        return False
+    article = match.group(1)
+    area = Path('Research/Problems') / article
+    ordered = sorted((r for r in results if r), key=lambda r: orchestration['assignments'].get(
+        r['assignment_id'], {}).get('function') != 'implementer')
+    for result in ordered:
+        if ref not in result['changes']:
+            continue
+        changes = [item for item in result['changes'] if isinstance(item, dict) and isinstance(item.get('path'), str)]
+        releases = [item for item in changes if item.get('path') == (area / 'delivery.json').as_posix()]
+        if not releases:
+            releases = [item for item in changes if Path(item['path']).parent == area
+                        and _VERSIONED_DELIVERY.fullmatch(Path(item['path']).name)]
+        if not releases:
+            continue
+        need(len(releases) == 1 and sum(item.get('path') == ref['path'] for item in changes) == 1,
+             'ORCH_RESEARCH_PDF', 'Ambiguous research PDF or delivery reference.')
+        try:
+            return _research_delivery(ref, releases[0], task, orchestration, folder, root, result, article,
+                                      record=record, read=read, need=need, receipt=receipt, hash_json=hash_json)
+        except (KeyError, TypeError, AttributeError, IndexError) as exc:
+            need(False, 'ORCH_RESEARCH_PDF', f'Invalid approved research PDF evidence field: {exc}')
+    return False

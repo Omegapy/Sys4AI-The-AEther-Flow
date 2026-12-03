@@ -386,6 +386,16 @@ class ContinuationTests(unittest.TestCase):
             self.host().invocation("resume", "GOAL-local", request)
 
     def test_task_capacity_choice_stays_bound_to_its_study_and_original_resume(self):
+        self.check_capacity_choice("Authorize the Task-specific capacity update", "task_capacity_choice")
+
+    def test_independently_approved_paper_policy_stays_bound_to_its_project_and_resume(self):
+        self.check_capacity_choice(
+            "Allow independently approved research PDFs in this project up to 2,000,000 bytes",
+            "research_pdf_capacity_choice",
+            pdf_policy={"project_id": self.store.project_id,
+                        "document_type": "independently-approved-research-pdf", "maximum_bytes": 2_000_000})
+
+    def check_capacity_choice(self, answer, kind, pdf_policy=None):
         from goal_native_host import _selected_option, _user_request
 
         self.edit_delivery()
@@ -401,8 +411,7 @@ class ContinuationTests(unittest.TestCase):
         self.end(self.origin)
         turn = self.start_turn("composer")
         self.user(turn, "resume", "Resume")
-        answer = "Authorize the Task-specific capacity update"
-        question = {"title": "May the exact Task receive its qualified capacity update?",
+        question = {"title": "Which evidence capacity update do you authorize?",
                     "options": [answer, "Keep the current capacity limit"]}
         metadata = {"turn_id": turn}
         self.event("response_item", type="function_call", namespace="functions", name="request_user_input_async",
@@ -423,6 +432,14 @@ class ContinuationTests(unittest.TestCase):
                  "actual_user_event": "capacity-choice", "user_message_sha256": checksum,
                  "native_question_binding": binding, "offered_question": question, "answer": selected,
                  "manager": "/root/manager", "current_execution": "EXEC-fixture", "task_generation": 1}
+        if pdf_policy is not None:
+            proof["approved_research_pdf_policy"] = pdf_policy
+            for field, value in (("project_id", "another-project"), ("document_type", "all-files"),
+                                 ("maximum_bytes", 2_000_001)):
+                changed = {**proof, "approved_research_pdf_policy": {**pdf_policy, field: value}}
+                invalid = self.store._object("Verification/wrong-policy-" + field + ".json", changed)
+                with self.assertRaisesRegex(GoalError, "project and exact byte limit"):
+                    host.record_capacity_choice("GOAL-local", resume_event_id="resume", authority=invalid)
         wrong = self.store._object("Verification/foreign-choice.json", {**proof, "task_id": "TASK-elsewhere"})
         with self.assertRaisesRegex(GoalError, "existing study Task"):
             host.record_capacity_choice("GOAL-local", resume_event_id="resume", authority=wrong)
@@ -433,7 +450,7 @@ class ContinuationTests(unittest.TestCase):
             resumed = cycle.resume("GOAL-local", "Resume the science.", ownership_evidence=[handled])
         attestation = self.store._json(host.bound(resumed).evidence["path"])[0]
         self.assertEqual(resumed.state["control"]["event_id"], "resume")
-        self.assertEqual(attestation["delivery_maintenance_choices"][0]["task_capacity_choice"]["handled"], handled)
+        self.assertEqual(attestation["delivery_maintenance_choices"][0][kind]["handled"], handled)
 
     def test_same_turn_release_choice_preserves_the_original_research_control(self):
         self.edit_delivery()

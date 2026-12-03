@@ -235,7 +235,8 @@ class OwnerIntegrationTests(unittest.TestCase):
         self.assertEqual(declared, OWNER_PROFILES)
         profile, _ = provider_profile(SKILLS.parents[1])
         self.assertIn(profile, {"current-goal", "current-goal-capacity", "current-goal-capacity-manager",
-                                "current-vacuum-clock-capacity", "current-publication-read-v2"})
+                                "current-vacuum-clock-capacity", "current-publication-read-v2",
+                                "current-approved-research-pdf-v1"})
         self.assertEqual(declared[profile]["versions"], [1, 2])
         for path, checksum in declared[profile]["files"].items():
             source = SKILLS.parents[1] / path

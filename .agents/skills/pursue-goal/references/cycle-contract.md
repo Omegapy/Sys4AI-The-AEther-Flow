@@ -120,11 +120,14 @@ under its own scope before using normal resume ownership checks. The ledger
 anchors the human message. The native receipt identifies the editor action
 that selected resume. Later automatic turns reopen both events.
 
-Use `host.record_capacity_choice` for a separately approved Task-specific
-capacity change. Supply the goal ID, original `resume_event_id` and authority
-record. The host checks the offered question, selected answer, frozen Task
-and existing manager against the active goal's Task link. A later resume
-reopens that decision under its original scope.
+Use `host.record_capacity_choice` for a separately approved Task capacity
+change or project allowance for independently approved research PDFs. Supply
+the goal ID, original `resume_event_id` and authority record. The host checks
+the offered question, selected answer, frozen Task and manager against the
+active goal. For the project allowance, bind `approved_research_pdf_policy`
+to the project ID, document type `independently-approved-research-pdf` and
+integer `maximum_bytes` of 2,000,000. Later continuations reopen that choice
+and retain the original research mandate.
 
 In the same checkout, the user's `Resume` selects the previously admitted
 goal when the active Codex chat, goal, brief and mandate still match. Pass

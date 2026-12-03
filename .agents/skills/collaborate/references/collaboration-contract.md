@@ -25,6 +25,11 @@ historical assignment and scope before using its observations.
 
 ## Binding and storage
 
+The `current-approved-research-pdf-v1` provider retains the version 2 Task
+publication reader. The Task owner also admits independently approved research
+PDFs up to 2,000,000 bytes under its
+[orchestration contract](../../agent-task/references/orchestration-contract.md).
+
 The manager registers the policy with artifact.register and binds its path/hash
 in applicable baseline.inputs and assignment.context. The helper uses the
 actual strict Task validator, current native receipts, role-read evidence and
