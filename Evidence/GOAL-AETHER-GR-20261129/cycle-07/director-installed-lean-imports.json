@@ -1,0 +1,61 @@
+{
+  "combined_import": {
+    "diagnostic": "Together.lean:1:0: error: import AEtherFlow.GRBenchmark.MagnetizedAffineClockComparison failed, environment already contains 'AEtherFlow.GRBenchmark.MagneticEchoRatio.inside' from AEtherFlow.GRBenchmark.MagneticEchoRatio",
+    "exit": 1,
+    "meaning": "The two alternative import routes declare identical names. Select one per environment."
+  },
+  "declaration": "AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner",
+  "formal_record": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261202-FFDE31F1/work/kernel/native-magnetic-echo-integrated-v1/formal-check.json",
+    "sha256": "08e6e950a93918c5be235f505026f017e98922e289c9fab1b0f05b9fb6191dd8"
+  },
+  "goal_id": "GOAL-AETHER-GR-20261129",
+  "inputs": {
+    "paper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "consumer_output": "AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner (aLo aHi sLo sHi bLo bHi tLo tHi cut : ℝ)\n  (ha : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand aLo aHi)\n  (hs : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand sLo sHi)\n  (hb : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand bLo bHi)\n  (ht : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand tLo tHi) (hc : 0 ≤ cut) :\n  (∀ (a s b t : ℝ),\n      AEtherFlow.GRBenchmark.MagneticEchoRatio.inside aLo aHi a →\n        AEtherFlow.GRBenchmark.MagneticEchoRatio.inside sLo sHi s →\n          AEtherFlow.GRBenchmark.MagneticEchoRatio.inside bLo bHi b →\n            AEtherFlow.GRBenchmark.MagneticEchoRatio.inside tLo tHi t →\n              cut < AEtherFlow.GRBenchmark.MagneticEchoRatio.echoRatio a s b t) ↔\n    cut * (tHi * aHi) < bLo * sLo\n'AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "denied_original_file_errno": 1,
+      "fresh_kernel": true,
+      "module": "AEtherFlow.GRBenchmark.MagneticEchoRatio",
+      "source": {
+        "path": "Research/Problems/magnetized-affine-clock-comparison/lean/AEtherFlow/GRBenchmark/MagneticEchoRatio.lean",
+        "sha256": "c2872335c9b90e598690c3fa3d240ec87362d1b95279244d7e7a82758c61191e"
+      },
+      "user_consumer": {
+        "path": "Research/Problems/magnetized-affine-clock-comparison/lean/UseQualified.lean",
+        "sha256": "348d7b8aa03b8d336a36dce4d30e96b6d548adfad73de083622d2a9e24e38371"
+      }
+    },
+    "project": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "consumer_output": "AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner (aLo aHi sLo sHi bLo bHi tLo tHi cut : ℝ)\n  (ha : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand aLo aHi)\n  (hs : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand sLo sHi)\n  (hb : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand bLo bHi)\n  (ht : AEtherFlow.GRBenchmark.MagneticEchoRatio.positiveBand tLo tHi) (hc : 0 ≤ cut) :\n  (∀ (a s b t : ℝ),\n      AEtherFlow.GRBenchmark.MagneticEchoRatio.inside aLo aHi a →\n        AEtherFlow.GRBenchmark.MagneticEchoRatio.inside sLo sHi s →\n          AEtherFlow.GRBenchmark.MagneticEchoRatio.inside bLo bHi b →\n            AEtherFlow.GRBenchmark.MagneticEchoRatio.inside tLo tHi t →\n              cut < AEtherFlow.GRBenchmark.MagneticEchoRatio.echoRatio a s b t) ↔\n    cut * (tHi * aHi) < bLo * sLo\n'AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "denied_original_file_errno": 1,
+      "fresh_kernel": true,
+      "module": "AEtherFlow.GRBenchmark.MagnetizedAffineClockComparison",
+      "source": {
+        "path": "aether-flow-ontology/lean/AEtherFlow/GRBenchmark/MagnetizedAffineClockComparison.lean",
+        "sha256": "c2872335c9b90e598690c3fa3d240ec87362d1b95279244d7e7a82758c61191e"
+      },
+      "user_consumer": {
+        "path": "Research/Problems/magnetized-affine-clock-comparison/lean/UseProject.lean",
+        "sha256": "a68f224f017a16d25bbf041c9899e93ffcee16d68b27a9957383fc1de84a8db9"
+      }
+    }
+  },
+  "method_note": "A first experimental isolation profile also barred dynamic-loader access to the bundled Lean runtime. The successful profile denies data access to the scientific source, Task, evidence and project module trees while permitting the selected native toolchain and upstream libraries. Both actual source-file denials were exercised.",
+  "qualification": "Both copied source versions compiled in separate clean environments. An executed negative control denied the original project source to each consumer. Reads of scientific sources, Task and verification evidence, the project module source and the compiled project module tree were denied. The Lean search path contained only the copied module tree and eight upstream library directories. Network was denied.",
+  "qualified_original": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261202-FFDE31F1/work/kernel/candidate/AEtherFlow/GRBenchmark/MagneticEchoRatio.lean",
+    "sha256": "c2872335c9b90e598690c3fa3d240ec87362d1b95279244d7e7a82758c61191e"
+  },
+  "stage": "Installed paper and project entry points during preparation. Editorial acceptance is separate.",
+  "task_id": "TASK-20261202-FFDE31F1"
+}

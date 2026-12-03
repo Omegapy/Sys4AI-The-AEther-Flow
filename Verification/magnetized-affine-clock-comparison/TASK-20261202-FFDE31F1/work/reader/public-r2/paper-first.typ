@@ -1,0 +1,17 @@
+#set document(title: "R2 magnetic-clock paper before the supporting evidence")
+#set page(paper: "us-letter", margin: 0.84in)
+#set text(font: "Libertinus Serif", size: 11pt)
+= The changed R2 argument
+Independent returning reader, 2 December 2026. This account follows my earlier readings of R1. I opened the R2 reader profile and the 17-page paper and inspected every qualified rendered page before opening the R2 guide, claim inventory, calculations, author explanations or archived assessments.
+
+*Page 4.* The axial coordinate is now defined at the fold. In the normalized fixed chart, the input $w=Y_(11)$ is mapped to the output $K_(11)=w(1-beta w)$. The lower root continues to zero coupling. This explicitly distinguishes the two tensor components and the choice of sheet. The proof still concerns a local inverse.
+
+*Page 7.* The comparison fixes the common coordinates and chooses $upright(d)phi=upright(d)x^0=(1,0,0,0)$ in components. The common positive correction $op("Ric")/kappa-K$ verifies its rank-one outer product. The sign is part of the preparation. The two metrics still have scalar curvatures 1 and 24/25. Recovering a unique conformal line requires the full mixed curvature of an existing four-dimensional Lorentz solution with strictly positive Ricci.
+
+*Pages 9 and 12.* The table row now directs the reader to §12, which supplies C's density, bare frequency, oscillator data, two fields, separation, tolerances and constrained initial expansion. I compute $mu=3/2+(1^2+0^2)/2=2$, $rho_0=2$ and $I=1/2$ from these data. The physical oscillator mass and the target ratio $R_star=251/250$ are represented distinctly. The admissible common-ratio construction uses the same physical histories as before.
+
+*Page 11.* The metric inequality includes both nonnegative transverse terms and therefore bounds the axial coordinate speed of every causal curve by $1/a<=1$. The minimum axial separation is 0.000019999. The largest causal axial travel during the time gap is 0.0000025. Their positive difference, 0.000017499, proves metric spacelike separation. A different constitutive speed sets the weak pulse's return. No inference from an absent optical arrival is needed.
+
+*Page 13.* With zero starts, the fixed returns are 41, 41, 42.921 and 42.75 millionths. For each component, the larger of its two model maxima bounds the absolute distance to that fixed return in all histories. The four quoted maxima subtracted from three leave 1.998, 1.97401079, 0.03686922 and 0.22401079 millionths. Uniform fits follow component by component, even when the extrema of the different components occur on different histories. The recorded quotient is exactly 251/250. The paragraph now supplies this universal argument independently of the weaker pairwise threshold analysis. The numerical bands underlying the maxima are companion-level data.
+
+*Unchanged scope.* I read the equations, tables and text on all 17 pages. The direct material still has a nonreal compressive speed. The GR recovery is conditional on the incremental constitutive law. The Lean theorem concerns a positive Cartesian product. The direct experiment uses homogeneous backgrounds and weak axial probes. The page-17 link labels are present. Full-file navigation remains to be tested after sealing this account. Page 13 directs C readers back to §9, whose row gives §12, so there is still a minor extra navigation step. I found no material outstanding paper clarification or layout defect in the changed argument.
