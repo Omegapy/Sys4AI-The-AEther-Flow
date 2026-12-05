@@ -174,6 +174,23 @@ class CommitTests(unittest.TestCase):
         self.assertEqual(held["paths"], ["Verification/new/Other.lean"])
         self.assertEqual(oid(remote, "refs/heads/main"), self.base)
 
+    def test_project_lean_selection_holds_distinct_staged_hunks_before_commit(self):
+        path = "Proof.lean"
+        original = "".join(f"def fixture{i} := 0\n" for i in range(20))
+        self.base = self.direct_commit(path, original)
+        staged = original.replace("fixture2 := 0", "fixture2 := 1")
+        self.write(path, staged)
+        git(self.root, "add", "--", path)
+        working = original.replace("fixture17 := 0", "fixture17 := 2")
+        self.write(path, working)
+
+        held = self.begin(selection=self.call("lean-selection"))
+        self.assertEqual(held["code"], "lean_staged_version_pending", held)
+        self.assertEqual(held["path"], path)
+        self.assertEqual(oid(self.root), self.base)
+        self.assertEqual(git(self.root, "show", f":{path}"), staged.encode())
+        self.assertEqual((self.root / path).read_text(), working)
+
     def direct_commit(self, path, text):
         self.write(path, text)
         git(self.root, "add", "--", path)

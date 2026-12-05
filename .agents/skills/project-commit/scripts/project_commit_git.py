@@ -421,6 +421,9 @@ class Repository:
         updates = {}
         for path in changed_paths:
             next_entry = self.merge_staging(directory, path, initial.get(path), staged.get(path), chosen.get(path))
+            if selection.get("lean_scope") == "project" and path.endswith(".lean"):
+                require(next_entry == chosen.get(path), "lean_staged_version_pending",
+                        "Reconcile the distinct staged and working Lean changes before a project-wide commit.", path=path)
             if next_entry != staged.get(path):
                 updates[path] = next_entry
         self.update_index(reconciled, updates)

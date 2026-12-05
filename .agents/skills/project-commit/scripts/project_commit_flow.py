@@ -269,13 +269,15 @@ def begin_selected(cp, args, branch, parent, selected):
             if existing is not None:
                 cp.finish_commit(existing)
         result = existing or result
-    if lean_scope:
+    if lean_scope and no_source_selection:
         lean.verify_committed(repo, repo.head()[1])
     if no_source_selection:
         selection = None
     from project_commit_research import catch_up
     # Save a delegated reuse binding and its complete intake together.
     catch_up(cp, selection, persist_registrations=not reuse_for_goal)
+    if lean_scope and not no_source_selection:
+        lean.verify_committed(repo, repo.head()[1])
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 
