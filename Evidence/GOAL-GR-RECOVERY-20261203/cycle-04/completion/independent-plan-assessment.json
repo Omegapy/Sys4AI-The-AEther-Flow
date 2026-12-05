@@ -1,0 +1,732 @@
+{
+  "actor": "/root/gr_correspondence_close_assess",
+  "agents_sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72",
+  "assessment": "All six obligations and work items in this plan meet the approved acceptance criteria. The regular weak-field geometry has a conditional material inverse. The signed constrained family exhibits a local Einstein–dust solution whose original affine oscillator cannot lift across the marked rotation zero. The stated extension repairs this material obstruction, with different universal minima for free and prescribed readings. The clock array supplies a calibrated local discrimination test with explicit assumptions. The corrected article, science records and nine local wiki pages match the approved Git source.",
+  "assignment_id": "GR-CORR-PLAN-CLOSE-04",
+  "attestation": {
+    "basis": "Independent assessment by the assigned native actor using the paired role files. The native return binds the SHA-256 of this exact file. The internal digest covers canonical UTF-8 JSON of all fields except canonical_content_sha256, with sorted keys, no formatting whitespace and unescaped Unicode.",
+    "signed_at": "2026-12-05T13:34:28+00:00",
+    "signed_by": "/root/gr_correspondence_close_assess"
+  },
+  "baseline": {
+    "executing_plan": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/completion/executing-plan-r3.json",
+      "sha256": "18eaed848e7ba124b25bab22cbdd82af3739da5b8383dcd570af69d56f101f90"
+    },
+    "finding": "I matched all six original requirement definitions, their acceptance and verification criteria, all six work items and their trace links against the approved TRD and r28. I checked their observed results against the terminal Task. The read-only plan owner's completion_findings and inspect_projection_drift returned empty lists.",
+    "preclose_plan": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/completion/preclose-r28.json",
+      "sha256": "a8b0c64ab4f68d9836021b0f9774964a9f2b0792abf6b04032002a05a2e2a157"
+    },
+    "trd": {
+      "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+      "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+    },
+    "trd_id": "TRD-20261205-43A4D879"
+  },
+  "canonical_content_sha256": "dda6568e64aa15da20e937bfe5cf8e201554bdab14ae22cdb50792ac6467b7cf",
+  "cycle": 4,
+  "goal_id": "GOAL-GR-RECOVERY-20261203",
+  "independent_checks": {
+    "editorial_and_governance": {
+      "distinct_native_study_actors": 11,
+      "explanation": "The reader and technical referee each returned an independent correction-specific pass for the exact article. The original round identified missing certificate traceability, ambiguous parameter history, insufficient distinction between a GR target and its affine lift, and unclear attribution of the axiom export and kernel replay. The revised edition resolves the four issues and clarifies physical reslicing. The original manager's final grant exposed zero participant-board posts. I traced the two material threads through the participants' signed records, native deliveries, current dispositions and terminal readback.",
+      "manager_science_acceptance": "CL-ACCEPT-SCIENCE-V1",
+      "material_dispositions": {
+        "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/editorial-material-dispositions-r2.json",
+        "sha256": "d797f3bcdcdd7586aed4ea873d5a7eb42302a509af7399faddaf7bf9a0400247"
+      },
+      "packet_references_reopened": 26,
+      "page_review": "I rendered the Git PDF and inspected every page. Both timing tables, the printed exact certificate on p. 11, the proof statement and bibliography on p. 12 were legible. Text blocks are inside page bounds. I observed no cropped entries, missing glyphs or overlaps.",
+      "pages_visually_inspected": 12,
+      "pdf_ref": {
+        "path": "Research/Problems/affine-clock-lift-correspondence/note.pdf",
+        "sha256": "7f075cfd25dbc16d06c6cdfe31ebf7994b9797ce1759311ddd265afee09b8546"
+      },
+      "retained_editorial_threads": [
+        "reader.reader_enclosure_r1",
+        "fidelity.fidelityr1"
+      ],
+      "sealed_candidate_reviews": [
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_contact-V1.json",
+          "sha256": "7e74952865d004da066188b0969922df0c0b40a20b3659959bff735c4a5f7f31"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_radar-V1.json",
+          "sha256": "a9222ee1be0b12b6edf4bd1ef27b949ccb09eba147d1dde840ae0f6404b017af"
+        }
+      ],
+      "verified_result_source_spans": 74
+    },
+    "independent_symbolic_challenges": {
+      "dependencies": [
+        "sympy==1.14.0",
+        "mpmath==1.3.0"
+      ],
+      "observations": {
+        "repeated_face_direction": {
+          "bias_at_r_1_over_10": "-2/25",
+          "estimated": "-4*(3*c**2 + 2*r**2)",
+          "exact_true_slope": "-12*c^2",
+          "opposite_loop_error_coefficient": "1/(4*r**3)"
+        },
+        "reslicing": {
+          "physical_residual_after_exact_shift": "0",
+          "reprepared_curl_change": [
+            "-2",
+            "4",
+            "0"
+          ]
+        },
+        "seed": {
+          "N": "28/5",
+          "V": "6",
+          "all_ten_Maxwell_variations": true,
+          "beta": "73/42000"
+        },
+        "signed_and_fixed": {
+          "fixed_phase_rescaled_det": "343/2048000",
+          "new_eta": "3/40",
+          "old_chart_det": "-2*eta**3/27",
+          "sheared_rescaled_determinants": [
+            "1/256000",
+            "0",
+            "-1/256000"
+          ]
+        }
+      },
+      "program": "\"\"\"Independent controls for the rotating-dust correspondence closeout. Requires SymPy 1.14.\"\"\"\nimport json\nimport sympy as s\n\nR = s.Rational\neye = s.eye\nM = s.Matrix\nx,y,z = s.symbols('x y z', real=True)\nxyz = (x,y,z)\ngrad = lambda f: M([s.diff(f,v) for v in xyz])\ncurl = lambda a: M([s.diff(a[(k+2)%3],xyz[(k+1)%3])-s.diff(a[(k+1)%3],xyz[(k+2)%3]) for k in range(3)])\ndef detstr(v):\n    return str(s.factor(v))\ndef zero(a):\n    return all(s.trigsimp(s.simplify(n))==0 for n in a)\ndef form_jet():\n    # Nonunit coordinate volume and a moving current, with genuine E and B.\n    C=M([[2,0,1,0],[0,1,0,1],[0,0,3,0],[0,0,0,1]])\n    G=C.T*s.diag(-1,1,1,1)*C\n    V=s.sqrt(-G.det());u=C.inv()*M([R(5,3),R(4,3),0,0]);U=G*u\n    rho,mu=R(7,3),R(5,2)\n    J=V*rho/mu*u;Y=rho*(G/2+U*U.T);d=s.sqrt(Y.det());W=(J.T*Y*J)[0]\n    assert (u.T*U)[0]==-1\n    pi=mu**2*W/(4*d)*(Y.inv()-2*J*J.T/W)\n    assert pi==V*G.inv() and -mu**2*Y*J/(2*d)==mu*U and -mu*W/(2*d)==-V*rho/mu\n    F0=s.zeros(4)\n    F0[0,2]=R(1,50);F0[2,0]=-F0[0,2];F0[1,2]=R(1,100);F0[2,1]=-F0[1,2]\n    F=C.T*F0*C;Gi=G.inv()\n    Fsq=-s.trace(Gi*F*Gi*F)\n    T=F*Gi*F.T-G*Fsq/4; beta=2*(u.T*T*u)[0]/rho\n    assert s.trace(Gi*T)==0 and 0<beta<R(1,16)\n    for i in range(4):\n        for j in range(i,4):\n            H=s.zeros(4);H[i,j]=H[j,i]=1\n            deriv=(4*s.trace(H*F*pi*F)-s.trace(pi.inv()*H)*s.trace(pi*F*pi*F))/(4*V)\n            assert s.simplify(deriv+s.trace(T*H))==0\n    return {'V':str(V),'N':str(V*rho/mu),'beta':str(beta),'all_ten_Maxwell_variations':True}\ndef section():\n    m,w=3,2\n    q,p=x,y;mu=m+(p**2+w**2*q**2)/2\n    theta=x**2+y*z\n    B=-(grad(theta)+p*grad(q))/mu\n    f=z+x*y;pt=(p*s.cos(-w*f)-w*q*s.sin(-w*f));qt=(q*s.cos(-w*f)+p*s.sin(-w*f)/w)\n    D=-mu*B-p*grad(q);Dp=-mu*(B+grad(f))-pt*grad(qt)\n    correction=(pt*qt-p*q)/2+m*f\n    assert zero(D-grad(theta)) and zero(Dp-D+grad(correction))\n    # Keeping the old numbers when resetting the section gives dD' - dD = -dmu wedge df.\n    rep=-mu*(B+grad(f))-p*grad(q)\n    discrepancy=curl(rep-D).subs({x:1,y:2,z:0})\n    assert zero(discrepancy+grad(mu).cross(grad(f)).subs({x:1,y:2,z:0}))\n    assert discrepancy!=s.zeros(3,1)\n    return {'physical_residual_after_exact_shift':'0','reprepared_curl_change':[str(a) for a in discrepancy]}\ndef rotated():\n    eta=s.symbols('eta')\n    K=-eye(3);K[0,2]=K[2,0]=eta*s.sin(y)*(1-s.cos(z));K[1,2]=K[2,1]=-eta*s.sin(x)*(1-s.cos(z))\n    P=M([sum(s.diff(K[i,j],xyz[j]) for j in range(3))-s.diff(s.trace(K),xyz[i]) for i in range(3)])\n    E=(s.trace(K)**2-s.trace(K*K))/2\n    assert zero(P-eta*s.sin(z)*M([s.sin(y),-s.sin(x),0]))\n    assert s.expand(E-3+eta**2*(s.sin(x)**2+s.sin(y)**2)*(1-s.cos(z))**2)==0\n    center={x:0,y:0,z:0}\n    B=P/s.sqrt(E**2-P.dot(P))\n    # Compute the two-jet from the genuine constrained dust without differentiating a prescribed jet.\n    B2=M([sum(s.diff(v,vi,vj).subs(center)*vi*vj/2 for vi in xyz for vj in xyz) for v in B])\n    A=curl(B2).jacobian(xyz);assert A==eta*s.diag(1,1,-2)/3\n    # Shear the chart, rescale the volume by a positive nonconstant scalar on a small box.\n    S=M([[1,0,1],[0,1,1],[0,0,1]]);new=M(xyz);old=S.inv()*new\n    Bshear=S.inv().T*B2.subs(dict(zip(xyz,old)),simultaneous=True)\n    X=curl(Bshear)/(2+x+x*y)\n    J=X.jacobian(xyz).subs(center)\n    assert J==S*A*S.inv()/2\n    a=R(3,40);assert J.det().subs(eta,a)==-R(1,256000) and J.det().subs(eta,-a)==R(1,256000)\n    # Fixed preparation of constant positive energy with another spatially varying phase.\n    omega=2;psi=2*x-y+2*z;q=s.sin(psi)/omega;p=s.cos(psi);mu=R(7,2)\n    h=(psi/2+s.sin(2*psi)/4)/omega\n    phase=s.symbols('phase',real=True)\n    def phase_simplified(a):\n        return s.trigsimp(a.subs(y,2*x+2*z-phase))\n    assert all(phase_simplified(a)==0 for a in p*grad(q)-grad(h))\n    ell1,ell2=-mu*B2[0],-mu*B2[1]\n    assert all(phase_simplified(a)==0 for a in grad(-h)+p*grad(q)+ell1*grad(x)+ell2*grad(y)+mu*B2)\n    fixed_det=(-mu*J).det().subs(eta,a);assert fixed_det==R(343,2048000)\n    return {'new_eta':str(a),'old_chart_det':detstr(A.det()),'sheared_rescaled_determinants':[detstr(J.det().subs(eta,g)) for g in (-a,0,a)],'fixed_phase_rescaled_det':str(fixed_det)}\ndef repeated_tangent():\n    c,r,delta=s.symbols('c r delta',real=True,nonzero=True)\n    # B=x^4 dz, normal y and displacement x: the face average and translation both sample x.\n    offset=lambda center:2*r*((center-r)**4-(center+r)**4)\n    estimated=s.factor((offset(c+r)-offset(c-r))/(8*r**3))\n    assert s.simplify(estimated+12*c*c)==-8*r*r\n    noisy=s.factor(((offset(c+r)+delta)-(offset(c-r)-delta))/(8*r**3))\n    assert s.simplify(noisy-estimated)==delta/(4*r**3)\n    assert abs((-8*r*r).subs(r,R(1,10)))<24*R(1,10)**2/2\n    return {'exact_true_slope':'-12*c^2','estimated':str(estimated),'bias_at_r_1_over_10':'-2/25','opposite_loop_error_coefficient':str(s.factor((noisy-estimated)/delta))}\nprint(json.dumps({'seed':form_jet(),'reslicing':section(),'signed_and_fixed':rotated(),'repeated_face_direction':repeated_tangent()},sort_keys=True))",
+      "program_sha256": "c7107f66d77c4a5462e5a961b3f0695e6bdccdc72bcf9d2dc9699d6e74edaf62",
+      "result": "pass",
+      "scope": "The seed identities, all ten stress variations, physical versus numerical reslicing, constrained signed two-jets, altered fixed phase and the repeated-tangent face calculation were derived independently of the package's reproduction program. The face test is a kinematic estimator control. The signed dust is an actual constrained target. The independent two-pair substitution uses its two-jet, while the source construction holds for the full local one-form."
+    },
+    "lean": {
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+          "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-final-6a1d32bd5891/formal-check.json",
+          "sha256": "e6a048bad6b304c69da3eba2f19e6f96aabe5279653da0f7eba8c1a4fe906a54"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/weighted-jet-correspondence.json",
+          "sha256": "1030ba8fe814320d4567692b660cd0b53e2ceffb70a8433acd128e2004aa4630"
+        }
+      ],
+      "replay": {
+        "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "module": "AEtherFlow.Finite.ClockLiftCorrespondence",
+        "object_sha256": "c655ce60aab4363bb2c8f120ee781623a59a6a4f857721c2f24912f7bd1e6e7a",
+        "operations": [
+          {
+            "argv": [
+              "lean",
+              "-o",
+              "AEtherFlow/Finite/ClockLiftCorrespondence.olean",
+              "AEtherFlow/Finite/ClockLiftCorrespondence.lean"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "AEtherFlow/Finite/ClockLiftCorrespondence.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\nAEtherFlow/Finite/ClockLiftCorrespondence.lean:82:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+          },
+          {
+            "argv": [
+              "lean",
+              "Consumer.lean"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": "'AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+          },
+          {
+            "argv": [
+              "leanchecker",
+              "--fresh",
+              "AEtherFlow.Finite.ClockLiftCorrespondence"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        ],
+        "scope": "Finite real-coordinate product-rule determinant at a zero.",
+        "source_sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50",
+        "toolchain": "4.34.0"
+      },
+      "scope": "The fresh kernel accepted the finite real-coordinate weighted alternating-product determinant implication at a true zero. The consumer reports propext, Classical.choice and Quot.sound. The compiler emitted a deprecated-import warning and one tactic-linter warning. Einstein existence, smooth lift construction and the sensing law have separate analytic arguments."
+    },
+    "local_delivery": {
+      "external_destination": null,
+      "graph_nodes": 9,
+      "local_knowledge_commit": "e458aaba332712b999fc3bfaaeddda23deb43ae1",
+      "result_ids": [
+        "clock-lift-affine-map",
+        "clock-lift-free",
+        "clock-lift-fixed",
+        "clock-lift-signed-data",
+        "clock-lift-weighted-jet",
+        "clock-lift-label-extension",
+        "clock-lift-loop-protocol",
+        "clock-lift-cutoff",
+        "clock-lift-resolution"
+      ],
+      "scope": "I compared the archived manifest and the nine current wiki files to the graph publication receipt and verified each published locator against the correct source blob. The ordinary source-knowledge and registered-research reviews have distinct owners. Local source, graph, wiki and knowledge delivery are verified.",
+      "source_commit": "9ca097578247680d9c4602a4e1099fae4ddc1d35",
+      "wiki_pages": 9,
+      "wiki_source_locators_checked": 35
+    },
+    "local_existence_reference": {
+      "application": "The local wave-gauge result applies to smooth timelike dust initial data satisfying the constraints, with Sobolev index s > n/2+2. The signed torus data are smooth, positive and timelike. A solution of that GR initial-value problem may fail the affine material lift criterion.",
+      "authors": "Y. Choquet-Bruhat and H. Friedrich",
+      "locator": "Theorem 2.1 and Corollary 2.2, p. 5",
+      "url": "https://arxiv.org/pdf/gr-qc/0605096#page=5"
+    },
+    "published_source_replay": {
+      "blobs_checked": 31,
+      "edge_scope": "The exact cutoff comparison counts 12 axis and 60 exterior edge traversals for the stated geometry. A single original lift across a transition annulus or the entire array remains open. The reported times are model predictions for calibrated apparatus.",
+      "exact_certificates": {
+        "cutoff_third_derivative_lower": "146689/13824",
+        "per_loop_error": "1/100000000",
+        "printed_table": [
+          {
+            "K2_upper": "0.010421",
+            "K3_upper": "0.083369",
+            "distance_upper": "0.001232",
+            "r": "1/16",
+            "rank_lower": "0.04038"
+          },
+          {
+            "K2_upper": "0.020870",
+            "K3_upper": "0.083570",
+            "distance_upper": "0.010161",
+            "r": "1/8",
+            "rank_lower": "0.03749"
+          }
+        ],
+        "rational_certificates": [
+          {
+            "K2": "26050873/2500000000",
+            "K3": "833683299/10000000000",
+            "ball_variation": "610209/2500000000",
+            "center_error": "248643/10000000000",
+            "central_derivative_error": "40563/78125000",
+            "eta": "-1/8",
+            "in_original_signed_file": true,
+            "phase": "synthetic constrained reference",
+            "r": "1/16",
+            "sampling_half_width": "1/8",
+            "singular_value_floor": "302881277/7500000000",
+            "zero_displacement_upper": "2462777/2000000000"
+          },
+          {
+            "K2": "0",
+            "K3": "0",
+            "ball_variation": "0",
+            "center_error": "7/6250000",
+            "central_derivative_error": "12/390625",
+            "eta": "0",
+            "in_original_signed_file": true,
+            "phase": "synthetic constrained reference",
+            "r": "1/16",
+            "sampling_half_width": "1/8",
+            "singular_value_floor": null,
+            "zero_displacement_upper": null
+          },
+          {
+            "K2": "26050873/2500000000",
+            "K3": "833683299/10000000000",
+            "ball_variation": "610209/2500000000",
+            "center_error": "248643/10000000000",
+            "central_derivative_error": "40563/78125000",
+            "eta": "1/8",
+            "in_original_signed_file": true,
+            "phase": "synthetic constrained reference",
+            "r": "1/16",
+            "sampling_half_width": "1/8",
+            "singular_value_floor": "302881277/7500000000",
+            "zero_displacement_upper": "2462777/2000000000"
+          },
+          {
+            "K2": "104349067/5000000000",
+            "K3": "208922833/2500000000",
+            "ball_variation": "610209/2500000000",
+            "center_error": "1904997/10000000000",
+            "central_derivative_error": "4906229/2500000000",
+            "eta": "-1/8",
+            "in_original_signed_file": false,
+            "phase": "synthetic constrained reference",
+            "r": "1/8",
+            "sampling_half_width": "1/4",
+            "singular_value_floor": "281231999/7500000000",
+            "zero_displacement_upper": "12700793/1250000000"
+          },
+          {
+            "K2": "0",
+            "K3": "0",
+            "ball_variation": "0",
+            "center_error": "7/25000000",
+            "central_derivative_error": "3/781250",
+            "eta": "0",
+            "in_original_signed_file": false,
+            "phase": "synthetic constrained reference",
+            "r": "1/8",
+            "sampling_half_width": "1/4",
+            "singular_value_floor": null,
+            "zero_displacement_upper": null
+          },
+          {
+            "K2": "104349067/5000000000",
+            "K3": "208922833/2500000000",
+            "ball_variation": "610209/2500000000",
+            "center_error": "1904997/10000000000",
+            "central_derivative_error": "4906229/2500000000",
+            "eta": "1/8",
+            "in_original_signed_file": true,
+            "phase": "synthetic constrained reference",
+            "r": "1/8",
+            "sampling_half_width": "1/4",
+            "singular_value_floor": "281231999/7500000000",
+            "zero_displacement_upper": "12700793/1250000000"
+          }
+        ],
+        "search_radius": "1/32"
+      },
+      "method": "Exported the 31 selected blobs from Git into an empty temporary tree and matched every blob to its selection SHA-256. Launched each calculation from that tree. The ordinary, symbolic and certificate-only rational outputs agreed with the committed certificate.",
+      "outputs": [
+        {
+          "exit": 0,
+          "operation": "project Python -I -B reproduce.py",
+          "stdout_sha256": "1f2df31149c4a1d360f6109246bafc8d11e216fea92a0f0bb334dda711f706f6"
+        },
+        {
+          "exit": 0,
+          "operation": "project Python -I -B reproduce.py --certificate",
+          "stdout_sha256": "2585504d9c7be12ec69bed878899495c5ccc05ba279079a3a579ee35531c1d00"
+        },
+        {
+          "exit": 0,
+          "operation": "offline uv run with sympy==1.14.0 and mpmath==1.3.0, python -I -B reproduce.py --symbolic",
+          "stdout_sha256": "44ef3db08434ea2f2a500667344925d20d818d4c2ce9538cbbee4207338b2c9f"
+        },
+        {
+          "exit": 0,
+          "operation": "project Python -I -B lean/replay.py <qualified project root>",
+          "stdout_sha256": "da7e75189c5dc64bbc73d4569215d077f932a2607d9d2e567485ed425e5e3b3d"
+        }
+      ],
+      "source_commit": "9ca097578247680d9c4602a4e1099fae4ddc1d35"
+    }
+  },
+  "kind": "independent_plan_completion_assessment",
+  "mandatory_defects": [],
+  "packet": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/completion/assessment-packet-r28.json",
+    "sha256": "0d19f5e931e75bfe48c1a3c8ca8de2d35d110dadb979c50d47d003832e6bba8d"
+  },
+  "plan_id": "PLAN-20261205-58EDBB33",
+  "plan_revision": 28,
+  "plan_sha256": "a8b0c64ab4f68d9836021b0f9774964a9f2b0792abf6b04032002a05a2e2a157",
+  "programme_context": {
+    "evidence": [
+      {
+        "path": "GOALS/GOAL-GR-RECOVERY-20261203/mandate.json",
+        "sha256": "3faa0cb01464dd69e405cdb0f61b07c276672fe13a4519d95041f071541d7220"
+      },
+      {
+        "path": "Research/gr-recovery-brief.md",
+        "sha256": "2940779bc085bb39c70d834d8e5fa606e76d32aa984eb1a99c65037215d4ccc2"
+      },
+      {
+        "path": "Evidence/GOAL-GR-RECOVERY-20261203/programme-evidence/versions-and-rejection-tests.json",
+        "sha256": "1d7c0a01a60d9c648388e2fb0948fd22f03e9853843174e2eb8ae613a90ac02f"
+      }
+    ],
+    "finding": "This plan tests correspondence on the stated local matter branch. It gives an explicit obstruction, a motivated material revision with conserved commitments, and observational rejection conditions. I validated the sources of the supplied six-entry version crosswalk. Its exploratory strong-field alternative remains preliminary. An independent assessment of the cumulative programme requires its full set of studies. The present result leaves empirical validation, general strong fields, vacuum interfaces, post-caustic flow and global clock extensions open.",
+    "historical_foundation_ranges": 3,
+    "primary_crosswalk_ranges": 18,
+    "verified_version_entries": 6
+  },
+  "requirements": {
+    "REQ-001": {
+      "assessment": "The Legendre density fixes the Lorentz metric and its normalized scale. Its connection equation gives the Levi-Civita connection. On the positive-density, single-stream, pre-caustic branch with β ≤ β* < 1/16, the inverse seed and number current return the source equations when the material contact holds. The oscillator calibrates proper time wherever its amplitude is nonzero, the neutral dust is geodesic, and the weak Maxwell characteristics use the metric light cone. Gauge shifts and passive relabeling preserve the declared readings. A change of oscillator energy can change measured particle flux at the same geometry. My sheared moving-current calculation checked the seed and all ten independent Maxwell variations at rational nonzero field.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/correspondence.json",
+          "sha256": "08df2823b8c9ccba9d36f2b7e89f112c24aa295b919c5d13c188db5aa4560968"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/results.json",
+          "sha256": "8c7b0571150c8f04d48033ed0b3b47db22596547bb67d140d5adf322fc23edf5"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/reproduce.py",
+          "sha256": "294c4eef78e9d661d9b0cf37aa9876bdd2235315d9f3805c3d074e8e9ac16a0b"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_contact-V1.json",
+          "sha256": "7e74952865d004da066188b0969922df0c0b40a20b3659959bff735c4a5f7f31"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "REQ-002": {
+      "assessment": "The smooth oscillator disk chart includes the state q=p=0. A freely chosen original lift exists locally exactly when dB admits two smooth exact factors throughout a neighborhood. Prescribing q₀,p₀ leaves the section potential θ₀ free and gives the zero-pair criterion dD=0 for D=−μB−p₀dq₀. Transport propagates contact and number conservation. With a position-dependent energy I found an exactly closed change of D for physical reslicing and an explicit nonzero change of dD when the old numerical readings were imposed on the new slice.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/clock_controls.py",
+          "sha256": "a75b73cce6764d9a44b73285253a9f202059eaa2d56fe8edc46ee5e04418a0a3"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/reslicing.py",
+          "sha256": "8d489690457ca6ae55d9ca0073e6f57c9ed6d9a3f945c8f8155ebee0cc4808f4"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/claim-map.json",
+          "sha256": "3251b4d13cc7a047084e29d24f918e70d2c7c47b813857bf24780e99cecd5160"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_contact-V1.json",
+          "sha256": "7e74952865d004da066188b0969922df0c0b40a20b3659959bff735c4a5f7f31"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "REQ-003": {
+      "assessment": "The torus Hamiltonian and momentum constraints yield E≥23/8, |P|²≤1/32 and positive timelike dust. The local Einstein–dust development theorem applies to these smooth constrained data. With B=P/√(E²−|P|²), my independent two-jet recovers DX=(η/3)diag(1,1,−2) at the origin. Either nonzero sign excludes every smooth original lift on a neighborhood. The zero control has B=0 and admits a running oscillator. The rank at a true zero survives a change of chart, smooth nonvanishing volume rescaling and physical reslicing. The article credits Graham and Henyey and states the one-way scope of the determinant test.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/reproduce.py",
+          "sha256": "294c4eef78e9d661d9b0cf37aa9876bdd2235315d9f3805c3d074e8e9ac16a0b"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/cutoff_symbolic.py",
+          "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+          "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/weighted-jet-correspondence.json",
+          "sha256": "1030ba8fe814320d4567692b660cd0b53e2ceffb70a8433acd128e2004aa4630"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-final-6a1d32bd5891/formal-check.json",
+          "sha256": "e6a048bad6b304c69da3eba2f19e6f96aabe5279653da0f7eba8c1a4fe906a54"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "REQ-004": {
+      "assessment": "For the particular added term J·Σℓᵢdσᵢ, the local constructions give one transported pair for arbitrary freely prepared clocks and two for arbitrary prescribed q₀,p₀. The original signed target rules out zero in the free case. On that same target my independent positive-energy varying phase had μ=7/2 and dD=−μdB. Its nondegenerate zero excludes one added pair; the two-pair contact substitution vanishes. Transport and fixed-current variation preserve stress, geodesic motion, phase evolution and number flux as specified. The article gives both the reason for changing the material premise and observations that would reject it.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/results.json",
+          "sha256": "8c7b0571150c8f04d48033ed0b3b47db22596547bb67d140d5adf322fc23edf5"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/clock_controls.py",
+          "sha256": "a75b73cce6764d9a44b73285253a9f202059eaa2d56fe8edc46ee5e04418a0a3"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-SENIOR-SCIENCE-V1.json",
+          "sha256": "4b50ba62142bcf5bb085cc30466119d0690f28bb59de6a6c57729a1e343a9c23"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/programme-evidence/versions-and-rejection-tests.json",
+          "sha256": "1d7c0a01a60d9c648388e2fb0948fd22f03e9853843174e2eb8ae613a90ac02f"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "REQ-005": {
+      "assessment": "Neighboring light exchanges measure circulation of B. Eighteen signed face offsets at each radius estimate all nine components of the rotation derivative, with an explicit timing and regularity allowance. For the two nonzero reference signs the certified least-singular-value floors are 302881277/7500000000 at r=1/16 and 281231999/7500000000 at r=1/8. Both zero controls correctly leave rank uncertified. The smooth constrained competitor gives the same finite readings with a different central derivative and an inner lift. The finite inference relies on independent timing, derivative and zero-location information. A fresh exact four-edge example with repeated tangent coordinate reproduced the stated error scaling.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/timing_enclosure.py",
+          "sha256": "5c3b3481548b5995f373225170c6818a6c6a4344918bfcb2068526b37ce41fa5"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/cutoff_symbolic.py",
+          "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/interval-certificate.json",
+          "sha256": "2585504d9c7be12ec69bed878899495c5ccc05ba279079a3a579ee35531c1d00"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_radar-V1.json",
+          "sha256": "a9222ee1be0b12b6edf4bd1ef27b949ccb09eba147d1dde840ae0f6404b017af"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/correspondence.json",
+          "sha256": "08df2823b8c9ccba9d36f2b7e89f112c24aa295b919c5d13c188db5aa4560968"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "REQ-006": {
+      "assessment": "I traced two distinct candidate reviews, the senior disposition, the separate finite target and proof, and both independent editorial assessments of r2. All current material issues were resolved. I replayed the detached source, matched the exact registered results to the reviewed article, and checked the nine locally published graph/wiki findings and the ordinary knowledge follow-up at its Git commit. The manager finished TASK-20261205-BEB6E71F r96, with six delivered criteria. The Director retains the plan disposition.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/delivery.json",
+          "sha256": "a61dd31788b385906c3ce4258d12587d423b2935abe5861e317fe83e0331b247"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-SENIOR-SCIENCE-V1.json",
+          "sha256": "4b50ba62142bcf5bb085cc30466119d0690f28bb59de6a6c57729a1e343a9c23"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/independent-reader/edition-2/reader-handoff.json",
+          "sha256": "960cea929ae4c4f80b5cfd8a0c6209fd8f48dcddd0fc194060e1fd46b5c829f2"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/independent-fidelity/edition-2/fidelity-handoff.json",
+          "sha256": "d224e4b027e4a4a9dcd274d384431b7945a34c1e2ff18184c63216d0181bb1bf"
+        },
+        {
+          "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-final-6a1d32bd5891/formal-check.json",
+          "sha256": "e6a048bad6b304c69da3eba2f19e6f96aabe5279653da0f7eba8c1a4fe906a54"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/task.json",
+          "sha256": "2a9803919371ef2a1098ffb3c20573fd597d3c47976830d13e980cec4217c067"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/responses/Task-Response-0095-2026-12-05T06-00-03-07-00.md",
+          "sha256": "63aec7619409655a70597e984e012e4723439068421f9f44f91b1fead6410689"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/local-article-publication.json",
+          "sha256": "932ea360a5286d2ca202cb7e2cd2171783a4e2d54d4650ab480197a063160560"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/knowledge/ordinary/source-knowledge-completion.json",
+          "sha256": "7c16b4417e4028766975a53123da8a46864f172ae9847dc75282403ff7a26324"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    }
+  },
+  "role": "project-sub-agent",
+  "role_sha256": "fbea91bafacc0dec9b18bbc770af7032c74af25510e8c1f78113c5fd4a9222d5",
+  "schema_version": 1,
+  "source_commit": "9ca097578247680d9c4602a4e1099fae4ddc1d35",
+  "task_id": "TASK-20261205-BEB6E71F",
+  "task_revision": 96,
+  "task_sha256": "2a9803919371ef2a1098ffb3c20573fd597d3c47976830d13e980cec4217c067",
+  "verdict": "pass",
+  "work_items": {
+    "TASK-001": {
+      "assessment": "I followed the forward variation and the inverse substitution in the source, then recomputed the moving seed, mass and current derivatives and stress variation in a non-orthonormal chart with proper volume 6 and weak crossed electric and magnetic fields. These checks give π=Vg⁻¹, ∂ⱼL₀=μU and ∂μL₀=−28/5 with β=73/42000. I checked how the light, running phase and number-flux observables identify the stated freedoms.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/source-evidence.json",
+          "sha256": "19490012c9c648c520e442628d08ce2fc3441be7558ea9785abe3f9b99ee3e25"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/claim-map.json",
+          "sha256": "3251b4d13cc7a047084e29d24f918e70d2c7c47b813857bf24780e99cecd5160"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/scientific-acceptance-inspection.json",
+          "sha256": "a25e5a45e11843bb10eb5d572f33ba567e232885fb598bd7aaa32e2126981cb3"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "TASK-002": {
+      "assessment": "I checked both directions of the smooth disk transformation and its contraction argument on the flow tube. I replayed the clock and fixed-preparation controls and separately evaluated q₀=x, p₀=y with τ′=τ+z+xy. Physical transport leaves dD invariant. Resetting the numerical readings changes the dual of dD by (−2,4,0) at (1,2,0). This distinguishes changes of section and changes of physical preparation, even where the energy varies.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/reslicing.py",
+          "sha256": "8d489690457ca6ae55d9ca0073e6f57c9ed6d9a3f945c8f8155ebee0cc4808f4"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/clock_controls.py",
+          "sha256": "a75b73cce6764d9a44b73285253a9f202059eaa2d56fe8edc46ee5e04418a0a3"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-committed-source-readback.json",
+          "sha256": "586c3b5fb2bade3570466c8223fd26a6dbd0732d803f1bc88345118d7204acc5"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "TASK-003": {
+      "assessment": "Starting with the extrinsic curvature, I recomputed E, P and the marked two-jet of P/√(E²−|P|²). In a sheared chart with nonconstant volume factor equal to 2 at the origin, the determinants for η=−3/40,0,+3/40 were +1/256000, 0 and −1/256000. I checked the positivity bounds, the local development hypothesis and the explicit running zero-parameter control. The fresh Lean kernel replay checks the finite weighted product-rule obstruction.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/cutoff_symbolic.py",
+          "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/proof-evidence.json",
+          "sha256": "af764e518b8309042a5404bd247bf184d8a86dc54aaff6f362f345fcdd546cd7"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+          "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/formal-proof-replay-2e2a712cd8b1.json",
+          "sha256": "e29dcd6db26afe89d9958c7f841a6963253ed61322b56cde4d0eb6266c589e9f"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/lean/weighted-jet-result.json",
+          "sha256": "f55279a46c7996ede9356d20c67a01a426ca8cf773d50cda159e3c8cf7e68a02"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "TASK-004": {
+      "assessment": "The added pair equations advect both labels and introduce no direct metric stress. Componentwise integration constructs the universal upper bounds. I used a different prescribed phase 2x−y+2z and the same signed dust, verified p₀dq₀ is exact and obtained a fixed-preparation determinant +343/2048000 at η=3/40 in the rescaled chart. I checked the two-pair cancellation on the derived two-jet. The article supplies its full one-form identity for the same fixed readings and number current.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/source-evidence.json",
+          "sha256": "19490012c9c648c520e442628d08ce2fc3441be7558ea9785abe3f9b99ee3e25"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_contact-V1.json",
+          "sha256": "7e74952865d004da066188b0969922df0c0b40a20b3659959bff735c4a5f7f31"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-SENIOR-SCIENCE-V1.json",
+          "sha256": "4b50ba62142bcf5bb085cc30466119d0690f28bb59de6a6c57729a1e343a9c23"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/programme-evidence/versions-and-rejection-tests.json",
+          "sha256": "1d7c0a01a60d9c648388e2fb0948fd22f03e9853843174e2eb8ae613a90ac02f"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "TASK-005": {
+      "assessment": "I replayed the full interval output, including both radii, both nonzero signs and zero. The published rational output matched the certificate exactly. On an independent kinematic test B=x⁴dz, averaging and displacing in x gave slope bias −8r² and extremal timing-error contribution δ/(4r³). The constrained cutoff comparison gives the same 18 ideal offsets per radius. At |η|=r=1/8 it needs K₃≥146689/13824, while the original has K₃≤208922833/2500000000. I checked the distinction between an inner-lift example and a single lift across its annulus.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+          "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/timing_enclosure.py",
+          "sha256": "5c3b3481548b5995f373225170c6818a6c6a4344918bfcb2068526b37ce41fa5"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/interval-certificate.json",
+          "sha256": "2585504d9c7be12ec69bed878899495c5ccc05ba279079a3a579ee35531c1d00"
+        },
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/calculations/cutoff_symbolic.py",
+          "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+        },
+        {
+          "path": "Tasks/Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/artifacts/orchestration/CL-FINDINGS-review_radar-V1.json",
+          "sha256": "a9222ee1be0b12b6edf4bd1ef27b949ccb09eba147d1dde840ae0f6404b017af"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/corrected-article-replay-r2.json",
+          "sha256": "c382dcaa8460e8450c52643746084a5f5f7a0ff7013f0f79a7c8bdf6b8033aae"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    },
+    "TASK-006": {
+      "assessment": "I checked all 31 selected Git blobs, replayed the calculations and fresh formal consumer, inspected every corrected PDF page, and verified the current reader and technical dispositions. I matched each of nine wiki page hashes to the publication manifest and traversed the 35 source locators in the published graph to the selected Git source. Nine registered results and the accompanying local knowledge follow-up have the expected owners and source commit. The publication receipt records local delivery.",
+      "evidence": [
+        {
+          "path": "Research/Problems/affine-clock-lift-correspondence/note.pdf",
+          "sha256": "7f075cfd25dbc16d06c6cdfe31ebf7994b9797ce1759311ddd265afee09b8546"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/editorial-material-dispositions-r2.json",
+          "sha256": "d797f3bcdcdd7586aed4ea873d5a7eb42302a509af7399faddaf7bf9a0400247"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/terminal-collaboration-readback.json",
+          "sha256": "8ae32a2541f42ba5d53d86c617522d3ae8b66123bad405820533e95ef6cab835"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/independent-reader/edition-2/reader-handoff.json",
+          "sha256": "960cea929ae4c4f80b5cfd8a0c6209fd8f48dcddd0fc194060e1fd46b5c829f2"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/independent-fidelity/edition-2/fidelity-handoff.json",
+          "sha256": "d224e4b027e4a4a9dcd274d384431b7945a34c1e2ff18184c63216d0181bb1bf"
+        },
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/terminal-delivery.json",
+          "sha256": "8195c85111bdfcbacdde7fe72fab9ce8933dc67b0dc9586cde8cc7c54ef050b6"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/accepted-article-source-selection.json",
+          "sha256": "93d136bef97389334cb4f9d0afba72a81d75a85a9c6c0e07b92cc4a1717f9bab"
+        },
+        {
+          "path": "control_records/ontology/receipts/ONTOP-article-19726ca5ab4bea7b828f3167594801861d965c580cff9d18.json",
+          "sha256": "04dfa58c774db20e56aa93a8318c28154eb44115fb521c160d9b58d710894e19"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/completion/wiki-manifest-at-publication.json",
+          "sha256": "bb422067757f1e2e1940b649273208cea21c7c2b7ceb3b2d0ae61ed7fd8131d7"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/knowledge/ordinary/source-knowledge-completion.json",
+          "sha256": "7c16b4417e4028766975a53123da8a46864f172ae9847dc75282403ff7a26324"
+        }
+      ],
+      "result": "pass",
+      "status": "passed"
+    }
+  }
+}

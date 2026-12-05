@@ -1,0 +1,273 @@
+{
+  "additional_control": "Particle density together with only the projective magnetic direction introduces a stationary degeneracy at pure magnetic b = 3/5. At that point the original stationary Hessian is nonsingular.",
+  "author": "Project Director",
+  "checked_system": "At the stationary seed and zero multiplier, M is minus the transpose of the seed-momentum derivative times the fixed-field curvature derivative. Off-diagonal entries carry weight two in the dual momentum. C is the derivative of the observer covector at fixed current, effective mass and covariant F. The test matrix has block rows (M, -C transpose) and (C, 0).",
+  "detached_run_identical": true,
+  "detached_stdout_sha256": "265747348c0eebd048e230292c7208a895e6de1a7fa916a19a1f6c6ad7cc31b3",
+  "goal_id": "GOAL-GR-RECOVERY-20261203",
+  "observed_consequence": "The exact bordered determinants are nonzero along both tested nonzero magnetic and null-field amplitude families. This includes the rank-nine null-field fold and the two marked pure magnetic rank losses. A pure electric preparation gives a singular bordered matrix even on the regular weak original chart.",
+  "observer_definition": {
+    "source": "L. Antón et al., Numerical 3+1 general relativistic magnetohydrodynamics, section 2.2, equations 6–8.",
+    "url": "https://arxiv.org/pdf/astro-ph/0506063#page=3",
+    "use": "General observer decomposition and the volume-form dual. The calculation uses neutral dust and the Maxwell field of the selected affine action."
+  },
+  "original_criterion": "c5-obstruction-revision",
+  "parameter": "zeta is 2 lambda f squared / rho at the marked event. In the normalized pure magnetic family it is twice the magnetic bias b. In the null family it equals the dust-frame bias beta. The unit field derivative divides the physical covector by fixed nonzero amplitude f.",
+  "previous_preliminary_comparisons": [
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/partial-fold-action/density-coordinate-control.json",
+      "sha256": "156b2a748a0a10d324a7347fcd090f86a4cbb7f226fbaccd55f00538c301a5b8"
+    },
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/partial-fold-action/magnetic-boundary-control.json",
+      "sha256": "96038a504f7486af0c1cd50114c9bda181c816b2e0dfbaf81699b7624b17c4a1"
+    }
+  ],
+  "program": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/partial-fold-action/magnetic_covector.py",
+    "sha256": "0ec3799e4836f6f3de73d595efd4989dcd927fe2206cdcf98ea704629a7a6bc8"
+  },
+  "proposed_readout": "At positive current use the covector formed by contracting the observer velocity into the metric Hodge dual of the fixed electromagnetic two-form. It belongs to the three-dimensional annihilator of the current.",
+  "question": "Can the three independent components of the magnetic field measured by the material observer recover lost curvature information without choosing a transverse frame?",
+  "questions_for_review": [
+    "Does the constrained stationary value on an independent covector in the annihilator of J give the same Euler equations when the multiplier vanishes, including variations of J and the Maxwell potential?",
+    "Which further field configurations or histories are covered, and where is another chart necessary?",
+    "What additional data would a physical observer need to measure this covector on the two curvature sheets?"
+  ],
+  "results": {
+    "all_coordinate_derivatives_and_covariance_checks": "passed",
+    "families": {
+      "electric": {
+        "at_field_weight_one_sixteenth": [
+          10,
+          12
+        ],
+        "normalized_readout_rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "normalized_three_component_determinant": "0",
+        "readout_jacobian_rank": 2,
+        "stationary_hessian_determinant": "(zeta - 2)**3*(zeta + 1)*(zeta + 2)**6/4096"
+      },
+      "magnetic": {
+        "magnetic_bias_controls": {
+          "at_one": [
+            8,
+            13
+          ],
+          "at_one_half": [
+            9,
+            13
+          ],
+          "at_three_fifths_original_and_count_direction_ranks": [
+            10,
+            12
+          ],
+          "count_and_direction_determinant": "(b + 1)**6*(5*b - 3)/16",
+          "direction_only_determinant": "(b + 1)**7*(2*b - 1)/8"
+        },
+        "normalized_readout_rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "normalized_three_component_determinant": "-3*(zeta + 2)**7/2048",
+        "readout_jacobian_rank": 3,
+        "seven_coordinate_Hessian_check": "passed",
+        "stationary_hessian_determinant": "(zeta - 2)**2*(zeta - 1)*(zeta + 2)**7/4096"
+      },
+      "null": {
+        "at_null_fold": {
+          "base_and_extended_ranks": [
+            9,
+            13
+          ],
+          "determinant": "-99/4 - 35*sqrt(2)/2",
+          "normalized_magnetic_covector_change_on_kernel": [
+            "0",
+            "-3 - 2*sqrt(2)",
+            "0"
+          ]
+        },
+        "normalized_readout_rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "normalized_three_component_determinant": "-(2*zeta + 1)*(5*zeta**2 + 14*zeta + 5)/8",
+        "readout_jacobian_rank": 3,
+        "seven_coordinate_Hessian_check": "passed",
+        "stationary_hessian_determinant": "(2*zeta + 1)*(zeta**2 - 2*zeta - 1)/8"
+      }
+    },
+    "fixed_covariant_field": true,
+    "independent_entries": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "parameters": "mu=2, J=(1,0,0,0), rho=2, Y=I, F=f F1, zeta=lambda f^2, f>0",
+    "raw_determinant_factor": "f^6",
+    "readout": "i_u(*_g F); Jacobian displayed for F1"
+  },
+  "runtime": {
+    "mpmath": "1.3.0",
+    "offline": true,
+    "python": "3.12.11",
+    "sympy": "1.14.0"
+  },
+  "scope": "Exact finite-dimensional stationary-branch calculations at positive current. Pure magnetic b >= 1 lies on or beyond the boundary of positive prescribed curvature. Identity and rank refer to the smooth auxiliary stationary map. Global invertibility, minimality of three components, evolution, operational access and coverage of arbitrary electromagnetic configurations require separate analysis. The covector derivative loses all three components at F=0.",
+  "source_refs": [
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/note.typ",
+      "sha256": "6a2a70e6f6e9091ce35d3c32d7c4dcbee8ac8bff30d7ec5064abaf8e310f6998"
+    },
+    {
+      "path": "Research/Problems/affine-incremental-cauchy-evolution/note.typ",
+      "sha256": "0968eb29ada37e64c761e337cb66d31626a25992c3d61de18b568e2de5f1e139"
+    },
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-03/completion/scientific-evaluation.json",
+      "sha256": "0184fcaf214725473e8fa6a0b4485f3808078b50b5ab0bb66089d310d38591c4"
+    }
+  ],
+  "status": "Preliminary calculation for a future independent revision assessment."
+}

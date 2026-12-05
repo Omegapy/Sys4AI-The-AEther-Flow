@@ -1,0 +1,55 @@
+{
+  "analysis": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/finite-loop-challenge.md",
+    "sha256": "9b253a9773ec67e2280064533062786db8192b4efd41ee3123c7ccc1fe5a9de0"
+  },
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-project",
+    "--with",
+    "sympy==1.14.0",
+    "--with",
+    "mpmath==1.3.0",
+    "python",
+    "-I",
+    "-B",
+    "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/finite-loop-challenge.py"
+  ],
+  "exit_code": 0,
+  "findings": [
+    "One positive-density modification agrees edge by edge with all samples at any prescribed finite list of positive radii.",
+    "Both marked spatial rotation fields vanish at the origin. Their derivatives there have different rank, and the modified preparation has an original oscillator lift in the inner ball.",
+    "The measured slope requires a lower bound on third derivatives for this competitor. An independently established regularity bound can exclude it."
+  ],
+  "observational_status": "Mathematical comparison of modeled data.",
+  "observed_stdout": [
+    "determinant of original rotation derivative = -2*eta**3/27",
+    "edges on coordinate axes, edges at distance at least r = (12, 60)",
+    "lower bound on a competing third-derivative bound at r = 1/8 = 146689/13824"
+  ],
+  "program": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/finite-loop-challenge.py",
+    "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+  },
+  "references_reopened": [
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/local-lift.md",
+      "sha256": "d3d7d230d1334cc19c42ca1c1112c5ceb45e10b8f29f2654232736aa4400b8d9"
+    },
+    {
+      "path": "Research/Problems/affine-incremental-cauchy-evolution/note.pdf",
+      "sha256": "b904d993c4714f37a07f2627ef071846716f5025b718c062e072657023b4cf90"
+    },
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/finite-loop-challenge.py",
+      "sha256": "bb3675a172f279712acc7a8fbddf5ead4944861941d9cc64b3499f6263ef83bf"
+    },
+    {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/clock-comparison.md",
+      "sha256": "ae4d522fea212e05e124b4a80b24b88663a913dd8c1e5bf4dec31d914acc53d9"
+    }
+  ],
+  "scope": "Independent test of the inference from finitely many ideal neighboring-clock loops to the rotation derivative at the marked origin on a smooth constrained Einstein–dust slice. It compares exact data and leaves a source lift on the entire modified annulus open."
+}

@@ -1,0 +1,64 @@
+{
+  "applicability": "current",
+  "artifacts": [
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/edition-corrections.json",
+      "retained_path": "Verification/affine-vacuum-coverage/TASK-20261203-26E40CC5/implementation/second-edition/reader-package/edition-corrections.json",
+      "sha256": "56f184f9692c86194ec2663e7659b2a169e524dd850f113dbef4951754d7132a"
+    },
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/calculations/family-and-scale.json",
+      "retained_path": "Verification/affine-vacuum-coverage/TASK-20261203-26E40CC5/implementation/second-edition/reader-package/calculations/family-and-scale.json",
+      "sha256": "38c3f3781edf886a05303ab15ea61f0843f97bb6547c8e765e857917faca9647"
+    },
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/calculations/frozen-oscillator.json",
+      "retained_path": "Verification/affine-vacuum-coverage/TASK-20261203-26E40CC5/implementation/second-edition/reader-package/calculations/frozen-oscillator.json",
+      "sha256": "6b04fde746b6a8e0691d1ff7906cf00532aa36b3ecc74de4da64a2938be1c9ca"
+    },
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/note.typ",
+      "retained_path": "Verification/affine-vacuum-coverage/TASK-20261203-26E40CC5/implementation/second-edition/reader-package/note.typ",
+      "sha256": "6a2a70e6f6e9091ce35d3c32d7c4dcbee8ac8bff30d7ec5064abaf8e310f6998"
+    },
+    {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/reproduce.py",
+      "retained_path": "Verification/affine-vacuum-coverage/TASK-20261203-26E40CC5/implementation/second-edition/reader-package/reproduce.py",
+      "sha256": "4a12c32763d921206cc342dcc71f79375cd7c9bd6e772c75f165cef4966c52c6"
+    }
+  ],
+  "claim_level": "verified_outcome",
+  "command": "git archive 199f43461e7c2290dac6398404c2f7429eac07bc Research/Problems/affine-vacuum-coverage-and-scale into a fresh temporary directory, then python -I -B reproduce.py and exact Fraction checks for each preparation against its own JSON output and the first-edition key.",
+  "details": {
+    "detached_run": [
+      "family-and-scale  38c3f3781edf886a05303ab15ea61f0843f97bb6547c8e765e857917faca9647",
+      "three-rays  f294a17af354d01ad76781bff700bc2bb0f0c4d5b0bc41d2776282d7c0c0db32",
+      "calibration  6fa75ddbe03ec0a6dc1e7c24afcfb1a2a36b552ce1ae10d513aa27f78cdf6c6e",
+      "coordinate-curvature  b78c231ca422aef9f230e187fa923c3bcbc427fca3c60809f2e924d544ab4531",
+      "frozen-oscillator  6b04fde746b6a8e0691d1ff7906cf00532aa36b3ecc74de4da64a2938be1c9ca",
+      "5 exact outputs reproduced"
+    ],
+    "earlier": {
+      "corrected_key": "earlier_geometry_preparation",
+      "first_edition_key": "article_preparation",
+      "frozen_residual": "1",
+      "h": "2",
+      "mu": "3/2",
+      "original_normalization_residual": "-27/4"
+    },
+    "printed": {
+      "frozen_residual": "2",
+      "h": "4/3",
+      "mu": "5/2",
+      "original_normalization_residual": "-175/36",
+      "output_key": "changed_tilt"
+    },
+    "source_commit": "199f43461e7c2290dac6398404c2f7429eac07bc"
+  },
+  "limitations": [
+    "These values check two stated preparations on this source revision."
+  ],
+  "observed_at": "2026-12-04T05:57:41+00:00",
+  "outcome": "passed",
+  "schema_version": 1
+}

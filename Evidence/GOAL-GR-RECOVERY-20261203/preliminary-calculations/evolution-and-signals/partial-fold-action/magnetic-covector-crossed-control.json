@@ -1,0 +1,46 @@
+{
+  "author": "Project Director",
+  "base_control": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/partial-fold-action/magnetic-covector-control.json",
+    "sha256": "afceb52e93c0c18c9b019280a42e601d9c80cf365b4f4627e931c939e7251df5"
+  },
+  "calculation_library": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/partial-fold-action/magnetic_covector.py",
+    "sha256": "0ec3799e4836f6f3de73d595efd4989dcd927fe2206cdcf98ea704629a7a6bc8"
+  },
+  "criterion": "c5-obstruction-revision",
+  "detached_stdout_sha256": "ed502ddd558d1d96dea56039bfd54db3a9b1f535499e7e366b96773a95e93e60",
+  "findings": {
+    "bordered_determinant": "(zeta + 2)*(3*zeta - 2)*(9*zeta + 2)*(9*zeta + 10)*(687*zeta**3 + 1330*zeta**2 + 724*zeta + 88)/2048",
+    "bordered_rank": 12,
+    "covector_jacobian_rank": 3,
+    "determinant_slope_along_field_weight": "2048/3",
+    "dust_frame_beta_at_event": "5/3",
+    "normalized_covector": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "normalized_field": {
+      "F_01": 2,
+      "F_12": 1
+    },
+    "prescribed_curvature_eigenvalues": [
+      "0",
+      "4/3",
+      "2",
+      "4"
+    ],
+    "remaining_seed_direction": "H11 = 1 with every other seed variation and multiplier zero",
+    "unextended_hessian_rank": 7,
+    "zeta_at_event": "2/3"
+  },
+  "goal": "GOAL-GR-RECOVERY-20261203",
+  "interpretation": "This crossed electric-dominated input has a nonzero measured magnetic field. Its readout differential has rank three, yet the stationary projection loses three directions and retaining the magnetic covector leaves one direction invisible. The prescribed K has a single zero eigenvalue. The marked failure concerns a continued auxiliary chart at the boundary of positive prescribed curvature. A spacetime history or an interior positive-K failure requires separate evidence.",
+  "question": "Is a nonzero dust-frame magnetic covector sufficient to regularize every stationary boundary?",
+  "replay_command": "In a temporary directory copy the referenced magnetic_covector.py and write replay_python to crossed_check.py. Run uv run --offline --no-project --with sympy==1.14.0 --with mpmath==1.3.0 python -B crossed_check.py.",
+  "replay_python": "from pathlib import Path\nimport json\nimport sympy as sp\nfrom magnetic_covector import (\n    CURRENT, ETA, FIELD_WEIGHT, antisymmetric_field, bordered, check_covariance,\n    check_nonlinear_derivatives, fixed_field_derivatives, linearize_seeds, magnetic_covector,\n    restricted_determinant,\n)\n\nseeds = linearize_seeds()\nfield = antisymmetric_field([(1, 2, 1), (0, 1, 2)])\nhessian, readout = fixed_field_derivatives(field, seeds)\ncheck_covariance(field)\ncheck_nonlinear_derivatives(field, readout, hessian, seeds)\ncombined = bordered(hessian, readout)\nweight = sp.Rational(2, 3)\nproduct = field * ETA * field.T\nstress = product - ETA * (product * ETA).trace() / 4\ncurvature = sp.eye(4) + weight * stress\ndirect = sp.factor(combined.det())\nassert sp.factor(restricted_determinant(hessian, readout) - direct) == 0\nfactorization = ((FIELD_WEIGHT + 2) * (3 * FIELD_WEIGHT - 2) *\n                 (9 * FIELD_WEIGHT + 2) * (9 * FIELD_WEIGHT + 10) *\n                 (687 * FIELD_WEIGHT**3 + 1330 * FIELD_WEIGHT**2 + 724 * FIELD_WEIGHT + 88) / 2048)\nassert sp.factor(direct - factorization) == 0\nat_event = combined.subs(FIELD_WEIGHT, weight)\nkernel = sp.eye(13)[:, 4]\nassert at_event * kernel == sp.zeros(13, 1)\nassert at_event.rank() == 12 and hessian.subs(FIELD_WEIGHT, weight).rank() == 7\nassert curvature.rank() == 3 and sorted(curvature.eigenvals()) == [0, sp.Rational(4, 3), 2, 4]\nassert readout.rank() == 3 and magnetic_covector(ETA, CURRENT, field) == sp.Matrix([0, 0, 0, 1])\nslope = sp.diff(direct, FIELD_WEIGHT).subs(FIELD_WEIGHT, weight)\nassert slope == sp.Rational(2048, 3)\nprint(json.dumps({\n    \"normalized_field\": {\"F_12\": 1, \"F_01\": 2},\n    \"zeta_at_event\": str(weight),\n    \"dust_frame_beta_at_event\": str(5 * weight / 2),\n    \"prescribed_curvature_eigenvalues\": [str(v) for v in sorted(curvature.eigenvals())],\n    \"unextended_hessian_rank\": 7,\n    \"normalized_covector\": [0, 0, 0, 1],\n    \"covector_jacobian_rank\": 3,\n    \"bordered_rank\": 12,\n    \"remaining_seed_direction\": \"H11 = 1 with every other seed variation and multiplier zero\",\n    \"bordered_determinant\": str(direct),\n    \"determinant_slope_along_field_weight\": str(slope),\n}, indent=2, sort_keys=True))\n",
+  "reproduced_twice": true,
+  "status": "Preliminary rejection control for later independent assessment."
+}

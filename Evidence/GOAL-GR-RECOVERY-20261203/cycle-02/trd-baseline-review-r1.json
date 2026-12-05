@@ -1,0 +1,162 @@
+{
+  "goal_id": "GOAL-GR-RECOVERY-20261203",
+  "cycle": 2,
+  "actor": "/root/gr_coupling_requirements_review",
+  "assignment_id": "GR-COUPLING-TRD-02",
+  "trd_id": "TRD-20261204-3B3B7A2E",
+  "revision": 1,
+  "target": {
+    "path": "TRDs/trd_magnetic-compression-and-constitutive-selection-in-the-affin_2026-12-04.md",
+    "sha256": "ab743a35add4fafb6ddd286f3dd114f33a5c5260c681b7aef78ccd2a35de3867"
+  },
+  "verdict": "pass",
+  "mandatory_defects": [],
+  "scope": "Independent review of the proposed acceptance tests. The cycle-01 result resolves a vacuum question. The magnetic controls remain prospective, and the cycle-02 scientific outcome is open.",
+  "findings": [
+    {
+      "requirement_id": "REQ-001",
+      "evidence": [
+        "TRD lines 35 and 43–47",
+        "mandate /scope/criteria/c2-coupling",
+        "recommendation /proposal/conditions/0",
+        "endpoints lines 30–62 and 65–82",
+        "vacuum_paper lines 30–44",
+        "interpolation_control sections “Varying the source” and “The common magnetic branch”"
+      ],
+      "reason": "The input fixes a single torsion-free connection, current density, current potential, oscillator pair, scalar and electromagnetic potential. The metric is reconstructed after varying the weighted affine densities. The stationarity equation for the implicit seed and the current derivative of the direct generator provide separate checks on the full variations. Testing the seed inverse and the mixture curvature Hessian on all ten independent symmetric directions, including the six shears, can expose a lost rank or a wrong branch. Any continuation must name its limiting degeneracy. Endpoint ranks alone cannot settle these tests for the mixture."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "evidence": [
+        "TRD lines 49–53",
+        "recommendation /proposal/assumptions/2, /proposal/conditions/1 and /proposal/dependencies/1",
+        "endpoints lines 85–110",
+        "interpolation_control sections “Compression at fixed oscillator action” and “Gravity and wavelengths”"
+      ],
+      "reason": "Homogeneous initial data establish a background. Independent density and axial-velocity perturbations must then admit a solution of the linearized Einstein Hamiltonian and momentum constraints, both Maxwell divergence constraints, and the material clock equations. A longitudinal displacement at conserved particle number, magnetic two-form flux and advected oscillator action gives a distinct quadratic kinetic and restoring-force test. The proper magnetic strength can respond to transverse area, and the oscillator phase and electromagnetic excitation can respond. The specified interior preparation (η=2/5, P=17/16) requires a physical bias and chart check. A gauge-only amplitude, inconsistent constraints or disagreement of the independent roots would prevent acceptance of the claimed compression."
+    },
+    {
+      "requirement_id": "REQ-003",
+      "evidence": [
+        "TRD lines 55–59 and 73–75",
+        "brief section 6",
+        "recommendation /proposal/conditions/2–3 and /proposal/stop_rule",
+        "growth_control status",
+        "strong_bias_control scope",
+        "interpolation_control sections “Compression at fixed oscillator action” and “Gravity and wavelengths”"
+      ],
+      "reason": "The interval has explicit endpoints, 0< b ≤1/8 and 0≤η≤1. A universal sign requires an argument or enclosure reaching arbitrarily small positive b and η, with separate zero-field and endpoint checks. A validated interior counterexample defeats a universal negative sign. One stronger-bias point tests extrapolation only at that point. A negative squared proper speed gives the frozen growth rate |k_phys|√(−c²). The relevant wavelength window must permit growth faster than background evolution, subject to any stipulated upper wave number. A cutoff can empty that window. The proposed bounds on −c²/(ηb²) are testable hypotheses. Partial interval coverage or an unresolved wavelength range has an explicit reporting route."
+    },
+    {
+      "requirement_id": "REQ-004",
+      "evidence": [
+        "TRD lines 37–39 and 61–65",
+        "recommendation /proposal/conditions/4 and /proposal/alternatives/0",
+        "survivor_control physical symbol and dust transport",
+        "optical_control constitutive density, quadratic response and perpendicular probe",
+        "mandate /scope/criteria/c2-coupling and c3-dynamics-evolution"
+      ],
+      "reason": "For any reported survivor, the test counts the Gauss-constrained electromagnetic polarizations, gravitational tensor modes after gauge and constraints, scalar propagation, and dust and clock transport. Parallel, perpendicular and oblique directions, kinetic signs and the derivative estimate at a repeated dust root delimit a directional claim. For the single γ>0 square-invariant deformation, its local affine inverse and constrained material response must be established before comparing the transverse signal. Checking both physical optical polarizations can discriminate laws that pass the same axial test. Failure of the inverse or signal comparison has an explicit disposition. The result concerns constitutive selection on the stated branch. The later criterion owns nonlinear evolution."
+    },
+    {
+      "requirement_id": "REQ-005",
+      "evidence": [
+        "TRD lines 67–75",
+        "recommendation /proposal/dependencies/1–2 and /proposal/acceptance",
+        "next_study independence",
+        "vacuum_evaluation criteria.c2-coupling",
+        "research_policy sections “Outcomes, evidence and continuation” and “Roles, native execution and collaboration”",
+        "publication_policy",
+        "writing_successor section “Review the delivered argument and exact files”"
+      ],
+      "reason": "Independent derivations, a preserved challenge, exact versions, reproducible calculations and an assessment against the original premises can be inspected even if the proposed exclusion fails. An arithmetic or symbolic check earns credit only at its stated scope. The editable paper, corresponding checked PDF, independent scientific and reading assessments, all-page inspection and local owner receipts give an observable delivery boundary. An unresolved scientific obligation remains open. Rejecting an interpolation does not by itself derive the Einstein kinetic term or establish observational viability."
+    }
+  ],
+  "sources": {
+    "mandate": {
+      "path": "GOALS/GOAL-GR-RECOVERY-20261203/mandate.json",
+      "sha256": "3faa0cb01464dd69e405cdb0f61b07c276672fe13a4519d95041f071541d7220"
+    },
+    "brief": {
+      "path": "Research/gr-recovery-brief.md",
+      "sha256": "2940779bc085bb39c70d834d8e5fa606e76d32aa984eb1a99c65037215d4ccc2"
+    },
+    "endpoints": {
+      "path": "Research/Problems/magnetized-affine-clock-comparison/note.typ",
+      "sha256": "be78b1025dd053d6b7f7ef1310158be2c4efd97acbaafbf32dfecf19a815f393"
+    },
+    "endpoint_manifest": {
+      "path": "Research/Problems/magnetized-affine-clock-comparison/research-manifest.json",
+      "sha256": "c604ebb788690683b1c372e74053d6605f99f8b64ffbf0848c99486388438724"
+    },
+    "vacuum_evaluation": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-01/completion/scientific-evaluation.json",
+      "sha256": "d95caf5ba5e3e5d842a6b9c2294105201240e0b02e7248d1eb9536cc6f3727d1"
+    },
+    "next_study": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-01/completion/next-study-basis.json",
+      "sha256": "6d44fc856ec8bf787a53794d14f2f61cf950f75b1d34f7900097f9eef55bfdd2"
+    },
+    "interpolation_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/magnetic-interpolation/derivation.md",
+      "sha256": "36fa1cbd05e61f2252bd2ed9339f6f569fe6d7f3719c2fb8d5721e05d2d1b0e1"
+    },
+    "growth_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/magnetic-interpolation/weak-growth/control-index.json",
+      "sha256": "97f21b990727da9b4f6ecd2a365e2c32ee98314a3ae814a6a17c8483967b403f"
+    },
+    "strong_bias_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/magnetic-interpolation/axial-transition/control-index.json",
+      "sha256": "5bf8707e1d0af024a556b2618ab88bc0b3fc9fa8dbe5048d392a9d45a45995d6"
+    },
+    "survivor_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/magnetic-interpolation/incremental-survivor/modes.md",
+      "sha256": "5caea332c15471c1c32c6babd0c6e7dde75d26ede66b0102e713d0116beb96fb"
+    },
+    "optical_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/coupling-selection-control/selection.md",
+      "sha256": "ae446fe4e2d4c727c063c61443d2b2a7b9ca0ec12540575eca7fdc624bcb5bf2"
+    },
+    "recommendation": {
+      "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-MAGNETIC-COMPRESSION-02/2d4e0fd820f216664811d2cb7187a9e50d1b466a1997993c7ccb41ce16e1c33c.json",
+      "sha256": "2d4e0fd820f216664811d2cb7187a9e50d1b466a1997993c7ccb41ce16e1c33c"
+    },
+    "vacuum_paper": {
+      "path": "Research/Problems/affine-vacuum-coverage-and-scale/note.typ",
+      "sha256": "6a2a70e6f6e9091ce35d3c32d7c4dcbee8ac8bff30d7ec5064abaf8e310f6998"
+    },
+    "research_policy": {
+      "path": "Policies/physics-research.md",
+      "sha256": "7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd"
+    },
+    "publication_policy": {
+      "path": "Policies/physics-publication.md",
+      "sha256": "c00502e3d030900acf6f1a238f646537ad39c3ec903c7eaee6bf18617e78311c"
+    },
+    "communication": {
+      "path": ".agents/skills/communication/SKILL.md",
+      "sha256": "02823c1f944f1a923bc1c0311adaca1ca9de60e355c454faa51fe9db35214cda"
+    },
+    "physics_writing": {
+      "path": ".agents/skills/communication-physics-writing/SKILL.md",
+      "sha256": "867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87"
+    },
+    "writing_adapter": {
+      "path": ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+      "sha256": "dc09793361d7dc7787eeb019718beabe3796bda513a35cd29530abb8b5aabc8d"
+    },
+    "writing_successor": {
+      "path": ".agents/skills/communication-physics-writing/references/human-readable-v2.md",
+      "sha256": "e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c"
+    },
+    "fidelity_packet": {
+      "path": ".agents/skills/communication-physics-writing/references/human-readable-packets-v2.md",
+      "sha256": "4822354b8bc2e6df7e5d522d5f1abd0a32deb36fcbcf5b6faa0edf46909f392c"
+    }
+  },
+  "role": {
+    "name": "physics-mathematics-researcher",
+    "agents_sha256": "b590530fb22adb5adf924ad392b70a96a65132378ff6a8cb9b724b451a7f1c43",
+    "role_sha256": "8aa91cd7eac369a99368ee8e13b9a5390ebbed1819061ce082bc462d0e3bad21"
+  }
+}

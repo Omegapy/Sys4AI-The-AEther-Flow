@@ -1,0 +1,58 @@
+{
+  "applicability": "current",
+  "artifacts": [
+    {
+      "path": "Research/Problems/affine-magnetic-compression-selection/calculations/synthesis.json",
+      "retained_path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/implementation/edition-2/technical-corpus/calculations/synthesis.json",
+      "sha256": "1d42743da75fab1a2632e15ee237b6fd80ca81adbf7d02a5cfeb54916c45b0ec"
+    },
+    {
+      "path": "Research/Problems/affine-magnetic-compression-selection/calculations/synthesis.py",
+      "retained_path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/implementation/edition-2/technical-corpus/calculations/synthesis.py",
+      "sha256": "1c58a48fb02ee0801f464416167b7b659804f5759e2eaf274230507d184586f2"
+    },
+    {
+      "path": "Research/Problems/affine-magnetic-compression-selection/note.typ",
+      "retained_path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/implementation/edition-2/technical-corpus/note.typ",
+      "sha256": "c985b19dd30552bb0edfeaf17ca149d616e7424125968020c20301dde3195786"
+    }
+  ],
+  "claim_level": "verified_outcome",
+  "command": "From Git object 9237973606be1dcbc27634ca06b423b86c39d7e8, replay the committed synthesis.py via reproduce.py with SymPy 1.14.0, compare its physical_variables JSON to the committed output and check k×U by exact integer arithmetic. The source derivation is on lines 167–177 of the retained note.typ.",
+  "details": {
+    "direct_control": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-02/knowledge/ordinary/source-velocity-verification.json",
+      "sha256": "d5f66860599093119ff662d88a2a7395d35302562692935952fa0a6608a7461c"
+    },
+    "git_only_replay": {
+      "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-02/director-committed-source-readback.json",
+      "sha256": "750e91c9333ccc4fa43425b26a74054160afc8aecc79a55b59213832e9aaa67f"
+    },
+    "outcome": {
+      "cross_product": [
+        -12,
+        18,
+        13
+      ],
+      "dot_product": 0,
+      "material_matrix_rank": 1,
+      "square_zero": true,
+      "tested_covariant_velocity": [
+        3,
+        2,
+        0
+      ],
+      "wave_vector": [
+        2,
+        -3,
+        6
+      ]
+    }
+  },
+  "limitations": [
+    "The source velocity restriction here applies at nonzero spatial wave vector on homogeneous synchronized material data."
+  ],
+  "observed_at": "2026-12-04T20:16:03+00:00",
+  "outcome": "passed",
+  "schema_version": 1
+}

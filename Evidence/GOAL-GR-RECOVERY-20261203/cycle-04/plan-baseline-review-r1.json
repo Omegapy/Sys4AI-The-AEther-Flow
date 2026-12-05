@@ -1,0 +1,254 @@
+{
+  "goal_id": "GOAL-GR-RECOVERY-20261203",
+  "goal_revision": 433,
+  "goal_sha256": "23bfb0297433dced0a354105ecd1d1b3787c94ebc3f2e74231b2280dd4920204",
+  "cycle": 4,
+  "actor": "/root/gr_correspondence_plan_review",
+  "assignment_id": "GR-CORR-PLAN-04",
+  "role": "project-sub-agent",
+  "agents_sha256": "78e62b15fe5d3179f349bfd8394308796486bb72c03200ca2fec3b9d562d0e72",
+  "role_sha256": "fbea91bafacc0dec9b18bbc770af7032c74af25510e8c1f78113c5fd4a9222d5",
+  "packet": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/plan-review-packet-r1.json",
+    "sha256": "ed36e2c13b2754aadfe689cdce0f93b5827870459b477d9759bd025c73ff4070"
+  },
+  "target": {
+    "path": "Implementation_Plans/Plan_affine-clock-lift-correspondence_2026-12-05_58EDBB33/plan.json",
+    "sha256": "40f5231a9ece19e182c59e7ffd26535d047d7f40b18f05de736b477f0feaf013"
+  },
+  "plan_id": "PLAN-20261205-58EDBB33",
+  "revision": 1,
+  "approved_trd": {
+    "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+    "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+  },
+  "original_mandate": {
+    "path": "GOALS/GOAL-GR-RECOVERY-20261203/mandate.json",
+    "sha256": "3faa0cb01464dd69e405cdb0f61b07c276672fe13a4519d95041f071541d7220"
+  },
+  "recommendation": {
+    "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+    "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+  },
+  "verdict": "pass",
+  "mandatory_defects": [],
+  "findings": [
+    {
+      "requirement_id": "REQ-001",
+      "work_item": "TASK-001",
+      "result": "pass",
+      "assessment": "The stated weak-field branch, positive current, calibrated units and Cauchy result give a tractable composition test. The work item reconstructs the source fields, imposes material compatibility, and projects back to the same metric, dust, scalar and Maxwell observations. Changing coordinates, electromagnetic gauge or material labels supplies a separate check of which choices affect a reading.",
+      "dependencies": [],
+      "checked_sources": [
+        {
+          "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+          "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+        },
+        {
+          "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+          "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+        },
+        {
+          "path": "Research/Problems/affine-incremental-cauchy-evolution/note.typ",
+          "sha256": "0968eb29ada37e64c761e337cb66d31626a25992c3d61de18b568e2de5f1e139"
+        },
+        {
+          "path": "Research/Problems/affine-vacuum-coverage-and-scale/note.typ",
+          "sha256": "6a2a70e6f6e9091ce35d3c32d7c4dcbee8ac8bff30d7ec5064abaf8e310f6998"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "work_item": "TASK-002",
+      "result": "pass",
+      "assessment": "The free and prescribed cases have distinct tests on a common material germ. The fixed case retains spatially varying oscillator energy and a free initial current potential. The plan requires both directions of each asserted factorization, checks at vanishing amplitude, and propagation of the initial contact and conserved current. The earlier evolution theorem assumes compatible labels and supplies no shortcut to the converse.",
+      "dependencies": [
+        "REQ-001"
+      ],
+      "checked_sources": [
+        {
+          "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+          "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+        },
+        {
+          "path": "Research/Problems/affine-incremental-cauchy-evolution/note.typ",
+          "sha256": "0968eb29ada37e64c761e337cb66d31626a25992c3d61de18b568e2de5f1e139"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/precedents.md",
+          "sha256": "88b86f403ff0e42a26628fb9ff640e8ecec1a65b377f501f7826836b281fe6f0"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/fixed-clock-control.json",
+          "sha256": "1990eac1f2b19572446574daefe54313f04506d1ca0462431077dbaeb298d6e2"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "work_item": "TASK-003",
+      "result": "pass",
+      "assessment": "The flat torus, signed off-diagonal extrinsic curvature and zero-field control are concrete inputs. The plan asks for the constraints, positive timelike dust, regular gravitational inversion, the located zero, and the full derivative after admissible changes of description. The liftable η=0 control and opposite signs of η can falsify a sign or rank claim. The plan credits the existing vorticity-zero obstruction and requires a separate lift argument whenever the determinant test is inconclusive.",
+      "dependencies": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "checked_sources": [
+        {
+          "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+          "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+        },
+        {
+          "path": "Research/Problems/affine-incremental-cauchy-evolution/note.typ",
+          "sha256": "0968eb29ada37e64c761e337cb66d31626a25992c3d61de18b568e2de5f1e139"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/precedents.md",
+          "sha256": "88b86f403ff0e42a26628fb9ff640e8ecec1a65b377f501f7826836b281fe6f0"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/control-index.json",
+          "sha256": "b3a1f30891889d063f7ac54bc7cb357fea1fb955e22a5b719350872cec90552c"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/formal-control.json",
+          "sha256": "acd995f7249b52867d34a0df115676c47f929a9b159e4f05309504198aefde9f"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "work_item": "TASK-004",
+      "result": "pass",
+      "assessment": "The dependency on both the material classification and an admissible excluded target gates any change to the action. The test holds prescribed initial clock fields fixed, varies each added term, and checks the same target stress, force and readings. A minimum requires a constructive upper bound and an admissible lower-bound example in the stated pair class. The work item also provides a disposition when the original obstruction fails.",
+      "dependencies": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "checked_sources": [
+        {
+          "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+          "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+        },
+        {
+          "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+          "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/precedents.md",
+          "sha256": "88b86f403ff0e42a26628fb9ff640e8ecec1a65b377f501f7826836b281fe6f0"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/fixed-clock-control.json",
+          "sha256": "1990eac1f2b19572446574daefe54313f04506d1ca0462431077dbaeb298d6e2"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "work_item": "TASK-005",
+      "result": "pass",
+      "assessment": "The selected measurement is neighboring light synchronization on identified material paths. The plan compares reversed paths and a zero control, and requires a finite-radius and timing-error threshold. A measured exclusion requires a located zero and a full-rank certificate, or a demonstrated family symmetry that determines the missing components. The signed leading-jet loop check below exercises this distinction and leaves the nonlinear remainder and localization to the study.",
+      "dependencies": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "checked_sources": [
+        {
+          "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+          "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+        },
+        {
+          "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+          "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/control-index.json",
+          "sha256": "b3a1f30891889d063f7ac54bc7cb357fea1fb955e22a5b719350872cec90552c"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/clock-control.json",
+          "sha256": "1369babc18cfec35d777671d3214efec6df41b56f02df7b58d8558b5ed6c52e8"
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "work_item": "TASK-006",
+      "result": "pass",
+      "assessment": "All five scientific work items feed the separate delivery phase. The plan requires independent scientific decisions, a separately fixed finite theorem with a qualified kernel check, statement correspondence, current technical and reader findings, and inspection of every PDF page. The local publication check reopens the source commit, primary evidence, individual finding dispositions and applicable wiki outputs. The current plan is a draft and the execution, science and publication decisions retain distinct owners.",
+      "dependencies": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005"
+      ],
+      "checked_sources": [
+        {
+          "path": "TRDs/trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md",
+          "sha256": "252d0b0c2c4aaa9174a41cfcae315b28129897a55a8383c161291d896805d2b3"
+        },
+        {
+          "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-AFFINE-CLOCK-LIFT-04/6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b.json",
+          "sha256": "6d106a6d087e2d55840f680958dafa571dff5d5a36db9f5e3fb2114fc6f12c8b"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/precedents.md",
+          "sha256": "88b86f403ff0e42a26628fb9ff640e8ecec1a65b377f501f7826836b281fe6f0"
+        },
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/preliminary-calculations/evolution-and-signals/vorticity-zero/formal-control.json",
+          "sha256": "acd995f7249b52867d34a0df115676c47f929a9b159e4f05309504198aefde9f"
+        }
+      ]
+    }
+  ],
+  "observed_checks": [
+    "Reopened the 21 packet reference occurrences across 20 distinct paths and checked both assigned role digests. Verified the observed native launch, the active goal, cycle, stage, revision and the selected proposal sources.",
+    "The installed TRD parser returned approved schema 2 revision 2. The plan owner loaded its exact canonical draft at revision 1, validated its agent-inspected local sources and returned zero readiness findings and zero projection discrepancies.",
+    "Independently rehashed the twelve source files, four governing files and four protected source paths. Compared each TRD requirement, acceptance text and dependency with the plan and its corresponding work item. All 47 source-to-requirement edges matched in both directions.",
+    "Verified the two-phase order and the execution boundary. All six work items are planned and their evidence lists are empty. Each future scientific or publication result therefore has a distinct evidence-producing step.",
+    "Exercised the proposed centered-loop interface on the displayed signed family’s quadratic velocity jet with exact rational arithmetic. The signed and zero controls, reversed traversal and an exact clock reset gave the expected entry-by-entry result at two finite radii."
+  ],
+  "feasibility_check": {
+    "input": "With the stated extrinsic curvature, the quadratic tangential momentum is ηz(y dx − x dy) and the central normal energy is 3. The velocity one-form at this order is B₂=(η/3)z(y dx − x dy).",
+    "method": "Integrated each of four axis-aligned edges with exact rational arithmetic at loop centers ±r eⱼ. Applied the centered difference divided by 8r³ for all nine components, repeated the traversal in reverse and added d(xy+z²) to check reset invariance. Midpoint integration is exact for each component contracted with its own edge tangent in this polynomial.",
+    "radii": [
+      "1/16",
+      "1/8"
+    ],
+    "signed_cases": [
+      {
+        "eta": "-1/16",
+        "diagonal": [
+          "-1/48",
+          "-1/48",
+          "1/24"
+        ],
+        "determinant": "1/55296"
+      },
+      {
+        "eta": "0",
+        "diagonal": [
+          "0",
+          "0",
+          "0"
+        ],
+        "determinant": "0"
+      },
+      {
+        "eta": "1/16",
+        "diagonal": [
+          "1/48",
+          "1/48",
+          "-1/24"
+        ],
+        "determinant": "-1/55296"
+      }
+    ],
+    "scope": "This is a feasibility test of the leading-jet measurement interface. The full nonlinear timing bound, uncertainty in the zero and strict finite-resolution discrimination belong to the scientific Task."
+  },
+  "review_boundary": "This verdict assesses plan readiness for the separate execution decision. The preceding Cauchy paper supplies the prepared forward result. The control index, fixed-clock note, formal lemma and loop enclosures remain comparison inputs pending the study’s independent scientific verification."
+}

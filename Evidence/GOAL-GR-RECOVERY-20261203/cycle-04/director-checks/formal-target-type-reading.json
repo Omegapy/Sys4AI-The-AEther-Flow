@@ -1,0 +1,119 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-project",
+    "--with",
+    "sympy==1.14.0",
+    "--with",
+    "mpmath==1.3.0",
+    "python",
+    "-I",
+    "-B",
+    "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/verify-weighted-vorticity-target.py"
+  ],
+  "decision_boundary": "The portable proposition and explicit operations have identical exported structure in the isolated target. All required names are present. Optional probes for future proof helpers are listed separately. The placeholder is confined to the export surrogate. A future proof must meet the qualified fresh-kernel and trust checks for the fixed type.",
+  "declaration": {
+    "declaration": "AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero",
+    "declaration_kind": "theorem",
+    "elaborated_type": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/elaborated-type.json",
+      "sha256": "da4e27672331689b9882a75ff82011adf798f275ce55c2d37152429d789342f0"
+    },
+    "module": "AEtherFlow.Finite.ClockLiftCorrespondence",
+    "serializer": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/serializer.json",
+      "sha256": "ee1bbe0881609eaeb1256ad39983b37ace0de7d8ee99a8c3c5ddeb46caf2d81e"
+    },
+    "target_specification_source": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/export-spec/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+      "sha256": "3c70860f0f76b410a76b714aab8c871a84e32b4840a8b0cf72d778b47511d0c7"
+    }
+  },
+  "interpretation": "At a genuine zero and nonzero volume weight, the two gradients are linearly dependent. If either is nonzero, every derivative column lies in the plane perpendicular to their common direction. If both vanish, all derivative columns vanish. The coordinate formula uses the full product rule and independently quantified derivative columns. An invertible derivative at a genuine zero therefore excludes this local representation. A singular derivative is only necessary. Applying the finite obstruction to a constrained Einstein solution and inferring a zero and its derivative from light measurements require separate arguments.",
+  "kind": "director_inspection_of_proposed_formal_type",
+  "lower_inputs": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/director-trust-inputs.json",
+    "sha256": "988b404652d0ffefa722c9e61eb3e1faa3c9d1af0e4429f956e94ca78af92543"
+  },
+  "program": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/verify-weighted-vorticity-target.py",
+    "sha256": "c406f89656b9180d83bada7e72833403517301736f20288b67362ec6113f17f5"
+  },
+  "readback": {
+    "independent_controls": {
+      "both_gradients_vanish_rank": 0,
+      "changed_first_column_determinant": 8,
+      "nonzero_field_determinant": -24,
+      "rank_two_zero": {
+        "gradients": [
+          "grad p(0) = (1,0,0)",
+          "grad q(0) = (3,0,0)"
+        ],
+        "jacobian": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            -2,
+            0
+          ]
+        ],
+        "rank": 2
+      },
+      "signed_diagonal_determinants": [
+        "1/6912",
+        "0",
+        "-1/6912"
+      ],
+      "vanishing_weight_rank": 1
+    },
+    "type": {
+      "declaration": "AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero",
+      "hypotheses": 2,
+      "identical_elaborated_type": true,
+      "input_binders": [
+        "w",
+        "a",
+        "b",
+        "dw",
+        "da₁",
+        "da₂",
+        "da₃",
+        "db₁",
+        "db₂",
+        "db₃"
+      ],
+      "isolated_surrogate_placeholder": true,
+      "missing_optional_selectors": 266,
+      "portable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "portable_rows": 4524,
+      "shared_owned_rows": 8,
+      "surrogate_rows": 6401,
+      "verified_source_spans": 5
+    }
+  },
+  "scope": "Lower proof-free specification and the proposed axiom policy for the finite real-algebra target. The frozen target and any later proof require their own decisions.",
+  "source_question": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/manager/formal-question.json",
+    "sha256": "a44a838489cecfd7d85bfedef4985dbcac81c940e43e82f9be616353026e9579"
+  },
+  "typed_equality": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/typed-equality.json",
+    "sha256": "27f2bd5c38ba519f311ffbc7adda23217d946005b81534e513543ee1ac718349"
+  },
+  "verdict": "pass"
+}

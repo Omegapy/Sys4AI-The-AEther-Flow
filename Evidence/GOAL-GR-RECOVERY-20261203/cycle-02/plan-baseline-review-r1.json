@@ -1,0 +1,90 @@
+{
+  "actor": "/root/gr_coupling_plan_review",
+  "goal_id": "GOAL-GR-RECOVERY-20261203",
+  "cycle": 2,
+  "assignment_id": "GR-COUPLING-PLAN-02",
+  "plan_id": "PLAN-20261204-73914E78",
+  "revision": 1,
+  "target": {
+    "path": "Implementation_Plans/Plan_affine-magnetic-compression-selection_2026-12-04_73914E78/plan.json",
+    "sha256": "8e37ae269c394463fee8bbdb49079c9231ef5a5ac08c85861a556fc5d82e6d09"
+  },
+  "verdict": "pass",
+  "mandatory_defects": [],
+  "reviewed_sources": [
+    {
+      "path": "TRDs/trd_magnetic-compression-and-constitutive-selection-in-the-affin_2026-12-04.md",
+      "sha256": "f4eb07714bfbe661889ad9c3b58672e3f6f8890fb77a5a3b2d4981ae7d09dc27"
+    },
+    {
+      "path": "RECOMMENDATIONS/GOAL-GR-RECOVERY-20261203/REC-MAGNETIC-COMPRESSION-02/2d4e0fd820f216664811d2cb7187a9e50d1b466a1997993c7ccb41ce16e1c33c.json",
+      "sha256": "2d4e0fd820f216664811d2cb7187a9e50d1b466a1997993c7ccb41ce16e1c33c"
+    },
+    {
+      "path": "GOALS/GOAL-GR-RECOVERY-20261203/mandate.json",
+      "sha256": "3faa0cb01464dd69e405cdb0f61b07c276672fe13a4519d95041f071541d7220"
+    }
+  ],
+  "findings": [
+    {
+      "requirement_id": "REQ-001",
+      "work_item": "TASK-001",
+      "dependencies": [],
+      "verdict": "pass",
+      "coverage": "The first work item starts from both affine densities at identical independent fields. Its acceptance covers variation before a magnetic specialization, the implicit seed map and ten independent curvature components. A failed shear direction or a fold restricts the branch that later work can use.",
+      "discriminating_check": "A successful check must identify the branch and its rank across the claimed window. Testing only the three diagonal curvatures would leave this item open."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "work_item": "TASK-002",
+      "dependencies": [
+        "REQ-001"
+      ],
+      "verdict": "pass",
+      "coverage": "The second work item uses the first branch, builds constraint-compatible data and allows density, velocity, clock, metric and electromagnetic response. The plan requires an independent fixed-flux displacement variation, a kinetic coefficient and a fresh interior case. The pinned recommendation specifies η = 2/5 and P = 17/16 for that case.",
+      "discriminating_check": "The comparison requires varying the material displacement in the action and eliminating responding fields. Re-evaluating the first derivation’s reduced sound-speed formula at the suggested point would only test arithmetic."
+    },
+    {
+      "requirement_id": "REQ-003",
+      "work_item": "TASK-003",
+      "dependencies": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "verdict": "pass",
+      "coverage": "The third work item depends on the branch and admissible compression. It covers 0 < b ≤ 1/8 and 0 ≤ η ≤ 1, both endpoints, zero bias and one larger bias. Proper growth, physical wave number and a finite-cutoff comparison lie in its acceptance. The two proposed growth constants in the pinned recommendation can be challenged.",
+      "discriminating_check": "An interval claim requires analytic bounds or validated enclosures that reach arbitrarily small positive b and η. An admissible interior counterexample falsifies the universal sign. An uncovered subinterval can be reported with the exact gap."
+    },
+    {
+      "requirement_id": "REQ-004",
+      "work_item": "TASK-004",
+      "dependencies": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "verdict": "pass",
+      "coverage": "The fourth work item is conditional on a surviving route. Its verification spans parallel, transverse and oblique directions with the gravitational, electromagnetic, scalar and material sectors. Its acceptance requires physical mode counts, kinetic signs, the pressureless derivative estimate, constrained electromagnetic polarizations and the competing law’s local affine inverse.",
+      "discriminating_check": "The single square-invariant optical deformation supplies a transverse signal test for how much the compression result can select. A failed inverse or optical reduction yields a scoped failed comparison. Neither conclusion requires a classification of electromagnetic actions."
+    },
+    {
+      "requirement_id": "REQ-005",
+      "work_item": "TASK-005",
+      "dependencies": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "verdict": "pass",
+      "coverage": "The fifth work item follows all four physical investigations. It asks for assigned independent judgments and objections, a decisive replay, a scoped account of formal evidence, an editable manuscript, a checked PDF and separate local owner receipts. The second phase starts after the current candidates and material objections are available.",
+      "discriminating_check": "The existing mandate assigns scientific work, registration and local delivery to their respective owners. A counterexample or a quantified gap can support a finished study report. Positive recovery, empirical agreement and remote distribution have no bearing on whether this plan is ready."
+    }
+  ],
+  "independent_checks": [
+    "Compared all five plan statements and acceptance lists byte-for-byte with the corresponding approved TRD entries. Checked all five requirement and work-item dependency lists, the two-phase ordering and both directions of the traceability table.",
+    "Recomputed the SHA-256 of the nine plan sources, four project guidance files and eleven nested recommendation sources. Both local output directories have existing, distinct parents and were unoccupied at review.",
+    "Ran the implementation-plan owner’s read-only validate command. The draft, index and projections passed at revision 1. The local plan distinguishes drafting, the separate execution decision, the distinct scientific manager and the downstream registration and publication owners."
+  ],
+  "scope_of_verdict": "The plan is ready for a separate execution decision. The sign of the characteristic, physical admissibility and optical response remain scientific questions for the assigned study."
+}

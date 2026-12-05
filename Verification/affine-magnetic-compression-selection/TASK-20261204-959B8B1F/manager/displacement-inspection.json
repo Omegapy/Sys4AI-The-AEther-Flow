@@ -1,0 +1,66 @@
+{
+  "calculation": [
+    "At fixed metric, stationarize U(K,n,B) = diag(-1,1,1,1):K/2 - L_eta(K,n,B) with four independent diagonal K entries. Solve the prescribed P and the four stationary equations together for the initial K and physical B squared.",
+    "Check all ten independent affine gradients and the inertia of the full ten-by-ten Hessian at the two equilibria. Parity forces the other six stationary entries to vanish on the rest background.",
+    "For x=X+xi, set stretch=xi_X and velocity=xi_tau. Number conservation gives n=sqrt(1-velocity^2)/(1+stretch). Evaluate (1+stretch)U at each new n, solving the four independent K equations anew.",
+    "The inertial coefficient is minus the second velocity derivative, and the elastic coefficient is the second stretch derivative of that pulled-back energy. Compute each by a symmetric stencil, repeat at three spacings and compare two consecutive Richardson extrapolations. Only afterward evaluate the independently derived analytic compression-root expression."
+  ],
+  "conditions": "Rest metric Minkowski at the event, mu=lambda=rho=1, positive curvature on the lower seed branch, physical F23 fixed. The longitudinal boost leaves F23 invariant.",
+  "files": {
+    "exact_stdout": {
+      "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/challenge-displacement.json",
+      "sha256": "98a1fc3fb800d920be0f9b657b7898209524306e7f4565332352abe675322a84"
+    },
+    "program": {
+      "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/challenge-displacement.py",
+      "sha256": "c34330bf057c3472f8df0bd0941e6431e111b5b2a8b41c6324dc792e92433876"
+    }
+  },
+  "limits": [
+    "The second differences are high-precision numerical values. Their convergence test is not an interval certificate.",
+    "Saddle inertia concerns symmetric algebraic curvature variables and supplies a local-rank check. It is separate from propagating physical kinetic signs.",
+    "Realizability on constrained gravitational data, the full parameter interval and all other degrees of freedom require the separate independent derivations."
+  ],
+  "method": "Independent local numerical inspection of the material displacement, used as a check on candidates at two preselected points.",
+  "observations": {
+    "additional_interior": {
+      "P": "1.058823529411764705882",
+      "absolute_root_difference": "2.372387212250630438681e-22",
+      "density": 1,
+      "displacement_squared_speed": "-0.0005851233329439298214317",
+      "fixed": "material mass, physical magnetic flux and metric target",
+      "gradient": "-0.0005853050172371156260815",
+      "hessian_inertia": [
+        9,
+        1
+      ],
+      "independent_rate_derivative_root": "-0.0005851233329439298211945",
+      "kinetic": "1.000310505978751004236",
+      "max_stationarity_residual": "8.693451915673643872809e-70",
+      "mixing": "0.4285714285714285714286",
+      "proper_bias": "0.05699399585506816155102",
+      "richardson_coefficient_difference": "6.083787051514088990587e-18",
+      "smallest_abs_ten_dimensional_eigenvalue": "0.688529674276701687275"
+    },
+    "required_interior": {
+      "P": "1.0625",
+      "absolute_root_difference": "2.461342130235713694443e-22",
+      "density": 1,
+      "displacement_squared_speed": "-0.0006070346804274374438695",
+      "fixed": "material mass, physical magnetic flux and metric target",
+      "gradient": "-0.0006072310540720858545118",
+      "hessian_inertia": [
+        9,
+        1
+      ],
+      "independent_rate_derivative_root": "-0.0006070346804274374436234",
+      "kinetic": "1.000323496582617217339",
+      "max_stationarity_residual": "7.38037844924377057952e-70",
+      "mixing": "0.4",
+      "proper_bias": "0.060436427919007018399",
+      "richardson_coefficient_difference": "6.084108176764843273346e-18",
+      "smallest_abs_ten_dimensional_eigenvalue": "0.6860341907392985534834"
+    }
+  },
+  "reproduction": "The same mpmath 1.3.0 program ran from a detached temporary directory. Its two outputs were byte-for-byte equal to the first run."
+}

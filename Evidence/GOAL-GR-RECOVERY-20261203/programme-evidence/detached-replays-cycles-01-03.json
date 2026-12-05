@@ -1,0 +1,276 @@
+{
+  "inventory": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/programme-evidence/accepted-sources-cycles-01-03.json",
+    "sha256": "846acabc273982fd42b059841eed3645f8ce432a4c14093fba118c829b0c9ff6"
+  },
+  "kind": "detached_public_source_replay",
+  "method": "Export each published article directory with git archive at its recorded commit. In that directory run the indicated calculation driver. Cycles 2 and 3 used the locally available offline Python environment with SymPy 1.14.0 and mpmath 1.3.0. Cycles 1 and 2 also ran their committed Lean replay drivers against the local pinned compiler. The Cycle 3 kernel result links its existing independent run on the same Git source.",
+  "readback": [
+    {
+      "article_directory": "Research/Problems/affine-vacuum-coverage-and-scale",
+      "calculation_driver": {
+        "path": "Research/Problems/affine-vacuum-coverage-and-scale/reproduce.py",
+        "sha256": "4a12c32763d921206cc342dcc71f79375cd7c9bd6e772c75f165cef4966c52c6"
+      },
+      "calculation_readback": {
+        "checks": [
+          {
+            "expected_sha256": "38c3f3781edf886a05303ab15ea61f0843f97bb6547c8e765e857917faca9647",
+            "name": "family-and-scale"
+          },
+          {
+            "expected_sha256": "f294a17af354d01ad76781bff700bc2bb0f0c4d5b0bc41d2776282d7c0c0db32",
+            "name": "three-rays"
+          },
+          {
+            "expected_sha256": "6fa75ddbe03ec0a6dc1e7c24afcfb1a2a36b552ce1ae10d513aa27f78cdf6c6e",
+            "name": "calibration"
+          },
+          {
+            "expected_sha256": "b78c231ca422aef9f230e187fa923c3bcbc427fca3c60809f2e924d544ab4531",
+            "name": "coordinate-curvature"
+          },
+          {
+            "expected_sha256": "6b04fde746b6a8e0691d1ff7906cf00532aa36b3ecc74de4da64a2938be1c9ca",
+            "name": "frozen-oscillator"
+          }
+        ],
+        "mode": "byte equality"
+      },
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "reproduce.py"
+      ],
+      "exit_code": 0,
+      "formal_readback": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "lean/replay.py",
+          "--lean",
+          "<lean-4.34.0>"
+        ],
+        "driver": {
+          "path": "Research/Problems/affine-vacuum-coverage-and-scale/lean/replay.py",
+          "sha256": "a5ed1417aef2880dd7ea3418671ec0aafaa7c4bdd01edf161e186c94c99293a9"
+        },
+        "exit_code": 0,
+        "lean": {
+          "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lean",
+          "sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+        },
+        "local_build_manifest": null,
+        "scope": "The finite declarations listed in the kernel output.",
+        "stdout": [
+          "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+          "Imported AEtherFlow.Finite.ThreeBoosts and checked AEtherFlow.Finite.ThreeBoosts.three_boost_metric_line",
+          "Used axioms: []",
+          "Fresh kernel replay passed"
+        ]
+      },
+      "primary": {
+        "path": "Research/Problems/affine-vacuum-coverage-and-scale/note.typ",
+        "sha256": "6a2a70e6f6e9091ce35d3c32d7c4dcbee8ac8bff30d7ec5064abaf8e310f6998"
+      },
+      "source_commit": "199f43461e7c2290dac6398404c2f7429eac07bc",
+      "stdout_sha256": "5846534fd753fe225bf1f6beff8c53a39b19d44c1f0eb48efc09d35514b5658e"
+    },
+    {
+      "article_directory": "Research/Problems/affine-magnetic-compression-selection",
+      "calculation_driver": {
+        "path": "Research/Problems/affine-magnetic-compression-selection/reproduce.py",
+        "sha256": "0b52a33be8917bd4cda59307e758179be92da598b2a916040c9c3fda14ed26d2"
+      },
+      "calculation_readback": {
+        "checks": [
+          {
+            "name": "affine",
+            "program_sha256": "27b7ff732bce798ebcc357aa73cdba0a18d72ed69f2fb968b75ad39bcd6094b4",
+            "reference_sha256": "dfe3b0be418bc279ba609bca49c9279c1cc26c60bd38c17d4e1a45b6dce2dbc5",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          },
+          {
+            "name": "displacement",
+            "program_sha256": "a441bfc14e658c99f955fd3a595e2bd0dc2c6aa0582db3c68fd5263baf8e6761",
+            "reference_sha256": "407b1c39359478a3e2313d4ecdb9a8c949af7ec2123e047b175895ae3904adaa",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          },
+          {
+            "name": "synthesis",
+            "program_sha256": "1c58a48fb02ee0801f464416167b7b659804f5759e2eaf274230507d184586f2",
+            "reference_sha256": "1d42743da75fab1a2632e15ee237b6fd80ca81adbf7d02a5cfeb54916c45b0ec",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          },
+          {
+            "name": "interval-bernstein",
+            "program_sha256": "61fabad40091fa87f94240306b42ef260e0b4d0a0a64ffcaa6a85f72a3780892",
+            "reference_sha256": "e7cedef7ecc12cf888d1060bb1b4c7944f7978d3d83e0e4ac86a11f192dd29ca",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          },
+          {
+            "name": "energy-reextremization",
+            "program_sha256": "c34330bf057c3472f8df0bd0941e6431e111b5b2a8b41c6324dc792e92433876",
+            "reference_sha256": "98a1fc3fb800d920be0f9b657b7898209524306e7f4565332352abe675322a84",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          },
+          {
+            "name": "reduction-and-curl",
+            "program_sha256": "d0f2de42a118d5eec82fc36c79081c0aef855dbb5ef40d0ed802dcd8a9f2bf9e",
+            "reference_sha256": "7d17d6358bcd86c70cc81bdc13ca425830e4f5ac88be304c2df9f230c1b6f0fd",
+            "result_equal": true,
+            "stdout_bytes_equal": true
+          }
+        ],
+        "mode": "parsed JSON equality; includes one high-precision pointwise numerical energy check"
+      },
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "reproduce.py"
+      ],
+      "exit_code": 0,
+      "formal_readback": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "lean/replay.py",
+          "--lean",
+          "<lean-4.34.0>",
+          "--lake-dir",
+          "<prepared .lake>"
+        ],
+        "driver": {
+          "path": "Research/Problems/affine-magnetic-compression-selection/lean/replay.py",
+          "sha256": "182728670ee6041f1e4408358579e99e4754a72699ccae341f94dc0def4a650f"
+        },
+        "exit_code": 0,
+        "lean": {
+          "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lean",
+          "sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+        },
+        "local_build_manifest": {
+          "path": "aether-flow-ontology/lean/lake-manifest.json",
+          "sha256": "63f5213f47f353de9ae13a503ce3bdbea2367e0d3a18dc56cad0bba28bb17e26"
+        },
+        "scope": "The finite declarations listed in the kernel output.",
+        "stdout": [
+          "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+          "'AffineCompressionCandidate.coefficient_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'MagneticCompressionSynthesis.weakNumerator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "Fresh kernel replay passed for MagneticNumerator.",
+          "'AEtherFlow.Finite.MagneticCompression.numerator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "Fresh kernel replay passed for AEtherFlow.Finite.MagneticCompression.",
+          "'MagneticMaterialCandidate.interiorCertificate' does not depend on any axioms",
+          "Fresh kernel replay passed for MaterialPoint."
+        ]
+      },
+      "primary": {
+        "path": "Research/Problems/affine-magnetic-compression-selection/note.typ",
+        "sha256": "c985b19dd30552bb0edfeaf17ca149d616e7424125968020c20301dde3195786"
+      },
+      "source_commit": "9237973606be1dcbc27634ca06b423b86c39d7e8",
+      "stdout_sha256": "19215f5edcc3a6d073c185fa169f10f9a65e1bc343fefee117cf1f60d266a3e3"
+    },
+    {
+      "article_directory": "Research/Problems/affine-incremental-cauchy-evolution",
+      "calculation_driver": {
+        "path": "Research/Problems/affine-incremental-cauchy-evolution/reproduce.py",
+        "sha256": "1489630c477fe1515b4b977bd57b8d2a86a1c19df123e139a62b45dc7b2d442a"
+      },
+      "calculation_readback": {
+        "checks": [
+          {
+            "expected": "affine-results.json",
+            "expected_sha256": "83b15afcf5cd29489bc26a0ab141d25a7443d7d113d6f68612ae510895129eb0",
+            "matched": true,
+            "program": "affine_checks.py",
+            "program_sha256": "8a2cfe0e339d2dd01ca159de93b6ea9a9bd572cc2311bcf72ae1b5d823c81d93"
+          },
+          {
+            "expected": "cauchy-results.json",
+            "expected_sha256": "a3ddac8453b4379427fa6be65515b061f93758177a2fa7c5f8ceac7805c21f1a",
+            "matched": true,
+            "program": "cauchy_checks.py",
+            "program_sha256": "ee313a7a6a5706d889ca07074f210a0140e953970ebc056ec8d71df1f1644282"
+          },
+          {
+            "expected": "senior-results.json",
+            "expected_sha256": "69ae20e09e905f900e24e0389e91968d4a8185db53c001dbdca7267b7cca5fbc",
+            "matched": true,
+            "program": "senior_checks.py",
+            "program_sha256": "33e20027bb76290b7b09097c704f5a19410a05d62dad7388eb51b2891abc96d9"
+          },
+          {
+            "expected": "jet-results.json",
+            "expected_sha256": "6d2865737d75f1c5489be096c6c50b031ee84c2b253e618da8f7b6455a2943b3",
+            "matched": true,
+            "program": "normal_jets.py",
+            "program_sha256": "bf75f610f2915450ee0ca8a461c3e65cb84c0758dce79c47e60847242ccdbd18"
+          },
+          {
+            "expected": "shared-results.json",
+            "expected_sha256": "fe2a72aafa46b025964f52cfa2f4c1861040dd5e862e27efcfcd9186754e28aa",
+            "matched": true,
+            "program": "shared_density.py",
+            "program_sha256": "5c518c99d64886f085b232b5bb197a30b77d464b8b139c63ec22a45b36f9d0fb"
+          },
+          {
+            "expected": "differential-results.json",
+            "expected_sha256": "81bc8d5af5875201f9468f632e6cd12db1bb97d8ff96563f2a9b37d5fa1b1836",
+            "matched": true,
+            "program": "differentials.py",
+            "program_sha256": "e3b60e1220fad0a88f628e1361f1672d311c788814e4b9b114eabc62bc4c4c98"
+          },
+          {
+            "expected": "fold-normalization-results.json",
+            "expected_sha256": "7dbc373facd1a837864d45930678542a657af4a47311a9be11ab6b5befeb2d52",
+            "matched": true,
+            "program": "fold_normalization.py",
+            "program_sha256": "8379bdf1e4a56ca72ce79a03cff5a84f8640437587a93935e0ba7efd05e0f94a"
+          }
+        ],
+        "mode": "parsed JSON equality",
+        "packages": {
+          "mpmath": "1.3.0",
+          "sympy": "1.14.0"
+        }
+      },
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "reproduce.py"
+      ],
+      "exit_code": 0,
+      "formal_readback": {
+        "declaration": "AEtherFlow.Finite.CauchyEvolution.augmented_cubic",
+        "existing_independent_kernel_check": {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-03/completion/independent-assessor-replay/fresh-kernel.json",
+          "sha256": "d22967db1faf4cdedfbe4a25891801e367b972f33d6dfced5cce5a29c49fbc29"
+        },
+        "source": {
+          "path": "Research/Problems/affine-incremental-cauchy-evolution/lean/AEtherFlow/Finite/CauchyEvolution.lean",
+          "sha256": "c80c71d6655c4ae8fd4fb5215204c45b44f69a4fd0cecd4f3d7e27fad7a2ffad"
+        }
+      },
+      "primary": {
+        "path": "Research/Problems/affine-incremental-cauchy-evolution/note.typ",
+        "sha256": "0968eb29ada37e64c761e337cb66d31626a25992c3d61de18b568e2de5f1e139"
+      },
+      "source_commit": "1f26f915246e6be4b2b41de0983a74b59e0c42d8",
+      "stdout_sha256": "7612bdba2f21fb3753ef9aed5b395ef8d5599c0d32ec65f3323bc894988dfebe"
+    }
+  ],
+  "scope": "The bundled finite calculations match their published outputs. The formal replays concern the indicated finite declarations. Physical assumptions, continuum arguments and phenomenological interpretations require independent reading of the scientific articles.",
+  "total_calculation_programs": 18
+}

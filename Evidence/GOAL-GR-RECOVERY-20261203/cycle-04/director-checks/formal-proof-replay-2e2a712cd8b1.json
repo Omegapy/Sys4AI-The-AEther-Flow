@@ -1,0 +1,95 @@
+{
+  "actual_proof_export": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-export-2e2a712cd8b1/execution.json",
+    "sha256": "20f893a5121b7636efadf81aa6cebea670db81cb826aafd9f4438084874f3745"
+  },
+  "compiler": {
+    "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/lean",
+    "sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+  },
+  "consumer_import_checked_against_portable_proposition": true,
+  "consumer_source": "import AEtherFlow.Finite.ClockLiftCorrespondence\nexample : AEtherFlow.Finite.ClockLiftCorrespondence.weightedClebschStatement := AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero\n#print axioms AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero\n",
+  "declaration": "AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero",
+  "detached_compile": true,
+  "detached_object_sha256": "c655ce60aab4363bb2c8f120ee781623a59a6a4f857721c2f24912f7bd1e6e7a",
+  "director_decision": {
+    "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-04/director-checks/formal-target-decision.json",
+    "sha256": "ffad72652ea1e1748018d3d430f1e5b98ae02b8fa90ed9e5cd4e3fdd48a3558c"
+  },
+  "fresh_kernel_replay": true,
+  "frozen_target": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-target/frozen-target.json",
+    "sha256": "1402accac0373470952c8c487fc1e58b80cf3d1ee8c2b0d89fc2ad44421ae6b4"
+  },
+  "issuer": "Project Director",
+  "operations": [
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "AEtherFlow/Finite/ClockLiftCorrespondence.olean",
+        "AEtherFlow/Finite/ClockLiftCorrespondence.lean"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "AEtherFlow/Finite/ClockLiftCorrespondence.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\nAEtherFlow/Finite/ClockLiftCorrespondence.lean:82:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+    },
+    {
+      "argv": [
+        "lean",
+        "Consumer.lean"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "'AEtherFlow.Finite.ClockLiftCorrespondence.weighted_clebsch_singular_at_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "AEtherFlow.Finite.ClockLiftCorrespondence"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "printed_foundations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "qualified_owner_replay": {
+    "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-replay-2e2a712cd8b1/execution.json",
+    "sha256": "ebc39abc02c2155de57d01fa8864c5190662423d4c8906ec4f7575a3896e09ba"
+  },
+  "rechecker": {
+    "path": ".sys4ai/physics/runtime/lean-4.34.0-darwin_aarch64/bin/leanchecker",
+    "sha256": "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+  },
+  "runtime": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "scope": "The real weighted Clebsch determinant implication at a zero. The analytic link to constrained material data and the optical measurement need their own evidence.",
+  "scope_of_owner_record": "This independent replay checks the given source and consumer. The full structural comparison and the signed scientific result are separate owner decisions.",
+  "source": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-kernel/lean-v4/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+    "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+  },
+  "structural_readback": {
+    "all_original_definition_rows_identical": true,
+    "candidate_export": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_kernel/native-weighted-export-2e2a712cd8b1/stage/declarations.jsonl",
+      "sha256": "6b9361f06db110c8b6fec08da8deedb725f03bf3810ff0c9e9d668ab607cc935"
+    },
+    "candidate_export_rows": 6739,
+    "installed_row_limit_bytes": 8388608,
+    "largest_candidate_row_bytes": 8019901,
+    "lower_export_rows": 4524,
+    "proof_free_export": {
+      "path": "Verification/aether-lean-typst-migration/TASK-20261205-BEB6E71F/work/formal_target/native-clock-lift-portable-export-v1/stage/declarations.jsonl",
+      "sha256": "b920bbbb362d2b34caa21329af99f5478404b5b7b1a7a94dc693819bbe6831b2"
+    },
+    "same_proof_free_source_prefix": true,
+    "shared_protected_definitions": 8,
+    "theorem_type_equals_independently_exported_proposition": true
+  }
+}

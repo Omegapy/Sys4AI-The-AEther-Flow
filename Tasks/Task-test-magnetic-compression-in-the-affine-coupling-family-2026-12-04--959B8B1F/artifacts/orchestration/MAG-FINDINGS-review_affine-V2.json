@@ -1,0 +1,323 @@
+{
+  "version": 2,
+  "review_id": "MAG-REVIEW-affine-V2",
+  "task_id": "TASK-20261204-959B8B1F",
+  "execution_id": "EXEC-GR-MAGNETIC-20261204",
+  "generation": 1,
+  "subtask": "science",
+  "assignment": "review_affine",
+  "assignment_id": "review_affine",
+  "actor": "/root/gr_coupling_science_manager/review_affine",
+  "thread_id": "01a241d9-0ec8-7952-8762-b8973f63d267",
+  "baseline": "7607f8cb429f1c6ecc338a95559de39a9e94d309d25f074e3b362d2f9522d60c",
+  "round": 1,
+  "candidate_id": "MAG-CAND-affine-V2",
+  "candidate_version": 2,
+  "outcome": "rejected",
+  "scientific_disposition": "Both original science findings are resolved. The action, constrained physical sector, weak-family obstruction, cutoff qualification and optical non-uniqueness are supported. The indexed trace reversal independently yields the energy used in the stationary Bianchi calculation.",
+  "editorial_disposition": "The exact qualified reading PDF typesets the gravitational trace with its operand inside the subscript. This materially changes the displayed field equation. Rebuild and inspect the corrected publication candidate before acceptance.",
+  "original_findings": [
+    {
+      "id": "RA-01",
+      "status": "resolved",
+      "requirements": [
+        "REQ-004"
+      ],
+      "locations": "Candidate pp. 6–8, source lines 106–118 and 126.",
+      "finding": "For a spatially uniform oscillator at rest, -μ₀δuᵢ=ikᵢ(δθ+p₀δq). The candidate explicitly states rank one for each k≠0, zero linearized spatial vorticity, the two-component repeated dust root and the derivative estimate. It distinguishes unconstrained current variations, zero wave number and spatial label gradients. The optical control preserves the restricted sector."
+    },
+    {
+      "id": "RA-02",
+      "status": "resolved",
+      "requirements": [
+        "REQ-002"
+      ],
+      "locations": "Candidate pp. 3–4, source lines 59–69.",
+      "finding": "The nonzero axial Fourier mode has δF₂₃=0. The measured proper field and excitation vary as the transverse area changes, giving δB=−1/28 and δℋ²³=−1/14 in the stated example. The Maxwell excitation divergence has no axial derivative of a 23 component. Proper-field changes are subleading in the frozen density symbol."
+    }
+  ],
+  "mandatory_defects": [
+    {
+      "id": "RA-03",
+      "status": "open",
+      "requirements": [
+        "REQ-001",
+        "REQ-005"
+      ],
+      "location": "Candidate source line 34, candidate PDF p. 2, regular-inverse section.",
+      "type": "Mathematical typesetting with scientific meaning",
+      "observation": "The source contains tr_g(K). In the actual fraction numerator the upright letters ‘tr’ have font size 7.56 pt at y=173.485 pt, while g, both parentheses and K share font size 5.40 pt at y=175.352 pt. The operand K is visibly part of the lower group g(K). The equation displays tr_{g(K)} with no operator-level argument.",
+      "correct_statement": "tr_g(K)=g^{cd}K_cd. The field equation is G_ab=κ[T^φ_ab+K_ab−(1/2)g_ab g^{cd}K_cd]. Direct trace reversal gives this contraction; for K=(ρ/2)diag(A,C,A,A) the trace is ρ(A+C)/2 and the effective energy is ρ(3A+C)/4.",
+      "repair": "Use an explicit operator-level argument in the Typst numerator, for example tr_g lr((K)), or write the indexed contraction. Rebuild the candidate PDF and check that the parentheses and K have the baseline and type size of ‘tr’ and that only g is lowered. The qualified addendum demonstrates the repaired layout.",
+      "impact": "The published field equation requires the local correction. The reviewed numerical and physical conclusions retain their support. The first verdict missed this already-present notation defect."
+    }
+  ],
+  "findings": [
+    {
+      "requirement": "REQ-001",
+      "status": "underlying_equations_supported_printed_trace_requires_RA-03",
+      "evidence": "The common free-field variation, seed determinant, full curvature Hessian and fold remain supported. The new indexed trace check reproduces the recorded magnetic energy density. The actual V2 printed gravitational trace must be corrected."
+    },
+    {
+      "requirement": "REQ-002",
+      "status": "supported",
+      "evidence": "The original fixed-coordinate-flux finding is resolved, including the measured field, excitation, density constraints and fixed-proper-field frozen limit."
+    },
+    {
+      "requirement": "REQ-003",
+      "status": "supported",
+      "evidence": "The original analytic continuum bounds, arbitrarily small positive mixing and bias, endpoint limits, proper rate and finite-cutoff conditions are unchanged and the determinant/strain checks replay."
+    },
+    {
+      "requirement": "REQ-004",
+      "status": "supported",
+      "evidence": "The single allowed longitudinal covariant dust velocity per nonzero k, rank-one nilpotent density block, positive inertia, two Maxwell waves, two tensors, one scalar and independent optical predictions now agree with the reconstructed source."
+    },
+    {
+      "requirement": "REQ-005",
+      "status": "qualified_candidate_handoff_current_with_RA-03_blocking_exact_reassessment",
+      "evidence": "All eight actual candidate pages were examined. The submitter’s revised SymPy output reproduced byte-for-byte, its thirteen original result groups are identical, and its unchanged Lean coefficient theorem retains its limited exact first-review kernel evidence. The two-page addendum itself received a separate qualified build, visual inspection and owner check."
+    }
+  ],
+  "limitations": [
+    "The dust count concerns the homogeneous fixed-action preparation and nonzero wave vectors. The finite-wavelength and nonlinear limitations of the first scientific assessment still apply.",
+    "Reused fresh Lean kernel evidence covers only the byte-identical coefficient theorem, not the field equation’s graphic representation or the physical result.",
+    "This is a version-2 assessment of the affine candidate only. Final study publication and canonical Task acceptance are downstream owner decisions."
+  ],
+  "target_packet": {
+    "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/review_affine-source-modes-v2-inputs.json",
+    "sha256": "edead1a748afe847ed64fb159bc7d8b661dadbf78e35fa4ea389481b354551d7"
+  },
+  "candidate": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/MAG-CANDIDATE-affine-V2.json",
+    "sha256": "53aa9c348139ebac6991b7c9a3c89f588fddf97fc90589697cda949b3e58b9e7"
+  },
+  "candidate_source": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/final-source/candidate.typ",
+    "sha256": "0b22f563a2b5d31d72693b44c64860d42f3db53f2ddd11d60eff23a7e84aee2e"
+  },
+  "candidate_pdf": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/candidate.pdf",
+    "sha256": "d111a0eb165963c488f60bf5f6934f7bc5a4f782c86fbaa32f05b4a3b0a1bb58"
+  },
+  "candidate_formal": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/Coefficient.lean",
+    "sha256": "a7d90997869d90cf67b2ec38312505f569fac951e7458e5364795ace7e181fbc"
+  },
+  "candidate_program": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/verify.py",
+    "sha256": "27b7ff732bce798ebcc357aa73cdba0a18d72ed69f2fb968b75ad39bcd6094b4"
+  },
+  "candidate_record": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/qualified-final-delivery/editions/a12f7e31b9874182af7d38ca5d677bce/accepted.json",
+    "sha256": "239fb83a83bc6313d829046492830cd0e4ff92da587405415960874f13427402"
+  },
+  "baseline_ref": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/baseline_7607f8cb429f1c6ecc338a95559de39a9e94d309d25f074e3b362d2f9522d60c.json",
+    "sha256": "7607f8cb429f1c6ecc338a95559de39a9e94d309d25f074e3b362d2f9522d60c"
+  },
+  "previous_assessment": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/review.json",
+    "sha256": "792f153109c48f6aff81b88f5c555f3a98f31d19ee4cb590afcab5556dd770ee"
+  },
+  "assessed_author_disposition": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/referee-disposition.json",
+    "sha256": "f49ba918f3bb8950bb04168c8b87190fb5c8b8c31354713d2f12723f65592252"
+  },
+  "source": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/source/addendum.typ",
+    "sha256": "9aec02cede430ee1cc4e1fce506b252eaf14c62389dcd00560067a576a7895a0"
+  },
+  "pdf": {
+    "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/addendum.pdf",
+    "sha256": "282ac667bf66fbad21b6909c6f8704e57cfd33ca49eb13b4f01cd3d97a224d0e"
+  },
+  "independent_checks": {
+    "rational_calculations": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/checks.json",
+      "sha256": "54dc2a90ee8da5add23c1b715c27cd200d0bac62645c1053ebbe9d042d1a00a3"
+    },
+    "candidate_replay": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/candidate-replay.json",
+      "sha256": "dfe3b0be418bc279ba609bca49c9279c1cc26c60bd38c17d4e1a45b6dce2dbc5"
+    },
+    "prior_independent_program": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/check_review.py",
+      "sha256": "d11779965354b582c515415da45213ffb8f3ee5a916495d6db9c3726b00b22ff"
+    },
+    "prior_independent_output": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/independent-checks.json",
+      "sha256": "abcb1e6fbf9a8bb4a4fa9e24be648ab709182fd89a51b8daca61725dcea8142f"
+    },
+    "prior_lean_kernel_replay": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/lean-scope.json",
+      "sha256": "4839a3274a1643c2a087cb10ab5ade166c1b5fd4862c7c59a124ae0d830f790e"
+    },
+    "predecessor_source_of_tensor_equation": {
+      "path": "Research/Problems/magnetized-affine-clock-comparison/note.typ",
+      "sha256": "be78b1025dd053d6b7f7ef1310158be2c4efd97acbaafbf32dfecf19a815f393"
+    },
+    "current_author_handoff_validation": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/candidate-handoff.json",
+      "sha256": "af3bd06f458ebd4b4fbf2060d478c71ade0e5af8938b151e979a63d7ba42d1f3"
+    },
+    "original_crop": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/page-2-trace.png",
+      "sha256": "8ec81a7b001b18778b0b9138a6dbd5febf407e6a0d839ba637b2c42671bb91ad"
+    },
+    "candidate_glyph_positions": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/trace-glyphs.json",
+      "sha256": "6f396b7ed9ac86eb8ae81650b77a45fafb24809e0263b6719e11e07d2091d701"
+    },
+    "all_eight_target_pages": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/candidate-inspection.json",
+      "sha256": "4099688c5b6260a0d6222f46dbd0111e31fc7b3bccff235b3399d6b6da10a86b"
+    },
+    "addendum_corrected_glyph_positions": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/corrected-trace-example.json",
+      "sha256": "8c3a35d2f6df2972622432585fd967fe56df294e8b0a32607cdf2a4f19fd276b"
+    }
+  },
+  "delivery": {
+    "record": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/native-delivery/editions/76c192c966df4aa9893293123c3a650a/accepted.json",
+      "sha256": "6dba7f79e994ead377b8816709a2da3579aa1804409cbadddde364ecf377c2e7"
+    },
+    "current_pointer": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/native-delivery/current.json",
+      "sha256": "d8fdda5acb2d47af5ef5fc1ef499d704bef518dfe296c209e614367934bedbb8"
+    },
+    "build": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/native-delivery/attempts/3a17647e667d4595b75b5791479d94ca/record.json",
+      "sha256": "30b2bbf6bb84b1e0b5c3d8e1f01f1110def06096789ab6906ed476cab6a0f3bb"
+    },
+    "manifest": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/manifest.json",
+      "sha256": "4e5d6fa92efdfd1745c4c45b923de2b54679baa9b53019a4869e2cb2eba8f69e"
+    },
+    "composition": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/composition.json",
+      "sha256": "7416048994a8ed883f486c9bffcb876a48f6e1ae5647a0ba1c8a17cc387b47ea"
+    },
+    "layout": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/layout-review.json",
+      "sha256": "97082026beefb905f971b39337ab123219300f33752c43b2825e5c8645fe7449"
+    },
+    "validation": {
+      "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/validation-review-handoff.json",
+      "sha256": "b0570c13e2546d95202ef09eba73bcff4f2a9bad25e0197e54d870f781112dc4"
+    },
+    "checkpoint": "review_handoff",
+    "status": "current",
+    "pages_inspected": [
+      1,
+      2
+    ],
+    "candidate_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "read_provenance": {
+    "state_observed": "active",
+    "canonical_revision_at_rebinding": 46,
+    "role_reads": {
+      "agents_sha256": "b590530fb22adb5adf924ad392b70a96a65132378ff6a8cb9b724b451a7f1c43",
+      "evidence": "The independent referee reported the current pair and its exact native thread 01a241d9-0ec8-7952-8762-b8973f63d267. The manager checked the fresh launch and matching effective settings at observation bfbe615848fc74680742c409545d74b48ecf99ab793ec6d48f5d32adaa764eea.",
+      "role_sha256": "8aa91cd7eac369a99368ee8e13b9a5390ebbed1819061ce082bc462d0e3bad21"
+    },
+    "settings": {
+      "effort": "max",
+      "evidence": [
+        {
+          "path": "Evidence/GOAL-GR-RECOVERY-20261203/cycle-02/bootstrap/runtime.json",
+          "sha256": "9742c2702021bf86105e9adbc1fad1b750e52d689621d96fd35befdccfd9fc2e"
+        }
+      ],
+      "mode": "verified_inheritance",
+      "model": "gpt-6.2-astra"
+    },
+    "canonical_inputs_verified": [
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/baseline_7607f8cb429f1c6ecc338a95559de39a9e94d309d25f074e3b362d2f9522d60c.json",
+        "sha256": "7607f8cb429f1c6ecc338a95559de39a9e94d309d25f074e3b362d2f9522d60c"
+      },
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/MAG-BOARD-QUALIFIED.json",
+        "sha256": "599c74736db8429dd28758f472cc27f44d3c3f7ec7cf9b38f082fbafedbd572f"
+      },
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/MAG-MEMORY.json",
+        "sha256": "dbe7283a8150b98a56bbe832e93c786a24e9bd7c6bef0633bdfa66db478e01ff"
+      },
+      {
+        "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/scientific-packet-qualified.json",
+        "sha256": "b1b8c780aea8b43d5de83adc851e1c1e24a53079294a6afe4eb2e958a348f653"
+      },
+      {
+        "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/qualified-delivery-tools.json",
+        "sha256": "d386fa937f2074f6c0fe53950ee7717c4bbe936476cb7dcb8d3e5dac8f7a0e6e"
+      },
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/MAG-CANDIDATE-affine-V2.json",
+        "sha256": "53aa9c348139ebac6991b7c9a3c89f588fddf97fc90589697cda949b3e58b9e7"
+      },
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/MAG-FINDINGS-review_affine-V1.json",
+        "sha256": "792f153109c48f6aff81b88f5c555f3a98f31d19ee4cb590afcab5556dd770ee"
+      },
+      {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/affine/revision-2/referee-disposition.json",
+        "sha256": "f49ba918f3bb8950bb04168c8b87190fb5c8b8c31354713d2f12723f65592252"
+      },
+      {
+        "path": "Verification/affine-magnetic-compression-selection/TASK-20261204-959B8B1F/manager/affine-v2-verified-for-review.json",
+        "sha256": "a618a40d50bf2c62ed87e32e3df5340eee5d3ab1d8eb400c1c4d16ef749acc7a"
+      }
+    ],
+    "prior_first_review_writing_chain": [
+      {
+        "path": ".agents/skills/communication/SKILL.md",
+        "sha256": "02823c1f944f1a923bc1c0311adaca1ca9de60e355c454faa51fe9db35214cda"
+      },
+      {
+        "path": ".agents/skills/communication-physics-writing/SKILL.md",
+        "sha256": "867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87"
+      },
+      {
+        "path": ".agents/skills/communication-physics-writing/references/lean-typst-publication.md",
+        "sha256": "dc09793361d7dc7787eeb019718beabe3796bda513a35cd29530abb8b5aabc8d"
+      },
+      {
+        "path": ".agents/skills/communication-physics-writing/references/human-readable-v2.md",
+        "sha256": "e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c"
+      },
+      {
+        "path": ".agents/skills/communication-physics-writing/references/human-readable-packets-v2.md",
+        "sha256": "4822354b8bc2e6df7e5d522d5f1abd0a32deb36fcbcf5b6faa0edf46909f392c"
+      }
+    ],
+    "independence": "Same assigned referee. Inspected only the submitted affine V2, own earlier verdict, frozen common sources and admitted tools. No sibling candidate or verdict was inspected. The first verdict bytes remain unchanged.",
+    "board_checkpoints": {
+      "at_resume": "The accessible board contained only this reviewer’s own first verdict.",
+      "before_shared_inputs": {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/board-before-shared.json",
+        "sha256": "3e3a2da8348531aa6acf547ecafc4625d4921a3a12e65b4da8d6a690e136c722"
+      },
+      "before_reassessment": {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/board-before-revision.json",
+        "sha256": "3e3a2da8348531aa6acf547ecafc4625d4921a3a12e65b4da8d6a690e136c722"
+      },
+      "before_handoff": {
+        "path": "Tasks/Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/artifacts/orchestration/work/review_affine/v2-reassessment/board-before-handoff.json",
+        "sha256": "3e3a2da8348531aa6acf547ecafc4625d4921a3a12e65b4da8d6a690e136c722"
+      }
+    }
+  }
+}
