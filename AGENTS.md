@@ -10,6 +10,8 @@ template.
 2. Read `./ROLE.md` before performing any work. It defines the agent's active
    role.
 3. Read [SPECS.md](./SPECS.md) before performing project work.
+4. Read [GOAL.md](./GOAL.md) before performing project work to understand the
+   project's long-term objectives.
 
 ## Project identity
 
