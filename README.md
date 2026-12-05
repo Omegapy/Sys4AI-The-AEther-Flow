@@ -26,7 +26,7 @@ The foundational manuscripts use a separately adopted GR model as a quantitative
 <p>
    Overview of Sys4AI and The Æther-Flow Ontology Video:<br />
   <a href="https://youtu.be/yazZIZCTCqM">
-    <img src="https://i9.ytimg.com/vi_webp/yazZIZCTCqM/mqdefault.webp?v=6b0fb5d4&sqp=CPylw9gG&rs=AOn4CLDJrElV1lcUlht8GLZ31Eyp3lSNFA" alt="The Sys4AI and Æther-Flow Ontology">
+    <img src="https://github.com/user-attachments/assets/2fbcdf3d-a2f2-4948-ad74-ff39eb756fba" alt="The Sys4AI and Æther-Flow Ontology">
   </a>
 </p>
 
