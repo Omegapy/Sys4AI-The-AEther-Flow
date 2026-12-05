@@ -29,6 +29,9 @@ interpreted mandate. For prose, retain user intent and attribute inferred
 defaults separately. Use the turn's checkout when `--project-root` is absent.
 An explicit path binds the exact resolved checkout inside the owning
 workspace. Select the same exact checkout for resume and controls.
+When the start authorizes remote delivery, bind the exact destination and
+Git grants in the mandate. Use the [delivery contract](selected-delivery.md)
+for each completed Task.
 
 ### Start from an active Codex goal
 
@@ -78,13 +81,14 @@ retains its actual turn and the original execution generation. A fresh start,
 pause, changed selection, intervening human turn or interrupted session uses
 its applicable existing entry or recovery route.
 
-For an editor append selecting project-commit-push after Task completion,
+For a separate editor append selecting project-commit-push after Task completion,
 the host reopens the previous brief, the new attachment, the native user
 edit, its revision notification and the original human mandate selection.
 It retains the original scientific grant and records the delivery instruction
 with its own provenance. The Director reopens the terminal Task and accepted
 sources, then runs the project-commit-push workflow. Record its observed
-destination and commit before reporting delivery. On retry, reopen the actual
+destination and commit before reporting delivery. Give the plan steward any
+receipt required for closeout. On retry, reopen the actual
 outgoing range and verify completion for every study it contains. A later
 study still in progress keeps that range pending until its own completion.
 Reopen the supplemental
@@ -202,7 +206,7 @@ stop and reconciliation.
 - For Git calls use the [selected delivery contract](selected-delivery.md).
   `cycle.git_call` derives the current call, `cycle.run_git` enters the
   selected coordinator path and `cycle.observe_git` reopens its original
-  commit, policy or push receipt. Register a finding at owner acceptance
+  binding, commit, policy or push receipt. Register a finding at owner acceptance
   through `register-research`. It can await its source commit. For an
   interrupted exact owner action, use `cycle.reserve_recovery` and
   `cycle.reconcile_recovery` with the existing owner. Reopen the original
@@ -265,10 +269,10 @@ same registration and immutable Git source.
 | Recommendation | Use the [recommendation contract](recommendation-contract.md). The distinct `recommendations-formulator` returns the exact goal ID, revision, SHA-256, cycle, assignment ID, recommendation ID, proposal and predecessor reference or null. Use `cycle.recommendation` with its actual native completion and record the supported disposition. Select one accepted study for the cycle. |
 | TRD and plan | Reopen the exact approved schema-2 TRD. The plan owner applies separate approval and execution decisions for the linked current plan. Retain the current plan steward. |
 | Task and science | Follow the [delegated Task entry](../../task/references/goal-entry.md). Native launch, exact role reads and activation precede Task work. Retain each category, current evidence and assigned review. Freeze the question, source versions, assumptions, model, target, scope, approximation and methods. Preserve the distinct physical source, adopted GR benchmark and software ontology. Reopen the actual manager's scientific acceptance, substantive independent checks and material objection dispositions. |
-| Research intake and source commit | Use the research owner's exact standalone scientific acceptance or scientific and final article acceptance. Keep the registration and bound source through the normal coordinator. |
-| Review and publication | Reopen applicable ordinary source review and the independent review for each selected `review_id`. Preserve each finding disposition. Use existing standing publication and check the selected current ontology and wiki outputs. Apply separate policy-adoption and local Git authority when applicable. |
-| Delivery | Reopen the selected endpoint/ref and the checked outgoing source selection. Preserve unrelated Git work. A missing acknowledgement keeps this exact cycle pending. |
-| Owner closeout | Return the distinct observed local publication and selected delivery evidence to the actual Task manager and plan steward. Each owner independently closes its own verified work after its applicable gates. |
+| Research intake and source commit | Use the research owner's exact standalone scientific acceptance or scientific and final article acceptance. Reuse each registration and its verified committed source. Use a local commit only when an unfinished Task needs it for a current owner gate. |
+| Review and publication | Reopen applicable ordinary source review and the independent review for each selected `review_id`. Preserve each finding disposition. Use existing standing publication and check the selected current ontology and wiki outputs. Apply separate policy-adoption and local Git authority when applicable. Give the confirmed Task manager the applicable local receipts for closure. |
+| Delivery | Reopen the linked Task's canonical `completed` record from its manager. For the mandate's authorized destination, run [project commit and push](selected-delivery.md) on the checked outgoing range and reopen the endpoint/ref. Preserve unrelated Git work. A missing acknowledgement keeps the selected delivery pending. |
+| Owner closeout | Keep the Task completion, local publication and selected delivery evidence distinct. Give the plan steward the applicable receipts and reopen the completed plan. Recheck the exact terminal Task record. |
 | Evaluation | Use `cycle.evaluate` with original criterion statuses and exact evidence, plus a scoped scientific `claim` with `outcome`, `summary` and `evidence`. Distinguish verified derivation, counterexample, scoped obstruction and unresolved search. Review exact limits and any negative-outcome fit to the original criterion. Supply exact `next_basis` evidence if further work is justified. |
 | Closeout and assessment | If the mandate requires final closeout, deliver one selected commit referencing the evidence commits. Reopen its acknowledgement locally. Obtain a distinct independent native final assessment using the exact current goal revision and digest. |
 

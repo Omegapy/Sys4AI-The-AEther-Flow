@@ -16,8 +16,10 @@ sys.path.insert(0, str(SCRIPTS))
 import test_project_commit as fixture
 import goal_delivery as delivery
 from goal_authority import reserve_decision
+from goal_cycle import GoalCycle
+from goal_native_host import CodexHost
 from goal_recovery import reserve_recovery
-from goal_state import ActorObservation, GoalStore, UserInvocation, canonical_bytes, digest, sha256, utc_now
+from goal_state import ActorObservation, GoalError, GoalStore, UserInvocation, canonical_bytes, digest, sha256, utc_now
 
 
 class DeliveryFixture(unittest.TestCase):
@@ -109,6 +111,79 @@ class DeliveryFixture(unittest.TestCase):
 
 
 class DeliveryTests(DeliveryFixture):
+    def test_completed_task_delivers_reviewed_local_commit_without_recommitting(self):
+        goal_id, task_id = "delivery-goal", "TASK-fixture"
+        task_path = "Tasks/Task-fixture/task.json"
+        opened = self.record(task_path, {"task_id": task_id, "revision": 1, "status": "open"})
+        link = {"owner": "task", "target_id": task_id, "revision": 1, "receipt": opened, "observed_at": utc_now()}
+        snapshot = self.store.show(goal_id)
+        self.store.checkpoint(goal_id, snapshot.revision, snapshot.sha256, actor=self.actor,
+                              checkpoint={**snapshot.state["checkpoint"], "stage": "source-commit", "owner_links": [link]})
+        host = CodexHost.__new__(CodexHost)
+        host.store = self.store
+        cycle = GoalCycle(self.store, host, verify=lambda *args: True)
+
+        def task_owner(links, owner, *, closed):
+            self.assertEqual((owner, closed), ("task", True))
+            ref = self.store.check_reference(links[0]["receipt"])
+            task, _ = self.store._json(ref["path"])
+            if task["status"] != "completed":
+                raise GoalError("owner_pending", "Reopen the completed Task.")
+            return task
+
+        def reserve(args, paths=()):
+            call = cycle.git_call(goal_id, args, paths=paths)
+            return cycle.reserve(goal_id, call, evidence=[self.evidence], rationale="Selected Task sources.")
+
+        selected = self.select("editorial.md", "Reviewed local Task sources.\n")
+        local = ("begin", "--mode", "local", "--baseline", self.base, *selected[selected.index("--selection"):])
+        push_mode = ("begin", "--mode", "push", "--baseline", self.base, "--remote", "origin", "--ref", "refs/heads/main")
+        paths = ("editorial.md",)
+        with (patch.object(host, "bound", return_value=self.actor), patch.object(host, "observe", return_value=self.actor),
+              patch.object(cycle, "_current_document", side_effect=task_owner)):
+            reference = reserve(local)
+            committed = cycle.run_git(local, reference)
+            self.assertEqual(committed["status"], "ready", committed)
+            source = committed["source_commit"]["source"]
+            cycle.observe_git(reference)
+            review, curator = self.fixture.start_review(source)
+            self.assertEqual(self.fixture.deliver(review, curator)["status"], "complete")
+
+            for _ in range(3):
+                cycle.advance(goal_id, evidence=[self.evidence])
+            self.assertEqual(self.store.show(goal_id).state["checkpoint"]["stage"], "delivery")
+            with self.assertRaisesRegex(GoalError, "completed Task"):
+                reserve(push_mode, paths)
+            self.assertEqual(fixture.oid(self.remote), self.base)
+
+            completed = self.record(task_path, {"task_id": task_id, "revision": 2, "status": "completed"})
+            reference = reserve(push_mode, paths)
+            from project_commit_git import Checkpoint
+
+            save = Checkpoint.save
+
+            def lose_acknowledgement(checkpoint):
+                save(checkpoint)
+                if checkpoint.run_binding()["mode"] == "push":
+                    raise OSError("Fixture loses the acknowledgement of the saved push binding.")
+
+            with patch.object(Checkpoint, "save", lose_acknowledgement):
+                pending = cycle.run_git(push_mode, reference, paths=paths)
+            self.assertEqual(pending["status"], "pending", pending)
+            observed = cycle.observe_git(reference)
+            self.assertEqual(observed["revision"], source)
+            self.assertEqual(cycle.observe_git(reference), observed)
+
+            reference = reserve(("push",))
+            pushed = cycle.run_git(("push",), reference)
+            self.assertEqual(pushed["status"], "delivered", pushed)
+            cycle.observe_git(reference)
+            delivered = cycle.advance(goal_id, evidence=[self.evidence]).state["checkpoint"]
+            self.assertEqual(delivered["owner_links"][0]["receipt"], completed)
+            self.assertEqual(delivered["delivery"]["observed_commit"], source)
+        self.assertEqual(fixture.oid(self.remote), source)
+        self.assertEqual(self.git("rev-list", "--count", f"{self.base}..{source}"), b"1\n")
+
     def test_current_selection_actor_and_verification_gate_the_source_commit(self):
         argv = self.select("editorial.md", "Selected content.\n")
         call, ref = self.reserve(argv)

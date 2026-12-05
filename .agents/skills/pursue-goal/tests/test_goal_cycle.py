@@ -121,10 +121,23 @@ class CycleTests(unittest.TestCase):
         return self.store.show("cycle")
 
     def fixture_document(self, cycle, links, owner, *, closed=False):
+        if owner == "task" and closed:
+            link = next(link for link in links if link["owner"] == "task")
+            ref = self.store.check_reference(link["receipt"])
+            task, _ = self.store._json(ref["path"], canonical=False)
+            self.assertEqual((task["task_id"], task["revision"]), (link["target_id"], link["revision"]))
+            if task["status"] != "completed":
+                raise GoalError("owner_pending", "Reopen the completed Task.")
         return {f"{owner}_id": self.fixture_document_id(owner)}
 
     def fixture_document_id(self, owner):
         return f"{owner}-fixture-{self.current().state['checkpoint']['cycle']}"
+
+    def task_link(self, status, revision):
+        task_id = self.fixture_document_id("task")
+        receipt = self.file(f"Tasks/{task_id}/task.json", {"task_id": task_id, "status": status, "revision": revision})
+        return {"owner": "task", "target_id": task_id, "revision": revision, "receipt": receipt,
+                "observed_at": utc_now()}
 
     def advance(self, **kwargs):
         return self.cycle.advance("cycle", evidence=[self.proof], **kwargs)
@@ -190,9 +203,9 @@ class CycleTests(unittest.TestCase):
         ):
             for operation in operations:
                 self.owner(owner, operation)
-            self.advance()
+            self.advance(links=[self.task_link("open", 1)] if owner == "task" else [])
 
-    def deliver_study(self, criterion):
+    def deliver_study(self, criterion, *, needs_local_commit=False):
         self.advance()
         handoff = self.file(f"fixture/{criterion}-research.json", {"finding": criterion})
         reviews = {"review_id": None, "source": None, "pending_gate": "awaiting_source_commit"}
@@ -204,9 +217,10 @@ class CycleTests(unittest.TestCase):
         with patch("goal_cycle.delivery.research_checkpoint", side_effect=research):
             self.advance(handoffs=[{"handoff": handoff, "receipts": [self.proof]}])
             self.assertEqual(inspect(self.store, "cycle")["research"][0]["pending_gate"], "awaiting_source_commit")
-            self.owner("project-commit", "begin")
             with self.assertRaisesRegex(GoalError, "after its source is committed"):
                 self.advance()
+            if needs_local_commit:
+                self.owner("project-commit", "begin")
             reviews.update(review_id=f"research-{criterion}", source="b" * 40, pending_gate="review_pending")
             self.advance()
             self.advance()
@@ -214,11 +228,26 @@ class CycleTests(unittest.TestCase):
                 self.advance()
             reviews["pending_gate"] = None
             self.advance()
+            with self.assertRaisesRegex(GoalError, "completed Task"):
+                self.advance()
+            for operation in ("begin", "push"):
+                with self.assertRaisesRegex(GoalError, "completed Task"):
+                    self.owner("project-commit", operation, destination=self.destination)
+
+            completed = self.task_link("completed", 2)
             with self.assertRaisesRegex(GoalError, "no exact verified destination"):
                 self.advance()
-            _, call = self.owner("project-commit", "push", destination=self.destination)
+            with self.assertRaisesRegex(GoalError, "push mode"):
+                self.owner("project-commit", "begin")
+            self.owner("project-commit", "begin", destination=self.destination)
+            reference, call = self.owner("project-commit", "push", destination=self.destination)
+            row = self.current().state["operations"][reference["operation_id"]]
+            intent = authority._decision(self.store, row["decision"])
+            self.assertIn(completed["receipt"], intent["evidence"])
             with patch("goal_cycle.delivery.observe_delivery", return_value=self.push_report(call)):
-                self.advance()
+                delivered = self.advance()
+            task = next(link for link in delivered.state["checkpoint"]["owner_links"] if link["owner"] == "task")
+            self.assertEqual(task["receipt"], completed["receipt"])
         self.advance()
         return call
 
@@ -238,9 +267,9 @@ class CycleTests(unittest.TestCase):
         self.assertEqual(result.state["checkpoint"]["cycle"], 2)
         self.assertEqual(result.state["checkpoint"]["criteria"]["energy"]["status"], "unmet")
         self.study("energy")
-        self.deliver_study("energy")
+        self.deliver_study("energy", needs_local_commit=True)
         self.evaluate("energy")
-        self.owner("project-commit", "begin")
+        self.owner("project-commit", "begin", destination=self.destination)
         _, closeout = self.owner("project-commit", "push", destination=self.destination)
         with patch("goal_cycle.delivery.observe_delivery", return_value=self.push_report(closeout)):
             self.advance()
@@ -306,8 +335,8 @@ class CycleTests(unittest.TestCase):
             self.cycle.advance("cycle", evidence=[self.proof])
         with self.assertRaisesRegex(GoalError, "Reconcile"):
             resumed_cycle.advance("cycle", evidence=[self.proof])
-        with patch("goal_cycle.delivery.observe_commit", return_value={
-            "status": "committed", "result": {"source": "b" * 40}, "observed_at": utc_now(),
+        with patch("goal_cycle.delivery.observe_begin", return_value={
+            "status": "ready", "head": "b" * 40, "destination": None, "observed_at": utc_now(),
         }) as readback:
             first = resumed_cycle.observe_git(reference)
             revision = self.current().revision

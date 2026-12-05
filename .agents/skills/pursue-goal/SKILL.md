@@ -35,10 +35,13 @@ resume after application closure, reboot or loss of session continuity.
 The user's `Resume` reuses the matching saved Codex goal and mandate.
 When the user links a saved pause checkpoint after `Resume from`, verify
 its exact revision in the same project and chat.
-When the goal editor appends a project-commit-push instruction for completed
-Tasks, retain the admitted scientific scope and the separate editor receipt.
-After Task completion, use the configured Git destination and normal commit
-and push reviews. Reopen the observed remote ref before reporting delivery.
+
+Follow the [delivery contract](references/selected-delivery.md) for Git work.
+Use [project commit](../project-commit/SKILL.md) for a local commit only when
+an unfinished Task needs it. After the Task manager records completion, use
+[project commit and push](../project-commit-push/SKILL.md) for the authorized
+destination. Reuse completed reviews and reopen the remote ref. Retain any
+separate editor instruction with its own receipt and keep the scientific scope.
 
 Evaluate every original criterion with current evidence and an independent
 assessment. Keep scientific acceptance, local publication, Git delivery and

@@ -278,6 +278,29 @@ def observe_commit(root, call, *, reference):
     return {"status": "committed", "result": row, "observed_at": utc_now()}
 
 
+def observe_begin(root, call, *, reference):
+    """Reopen a coordinator begin that reused existing committed sources."""
+    if call["target"]["path"] is not None:
+        return observe_commit(root, call, reference=reference)
+
+    _, cp = _open(root)
+    from project_commit_git import Hold, require
+
+    cp.read_state()
+    try:
+        binding = cp.run_binding()
+        marker = binding.get("goal_begin")
+        head = call["target"]["revision"]
+        require(call["operation"] == "begin" and _matches(marker, call, reference)
+                and marker["head"] == head and binding["branch"] == call["target"]["id"]
+                and binding["destination"] == call["destination"]
+                and cp.repo.ancestor(head, cp.repo.head()[1]),
+                "begin_intent_unobserved", "No current coordinator binding matches the original goal decision.")
+    except Hold as exc:
+        return exc.result
+    return {"status": "ready", "head": head, "destination": binding["destination"], "observed_at": utc_now()}
+
+
 def observe_policy(root, call, *, reference):
     """Reopen the adopted policy and its exact separately admitted receipt."""
     _, cp = _open(root)

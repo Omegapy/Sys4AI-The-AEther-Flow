@@ -5,14 +5,31 @@ Read [delegated owner decisions](owner-integration.md), the
 [research intake contract](../../project-commit/references/research-intake.md).
 Apply [Compact English](../../../../Policies/agent-markdown.md) to changes.
 
-Before selecting a remote destination or preparing delivery, read the full
-[project commit and push workflow](../../project-commit-push/SKILL.md).
-Follow its project commit route for source selection and review. Bind the
-mandate's exact destination when entering push mode.
+## Select the Git workflow
 
-    begin --mode push --remote NAME --ref refs/heads/BRANCH
+1. Reuse exact committed sources and completed owner reviews. When an unfinished
+   Task needs a committed source for review or local publication, use
+   [project commit](../../project-commit/SKILL.md) with `begin --mode local`.
+   Verify each selected source and its registration before advancing.
+2. Give the Task manager the verified local evidence needed for closure.
+   Reopen the manager's canonical `completed` record. When the mandate selects
+   remote delivery, run [project commit and push](../../project-commit-push/SKILL.md)
+   for that Task. Bind its exact authorized destination and use push mode for
+   any remaining commit or review. Omit `--selection` when the sources already
+   have exact verified commits.
 
-Keep normal Git hooks, including Git LFS, and use a fast-forward update.
+       begin --mode push --baseline BASELINE --remote NAME --ref refs/heads/BRANCH
+
+3. Verify that the intended head contains the completed Task's exact selected
+   sources and that every study in the outgoing range has a completed Task.
+   Hold a range that includes unfinished Task work. Reuse eligible reviews and
+   keep normal Git hooks, including Git LFS, and fast-forward checks. Reopen the
+   selected remote ref and retain its receipt for plan closeout.
+
+Keep an explicitly local scope local. When delivery is requested without a
+bound destination or grant, hold that Git effect for the exact user selection.
+Follow the [separate editor route](cycle-contract.md#continue-a-goal-triggered-turn)
+when applicable. Reuse any matching readback of an already delivered range.
 
 ## Protected coordinator calls
 
@@ -48,7 +65,7 @@ Keep normal Git hooks, including Git LFS, and use a fast-forward update.
 | `register-research` | `scientific_acceptance`, `research_owner` and, for articles, `final_article_delivery`. Reopen the actual current responsible owner's exact acceptance and handoff. |
 | `article-policy-adopt` | `separate_publication_policy_authority`. Reopen current authority for exact policy and approval. A successor retains both exact predecessor hashes. |
 | `article-followup` | `independent_knowledge_review`, `local_publication_readback`, `separate_git_followup_authority`. Reopen the exact review, current wiki result and selected local Git grant. |
-| `push` | `verified_git_selection`, `selected_delivery_range`. Reopen selected current verification and the reviewed authorized range to the exact endpoint/ref. |
+| `push` | `verified_git_selection`, `selected_delivery_range`. Reopen the selected Task sources at the intended head, completed Tasks in the outgoing range, current reviews and the authorized endpoint/ref. |
 | `recover-transaction` | Original prerequisites and `owner_transaction_disposition`. Confirm the current exact interrupted transaction and original owner decision. |
 
 The callback receives `store, reference, call, checks, details`. It must
@@ -63,6 +80,10 @@ eligible only when its checks actually passed.
 - `observe_commit(root, call, reference=...)` reopens the original current
   coordinator result and the exact local Git commit. Its `committed` result
   contains `result` with the source, tree, paths and lineage, and `observed_at`.
+- `observe_begin(root, call, reference=...)` reopens a source commit or the
+  exact coordinator binding when `begin` reused committed work. For reuse,
+  `ready` records the bound head, destination and observation time. Use
+  `cycle.observe_git` to reconcile this effect before reserving the push.
 - `observe_policy(root, call, reference=...)` reopens the adopted policy
   and original receipt. Its `adopted` result contains `policy`, `receipt` and
   `observed_at`.

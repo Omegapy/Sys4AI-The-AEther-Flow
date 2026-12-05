@@ -101,7 +101,7 @@ def retire_replaced_reviews(cp, successor):
     return changed
 
 
-def register(cp, handoff, *, source_ref=None, admission=nullcontext):
+def register(cp, handoff, *, source_ref=None, admission=nullcontext, persist=True):
     require(isinstance(handoff, dict), "research_handoff", "Supply the exact accepted research handoff object.")
     key = digest(encode(handoff))
     row = article_for_handoff(cp, handoff, key)
@@ -115,7 +115,7 @@ def register(cp, handoff, *, source_ref=None, admission=nullcontext):
         verify_article_source(cp, row)
         verify_accepted_article(cp, row, reopen_delivery=False)
         with admission():
-            if retire_replaced_reviews(cp, row):
+            if retire_replaced_reviews(cp, row) and persist:
                 cp.save()
         return registration_status(row)
     accepted = accepted_article(cp, row["accepted"]["handoff"] if row else handoff,
@@ -157,7 +157,8 @@ def register(cp, handoff, *, source_ref=None, admission=nullcontext):
             if source_ref is not None:
                 row["source_ref"] = source_ref
             retire_replaced_reviews(cp, row)
-        cp.save()
+        if persist:
+            cp.save()
     return registration_status(row)
 
 
@@ -255,9 +256,9 @@ def selected_paths(cp, selection):
     return selected | {os.fsdecode(path) for path in raw.split(b"\0") if path}
 
 
-def intake_result(cp, item, action, *, related_sources=()):
+def intake_result(cp, item, action, *, related_sources=(), persist=True):
     try:
-        result = register(cp, action())
+        result = register(cp, action(), persist=persist)
         if result["status"] != "registered":
             result["related_sources"] = list(related_sources)
         return {"item": item, **result}
@@ -299,7 +300,7 @@ def registered_standalone_archive(cp, known, root, head, current_tree, selected)
     return False, deleted
 
 
-def catch_up(cp, selection):
+def catch_up(cp, selection, *, persist_registrations=True):
     branch, head = cp.repo.head()
     known = [row for row in cp.state.get("articles", {}).values()
              if "review_id" in row and (row["worktree"], row["branch"]) == (cp.worktree_key, branch)]
@@ -340,7 +341,8 @@ def catch_up(cp, selection):
                     explicit_deliveries.add(encode(handoff["delivery"]))
                 return handoff
 
-            item = intake_result(cp, name, selected_handoff, related_sources=commits_touching(cp, [name]))
+            item = intake_result(cp, name, selected_handoff, related_sources=commits_touching(cp, [name]),
+                                 persist=persist_registrations)
             if item["status"] == "registered" and item["route"] == "standalone-v1":
                 explicit_current_standalone = explicit_current_standalone or any(
                     row.get("review_id") == item["review_id"]
@@ -365,11 +367,12 @@ def catch_up(cp, selection):
                 if encode(pair[0]) not in explicit_deliveries:
                     results.append(intake_result(cp, root + "/" + name,
                                                  lambda: selected_article(cp, root, pair),
-                                                 related_sources=related))
+                                                 related_sources=related, persist=persist_registrations))
         has_default_owner = root + "/research-manifest.json" in tree
         if "scientific-finding.md" in paths and (has_default_owner or not (explicit_current_standalone or standalone_registered)):
             results.append(intake_result(cp, default_source,
-                                         lambda: standalone_candidate(cp, head, root), related_sources=related))
+                                         lambda: standalone_candidate(cp, head, root), related_sources=related,
+                                         persist=persist_registrations))
         if not has_article and not markers and not awaiting_source and "scientific-finding.md" not in paths:
             article_paths = {root + "/" + path for path in paths if path.endswith(ARTICLE_SHAPED)}
             if article_paths:
@@ -391,7 +394,8 @@ def catch_up(cp, selection):
                 existing.get("review_id") == row["review_id"] for existing in results)):
             related = [row["source"]] if row["source"] else commits_touching(
                 cp, [scope + "/" + path for path in sorted(grouped[scope])])
-            result = intake_result(cp, scope, lambda: row["accepted"]["handoff"], related_sources=related)
+            result = intake_result(cp, scope, lambda: row["accepted"]["handoff"], related_sources=related,
+                                   persist=persist_registrations)
             result["review_id"] = row["review_id"]
             results.append(result)
     unique = []

@@ -10,7 +10,7 @@ import goal_delivery as delivery
 import goal_recommendations as recommendations
 import goal_recovery as recovery
 from goal_native_host import CodexHost, NATIVE_DISPATCH
-from goal_state import GoalError, RUNTIME, control_request, digest, identifier, require, strict_keys, text
+from goal_state import GoalError, RUNTIME, control_request, digest, identifier, require, strict_keys, text, utc_now
 
 
 STEPS = (
@@ -25,10 +25,10 @@ ACTIONS = {
     "task": "Bootstrap one distinct native Task manager through the Task owner.",
     "science": "Reopen current scientific evidence and the actual Task manager's acceptance.",
     "research-intake": "Register accepted research through its current owner.",
-    "source-commit": "Commit the exact verified source selection through the coordinator.",
+    "source-commit": "Reuse verified source commits or commit exact sources needed for a current owner gate.",
     "review": "Obtain the required current source and registered research reviews.",
     "publication": "Reopen eligible local publication and any separately selected Git follow-up.",
-    "delivery": "Reopen the exact coordinator delivery at the selected endpoint and ref.",
+    "delivery": "Give the Task manager the local results, reopen the completed Task, then run project-commit-push.",
     "owner-closeout": "Return distinct publication and delivery evidence to the Task and plan owners.",
     "evaluation": "Compare the supported outcome with each original criterion.",
     "closeout": "Deliver the one selected final closeout commit.",
@@ -172,10 +172,17 @@ class GoalCycle:
                 and stage in {"recommendation", "trd", "plan", "task", "review", "assessment"})
         )
         require(allowed, "cycle_stage", "The exact owner operation is outside the current cycle stage.")
+        if owner == "project-commit" and call["destination"] is not None:
+            return self._completed_task_link(snapshot.state["checkpoint"]["owner_links"])["receipt"]
+        if owner == "project-commit" and operation == "begin" and stage in {"delivery", "closeout"}:
+            require(snapshot.mandate["scope"]["destination"] is None, "push_workflow",
+                    "Use project-commit-push in push mode for the selected delivery.")
 
     def reserve(self, goal_id, call, *, evidence, rationale, retry_receipt=None, native_arguments=None):
         snapshot, actor = self._active(goal_id, resource=True, new_operation=True)
-        self._stage_call(snapshot, call)
+        completion = self._stage_call(snapshot, call)
+        if completion is not None and completion not in evidence:
+            evidence = [*evidence, completion]
         if call["owner"] == "native":
             dispatch = self.host.prepare_launch(native_arguments)
             target = {"id": f"/root/{dispatch['binding']['task_name']}", "path": None, "revision": None, "sha256": None}
@@ -270,13 +277,15 @@ class GoalCycle:
         snapshot = self.store.show(reference["goal_id"])
         row, intent = self._decision(snapshot, reference)
         call = intent["call"]
-        reads = {"push": delivery.observe_delivery, "begin": delivery.observe_commit,
+        reads = {"push": delivery.observe_delivery, "begin": delivery.observe_begin,
                  "article-followup": delivery.observe_commit, "article-policy-adopt": delivery.observe_policy}
         operation = call["operation"]
         require(call["owner"] == "project-commit" and operation in reads, "operation_owner",
                 "Use the coordinator's applicable owner observation.")
         readback = reads[operation](self.store.root, call, reference=reference)
         expected = {"push": "delivered", "article-policy-adopt": "adopted"}.get(operation, "committed")
+        if operation == "begin" and call["target"]["path"] is None:
+            expected = "ready"
         if readback.get("status") != expected:
             raise GoalError(readback.get("code", "git_readback"), "The selected coordinator effect is still unobserved.")
         if row["status"] == "committed":
@@ -289,6 +298,9 @@ class GoalCycle:
         elif operation == "article-policy-adopt":
             payload = {key: readback[key] for key in ("status", "policy", "receipt", "observed_at")}
             revision = readback["policy"]["sha256"]
+        elif expected == "ready":
+            payload = {key: readback[key] for key in ("status", "head", "destination", "observed_at")}
+            revision = readback["head"]
         else:
             payload = {"status": expected, "source": readback["result"]["source"],
                        "observed_at": readback["observed_at"]}
@@ -464,6 +476,24 @@ class GoalCycle:
             raise GoalError("owner_pending", f"The exact canonical {owner} result could not be reopened.") from exc
         return record
 
+    def _completed_task_link(self, links):
+        tasks = [link for link in links if link["owner"] == "task"]
+        require(len(tasks) == 1, "owner_pending", "Select the current Task before entering push mode.")
+        link = tasks[0]
+        path = link["receipt"]["path"]
+        try:
+            record, checksum = self.store._json(path, canonical=False)
+        except OSError as exc:
+            raise GoalError("owner_pending", "Reopen the current Task before entering push mode.") from exc
+        revision = record.get("revision")
+        ref = {"path": path, "sha256": checksum}
+        require(type(revision) is int and type(link["revision"]) is int
+                and (revision > link["revision"] or (revision == link["revision"] and ref == link["receipt"])),
+                "owner_pending", "The current Task version differs from its linked owner history.")
+        current = {**link, "revision": revision, "receipt": ref}
+        self._current_document([current], "task", closed=True)
+        return {**current, "observed_at": utc_now()}
+
     def _selected_recommendation(self, snapshot):
         selected = [row["recommendation"] for row in snapshot.state["recommendations"].values()
                     if row["status"] == "accepted" and row["cycle"] == snapshot.state["checkpoint"]["cycle"]]
@@ -508,6 +538,8 @@ class GoalCycle:
         stage = checkpoint["stage"]
         require(snapshot.state["pending_operation"] is None and stage in {*NEXT, "closeout"},
                 "cycle_stage", "Reconcile the current owner intent or use the selected evaluation action.")
+        directive = self._post_task_delivery(actor) if stage in {"publication", "delivery", "owner-closeout"} else None
+        delivery_selected = snapshot.mandate["scope"]["destination"] is not None or directive is not None
         self.store.check_references(list(evidence), required=True)
         exact = {(link["owner"], link["target_id"]): link for link in checkpoint["owner_links"]}
         for link in links:
@@ -529,8 +561,6 @@ class GoalCycle:
             self._need_operations(snapshot, "task", *_TASK_BOOTSTRAP, target_id=document["task_id"])
         elif stage == "science":
             self._current_document(checkpoint["owner_links"], "task", closed=None)
-        elif stage == "source-commit":
-            self._need_operations(snapshot, "project-commit", "begin")
         elif stage == "owner-closeout":
             for owner in ("task", "plan"):
                 self._current_document(checkpoint["owner_links"], owner, closed=True)
@@ -545,15 +575,21 @@ class GoalCycle:
             if stage in {"publication", "delivery"}:
                 require(all(item["pending_gate"] is None for item in checkpoint["research"]), "research_intake",
                         "Finish the selected registrations' review and required local publication.")
+        if stage == "delivery" and delivery_selected:
+            completed = self._completed_task_link(checkpoint["owner_links"])
+            exact[("task", completed["target_id"])] = completed
+            checkpoint["owner_links"] = list(exact.values())
         if stage in {"delivery", "closeout"}:
             checkpoint["delivery"] = self._delivery(snapshot, stage=stage)
         self._check(f"stage_{stage.replace('-', '_')}", snapshot, links=list(links), evidence=list(evidence),
                     research=checkpoint["research"], delivery=checkpoint["delivery"])
         checkpoint["stage"] = NEXT[stage] if stage in NEXT else "assessment"
         checkpoint["next_action"] = ACTIONS[checkpoint["stage"]]
-        if stage == "owner-closeout" and self._post_task_delivery(actor):
+        if checkpoint["stage"] == "delivery" and not delivery_selected:
+            checkpoint["next_action"] = "Reopen the local publication evidence and advance to owner closeout."
+        if stage == "owner-closeout" and directive:
             checkpoint["next_action"] = (
-                "Run project-commit-push for the completed Task and reopen its remote ref. "
+                "Reopen the selected post-Task delivery or run project-commit-push if it is still pending. "
                 "Retain any held delivery and evaluate the scientific outcome against the original criteria."
             )
         return self.store.checkpoint(goal_id, snapshot.revision, snapshot.sha256, actor=actor, checkpoint=checkpoint)

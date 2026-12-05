@@ -235,9 +235,13 @@ def begin_selected(cp, args, branch, parent, selected):
     binding = {"branch": branch, "mode": args.mode, "replay": replay, "destination": destination}
     if previous and previous.get("destination") == destination and previous["branch"] == branch and previous.get("last_push"):
         binding["last_push"] = previous["last_push"]
+    reuse_for_goal = cp.goal_intent is not None and not args.selection
+    if reuse_for_goal:
+        binding["goal_begin"] = {"goal_intent": cp.goal_intent, "head": parent}
     cp.state["baseline"] = args.baseline
     cp.state["worktrees"][cp.worktree_key] = binding
-    cp.save()
+    if not reuse_for_goal:
+        cp.save()
     if args.selection:
         selection = selected if selected is not None else load_json(Path(args.selection))
         require(isinstance(selection.get("entries"), list) and all(isinstance(e, dict) for e in selection["entries"]),
@@ -253,7 +257,8 @@ def begin_selected(cp, args, branch, parent, selected):
                 cp.finish_commit(existing)
         result = existing or result
     from project_commit_research import catch_up
-    catch_up(cp, selection if args.selection else None)
+    # Save a delegated reuse binding and its complete intake together.
+    catch_up(cp, selection if args.selection else None, persist_registrations=not reuse_for_goal)
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 

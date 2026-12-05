@@ -34,9 +34,11 @@ ontology boundaries.
    settings, exact inputs, and required independence and review. Accept results
    through their current owners with attributable evidence.
 4. Use existing accepted-research, knowledge and publication owners. Follow
-   standing local grants where they cover the exact result. Use the authorized
-   Git route for selected delivery and retain destination readback. Keep
-   publication and delivery pending when their respective criteria lack proof.
+   standing local grants where they cover the exact result. Use the
+   [goal delivery contract](../.agents/skills/pursue-goal/references/selected-delivery.md)
+   for needed local commits and authorized pushes after verified Task completion.
+   Retain destination readback. Keep publication and delivery pending when
+   their respective criteria lack proof.
 5. Check the original goal criteria against current evidence. Continue justified
    work within the current mandate and available session. Complete the goal
    when its evidence and required delivery satisfy the original criteria.
