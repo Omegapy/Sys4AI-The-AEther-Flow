@@ -16,3 +16,7 @@
 | `PLAN-20261126-CEF8E228` | Constitutive protection, robustness, and geometric limits of a shared shear cone | `completed` | 72 | 2026-11-26T14:27:51.598159Z | `Plan_aether-flow-shared-shear-cone_2026-11-26_CEF8E228` | 5 | 16 | `pass` |
 | `PLAN-20261127-6E1D15BC` | Classify shared propagation of elastic shear and an independent scalar | `completed` | 58 | 2026-11-27T23:03:58.098037Z | `Plan_aether-flow-elastic-scalar-propagation_2026-11-27_6E1D15BC` | 5 | 14 | `pass` |
 | `PLAN-20261127-E866DB7E` | Implement autonomous goal pursuit | `completed` | 99 | 2026-11-29T19:00:40.155171Z | `Plan_autonomous-goal-pursuit_2026-11-27_E866DB7E` | 6 | 17 | `pass` |
+| `PLAN-20261203-7A50837C` | Test vacuum coverage and scale in the affine flow model | `completed` | 25 | 2026-12-04T15:01:40.070010Z | `Plan_affine-vacuum-coverage_2026-12-03_7A50837C` | 2 | 5 | `pass` |
+| `PLAN-20261204-73914E78` | Magnetic compression and constitutive selection in the affine oscillator model | `completed` | 25 | 2026-12-04T23:24:31.817742Z | `Plan_affine-magnetic-compression-selection_2026-12-04_73914E78` | 2 | 5 | `pass` |
+| `PLAN-20261204-7F0BA383` | Local Cauchy evolution of the incremental affine law | `completed` | 25 | 2026-12-05T08:11:00.212195Z | `Plan_affine-incremental-cauchy-evolution_2026-12-04_7F0BA383` | 2 | 5 | `pass` |
+| `PLAN-20261205-58EDBB33` | Affine clock lifts and light synchronization in rotating Einstein dust | `completed` | 29 | 2026-12-05T13:35:11.500672Z | `Plan_affine-clock-lift-correspondence_2026-12-05_58EDBB33` | 2 | 6 | `pass` |

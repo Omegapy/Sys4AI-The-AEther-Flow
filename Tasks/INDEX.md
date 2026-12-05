@@ -2,12 +2,16 @@
 
 # Tasks
 
-- Generated: 2026-11-29T12:14:59-07:00
+- Generated: 2026-12-05T06:00:21-07:00
 - Integrity: valid
-- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=14, cancelled=0
+- Counts: open=0, paused=0, awaiting_user=0, blocked=0, completed=18, cancelled=0
 
 | Task ID | Name | Status | Created | Updated | Parent | Latest response | Next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| TASK-20261205-BEB6E71F | Determine which rotating dust flows admit the affine clock lift | completed | 2026-12-05T01:33:44-07:00 | 2026-12-05T06:00:03-07:00 | None | [RESP-0095](Task-determine-which-rotating-dust-flows-admit-the-affine-clock-l-2026-12-05--BEB6E71F/responses/Task-Response-0095-2026-12-05T06-00-03-07-00.md) | None |
+| TASK-20261204-0B270886 | Establish local evolution for the incremental affine source | completed | 2026-12-04T16:41:51-07:00 | 2026-12-05T00:36:19-07:00 | None | [RESP-0116](Task-establish-local-evolution-for-the-incremental-affine-source-2026-12-04--0B270886/responses/Task-Response-0116-2026-12-05T00-36-19-07-00.md) | None |
+| TASK-20261204-959B8B1F | Test magnetic compression in the affine coupling family | completed | 2026-12-04T08:26:23-07:00 | 2026-12-04T13:34:29-07:00 | None | [RESP-0134](Task-test-magnetic-compression-in-the-affine-coupling-family-2026-12-04--959B8B1F/responses/Task-Response-0134-2026-12-04T13-34-29-07-00.md) | None |
+| TASK-20261203-26E40CC5 | Test vacuum coverage of the affine flow model | completed | 2026-12-03T16:52:37-07:00 | 2026-12-03T23:08:08-07:00 | None | [RESP-0122](Task-test-vacuum-coverage-of-the-affine-flow-model-2026-12-03--26E40CC5/responses/Task-Response-0122-2026-12-03T23-08-08-07-00.md) | None |
 | TASK-20261127-D1F10068 | Execute autonomous goal pursuit plan | completed | 2026-11-27T21:25:58-07:00 | 2026-11-29T11:57:43-07:00 | None | [RESP-0227](Task-execute-autonomous-goal-pursuit-plan-2026-11-27--D1F10068/responses/Task-Response-0227-2026-11-29T11-57-43-07-00.md) | None |
 | TASK-20261127-FEC7F73D | Classify shared propagation of elastic shear and an independent scalar | completed | 2026-11-27T12:25:30-07:00 | 2026-11-27T15:44:07-07:00 | None | [RESP-0073](Task-classify-shared-propagation-of-elastic-shear-and-an-independ-2026-11-27--FEC7F73D/responses/Task-Response-0073-2026-11-27T15-44-07-07-00.md) | None |
 | TASK-20261126-FAB07B98 | Git commit workflow for project memory and the ontology wiki | completed | 2026-11-26T09:01:13-07:00 | 2026-11-26T11:22:36-07:00 | None | [RESP-0067](Task-git-commit-workflow-for-project-memory-and-the-ontology-wiki-2026-11-26--FAB07B98/responses/Task-Response-0067-2026-11-26T11-22-36-07-00.md) | None |

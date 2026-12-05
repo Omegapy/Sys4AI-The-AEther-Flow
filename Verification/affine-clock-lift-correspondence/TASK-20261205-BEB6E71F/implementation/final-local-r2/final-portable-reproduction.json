@@ -1,0 +1,100 @@
+{
+  "article": {
+    "path": "Research/Problems/affine-clock-lift-correspondence/note.typ",
+    "sha256": "e80bce96c9882a621031d852702e30c06f879f39ce94fe5b574669ac9bb9f4ac"
+  },
+  "certificate": {
+    "actual_result": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/implementation/final-local-r2/portable-certificate.json",
+      "sha256": "2585504d9c7be12ec69bed878899495c5ccc05ba279079a3a579ee35531c1d00"
+    },
+    "command": "python3 -I -B reproduce.py --certificate",
+    "matched": true,
+    "printed_rows": 2,
+    "published": {
+      "path": "Research/Problems/affine-clock-lift-correspondence/calculations/interval-certificate.json",
+      "sha256": "2585504d9c7be12ec69bed878899495c5ccc05ba279079a3a579ee35531c1d00"
+    },
+    "signed_cases": 6
+  },
+  "formal": {
+    "actual_result": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/implementation/final-local-r2/portable-lean-replay.json",
+      "sha256": "da7e75189c5dc64bbc73d4569215d077f932a2607d9d2e567485ed425e5e3b3d"
+    },
+    "axiom_audit": {
+      "applicability": "current",
+      "evidence": [
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-kernel/evidence-2e2a712cd8b1/axiom-audit.json",
+          "sha256": "6663f7d804b10457b1e1a00297bccffd1825a6d94222b57742cc07acaebf3e84"
+        }
+      ],
+      "limits": [
+        "The entire observed proof dependency closure uses the three admitted Lean foundations."
+      ],
+      "state": "passed"
+    },
+    "command": "python3 -I -B lean/replay.py ../../..",
+    "exact_type_match": {
+      "applicability": "current",
+      "evidence": [
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-kernel/evidence-2e2a712cd8b1/target-match.json",
+          "sha256": "992f3e5dd56fd67af95712496532732238920e4b733fa4eadb77b98fb96504bb"
+        }
+      ],
+      "limits": [
+        "The actual theorem type and protected lower declarations match the independently frozen finite weighted statement."
+      ],
+      "state": "passed"
+    },
+    "fresh_kernel": {
+      "applicability": "current",
+      "evidence": [
+        {
+          "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/formal-kernel/evidence-2e2a712cd8b1/kernel-recheck.json",
+          "sha256": "296e54b80886339a24a2373de085a0463a07ae002b230e6f4e19397b7a4dc4ad"
+        }
+      ],
+      "limits": [
+        "The pinned Lean kernel replayed the compiled module with --fresh."
+      ],
+      "state": "passed"
+    },
+    "identical_central_source": {
+      "path": "aether-flow-ontology/lean/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+      "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+    },
+    "identical_module": {
+      "path": "Research/Problems/affine-clock-lift-correspondence/lean/AEtherFlow/Finite/ClockLiftCorrespondence.lean",
+      "sha256": "2e2a712cd8b1704f9eab7cf4788eee6f346768c7230eaf5700419df11a472f50"
+    },
+    "matched": true
+  },
+  "optional_symbolic": {
+    "actual_result": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/implementation/final-local-r2/portable-symbolic.json",
+      "sha256": "44ef3db08434ea2f2a500667344925d20d818d4c2ce9538cbbee4207338b2c9f"
+    },
+    "command": "uv run --offline --no-project --with sympy==1.14.0 --with mpmath==1.3.0 python -I -B reproduce.py --symbolic",
+    "matched": true
+  },
+  "qualified_original_R2": {
+    "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/implementation/edition-2/detached-lean.json",
+    "sha256": "da7e75189c5dc64bbc73d4569215d077f932a2607d9d2e567485ed425e5e3b3d"
+  },
+  "runner": {
+    "path": "Research/Problems/affine-clock-lift-correspondence/reproduce.py",
+    "sha256": "294c4eef78e9d661d9b0cf37aa9876bdd2235315d9f3805c3d074e8e9ac16a0b"
+  },
+  "standard": {
+    "actual_result": {
+      "path": "Verification/affine-clock-lift-correspondence/TASK-20261205-BEB6E71F/implementation/final-local-r2/portable-calculations.json",
+      "sha256": "1f2df31149c4a1d360f6109246bafc8d11e216fea92a0f0bb334dda711f706f6"
+    },
+    "command": "python3 -I -B reproduce.py",
+    "matched": true
+  },
+  "version": "affine-clock-lift-article-r2"
+}

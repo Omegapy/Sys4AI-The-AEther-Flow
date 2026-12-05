@@ -2,13 +2,17 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-29T08:05:05-07:00.
+Canonical snapshot: 2026-12-05T01:25:45-07:00.
 
-draft: 1 | trd_done: 11 | retired: 0
+draft: 1 | trd_done: 15 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
 | TRD-20261003-1FD50018 | [Aether Flow complete Sys4AI initialization](trd_aether-flow-complete-sys4ai-initialization_2026-10-03.md) | draft | current | 2026-10-03T15:51:38-06:00 | 2026-10-03T15:51:38-06:00 | 1 |
+| TRD-20261205-43A4D879 | [Affine clock lifts and light synchronization in rotating Einstein dust](trd_affine-clock-lifts-and-light-synchronization-in-rotating-ein_2026-12-05.md) | trd_done | current | 2026-12-05T01:19:27-07:00 | 2026-12-05T01:25:45-07:00 | 2 |
+| TRD-20261204-7F8B7533 | [Local Cauchy evolution of the incremental affine law](trd_local-cauchy-evolution-of-the-incremental-affine-law_2026-12-04.md) | trd_done | current | 2026-12-04T16:31:18-07:00 | 2026-12-04T16:35:11-07:00 | 2 |
+| TRD-20261204-3B3B7A2E | [Magnetic compression and constitutive selection in the affine oscillator model](trd_magnetic-compression-and-constitutive-selection-in-the-affin_2026-12-04.md) | trd_done | current | 2026-12-04T08:08:38-07:00 | 2026-12-04T08:14:43-07:00 | 2 |
+| TRD-20261203-84693E6B | [Vacuum coverage and regularity of the current affine completion](trd_vacuum-coverage-and-regularity-of-the-current-affine-complet_2026-12-03.md) | trd_done | current | 2026-12-03T16:41:03-07:00 | 2026-12-03T16:44:52-07:00 | 2 |
 | TRD-20261127-2BB33FA9 | [Autonomous goal pursuit](trd_autonomous-goal-pursuit_2026-11-27.md) | trd_done | current | 2026-11-27T13:20:31-07:00 | 2026-11-29T08:05:05-07:00 | 6 |
 | TRD-20261127-FCA59028 | [Shared propagation of elastic shear and an independent scalar](trd_shared-propagation-of-elastic-shear-and-an-independent-scala_2026-11-27.md) | trd_done | current | 2026-11-27T11:10:19-07:00 | 2026-11-27T11:12:11-07:00 | 2 |
 | TRD-20261126-25907405 | [Git commit workflow for project memory and the ontology wiki](trd_git-commit-workflow-for-project-memory-and-the-ontology-wiki_2026-11-26.md) | trd_done | current | 2026-11-26T08:22:56-07:00 | 2026-11-26T08:29:12-07:00 | 2 |
