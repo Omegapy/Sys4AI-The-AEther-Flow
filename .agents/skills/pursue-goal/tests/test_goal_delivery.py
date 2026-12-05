@@ -148,6 +148,9 @@ class DeliveryTests(DeliveryFixture):
             cycle.observe_git(reference)
             review, curator = self.fixture.start_review(source)
             self.assertEqual(self.fixture.deliver(review, curator)["status"], "complete")
+            self.record("Verification/lean-coverage.json",
+                        {"branch": "refs/heads/main", "head": source, "entries": [], "lean_scope": "project"})
+            push_mode += ("--selection", "Verification/lean-coverage.json", "--message", "Verify Lean coverage")
 
             for _ in range(3):
                 cycle.advance(goal_id, evidence=[self.evidence])

@@ -1,0 +1,4 @@
+import AEtherFlow.GRBenchmark.MagnetizedAffineClockComparison
+
+#check AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner
+#print axioms AEtherFlow.GRBenchmark.MagneticEchoRatio.robust_threshold_iff_corner

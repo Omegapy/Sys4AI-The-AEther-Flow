@@ -1,0 +1,3 @@
+import CauchySymbol
+#print axioms AffineCauchyCandidate.cubic_annihilator
+#print axioms AffineCauchyCandidate.density_lift

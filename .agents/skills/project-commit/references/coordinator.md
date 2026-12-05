@@ -32,6 +32,32 @@ local ref. Keep the selected branch and preserve the saved intent during
 recovery. `status` reports the saved Git transaction and review queue.
 Reopen `begin` with the original inputs after interruption.
 
+## Select project Lean sources
+
+For a project-wide commit or push, generate the exact selection before `begin`.
+Pass an existing selection with `--selection FILE` to keep its other chosen paths.
+Pass the returned JSON to `begin --selection FILE --message TEXT`.
+
+```text
+.venv/bin/python -B tools/project_commit.py --project-root ROOT lean-selection
+```
+
+The command includes new and changed project `.lean` files, including proof,
+draft and replay sources. It uses current working versions and includes staged
+sources whose working copies are absent. Resolve conflicting staged and working
+versions before completing project-wide coverage. Git ignores exclude untracked
+dependencies and build products. Select deletions separately. Git inclusion
+records the source. Scientific acceptance follows its own review.
+
+Use the inventory to select Lean sources within an authorized Task or commit
+scope and report the remaining paths. Preserve explicit file and hunk limits. The
+generated selection binds project-wide coverage. `begin` checks the exact
+candidate set and the resulting local commit. `push` holds a project-wide
+delivery if new or changed Lean sources are still pending. An empty project
+selection prepares review or delivery of existing commits. The ordinary push
+workflow keeps the earlier project scope when switching modes on the same branch
+without a new selection.
+
 ## Bind a native reviewer
 
 Give the assigned knowledge curator the `next-review` packet, its SHA-256,
@@ -79,6 +105,14 @@ disposition has `decision` and a specific `reason`.
 | Wiki `none`, `refresh`, `blocked` | State whether generator inputs changed. Optional `expect` rows give an exact `id` and required `contains` strings for the reader page. |
 
 ## Continue through existing owners
+
+Both Git modes share the Knowledge Curator review queue and owner checkpoint.
+After a local commit, retain its source, reviews, memory outcomes, ontology
+receipts, verified wiki and any follow-up commits when entering push mode.
+Reopen their evidence and run only steps still pending. An eligible memory
+disposition uses its current capture preference and grant. An accepted graph
+change or reviewed stale generator input triggers wiki work. A fresh readback
+verifies the saved outcome.
 
 Run `advance SOURCE`, then add `--action FILE` for each required exact handoff.
 Owner input paths in an action are project-relative. Every action has `kind`.

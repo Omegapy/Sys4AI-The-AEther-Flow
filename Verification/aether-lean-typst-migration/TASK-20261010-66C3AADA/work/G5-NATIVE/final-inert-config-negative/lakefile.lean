@@ -1,0 +1,1 @@
+-- Excluded negative fixture; never executed.

@@ -16,19 +16,23 @@ user also authorizes remote delivery.
 1. Inspect the current parent, index and working changes. Select the exact
    staged versions, working files, or hunks the user intends. Reuse the pending
    selection after interruption. Keep unrelated staged and working changes.
+   For project-wide work, use [Lean source selection](references/coordinator.md#select-project-lean-sources)
+   to include every new or changed project Lean source. Honor an explicit
+   narrower selection and report any Lean work outside it.
 2. Run `tools/project_commit.py --project-root ROOT begin --mode local --baseline
    BASELINE` with the project Python. Add the exact selection and message when
    creating a source commit. With no new selection, catch up on committed sources.
    Read `research_intake` for each detected research item and its pending gate.
-3. Call `next-review` for ordinary source review and for every registered research
-   review. Reconcile each reservation against the native
+3. Call `next-review` to run the Knowledge Curator workflow for each new
+   ordinary source and registered research review. Reuse the exact recorded
+   decision and receipts. Reconcile each unfinished reservation against the native
    roster. Before dispatch, use [manage-subagent-roles](../manage-subagent-roles/SKILL.md)
    to refresh the catalog, check fit and read the exact knowledge-curator pair.
    Assign one reviewer per frozen packet through the native tool. Inherit both current
    model settings. Give the reviewer the frozen committed packet and policies.
    Record the actual launch, role reads and delivered review.
-4. Run `advance SOURCE` through each review and required owner step in this
-   invocation. Use the [memory](../memory/SKILL.md) and
+4. Run `advance SOURCE` for pending owner steps. Review memory for each source
+   and verify applicable ontology and wiki work. Use the [memory](../memory/SKILL.md) and
    [ontology](../ontology/SKILL.md) operations and exact grants in their current
    scope. The confirmed Task manager owns required Task memory. Reuse its
    completed note or receipt. Manual memory saves use the memory owner and need
