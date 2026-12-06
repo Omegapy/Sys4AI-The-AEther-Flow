@@ -109,6 +109,8 @@ No completed comparative evaluation, validated benchmark score, model ranking, o
 
 ## Reading the manuscripts
 
+Open the [offline reading collection](docs/human/index.html) for the project overview, selected studies and their evidence.
+
 For the project's starting point, read the [overview](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_sequence_overview.pdf), then [Foundations](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_foundations.pdf). The [synthesis article](aether-flow-ontology/aether_flow_manuscript-sets/PDF/aether_flow_exact_closure_flagship_article.pdf) connects the physical proposal to the proposed AI evaluation.
 
 The [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md) covers the comprehensive work in four parts and eight standalone companion papers. The [family record](Research/manuscript-family.json) identifies their current editions and editable sources. The [comprehensive PDF entry](aether-flow-ontology/aether_flow_ontology.pdf) opens **Part 1**, not the entire four-part work. Original TeX sources remain historical records; current editable manuscript compositions use Typst.
