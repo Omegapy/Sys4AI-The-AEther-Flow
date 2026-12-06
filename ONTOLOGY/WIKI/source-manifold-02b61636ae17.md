@@ -26,7 +26,7 @@ Source premise; four-dimensionality does not supply a metric, dynamics or clocks
 
 ## Sources
 
-- [README.md](<../../README.md>) `lines:18-22` SHA256 `519471e83faf76a4eb3e9b459e879fd1cbc229ffa99fe9a00d76fda7f3b0ba17` (current)
+- [README.md](<../../README.md>) `lines:18-22` SHA256 `5b566a20be72f11e5eac60985140af693d3db18b714acf2e0cff598406dbb35f` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:22-28` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 
 ## Backlinks

@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/124](<
 
 ## Sources
 
-- [README.md](<../../README.md>) `lines:9-14` SHA256 `519471e83faf76a4eb3e9b459e879fd1cbc229ffa99fe9a00d76fda7f3b0ba17` (current)
+- [README.md](<../../README.md>) `lines:9-14` SHA256 `5b566a20be72f11e5eac60985140af693d3db18b714acf2e0cff598406dbb35f` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ>) `section:title: "Æther-flow as an Interpretation\nof General Relativity",` SHA256 `a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269` (current)
 
 ## Backlinks
