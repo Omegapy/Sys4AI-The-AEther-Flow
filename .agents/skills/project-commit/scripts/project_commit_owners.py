@@ -10,7 +10,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from time import monotonic
 
-from project_commit_git import Hold, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file
+from project_commit_git import (Hold, ScopedCheckpoint, decode_json, digest, encode, file_bytes,
+                                 load_json, path_name, require, safe_file)
 from project_commit_flow import ACTOR, hash_value, review_row, text_value, verified_packet
 
 
@@ -139,6 +140,9 @@ def action_intent(cp, row, key, bound, *, before=None):
     prior = row["actions"].get(key)
     require(not prior or prior["bound"] == bound, "owner_action_changed",
             "The requested operation differs from the recorded intent.", action=key)
+    if isinstance(cp, ScopedCheckpoint) and (prior is None or prior["status"] != "complete"):
+        component = "memory" if key.startswith(("memory", "indexes/")) or key.endswith("/memory") else "ontology"
+        cp.guard_owner(component)
     if prior:
         return prior
     operation = {"status": "started", "bound": bound, "before": before, "changes": {}, "result": {}}
@@ -767,7 +771,11 @@ def advance(cp, args):
         return {"source": args.source, **source_status(row)}
     verified_packet(cp, row)
     require(row.get("decision"), "review_missing", "Complete the actual native source review first.")
-    request = load_json(Path(args.action)) if args.action else None
+    if args.action and isinstance(cp, ScopedCheckpoint):
+        request = decode_json(cp.input_bytes(args.action))
+        require(isinstance(request, dict), "invalid_action", "Select an exact supported owner action.")
+    else:
+        request = load_json(Path(args.action)) if args.action else None
     if request:
         require(request.get("kind") in {"admission", "memory", "ontology", "ontology-receipt", "reindex", "link-memory"},
                 "invalid_action", "Select an exact supported owner action.")

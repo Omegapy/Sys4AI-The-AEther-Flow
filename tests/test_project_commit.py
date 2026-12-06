@@ -1497,6 +1497,402 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
 
 
 
+
+class ScopedCheckpointTests(unittest.TestCase):
+    setUp = CommitTests.setUp
+    write = CommitTests.write
+    call = CommitTests.call
+    bare_remote = CommitTests.bare_remote
+
+    def scoped_call(self, root, *args):
+        proc = subprocess.run([sys.executable, "-B", str(ENTRY), "--project-root", str(root), *args],
+                              capture_output=True, text=True, timeout=45)
+        value = json.loads(proc.stdout)
+        self.assertEqual(proc.returncode, value.get("status") == "pending", value)
+        return value
+
+    def selection(self, *, root=None, path="editorial.md", text="Scoped exact content.\n"):
+        root = root or self.root
+        target = root / path
+        target.write_text(text)
+        branch = git(root, "symbolic-ref", "HEAD").decode().strip()
+        value = {"branch": branch, "head": oid(root), "entries": [{"path": path, "from": "worktree",
+                    "sha256": digest(target.read_bytes())}]}
+        (root / "scoped-selection.json").write_text(json.dumps(value))
+        return ("begin", "--mode", "local", "--baseline", self.base,
+                "--selection", "scoped-selection.json", "--message", "Selected scoped Git content")
+
+    def linked(self):
+        sibling = self.folder / "sibling"
+        git(self.root, "worktree", "add", "-q", "-b", "sibling", str(sibling))
+        return sibling
+
+    def enrolled(self, *, sibling=None, receiver=None, receiver_command=None):
+        from datetime import datetime, timedelta, timezone
+        import uuid
+        from project_commit_git import encode, git_registration, hooks_profile, node, typed
+
+        root = self.root
+        actor = "/root/fixture_checkpoint_director"
+        now = datetime.now(timezone.utc)
+        self.write("checkpoint-policy.md", "Fixture-only exact Director authority.\n")
+        self.write("ontology.yaml", json.dumps({"project": {"id": "fixture"}, "publication": {"enabled": True,
+            "binding": {"actor_id": actor, "scope": [], "authority": [{"path": "checkpoint-policy.md",
+                        "sha256": digest((root / "checkpoint-policy.md").read_bytes())}]}}}))
+        auth = {"schema_version": 1, "project_id": "fixture", "project_root": str(root), "actor_id": actor,
+                "actor_kind": "director", "native_receipt": {"tool": "collaboration.list_agents",
+                    "result": {"agents": [{"agent_name": actor, "agent_status": "running"}]}},
+                "observed_at": now.isoformat(), "expires_at": (now + timedelta(minutes=4)).isoformat(), "task": None}
+        raw = encode(auth)
+        self.write("checkpoint-authority.json", raw)
+        worktrees = [Repository(root)]
+        if sibling is not None:
+            worktrees.append(Repository(sibling))
+        anchor = self.scoped_anchor()
+        old = anchor.read_bytes() if anchor.exists() else None
+        provider = {file.name: digest(file.read_bytes()) for file in SKILL.glob("project_commit_*.py")}
+        receivers = {}
+        if receiver is not None:
+            hooks = {p.name: {"path": str(p), "sha256": digest(p.read_bytes()), "mode": p.stat().st_mode & 0o777}
+                     for p in (receiver / "hooks").glob("*") if p.stat().st_mode & 0o111 and not p.name.endswith(".sample")}
+            receivers[digest(os.fsencode(str(receiver)))] = {"path": str(receiver), "node": node(receiver),
+                "hooks": hooks, "receivepack": {"path": str(receiver_command), "sha256": digest(receiver_command.read_bytes())}
+                if receiver_command else None}
+        selection = typed("checkpoint_selection", project="fixture", project_root=str(root), family_id=uuid.uuid4().hex,
+            baseline=self.base, legacy_sha256=digest(old), worktrees=[{"worktree_id": uuid.uuid4().hex,
+                "registration": git_registration(repo), "hook_profile": {"containment": "process_group",
+                "hooks": hooks_profile(repo)}} for repo in worktrees], authority={"path": "checkpoint-authority.json",
+                "sha256": digest(raw)}, installed_closure=provider, reader_closure={"goal": "v1-compatible",
+                "curator_session": "v1-compatible", "legacy_reader": "canonical-same-path-fence"},
+            reconciliation={"active_original_effects": []}, receivers=receivers,
+            eligible_routes=["begin", "begin-article", "register-research", "status", "next-review",
+                "reviewer-start", "record-review", "advance", "article-policy-adopt", "article-followup",
+                "push", "session_article"])
+        selected = encode(selection)
+        self.write("checkpoint-selection.json", selected)
+        return ("checkpoint-adopt", "--selection", "checkpoint-selection.json", "--selection-sha256", digest(selected))
+
+    def begin_scoped(self, root=None, *, push_mode=False):
+        args = ("begin", "--mode", "push" if push_mode else "local", "--baseline", self.base)
+        if push_mode:
+            args += ("--remote", "origin", "--ref", "refs/heads/main")
+        return self.scoped_call(root or self.root, *args)
+
+    def scoped_anchor(self):
+        return self.root / ".git/sys4ai-project-commit/state.json"
+
+    def test_scoped_public_adoption_keeps_exact_legacy_and_original_path_fence(self):
+        sibling = self.linked()
+        self.assertEqual(self.begin_scoped()["status"], "ready")
+        old = self.scoped_anchor().read_bytes()
+        adoption = self.enrolled(sibling=sibling)
+        first = self.call(*adoption, status="adopted")
+        self.assertEqual(first["legacy"]["sha256"], digest(old))
+        self.assertEqual(json.loads(self.scoped_anchor().read_bytes())["schema_version"], 2)
+        with self.assertRaises(Hold) as raised:
+            Checkpoint(Repository(self.root), "fixture").read_state()
+        self.assertEqual(raised.exception.result["code"], "checkpoint_identity")
+        archive = self.scoped_anchor().parent / "legacy/v1" / (digest(old) + ".json")
+        self.assertEqual(archive.read_bytes(), old)
+        self.assertEqual(self.begin_scoped(sibling)["status"], "ready")
+        self.assertEqual(self.call(*adoption, status="adopted"), first)
+        hidden = self.scoped_anchor().with_name("retained-manifest")
+        self.scoped_anchor().rename(hidden)
+        try:
+            pending = self.begin_scoped()
+            self.assertEqual(pending["code"], "checkpoint_identity")
+            self.assertFalse(self.scoped_anchor().exists())
+        finally:
+            hidden.rename(self.scoped_anchor())
+
+    def test_scoped_adoption_holds_active_legacy_review_without_modifying_it(self):
+        self.write("editorial.md", "Fixture source pending review.\n")
+        git(self.root, "add", "--", "editorial.md")
+        git(self.root, "commit", "-qm", "source")
+        self.assertEqual(self.begin_scoped()["status"], "ready")
+        self.call("next-review", status="review_reserved")
+        old = self.scoped_anchor().read_bytes()
+        self.assertEqual(self.call(*self.enrolled())["code"], "checkpoint_legacy_review")
+        self.assertEqual(self.scoped_anchor().read_bytes(), old)
+
+    def test_scoped_real_hook_crash_retains_lane_and_replays_one_candidate(self):
+        import fcntl
+        import shlex
+        import time
+        sibling = self.linked()
+        hook_dir = self.root / ".git/hooks"
+        hook_dir.mkdir(exist_ok=True)
+        started, release = self.folder / "post-commit-running", self.folder / "post-commit-release"
+        hook = hook_dir / "post-commit"
+        hook.write_text("#!/bin/sh\n"
+            "git show HEAD:editorial.md | grep -q 'Selected frozen content' || exit 0\n"
+            f"printf '%s' \"$$\" > {shlex.quote(str(started))}\n"
+            f"while [ ! -f {shlex.quote(str(release))} ]; do sleep 0.05; done\n")
+        hook.chmod(0o755)
+        self.call(*self.enrolled(sibling=sibling), status="adopted")
+        args = self.selection(text="Selected frozen content.\n")
+        original_index = (self.root / ".git/index").read_bytes()
+        executable = [sys.executable, "-B", str(ENTRY), "--project-root", str(self.root)]
+        with tempfile.TemporaryFile() as log:
+            proc = subprocess.Popen([*executable, *args], stdout=log, stderr=log)
+            try:
+                deadline = time.monotonic() + 12
+                while not started.exists() and time.monotonic() < deadline and proc.poll() is None:
+                    time.sleep(0.02)
+                self.assertTrue(started.exists(), "The real selected post-commit hook did not start.")
+                view = json.loads(self.scoped_anchor().read_bytes())
+                detached, = self.scoped_anchor().parent.glob("operations/*/commit-*/detached")
+                candidate = oid(detached)
+                self.assertNotEqual(candidate, self.base)
+                with self.scoped_anchor().with_name("lock").open("rb+") as common:
+                    fcntl.flock(common, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                proc.kill()
+                proc.wait(timeout=5)
+                self.assertEqual(self.call(*args)["code"], "operation_busy")
+                independent = self.selection(root=sibling, text="Unrelated sibling work.\n")
+                sibling_commit = self.scoped_call(sibling, *independent)["source_commit"]["source"]
+                self.assertNotEqual(sibling_commit, self.base)
+                self.assertEqual((self.root / ".git/index").read_bytes(), original_index)
+                self.assertEqual(oid(self.root), self.base)
+                self.assertGreater(json.loads(self.scoped_anchor().read_bytes())["revision"], view["revision"])
+            finally:
+                release.touch()
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+        deadline = time.monotonic() + 8
+        while True:
+            result = self.call(*args)
+            if result.get("code") != "operation_busy" or time.monotonic() > deadline:
+                break
+            time.sleep(0.05)
+        self.assertEqual(result["status"], "ready", result)
+        self.assertEqual(result["source_commit"]["source"], candidate)
+        self.assertEqual(oid(self.root), candidate)
+        self.assertEqual(self.call(*args)["source_commit"]["source"], candidate)
+        self.assertEqual(oid(sibling), sibling_commit)
+        self.assertEqual(git(self.root, "rev-list", "--count", f"{self.base}..HEAD").strip(), b"1")
+
+    def test_scoped_public_delivery_binds_exact_local_receiver_and_replays(self):
+        remote = self.bare_remote()
+        self.call(*self.enrolled(receiver=remote), status="adopted")
+        self.assertEqual(self.begin_scoped(push_mode=True)["status"], "ready")
+        delivered = self.call("push", status="delivered")
+        self.assertEqual(delivered["observed_commit"], self.base)
+        self.assertEqual(oid(remote), self.base)
+        self.assertEqual(self.call("push", status="delivered")["outgoing"], [])
+
+    def test_scoped_simultaneous_disjoint_cas_preserves_both_results(self):
+        from concurrent.futures import ThreadPoolExecutor
+        sibling = self.linked()
+        self.call(*self.enrolled(sibling=sibling), status="adopted")
+        first = self.selection(root=self.root, text="Primary disjoint commit.\n")
+        second = self.selection(root=sibling, text="Sibling disjoint commit.\n")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            left = pool.submit(self.scoped_call, self.root, *first)
+            right = pool.submit(self.scoped_call, sibling, *second)
+            results = [left.result(), right.result()]
+        for result, root in zip(results, (self.root, sibling), strict=True):
+            self.assertEqual(result["status"], "ready", result)
+            self.assertEqual(result["source_commit"]["source"], oid(root))
+            self.assertNotEqual(oid(root), self.base)
+        self.assertNotEqual(oid(self.root), oid(sibling))
+
+    def test_scoped_same_path_replacement_does_not_inherit_registration(self):
+        sibling = self.linked()
+        self.call(*self.enrolled(sibling=sibling), status="adopted")
+        self.assertEqual(self.begin_scoped(sibling)["status"], "ready")
+        git(self.root, "worktree", "remove", str(sibling))
+        git(self.root, "worktree", "add", "-q", str(sibling), "sibling")
+        self.assertEqual(self.begin_scoped(sibling)["code"], "worktree_unregistered")
+
+    def transition(self, command, kind, **fields):
+        from project_commit_git import encode, typed
+        authority = self.root / "checkpoint-authority.json"
+        selection = typed(kind, project="fixture", project_root=str(self.root),
+            manifest_sha256=digest(self.scoped_anchor().read_bytes()),
+            authority={"path": authority.name, "sha256": digest(authority.read_bytes())}, **fields)
+        raw = encode(selection)
+        name = "checkpoint-transition-" + digest(raw)[:12] + ".json"
+        self.write(name, raw)
+        return (command, "--selection", name, "--selection-sha256", digest(raw))
+
+    def test_scoped_move_requires_exact_owner_relocation_with_same_nodes(self):
+        from project_commit_git import git_registration, hooks_profile
+        sibling = self.linked()
+        self.call(*self.enrolled(sibling=sibling), status="adopted")
+        self.assertEqual(self.begin_scoped(sibling)["status"], "ready")
+        before = self.scoped_call(sibling, "status")
+        moved = self.folder / "moved-linked"
+        git(self.root, "worktree", "move", str(sibling), str(moved))
+        self.assertEqual(self.begin_scoped(moved)["code"], "worktree_identity")
+        repository = Repository(moved)
+        transition = self.transition("checkpoint-relocate", "worktree_relocation",
+            worktree_id=before["worktree_id"], registration=git_registration(repository),
+            hook_profile={"containment": "process_group", "hooks": hooks_profile(repository)})
+        original = self.call(*transition, status="selected")
+        self.assertEqual(self.scoped_call(moved, "status")["worktree_id"], before["worktree_id"])
+        result = self.scoped_call(moved, *self.selection(root=moved))
+        self.assertEqual(result["status"], "ready", result)
+        self.assertEqual(self.call(*transition, status="selected"), original)
+        self.assertEqual(oid(self.root), self.base)
+
+    def test_scoped_mode_transition_preserves_canonical_history_and_research(self):
+        self.assertEqual(self.begin_scoped()["status"], "ready")
+        old = self.scoped_anchor().read_bytes()
+        adoption = self.enrolled()
+        accepted = self.call(*adoption, status="adopted")
+        suspend = self.transition("checkpoint-mode", "checkpoint_mode", mode="suspended")
+        suspended = self.call(*suspend, status="selected")
+        self.assertEqual(self.scoped_anchor().name, "state.json")
+        self.assertEqual(self.call("status")["checkpoint_version"], 2)
+        self.assertEqual(self.begin_scoped()["code"], "checkpoint_suspended")
+        resumed = self.transition("checkpoint-mode", "checkpoint_mode", mode="research_only")
+        self.assertEqual(self.call(*resumed, status="selected")["mode"], "research_only")
+        self.assertEqual(self.begin_scoped()["status"], "ready")
+        self.assertEqual(self.call(*suspend, status="selected"), suspended)
+        self.assertEqual(self.call(*adoption, status="adopted"), accepted)
+        archive = self.scoped_anchor().parent / "legacy/v1" / (digest(old) + ".json")
+        self.assertEqual(archive.read_bytes(), old)
+
+    def test_scoped_actual_ref_before_index_crash_replays_original_candidate(self):
+        sibling = self.linked()
+        self.call(*self.enrolled(sibling=sibling), status="adopted")
+        self.write("unrelated.md", "Independent staged content.\n")
+        git(self.root, "add", "--", "unrelated.md")
+        before = (self.root / ".git/index").read_bytes()
+        args = self.selection()
+        injection = r"""
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv.pop(1))
+import project_commit_git as owner
+import project_commit_flow as flow
+index = Path(sys.argv[2]) / ".git/index"
+original = owner.atomic_bytes
+def interrupt(path, data, **kwargs):
+    if path == index:
+        os._exit(84)
+    return original(path, data, **kwargs)
+owner.atomic_bytes = interrupt
+raise SystemExit(flow.main(sys.argv[1:]))
+"""
+        cmd = [sys.executable, "-B", "-c", injection, str(SKILL), "--project-root", str(self.root), *args]
+        interrupted = subprocess.run(cmd, capture_output=True, timeout=30)
+        self.assertEqual(interrupted.returncode, 84, interrupted.stderr.decode())
+        candidate = oid(self.root)
+        self.assertNotEqual(candidate, self.base)
+        self.assertEqual((self.root / ".git/index").read_bytes(), before)
+        self.assertTrue((self.root / ".git/index.lock").is_file())
+        independent = self.scoped_call(sibling, *self.selection(root=sibling, text="Sibling while index pending.\n"))
+        self.assertEqual(independent["status"], "ready", independent)
+        result = self.call(*args, status="ready")
+        self.assertEqual(result["source_commit"]["source"], candidate)
+        self.assertFalse((self.root / ".git/index.lock").exists())
+        self.assertEqual(git(self.root, "show", ":unrelated.md"), b"Independent staged content.\n")
+        self.assertEqual(self.call(*args)["source_commit"]["source"], candidate)
+
+    def test_scoped_push_rejects_newer_fast_forward_base_until_explicit_begin(self):
+        import shlex
+        remote = self.bare_remote()
+        initial = self.base
+        git(self.root, "push", "origin", f"{initial}:refs/heads/main")
+        middle = CommitTests.direct_commit(self, "editorial.md", "Intermediate approved source.\n")
+        final = CommitTests.direct_commit(self, "editorial.md", "Frozen final source.\n")
+        git(self.root, "push", "origin", f"{middle}:refs/heads/intermediate-fixture")
+        program = self.folder / "scoped-receive-guard"
+        moved = self.folder / "receiver-intervened"
+        program.write_text("#!/bin/sh\n"
+            f"if [ ! -e {shlex.quote(str(moved))} ]; then\n"
+            f"  git --git-dir={shlex.quote(str(remote))} update-ref refs/heads/main {middle} {initial} || exit 2\n"
+            f"  touch {shlex.quote(str(moved))}\n"
+            "fi\n"
+            'exec git receive-pack "$@"\n')
+        program.chmod(0o755)
+        git(self.root, "config", "remote.origin.receivepack", str(program))
+        # The exact fixture cutoff authorizes the prepared ordinary history.
+        self.base = final
+        self.call(*self.enrolled(receiver=remote, receiver_command=program), status="adopted")
+        self.assertEqual(self.begin_scoped(push_mode=True)["status"], "ready")
+        before = (self.root / ".git/index").read_bytes()
+        result = self.call("push")
+        self.assertEqual(result["code"], "push_rejected", result)
+        self.assertEqual(oid(remote), middle)
+        self.assertEqual(oid(self.root), final)
+        self.assertEqual((self.root / ".git/index").read_bytes(), before)
+        self.assertEqual(self.call("push")["code"], "checkpoint_delivery_changed")
+        self.assertEqual(self.begin_scoped(push_mode=True)["status"], "ready")
+        self.assertEqual(self.call("push", status="delivered")["observed_commit"], final)
+        self.assertEqual(oid(remote), final)
+
+
+    def test_scoped_receiver_hook_and_lost_acknowledgment_keep_one_effect(self):
+        import shlex
+        import time
+        remote = self.bare_remote()
+        hooks = remote / "hooks"
+        hooks.mkdir(exist_ok=True)
+        seen, release = self.folder / "receive-effects", self.folder / "finish-post-receive"
+        hook = hooks / "post-receive"
+        hook.write_text("#!/bin/sh\n"
+            f"printf 'receipt\\n' >> {shlex.quote(str(seen))}\n"
+            f"while [ ! -f {shlex.quote(str(release))} ]; do sleep 0.05; done\n")
+        hook.chmod(0o755)
+        self.call(*self.enrolled(receiver=remote), status="adopted")
+        self.assertEqual(self.begin_scoped(push_mode=True)["status"], "ready")
+        with tempfile.TemporaryFile() as log:
+            proc = subprocess.Popen([sys.executable, "-B", str(ENTRY), "--project-root", str(self.root), "push"],
+                                    stdout=log, stderr=log)
+            try:
+                deadline = time.monotonic() + 12
+                while not seen.exists() and time.monotonic() < deadline and proc.poll() is None:
+                    time.sleep(0.02)
+                self.assertTrue(seen.exists(), "The selected actual post-receive hook did not start.")
+                self.assertEqual(oid(remote), self.base)
+                status = self.call("status", status="ok")
+                self.assertIsNone(status["git_transaction"])
+                self.assertEqual(status["binding"]["last_push"]["status"], "started")
+                proc.kill()
+                proc.wait(timeout=5)
+                self.assertEqual(self.call("push")["code"], "operation_busy")
+            finally:
+                release.touch()
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+        deadline = time.monotonic() + 8
+        while True:
+            result = self.call("push")
+            if result.get("code") != "operation_busy" or time.monotonic() > deadline:
+                break
+            time.sleep(0.05)
+        self.assertEqual(result["status"], "delivered", result)
+        self.assertEqual(result["observed_commit"], self.base)
+        self.assertEqual(seen.read_text(), "receipt\n")
+        self.assertEqual(self.call("push", status="delivered")["outgoing"], [])
+
+
+    def test_scoped_worktree_mode_preimage_survives_detached_hook(self):
+        import shlex
+        git(self.root, "config", "core.filemode", "true")
+        script = self.root / ".git/hooks/post-commit"
+        script.parent.mkdir(exist_ok=True)
+        path = self.root / "editorial.md"
+        script.write_text("#!/bin/sh\nchmod u+x " + shlex.quote(str(path)) + "\n")
+        script.chmod(0o755)
+        self.call(*self.enrolled(), status="adopted")
+        selected = self.selection()
+        content = path.read_bytes()
+        held = self.call(*selected)
+        self.assertEqual(held["code"], "selection_mode_stale", held)
+        self.assertEqual(oid(self.root), self.base)
+        self.assertEqual(path.read_bytes(), content)
+        self.assertTrue(path.stat().st_mode & 0o100)
+        path.chmod(0o644)
+        recovered = self.call(*selected, status="ready")
+        self.assertEqual(oid(self.root), recovered["source_commit"]["source"])
+        self.assertEqual(git(self.root, "rev-list", "--count", f"{self.base}..HEAD").strip(), b"1")
+
+
 if __name__ == "__main__":
     unittest.main()
-

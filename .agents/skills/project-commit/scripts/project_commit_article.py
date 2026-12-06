@@ -750,7 +750,13 @@ def verify_article_row(cp, review, *, reopen_delivery=True):
 def begin_article(cp, args):
     from project_commit_flow import next_review
 
-    handoff = load_json(safe_file(cp.repo.root, args.handoff))
+    from project_commit_git import ScopedCheckpoint
+    if isinstance(cp, ScopedCheckpoint):
+        handoff = decode_json(cp.input_bytes(args.handoff, limit=MAX_INPUT))
+        require(isinstance(handoff, dict), "invalid_json", "Expected an exact article handoff object.")
+        cp.rejoin()
+    else:
+        handoff = load_json(safe_file(cp.repo.root, args.handoff))
     key = digest(encode(handoff))
     row = article_for_handoff(cp, handoff, key)
     if row and row["source"]:

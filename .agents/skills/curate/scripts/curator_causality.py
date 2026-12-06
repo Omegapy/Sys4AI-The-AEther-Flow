@@ -7,6 +7,19 @@ OUTCOME_FIELDS = ('key', 'attempt', 'status', 'input_sha256', 'output_sha256', '
                   'reference', 'elapsed_ms', 'bytes')
 
 
+DOCUMENT_JOB_FIELDS = ('schema_version', 'scope', 'catalogue_sha256', 'policy_sha256',
+                       'owner_selection_sha256', 'discovery', 'work', 'content_snapshot')
+
+
+def document_job_key(job):
+    """Identify normalized current work by its original occurrence."""
+    exact(job, DOCUMENT_JOB_FIELDS)
+    require(type(job['schema_version']) is int and job['schema_version'] == 1,
+            'document_job_version', 'Unknown document job version.')
+    bounded(job)
+    return digest(['curator-document-job', 1, job])
+
+
 def obligation_key(event, obligation):
     validate_event(event)
     require(obligation in OBLIGATIONS, 'obligation', 'Unknown obligation.')

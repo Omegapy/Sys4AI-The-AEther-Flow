@@ -1,0 +1,1136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scientific HTML page provenance, version 1",
+  "$ref": "#/$defs/page",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "anchor": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "source",
+            "resolver_packet",
+            "owner_evidence",
+            "editorial",
+            "renderer",
+            "template",
+            "asset",
+            "license",
+            "citation"
+          ]
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "scientific",
+            "editorial",
+            "render",
+            "link"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "impact",
+        "ref",
+        "snapshot",
+        "depends_on"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "html",
+            "style",
+            "asset"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchor"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "anchors"
+      ],
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "entrypoint": {
+          "$ref": "#/$defs/path"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/output"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "entrypoint",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/local_link"
+        },
+        {
+          "$ref": "#/$defs/external_link"
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "candidate_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/id"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "receipt": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "candidate_sha256",
+        "reviewer",
+        "decision",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "candidate_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "review_receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "admission_receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "owner_receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "target": {
+          "$ref": "#/$defs/integration_target"
+        },
+        "base": {
+          "$ref": "#/$defs/git_base"
+        },
+        "final": {
+          "$ref": "#/$defs/final_identity"
+        }
+      },
+      "required": [
+        "candidate_sha256",
+        "owner",
+        "review_receipt",
+        "admission_receipt",
+        "owner_receipt",
+        "target",
+        "base",
+        "final"
+      ],
+      "additionalProperties": false
+    },
+    "checked_dependency": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "stale",
+            "missing",
+            "known_inconsistent",
+            "observed_checked"
+          ]
+        },
+        "observed_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "dependency",
+        "state",
+        "observed_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "freshness": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "stale",
+            "missing",
+            "known_inconsistent",
+            "observed_checked"
+          ]
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checked_dependency"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "observation_pending",
+            "dependency_digest_changed",
+            "dependency_unavailable",
+            "evidence_inconsistent",
+            "required_dependencies_checked"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "observed_at",
+        "observed_snapshot",
+        "dependencies",
+        "evidence",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "depends_on"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_claim_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "verified_derivation",
+            "counterexample_to_entailment",
+            "scoped_obstruction",
+            "unresolved_search",
+            "hypothesis",
+            "teaching_example"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "source_claim_id",
+        "result_id",
+        "anchor",
+        "outcome",
+        "evidence",
+        "locations",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        },
+        "publication_channel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "research_draft",
+                "accepted_result"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          },
+          "minItems": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/claim"
+              },
+              {
+                "$ref": "#/$defs/operational_claim"
+              }
+            ]
+          }
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "editorial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "render": {
+          "$ref": "#/$defs/render"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/figure"
+          }
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/equation"
+          }
+        },
+        "page_type": {
+          "type": "string",
+          "enum": [
+            "scientific",
+            "operational"
+          ]
+        }
+      },
+      "required": [
+        "snapshot",
+        "publication_channel",
+        "dependencies",
+        "assumptions",
+        "claims",
+        "audience",
+        "owner",
+        "editorial",
+        "render",
+        "source_document_id",
+        "figures",
+        "equations",
+        "page_type"
+      ],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "page"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "build": {
+          "$ref": "#/$defs/build"
+        },
+        "outputs": {
+          "$ref": "#/$defs/outputs"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/review"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "integration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/integration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshness": {
+          "$ref": "#/$defs/freshness"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "admission": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/admission"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "build",
+        "outputs",
+        "links",
+        "review",
+        "integration",
+        "freshness",
+        "project_id",
+        "admission"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "reading_outcome": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "description",
+        "prerequisites",
+        "reading_outcome"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "render_option": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "value": {
+          "type": [
+            "string",
+            "boolean",
+            "integer"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "asset_pin": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "license": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "dependency",
+        "license"
+      ],
+      "additionalProperties": false
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/id"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset_pin"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/render_option"
+          }
+        },
+        "normalization": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "profile",
+        "tools",
+        "templates",
+        "assets",
+        "options",
+        "normalization"
+      ],
+      "additionalProperties": false
+    },
+    "local_link": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/path"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "asset",
+            "checkout_reference"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z0-9_.\\-/]+)?(?:#[A-Za-z0-9][A-Za-z0-9._:-]{0,127})?$"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "source",
+        "kind",
+        "href",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "external_link": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/path"
+        },
+        "kind": {
+          "type": "string",
+          "const": "external_reference"
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^https?://[^\\s<>]+$"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "bibliography",
+            "pinned_git"
+          ]
+        },
+        "dependency": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "source",
+        "kind",
+        "href",
+        "purpose",
+        "dependency"
+      ],
+      "additionalProperties": false
+    },
+    "admission": {
+      "type": "object",
+      "properties": {
+        "candidate_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "review_receipt": {
+          "$ref": "#/$defs/reference"
+        },
+        "receipt": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "candidate_sha256",
+        "owner",
+        "review_receipt",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "git_base": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/snapshot"
+        },
+        "tree": {
+          "$ref": "#/$defs/snapshot"
+        }
+      },
+      "required": [
+        "commit",
+        "tree"
+      ],
+      "additionalProperties": false
+    },
+    "integration_target": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "destination": {
+          "$ref": "#/$defs/id"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^refs/heads/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "project_id",
+        "destination",
+        "ref",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "final_identity": {
+      "type": "object",
+      "properties": {
+        "outputs_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tree": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "outputs_sha256",
+        "commit",
+        "tree",
+        "parents"
+      ],
+      "additionalProperties": false
+    },
+    "label_locator": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "const": "label"
+        },
+        "label": {
+          "$ref": "#/$defs/anchor"
+        }
+      },
+      "required": [
+        "dependency",
+        "kind",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "span_locator": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "const": "span"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "dependency",
+        "kind",
+        "start_line",
+        "end_line",
+        "span_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "declaration_locator": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "const": "lean_declaration"
+        },
+        "declaration": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "dependency",
+        "kind",
+        "declaration"
+      ],
+      "additionalProperties": false
+    },
+    "record_locator": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "const": "record"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "dependency",
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/label_locator"
+        },
+        {
+          "$ref": "#/$defs/span_locator"
+        },
+        {
+          "$ref": "#/$defs/declaration_locator"
+        },
+        {
+          "$ref": "#/$defs/record_locator"
+        }
+      ]
+    },
+    "figure": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "output": {
+          "$ref": "#/$defs/path"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "anchor",
+        "output",
+        "claims",
+        "locations"
+      ],
+      "additionalProperties": false
+    },
+    "equation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "anchor",
+        "claims",
+        "locations"
+      ],
+      "additionalProperties": false
+    },
+    "operational_claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          },
+          "minItems": 1
+        },
+        "operational_status": {
+          "type": "string",
+          "enum": [
+            "documented",
+            "observed",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "anchor",
+        "evidence",
+        "locations",
+        "operational_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
