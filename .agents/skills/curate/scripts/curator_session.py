@@ -210,8 +210,7 @@ def dispatch_article(root, collection, *, authority, observation):
     scripts = Path(__file__).resolve().parents[2] / 'project-commit/scripts'
     if str(scripts) not in sys.path:
         sys.path.append(str(scripts))
-    from project_commit_flow import selected_checkpoint, session_article
-    from project_commit_git import Checkpoint, Hold, Repository, ScopedCheckpoint, digest as sha256, encode
+    from project_commit_git import Checkpoint, Hold, Repository, digest as sha256, encode
     from project_commit_article_operations import advance, due_source, load_selected, next_step
     from project_commit_owners import owner_budget, raw
 
@@ -220,7 +219,7 @@ def dispatch_article(root, collection, *, authority, observation):
         cp = Checkpoint(Repository(str(root)), session['project_id'])
         if not cp.path.is_file():
             return {**pending, 'state': 'idle', 'reasons': []}
-        with selected_checkpoint(cp) as cp:
+        with cp.locked():
             view = load_selected(cp, observation)
             authority_value = load_selected(cp, authority)
             require(view.get('branch') == context['branch']
@@ -249,10 +248,6 @@ def dispatch_article(root, collection, *, authority, observation):
             require(type(view['iterations']) is int and type(view['iteration_limit']) is int
                     and 0 <= view['iterations'] < min(view['iteration_limit'], session['iteration_limit']),
                     'budget_exhausted', 'The current session checkpoint has exhausted its operation budget.')
-            work_seconds = session['bounds']['work_seconds'] - view['usage']['work_seconds']
-            if isinstance(cp, ScopedCheckpoint):
-                return session_article(cp, key=key, observation=view, authority=authority,
-                                       seconds=work_seconds, actor=authority_value['actor_id'])
             if recorded:
                 if recorded['outcome'] is not None:
                     return {**recorded['outcome'], 'observation_reused': True}
@@ -268,6 +263,7 @@ def dispatch_article(root, collection, *, authority, observation):
                 receipts[key] = recorded
                 cp.state['article_sessions'] = receipts
                 cp.save()
+            work_seconds = session['bounds']['work_seconds'] - view['usage']['work_seconds']
             with owner_budget(work_seconds):
                 result = advance(cp, source, authority, one_step=True)
             outcome = {**pending, 'state': 'complete' if result['status'] == 'complete' else 'pending',

@@ -1,14 +1,10 @@
 """Exercise delegated coordinator calls in disposable local repositories."""
 
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
-import json
 from pathlib import Path
 import shlex
-import subprocess
 import sys
-import tempfile
-import time
 import unittest
 from unittest.mock import patch
 
@@ -28,10 +24,9 @@ from goal_state import ActorObservation, GoalError, GoalStore, UserInvocation, c
 
 class DeliveryFixture(unittest.TestCase):
     with_owners = False
-    fixture_class = fixture.CommitTests
 
     def setUp(self):
-        self.fixture = self.fixture_class()
+        self.fixture = fixture.CommitTests()
         self.addCleanup(self.fixture.doCleanups)
         self.fixture.setUp()
         if self.with_owners:
@@ -357,204 +352,12 @@ class DeliveryTests(DeliveryFixture):
         self.assertEqual(link["pending_gate"], "review_reserved")
 
 
-
-class ScopedCommitFixture(fixture.CommitTests):
-    enrolled = fixture.ScopedCheckpointTests.enrolled
-    scoped_anchor = fixture.ScopedCheckpointTests.scoped_anchor
-
-    def json_file(self, name, value):
-        return str(self.write("Verification/" + name, json.dumps(value, sort_keys=True) + "\n"))
-
-
-class ScopedDeliveryTests(DeliveryFixture):
-    fixture_class = ScopedCommitFixture
-
-    def test_scoped_protected_commit_reopens_original_lineage_after_interruption(self):
-        from project_commit_git import Checkpoint, ScopedCheckpoint
-
-        self.fixture.call(*self.fixture.enrolled(receiver=self.remote), status="adopted")
-        self.fixture.write("unrelated.md", "Preserve the staged selection.\n")
-        self.git("add", "--", "unrelated.md")
-        self.fixture.write("unrelated.md", "Preserve the later worktree edit.\n")
-        args = self.select("editorial.md", "Exact protected source.\n")
-        anchor = self.fixture.scoped_anchor()
-        initial = anchor.read_bytes()
-        call, original = self.reserve(args)
-        self.assertEqual(anchor.read_bytes(), initial)
-        self.assertEqual(self.execute(args, original, verifier=lambda *a: False)["code"], "goal_commit_authority")
-        self.assertEqual(self.execute(args, original, observer=lambda *a: replace(self.actor, generation=2))["status"],
-                         "pending")
-        self.assertEqual(anchor.read_bytes(), initial)
-        self.assertEqual(fixture.oid(self.root), self.base)
-
-        with patch.object(Checkpoint, "finish_commit", side_effect=OSError("fixture lost the owner result")):
-            self.assertEqual(self.execute(args, original)["status"], "pending")
-        source = fixture.oid(self.root)
-        self.assertNotEqual(source, self.base)
-        awaiting_receipt = anchor.read_bytes()
-        self.assertEqual(delivery.observe_commit(self.root, call, reference=original)["code"], "commit_intent_unobserved")
-        repair = delivery.prepare(self.root, args, destination=self.destination, original=original)
-        self.assertEqual(anchor.read_bytes(), awaiting_receipt)
-        snapshot = self.store.show("delivery-goal")
-        recovery = reserve_recovery(self.store, original, snapshot.revision, snapshot.sha256,
-                                    actor=self.actor, call=repair, evidence=[self.evidence])
-        with patch.object(ScopedCheckpoint, "finish_route", side_effect=OSError("fixture lost the lane close")):
-            self.assertEqual(self.execute(args, recovery, original=original)["status"], "pending")
-        recorded = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertIsNone(recorded.state["git_transaction"])
-        self.assertEqual(len(recorded.state["published_git"]), 1)
-        row = recorded.state["published_git"][0]
-        self.assertEqual(row["source"], source)
-        operation = recorded.active_at(recorded.view)
-        self.assertIsNotNone(operation)
-        self.assertIsNone(operation["result_id"])
-        index = (self.root / ".git/index").read_bytes()
-        awaiting_close = anchor.read_bytes()
-        held = delivery.observe_commit(self.root, call, reference=original)
-        self.assertEqual(held["code"], "commit_readback_pending", held)
-        rejoined = delivery.prepare(self.root, args, destination=self.destination, original=original)
-        self.assertNotEqual(rejoined["arguments_sha256"], repair["arguments_sha256"])
-        self.assertEqual(anchor.read_bytes(), awaiting_close)
-        snapshot = self.store.show("delivery-goal")
-        closing = reserve_recovery(self.store, original, snapshot.revision, snapshot.sha256,
-                                   actor=self.actor, call=rejoined, evidence=[self.evidence])
-        current = self.execute(args, closing, original=original)
-        self.assertEqual(current["status"], "ready", current)
-        settled = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertEqual(settled.state["published_git"], [row])
-        self.assertIsNone(settled.active_at(settled.view))
-        self.assertEqual(settled.reopen_operation(settled.view, operation_id=operation["id"])["phase"], "complete")
-        self.assertEqual((self.root / ".git/index").read_bytes(), index)
-        complete = anchor.read_bytes()
-        receipt = delivery.observe_commit(self.root, call, reference=original)
-        self.assertEqual(receipt["result"], row)
-        self.assertEqual(receipt["result"]["goal_intent"]["decision"], original)
-        self.assertEqual(anchor.read_bytes(), complete)
-        self.assertEqual(self.git("rev-list", "--count", f"{self.base}..HEAD"), b"1\n")
-        self.assertEqual(self.git("show", ":unrelated.md"), b"Preserve the staged selection.\n")
-        self.assertEqual((self.root / "unrelated.md").read_bytes(), b"Preserve the later worktree edit.\n")
-
-    def test_scoped_goal_delivery_waits_for_original_receiver_and_releases_before_acknowledging(self):
-        from project_commit_git import Hold
-
-        seen = self.fixture.folder / "receiver-ran"
-        release = self.fixture.folder / "finish-receiver"
-        hook = self.remote / "hooks/post-receive"
-        hook.parent.mkdir(exist_ok=True)
-        hook.write_text("#!/bin/sh\n"
-                        f"printf '%s\\n' ran >> {shlex.quote(str(seen))}\n"
-                        "for unused in $(seq 1 400); do\n"
-                        f"    [ -f {shlex.quote(str(release))} ] && exit 0\n"
-                        "    sleep .05\ndone\nexit 1\n")
-        hook.chmod(0o755)
-        self.fixture.call(*self.fixture.enrolled(receiver=self.remote), status="adopted")
-        source = self.review_and_commit(self.select("editorial.md", "Approved Goal delivery.\n"))
-        args = ("push",)
-        call, original = self.reserve(args)
-        anchor = self.fixture.scoped_anchor()
-        index_before = (self.root / ".git/index").read_bytes()
-        program = """
-import json, sys
-from pathlib import Path
-from dataclasses import replace
-sys.path.insert(0, sys.argv[1])
-from goal_state import ActorObservation, GoalStore, utc_now
-from goal_delivery import run
-root = Path(sys.argv[2])
-actor = replace(ActorObservation(**json.loads(sys.argv[3])), observed_at=utc_now())
-reference = json.loads(sys.argv[4])
-print(run(root, ("push",), store=GoalStore(root), reference=reference,
-          observe=lambda *args: actor, verify=lambda *args: True))
-"""
-        with tempfile.TemporaryFile() as diagnostics:
-            controller = subprocess.Popen([sys.executable, "-IB", "-c", program, str(SCRIPTS),
-                                           str(self.root), json.dumps(asdict(self.actor)), json.dumps(original)],
-                                          cwd=self.root, stdout=diagnostics, stderr=diagnostics)
-            try:
-                deadline = time.monotonic() + 12
-                while not seen.exists() and controller.poll() is None and time.monotonic() < deadline:
-                    time.sleep(0.03)
-                if not seen.exists() and controller.poll() is not None:
-                    diagnostics.seek(0)
-                    self.fail(diagnostics.read().decode())
-                self.assertTrue(seen.exists(), "The exact local receiver hook did not start.")
-                self.assertEqual(fixture.oid(self.remote), source)
-                pending = anchor.read_bytes()
-                held = delivery.observe_delivery(self.root, call, reference=original)
-                self.assertEqual(held["code"], "push_readback_pending", held)
-                self.assertEqual(anchor.read_bytes(), pending)
-                self.assertIsNone(controller.poll())
-                controller.terminate()
-                controller.wait(timeout=5)
-            finally:
-                release.touch()
-                if controller.poll() is None:
-                    controller.terminate()
-                    controller.wait(timeout=5)
-        reopened = self.flow.read_selected(delivery._open(self.root)[1])
-        operation = reopened.active_at(reopened.view)
-        self.assertIsNotNone(operation)
-        observation = anchor.parent / "operations" / operation["id"] / "attempt-1.json"
-        deadline = time.monotonic() + 8
-        while not observation.exists() and time.monotonic() < deadline:
-            time.sleep(0.03)
-        self.assertEqual(json.loads(observation.read_bytes())["state"], "quiescent")
-        terminal_sender = anchor.read_bytes()
-        held = delivery.observe_delivery(self.root, call, reference=original)
-        self.assertEqual(held["code"], "push_readback_pending", held)
-        self.assertEqual(anchor.read_bytes(), terminal_sender)
-        with self.assertRaises(Hold) as wrong:
-            delivery.prepare(self.root, args, destination=self.destination,
-                             original={**original, "decision_sha256": "a" * 64})
-        self.assertEqual(wrong.exception.result["code"], "goal_recovery_required")
-        repair = delivery.prepare(self.root, args, destination=self.destination, original=original)
-        self.assertEqual(repair["paths"], call["paths"])
-        snapshot = self.store.show("delivery-goal")
-        recovery = reserve_recovery(self.store, original, snapshot.revision, snapshot.sha256,
-                                    actor=self.actor, call=repair, evidence=[self.evidence])
-        result = self.execute(args, recovery, original=original)
-        self.assertEqual(result["status"], "delivered", result)
-        released = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertIsNone(released.active_at(released.view))
-        released_bytes = anchor.read_bytes()
-        acknowledged = delivery.observe_delivery(self.root, call, reference=original)
-        self.assertEqual(acknowledged["observed_commit"], source)
-        self.assertEqual(acknowledged["goal_intent"]["decision"], original)
-        self.assertEqual(delivery.observe_delivery(self.root, call, reference=original)["status"], "delivered")
-        self.assertEqual(anchor.read_bytes(), released_bytes)
-        self.assertEqual(seen.read_text(), "ran\n")
-        self.assertEqual((self.root / ".git/index").read_bytes(), index_before)
-        self.assertEqual(fixture.oid(self.root), source)
-        self.reconcile(call, original, acknowledged, source)
-
-        prior_push = released.run_binding()["last_push"]
-        already_current, new_decision = self.reserve(args, paths=call["paths"])
-        no_update = self.execute(args, new_decision, paths=call["paths"])
-        self.assertEqual(no_update["status"], "delivered", no_update)
-        self.assertEqual(no_update["outgoing"], [])
-        self.assertEqual(no_update["goal_intent"]["decision"], new_decision)
-        final = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertEqual(final.run_binding()["last_push"], prior_push)
-        no_update_bytes = anchor.read_bytes()
-        reopened_no_update = delivery.observe_delivery(self.root, already_current, reference=new_decision)
-        self.assertEqual(reopened_no_update["status"], "delivered", reopened_no_update)
-        self.assertEqual(reopened_no_update["outgoing"], [])
-        self.assertEqual(reopened_no_update["goal_intent"]["decision"], new_decision)
-        self.assertEqual(reopened_no_update["observed_commit"], source)
-        self.assertEqual(delivery.observe_delivery(self.root, call, reference=original)["goal_intent"]["decision"], original)
-        self.assertEqual(fixture.oid(self.remote), source)
-        self.assertEqual(seen.read_text(), "ran\n")
-        self.assertEqual(anchor.read_bytes(), no_update_bytes)
-        self.reconcile(already_current, new_decision, reopened_no_update, source)
-
-
 @unittest.skipUnless(fixture.OWNERS_AVAILABLE, "Run with the installed coordinator owner packages.")
 class PolicyRecoveryTests(DeliveryFixture):
-    fixture_class = ScopedCommitFixture
     with_owners = True
 
-    def select_policy(self):
-        from project_commit_article_operations import GRAPH_ROOT, OPERATIONS
+    def test_interrupted_policy_adoption_reopens_the_original_receipt(self):
+        from project_commit_article_operations import ADOPTION, GRAPH_ROOT, OPERATIONS, POLICY, atomic_write
 
         policy = self.record("Verification/policy.json", {
             "schema_version": 1, "enabled": True, "project_id": "fixture", "project_root": str(self.root),
@@ -569,13 +372,8 @@ class PolicyRecoveryTests(DeliveryFixture):
             "actor_kind": "director", "native_receipt": {"tool": "collaboration.list_agents", "result": {
                 "agents": [{"agent_name": "/root", "agent_status": "running"}]}},
             "observed_at": now.isoformat(), "expires_at": (now + timedelta(minutes=4)).isoformat(), "task": None})
-        return ("article-policy-adopt", "--policy", policy["path"], "--approval", approval["path"],
+        args = ("article-policy-adopt", "--policy", policy["path"], "--approval", approval["path"],
                 "--approval-sha256", approval["sha256"], "--authority", authority["path"])
-
-    def test_interrupted_policy_adoption_reopens_the_original_receipt(self):
-        from project_commit_article_operations import ADOPTION, POLICY, atomic_write
-
-        args = self.select_policy()
         call, original = self.reserve(args)
 
         def leave_receipt(root, path, content, expected):
@@ -597,41 +395,6 @@ class PolicyRecoveryTests(DeliveryFixture):
         self.assertEqual((self.root / ADOPTION).read_bytes(), partial_receipt)
         self.assertEqual(delivery.observe_policy(self.root, call, reference=original)["receipt"], resumed["receipt"])
         self.assertEqual(self.fixture.call(*args, status="adopted")["receipt"], resumed["receipt"])
-
-    def test_scoped_adopted_policy_waits_for_the_original_worktree_claim(self):
-        from project_commit_article_operations import ADOPTION, POLICY
-        from project_commit_git import ScopedCheckpoint
-
-        config = (self.root / "ontology.yaml").read_bytes()
-        self.fixture.call(*self.fixture.enrolled(), status="adopted")
-        self.fixture.write("ontology.yaml", config)
-        args = self.select_policy()
-        call, original = self.reserve(args)
-        with patch.object(ScopedCheckpoint, "finish_route", side_effect=OSError("fixture interrupted after adoption")):
-            self.assertEqual(self.execute(args, original)["status"], "pending")
-        cp = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertEqual(cp.state["article_policy_intents"], {})
-        operation = cp.active_at(cp.view)
-        self.assertIsNotNone(operation)
-        installed = {name: (self.root / name).read_bytes() for name in (ADOPTION, POLICY)}
-        anchor = self.fixture.scoped_anchor()
-        retained = anchor.read_bytes()
-        held = delivery.observe_policy(self.root, call, reference=original)
-        self.assertEqual(held["code"], "article_policy_readback_pending", held)
-        repair = delivery.prepare(self.root, args, original=original)
-        self.assertEqual(anchor.read_bytes(), retained)
-        snapshot = self.store.show("delivery-goal")
-        retry = reserve_recovery(self.store, original, snapshot.revision, snapshot.sha256,
-                                 actor=self.actor, call=repair, evidence=[self.evidence])
-        resumed = self.execute(args, retry, original=original)
-        self.assertEqual(resumed["status"], "adopted", resumed)
-        self.assertEqual({name: (self.root / name).read_bytes() for name in installed}, installed)
-        settled = self.flow.read_selected(delivery._open(self.root)[1])
-        self.assertIsNone(settled.active_at(settled.view))
-        self.assertEqual(settled.reopen_operation(settled.view, operation_id=operation["id"])["phase"], "complete")
-        retained = anchor.read_bytes()
-        self.assertEqual(delivery.observe_policy(self.root, call, reference=original)["receipt"], resumed["receipt"])
-        self.assertEqual(anchor.read_bytes(), retained)
 
 
 if __name__ == "__main__":

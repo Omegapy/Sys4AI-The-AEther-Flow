@@ -1,11 +1,8 @@
 """Pinned Codex App Server stdio adapter; raw transport is never a model tool."""
 from collections import deque
-from copy import deepcopy
-from datetime import datetime, timezone
 import ctypes
 import hashlib
 import json
-import math
 import os
 import re
 from pathlib import Path
@@ -15,14 +12,10 @@ import signal
 import stat
 import subprocess
 import sys
-from threading import Lock
 import time
-import tomllib
-import unicodedata
-from urllib.parse import urlsplit
 
-from curator_policy import PolicyError, canonical, decode, digest, exact, moment, require, sha
-from curator_confinement import NativeStorageAdmission, file_snapshot, parent_descriptor, verify_manifest
+from curator_policy import PolicyError, canonical, digest, exact, require
+from curator_confinement import verify_manifest
 
 METHOD_SCHEMAS = {
     'initialize': ('InitializeParams', 'InitializeResponse'),
@@ -36,15 +29,6 @@ METHOD_SCHEMAS = {
     'turn/steer': ('TurnSteerParams', 'TurnSteerResponse'),
     'turn/interrupt': ('TurnInterruptParams', 'TurnInterruptResponse'),
 }
-
-MAX_OWNED_PROCESSES = 128
-MAX_OWNED_PROCESS_DEPTH = 15
-
-_ACTOR_LAUNCH_WRAPPER = '/usr/bin/sandbox-exec'
-_ACTOR_LAUNCH_PROFILE_BYTES = 64_000
-_ACTOR_LAUNCH_TRANSITION_SECONDS = 2.0
-_ACTOR_LAUNCH_CLEANUP_SECONDS = 2.0
-_ACTOR_LAUNCH_OWNER_KEYS = ('pid', 'parent', 'uid', 'group', 'started')
 
 DISABLED_FEATURES = ('apps','plugins','hooks','memories','chronicle','image_generation',
     'browser_use','browser_use_external','computer_use','in_app_browser','remote_plugin','goals',
@@ -143,83 +127,11 @@ def shape(value, schema, definitions, depth=0):
         for item in value: shape(item, schema.get('items', True), definitions, depth + 1)
 
 
-_HISTORY_ITEM_TIMINGS = frozenset(('startedAtMs', 'completedAtMs'))
-
-
-def _private_history_item_schema(definition):
-    """Compose the generated ThreadItem fields for private history validation."""
-    def check(condition):
-        require(condition, 'wire_schema', 'The selected private ThreadItem schema differs.')
-
-    check(type(definition) is dict and set(definition) == {'description', 'oneOf', 'properties', 'type'}
-          and type(definition['description']) is str and definition['type'] == 'object')
-    timings = definition['properties']
-    check(type(timings) is dict and set(timings) == _HISTORY_ITEM_TIMINGS)
-    for timing in timings.values():
-        check(type(timing) is dict and set(timing) == {'default', 'description', 'format', 'type'}
-              and timing['default'] is None and type(timing['description']) is str
-              and timing['format'] == 'int64' and timing['type'] == ['integer', 'null'])
-
-    variants = definition['oneOf']
-    check(type(variants) is list and len(variants) == 19)
-    object_keys = {'properties', 'required', 'title', 'type'}
-    tags = set()
-    composed = []
-    for variant in variants:
-        check(type(variant) is dict and object_keys <= set(variant) <= object_keys | {'description', 'anyOf'}
-              and variant['type'] == 'object' and type(variant['title']) is str
-              and type(variant.get('description', '')) is str)
-        props, required = variant['properties'], variant['required']
-        check(type(props) is dict and not (timings.keys() & props.keys()) and type(required) is list
-              and all(type(key) is str for key in required)
-              and 'type' in required and len(set(required)) == len(required) and set(required) <= props.keys())
-        tag_schema = props['type']
-        check(type(tag_schema) is dict and set(tag_schema) == {'enum', 'title', 'type'}
-              and type(tag_schema['title']) is str and tag_schema['type'] == 'string')
-        enum = tag_schema['enum']
-        check(type(enum) is list and len(enum) == 1 and type(enum[0]) is str and bool(enum[0]) and enum[0] not in tags)
-        tag = enum[0]
-        tags.add(tag)
-
-        fields = {**props, **timings}
-        branch = {**variant, 'properties': fields}
-        if tag == 'imageGeneration':
-            alternatives = variant.get('anyOf')
-            check(type(alternatives) is list and len(alternatives) == 2)
-            image_fields = {}
-            for alternative in alternatives:
-                check(type(alternative) is dict and set(alternative) == object_keys
-                      and alternative['type'] == 'object' and type(alternative['title']) is str)
-                keys = alternative['required']
-                check(keys in (['fileId'], ['result']))
-                key = keys[0]
-                member_props = alternative['properties']
-                check(key not in fields and key not in image_fields and type(member_props) is dict
-                      and set(member_props) == {key} and type(member_props[key]) is dict
-                      and member_props[key].get('type') == 'string')
-                image_fields[key] = member_props[key]
-            fields.update(image_fields)
-            # The two predicates share the already closed image item fields.
-            # Each still tests its own required string.
-            permitted = dict.fromkeys(fields, True)
-            branch['anyOf'] = [{**alternative, 'properties': {**permitted, **alternative['properties']}}
-                               for alternative in alternatives]
-        else:
-            check('anyOf' not in variant)
-        composed.append(branch)
-    check('imageGeneration' in tags)
-    # The branches now enforce the union of common and variant fields.
-    # Keeping the enclosing object check would close it to the timings alone.
-    return {'oneOf': composed}
-
-
 class CodexAdapter:
     def __init__(self, executable, schema_root, trusted_manifest, native_helper, *, cwd, environment,
                  config_overrides=(), deadline_seconds=60, max_frame_bytes=2000000, absolute_deadline=None,
                  companion=None):
-        private = getattr(self, 'private_state', None)
-        self.executable = (os.fspath(executable) if private is not None
-                           else str(Path(executable).resolve(strict=True)))
+        self.executable = str(Path(executable).resolve(strict=True))
         self.schema_root = Path(schema_root).resolve(strict=True)
         self.manifest = trusted_manifest; self.native = native_helper
         self.cwd = str(Path(cwd).resolve(strict=True)); self.environment = dict(environment)
@@ -243,8 +155,7 @@ class CodexAdapter:
         if self.companion:
             require(self.companion.get('disable_in_process_fallback') is True and self.companion.get('remote_url') is None,
                     'companion_binding','Only the selected local standalone companion with fallback disabled is admitted.')
-            self.companion['path'] = (os.fspath(self.companion['path']) if private is not None
-                                      else str(Path(self.companion['path']).resolve(strict=True)))
+            self.companion['path']=str(Path(self.companion['path']).resolve(strict=True))
             self._verify_companion_file()
             own=self._kernel_identity(os.getpid())
             require(own is not None and own['parent']==os.getppid() and own['group']==os.getpgrp() and own['uid']==os.getuid(),
@@ -252,13 +163,11 @@ class CodexAdapter:
         aggregate = self.schema_root / 'codex_app_server_protocol.v2.schemas.json'
         self.definitions = json.loads(aggregate.read_text())['definitions']
         self.schemas = {}
-        self.schema_paths = {aggregate.resolve()}
         self.method_schemas = getattr(type(self),'METHOD_SCHEMAS',METHOD_SCHEMAS)
         for name in {x for pair in self.method_schemas.values() for x in pair}:
             files = list(self.schema_root.rglob(name + '.json'))
             require(len(files) == 1, 'schema_unavailable', 'Pinned method schema is missing or ambiguous: ' + name)
             self.schemas[name] = json.loads(files[0].read_text())
-            self.schema_paths.add(files[0].resolve())
 
     def _validate(self, name, value):
         schema = self.schemas[name]
@@ -267,10 +176,6 @@ class CodexAdapter:
     def _verify_companion_file(self):
         from curator_confinement import file_snapshot
         expected=self.companion
-        private = getattr(self, 'private_state', None)
-        if private is not None:
-            private.verify_package_file('companion', expected['path'], expected['sha256'])
-            return
         require(file_snapshot('/',expected['path'].lstrip('/'),250000000)['sha256']==expected['sha256'],
                 'companion_changed','Pinned standalone companion executable changed.')
 
@@ -307,30 +212,20 @@ class CodexAdapter:
         return {'pid':pid,'parent':info.ppid,'group':info.pgid,'uid':info.uid,
             'started':[info.start_seconds,info.start_microseconds],'executable':os.fsdecode(path.value)}
 
-    def _owned_kernel_identity(self, pid, *, deadline=None, expected=None):
-        def observe(key):
-            if deadline is not None:
-                self._remaining(deadline)
-            if expected is not None and key not in expected:
-                return None
-            current = self._kernel_identity(key)
-            if expected is not None and current != expected[key]:
-                return None
-            return current
-
-        initial=observe(pid)
+    def _owned_kernel_identity(self, pid):
+        initial=self._kernel_identity(pid)
         if initial is None:return None
         chain={};current=initial
-        for _ in range(MAX_OWNED_PROCESS_DEPTH + 1):
+        for _ in range(16):
             if current['pid'] in chain:break
             chain[current['pid']]=current
             if current['pid']==self.process.pid:
                 if current!=self._server_identity:break
                 # Recheck every microsecond start/parent/image binding before
-                # recording ownership. A PID from enumeration is only a candidate.
-                if all(observe(key)==value for key,value in chain.items()):return initial
+                # recording ownership; a ps candidate is never authority.
+                if all(self._kernel_identity(key)==value for key,value in chain.items()):return initial
                 break
-            current=observe(current['parent'])
+            current=self._kernel_identity(current['parent'])
             if current is None:break
         self.companion_identity_uncertain=True
         return None
@@ -340,30 +235,18 @@ class CodexAdapter:
         now=time.monotonic()
         if not force and now-self._last_process_poll<0.2:return
         self._last_process_poll=now
-        private = getattr(self, 'private_state', None) is not None
-        if private:
-            deadline = time.monotonic() + self._remaining(deadline)
         rows=self._process_snapshot(deadline);owned={self.process.pid}
-        if private:
-            expected = {self.process.pid: self._server_identity, **rows}
-        for _ in range(MAX_OWNED_PROCESS_DEPTH + 1):
+        for _ in range(16):
             found={pid for pid,row in rows.items() if row['parent'] in owned}
             if found<=owned:break
             owned.update(found)
-            require(len(owned)<=MAX_OWNED_PROCESSES,'process_bound','Owned process observation bound reached.')
+            require(len(owned)<=128,'process_bound','Owned process observation bound reached.')
         for pid in owned-{self.process.pid}:
-            if private:
-                row = self._owned_kernel_identity(pid, deadline=deadline, expected=expected)
-                if row is None:
-                    self.companion_identity_uncertain = True
-                    raise PolicyError('process_identity_unavailable', 'An owned descendant changed before observation.')
-            else:
-                row = self._owned_kernel_identity(pid)
-                if row is None:
-                    continue
-                if row['parent'] != rows[pid]['parent']:
-                    self.companion_identity_uncertain = True
-                    continue
+            row=self._owned_kernel_identity(pid)
+            if row is None:continue
+            if row['parent']!=rows[pid]['parent']:
+                self.companion_identity_uncertain=True
+                continue
             require(row['uid']==os.getuid(),'process_identity_unavailable','Owned process has an unexpected user identity.')
             self._owned_processes[pid]=row
             if Path(row['executable']).name=='codex-code-mode-host':
@@ -415,76 +298,21 @@ class CodexAdapter:
             result['state']='owned_companion_stopped'
         return result
 
-    def _startup_argv(self):
-        argv = [self.executable, 'app-server']
-        for override in self.config_overrides: argv.extend(['-c', override])
-        return argv
-
-    def _actor_launch_identity(self):
-        process = self.process
-        if process.poll() is not None:
-            return None
-        observed = self._kernel_identity(process.pid)
-        if observed is None or process.poll() is not None:
-            return None
-        original = self._actor_wrapper_identity
-        started = observed.get('started') if type(observed) is dict else None
-        bound = (type(observed) is dict
-                 and all(type(observed.get(key)) is int for key in ('pid', 'parent', 'uid', 'group'))
-                 and observed['pid'] == observed['group'] == process.pid
-                 and observed['parent'] == os.getpid() and observed['uid'] == os.getuid()
-                 and type(started) is list and len(started) == 2
-                 and all(type(value) is int for value in started)
-                 and started[0] > 0 and 0 <= started[1] < 1_000_000
-                 and type(observed.get('executable')) is str
-                 and (original is None or all(observed[key] == original[key] for key in _ACTOR_LAUNCH_OWNER_KEYS)))
-        if not bound:
-            self._actor_launch_identity_uncertain = True
-            raise PolicyError('actor_launch_identity_changed', 'The launched child or its process group changed.')
-        return observed
-
-    def _await_actor_launch(self, deadline):
-        while time.monotonic() < deadline:
-            observed = self._actor_launch_identity()
-            if self.process.poll() is not None:
-                raise PolicyError('actor_launch_exited', 'The selected child exited before native identity was admitted.')
-            if observed is not None:
-                if self._actor_wrapper_identity is None:
-                    require(observed['executable'] == _ACTOR_LAUNCH_WRAPPER,
-                            'actor_launch_wrapper_unobserved', 'The selected launcher was not independently observed.')
-                    self._actor_wrapper_identity = deepcopy(observed)
-                elif observed['executable'] == self.executable:
-                    require(time.monotonic() < deadline, 'actor_launch_timeout', 'The selected image transition expired.')
-                    return deepcopy(observed)
-                else:
-                    require(observed['executable'] == _ACTOR_LAUNCH_WRAPPER,
-                            'actor_launch_image_unselected', 'The owned child changed to an unselected image.')
-            remaining = deadline - time.monotonic()
-            if remaining > 0:
-                time.sleep(min(0.01, remaining))
-        raise PolicyError('actor_launch_timeout', 'The selected image transition expired.')
-
     def start(self):
         require(self.process is None, 'transport_started', 'Transport already exists.')
         verify_manifest(self.manifest)
-        argv, cwd, environment = self._startup_argv(), self.cwd, self.environment
-        launch = getattr(self, '_actor_launch', None)
-        if launch is not None:
-            argv, cwd, environment = launch.command(self, argv)
-            launch.consume()
-            transition_deadline = time.monotonic() + min(_ACTOR_LAUNCH_TRANSITION_SECONDS, self._remaining())
-        self.process = subprocess.Popen(argv, cwd=cwd, env=environment,
+        argv = [self.executable, 'app-server']
+        for override in self.config_overrides: argv.extend(['-c', override])
+        self.process = subprocess.Popen(argv, cwd=self.cwd, env=self.environment,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             shell=False, close_fds=True, start_new_session=True, bufsize=0)
-        if launch is not None:
-            self._server_identity = self._await_actor_launch(transition_deadline)
         os.set_blocking(self.process.stdin.fileno(), False)
         os.set_blocking(self.process.stdout.fileno(), False)
         os.set_blocking(self.process.stderr.fileno(), False)
         self.selector = selectors.DefaultSelector()
         self.selector.register(self.process.stdout, selectors.EVENT_READ, 'stdout')
         self.selector.register(self.process.stderr, selectors.EVENT_READ, 'stderr')
-        if self.companion and launch is None:
+        if self.companion:
             self._server_identity=self._kernel_identity(self.process.pid)
             require(self._server_identity is not None and self._server_identity['parent']==os.getpid()
                     and self._server_identity['uid']==os.getuid() and self._server_identity['group']==self.process.pid
@@ -492,15 +320,8 @@ class CodexAdapter:
                     'server_identity_unavailable','New App Server kernel identity does not match this owned launch.')
         result = self._request('initialize', {'clientInfo': {'name':'sys4ai-curator','version':'1.0.0'},
             'capabilities': {'experimentalApi':True}})
-        self._verify_initialize_result(result)
         self._send({'method':'initialized'})
         return result
-
-    def _verify_initialize_result(self, result):
-        """The legacy wire does not select a private state root."""
-
-    def _startup_frame_consumed(self, line, frame):
-        return False
 
     def _remaining(self, deadline=None):
         ends = [time.monotonic() + self.deadline_seconds]
@@ -549,8 +370,6 @@ class CodexAdapter:
                 except (ValueError, RecursionError) as exc: raise PolicyError('wire_json', 'Malformed server frame.') from exc
                 require(type(frame) is dict and ('id' not in frame or type(frame['id']) in (int,str)),
                         'wire_envelope','Malformed native JSON-RPC frame identity.')
-                if self._startup_frame_consumed(line, frame):
-                    continue
                 if hasattr(self,'record_wire'):self.record_wire('received',line+b'\n',frame)
                 self.sequence += 1
                 method = frame.get('method', 'response')
@@ -633,19 +452,11 @@ class CodexAdapter:
         result = self._request('config/read', {'includeLayers':False, 'cwd':self.cwd})
         config = result['config']
         features = config.get('features', {})
-        expected = dict.fromkeys(DISABLED_FEATURES, False)
-        expected['code_mode_host'] = code_mode_host
-        private = getattr(self, 'private_state', None)
-        prewarm = private is not None and private.reviewed_companion_prewarm(self)
-        if prewarm:
-            require(code_mode_host, 'private_prewarm', 'Private prewarm requires the selected standalone companion.')
-            self._verify_companion_file()
-            expected['code_mode_prewarm'] = True
-            expected['shell_tool'] = False
+        disabled = DISABLED_FEATURES
         require(isinstance(features, dict), 'tool_config_unavailable', 'Effective feature configuration is unavailable.')
         servers = config.get('mcp_servers', {})
         require(isinstance(servers, dict), 'tool_config_unavailable', 'Effective MCP configuration is unavailable.')
-        safe = {'features':{name:features.get(name) for name in expected},
+        safe = {'features':{name:features.get(name) for name in disabled},
                 'storage_features':{name:features.get(name) for name in ('transcript_v2','sqlite')},
                 'delegation':{**{name:features.get(name) for name in ('multi_agent','multi_agent_v2')},
                     'agents_enabled':config.get('agents',{}).get('enabled') if isinstance(config.get('agents'),dict) else None},
@@ -654,15 +465,13 @@ class CodexAdapter:
         host=features.get('code_mode_host')
         if isinstance(host,dict):safe['features']['code_mode_host']=host.get('enabled')
         self.tool_configuration = safe
-        require(all(safe['features'][name] is value for name, value in expected.items())
-                and safe['web_search'] == 'disabled',
+        require(all(value is (code_mode_host if name=='code_mode_host' else False) for name,value in safe['features'].items()) and safe['web_search'] == 'disabled',
                 'external_tools_unproven', 'An external tool feature is enabled or its effective state is unavailable.')
         safe['code_mode_host']={'enabled':host.get('enabled') if isinstance(host,dict) else None,
             'disable_in_process_fallback':host.get('disable_in_process_fallback') if isinstance(host,dict) else None}
         if code_mode_host:
             require(isinstance(host,dict) and set(host)<= {'enabled','disable_in_process_fallback'}
-                    and safe['code_mode_host']=={'enabled':True,'disable_in_process_fallback':True}
-                    and (not prewarm or safe['code_mode_host']['disable_in_process_fallback'] is True),
+                    and safe['code_mode_host']=={'enabled':True,'disable_in_process_fallback':True},
                     'code_mode_host_unproven','Selected standalone code-mode host must fail closed without in-process fallback.')
         require(all(value is False for value in safe['mcp_servers'].values()), 'mcp_tools_enabled', 'Unselected MCP servers remain enabled.')
         browser = config.get('browser_use') or {}; computer = config.get('computer_use') or {}
@@ -822,64 +631,9 @@ class CodexAdapter:
             else:return {'state':'present','permission_errors':errors}
         return {'state':'unavailable','permission_errors':errors}
 
-    def _close_actor_launch(self, deadline):
-        process = self.process
-        pid = process.pid
-        deadline = min(deadline, time.monotonic() + _ACTOR_LAUNCH_CLEANUP_SECONDS)
-        result = {'pid': pid, 'process_group': pid, 'state': 'uncertain',
-                  'code': 'actor_launch_identity_unconfirmed', 'preserve_pending': True}
-        try:
-            if process.stdin and not process.stdin.closed:
-                process.stdin.close()
-            if self._actor_wrapper_identity is None or self._actor_launch_identity_uncertain:
-                return result
-            for sig in (signal.SIGTERM, signal.SIGKILL):
-                if process.poll() is not None or time.monotonic() >= deadline:
-                    break
-                # A different image can still belong to the observed launch.
-                # Only the original live birth, parent, UID and group authorize a signal.
-                try:
-                    observed = self._actor_launch_identity()
-                except (OSError, PolicyError):
-                    return result
-                if observed is None or time.monotonic() >= deadline:
-                    return result
-                try:
-                    os.killpg(pid, sig)
-                except ProcessLookupError:
-                    break
-                except PermissionError:
-                    result['code'] = 'group_signal_denied'
-                    return result
-                remaining = min(0.25, deadline - time.monotonic())
-                if remaining > 0:
-                    try:
-                        process.wait(timeout=remaining)
-                    except subprocess.TimeoutExpired:
-                        pass
-            while process.poll() is not None and time.monotonic() < deadline:
-                status = self._observe_group(pid, deadline)['state']
-                if status == 'absent':
-                    result.update(state='owned_process_group_stopped', code='actor_launch_stopped')
-                    return result
-                if status == 'unavailable':
-                    break
-                time.sleep(min(0.01, max(0, deadline - time.monotonic())))
-            result['code'] = 'actor_launch_release_unproven'
-            return result
-        finally:
-            selector = getattr(self, 'selector', None)
-            if selector is not None:
-                selector.close()
-            for stream in (process.stdout, process.stderr):
-                if stream and not stream.closed:
-                    stream.close()
-
     def close(self, deadline=None):
         if self.process is None: return {'state':'not_started'}
         deadline = deadline if deadline is not None else time.monotonic() + 60
-        if getattr(self, '_actor_launch', None) is not None and not self._actor_launch_wire_started:
-            return self._close_actor_launch(deadline)
         pid = self.process.pid; result = {'pid':pid,'process_group':pid,'state':'uncertain'}
         try:
             try:self._observe_companion(force=True,deadline=deadline)
@@ -928,331 +682,10 @@ class CodexAdapter:
             except (PolicyError,OSError,subprocess.TimeoutExpired) as exc:
                 result['companion']={'state':'uncertain','code':getattr(exc,'code',type(exc).__name__)}
         finally:
-            selector = getattr(self, "selector", None)
-            if selector is not None:
-                selector.close()
+            self.selector.close()
             for stream in (self.process.stdout,self.process.stderr):
                 if stream and not stream.closed:stream.close()
         return result
-
-
-class PrivateForkState:
-    """Independently reviewed local state and current first-party route."""
-
-    def __init__(self, packet, reviewed_sha256, *, observe_route):
-        exact(packet, ('schema_version', 'home', 'temp', 'system_home', 'protected_roots',
-                       'cwd', 'lang', 'config_sha256', 'overrides', 'route', 'executable',
-                       'companion', 'manifest_sha256', 'schema_sha256', 'passive_status_sha256'))
-        require(type(packet['schema_version']) is int and packet['schema_version'] == 1
-                and digest(packet) == reviewed_sha256 and callable(observe_route),
-                'private_selection', 'Select an independently reviewed private startup and route owner.')
-        self._packet = deepcopy(packet)
-        self._reviewed_sha256 = reviewed_sha256
-        self._observe_route = observe_route
-
-    @property
-    def codex_home(self):
-        return self._packet['home']['path']
-
-    @staticmethod
-    def _path(value):
-        require(type(value) is str and value.startswith('/') and not value.startswith('//')
-                and str(Path(value)) == value and '..' not in Path(value).parts and value != '/',
-                'private_identity', 'Select a canonical physical private path.')
-        return Path(value)
-
-    def _directory(self, selected):
-        exact(selected, ('path', 'device', 'inode', 'uid', 'mode'))
-        path = self._path(selected['path'])
-        with parent_descriptor('/', str(path).lstrip('/')) as (parent, name):
-            fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
-            try:
-                opened = os.fstat(fd)
-                current = os.stat(name, dir_fd=parent, follow_symlinks=False)
-                for info in (opened, current):
-                    require(stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid()
-                            and stat.S_IMODE(info.st_mode) == 0o700
-                            and (info.st_dev, info.st_ino, info.st_uid, stat.S_IMODE(info.st_mode))
-                            == tuple(selected[key] for key in ('device', 'inode', 'uid', 'mode')),
-                            'private_identity', 'The selected private directory owner or identity changed.')
-            finally:
-                os.close(fd)
-        return path
-
-    def verify_package_file(self, member, path, expected_sha256=None):
-        """Reopen an independently pinned package member at its exact byte limit."""
-        require(digest(self._packet) == self._reviewed_sha256,
-                'private_selection', 'Private startup selection changed.')
-        selected = self._packet[member]
-        exact(selected, ('path', 'sha256', 'device', 'inode', 'size', 'mode'))
-        relative = str(self._path(path)).lstrip('/')
-        code = 'companion_changed' if member == 'companion' else 'private_package'
-        sha(selected['sha256'])
-        require(selected['path'] == relative
-                and all(type(selected[key]) is int and selected[key] >= 0 for key in ('device', 'inode', 'mode'))
-                and 0 <= selected['mode'] <= 0o7777 and selected['mode'] & 0o111
-                and type(selected['size']) is int and selected['size'] > 0
-                and (expected_sha256 is None or selected['sha256'] == expected_sha256),
-                code, 'The independently reviewed package selection differs.')
-        current = file_snapshot('/', relative, selected['size'])
-        require(current == selected, code, 'The selected executable package identity or digest changed.')
-
-    def reviewed_companion_prewarm(self, adapter):
-        require(digest(self._packet) == self._reviewed_sha256,
-                'private_selection', 'Private startup selection changed.')
-        overrides = self._packet['overrides']
-        require(type(overrides) is list and adapter.config_overrides == tuple(overrides),
-                'private_package', 'Private runtime config overrides changed.')
-
-        prewarm_key = 'features.code_mode_prewarm'
-        tool_keys = ('features.code_mode', 'features.shell_tool')
-        bindings = {name: [] for name in (prewarm_key, *tool_keys)}
-        enabled, disabled = prewarm_key + '=true', prewarm_key + '=false'
-        whole_features = False
-        for override in overrides:
-            key, separator, setting = override.partition('=')
-            name = key.strip()
-            if not separator or not (name == 'features' or name.startswith(('features.', 'features ', '"', "'"))):
-                continue
-            # Detect aliases for guarded feature assignments. The native CLI
-            # still receives each original argument and owns unrelated syntax.
-            try:
-                value = tomllib.loads(name + '=true')
-            except tomllib.TOMLDecodeError:
-                pass
-            else:
-                parts = []
-                while type(value) is dict and len(value) == 1:
-                    part, value = next(iter(value.items()))
-                    parts.append(part)
-                if value is True:
-                    name = '.'.join(parts)
-            if name == 'features':
-                whole_features = True
-                try:
-                    table = tomllib.loads('features=' + setting)['features']
-                except tomllib.TOMLDecodeError:
-                    continue
-                require(type(table) is not dict or table.get('code_mode_prewarm', False) is False,
-                        'private_prewarm', 'Enable private companion prewarm with its exact reviewed option.')
-                continue
-            for selected in bindings:
-                if name == selected or name.startswith(selected + '.'):
-                    entry = disabled if name == prewarm_key and setting.strip() == 'false' else override
-                    bindings[selected].append(entry)
-
-        selection = bindings[prewarm_key]
-        require(selection in ([], [disabled], [enabled]),
-                'private_prewarm', 'Private companion prewarm requires one exact reviewed selection.')
-        if selection != [enabled]:
-            return False
-        require(not whole_features, 'private_prewarm', 'A features table competes with selected companion prewarm.')
-        require(all(bindings[name] in ([], [name + '=false']) for name in tool_keys),
-                'private_prewarm', 'Private companion prewarm keeps code mode and shell tools disabled.')
-        companion = adapter.companion
-        require(type(companion) is dict and companion.get('enabled') is True
-                and companion.get('disable_in_process_fallback') is True and companion.get('remote_url') is None,
-                'companion_binding', 'Private companion prewarm requires a pinned local companion with fallback disabled.')
-        return True
-
-    def verify(self, adapter):
-        packet = self._packet
-        self.reviewed_companion_prewarm(adapter)
-        route = packet['route']
-        exact(route, ('scope_id', 'proxy', 'listener_sha256', 'evidence_sha256', 'endpoint', 'expires_at'))
-        sha(route['listener_sha256'])
-        sha(route['evidence_sha256'])
-        try:
-            url = urlsplit(route['proxy'])
-            port = url.port
-        except (AttributeError, ValueError) as exc:
-            raise PolicyError('private_route', 'Select the pinned bounded first-party relay.') from exc
-        require(type(route['scope_id']) is str and 0 < len(route['scope_id']) <= 128
-                and route['endpoint'] == 'chatgpt.com:443' and port is not None and 0 < port <= 65535
-                and route['proxy'] == f'http://127.0.0.1:{port}'
-                and datetime.now(timezone.utc) < moment(route['expires_at'])
-                and self._observe_route() == route,
-                'private_route', 'The current first-party relay and scope could not be established.')
-        require(adapter.cwd == packet['cwd']
-                and digest(adapter.manifest) == packet['manifest_sha256']
-                and digest([adapter.schemas, adapter.definitions]) == packet['schema_sha256']
-                and adapter.companion is not None,
-                'private_package', 'Private runtime, package, schemas or config overrides changed.')
-        current = verify_manifest(adapter.manifest)
-        manifest_root = Path(current['root'])
-        selected_paths = {manifest_root / item['path'] for item in current['files']}
-        require(adapter.schema_paths <= selected_paths,
-                'private_package', 'The loaded runtime schemas must be in the exact source closure.')
-        self.verify_package_file('executable', adapter.executable)
-        adapter._verify_companion_file()
-        home = self._path(packet['home']['path'])
-        temp = self._path(packet['temp']['path'])
-        require(type(packet['protected_roots']) is list and len(packet['protected_roots']) <= 100,
-                'private_identity', 'Select bounded protected path exclusions.')
-        def normalized(path):
-            return Path(unicodedata.normalize('NFC', str(path)).casefold())
-        excluded = [normalized(self._path(value)) for value in [packet['system_home'], *packet['protected_roots']]]
-        homes = [normalized(home), normalized(temp)]
-        overlaps = lambda first, second: first.is_relative_to(second) or second.is_relative_to(first)
-        require(not overlaps(*homes) and not any(overlaps(root, denied)
-                for root in homes for denied in excluded),
-                'private_identity', 'Private state and temporary roots overlap an excluded root.')
-        require(type(packet['lang']) is str and bool(packet['lang']) and adapter.environment == {
-                    'CODEX_HOME': str(home), 'HTTPS_PROXY': route['proxy'], 'LANG': packet['lang'],
-                    'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'PYTHONDONTWRITEBYTECODE': '1', 'TMPDIR': str(temp)},
-                'environment_routing', 'The private process environment differs from the selected six keys.')
-        environment_file = home / 'environments.toml'
-        require(adapter.local_environment['configuration_path'] == str(environment_file),
-                'environment_selection', 'The environment configuration is outside the selected private state.')
-        try:
-            self._directory(packet['home'])
-            self._directory(packet['temp'])
-            config = packet['config_sha256']
-            if config is not None:
-                sha(config)
-                require(file_snapshot(home, 'config.toml', 250000)['sha256'] == config,
-                        'private_config', 'The reviewed private configuration changed.')
-            files = [environment_file]
-            if config is None:
-                files.append(home / 'config.toml')
-            for selected in files:
-                with parent_descriptor('/', str(selected).lstrip('/')) as (parent, name):
-                    try:
-                        os.stat(name, dir_fd=parent, follow_symlinks=False)
-                    except FileNotFoundError:
-                        continue
-                    raise PolicyError('private_config', 'An unselected private configuration exists.')
-            self._directory(packet['home'])
-            self._directory(packet['temp'])
-        except OSError as exc:
-            raise PolicyError('private_identity', 'A selected private directory or configuration is unavailable.') from exc
-        return {'path': str(environment_file), 'state': 'absent', 'contents_read': False}
-
-    def verify_launch_packages(self, executable, companion):
-        require(digest(self._packet) == self._reviewed_sha256
-                and executable == self._packet['executable'] and companion == self._packet['companion'],
-                'actor_launch_package', 'The launch and private startup select different package identities.')
-
-    def verify_history_schemas(self, adapter):
-        require(digest(self._packet) == self._reviewed_sha256
-                and digest([adapter.schemas, adapter.definitions]) == self._packet['schema_sha256'],
-                'private_package', 'The reviewed private history schemas changed.')
-
-    def passive_status_schema(self, adapter):
-        expected = self._packet['passive_status_sha256']
-        if expected is None:
-            return None
-        sha(expected)
-        candidates = list(adapter.schema_root.rglob('RemoteControlStatusChangedNotification.json'))
-        require(len(candidates) == 1, 'private_schema', 'Select one pinned passive status schema.')
-        candidate = candidates[0]
-        require(candidate in {Path(adapter.manifest['root']) / item['path'] for item in adapter.manifest['files']},
-                'private_schema', 'The passive status schema must be in the exact source closure.')
-        current = file_snapshot(adapter.schema_root, candidate.relative_to(adapter.schema_root).as_posix(), 250000)
-        require(current['sha256'] == expected, 'private_schema', 'The selected passive status schema changed.')
-        from curator_integration import read_exact
-        raw = read_exact(adapter.schema_root, candidate.relative_to(adapter.schema_root).as_posix())
-        require(len(raw) <= 250000 and hashlib.sha256(raw).hexdigest() == expected,
-                'private_schema', 'The selected passive status schema changed.')
-        return decode(raw)
-
-    def verify_storage(self, storage):
-        require(isinstance(storage, NativeStorageAdmission) and storage.history_index is not None
-                and storage.selected['kind'] == 'EstablishedRuntimeOwnedRecords'
-                and storage.selected['runtime_home'] == storage.selected['sqlite_home'] == self.codex_home,
-                'native_storage_unproven', 'Private actors require the same reviewed established runtime and history roots.')
-        storage.assert_admission()
-
-
-class ActorLaunchSelection:
-    """One reviewed host selection for a private Fork load incarnation."""
-
-    def __init__(self, packet, reviewed_sha256):
-        exact(packet, ('schema_version', 'slot', 'connection_id', 'load_epoch', 'wrapper', 'profile',
-                       'executable', 'companion', 'cwd', 'argv', 'environment', 'manifest_sha256',
-                       'protocol_profile_sha256', 'absolute_deadline'))
-        deadline = packet['absolute_deadline']
-        require(type(packet['schema_version']) is int and packet['schema_version'] == 1
-                and type(deadline) in (int, float) and math.isfinite(deadline)
-                and digest(packet) == reviewed_sha256,
-                'actor_launch_selection', 'Select one exact independently reviewed actor launch.')
-        self._packet = deepcopy(packet)
-        self._reviewed_sha256 = reviewed_sha256
-        self._lock = Lock()
-        self._consumed = False
-
-    def consume(self):
-        with self._lock:
-            require(not self._consumed, 'actor_launch_used', 'The original selected launch already has an attempt.')
-            self._consumed = True
-
-    @staticmethod
-    def _file(selected, limit, *, executable=False):
-        exact(selected, ('path', 'sha256', 'device', 'inode', 'size', 'mode'))
-        relative = selected['path']
-        require(type(relative) is str and not relative.startswith('/')
-                and str(PrivateForkState._path('/' + relative)).lstrip('/') == relative
-                and type(selected['size']) is int and 0 < selected['size'] <= limit
-                and all(type(selected[key]) is int for key in ('device', 'inode', 'mode'))
-                and (not executable or selected['mode'] & 0o111),
-                'actor_launch_source', 'The physical launch asset selection is malformed.')
-        sha(selected['sha256'])
-        require(file_snapshot('/', relative, selected['size']) == selected,
-                'actor_launch_source', 'A pinned launch asset changed.')
-        return relative
-
-    @staticmethod
-    def _cwd(selected):
-        exact(selected, ('path', 'device', 'inode', 'uid', 'mode'))
-        path = str(PrivateForkState._path(selected['path']))
-        keys = ('device', 'inode', 'uid', 'mode')
-        require(all(type(selected[key]) is int for key in keys) and selected['uid'] == os.getuid(),
-                'actor_launch_cwd', 'The selected working directory owner or pin is invalid.')
-        identity = tuple(selected[key] for key in keys)
-        with parent_descriptor('/', path.lstrip('/')) as (parent, name):
-            fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
-            try:
-                for info in (os.fstat(fd), os.stat(name, dir_fd=parent, follow_symlinks=False)):
-                    require(stat.S_ISDIR(info.st_mode)
-                            and (info.st_dev, info.st_ino, info.st_uid, stat.S_IMODE(info.st_mode)) == identity,
-                            'actor_launch_cwd', 'The selected working directory identity changed.')
-            finally:
-                os.close(fd)
-        return path
-
-    def command(self, adapter, argv):
-        from curator_integration import read_exact
-
-        packet = self._packet
-        require(sys.platform == 'darwin' and digest(packet) == self._reviewed_sha256
-                and packet['slot'] == adapter._actor_slot and packet['connection_id'] == adapter.connection_id
-                and type(packet['load_epoch']) is int and packet['load_epoch'] == adapter.load_epoch
-                and packet['manifest_sha256'] == digest(adapter.manifest)
-                and packet['protocol_profile_sha256'] == adapter.selected_protocol['profile_sha256']
-                and packet['argv'] == argv and packet['environment'] == adapter.environment
-                and packet['absolute_deadline'] == adapter.absolute_deadline,
-                'actor_launch_binding', 'The current actor slot, incarnation, source or launch arguments differ.')
-        adapter._remaining()
-        adapter.private_state.verify_launch_packages(packet['executable'], packet['companion'])
-        require(type(packet['wrapper']) is dict and packet['wrapper'].get('path') == _ACTOR_LAUNCH_WRAPPER.lstrip('/'),
-                'actor_launch_wrapper', 'Only the fixed platform launcher is admitted.')
-        try:
-            self._file(packet['wrapper'], 25_000_000, executable=True)
-            cwd = self._cwd(packet['cwd'])
-            require(cwd == adapter.cwd == adapter._actor_source_cwd, 'actor_launch_cwd',
-                    'The current working directory differs from the selected physical path.')
-            profile_path = self._file(packet['profile'], _ACTOR_LAUNCH_PROFILE_BYTES)
-            raw = read_exact('/', profile_path)
-            profile = raw.decode('utf-8')
-            require(len(raw) == packet['profile']['size']
-                    and hashlib.sha256(raw).hexdigest() == packet['profile']['sha256']
-                    and '\x00' not in profile and os.fsencode(profile) == raw,
-                    'actor_launch_profile', 'The selected immutable profile bytes differ.')
-            self._file(packet['profile'], _ACTOR_LAUNCH_PROFILE_BYTES)
-        except (OSError, UnicodeError) as exc:
-            raise PolicyError('actor_launch_source', 'A reviewed physical launch asset is unavailable.') from exc
-        adapter._remaining()
-        return [_ACTOR_LAUNCH_WRAPPER, '-p', profile, *packet['argv']], cwd, dict(packet['environment'])
 
 
 class ForkCodexAdapter(CodexAdapter):
@@ -1264,21 +697,7 @@ class ForkCodexAdapter(CodexAdapter):
         'environment/info':('EnvironmentInfoParams','EnvironmentInfoResponse'),
         'account/read':('GetAccountParams','GetAccountResponse')}
 
-    def __init__(self,*args,selected_protocol,registry,connection_id,load_epoch,storage_admission,instruction_sources=(),local_environment=None,private_state=None,
-                 actor_launch=None,actor_slot=None,**kwargs):
-        require(private_state is None or type(private_state) is PrivateForkState,
-                'private_selection', 'Private startup requires the reviewed host selection.')
-        require((actor_launch is None and actor_slot is None)
-                or (type(actor_launch) is ActorLaunchSelection and private_state is not None
-                    and type(actor_slot) is str and bool(actor_slot)),
-                'actor_launch_selection', 'Select the host-reviewed launch for one private Fork slot.')
-        self.private_state = private_state
-        self._actor_launch = actor_launch
-        self._actor_slot = actor_slot
-        self._actor_source_cwd = os.fspath(kwargs['cwd']) if actor_launch is not None else None
-        self._actor_wrapper_identity = None
-        self._actor_launch_identity_uncertain = False
-        self._actor_launch_wire_started = False
+    def __init__(self,*args,selected_protocol,registry,connection_id,load_epoch,storage_admission,instruction_sources=(),local_environment=None,**kwargs):
         super().__init__(*args,**kwargs)
         self.native.protocol(selected_protocol)
         require(selected_protocol['schema_version']==2 and self.companion is not None,
@@ -1293,96 +712,6 @@ class ForkCodexAdapter(CodexAdapter):
         self.history_reads=[];self.cleanup_observation=None;self.creation_responses=[]
         self.instruction_sources=[dict(item) for item in instruction_sources]
         self.local_environment=dict(local_environment) if local_environment is not None else None;self._local_verified=False
-        self._private_startup = 'new'
-        self._initialize_seen = False
-        self._passive_seen = set()
-        self._account_notice_seen = False
-
-    def _validate(self, name, value):
-        private = getattr(self, 'private_state', None)
-        if private is None or name not in ('ThreadReadResponse', 'ThreadTurnsListResponse'):
-            return super()._validate(name, value)
-        private.verify_history_schemas(self)
-        schema = self.schemas.get(name)
-        require(type(schema) is dict, 'wire_schema', 'Private history response schema is unavailable.')
-        definitions = schema.get('definitions', self.definitions)
-        require(type(definitions) is dict, 'wire_schema', 'Private history schema definitions are unavailable.')
-        item = definitions.get('ThreadItem')
-        if type(item) is dict and 'properties' in item:
-            shared = item['properties']
-            if 'oneOf' in item or (type(shared) is dict and _HISTORY_ITEM_TIMINGS & shared.keys()):
-                definitions = {**definitions, 'ThreadItem': _private_history_item_schema(item)}
-        shape(value, schema, definitions)
-
-    def _process_snapshot(self, deadline=None):
-        if getattr(self, 'private_state', None) is None:
-            return super()._process_snapshot(deadline)
-        try:
-            return self._owned_darwin_snapshot(deadline)
-        except (PolicyError, OSError):
-            self.companion_identity_uncertain = True
-            raise
-
-    def _owned_darwin_snapshot(self, deadline):
-        """Discover children only below an observed, currently owned server."""
-        unavailable = 'process_observation_unavailable'
-        require(sys.platform == 'darwin', unavailable, 'The selected Darwin child query is unavailable.')
-        end = time.monotonic() + self._remaining(deadline)
-        root, process = self._server_identity, self.process
-        require(root is not None and process is not None and process.poll() is None
-                and root['pid'] == process.pid and root['parent'] == os.getpid()
-                and root['group'] == process.pid and root['uid'] == os.getuid()
-                and root['executable'] == self.executable,
-                'process_identity_unavailable', 'The exact owned server identity is unavailable.')
-        identities = {root['pid']: root}
-
-        def check(pid):
-            require(self._owned_kernel_identity(pid, deadline=end, expected=identities) is not None,
-                    'process_identity_unavailable', 'The exact owned process or its ancestry changed.')
-
-        check(root['pid'])
-        try:
-            library = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
-            list_children = library.proc_listchildpids
-        except (OSError, AttributeError) as exc:
-            raise PolicyError(unavailable, 'The selected Darwin child query is unavailable.') from exc
-        list_children.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
-        list_children.restype = ctypes.c_int
-
-        queue = deque([(root['pid'], 0)])
-        while queue:
-            parent, depth = queue.popleft()
-            check(parent)
-            limit = MAX_OWNED_PROCESSES - len(identities) if depth < MAX_OWNED_PROCESS_DEPTH else 0
-            # A full API buffer may be a truncated listing. Reserve one slot
-            # beyond the admissible count, including one slot for a leaf check.
-            pids = (ctypes.c_int * (limit + 1))()
-            self._remaining(end)
-            ctypes.set_errno(0)
-            count = list_children(parent, pids, ctypes.sizeof(pids))
-            error = ctypes.get_errno()
-            self._remaining(end)
-            require(type(count) is int and 0 <= count <= len(pids) and error == 0,
-                    unavailable, 'The selected Darwin child query did not return a valid count.')
-            require(count <= limit, 'process_bound', 'Owned process tree size or depth bound reached.')
-            children = pids[:count]
-            require(len(set(children)) == count and all(pid > 0 and pid not in identities for pid in children)
-                    and not any(pids[count:]),
-                    unavailable, 'The selected Darwin child query returned an invalid PID set.')
-            # A zero result is an empty leaf only while the same parent is
-            # still bound. A returned PID must have the exact live parent.
-            check(parent)
-            for pid in children:
-                self._remaining(end)
-                child = self._kernel_identity(pid)
-                require(child is not None and child['pid'] == pid and child['parent'] == parent
-                        and child['uid'] == root['uid'],
-                        'process_identity_unavailable', 'A returned child is outside the exact owned tree.')
-                identities[pid] = child
-                queue.append((pid, depth + 1))
-        self._remaining(end)
-        del identities[root['pid']]
-        return identities
 
     def verify_local_configuration(self):
         selected=self.local_environment
@@ -1390,8 +719,6 @@ class ForkCodexAdapter(CodexAdapter):
         require(selected['id']=='local' and selected['cwd']==self.cwd and selected['runtime_workspace_roots']==[]
                 and selected['shell']=={'name':'zsh','path':'/bin/zsh'} and selected['configuration_state']=='absent',
                 'environment_selection','Only the exactly selected reserved local environment is admitted.')
-        if getattr(self, 'private_state', None) is not None:
-            return self.private_state.verify(self)
         require(set(self.environment)=={'HOME','PATH','LANG','TMPDIR','PYTHONDONTWRITEBYTECODE'}
                 and self.environment['PATH']=='/usr/bin:/bin:/usr/sbin:/sbin' and self.environment['PYTHONDONTWRITEBYTECODE']=='1'
                 and str(Path(self.environment['HOME'])/'.codex/environments.toml')==selected['configuration_path'],
@@ -1402,128 +729,8 @@ class ForkCodexAdapter(CodexAdapter):
         return {'path':selected['configuration_path'],'state':'absent','contents_read':False}
 
     def start(self):
-        if getattr(self, 'private_state', None) is None:
-            self.verify_local_configuration()
-            return super().start()
-        require(self._private_startup == 'new' and type(self.absolute_deadline) in (int, float)
-                and math.isfinite(self.absolute_deadline),
-                'private_startup', 'Private startup requires a fresh connection with a finite owner deadline.')
-        self._remaining()
         self.verify_local_configuration()
-        self._private_status_schema = self.private_state.passive_status_schema(self)
-        self._private_startup = 'initializing'
-        try:
-            return super().start()
-        except BaseException:
-            self._private_startup = 'closed'
-            self.closed_admission = True
-            if self.process is not None:
-                try:
-                    self.close(time.monotonic() + min(5, self.deadline_seconds))
-                except (OSError, PolicyError, subprocess.TimeoutExpired):
-                    self.cleanup_observation = {'state': 'uncertain', 'code': 'private_startup_cleanup'}
-            raise
-
-    def _startup_frame_consumed(self, line, frame):
-        if getattr(self, 'private_state', None) is None:
-            return False
-        phase = self._private_startup
-        method = frame.get('method')
-        if method == 'remoteControl/status/changed':
-            try:
-                return self._consume_private_status(line, phase)
-            except (PolicyError, UnicodeError):
-                self.close_actor_admission()
-                raise
-        if phase == 'ready':
-            if method == 'account/updated':
-                # Keep only the known passive readiness signal on this
-                # startup route. Account data never enters the wire archive.
-                try:
-                    require(len(line) <= 8192 and not self._account_notice_seen
-                            and not self._closure_verified, 'private_handshake',
-                            'Unexpected account traffic on the private connection.')
-                    update = decode(line.decode('utf-8'))
-                    exact(update, ('method', 'params', 'emittedAtMs'))
-                    params = update['params']
-                    require(type(update['emittedAtMs']) is int and 0 <= update['emittedAtMs'] < 2**53
-                            and type(params) is dict and params.get('authMode') == 'chatgpt'
-                            and params.get('reason') == 'workspaceRoutingReady',
-                            'private_handshake', 'Private startup observed unexpected account routing.')
-                    self._account_notice_seen = True
-                except (PolicyError, UnicodeError):
-                    self.close_actor_admission()
-                    raise
-                return True
-            return False
-        require(phase == 'initializing', 'private_handshake', 'Private initialization is not open.')
-        decode(line.decode('utf-8'))
-        require(not self._initialize_seen and type(frame.get('id')) is int
-                and self.pending_methods.get(frame['id']) == 'initialize'
-                and set(frame) in ({'id', 'result'}, {'id', 'error'}),
-                'private_handshake', 'Only the correlated initialization response is admitted.')
-        self._initialize_seen = True
-        return False
-
-    def _consume_private_status(self, line, phase):
-        require(len(line) <= 8192 and self._private_status_schema is not None
-                and phase not in self._passive_seen
-                and (phase == 'initializing' or (phase == 'ready'
-                    and 'config/read' in self.pending_methods.values() and self.request_counts['config/read'] == 1)),
-                'private_handshake', 'The passive disabled-status notice is outside its reviewed phase.')
-        frame = decode(line.decode('utf-8'))
-        exact(frame, ('method', 'params', 'emittedAtMs'))
-        timestamp = frame['emittedAtMs']
-        require(type(timestamp) is int and 0 <= timestamp < 2**53,
-                'private_handshake', 'Invalid passive disabled-status envelope.')
-        params = frame['params']
-        shape(params, self._private_status_schema, self._private_status_schema.get('definitions', self.definitions))
-        require(type(params) is dict and {'installationId', 'serverName', 'status'} <= set(params)
-                and set(params) <= {'environmentId', 'installationId', 'serverName', 'status'}
-                and params['status'] == 'disabled' and params.get('environmentId') is None,
-                'private_handshake', 'Remote control must be disabled on the private connection.')
-        self._passive_seen.add(phase)
-        return True
-
-    def _verify_initialize_result(self, result):
-        if getattr(self, 'private_state', None) is None:
-            return
-        require(type(result) is dict and result.get('codexHome') == self.private_state.codex_home,
-                'private_codex_home', 'Typed initialization did not confirm the selected private state.')
-        self.verify_local_configuration()
-        self._private_startup = 'confirmed'
-
-    def _send(self, frame):
-        if getattr(self, 'private_state', None) is None or self._private_startup == 'ready':
-            return super()._send(frame)
-        method = frame.get('method')
-        if self._private_startup == 'initializing' and method == 'initialize':
-            require(set(frame) == {'id', 'method', 'params'} and frame['id'] == self.request_id
-                    and self.pending_methods.get(frame['id']) == 'initialize'
-                    and self.request_counts['initialize'] == 1 and not self._initialize_seen,
-                    'private_handshake', 'Only one initialize request is admitted.')
-            launch = getattr(self, '_actor_launch', None)
-            if launch is not None:
-                self.verify_local_configuration()
-                launch.command(self, self._startup_argv())
-                self._require_actor_launch_image()
-            self._private_startup = 'sending'
-            if launch is not None:
-                self._actor_launch_wire_started = True
-            super()._send(frame)
-            self._private_startup = 'initializing'
-            return
-        require(self._private_startup == 'confirmed' and frame == {'method': 'initialized'},
-                'private_handshake', 'Private initialization has not admitted other traffic.')
-        if getattr(self, '_actor_launch', None) is not None:
-            self._require_actor_launch_image()
-        super()._send(frame)
-        self._private_startup = 'ready'
-
-    def _require_actor_launch_image(self):
-        observed = self._actor_launch_identity()
-        require(observed is not None and observed == self._server_identity,
-                'actor_launch_identity_changed', 'The selected native image changed during initialization.')
+        return super().start()
 
     def local_selections(self):
         require(self.local_environment is not None and self.local_environment['id']=='local','environment_selection','No selected local execution route.')
@@ -1576,14 +783,6 @@ class ForkCodexAdapter(CodexAdapter):
         stop_interrupt=(method=='turn/interrupt' and actor is not None and params.get('threadId')==actor['thread_id'])
         require(not self.closed_admission or stop_read or stop_interrupt,
                 'actor_admission_closed','Only exact stop observations remain admitted.')
-        if getattr(self, 'private_state', None) is not None:
-            require((self._private_startup == 'initializing' and method == 'initialize')
-                    or (self._private_startup == 'ready' and method != 'initialize'),
-                    'private_handshake', 'Private connection has not admitted this native request.')
-            if method == 'account/read':
-                require(params == {'refreshToken': False}, 'private_route',
-                        'Only the selected managed account readiness observation is admitted.')
-                self.verify_local_configuration()
         before=self.wire_sequence
         result=super()._request(method,params)
         if method not in ('config/read','account/read'):
@@ -1598,8 +797,6 @@ class ForkCodexAdapter(CodexAdapter):
 
     def verify_prelaunch(self,model,effort,provider):
         self._closure_verified=False
-        if getattr(self, 'private_state', None) is not None:
-            self.verify_local_configuration()
         config=self.inspect_tool_configuration(code_mode_host=True)
         require(config.get('delegation')=={'multi_agent':False,'multi_agent_v2':False,'agents_enabled':False},
                 'native_delegation_unproven','Every intrinsic collaboration control must be disabled before creation.')
@@ -1618,13 +815,7 @@ class ForkCodexAdapter(CodexAdapter):
     def _begin_creation(self,kind,operation_id,reservation_id,source_thread_id=None):
         require(self._closure_verified and not self.closed_admission and self.actor_binding is None,
                 'creation_held','One new actor requires verified prelaunch closure and an empty owned runtime.')
-        if getattr(self, '_actor_launch', None) is not None:
-            require(reservation_id == self._actor_slot, 'actor_launch_binding',
-                    'The actor reservation differs from the selected launch slot.')
         require(self.storage_admission is not None,'native_storage_unproven','Explicit native allocation scope is required.')
-        if getattr(self, 'private_state', None) is not None:
-            self.verify_local_configuration()
-            self.private_state.verify_storage(self.storage_admission)
         self.storage_admission.begin_operation(kind,operation_id,reservation_id,source_thread_id)
         self.expected_creation=True
 

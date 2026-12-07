@@ -8,7 +8,7 @@ import re
 from project_commit_article import (accepted_article, article_for_handoff, freeze_task_origins, read_article_task,
                                     read_record, result_ids, verified_result_inspection, verified_results,
                                     verify_accepted_article, verify_article_source, VERSIONED_DELIVERY_FILE)
-from project_commit_git import Hold, ScopedCheckpoint, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file
+from project_commit_git import Hold, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file
 
 
 ITEM_PATH = re.compile(r"(Research/Problems/[a-z0-9][a-z0-9-]{0,79})/(.+)")
@@ -150,8 +150,6 @@ def register(cp, handoff, *, source_ref=None, admission=nullcontext, persist=Tru
             receipt = read_record(cp.repo, handoff["delivery"])
             row["finding_ids"] = result_ids(cp.repo, receipt["results"], accepted["article_id"])
     with admission():
-        if isinstance(cp, ScopedCheckpoint):
-            cp.rejoin()
         if new:
             cp.state.setdefault("articles", {})[key] = row
         if source and "review_id" in row:

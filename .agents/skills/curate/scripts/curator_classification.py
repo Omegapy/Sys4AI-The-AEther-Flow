@@ -15,14 +15,6 @@ FLOOR = ('AGENTS.md', 'SOUL.md', 'ROLE.md', 'SPECS.md', 'SKILL.md', 'CURATOR.md'
          '*policy*', '*validator*', '*broker*', '*grant*', '*confinement*')
 
 
-HTML_GENERATOR = 'documentation.html'
-HTML_OWNERSHIP = {
-    'html-reading-landing': ('docs/human/index.html', False),
-    'html-reading-stylesheet': ('docs/human/assets/reading.css', False),
-    'html-reading-collection': ('docs/human/collection/*', True),
-}
-
-
 def relative(path):
     text(path)
     require(not path.startswith('/') and '\\' not in path and '..' not in PurePosixPath(path).parts
@@ -84,7 +76,8 @@ def classify_target(trusted_map, target_identity, proposed_ranges, snapshot):
             require(low < high and sha256(raw[low:high]).hexdigest() == section['sha256'], 'section_changed', 'Section bytes differ.')
             require(not any(low < h and l < high for l, h, _ in sections), 'section_overlap', 'Section ownership overlaps.')
             sections.append((low, high, section))
-        floor = protected_path(key)
+        floor = any(fnmatchcase('/'.join(key.split('/')[i:]), p.casefold())
+                    for i in range(len(key.split('/'))) for p in FLOOR)
         resolved = set()
         for low, high in ranges:
             hits = [s for l, h, s in sections if l <= low and high <= h]
@@ -103,44 +96,3 @@ def classify_target(trusted_map, target_identity, proposed_ranges, snapshot):
                 'route': route, 'sources': entry['sources'], 'interfaces': entry['interfaces'], 'source_sha256': actual}
     except (PolicyError, KeyError) as exc:
         return {'state': 'held', 'code': getattr(exc, 'code', 'snapshot_missing')}
-
-
-def protected_path(key):
-    parts = key.split('/')
-    return any(fnmatchcase('/'.join(parts[i:]), pattern.casefold())
-               for i in range(len(parts)) for pattern in FLOOR)
-
-
-def classify_html_members(trusted_map, members):
-    """Classify only the exact files returned by the selected HTML builder."""
-    validate_map(trusted_map)
-    entries = {entry['id']: entry for entry in trusted_map['entries']}
-    targets = []
-    keys = set()
-    require(type(members) is dict and 0 < len(members) <= 256,
-            'html_members', 'Expected a bounded exact bundle.')
-    for path, raw in sorted(members.items()):
-        key = relative(path)
-        require(key not in keys and type(raw) is bytes, 'html_members', 'Bundle paths and bytes must be exact.')
-        keys.add(key)
-        if path == HTML_OWNERSHIP['html-reading-landing'][0]:
-            identity = 'html-reading-landing'
-        elif path == HTML_OWNERSHIP['html-reading-stylesheet'][0]:
-            identity = 'html-reading-stylesheet'
-        elif path.startswith('docs/human/collection/') and (
-                path.endswith(('.html', '.svg')) or
-                (path.startswith('docs/human/collection/manifests/') and path.endswith('.json'))):
-            identity = 'html-reading-collection'
-        else:
-            continue
-        entry = entries.get(identity, {})
-        path_pattern, pattern = HTML_OWNERSHIP[identity]
-        require(not protected_path(key) and
-                (entry.get('path'), entry.get('pattern'), entry.get('class'), entry.get('owner'), entry.get('generator'))
-                == (path_pattern, pattern, 'generated', 'curate', HTML_GENERATOR)
-                and entry['sha256'] is None and not entry['sections'],
-                'html_ownership', 'Generated member is outside exact HTML owner registration.')
-        targets.append({'id': identity, 'path': path, 'sha256': sha256(raw).hexdigest()})
-    require({item['id'] for item in targets} == HTML_OWNERSHIP.keys(),
-            'html_members', 'Bundle must contain the landing, stylesheet and generated collection.')
-    return targets

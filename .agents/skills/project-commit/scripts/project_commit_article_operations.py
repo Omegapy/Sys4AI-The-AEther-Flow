@@ -7,8 +7,7 @@ import sys
 
 from project_commit_article import article_for_source, verify_article_row
 from project_commit_flow import review_row
-from project_commit_git import (Hold, ScopedCheckpoint, atomic_bytes, decode_json, digest, encode, file_bytes,
-                                load_json, require, safe_file)
+from project_commit_git import Hold, atomic_bytes, decode_json, digest, encode, file_bytes, load_json, require, safe_file
 from project_commit_research import route
 from project_commit_owners import (CONTROL, apply_ontology, article_ontology_owner, canonical, capture,
                                    changes_from_rows, complete, complete_source, current, generated, graph_records,
@@ -44,10 +43,6 @@ def shape(value, fields, code):
 
 
 def load_selected(cp, path):
-    if isinstance(cp, ScopedCheckpoint):
-        value = decode_json(cp.input_bytes(path))
-        require(isinstance(value, dict), "invalid_json", "Expected an exact project owner input object.")
-        return value
     return load_json(safe_file(cp.repo.root, path))
 
 
@@ -67,7 +62,7 @@ def local_policy(cp, value):
 
 
 def approval(cp, selected, expected, policy_hash):
-    data = cp.input_bytes(selected) if isinstance(cp, ScopedCheckpoint) else raw(cp.repo, selected)
+    data = raw(cp.repo, selected)
     value = decode_json(data)
     previous = set(value) & PREVIOUS if isinstance(value, dict) else set()
     shape(value, APPROVAL_FIELDS | (PREVIOUS if previous else set()), 'article_policy_approval')
@@ -85,7 +80,7 @@ def approval(cp, selected, expected, policy_hash):
 
 def adopt(cp, args, *, admission=nullcontext):
     repo = cp.repo
-    policy = cp.input_bytes(args.policy) if isinstance(cp, ScopedCheckpoint) else raw(repo, args.policy)
+    policy = raw(repo, args.policy)
     local_policy(cp, decode_json(policy))
     policy_hash = digest(policy)
     previous = approval(cp, args.approval, args.approval_sha256, policy_hash)
@@ -102,9 +97,6 @@ def adopt(cp, args, *, admission=nullcontext):
     old_policy = raw(repo, POLICY, optional=True)
     old_receipt = raw(repo, ADOPTION, optional=True)
     with admission():
-        if isinstance(cp, ScopedCheckpoint):
-            cp.guard_owner("ontology", [POLICY, ADOPTION], authority=authority)
-            authorize(repo.root, load_selected(cp, CONFIG), cp.project, authority, [POLICY, ADOPTION])
         if cp.goal_intent is not None:
             receipt['goal_intent'] = cp.goal_intent
         receipt_bytes = canonical(receipt)
@@ -407,9 +399,6 @@ def admission_step(cp, review, context, sources, authority):
                 'article_admission_not_ready', 'The complete corrected graph must cite current sources.')
         complete(cp, review, ADMIT, bound, {'disposition': 'reused', 'config_sha256': current(repo, CONFIG)}, local=True)
         return
-    if isinstance(cp, ScopedCheckpoint):
-        cp.rejoin()
-        cp.phase("effect_pending")
     received, path = admit(repo.root, context['identity'], sources, context['graph'], authority,
                            check_budget=lambda: owner_timeout(180))
     health = owner(repo, 'ontology', 'health', '--scope', 'canonical', accepts_degraded=True)
@@ -423,8 +412,7 @@ def admission_step(cp, review, context, sources, authority):
 
 
 def checkpoint_owner_input(cp, name, data):
-    directory = cp.workspace() if isinstance(cp, ScopedCheckpoint) else cp.directory
-    path = safe_file(directory, name)
+    path = safe_file(cp.directory, name)
     if path.exists():
         require(file_bytes(path, limit=4_000_000) == data, 'article_owner_input_changed', 'The exact private owner input has changed.')
     else:
@@ -460,9 +448,6 @@ def publish_step(cp, review, context, refs, records, authority, config):
         checkpoint_owner_input(cp, f'article-owner/{operation}/{digest(grant_bytes)}.grant.json', grant_bytes)
         request = {'kind': 'ontology', 'operation_id': operation, 'preview_sha256': expected,
                    'proposal': proposal, 'grant': grant}
-    if isinstance(cp, ScopedCheckpoint):
-        cp.rejoin()
-        cp.phase("effect_pending")
     apply_ontology(cp, review, subject, request, local=True)
 
 
@@ -485,9 +470,6 @@ def wiki_step(cp, review, records, authority, config):
     published = verify_publication(cp, review, records)
     health = owner(repo, 'ontology', 'health', '--scope', 'selected', accepts_degraded=True)
     require(health.get('canonical_ready') is True, 'ontology_not_ready', 'The current ontology sources require owner reconciliation.')
-    if isinstance(cp, ScopedCheckpoint):
-        cp.rejoin()
-        cp.phase("effect_pending")
     generated(cp, review, 'build-wiki', health, local=True)
     pages, manifest = wiki_readback(cp, review, records)
     state = review['article_publication']
@@ -552,8 +534,6 @@ def advance(cp, source, authority_path, *, one_step=False, memory_request=None):
         refs, sources, records, prior = collect_findings(review)
         read_sources(cp.repo.root, accepted['article_id'], sources)
         step = next_step(review)
-        if isinstance(cp, ScopedCheckpoint):
-            cp.guard_owner("ontology", authority=authority)
         require(not other_build_pending(cp, review, step), 'article_wiki_recovery_pending',
                 'Resume the exact interrupted wiki owner operation before advancing another article.')
         if not state['intent']:
@@ -580,35 +560,6 @@ def advance(cp, source, authority_path, *, one_step=False, memory_request=None):
         return result_for(review, pending=error.as_dict())
     except Hold as error:
         return result_for(review, pending=error.result)
-
-
-def reopen_session_step(cp, review, step):
-    """Read the exact completed original step without advancing its successor."""
-    verify_article_row(cp, review, reopen_delivery=False)
-    action = review["actions"].get(step)
-    require(action and action["status"] == "complete", "session_effect_reconciliation",
-            "The original selected article step has no complete owner receipt.")
-    if step == ADMIT:
-        receipt = action["result"].get("receipt")
-        if receipt is not None:
-            require(current(cp.repo, receipt["path"]) == receipt["sha256"], "article_admission_changed",
-                    "The exact selected configuration owner receipt changed.")
-        else:
-            require(action["result"].get("disposition") == "reused"
-                    and current(cp.repo, CONFIG) == action["result"]["config_sha256"], "article_admission_changed",
-                    "The prior selected configuration reuse no longer matches.")
-        _, _, config = adopted(cp)
-        require(config["project"]["id"] == cp.project, "article_authority_root",
-                "The selected configuration no longer applies to this project.")
-    else:
-        _, _, records, _ = collect_findings(review)
-        if step == PUBLISH:
-            verify_publication(cp, review, records)
-        elif step == WIKI:
-            wiki_readback(cp, review, records)
-        else:
-            raise Hold("session_effect_reconciliation", "The original selected article step is unsupported.")
-    return result_for(review)
 
 
 def due_source(cp):

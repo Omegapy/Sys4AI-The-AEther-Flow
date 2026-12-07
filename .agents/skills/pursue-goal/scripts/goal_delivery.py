@@ -55,60 +55,8 @@ def _git_paths(repo, outgoing):
     return paths
 
 
-def _active_goal_operation(cp, route, original):
-    operation = cp.active_at(cp.view)
-    if operation is not None:
-        authority = cp.store.get(operation["original_authority"])
-        marker = authority["goal_intent"]
-        if authority["route"] == route and marker and marker["decision"] == original:
-            return operation, marker
-    return None, None
-
-
-def _scoped_git_record(cp, row):
-    from project_commit_git import key_for, require
-
-    key = key_for("git_result", cp.lane_id, row["source"], row["request"], row["kind"])
-    ref = cp.store.lookup(cp.view, "results", key)
-    if ref is not None:
-        value = cp.store.get(ref)
-        require(value["kind"] == "git_result" and value["scope"] == cp.lane_id
-                and value["record"] == row and value["operation_id"] is not None,
-                "commit_readback_pending", "The Git receipt does not join its scoped operation.")
-        return value
-    migrated = [value for _, value in cp.store.rows(cp.view, "results")
-                if value.get("kind") == "git_result" and value["scope"] == cp.lane_id
-                and value["operation_id"] is None and value["record"] == row]
-    require(len(migrated) == 1, "commit_readback_pending", "The migrated Git receipt could not be reopened.")
-    return migrated[0]
-
-
-def _recorded_recovery(cp, route, original):
-    from project_commit_git import decode_json
-
-    active, marker = _active_goal_operation(cp, route, original)
-    if active is None:
-        return None
-    if route == "article-policy-adopt":
-        from project_commit_article_operations import ADOPTION, adopted
-
-        adopted(cp)
-        receipt, raw = _input(cp, ADOPTION)
-        if decode_json(raw).get("goal_intent") == marker:
-            return {"goal_intent": marker, "operation": active, "receipt": receipt}
-        return None
-    kind = "source" if route == "begin" else "followup"
-    rows = [row for row in cp.state["published_git"]
-            if row["kind"] == kind and row.get("goal_intent") == marker]
-    if len(rows) == 1:
-        receipt = _scoped_git_record(cp, rows[0])
-        if receipt["operation_id"] == active["id"]:
-            return {"goal_intent": marker, "operation": active, "receipt": receipt}
-    return None
-
-
 def _proposal(flow, cp, args, paths, destination, original):
-    from project_commit_git import ScopedCheckpoint, decode_json, digest as sha256, encode, path_name, require
+    from project_commit_git import decode_json, digest as sha256, encode, path_name, require
 
     repo = cp.repo
     branch, head = repo.head()
@@ -125,7 +73,6 @@ def _proposal(flow, cp, args, paths, destination, original):
     checks = ()
     reuse_lean_sources = False
     lineage = cp.state["git_transaction"]
-    pending_push = None
 
     def bind(key, path):
         ref, data = _input(cp, path)
@@ -203,17 +150,6 @@ def _proposal(flow, cp, args, paths, destination, original):
         selected_destination = push["destination"]
         checks = ("verified_git_selection", "selected_delivery_range")
         details["delivery"] = push
-        if original is not None and isinstance(cp, ScopedCheckpoint):
-            lineage = cp.run_binding().get("last_push")
-            require(lineage is not None and lineage.get("head") == push["head"]
-                    and lineage.get("destination") == selected_destination,
-                    "goal_recovery_required", "Select the original pending delivery and its current destination.")
-            pending_push, marker = _active_goal_operation(cp, operation, original)
-            require(lineage.get("status") in {"started", "readback_pending", "delivered"}
-                    and pending_push is not None and pending_push["id"] == lineage.get("operation_id")
-                    and marker == lineage.get("goal_intent"),
-                    "goal_recovery_required", "Reopen the exact original delivery in its current worktree.")
-            paths.update(_git_paths(repo, lineage["outgoing"]))
 
     paths.update(ref["path"] for key, ref in files.items() if key != "configuration")
     if operation in ("begin", "register-research") and not reuse_lean_sources:
@@ -223,25 +159,17 @@ def _proposal(flow, cp, args, paths, destination, original):
 
     request = digest({"argv": command, "files": files, "paths": explicit})
     arguments = {"request_sha256": request, "current": facts}
-    prior_routes = {"begin", "article-policy-adopt", "article-followup"}
-    if original is not None and operation in prior_routes and lineage is None and isinstance(cp, ScopedCheckpoint):
-        lineage = _recorded_recovery(cp, operation, original)
-        if lineage is not None:
-            details["recorded_effect"] = lineage
     prior_intent = lineage.get("goal_intent") if lineage else None
     if original is not None:
-        require((operation in prior_routes or pending_push is not None)
+        require(operation in {"begin", "article-policy-adopt", "article-followup"}
                 and prior_intent is not None and prior_intent["decision"] == original
                 and prior_intent["request_sha256"] == request,
                 "goal_recovery_required", "Select the exact original arguments and current interrupted owner intent.")
-        if pending_push is not None:
-            lineage = {"delivery": lineage, "operation": pending_push}
-            details["pending_delivery"] = lineage
         operation = "recover-transaction"
         arguments.update(original=original, transaction_sha256=digest(lineage))
         details["original"] = original
         checks += ("owner_transaction_disposition",)
-    elif lineage is not None and operation in prior_routes:
+    elif lineage is not None and operation in {"begin", "article-policy-adopt", "article-followup"}:
         require(not prior_intent, "goal_recovery_required",
                 "Reconcile the saved exact goal intent before selecting another operation.")
         require(operation == "article-policy-adopt", "git_transaction_pending",
@@ -257,7 +185,8 @@ def prepare(root, argv, *, paths=(), destination=None, original=None):
     root = Path(root)
     flow, cp = _open(root)
     args = _selected(root, argv, flow)
-    return _proposal(flow, flow.read_selected(cp), args, paths, destination, original)[0]
+    cp.read_state()
+    return _proposal(flow, cp, args, paths, destination, original)[0]
 
 
 def run(root, argv, *, store, reference, observe, verify, paths=(), original=None):
@@ -269,8 +198,8 @@ def run(root, argv, *, store, reference, observe, verify, paths=(), original=Non
     try:
         require(cp.repo.root == store.root, "goal_commit_project", "Select the current goal's exact project root.")
         args = _selected(root, argv, flow)
-        with flow.selected_checkpoint(cp) as cp, bridge.delegated(
-                store, reference, observe=observe, verify=verify, recovering=original is not None):
+        with cp.locked(), bridge.delegated(store, reference, observe=observe, verify=verify,
+                                          recovering=original is not None):
             destination = store.show(reference["goal_id"]).mandate["scope"]["destination"]
             proposal = _proposal(flow, cp, args, paths, destination, original)
             call, request, prior, checks, details, push = proposal
@@ -278,7 +207,7 @@ def run(root, argv, *, store, reference, observe, verify, paths=(), original=Non
             @contextmanager
             def admission():
                 with bridge.commit(root, deepcopy(call), checks=checks, details=deepcopy(details)):
-                    if push is None or original is not None:
+                    if push is None:
                         current = _proposal(flow, cp, args, paths, destination, original)
                         require(current[0] == call, "goal_commit_changed",
                                 "The current selection or owner inputs changed at admission.")
@@ -287,7 +216,7 @@ def run(root, argv, *, store, reference, observe, verify, paths=(), original=Non
                     }
                     yield
 
-            return flow.execute_selected(cp, args, admission=admission, expected_push=push, inputs=details)
+            return flow.execute_locked(cp, args, admission=admission, expected_push=push, inputs=details)
     except Hold as exc:
         return exc.result
     except (bridge.DelegationError, GoalError) as exc:
@@ -303,101 +232,22 @@ def _matches(journal, call, reference):
             and call["owner"] == _OWNER)
 
 
-def _scoped_result(cp, operation_id, pending_code):
-    from project_commit_git import require
-
-    operation = cp.reopen_operation(cp.view, operation_id=operation_id)
-    active = cp.active_at(cp.view)
-    require(operation["phase"] == "complete" and operation["result_id"] is not None
-            and (active is None or active["id"] != operation_id),
-            pending_code, "The original scoped operation must release its worktree claim.")
-    result_ref = cp.store.lookup(cp.view, "results", operation["result_id"])
-    require(result_ref is not None, pending_code, "The scoped operation has no current result.")
-    proof = cp.store.get(result_ref)
-    require(proof["kind"] == "result" and proof["result_id"] == operation["result_id"]
-            and proof["operation_id"] == operation_id and proof["request_key"] == operation["request_key"]
-            and proof["original_authority"] == operation["original_authority"]
-            and proof["operation"] == cp.store.lookup(cp.view, "operations", operation_id),
-            pending_code, "The scoped result does not match its exact completed operation.")
-    return proof["observed"], operation
-
-
-def _scoped_delivery_result(cp, operation_id, call, reference):
-    from project_commit_git import require
-
-    outcome, operation = _scoped_result(cp, operation_id, "push_readback_pending")
-    authority = cp.store.get(operation["original_authority"])
-    require(authority["route"] == "push" and authority["goal_intent"] == outcome.get("goal_intent")
-            and outcome["status"] == "delivered" and _matches(outcome, call, reference)
-            and outcome["destination"] == call["destination"]
-            and outcome["observed_commit"] == call["target"]["revision"],
-            "push_readback_pending", "The scoped delivery result does not match the original Goal decision.")
-    return outcome, operation
-
-
-def _already_current_delivery(cp, call, reference):
-    from project_commit_git import require
-
-    head, destination = call["target"]["revision"], call["destination"]
-    facts = {"branch": cp.worktree["branch"], "head": head, "destination": destination,
-             "before": head, "outgoing": []}
-    matches = []
-    for _, result in cp.store.rows(cp.view, "results"):
-        outcome = result.get("observed")
-        if (result.get("kind") == "result" and isinstance(outcome, dict)
-                and outcome.get("status") == "delivered" and outcome.get("outgoing") == []
-                and _matches(outcome, call, reference)
-                and digest({"request_sha256": outcome["goal_intent"]["request_sha256"], "current": facts})
-                    == call["arguments_sha256"]):
-            scope = cp.store.get(result["operation"])["scope"]
-            if scope["worktree_id"] == cp.lane_id and scope["worktree_epoch"] == cp.worktree["epoch"]:
-                matches.append(result["operation_id"])
-    require(len(matches) <= 1, "push_intent_unobserved",
-            "Reopen a single exact scoped no-update delivery result.")
-    if not matches:
-        return None, None
-    outcome, operation = _scoped_delivery_result(cp, matches[0], call, reference)
-    original_binding = cp.store.get(operation["intent"])["request"]["basis"]["binding"]
-    require(original_binding is not None, "push_readback_pending", "Reopen the original delivery binding.")
-    receiver = cp.store.get(original_binding)["destination"]
-    require(receiver is not None and receiver.get("transport_sha256") is not None
-            and all(receiver[key] == value for key, value in destination.items()),
-            "push_readback_pending", "The original delivery binding does not match its receiver.")
-    return outcome, receiver["transport_sha256"]
-
-
 def observe_delivery(root, call, *, reference):
     """Reopen the selected push journal and its current ref without pushing."""
     flow, cp = _open(root)
-    from project_commit_git import Hold, ScopedCheckpoint, require
+    from project_commit_git import Hold, require
 
-    cp = flow.read_selected(cp)
+    cp.read_state()
     try:
         binding = cp.run_binding()
         journal = binding.get("last_push")
         head, destination = call["target"]["revision"], call["destination"]
-        scoped = isinstance(cp, ScopedCheckpoint)
-        already_current = scoped and call["operation"] == "push" and not _matches(journal, call, reference)
-        transport = None
-        if already_current:
-            journal, transport = _already_current_delivery(cp, call, reference)
         require(call["operation"] == "push" and _matches(journal, call, reference)
                 and journal.get("head", journal.get("observed_commit")) == head
                 and journal["destination"] == destination,
-                "push_intent_unobserved", "No current push receipt matches the original goal decision.")
+                "push_intent_unobserved", "No current push journal matches the original goal decision.")
         configured, endpoint = flow.resolve_destination(cp.repo, destination["remote"], destination["ref"])
         require(configured == destination, "remote_changed", "The selected configured push endpoint changed.")
-        if scoped:
-            require(journal["status"] == "delivered", "push_readback_pending",
-                    "The original scoped delivery must finish before Goal acknowledgement.")
-            if journal.get("operation_id") is not None:
-                _scoped_delivery_result(cp, journal["operation_id"], call, reference)
-            transport = transport or journal.get("transport_sha256")
-            if transport is not None:
-                alias, configuration = flow.push_remote(cp.repo, destination["remote"], endpoint)
-                require(binding["destination"] == destination and binding.get("transport_sha256") == transport
-                        and flow.checked_receiver(cp, endpoint, destination["remote"], alias, configuration) == transport,
-                        "remote_changed", "The selected receiver or transport changed after delivery.")
         observed = flow.observe_destination(cp.repo, endpoint, destination["ref"])
         require(observed == head, "push_readback_pending", "The intended commit is absent at the selected destination.",
                 observed_commit=observed, destination=destination, head=head)
@@ -408,10 +258,10 @@ def observe_delivery(root, call, *, reference):
 
 def observe_commit(root, call, *, reference):
     """Reopen an exact selected source or follow-up commit in the owner checkpoint."""
-    flow, cp = _open(root)
-    from project_commit_git import Hold, ScopedCheckpoint, require
+    _, cp = _open(root)
+    from project_commit_git import Hold, require
 
-    cp = flow.read_selected(cp)
+    cp.read_state()
     try:
         branch, head = cp.repo.head()
         results = [row for row in cp.state["published_git"] if _matches(row, call, reference)]
@@ -421,16 +271,6 @@ def observe_commit(root, call, *, reference):
         require(row["branch"] == branch and cp.repo.ancestor(row["source"], head)
                 and all(row[key] == value for key, value in info.items()),
                 "commit_readback_pending", "The selected local commit or branch differs from its owner record.")
-        if isinstance(cp, ScopedCheckpoint):
-            operation_id = _scoped_git_record(cp, row)["operation_id"]
-            if operation_id is not None:
-                outcome, operation = _scoped_result(cp, operation_id, "commit_readback_pending")
-                authority = cp.store.get(operation["original_authority"])
-                observed = (outcome.get("git", {}).get("commit") == row["source"] if row["kind"] == "followup"
-                            else outcome.get("source_commit") == row)
-                require(observed and authority["route"] == call["operation"]
-                        and authority["goal_intent"] == row["goal_intent"],
-                        "commit_readback_pending", "The completed scoped result does not confirm the selected commit.")
         if row["kind"] == "followup":
             from project_commit_proof import verify_followup
 
@@ -466,22 +306,18 @@ def observe_begin(root, call, *, reference):
 
 def observe_policy(root, call, *, reference):
     """Reopen the adopted policy and its exact separately admitted receipt."""
-    flow, cp = _open(root)
+    _, cp = _open(root)
     from project_commit_article_operations import ADOPTION, POLICY, adopted
     from project_commit_owners import current
-    from project_commit_git import Hold, ScopedCheckpoint, decode_json, require
+    from project_commit_git import Hold, decode_json, require
 
-    cp = flow.read_selected(cp)
+    cp.read_state()
     try:
         _, policy_sha256, _ = adopted(cp)
         receipt, data = _input(cp, ADOPTION)
         require(call["operation"] == "article-policy-adopt" and call["target"]["id"] == POLICY
                 and _matches(decode_json(data), call, reference) and current(cp.repo, POLICY) == policy_sha256,
                 "article_policy_readback_pending", "The adopted policy differs from the exact goal operation.")
-        if isinstance(cp, ScopedCheckpoint):
-            active, _ = _active_goal_operation(cp, call["operation"], reference)
-            require(active is None, "article_policy_readback_pending",
-                    "The original policy operation must release its worktree claim.")
     except Hold as exc:
         return exc.result
     return {"status": "adopted", "policy": {"path": POLICY, "sha256": policy_sha256}, "receipt": receipt,
@@ -496,7 +332,7 @@ def research_checkpoint(root, handoff, *, receipts=()):
     )
     from project_commit_git import digest as sha256, encode, require
 
-    cp = flow.read_selected(cp)
+    cp.read_state()
     value = read_record(cp.repo, handoff)
     row = article_for_handoff(cp, value, sha256(encode(value)))
     branch, _ = cp.repo.head()

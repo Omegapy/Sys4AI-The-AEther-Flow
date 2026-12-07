@@ -169,11 +169,7 @@ class Application:
     its Broker, a policy path and the canonical Task owner. Selection files are
     previews only. No application-owned execution or pause ledger is created.
     """
-    HTML_ROUTES = {
-        'documentation.html.candidate': ('curator_documentation', 'html_candidate'),
-        'documentation.html.validate': ('curator_documentation', 'html_validate'),
-    }
-    ROUTES={'update':{'integration.apply','memory.publish','ontology.publish','memory.reindex','ontology.compile','ontology.wiki','task.event','task.response'} | HTML_ROUTES.keys(),
+    ROUTES={'update':{'integration.apply','memory.publish','ontology.publish','memory.reindex','ontology.compile','ontology.wiki','task.event','task.response'},
             'correct':{'integration.apply','memory.publish','ontology.publish','task.response'},
             'retry':{'integration.recover','memory.recover','ontology.recover','memory.reindex_recover','task.recover'},
             'pause':{'task.event','runtime.interrupt','runtime.reconcile','task.response'},
@@ -188,8 +184,7 @@ class Application:
                    'memory.recover':('memory_recovery','recover'),
                    'ontology.publish':('ontology_publication','publish'),
                    'ontology.recover':('ontology_publication','recover'),
-                   'target.classify':('curator_classification','classify_target'),
-                   **HTML_ROUTES}
+                   'target.classify':('curator_classification','classify_target')}
 
     def __init__(self, broker, *, policy_path, accepted_operations, task_owner, task_folder,
                  integration_owner=None, product_owners=None, product_arguments=None, log_service=None,
@@ -233,7 +228,6 @@ class Application:
     def run(self, action, request, *, context=None, actor=None, origin='manual'):
         require(action in self.ROUTES and origin in ('manual','automatic'),'application_route','Select a fixed command and origin.')
         exact(request,('operation_id','payload_sha256','payload'))
-        require(type(request['operation_id']) is str, 'operation_unaccepted', 'Select an exact operation identifier.')
         selected=self.accepted.get(request['operation_id'])
         require(selected is not None and selected['tool'] in self.ROUTES[action],
                 'operation_unaccepted','The exact operation is not selected for this command.')
@@ -251,10 +245,6 @@ class Application:
                     'Select the existing Broker callback or exact direct public-owner arguments.')
             require(actor is None or actor==context.thread_id,'operation_actor','The actual callback and selected actor differ.')
             return self.broker.dispatch_verified(context,request)
-        if tool in self.HTML_ROUTES:
-            require(arguments is not None, 'operation_owner_unavailable', 'Select exact HTML direct owner arguments.')
-            require(context is None or actor is None or getattr(context, 'thread_id', None) == actor,
-                    'operation_actor', 'The current callback and selected actor differ.')
         actual_actor=actor if actor is not None else getattr(context,'thread_id',None)
         require(type(actual_actor) is str and actual_actor,'operation_actor','The embedding host must supply its actual current actor.')
         binding=self.task.binding(selected['task_binding'],actor=actual_actor,allow_inactive=action in ('pause','resume','retry','review'))
@@ -293,11 +283,6 @@ class Application:
         require(isinstance(owner,ModuleType) and owner.__name__==module_name,
                 'operation_owner_unavailable','Select the actual existing public owner module.')
         args=deepcopy(arguments)
-        if tool in self.HTML_ROUTES:
-            try:
-                return self._direct_html(tool, request, selected, args, actor, binding, owner)
-            except OSError as exc:
-                raise PolicyError('html_source_unavailable', 'A selected HTML owner source is unavailable.') from exc
         if tool.startswith('task.'):
             root=self.task.folder.parent.parent.resolve();tasks_root=self.task.folder.parent.resolve()
             require(Path(args['project_root']).resolve()==root and Path(args['tasks_root']).resolve()==tasks_root
@@ -329,108 +314,6 @@ class Application:
         for key in ('root','project_root','tasks_root','grant_file','journal_path'):
             if key in args:args[key]=Path(args[key])
         return getattr(owner,function_name)(**args)
-
-    def _direct_html(self, tool, request, selected, args, actor, binding, owner):
-        from datetime import datetime, timezone
-        from time import monotonic
-        from types import ModuleType
-        from curator_events import MAX_EVENT_BYTES, decode_documentation_wake, identifier
-        from curator_git import LocalGit
-        from curator_integration import content_hash, read_exact
-        from curator_policy import canonical, evaluate_operation, validate_policy
-
-        started = monotonic()
-        exact(selected, ('schema_version', 'tool', 'automatic', 'task_binding', 'actor',
-                         'enabled', 'policy_sha256', 'payload_sha256', 'owner_arguments_sha256',
-                         'operation', 'entitlement', 'observation'))
-        require(type(selected['schema_version']) is int and selected['schema_version'] == 1,
-                'html_version', 'Unsupported HTML owner selection.')
-        require(selected['enabled'] is True, 'html_disabled', 'The exact HTML operation is disabled.')
-        require(selected['actor'] == actor, 'operation_actor', 'The selected HTML owner must be the current actor.')
-        payload = request['payload']
-        exact(payload, ('schema_version', 'candidate_id'))
-        require(type(payload['schema_version']) is int and payload['schema_version'] == 1,
-                'html_version', 'Unsupported HTML owner request.')
-        identifier(payload['candidate_id'])
-        arguments = ('root', 'candidate_id', 'recipe', 'ownership_sha256', 'event', 'git')
-        if tool == 'documentation.html.validate':
-            arguments += ('bundle',)
-        exact(args, arguments)
-        require(args['candidate_id'] == payload['candidate_id'], 'operation_payload',
-                'The selected HTML candidate differs.')
-        exact(args['event'], ('event_id', 'sha256'))
-        exact(args['git'], ('path', 'sha256'))
-        identifier(args['event']['event_id'])
-        root = self.task.folder.parent.parent.resolve()
-        require(args['root'] == str(root) and self.policy_path.is_absolute() and self.policy_path.is_relative_to(root),
-                'html_root', 'HTML owner and policy must bind the current Task project root.')
-
-        policy_path = self.policy_path.relative_to(root).as_posix()
-        policy_raw = read_exact(root, owner.html_path(policy_path), missing=True)
-        require(policy_raw is not None, 'policy_unavailable', 'The selected HTML policy is unavailable.')
-        policy = validate_policy(decode(policy_raw))
-        require(digest(policy) == selected['policy_sha256'], 'policy_changed', 'The selected HTML policy changed.')
-        operation = selected['operation']
-        require(type(operation) is dict and operation.get('class') == 'documentation'
-                and operation.get('payload_sha256') == request['payload_sha256']
-                and operation.get('automatic') is selected['automatic']
-                and operation.get('coordination_root') == str(root)
-                and operation.get('tools') == [tool] and operation.get('network') == [],
-                'owner_permission', 'HTML requires its exact local documentation operation selection.')
-        require(not selected['automatic'] or policy['schedule']['enabled'], 'html_disabled',
-                'Automatic HTML operation requires an enabled schedule.')
-        require(type(selected['observation']) is dict, 'runtime_proof_required',
-                'Select the protected observation for this operation.')
-        observation = {**selected['observation'], 'now': datetime.now(timezone.utc).isoformat()}
-        admission = evaluate_operation(policy, selected['entitlement'], operation, observation)
-        require(admission['allowed'], admission['code'], 'HTML operation requires current accepted permission.')
-        paths, cost = operation['paths'], operation['cost']
-        require(cost['work_seconds'] > 0 and cost['candidate_bytes'] > 0 and cost['model_calls'] == 0
-                and cost['concurrent_agents'] == 0, 'bounds_exhausted', 'Select positive local work and byte allowances.')
-
-        event_path = 'control_records/curator/events/' + args['event']['event_id'] + '.json'
-        owner.html_scope([event_path, policy_path], paths)
-        event_raw = read_exact(root, event_path, missing=True)
-        require(event_raw is not None and len(event_raw) <= MAX_EVENT_BYTES + 1, 'event_missing',
-                'The exact selected commit or catch-up signal is unavailable.')
-        event = decode(event_raw)
-        scope = {key: operation[key] for key in ('project_id', 'repository_id', 'coordination_root', 'branch')}
-        wake = decode_documentation_wake(event, scope={**scope, 'policy_sha256': selected['policy_sha256']})
-        require(event_raw == canonical(event) + b'\n' and all(wake[key] == args['event'][key] for key in ('event_id', 'sha256')),
-                'documentation_wake_identity', 'The selected delivery differs from its exact reference.')
-        git = LocalGit(root, args['git']['path'], args['git']['sha256'], max_seconds=min(60, cost['work_seconds']))
-        head = git.head()
-        require(git.repository_id == scope['repository_id'] and head['branch'] == scope['branch']
-                and head['commit'] == wake['commit'], 'html_head_changed',
-                'Current repository, branch or commit differs from the selected delivery.')
-        if wake['previous_commit'] is not None:
-            require(wake['previous_commit'] != head['commit'] and git.is_ancestor(wake['previous_commit'], head['commit']),
-                    'html_head_changed', 'The catch-up signal does not name an earlier ancestor.')
-
-        renderer = self.operation_owners.get('html_build')
-        renderer_path = 'tools/documentation/html_build.py'
-        installed = Path(__file__).resolve().parents[4]
-        require(isinstance(renderer, ModuleType) and renderer.__name__ == 'html_build'
-                and getattr(renderer, '__file__', None) == str(installed / renderer_path),
-                'operation_owner_unavailable', 'Select the installed HTML builder module.')
-        renderer_ref = {'path': renderer_path, 'sha256': content_hash(read_exact(installed, renderer_path))}
-        require(renderer_ref in policy['trusted_sources'], 'html_renderer_changed',
-                'The installed HTML builder differs from the trusted policy selection.')
-        owner_args = {key: args[key] for key in ('candidate_id', 'recipe', 'ownership_sha256')}
-        if tool == 'documentation.html.validate':
-            owner_args['bundle'] = args['bundle']
-        selection = {'project_id': scope['project_id'], 'wake': wake, 'head': head,
-                     'policy_sha256': selected['policy_sha256'], 'task_binding': binding}
-        result = getattr(owner, self.HTML_ROUTES[tool][1])(root=root, renderer=renderer, paths=paths,
-                                                          cost=cost, selection=selection, **owner_args)
-        require(git.head() == head and read_exact(root, policy_path) == policy_raw
-                and read_exact(root, event_path) == event_raw
-                and content_hash(read_exact(installed, renderer_path)) == renderer_ref['sha256'],
-                'html_selection_changed', 'The repository, policy, delivery or renderer changed during HTML observation.')
-        self.task.binding(binding, actor=actor)
-        require(monotonic() - started <= cost['work_seconds'], 'bounds_exhausted',
-                'HTML observation exceeded its selected work allowance.')
-        return result
 
     def tick(self, action, request, *, context=None, actor=None, observation, now):
         """Use fresh selected owner evidence, then the ordinary operation route.

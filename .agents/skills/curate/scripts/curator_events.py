@@ -97,21 +97,3 @@ def catch_up_signal(context, previous_commit, commit, *, created_at):
     if previous_commit == commit: return None
     return make_event(context, 'catch_up', 'catch-' + digest([context, previous_commit, commit]),
                       {'previous_commit': previous_commit, 'commit': commit}, created_at=created_at)
-
-
-def decode_documentation_wake(event, *, scope):
-    """Check a version-one advisory wake against the selected documentation scope."""
-    validate_event(event)
-    require(event['kind'] in ('commit', 'catch_up'), 'documentation_wake_kind',
-            'Expected a commit or catch-up signal.')
-    keys = ('project_id', 'repository_id', 'coordination_root', 'branch', 'policy_sha256')
-    require(type(scope) is dict and all(event[key] == scope.get(key) for key in keys),
-            'documentation_wake_scope', 'The signal belongs to another documentation selection.')
-    require(event['branch'].startswith('refs/heads/') and len(event['branch']) > len('refs/heads/'),
-            'documentation_wake_scope', 'Expected the full symbolic branch.')
-    envelope = {key: value for key, value in event.items() if key != 'event_id'}
-    require(event['event_id'] == 'evt-' + digest(envelope), 'documentation_wake_identity',
-            'The signal ID does not match the exact envelope.')
-    return {'event_id': event['event_id'], 'operation_id': event['operation_id'],
-            'sha256': digest(event), 'kind': event['kind'], 'commit': event['payload']['commit'],
-            'previous_commit': event['payload'].get('previous_commit')}

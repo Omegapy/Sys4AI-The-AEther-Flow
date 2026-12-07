@@ -131,7 +131,6 @@ class ForkLease:
     release_request: dict | None = None
     readiness: dict | None = None
     required_reads: dict = field(default_factory=dict)
-    reservation_sha256: str | None = None
 
 
 class ForkRuntimePool:
@@ -222,11 +221,9 @@ class ForkRuntimePool:
         self.native.fields(history_cut,('mode','turn_id','history_sha256','input_sha256'))
         require(type(reads) is dict and reads and type(profile) is str and profile,'reservation','Protected profile and exact bootstrap inputs are required.')
         for key,value in reads.items():require(type(key) is str and key,'role_reads','Missing read path.');self.native.sha(value)
-        reservation_sha256 = digest(assignment)
-        self._journal('reservation.queued',{'assignment_id':aid,'assignment_sha256':reservation_sha256,
+        self._journal('reservation.queued',{'assignment_id':aid,'assignment_sha256':digest(assignment),
             'parent':parent,'profile':profile,'history_cut':history_cut,'reads':reads})
-        self.leases[aid]=ForkLease(aid,self.generation,parent,assignment['function'],profile,
-            copy.deepcopy(reads),copy.deepcopy(history_cut),reservation_sha256=reservation_sha256)
+        self.leases[aid]=ForkLease(aid,self.generation,parent,assignment['function'],profile,copy.deepcopy(reads),copy.deepcopy(history_cut))
         context_paths={ref['path'] for ref in assignment.get('context',[])}
         self.leases[aid].required_reads={path:sha256 for path,sha256 in reads.items() if path not in context_paths}
         self.queue.append(aid)
@@ -261,76 +258,6 @@ class ForkRuntimePool:
             require(lease.actor is not None and value['actor']==lease.actor,'observation_stale','Only this reservation\'s current incarnation is eligible.')
             self.registry.require_current(value['actor'])
         return copy.deepcopy(value)
-
-    def document_job_observation(self, kind, *, claim, selection, operation_id=None,
-                                 handle=None, actor=None):
-        """Resolve selected document evidence through the protected lease."""
-        reservation = claim['reservation_id']
-        lease = self._lease(reservation)
-        settings = selection['settings']
-        require(lease.generation == self.generation == claim['task_generation']
-                and lease.reservation_sha256 == claim['reservation_sha256']
-                and digest(selection) == claim['runtime_selection_sha256']
-                and lease.parent == selection['parent_reservation_id']
-                and lease.profile == settings['profile_id']
-                and lease.history_cut == selection['history_cut']
-                and lease.reads == selection['reads'],
-                'document_native_selection', 'The exact protected native selection differs.')
-
-        if kind in ('reservation', 'reserved'):
-            self._work()
-            parent = self._loaded(lease.parent)
-            actual_settings = parent.adapter.configured_settings()
-            require(lease.state == 'queued' and (kind == 'reservation' or self.occupied() < self.capacity)
-                    and parent.actor == selection['parent_actor']
-                    and all(actual_settings[key] == settings[key]
-                            for key in ('model', 'reasoning_effort', 'provider')),
-                    'document_native_reservation', 'The selected reservation is not ready for launch.')
-            return None
-
-        require(lease.actor is not None and lease.reservation != self.controller,
-                'document_native_actor', 'The selected work actor has not been observed.')
-        if kind == 'role_acknowledgement':
-            self._work()
-            self._loaded(reservation)
-            require(lease.state in ('ready', 'working') and lease.readiness is not None
-                    and actor == lease.actor,
-                    'document_native_readiness', 'The current loaded actor has not read the selected inputs.')
-            handle = lease.readiness['handle']
-            require(handle in self.handles, 'observation_unavailable',
-                    'The protected role observation is unavailable.')
-            operation_id = self.handles[handle]['value']['operation_id']
-        elif kind == 'runtime_release':
-            request = lease.release_request
-            require(lease.state == 'released' and request and request['acknowledged']
-                    and actor == lease.actor,
-                    'document_native_release', 'The exact original lease has not been released.')
-            operation_id = request['operation_id']
-        else:
-            require(kind == 'creation', 'document_native_observation', 'Unknown document observation.')
-            self._loaded(reservation)
-
-        value = self.resolve(handle, (kind,), reservation=reservation,
-                             actor=lease.actor['thread_id'], epoch=lease.epoch,
-                             operation_id=operation_id)
-        facts = value['facts']
-        if kind == 'creation':
-            parent = selection['parent_actor']['thread_id']
-            require(value == lease.creation and facts['source_thread_id'] == parent
-                    and facts['logical_parent_id'] == parent and facts['settings'] == settings
-                    and facts['history_cut'] == selection['history_cut'],
-                    'document_native_creation', 'Creation differs from the selected native reservation.')
-        elif kind == 'role_acknowledgement':
-            require(facts['reads'] == selection['reads'],
-                    'document_native_readiness', 'The exact selected reads were not observed.')
-        else:
-            require(value['actor'] == actor and all(facts[key] is True for key in
-                    ('lease_released', 'admission_closed', 'owner_reconciled',
-                     'local_runtime_absent', 'local_companion_absent')),
-                    'document_native_release', 'The original lease is not fully reconciled.')
-        return {'kind': kind, 'handle': handle, 'observation_sha256': digest(value),
-                'operation_id': operation_id, 'reservation_id': reservation,
-                'actor': value['actor']}
 
     def launch(self,reservation,operation_id):
         self._work();lease=self._lease(reservation)

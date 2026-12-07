@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager, nullcontext
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -11,9 +11,7 @@ import sys
 import uuid
 
 from project_commit_git import (
-    Checkpoint, Hold, Repository, SHA256, ScopedCheckpoint, decode_json, digest, encode, exact, file_bytes,
-    HOOK_NAMES, checkpoint_transition, index_preimage, key_for, load_json, node, path_name, reference,
-    require, safe_file, select_checkpoint,
+    Checkpoint, Hold, Repository, SHA256, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file,
 )
 import project_commit_lean as lean
 
@@ -107,15 +105,6 @@ def source_complete(cp, source, head):
     result = row.get("completion") if row else None
     if not result:
         return False
-    if isinstance(cp, ScopedCheckpoint):
-        packet = row["packet"]
-        try:
-            current = frozen_packet(cp, packet.get("review_id", packet["source"]))
-        except Hold:
-            return False
-        common = lambda value: {key: item for key, item in value.items() if key not in ("worktree", "branch")}
-        if common(current) != common(packet) or digest(encode(row["decision"])) != result["review_sha256"]:
-            return False
     followup = result["followup"]
     return followup is None or valid_followup(cp, followup) and cp.repo.ancestor(followup, head)
 
@@ -229,10 +218,6 @@ def begin_selected(cp, args, branch, parent, selected):
     previous = cp.state["worktrees"].get(cp.worktree_key)
     transaction = cp.state["git_transaction"]
     if transaction is not None:
-        if isinstance(cp, ScopedCheckpoint):
-            require(selected is not None and digest(encode({"selection": selected, "message": args.message}))
-                    == transaction["request"], "checkpoint_operation_pending",
-                    "Reopen the scoped commit with its exact original file selection and message.")
         require(previous and previous["branch"] == branch,
                 "git_transaction_pending", "Resume the recorded Git operation on its original worktree branch.")
         result = cp.resume_commit()
@@ -264,20 +249,12 @@ def begin_selected(cp, args, branch, parent, selected):
     if replay:
         require(repo.ancestor(replay, parent), "historical_source_unreachable",
                 "The exact historical shear commit is outside this branch.", source=replay)
-    destination, endpoint = (resolve_destination(repo, args.remote, args.ref)
-                             if args.mode == "push" else (None, None))
+    destination = resolve_destination(repo, args.remote, args.ref)[0] if args.mode == "push" else None
     binding = {"branch": branch, "mode": args.mode, "replay": replay, "destination": destination}
     if lean_scope:
         binding["lean_scope"] = lean_scope
-    if isinstance(cp, ScopedCheckpoint) and destination is not None:
-        alias, configuration = push_remote(repo, destination["remote"], endpoint)
-        binding["transport_sha256"] = checked_receiver(cp, endpoint, destination["remote"], alias, configuration)
     if previous and previous.get("destination") == destination and previous["branch"] == branch and previous.get("last_push"):
-        recorded = previous["last_push"]
-        # A fresh exact begin can select a changed base after the previous
-        # bounded delivery was conclusively rejected. Its receipt stays stored.
-        if not isinstance(cp, ScopedCheckpoint) or recorded["status"] != "rejected":
-            binding["last_push"] = recorded
+        binding["last_push"] = previous["last_push"]
     no_source_selection = selection is None or (lean_scope and not selection["entries"])
     reuse_for_goal = cp.goal_intent is not None and no_source_selection
     if reuse_for_goal:
@@ -331,9 +308,8 @@ def next_review(cp, source=None):
     return {"status": "no_review_needed", **overview(cp)}
 
 
-def native_file(path, tool, *, cp=None):
-    value = (decode_json(cp.input_bytes(path)) if isinstance(cp, ScopedCheckpoint)
-             else load_json(Path(path)))
+def native_file(path, tool):
+    value = load_json(Path(path))
     require(value.get("tool") == tool and isinstance(value.get("result"), dict),
             "native_receipt", "Record the actual native tool result for this handoff.", expected_tool=tool)
     return value
@@ -348,13 +324,12 @@ def review_lease(cp, args):
 
 def reviewer_start(cp, args):
     row = review_lease(cp, args)
-    launch = native_file(args.receipt, "collaboration.spawn_agent", cp=cp)
+    launch = native_file(args.receipt, "collaboration.spawn_agent")
     actor = launch["result"].get("task_name")
     require(isinstance(actor, str) and ACTOR.fullmatch(actor) and actor.rsplit("/", 1)[-1] == f"knowledge_{args.token}",
             "native_receipt", "The actual launch must use the reserved knowledge reviewer task name.",
             expected_name=f"knowledge_{args.token}")
-    reads = (decode_json(cp.input_bytes(args.role_reads)) if isinstance(cp, ScopedCheckpoint)
-             else load_json(Path(args.role_reads)))
+    reads = load_json(Path(args.role_reads))
     expected = {p: row["packet"]["context_files"][p] for p in ROLE_FILES}
     require(reads == {"actor": actor, "role_files": expected}, "role_reads",
             "Record the reviewer's actual reads of both frozen role files.")
@@ -565,15 +540,14 @@ def checked_prior(prior):
 def record_review(cp, args):
     row = review_lease(cp, args)
     require(row["native"], "review_unstarted", "Record the actual native launch and role reads first.")
-    result = native_file(args.receipt, "collaboration.list_agents", cp=cp)
+    result = native_file(args.receipt, "collaboration.list_agents")
     actor = row["native"]["actor"]
     agents = result["result"].get("agents")
     observed = [a for a in agents if a.get("agent_name") == actor] if isinstance(agents, list) else []
     require(len(observed) == 1 and isinstance(observed[0].get("agent_status"), dict)
             and "completed" in observed[0]["agent_status"], "review_running",
             "The launched reviewer has no observed native completion.")
-    raw_decision = (cp.input_bytes(args.decision) if isinstance(cp, ScopedCheckpoint)
-                    else file_bytes(Path(args.decision), limit=32_000_000))
+    raw_decision = file_bytes(Path(args.decision), limit=32_000_000)
     decision = decode_json(raw_decision)
     require(isinstance(decision, dict), "review_shape", "The delivered decision must be a JSON object.")
     source = row["packet"]["source"]
@@ -667,14 +641,8 @@ def delivery_context(cp, *, selected_destination=None):
         resolved, endpoint = resolve_destination(cp.repo, destination["remote"], destination["ref"])
         require(resolved == destination, "remote_changed", "The configured push endpoint changed after selection.")
         alias, configuration = push_remote(cp.repo, destination["remote"], endpoint)
-        if isinstance(cp, ScopedCheckpoint):
-            transport = checked_receiver(cp, endpoint, destination["remote"], alias, configuration)
-            require(transport == binding.get("transport_sha256"), "checkpoint_transport_profile",
-                    "A current exact push begin must bind the selected transport configuration.")
         before = observe_destination(cp.repo, endpoint, destination["ref"])
     except Hold as exc:
-        if isinstance(cp, ScopedCheckpoint) and exc.result["code"] == "checkpoint_transport_profile":
-            raise
         raise Hold("push_readback_pending", "The push destination could not be observed. Local commits remain available.",
                    head=head, destination=destination, cause=exc.result["code"]) from exc
     if before is not None:
@@ -719,15 +687,13 @@ def push(cp, *, admission=nullcontext, expected=None):
     require(not pending, "push_review_pending", "Complete the required review and knowledge steps for the outgoing range.",
             pending=pending, head=head, destination=destination)
     with admission():
-        if expected is not None or isinstance(cp, ScopedCheckpoint):
+        if expected is not None:
             current, current_endpoint, alias, configuration = delivery_context(
                 cp, selected_destination=destination)
             require(current == context and current_endpoint == endpoint, "push_selection_changed",
                     "The selected branch, destination or actual outgoing range changed at admission.")
         if binding.get("lean_scope") == "project":
             lean.verify_committed(cp.repo, head)
-        if isinstance(cp, ScopedCheckpoint):
-            return publish_scoped_delivery(cp, binding, context, endpoint, alias, configuration)
         return publish_delivery(cp, binding, context, endpoint, alias, configuration)
 
 
@@ -817,10 +783,6 @@ def arguments(argv):
         command.add_argument("--approval-sha256", required=True)
         command.add_argument("--authority", required=True)
     commands.add_parser("push")
-    for name in ("checkpoint-adopt", "checkpoint-mode", "checkpoint-relocate"):
-        command = commands.add_parser(name)
-        command.add_argument("--selection", required=True)
-        command.add_argument("--selection-sha256", required=True)
     return parser.parse_args(argv)
 
 
@@ -868,433 +830,15 @@ def execute_locked(cp, args, *, admission=nullcontext, expected_push=None, input
     return push(cp, admission=admission, expected=expected_push)
 
 
-
-SCOPED_ROUTES = {"begin", "begin-article", "register-research", "status", "next-review",
-                 "reviewer-start", "record-review", "advance", "article-policy-adopt",
-                 "article-followup", "push", "session_article"}
-SCOPED_INPUT_FIELDS = {"selection", "handoff", "receipt", "role_reads", "decision",
-                       "action", "article_authority", "approval", "authority", "policy"}
-
-
-def read_selected(cp):
-    """Read the current provider and its pure checkout projection."""
-    if isinstance(cp, ScopedCheckpoint):
-        return cp
-    view = cp.read_view()
-    if view.version == 2:
-        return ScopedCheckpoint(cp, view)
-    cp.read_state()
-    return cp
-
-
-@contextmanager
-def selected_checkpoint(cp):
-    """Expose the one selected lock or lane to an existing protected bridge."""
-    if isinstance(cp, ScopedCheckpoint):
-        require(cp.lock_file is not None, "checkpoint_scope", "Acquire the existing scoped worktree lane first.")
-        yield cp
-        return
-    view = cp.read_view()
-    if view.version == 2:
-        with ScopedCheckpoint(cp, view).lane() as selected:
-            yield selected
-    else:
-        with cp.locked():
-            cp.selected_legacy = True
-            try:
-                yield cp
-            finally:
-                cp.selected_legacy = False
-
-
-def authority_selection(cp, args):
-    data = file_bytes(safe_file(cp.repo.root, args.selection), limit=250_000)
-    require(digest(data) == hash_value(args.selection_sha256, "selection_sha256"),
-            "checkpoint_selection", "The exact selected adoption bytes changed.")
-    value = decode_json(data)
-    auth = exact(value.get("authority"), {"path", "sha256"}, "checkpoint_authority")
-    if args.command == "checkpoint-adopt":
-        route_closure = value.get("reader_closure")
-        eligible = value.get("eligible_routes")
-        require(isinstance(route_closure, dict) and set(route_closure) == {"goal", "curator_session", "legacy_reader"}
-                and isinstance(eligible, list) and "status" in eligible and len(set(eligible)) == len(eligible)
-                and set(eligible) <= SCOPED_ROUTES
-                and isinstance(value.get("reconciliation"), dict)
-                and value["reconciliation"].get("active_original_effects") == [],
-                "checkpoint_selection", "Select exact eligible routes and a reconciled original owner closure.")
-        scope_paths = {"project_commit_git.py", "project_commit_flow.py", "project_commit_proof.py",
-                       "project_commit_research.py", "project_commit_article.py", "project_commit_article_edition.py",
-                       "project_commit_article_operations.py", "project_commit_owners.py",
-                       "project_commit_lean.py", "project_commit_review_correction.py"}
-        closure = value.get("installed_closure")
-        current = Path(__file__).resolve().parent
-        require(isinstance(closure, dict) and set(closure) == scope_paths
-                and all(digest(file_bytes(safe_file(current, path), limit=OBJECT_INPUT_LIMIT)) == expected
-                        for path, expected in closure.items()), "checkpoint_provider_changed",
-                "The selected successor does not match the exact installed Git provider closure.")
-    from project_commit_article_operations import CONFIG, OntologyError, authorize
-
-    def verify():
-        raw = file_bytes(safe_file(cp.repo.root, auth["path"]), limit=250_000)
-        require(digest(raw) == auth["sha256"], "checkpoint_authority",
-                "The exact selected checkpoint owner observation changed.")
-        selected = decode_json(raw)
-        require(selected.get("actor_kind") == "director", "checkpoint_authority",
-                "The current Project Director owns exact Git checkpoint adoption.")
-        try:
-            authorize(cp.repo.root, load_json(safe_file(cp.repo.root, CONFIG)), cp.project, selected,
-                      ["control_records/project-commit/checkpoint"])
-        except OntologyError as exc:
-            raise Hold(exc.code, exc.message) from exc
-
-    if args.command == "checkpoint-adopt":
-        return select_checkpoint(cp, value, data, verify)
-    kind = "checkpoint_mode" if args.command == "checkpoint-mode" else "worktree_relocation"
-    require(value.get("kind") == kind, "checkpoint_selection", "The selected checkpoint transition kind differs.")
-    return checkpoint_transition(cp, value, data, verify)
-
-
-OBJECT_INPUT_LIMIT = 32_000_000
-
-
-def selected_inputs(cp, args, supplied):
-    fields, inputs, contents = {}, {}, {}
-    for key, value in vars(args).items():
-        if key in ("project_root", "command"):
-            continue
-        if key in SCOPED_INPUT_FIELDS and value:
-            absolute = cp.repo.root / value
-            require(absolute.is_relative_to(cp.repo.root), "checkpoint_input_scope",
-                    "Select exact operation evidence within the registered checkout.", field=key)
-            relative = path_name(absolute.relative_to(cp.repo.root).as_posix())
-            path = safe_file(cp.repo.root, relative)
-            raw = file_bytes(path, limit=OBJECT_INPUT_LIMIT)
-            fields[key] = relative
-            inputs[key] = {"path": relative, **reference(raw)}
-            contents[key] = raw
-        else:
-            fields[key] = value
-    selected = dict(supplied or {})
-    for field in ("selection", "handoff"):
-        if field in contents:
-            reopened = decode_json(contents[field])
-            require(selected.get(field, reopened) == reopened, "checkpoint_input_changed",
-                    "The protected selection differs from the exact checkout evidence.", field=field)
-            selected[field] = reopened
-    bound = argparse.Namespace(**{**vars(args), **{key: str(cp.repo.root / relative)
-                                   if key in {"selection", "receipt", "role_reads", "decision", "action"} else relative
-                                   for key, relative in fields.items() if key in contents}})
-    return fields, inputs, bound, selected
-
-
-def scoped_request(cp, kind, fields, inputs, *, git_write=False):
-    branch, head = cp.repo.head()
-    require(branch == cp.worktree["branch"], "branch_changed", "The registered checkout branch changed.")
-    scope = cp.scope()
-    grant = cp.record_authority(kind, {"arguments": fields, "inputs": inputs})
-    preimages = {"head": head, "index": index_preimage(cp.repo), "source": cp.repo.commit_info(head),
-                 "paths": [], "owner_records": inputs}
-    # A repeated wake with new scoped inputs or selected head has a new intent.
-    # While a claim is live, reserve compares the supplied exact original inputs.
-    basis = {"head": head, "index": preimages["index"],
-             "binding": cp.store.lookup(cp.view, "bindings", cp.binding_key),
-             "reviews": digest(encode(cp.state["reviews"])),
-             "owner_rows": digest(encode([cp.state["articles"], cp.state["article_sessions"]]))}
-    intent = {"kind": kind, "arguments": fields, "inputs": inputs, "basis": basis}
-    resources = [cp.worktree_claim()]
-    if git_write:
-        resources.extend([{"kind": "branch", "ref": branch},
-                          {"kind": "index", "admin_path": cp.worktree["admin_path"],
-                           "index_slot": cp.worktree["index_slot"]}])
-    cp.reserve(cp.view, scope, intent, grant, preimages, resources)
-    cp.selected_input_rows = inputs
-    return cp.replayed
-
-
-def observed_call(cp, fn):
-    """Keep a live effect, release a completed call or a pre-effect denial."""
-    try:
-        result = fn()
-    except Hold as error:
-        result = error.result
-        if unfinished_effect(cp):
-            cp.retain_route(result)
-        elif cp.operation["attempt"] is None and cp.operation["effect"] is None:
-            cp.retain_route(result, release=True)
-        else:
-            cp.finish_route(result)
-        raise
-    if result.get("status") == "pending" or result.get("state") == "pending" and unfinished_effect(cp):
-        if unfinished_effect(cp):
-            cp.retain_route(result)
-        elif cp.operation["attempt"] is None and cp.operation["effect"] is None:
-            cp.retain_route(result, release=True)
-        else:
-            cp.finish_route(result)
-    else:
-        cp.finish_route(result)
-    return result
-
-
-def unfinished_effect(cp, *, include_session=True):
-    if cp.state["git_transaction"] is not None:
-        return True
-    binding = cp.state["worktrees"].get(cp.worktree_key, {})
-    delivery = binding.get("last_push", {})
-    if delivery.get("status") in {"started", "readback_pending"}:
-        return True
-    if cp.state.get("article_policy_intents"):
-        return True
-    if cp.operation["phase"] in {"committing", "effect_pending"}:
-        return True
-    if any(action.get("status") == "started"
-           for row in cp.state["reviews"].values() if row["packet"]["worktree"] == cp.worktree_key
-           for action in row.get("actions", {}).values()):
-        return True
-    return include_session and any(row.get("outcome") is None for row in cp.state["article_sessions"].values())
-
-
-def check_scoped_replay(cp, result):
-    git = result.get("source_commit")
-    if isinstance(git, dict):
-        require(git["source"] == cp.repo.commit_info(git["source"])["source"]
-                and cp.repo.ancestor(git["source"], cp.repo.head()[1]), "checkpoint_result_stale",
-                "A prior selected source receipt is outside the current checkout history.")
-    if result.get("status") == "delivered":
-        resolve, endpoint = resolve_destination(cp.repo, result["destination"]["remote"], result["destination"]["ref"])
-        require(resolve == result["destination"] and observe_destination(cp.repo, endpoint, resolve["ref"])
-                == result["observed_commit"], "checkpoint_result_stale",
-                "The original selected delivery no longer matches the exact destination.")
-    return result
-
-
-def execute_scoped(cp, args, *, admission, expected_push, inputs):
-    if args.command == "status":
-        active = cp.active_at(cp.view)
-        operation = {key: active[key] for key in ("id", "phase", "revision", "held_at")} if active else None
-        result = execute_locked(cp, args)
-        return {**result, "checkpoint_version": 2, "binding": cp.run_binding(),
-                "operation": operation, "worktree_id": cp.lane_id,
-                "ready": result["ready"] and active is None, "checkpoint_revision": cp.view.manifest["revision"]}
-    require(cp.lock_file is not None, "checkpoint_scope", "The scoped Git owner needs its existing worktree lane.")
-    fields, refs, bound, loaded = selected_inputs(cp, args, inputs)
-    with admission():
-        replay = scoped_request(cp, args.command, fields, refs, git_write=args.command in (
-            "begin", "begin-article", "advance", "article-followup"))
-        if replay is not None:
-            return check_scoped_replay(cp, replay)
-        return observed_call(cp, lambda: execute_locked(cp, bound, expected_push=expected_push, inputs=loaded))
-
-
-def execute_selected(cp, args, *, admission=nullcontext, expected_push=None, inputs=None):
-    """Dispatch the current checkpoint owner without nesting an existing lane."""
-    opts = {"admission": admission, "expected_push": expected_push, "inputs": inputs}
-    if args.command == "lean-selection":
-        return execute_locked(cp, args, **opts)
-    if args.command in {"checkpoint-adopt", "checkpoint-mode", "checkpoint-relocate"}:
-        return authority_selection(cp, args)
-    if isinstance(cp, ScopedCheckpoint):
-        return execute_scoped(cp, args, **opts)
-    if getattr(cp, "selected_legacy", False):
-        return execute_locked(cp, args, **opts)
-    if args.command == "status":
-        current = read_selected(cp)
-        if isinstance(current, ScopedCheckpoint):
-            return execute_scoped(current, args, **opts)
-    with selected_checkpoint(cp) as current:
-        if isinstance(current, ScopedCheckpoint):
-            return execute_scoped(current, args, **opts)
-        return execute_locked(current, args, **opts)
-
-
-
-def checked_receiver(cp, endpoint, remote, alias, configuration):
-    """Bind the qualified local receiver without discovering alternative targets."""
-    adoption = cp.store.get(cp.view.manifest["adoption"])
-    selection = cp.store.get(adoption["selection"])
-    endpoint_id = digest(os.fsencode(endpoint))
-    expected = selection.get("receivers", {}).get(endpoint_id)
-    require(isinstance(expected, dict), "checkpoint_transport_profile",
-            "The exact push endpoint has no selected contained receiver profile.")
-    profile = exact(expected, {"path", "node", "hooks", "receivepack"}, "checkpoint_transport_profile")
-    path = Path(endpoint)
-    require(path.is_absolute() and path.resolve(strict=True) == path and path.is_dir()
-            and profile["path"] == str(path) and node(path) == profile["node"],
-            "checkpoint_transport_profile", "The selected local receiving Git directory changed.")
-    require(cp.repo.line("--git-dir", str(path), "rev-parse", "--is-bare-repository") == "true",
-            "checkpoint_transport_profile", "Select the registered local bare Git receiver.")
-    hooks = {}
-    setting = cp.repo.run("--git-dir", str(path), "config", "--path", "--get", "core.hooksPath")
-    require(setting.returncode in {0, 1}, "checkpoint_transport_profile",
-            "The destination Git hook directory could not be observed.")
-    hook_dir = path / os.fsdecode(setting.stdout).strip() if setting.returncode == 0 else path / "hooks"
-    for name in HOOK_NAMES:
-        file = hook_dir / name
-        if not file.exists() and not file.is_symlink():
-            continue
-        require(file.resolve(strict=True) == file and file.is_file(), "checkpoint_transport_profile",
-                "A selected receiver hook is redirected.", hook=name)
-        mode = file.stat().st_mode & 0o777
-        if mode & 0o111:
-            hooks[name] = {"path": str(file), "sha256": digest(file_bytes(file, limit=OBJECT_INPUT_LIMIT)), "mode": mode}
-    prefixes = f"remote.{alias}."
-    transport = [(key.removeprefix(prefixes), value) for key, value in configuration]
-    receive = [value for key, value in transport if key == "receivepack"]
-    if not receive:
-        require(profile["receivepack"] is None, "checkpoint_transport_profile",
-                "The selected configured receiver command changed.")
-    else:
-        # An approved local replacement must be one exact ordinary executable.
-        approved = exact(profile["receivepack"], {"path", "sha256"}, "checkpoint_transport_profile")
-        executable = Path(approved["path"])
-        require(receive == [str(executable)] and executable.is_absolute()
-                and executable.resolve(strict=True) == executable and executable.is_file()
-                and digest(file_bytes(executable, limit=OBJECT_INPUT_LIMIT)) == approved["sha256"],
-                "checkpoint_transport_profile", "The configured receiver command differs from its approved profile.")
-    require(hooks == profile["hooks"], "checkpoint_transport_profile",
-            "The exact selected receiver hooks changed.")
-    return digest(encode([remote, transport, profile]))
-
-
-def publish_scoped_delivery(cp, binding, context, endpoint, alias, configuration):
-    head, destination, before, outgoing = (context[key] for key in ("head", "destination", "before", "outgoing"))
-    transport = checked_receiver(cp, endpoint, destination["remote"], alias, configuration)
-    descriptor = {"kind": "destination", "endpoint_sha256": destination["endpoint_sha256"],
-                  "receiver_identity": key_for("receiver", node(Path(endpoint))), "ref": destination["ref"]}
-    cp.add_claim(descriptor)
-    journal = binding.get("last_push")
-    if journal and journal["status"] == "rejected":
-        require(journal["before"] == before and journal["destination"] == destination,
-                "checkpoint_delivery_changed", "A new exact begin must select the changed delivery range.")
-    if journal and journal["status"] in {"started", "readback_pending"}:
-        require(journal.get("operation_id") == cp.operation["id"] and journal["head"] == head
-                and journal["destination"] == destination and journal["transport_sha256"] == transport,
-                "checkpoint_delivery_changed", "Reopen the original selected delivery and transport.")
-        if cp.operation["attempt"] is not None:
-            terminal = cp.reopen_attempt(effect="push")
-            if before == head:
-                require(terminal["state"] == "quiescent", "checkpoint_effect_unknown",
-                        "The original destination changed without its exact observed sender.")
-                journal.update(status="delivered", exit_code=terminal["exit_code"], observed_commit=head)
-                cp.save()
-                return journal
-        require(before == journal["before"] and outgoing == journal["outgoing"], "checkpoint_delivery_changed",
-                "The pending delivery's original expected destination base or reviewed range changed.")
-    elif before == head:
-        result = {"status": "delivered", "destination": destination, "observed_commit": head, "outgoing": [],
-                  **({"goal_intent": cp.goal_intent} if cp.goal_intent is not None else {})}
-        return result
-    else:
-        journal = {"status": "started", "head": head, "destination": destination, "before": before,
-                   "outgoing": outgoing, "operation_id": cp.operation["id"], "transport_sha256": transport,
-                   **({"goal_intent": cp.goal_intent} if cp.goal_intent is not None else {})}
-        binding["last_push"] = journal
-        cp.save()
-    require(cp.repo.head() == (binding["branch"], head)
-            and (before is None or cp.repo.ancestor(before, head)), "push_non_fast_forward",
-            "The exact approved branch or fast-forward ancestry changed.")
-    require(os.environ.get("GIT_LFS_SKIP_PUSH", "").lower() not in {"1", "true", "yes", "on"},
-            "push_hooks_disabled", "Restore the normal Git LFS push hook environment before delivering this range.")
-    fresh, fresh_endpoint, alias, configuration = delivery_context(cp, selected_destination=destination)
-    require(fresh == context and fresh_endpoint == endpoint
-            and checked_receiver(cp, endpoint, destination["remote"], alias, configuration) == transport,
-            "checkpoint_delivery_changed", "The approved range or actual destination changed at the push effect.")
-    result = cp.run_effect("push", "--porcelain", "--no-follow-tags",
-                           f"--force-with-lease={destination['ref']}:{before or ''}", "--",
-                           alias, f"{head}:{destination['ref']}", timeout=180, configuration=configuration)
-    cp.rejoin()
-    try:
-        observed = observe_destination(cp.repo, endpoint, destination["ref"])
-    except Hold as exc:
-        journal.update(status="readback_pending", exit_code=result.returncode, readback_error=exc.result["code"])
-        cp.save()
-        raise Hold("push_readback_pending", "Reopen the exact selected destination readback.") from exc
-    journal.update(status="delivered" if observed == head else "rejected",
-                   exit_code=result.returncode, observed_commit=observed)
-    cp.save()
-    require(observed == head, "push_rejected", "The exact selected destination did not reach the approved commit.",
-            destination=destination, observed=observed, head=head)
-    return journal
-
-
-def session_article(cp, *, key, observation, authority, seconds, actor, admission=nullcontext):
-    """Reserve one validated Curator session step and replay its exact receipt."""
-    from project_commit_article_operations import advance, due_source, next_step, reopen_session_step
-    from project_commit_owners import owner_budget
-
-    require(isinstance(cp, ScopedCheckpoint) and cp.lock_file is not None, "checkpoint_scope",
-            "Use the existing selected Curator owner inside its acquired worktree lane.")
-    require(key == digest(encode({"root": str(cp.repo.root), "view": observation}))
-            and observation.get("branch") == cp.worktree["branch"] and observation.get("runtime_current") is True,
-            "session_project", "Select the exact validated live session observation and branch.")
-    require(type(seconds) in (int, float) and 0 < seconds <= 180, "budget_exhausted",
-            "Select a positive bounded current owner step.")
-    authority_file = safe_file(cp.repo.root, authority)
-    raw = file_bytes(authority_file, limit=250_000)
-    grant = decode_json(raw)
-    require(grant.get("actor_id") == actor and grant.get("project_root") == str(cp.repo.root)
-            and {"root": str(cp.repo.root), "path": authority, "sha256": digest(raw)}
-                in observation.get("evidence", []), "schedule_evidence",
-            "The actual current session observation did not admit this publication owner.")
-    receipt = cp.state["article_sessions"].get(key)
-    saved_outcome = receipt["outcome"] if receipt is not None else None
-    if saved_outcome is not None:
-        active = cp.active_at(cp.view)
-        intent = cp.store.get(active["intent"]) if active is not None else None
-        if (intent is None or intent["operation_kind"] != "session_article"
-                or intent["request"]["arguments"]["key"] != key):
-            return {**saved_outcome, "observation_reused": True}
-    source = receipt["source"] if receipt else due_source(cp)
-    pending = {"state": "pending", "preserve_pending": True, "model_calls": 0}
-    if source is None:
-        return {**pending, "state": "idle", "reasons": []}
-    row = cp.state["reviews"][source]
-    step = receipt["step"] if receipt else next_step(row)
-    with admission():
-        result = scoped_request(cp, "session_article",
-            {"key": key, "source": source, "step": step, "actor": actor, "budget_seconds": seconds},
-            {"authority": {"path": authority, **reference(raw)}})
-        if result is not None:
-            return {**result, "observation_reused": True}
-        if saved_outcome is not None:
-            require(receipt["observed_at"] == observation["observed_at"] and saved_outcome["operation"] == step,
-                    "session_effect_reconciliation", "The saved result does not join the original session step.")
-            cp.rejoin()
-            with owner_budget(seconds):
-                verified = reopen_session_step(cp, row, step)
-            require(verified == saved_outcome["outcome"], "session_effect_reconciliation",
-                    "The exact original owner outcome changed before session recovery.")
-            cp.finish_route(saved_outcome)
-            return {**saved_outcome, "observation_reused": True}
-
-        def perform():
-            current_receipt = cp.state["article_sessions"].get(key)
-            if current_receipt is None:
-                current_receipt = {"source": source, "step": step, "outcome": None,
-                                   "observed_at": observation["observed_at"]}
-                cp.state["article_sessions"][key] = current_receipt
-                cp.save()
-            cp.rejoin()
-            with owner_budget(seconds):
-                if next_step(row) != step or row["article_publication"]["state"] != "due":
-                    result = reopen_session_step(cp, row, step)
-                else:
-                    result = advance(cp, source, authority, one_step=True)
-            outcome = {**pending, "state": "complete" if result["status"] == "complete" else "pending",
-                "preserve_pending": result["status"] != "complete", "operation": step, "outcome": result,
-                "runtime_observed": True, "reasons": [result["pending"]["code"]] if result.get("pending") else []}
-            if result["status"] != "pending" or not unfinished_effect(cp, include_session=False):
-                current_receipt["outcome"] = outcome
-                cp.save()
-            return outcome
-
-        return observed_call(cp, perform)
-
 def main(argv=None):
     args = arguments(argv)
     try:
         cp = checkpoint(args.project_root)
-        value = execute_selected(cp, args)
+        if args.command == "lean-selection":
+            value = execute_locked(cp, args)
+        else:
+            with cp.locked():
+                value = execute_locked(cp, args)
     except Hold as exc:
         value = exc.result
     except (AttributeError, IndexError, KeyError, ValueError, TypeError, UnicodeError, OSError) as exc:
