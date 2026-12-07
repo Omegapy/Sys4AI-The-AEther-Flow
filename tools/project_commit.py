@@ -10,7 +10,8 @@ def workflow():
     scripts = root / ".agents/skills/project-commit/scripts"
     components = (scripts, *scripts.parents)
     modules = tuple(scripts / (name + ".py") for name in
-                    ("project_commit_flow", "project_commit_git", "project_commit_owners", "project_commit_proof"))
+                    ("project_commit_flow", "project_commit_git", "project_commit_lean", "project_commit_owners",
+                     "project_commit_proof"))
     if any(path.is_symlink() for path in (*components, *modules)) or not all(p.is_file() for p in modules):
         raise ImportError("The installed project commit owner is unavailable.")
     for module in modules:

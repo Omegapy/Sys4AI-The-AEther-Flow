@@ -1,0 +1,4 @@
+import AEtherFlow.GRBenchmark.VacuumClockRigidity
+
+#check AEtherFlow.GRBenchmark.VacuumClockRigidity.centered_clock_data_determine_jet
+#print axioms AEtherFlow.GRBenchmark.VacuumClockRigidity.centered_clock_data_determine_jet

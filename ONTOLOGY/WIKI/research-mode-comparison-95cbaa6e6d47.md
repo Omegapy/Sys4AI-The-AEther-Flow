@@ -21,8 +21,8 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/122](<
 ## Sources
 
 - [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [README.md](<../../README.md>) `lines:102-102` SHA256 `519471e83faf76a4eb3e9b459e879fd1cbc229ffa99fe9a00d76fda7f3b0ba17` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:109-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
-- [README.md](<../../README.md>) `lines:7-52` SHA256 `b97b3debdfadf72f3274aa94cf4b2b5ce9986a1182182400579e41b53faa0eca` (current)
 
 ## Backlinks
 

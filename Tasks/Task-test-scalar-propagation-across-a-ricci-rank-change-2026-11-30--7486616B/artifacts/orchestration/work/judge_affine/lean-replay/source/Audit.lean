@@ -1,0 +1,4 @@
+import RankAlgebra
+#print axioms AffineCrossingCandidate.tr_rev
+#print axioms AffineCrossingCandidate.rev_involutive
+#print axioms AffineCrossingCandidate.wronskian_algebra

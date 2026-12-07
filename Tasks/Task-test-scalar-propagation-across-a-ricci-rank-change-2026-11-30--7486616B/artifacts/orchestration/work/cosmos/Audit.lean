@@ -1,0 +1,3 @@
+import CurvatureRankWitness
+#print axioms AffineScalarCandidate.reverseTrace_involutive
+#check AffineScalarCandidate.reverseTrace_involutive

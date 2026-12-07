@@ -1,0 +1,91 @@
+import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.BilinearForm.Basic
+
+open scoped Manifold ContDiff RealInnerProductSpace
+open Bundle
+
+namespace FoundationsB
+
+abbrev Model4 := EuclideanSpace ℝ (Fin 4)
+abbrev Space3 := EuclideanSpace ℝ (Fin 3)
+
+section Benchmark
+
+variable (M : Type*) [TopologicalSpace M] [ChartedSpace Model4 M]
+  [T2Space M] [SecondCountableTopology M] [IsManifold (𝓡 4) ∞ M]
+
+abbrev Tangent4 (x : M) := TangentSpace (𝓡 4) x
+
+def tangentSection (X : (x : M) → Tangent4 M x) : M → TangentBundle (𝓡 4) M :=
+  fun x => ⟨x, X x⟩
+
+abbrev TangentSectionContMDiffOn (k : ℕ∞ω) (X : (x : M) → Tangent4 M x) (s : Set M) : Prop :=
+  ContMDiffOn (𝓡 4) ((𝓡 4).prod (𝓡 4)) k (tangentSection M X) s
+
+abbrev TangentSectionDifferentiableAt (X : (x : M) → Tangent4 M x) (x : M) : Prop :=
+  MDifferentiableAt (𝓡 4) ((𝓡 4).prod (𝓡 4)) (tangentSection M X) x
+
+/-- The structure is for an adopted spacetime. The metric is an indefinite
+bilinear field. One time orientation may be represented by a timelike field;
+choosing that field does not add dynamics or select a measuring observer. -/
+structure LorentzGeometry (metricOrder connectionOrder : ℕ∞ω) where
+  metric : (x : M) → LinearMap.BilinForm ℝ (Tangent4 M x)
+  symmetric : ∀ x v w, metric x v w = metric x w v
+  nondegenerate : ∀ x v, (∀ w, metric x v w = 0) → v = 0
+  smoothPairings :
+    ∀ (X Y : (x : M) → Tangent4 M x) (s : Set M),
+      TangentSectionContMDiffOn M metricOrder X s → TangentSectionContMDiffOn M metricOrder Y s →
+      ContMDiffOn (𝓡 4) (𝓘(ℝ)) metricOrder (fun x => metric x (X x) (Y x)) s
+  orientation : (x : M) → Tangent4 M x
+  orientationSmooth : TangentSectionContMDiffOn M metricOrder orientation Set.univ
+  orientationTimelike : ∀ x, metric x (orientation x) (orientation x) < 0
+  signatureInCompatibleFrame :
+    ∀ x, ∃ e : Tangent4 M x ≃ₗ[ℝ] (ℝ × Space3),
+      0 < (e (orientation x)).1 ∧
+      ∀ v w, metric x v w = -(e v).1 * (e w).1 + ⟪(e v).2, (e w).2⟫_ℝ
+  connection : CovariantDerivative (𝓡 4) Model4 (Tangent4 M)
+  connectionSmooth :
+    ∀ (X Y : (x : M) → Tangent4 M x) (s : Set M),
+      TangentSectionContMDiffOn M connectionOrder X s →
+      TangentSectionContMDiffOn M (connectionOrder + 1) Y s →
+      TangentSectionContMDiffOn M connectionOrder (fun x => connection Y x (X x)) s
+  torsionFree :
+    ∀ (X Y : (x : M) → Tangent4 M x) (x : M),
+      TangentSectionDifferentiableAt M X x → TangentSectionDifferentiableAt M Y x →
+      connection Y x (X x) - connection X x (Y x) = VectorField.mlieBracket (𝓡 4) X Y x
+  metricCompatible :
+    ∀ (X Y : (x : M) → Tangent4 M x) (x : M),
+      TangentSectionDifferentiableAt M X x → TangentSectionDifferentiableAt M Y x →
+      let pairing := fun p => metric p (X p) (Y p)
+      MDifferentiableAt (𝓡 4) (𝓘(ℝ)) pairing x ∧
+        ∀ z : Tangent4 M x,
+          (mfderiv (𝓡 4) (𝓘(ℝ)) pairing x z : ℝ) =
+            metric x (connection X x z) (Y x) +
+            metric x (X x) (connection Y x z)
+
+def FutureTimelike {k l : ℕ∞ω} (geometry : LorentzGeometry M k l)
+    (x : M) (v : Tangent4 M x) : Prop :=
+  geometry.metric x v v < 0 ∧ geometry.metric x (geometry.orientation x) v < 0
+
+theorem orientation_is_future_timelike {k l : ℕ∞ω} (geometry : LorentzGeometry M k l)
+    (x : M) : FutureTimelike M geometry x (geometry.orientation x) :=
+  ⟨geometry.orientationTimelike x, geometry.orientationTimelike x⟩
+
+/-- Models may have different metric fields. The dynamics and actual
+matter or boundary equations are inputs to the admissible state predicate. -/
+structure BenchmarkFamily (State Matter Data : Type*) (k l : ℕ∞ω) where
+  spacetime : State → LorentzGeometry M k l
+  matter : State → Matter
+  data : State → Data
+  c : ℝ
+  c_positive : 0 < c
+  gravitationalConstant : ℝ
+  gravitationalConstant_positive : 0 < gravitationalConstant
+  cosmologicalConstant : ℝ
+  admissible : State → Prop
+
+end Benchmark
+
+end FoundationsB

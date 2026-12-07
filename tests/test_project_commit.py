@@ -102,6 +102,95 @@ class CommitTests(unittest.TestCase):
             selected["mode"] = mode
         return selected
 
+    def test_project_lean_selection_keeps_scope_and_reuses_local_review(self):
+        tracked = "ResearchSources/Existing.lean"
+        self.base = self.direct_commit(tracked, "def existing := 0\n")
+        self.write(tracked, "def existing := 1\n")
+        git(self.root, "add", "--", tracked)
+        self.write(tracked, "def existing := 0\n")
+        self.assertEqual(self.call("lean-selection", status="pending")["code"], "lean_staged_version_pending")
+        self.write(tracked, "def existing := 1\n")
+        index_only = self.write("IndexOnly.lean", "def indexOnly := 2\n")
+        git(self.root, "add", "--", "IndexOnly.lean")
+        index_only.unlink()
+        for path in ("Root.lean", "Verification/replay/Candidate.lean"):
+            self.write(path, "theorem fixture : True := True.intro\n")
+        self.write(".gitignore", "**/.lake/\n")
+        self.write("Proof/.lake/packages/vendor/Dependency.lean", "def dependency := 0\n")
+        staged = b"Preserve this staged change.\n"
+        self.write("unrelated.md", staged)
+        git(self.root, "add", "--", "unrelated.md")
+        self.write("unrelated.md", b"Separate unstaged change.\n")
+        self.write("editorial.md", "Include the explicitly selected update.\n")
+        selection_path = self.json_file("other-selection.json", self.selection([self.worktree_field("editorial.md")]))
+        selection = self.call("lean-selection", "--selection", selection_path)
+        self.assertEqual({entry["path"] for entry in selection["entries"]},
+                         {tracked, "IndexOnly.lean", "Root.lean", "Verification/replay/Candidate.lean", "editorial.md"})
+        self.assertEqual(next(entry["from"] for entry in selection["entries"]
+                              if entry["path"] == "IndexOnly.lean"), "staged")
+        incomplete = {**selection, "entries": [entry for entry in selection["entries"] if entry["path"] != "Root.lean"]}
+        held = self.begin(selection=incomplete)
+        self.assertEqual(held["code"], "lean_selection_incomplete", held)
+        self.assertEqual(oid(self.root), self.base)
+
+        local = self.begin(selection=selection)
+        source = local["source_commit"]["source"]
+        self.assertEqual(local["binding"]["lean_scope"], "project")
+        self.assertEqual(git(self.root, "show", ":unrelated.md"), staged)
+        self.assertEqual(git(self.root, "show", f"{source}:{tracked}"), b"def existing := 1\n")
+        self.assertEqual(git(self.root, "show", f"{source}:IndexOnly.lean"), b"def indexOnly := 2\n")
+        self.assertFalse(index_only.exists())
+        reserved, actor = self.start_review(source)
+        completed = self.deliver(reserved, actor)
+        self.assertEqual(completed["status"], "complete")
+        self.assertEqual(self.begin(selection=selection)["source_commit"]["source"], source)
+
+        remote = self.bare_remote()
+        push_selection = self.call("lean-selection")
+        self.assertEqual(push_selection["entries"], [])
+        switched = self.begin(remote=True)
+        self.assertEqual(switched["binding"]["lean_scope"], "project")
+        self.assertIsNone(switched["source_commit"])
+        self.assertEqual(oid(self.root), source)
+        self.assertEqual(self.call("next-review")["status"], "no_review_needed")
+        self.assertEqual(self.call("advance", source)["completion"], completed["completion"])
+        self.assertEqual(self.call("push", status="delivered")["observed_commit"], source)
+        self.assertEqual(oid(remote, "refs/heads/main"), source)
+        self.assertEqual(git(self.root, "rev-list", "--count", f"{self.base}..{source}"), b"1\n")
+
+    def test_project_lean_push_holds_a_new_source_after_review(self):
+        remote = self.bare_remote()
+        git(self.root, "push", "origin", f"{self.base}:refs/heads/main")
+        self.write("Initial.lean", "def fixture := 0\n")
+        selected = self.begin(remote=True, selection=self.call("lean-selection"))
+        source = selected["source_commit"]["source"]
+        self.assertEqual(self.call("push", status="pending")["code"], "push_review_pending")
+        reserved, actor = self.start_review(source)
+        self.assertEqual(self.deliver(reserved, actor)["status"], "complete")
+        self.write("Verification/new/Other.lean", "def other := 1\n")
+        self.assertEqual(self.begin(remote=True)["code"], "lean_sources_pending")
+        held = self.call("push", status="pending")
+        self.assertEqual(held["code"], "lean_sources_pending", held)
+        self.assertEqual(held["paths"], ["Verification/new/Other.lean"])
+        self.assertEqual(oid(remote, "refs/heads/main"), self.base)
+
+    def test_project_lean_selection_holds_distinct_staged_hunks_before_commit(self):
+        path = "Proof.lean"
+        original = "".join(f"def fixture{i} := 0\n" for i in range(20))
+        self.base = self.direct_commit(path, original)
+        staged = original.replace("fixture2 := 0", "fixture2 := 1")
+        self.write(path, staged)
+        git(self.root, "add", "--", path)
+        working = original.replace("fixture17 := 0", "fixture17 := 2")
+        self.write(path, working)
+
+        held = self.begin(selection=self.call("lean-selection"))
+        self.assertEqual(held["code"], "lean_staged_version_pending", held)
+        self.assertEqual(held["path"], path)
+        self.assertEqual(oid(self.root), self.base)
+        self.assertEqual(git(self.root, "show", f":{path}"), staged.encode())
+        self.assertEqual((self.root / path).read_text(), working)
+
     def direct_commit(self, path, text):
         self.write(path, text)
         git(self.root, "add", "--", path)
@@ -1146,6 +1235,16 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
         note_sha = payload["changes"][0]["reviewed_record_sha256"]
         self.assertEqual(digest(git(self.root, "show", f"{followup}:{note_path}")), note_sha)
         self.assertEqual(self.call("advance", source)["completion"], result["completion"])
+        journal = self.root / f".sys4ai/memory/maintenance/transactions/{payload['operation_id']}.json"
+        verified_journal = journal.read_bytes()
+        remote = self.bare_remote()
+        self.assertIsNone(self.begin(remote=True, selection=self.call("lean-selection"))["source_commit"])
+        self.assertEqual(self.call("next-review")["status"], "no_review_needed")
+        self.assertEqual(self.call("advance", source)["actions"], result["actions"])
+        self.assertEqual(self.call("push", status="delivered")["observed_commit"], followup)
+        self.assertEqual(oid(remote, "refs/heads/main"), followup)
+        self.assertEqual((self.root / wiki_path).read_bytes(), wiki_before)
+        self.assertEqual(journal.read_bytes(), verified_journal)
 
         clone = self.folder / "fresh"
         git(self.folder, "clone", "--no-local", str(self.root), str(clone))
@@ -1279,16 +1378,29 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
         self.assertEqual(git(self.root, "show", f"HEAD:{module}"), payload["changes"][0]["content"].encode())
         self.assertEqual(b"1\n", git(self.root, "rev-list", "--count", f"{source}..HEAD"))
         self.assertEqual(self.call("next-review")["status"], "no_review_needed")
+        followup = oid(self.root)
+        wiki_manifest = self.root / ".sys4ai/ontology/manifests/build-wiki.json"
+        verified_manifest = wiki_manifest.read_bytes()
+        remote = self.bare_remote()
+        self.assertIsNone(self.begin(remote=True, selection=self.call("lean-selection"))["source_commit"])
+        self.assertEqual(self.call("next-review")["status"], "no_review_needed")
+        self.assertEqual(self.call("advance", source)["actions"], complete["actions"])
+        self.assertEqual(self.call("push", status="delivered")["observed_commit"], followup)
+        self.assertEqual(oid(remote, "refs/heads/main"), followup)
+        self.assertEqual(wiki_manifest.read_bytes(), verified_manifest)
+        self.assertEqual(receipt_path.read_bytes(), sealed_receipt)
 
 
     @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
     def test_real_generator_only_refresh_leaves_science_and_memory_unwritten(self):
         self.load_owners()
+        remote = self.bare_remote()
         helper = ".agents/skills/ontology/scripts/ontology_wiki.py"
         source = self.direct_commit(helper, (self.root / helper).read_bytes() + b"\n# Generator fixture version.\n")
         status = self.owner_call("ontology", "health", "--scope", "canonical")
         self.assertEqual(status["generated"]["build-wiki"]["status"], "stale")
-        self.begin()
+        self.begin(remote=True, selection=self.call("lean-selection"))
+        self.assertEqual(self.call("push", status="pending")["code"], "push_review_pending")
         reserved, actor = self.start_review(source)
         subject = {"id": "generator", "scope": "Generator input version", "paths": [helper],
                    "evidence": [],
@@ -1304,6 +1416,8 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
                                           "control_records/project-commit/followups/"))
                             for p in paths))
         self.assertEqual(self.call("next-review")["status"], "no_review_needed")
+        self.assertEqual(self.call("push", status="delivered")["observed_commit"], oid(self.root))
+        self.assertEqual(oid(remote, "refs/heads/main"), oid(self.root))
 
     @unittest.skipUnless(OWNERS_AVAILABLE, "Run with the installed project owner packages")
     def test_real_memory_correction_binds_the_predecessor(self):

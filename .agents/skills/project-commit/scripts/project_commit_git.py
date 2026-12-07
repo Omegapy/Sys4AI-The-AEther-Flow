@@ -159,7 +159,8 @@ class Repository:
         self.index = Path(self.line("rev-parse", "--path-format=absolute", "--git-path", "index"))
         self.oid_size = 64 if self.line("rev-parse", "--show-object-format") == "sha256" else 40
 
-    def run(self, *arguments, index=None, git_dir=None, data=None, timeout=120, configuration=()):
+    def run(self, *arguments, index=None, git_dir=None, data=None, timeout=120, configuration=(),
+            literal_pathspecs=True):
         # Caller repository overrides must not redirect the exact selected root.
         env = {k: v for k, v in os.environ.items()
                if k not in GIT_CONTEXT and not k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
@@ -172,7 +173,7 @@ class Repository:
             for index_config, (key, value) in enumerate(configuration):
                 env[f"GIT_CONFIG_KEY_{index_config}"] = key
                 env[f"GIT_CONFIG_VALUE_{index_config}"] = value
-        if arguments[0] == "check-ignore":
+        if not literal_pathspecs or arguments[0] == "check-ignore":
             env.pop("GIT_LITERAL_PATHSPECS", None)
         if index is not None:
             env["GIT_INDEX_FILE"] = str(index)
@@ -420,6 +421,9 @@ class Repository:
         updates = {}
         for path in changed_paths:
             next_entry = self.merge_staging(directory, path, initial.get(path), staged.get(path), chosen.get(path))
+            if selection.get("lean_scope") == "project" and path.endswith(".lean"):
+                require(next_entry == chosen.get(path), "lean_staged_version_pending",
+                        "Reconcile the distinct staged and working Lean changes before a project-wide commit.", path=path)
             if next_entry != staged.get(path):
                 updates[path] = next_entry
         self.update_index(reconciled, updates)

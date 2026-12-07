@@ -71,6 +71,7 @@ def _proposal(flow, cp, args, paths, destination, original):
     selected_destination = push = None
     details = {}
     checks = ()
+    reuse_lean_sources = False
     lineage = cp.state["git_transaction"]
 
     def bind(key, path):
@@ -85,7 +86,9 @@ def _proposal(flow, cp, args, paths, destination, original):
             command["selection"] = path_name(name)
             selection = bind("selection", name)
             paths.update(path_name(entry["path"]) for entry in selection["entries"])
-            target["id"] = "source-commit:" + sha256(encode({"selection": selection, "message": args.message}))
+            reuse_lean_sources = selection.get("lean_scope") == "project" and not selection["entries"]
+            if not reuse_lean_sources:
+                target["id"] = "source-commit:" + sha256(encode({"selection": selection, "message": args.message}))
             details["selection"] = selection
             checks = ("verified_git_selection",)
         if args.mode == "push":
@@ -149,7 +152,7 @@ def _proposal(flow, cp, args, paths, destination, original):
         details["delivery"] = push
 
     paths.update(ref["path"] for key, ref in files.items() if key != "configuration")
-    if operation in ("begin", "register-research"):
+    if operation in ("begin", "register-research") and not reuse_lean_sources:
         exact = files.get("selection" if operation == "begin" else "handoff")
         if exact is not None:
             target.update(exact)

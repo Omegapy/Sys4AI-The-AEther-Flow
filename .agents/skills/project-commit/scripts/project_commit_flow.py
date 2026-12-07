@@ -13,6 +13,7 @@ import uuid
 from project_commit_git import (
     Checkpoint, Hold, Repository, SHA256, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file,
 )
+import project_commit_lean as lean
 
 
 HISTORICAL_SHEAR = "1f444460099ccaa234c45f739df6d6a2e3748886"
@@ -224,24 +225,8 @@ def begin_selected(cp, args, branch, parent, selected):
         branch, parent = repo.head()
     else:
         result = None
-    if previous and previous["branch"] == branch and previous.get("replay"):
-        prior = cp.state["reviews"].get(previous["replay"], {})
-        if not prior.get("completion"):
-            replay = previous["replay"]
-    if replay:
-        require(repo.ancestor(replay, parent), "historical_source_unreachable",
-                "The exact historical shear commit is outside this branch.", source=replay)
-    destination = resolve_destination(repo, args.remote, args.ref)[0] if args.mode == "push" else None
-    binding = {"branch": branch, "mode": args.mode, "replay": replay, "destination": destination}
-    if previous and previous.get("destination") == destination and previous["branch"] == branch and previous.get("last_push"):
-        binding["last_push"] = previous["last_push"]
-    reuse_for_goal = cp.goal_intent is not None and not args.selection
-    if reuse_for_goal:
-        binding["goal_begin"] = {"goal_intent": cp.goal_intent, "head": parent}
-    cp.state["baseline"] = args.baseline
-    cp.state["worktrees"][cp.worktree_key] = binding
-    if not reuse_for_goal:
-        cp.save()
+    selection = existing = None
+    lean_scope = None
     if args.selection:
         selection = selected if selected is not None else load_json(Path(args.selection))
         require(isinstance(selection.get("entries"), list) and all(isinstance(e, dict) for e in selection["entries"]),
@@ -251,14 +236,48 @@ def begin_selected(cp, args, branch, parent, selected):
         existing = next((item for item in cp.state["published_git"]
                          if item["kind"] == "source" and item["request"] == request
                          and item["branch"] == branch and repo.ancestor(item["source"], parent)), None)
-        if existing is None:
+        lean_scope = selection.get("lean_scope")
+        require(lean_scope in (None, "project"), "invalid_selection", "Select a supported Lean coverage scope.")
+        if lean_scope and existing is None:
+            lean.verify_selection(repo, branch, parent, selection)
+    elif cp.goal_intent is None and previous and previous["branch"] == branch:
+        lean_scope = previous.get("lean_scope")
+    if previous and previous["branch"] == branch and previous.get("replay"):
+        prior = cp.state["reviews"].get(previous["replay"], {})
+        if not prior.get("completion"):
+            replay = previous["replay"]
+    if replay:
+        require(repo.ancestor(replay, parent), "historical_source_unreachable",
+                "The exact historical shear commit is outside this branch.", source=replay)
+    destination = resolve_destination(repo, args.remote, args.ref)[0] if args.mode == "push" else None
+    binding = {"branch": branch, "mode": args.mode, "replay": replay, "destination": destination}
+    if lean_scope:
+        binding["lean_scope"] = lean_scope
+    if previous and previous.get("destination") == destination and previous["branch"] == branch and previous.get("last_push"):
+        binding["last_push"] = previous["last_push"]
+    no_source_selection = selection is None or (lean_scope and not selection["entries"])
+    reuse_for_goal = cp.goal_intent is not None and no_source_selection
+    if reuse_for_goal:
+        binding["goal_begin"] = {"goal_intent": cp.goal_intent, "head": parent}
+    cp.state["baseline"] = args.baseline
+    cp.state["worktrees"][cp.worktree_key] = binding
+    if not reuse_for_goal:
+        cp.save()
+    if selection is not None:
+        if existing is None and (selection["entries"] or not lean_scope):
             existing = cp.commit(selection, args.message, kind="source")
             if existing is not None:
                 cp.finish_commit(existing)
         result = existing or result
+    if lean_scope and no_source_selection:
+        lean.verify_committed(repo, repo.head()[1])
+    if no_source_selection:
+        selection = None
     from project_commit_research import catch_up
     # Save a delegated reuse binding and its complete intake together.
-    catch_up(cp, selection if args.selection else None, persist_registrations=not reuse_for_goal)
+    catch_up(cp, selection, persist_registrations=not reuse_for_goal)
+    if lean_scope and not no_source_selection:
+        lean.verify_committed(repo, repo.head()[1])
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 
@@ -673,6 +692,8 @@ def push(cp, *, admission=nullcontext, expected=None):
                 cp, selected_destination=destination)
             require(current == context and current_endpoint == endpoint, "push_selection_changed",
                     "The selected branch, destination or actual outgoing range changed at admission.")
+        if binding.get("lean_scope") == "project":
+            lean.verify_committed(cp.repo, head)
         return publish_delivery(cp, binding, context, endpoint, alias, configuration)
 
 
@@ -727,6 +748,8 @@ def arguments(argv):
     command.add_argument("--replay", choices=("shared-shear-cone",))
     command.add_argument("--remote")
     command.add_argument("--ref")
+    command = commands.add_parser("lean-selection")
+    command.add_argument("--selection", help="Extend these exact selected changes with all current project Lean sources.")
     command = commands.add_parser("begin-article")
     command.add_argument("--baseline", required=True)
     command.add_argument("--handoff", required=True)
@@ -773,6 +796,8 @@ def execute_locked(cp, args, *, admission=nullcontext, expected_push=None, input
     inputs = inputs or {}
     if args.command == "begin":
         return begin(cp, args, admission=admission, selected=inputs.get("selection"))
+    if args.command == "lean-selection":
+        return lean.make_selection(cp.repo, load_json(Path(args.selection)) if args.selection else None)
     if args.command == "begin-article":
         from project_commit_article import begin_article
         return begin_article(cp, args)
@@ -809,8 +834,11 @@ def main(argv=None):
     args = arguments(argv)
     try:
         cp = checkpoint(args.project_root)
-        with cp.locked():
+        if args.command == "lean-selection":
             value = execute_locked(cp, args)
+        else:
+            with cp.locked():
+                value = execute_locked(cp, args)
     except Hold as exc:
         value = exc.result
     except (AttributeError, IndexError, KeyError, ValueError, TypeError, UnicodeError, OSError) as exc:
