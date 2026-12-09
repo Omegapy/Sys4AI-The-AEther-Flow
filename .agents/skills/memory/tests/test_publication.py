@@ -230,3 +230,70 @@ class ForkMemoryPublicationTests(unittest.TestCase):
         with driver.authority.invoke(context):result=publish(fixture.root,fixture.payload,path,driver.actor)
         self.assertEqual(result['state'],'complete');self.assertEqual(value['broker_binding']['call']['actor']['load_epoch'],2)
         self.assertEqual(value['schema_version'],2);self.assertEqual(driver.historical_path.read_bytes(),driver.historical_bytes)
+
+
+def claude_code_receipt(observed):
+    """Synthetic fixture with the shape of a copied host-session ListAgents call."""
+    def z(moment):
+        return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
+    called = observed - timedelta(milliseconds=290)
+    return {"runtime": "claude-code", "tool": "claude-code.list-agents",
+            "session_id": "ccc7d769-2232-4020-b6cd-4d1f7a470e93",
+            "tool_use": {"uuid": "f7b01ae0-dd6e-4c0b-9087-05807b7b9039", "id": "toolu_01CYgvQvuNVeVkvYyvaQyoaw",
+                         "name": "ListAgents", "timestamp": z(called), "isSidechain": False},
+            "tool_result": {"uuid": "20d80402-9e43-4b47-8d22-78672bbfefa8",
+                            "sourceToolAssistantUUID": "f7b01ae0-dd6e-4c0b-9087-05807b7b9039",
+                            "tool_use_id": "toolu_01CYgvQvuNVeVkvYyvaQyoaw", "timestamp": z(observed), "isSidechain": False},
+            "records_sha256": ["1" * 64, "2" * 64]}, z(observed)
+
+
+class ClaudeCodeReceiptTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = build_project(Path(self.temp.name))
+        self.payload = make_payload(self.root, make_record(self.root))
+
+    def claude_grant(self, edit=None, ago=timedelta(seconds=5)):
+        path = make_grant(self.root, self.payload)
+        grant = json.loads((self.root / path).read_text())
+        observed = datetime.now(timezone.utc).replace(microsecond=0) - ago
+        grant["native_receipt"], grant["observed_at"] = claude_code_receipt(observed)
+        grant["expires_at"] = (observed + timedelta(minutes=4)).isoformat()
+        if edit:
+            edit(grant)
+        write(self.root, path, json_bytes(grant))
+        return path
+
+    def refused(self, path, actor="/root"):
+        with self.assertRaises(MemoryError) as error:
+            publish(self.root, self.payload, path, actor)
+        self.assertEqual(load_records(self.root), [])
+        return error.exception.code
+
+    def test_claude_code_director_publishes(self):
+        result = publish(self.root, self.payload, self.claude_grant(), "/root")
+        self.assertEqual(result["state"], "complete")
+
+    def test_malformed_or_relabelled_claude_code_receipts_fail(self):
+        edits = {
+            "runtime": lambda g: g["native_receipt"].update(runtime="codex"),
+            "tool": lambda g: g["native_receipt"].update(tool="collaboration.list_agents"),
+            "name": lambda g: g["native_receipt"]["tool_use"].update(name="Agent"),
+            "sidechain": lambda g: g["native_receipt"]["tool_use"].update(isSidechain=True),
+            "tool_use_id": lambda g: g["native_receipt"]["tool_result"].update(tool_use_id="toolu_other"),
+            "parent": lambda g: g["native_receipt"]["tool_result"].update(sourceToolAssistantUUID="00000000-0000-0000-0000-000000000000"),
+            "records": lambda g: g["native_receipt"].update(records_sha256=["1" * 64]),
+            "record_digest": lambda g: g["native_receipt"].update(records_sha256=["1" * 64, "XYZ"]),
+            "order": lambda g: g["native_receipt"]["tool_use"].update(timestamp="2099-01-01T00:00:00.000Z"),
+            "observed_at": lambda g: g.update(observed_at=(datetime.now(timezone.utc) - timedelta(seconds=30)).isoformat()),
+            "extra": lambda g: g["native_receipt"].update(result={"agents": []}),
+        }
+        for name, edit in edits.items():
+            with self.subTest(name=name):
+                self.assertIn(self.refused(self.claude_grant(edit)), {"native_receipt", "invalid_digest", "invalid_fields"})
+
+    def test_claude_code_receipt_binds_director_root_and_expiry(self):
+        self.assertEqual(self.refused(self.claude_grant(lambda g: g.update(actor_kind="manager"))), "publisher_forbidden")
+        path = self.claude_grant(lambda g: g.update(actor_id="/root/claude_code/helper"))
+        self.assertEqual(self.refused(path, actor="/root/claude_code/helper"), "publisher_forbidden")
+        self.assertEqual(self.refused(self.claude_grant(ago=timedelta(minutes=6))), "grant_expired")

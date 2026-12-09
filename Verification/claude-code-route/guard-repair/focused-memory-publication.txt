@@ -1,0 +1,32 @@
+test_claude_code_director_publishes (test_publication.ClaudeCodeReceiptTests.test_claude_code_director_publishes) ... ok
+test_claude_code_receipt_binds_director_root_and_expiry (test_publication.ClaudeCodeReceiptTests.test_claude_code_receipt_binds_director_root_and_expiry) ... ok
+test_malformed_or_relabelled_claude_code_receipts_fail (test_publication.ClaudeCodeReceiptTests.test_malformed_or_relabelled_claude_code_receipts_fail) ... ok
+test_new_load_cannot_publish_until_canonical_reconnect_then_existing_owner_commits (test_publication.ForkMemoryPublicationTests.test_new_load_cannot_publish_until_canonical_reconnect_then_existing_owner_commits) ... ok
+test_current_verified_manager_publishes_through_existing_owner (test_publication.NativeMemoryPublicationTests.test_current_verified_manager_publishes_through_existing_owner) ... ok
+test_serialized_context_worker_and_changed_owner_fail (test_publication.NativeMemoryPublicationTests.test_serialized_context_worker_and_changed_owner_fail) ... ok
+test_active_lock_competing_writers_and_human_edit (test_publication.PublicationTests.test_active_lock_competing_writers_and_human_edit) ... ok
+test_changed_evidence_at_actual_replacement_boundary_prevents_activation (test_publication.PublicationTests.test_changed_evidence_at_actual_replacement_boundary_prevents_activation) ... ok
+test_child_proposal_is_stdout_draft_without_canonical_write (test_publication.PublicationTests.test_child_proposal_is_stdout_draft_without_canonical_write) ... ok
+test_current_instructions_and_manager_overlap_prevent_host_write (test_publication.PublicationTests.test_current_instructions_and_manager_overlap_prevent_host_write) ... FAIL
+test_duplicate_identity_at_another_canonical_path_is_rejected (test_publication.PublicationTests.test_duplicate_identity_at_another_canonical_path_is_rejected) ... ok
+test_exact_reviewed_publication_and_idempotent_retry (test_publication.PublicationTests.test_exact_reviewed_publication_and_idempotent_retry) ... ok
+test_grant_actor_scope_receipt_expiry_and_source_changes (test_publication.PublicationTests.test_grant_actor_scope_receipt_expiry_and_source_changes) ... ok
+test_real_task_helper_manager_scope_generation_and_current_role (test_publication.PublicationTests.test_real_task_helper_manager_scope_generation_and_current_role) ... ok
+test_stale_expected_version_and_duplicate_operation_preserve_records (test_publication.PublicationTests.test_stale_expected_version_and_duplicate_operation_preserve_records) ... ok
+test_unsupported_implementation_claim_and_observed_failure_receipt (test_publication.PublicationTests.test_unsupported_implementation_claim_and_observed_failure_receipt) ... ok
+
+======================================================================
+FAIL: test_current_instructions_and_manager_overlap_prevent_host_write (test_publication.PublicationTests.test_current_instructions_and_manager_overlap_prevent_host_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/memory/tests/test_publication.py", line 68, in test_current_instructions_and_manager_overlap_prevent_host_write
+    self.assertEqual(error.exception.code, "manager_owns_scope")
+AssertionError: 'file_absent' != 'manager_owns_scope'
+- file_absent
++ manager_owns_scope
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.395s
+
+FAILED (failures=1)

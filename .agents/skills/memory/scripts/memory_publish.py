@@ -32,6 +32,45 @@ def _native_receipt(value, actor):
     require(actor in seen, "publisher_unconfirmed", "Publisher is absent from the native receipt.")
 
 
+CLAUDE_CODE = "claude-code"
+CLAUDE_CODE_LIST_AGENTS = "claude-code.list-agents"
+CLAUDE_CODE_HOST = "/root"
+_CLAUDE_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+_CLAUDE_TOOL_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
+
+
+def _claude_time(value):
+    require(isinstance(value, str) and value.endswith("Z"), "native_receipt", "Claude Code record times are UTC with Z.")
+    return timestamp(value)
+
+
+def _claude_code_receipt(grant, observed):
+    """Claude Code host evidence: fields copied verbatim from one ListAgents call and
+    its result in the host session transcript, plus SHA-256 of both raw JSONL lines.
+    The host session acts as the Director `/root`; Task managers need Codex receipts."""
+    value = grant["native_receipt"]
+    exact(value, ("runtime", "tool", "session_id", "tool_use", "tool_result", "records_sha256"))
+    use, result = value["tool_use"], value["tool_result"]
+    exact(use, ("uuid", "id", "name", "timestamp", "isSidechain"))
+    exact(result, ("uuid", "sourceToolAssistantUUID", "tool_use_id", "timestamp", "isSidechain"))
+    require(value["runtime"] == CLAUDE_CODE and value["tool"] == CLAUDE_CODE_LIST_AGENTS
+            and isinstance(value["session_id"], str) and _CLAUDE_UUID.fullmatch(value["session_id"])
+            and isinstance(use["uuid"], str) and _CLAUDE_UUID.fullmatch(use["uuid"])
+            and isinstance(result["uuid"], str) and _CLAUDE_UUID.fullmatch(result["uuid"]) and use["uuid"] != result["uuid"]
+            and isinstance(use["id"], str) and _CLAUDE_TOOL_ID.fullmatch(use["id"]) and use["name"] == "ListAgents"
+            and result["tool_use_id"] == use["id"] and result["sourceToolAssistantUUID"] == use["uuid"]
+            and use["isSidechain"] is False and result["isSidechain"] is False,
+            "native_receipt", "Use one actual host-session Claude Code ListAgents call and its result.")
+    records = value["records_sha256"]
+    require(isinstance(records, list) and len(records) == 2 and records[0] != records[1], "native_receipt", "Bind the two raw transcript lines.")
+    for item in records:
+        digest(item)
+    called, returned = _claude_time(use["timestamp"]), _claude_time(result["timestamp"])
+    require(called <= returned and observed == returned, "native_receipt", "observed_at must be the recorded time of the ListAgents result.")
+    require(grant["actor_kind"] == "director" and grant["actor_id"] == CLAUDE_CODE_HOST, "publisher_forbidden",
+            "A Claude Code observation shows the host session, which acts only as the Director /root.")
+
+
 def _task_bindings(root):
     """Read canonical ownership only; never discover Tasks through memory recall."""
     tasks = safe_path(root, "Tasks", must_exist=False, kind="dir")
@@ -77,7 +116,9 @@ def authorize(root, config, grant_file, operation, payload_sha256, actor, *, pat
     now = now or datetime.now(timezone.utc)
     require(observed <= now <= expires and 0 < (expires - observed).total_seconds() <= 300,
             "grant_expired", "Publication requires a current native receipt and unexpired bounded grant.")
-    if version == 1:
+    if version == 1 and isinstance(grant["native_receipt"], dict) and "runtime" in grant["native_receipt"]:
+        _claude_code_receipt(grant, observed)
+    elif version == 1:
         _native_receipt(grant["native_receipt"], actor)
     else:
         require(grant["actor_kind"] == "manager" and grant["controller_origin"] == "curator", "publisher_forbidden", "Native Curator grants require the current manager.")

@@ -1,0 +1,260 @@
+{
+  "adapter_change": [
+    {
+      "after": {
+        "operations": [
+          "propose"
+        ],
+        "path": ".agents/skills/memory/scripts/memory_publish.py",
+        "sha256": "a2b4868552b83ddcd17bc8574ecdcec9d02776b873d32b0b3d39e8e225e9d121"
+      },
+      "before": {
+        "operations": [
+          "propose"
+        ],
+        "path": ".agents/skills/memory/scripts/memory_publish.py",
+        "sha256": "220ec1bba34ab08e360a21f68cbdd6dffd096a10d5f73c1c349cbe3c1a22ead5"
+      },
+      "family": "memory",
+      "path": ".agents/skills/memory/scripts/memory_publish.py"
+    }
+  ],
+  "authority": {
+    "decision": "User answers 'Approve and rehearse' (2026-12-08 ~18:45 MST) and 'Yes, Codex has stopped' (2026-12-08 ~22:00 MST, take over TASK-020/023 and install the route on main)",
+    "scope": "install on main"
+  },
+  "candidate_adapters_sha256": "5fb7e91df81d6ac37c191449f9a930938f5ce81545aeebcf518e76fce0bee4b0",
+  "code_postimage": {
+    "path": ".agents/skills/memory/scripts/memory_publish.py",
+    "sha256": "a2b4868552b83ddcd17bc8574ecdcec9d02776b873d32b0b3d39e8e225e9d121"
+  },
+  "code_preimage": {
+    "path": ".agents/skills/memory/scripts/memory_publish.py",
+    "sha256": "220ec1bba34ab08e360a21f68cbdd6dffd096a10d5f73c1c349cbe3c1a22ead5"
+  },
+  "engine_and_setup_unchanged": {
+    "ontology_guard_setup.py": {
+      "path": ".agents/skills/ontology/scripts/ontology_guard_setup.py",
+      "sha256": "404cc9891f7fd5a93fca74f39cc6226c85b2b94a66c58bfa30284889c8c282e7"
+    },
+    "ontology_guards.py": {
+      "path": ".agents/skills/ontology/scripts/ontology_guards.py",
+      "sha256": "9143a9feca8ccf2aa8fbc3a65c993e9f79d6ae89aecc9e3d16353489a227a52e"
+    }
+  },
+  "family_evidence": {
+    "baseline": {
+      "path": "Verification/claude-code-route/guard-repair/guard-family-evidence-baseline.json",
+      "sha256": "c645a132ffdace5d0a360766f525aac68bef4d0c9644c75fef1daca12f43ce10"
+    },
+    "baseline_cases": {
+      "memory": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "ontology": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "plan": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "role": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "setup": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "stale"
+      ],
+      "task": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "template": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "trd": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ]
+    },
+    "baseline_exception": "The setup family's positive and under-lock cases fail on main too: the depot initializer pins a different memory_core.py than this project carries. memory_core.py is not changed here.",
+    "baseline_status": "incomplete",
+    "candidate": {
+      "path": "Verification/claude-code-route/guard-repair/guard-family-evidence.json",
+      "sha256": "4396038bd65b7a02b907f5423593eaa7da6824e91b115cfa4c9624a66c766f38"
+    },
+    "candidate_cases": {
+      "memory": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "ontology": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "plan": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "role": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "setup": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "stale"
+      ],
+      "task": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "template": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ],
+      "trd": [
+        "ambiguous",
+        "backend-failure",
+        "invalid",
+        "positive",
+        "stale",
+        "unauthorized"
+      ]
+    },
+    "candidate_status": "incomplete",
+    "changed_families_complete": true,
+    "same_gaps_as_baseline": true
+  },
+  "focused_tests": [
+    {
+      "claude_code_tests": [
+        "test_claude_code_director_publishes (test_publication.ClaudeCodeReceiptTests.test_claude_code_director_publishes) ... ok",
+        "test_claude_code_receipt_binds_director_root_and_expiry (test_publication.ClaudeCodeReceiptTests.test_claude_code_receipt_binds_director_root_and_expiry) ... ok",
+        "test_malformed_or_relabelled_claude_code_receipts_fail (test_publication.ClaudeCodeReceiptTests.test_malformed_or_relabelled_claude_code_receipts_fail) ... ok"
+      ],
+      "exit": 1,
+      "failed": [
+        "test_current_instructions_and_manager_overlap_prevent_host_write"
+      ],
+      "label": "memory publication",
+      "log": {
+        "path": "Verification/claude-code-route/guard-repair/focused-memory-publication.txt",
+        "sha256": "20dcc3d495bedba89bffe8775e5a4fa8a18968553138f8049b1e9ab0e4ec71fb"
+      },
+      "summary": [
+        "Ran 16 tests in 3.395s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "claude_code_tests": [
+        "test_claude_code_director_publishes_and_codex_shape_still_works (test_authority.ClaudeCodeObservationTests.test_claude_code_director_publishes_and_codex_shape_still_works) ... ok",
+        "test_malformed_or_relabelled_claude_code_receipts_fail (test_authority.ClaudeCodeObservationTests.test_malformed_or_relabelled_claude_code_receipts_fail) ... ok",
+        "test_observed_at_actor_and_expiry_are_bound (test_authority.ClaudeCodeObservationTests.test_observed_at_actor_and_expiry_are_bound) ... ok"
+      ],
+      "exit": 1,
+      "failed": [
+        "test_stale_manager_task_digest_is_rejected"
+      ],
+      "label": "ontology authority",
+      "log": {
+        "path": "Verification/claude-code-route/guard-repair/focused-ontology-authority.txt",
+        "sha256": "3e47924213879e0a5af05054ad795f15623b1e587796a68af483ecbcfc293a89"
+      },
+      "summary": [
+        "Ran 13 tests in 8.328s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "claude_code_tests": [
+        "test_both_owners_accept_the_copied_receipt (tests.test_claude_code_receipts.ClaudeCodeReceiptToolTests.test_both_owners_accept_the_copied_receipt) ... ok",
+        "test_latest_host_call_with_result_is_copied_with_line_hashes (tests.test_claude_code_receipts.ClaudeCodeReceiptToolTests.test_latest_host_call_with_result_is_copied_with_line_hashes) ... ok",
+        "test_subagent_or_unanswered_calls_are_never_used (tests.test_claude_code_receipts.ClaudeCodeReceiptToolTests.test_subagent_or_unanswered_calls_are_never_used) ... ok"
+      ],
+      "exit": 0,
+      "failed": [],
+      "label": "receipt tool",
+      "log": {
+        "path": "Verification/claude-code-route/guard-repair/focused-receipt-tool.txt",
+        "sha256": "e0d38522195b7bfca29758a98e9056481474737e8e59ed2c30aa33623101469a"
+      },
+      "summary": [
+        "Ran 3 tests in 0.010s",
+        "OK"
+      ]
+    }
+  ],
+  "previous_adapters": {
+    "path": "control_records/ontology/guard-bootstrap/ONTGUARD-AETHER-PUBLICATION-READ-2M-17166D9E-adapters.json",
+    "sha256": "f58ba6e74f0b0eac5d852cb71e99dc264a465fe1b7dc71fb4d4ae3d98615bd59"
+  },
+  "previous_bootstrap": {
+    "path": "control_records/ontology/guard-bootstrap/ONTGUARD-GR-RECOVERY-TASK-HISTORY-16000-20261204-bootstrap.json",
+    "sha256": "db3e6278068310e6785f7027a8333da1bf7f1a3765e4113696c1fb8dc54c10fc"
+  },
+  "purpose": "Admit the reviewed memory_publish.py that accepts a Claude Code observation of one host ListAgents call for Director grants. Only its adapter pin changes.",
+  "rehearsal": "Installed on the project root: main 46e98af9c7 working tree with receipts-and-claude-route.patch applied. Rehearsed earlier in evidence/claude-route/rehearsal-2.",
+  "schema_version": 1,
+  "status": "passed_except_baseline"
+}

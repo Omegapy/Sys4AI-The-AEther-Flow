@@ -14,6 +14,7 @@ from project_commit_git import (
     Checkpoint, Hold, Repository, SHA256, decode_json, digest, encode, file_bytes, load_json, path_name, require, safe_file,
 )
 import project_commit_lean as lean
+import project_commit_receipts as receipts
 
 
 HISTORICAL_SHEAR = "1f444460099ccaa234c45f739df6d6a2e3748886"
@@ -309,10 +310,19 @@ def next_review(cp, source=None):
 
 
 def native_file(path, tool):
-    value = load_json(Path(path))
+    return native_value(load_json(Path(path)), tool)
+
+
+def native_value(value, tool):
     require(value.get("tool") == tool and isinstance(value.get("result"), dict),
             "native_receipt", "Record the actual native tool result for this handoff.", expected_tool=tool)
     return value
+
+
+def same_runtime(launch, value):
+    """Codex receipts carry no runtime; a Claude Code receipt must follow a Claude Code launch."""
+    require(launch.get("runtime") == value.get("runtime"), "receipt_runtime",
+            "The completion receipt's runtime differs from the recorded launch.")
 
 
 def review_lease(cp, args):
@@ -324,8 +334,12 @@ def review_lease(cp, args):
 
 def reviewer_start(cp, args):
     row = review_lease(cp, args)
-    launch = native_file(args.receipt, "collaboration.spawn_agent")
-    actor = launch["result"].get("task_name")
+    launch = load_json(Path(args.receipt))
+    if "runtime" in launch:
+        actor = receipts.launch_actor(launch, args.token)
+    else:
+        launch = native_value(launch, "collaboration.spawn_agent")
+        actor = launch["result"].get("task_name")
     require(isinstance(actor, str) and ACTOR.fullmatch(actor) and actor.rsplit("/", 1)[-1] == f"knowledge_{args.token}",
             "native_receipt", "The actual launch must use the reserved knowledge reviewer task name.",
             expected_name=f"knowledge_{args.token}")
@@ -540,10 +554,15 @@ def checked_prior(prior):
 def record_review(cp, args):
     row = review_lease(cp, args)
     require(row["native"], "review_unstarted", "Record the actual native launch and role reads first.")
-    result = native_file(args.receipt, "collaboration.list_agents")
+    result = load_json(Path(args.receipt))
     actor = row["native"]["actor"]
-    agents = result["result"].get("agents")
-    observed = [a for a in agents if a.get("agent_name") == actor] if isinstance(agents, list) else []
+    same_runtime(row["native"]["launch"], result)
+    if "runtime" in result:
+        observed = [receipts.completion_observation(result, row["native"]["launch"], actor)]
+    else:
+        result = native_value(result, "collaboration.list_agents")
+        agents = result["result"].get("agents")
+        observed = [a for a in agents if a.get("agent_name") == actor] if isinstance(agents, list) else []
     require(len(observed) == 1 and isinstance(observed[0].get("agent_status"), dict)
             and "completed" in observed[0]["agent_status"], "review_running",
             "The launched reviewer has no observed native completion.")

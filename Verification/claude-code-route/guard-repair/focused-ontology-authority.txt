@@ -1,0 +1,29 @@
+test_child_wrong_project_memory_grant_and_overbroad_scope_fail (test_authority.AuthorityTests.test_child_wrong_project_memory_grant_and_overbroad_scope_fail) ... ok
+test_current_director_is_authorized_without_creating_other_state (test_authority.AuthorityTests.test_current_director_is_authorized_without_creating_other_state) ... ok
+test_stale_authority_and_expired_native_evidence_fail (test_authority.AuthorityTests.test_stale_authority_and_expired_native_evidence_fail) ... ok
+test_stale_manager_task_digest_is_rejected (test_authority.AuthorityTests.test_stale_manager_task_digest_is_rejected) ... FAIL
+test_unverified_active_manager_blocks_instead_of_trusting_raw_json (test_authority.AuthorityTests.test_unverified_active_manager_blocks_instead_of_trusting_raw_json) ... ok
+test_claude_code_director_publishes_and_codex_shape_still_works (test_authority.ClaudeCodeObservationTests.test_claude_code_director_publishes_and_codex_shape_still_works) ... ok
+test_malformed_or_relabelled_claude_code_receipts_fail (test_authority.ClaudeCodeObservationTests.test_malformed_or_relabelled_claude_code_receipts_fail) ... ok
+test_observed_at_actor_and_expiry_are_bound (test_authority.ClaudeCodeObservationTests.test_observed_at_actor_and_expiry_are_bound) ... ok
+test_changed_generation_and_overlapping_director_fail (test_authority.ConfirmedManagerAuthorityTests.test_changed_generation_and_overlapping_director_fail) ... ok
+test_confirmed_manager_publishes_with_current_exact_task_scope (test_authority.ConfirmedManagerAuthorityTests.test_confirmed_manager_publishes_with_current_exact_task_scope) ... ok
+test_old_or_unconfirmed_manager_epoch_cannot_publish_and_reconnected_v3_owner_can (test_authority.ForkOntologyAuthorityTests.test_old_or_unconfirmed_manager_epoch_cannot_publish_and_reconnected_v3_owner_can) ... ok
+test_v3_core_current_manager_publishes_with_exact_profile (test_authority.NativeOntologyAuthorityTests.test_v3_core_current_manager_publishes_with_exact_profile) ... ok
+test_v3_without_live_context_wrong_owner_profile_or_actor_fails (test_authority.NativeOntologyAuthorityTests.test_v3_without_live_context_wrong_owner_profile_or_actor_fails) ... ok
+
+======================================================================
+FAIL: test_stale_manager_task_digest_is_rejected (test_authority.AuthorityTests.test_stale_manager_task_digest_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_authority.py", line 45, in test_stale_manager_task_digest_is_rejected
+    self.assertEqual(error.exception.code,"task_changed")
+AssertionError: 'missing_file' != 'task_changed'
+- missing_file
++ task_changed
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 8.328s
+
+FAILED (failures=1)

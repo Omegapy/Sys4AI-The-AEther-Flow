@@ -5,10 +5,21 @@ import re
 from project_commit_flow import ACTOR, ROLE_FILES, hash_value
 from project_commit_git import Hold, decode_json, digest, encode, file_bytes, require
 from project_commit_owners import checked_memory_record, owner, read_memory_reuse, reuse_reference
+import project_commit_receipts as receipts
 
 
 def cites(completion, sha):
     return isinstance(completion, str) and re.search(r"(?<![0-9a-fA-F])" + sha + r"(?![0-9a-fA-F])", completion)
+
+
+def launch_binds(launch, actor, token):
+    """Reopen the recorded launch: Codex task name, or a Claude Code launch with the reserved name."""
+    if "runtime" not in launch:
+        return launch["tool"] == "collaboration.spawn_agent" and launch["result"].get("task_name") == actor
+    try:
+        return receipts.launch_actor(launch, token) == actor
+    except Hold:
+        return False
 
 
 def changed_reuse(previous, decision):
@@ -84,7 +95,7 @@ def correct_memory_reuse(cp, row, supersedes, decision, raw_sha, observation, re
     launch = native["launch"]
     roles = {path: packet["context_files"][path] for path in ROLE_FILES}
     require(ACTOR.fullmatch(actor) and actor.rsplit("/", 1)[-1] == "knowledge_" + row["token"]
-            and launch["tool"] == "collaboration.spawn_agent" and launch["result"].get("task_name") == actor
+            and launch_binds(launch, actor, row["token"])
             and native["role_reads"] == {"actor": actor, "role_files": roles}
             and observation["agent_name"] == actor and cites(observation["agent_status"]["completed"], raw_sha),
             "correction_delivery", "Bind the exact successor file to the same launched reviewer and frozen role reads.")

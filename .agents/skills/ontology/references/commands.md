@@ -122,6 +122,12 @@ version checks. Its JSON payload uses the keyword fields of
 `preview proposal.json` reads and validates an exact publication proposal.
 `publish proposal.json --grant-file grant.json --expected-preview-sha256 HASH`
 requires the ontology grant for that exact reviewed proposal and preview.
+A Director grant's `native_receipt` is the Codex `collaboration.list_agents`
+roster or a Claude Code observation (`runtime: "claude-code"`): fields copied
+from one host-session `ListAgents` call and its result, with the SHA-256 of both
+transcript lines, made by `tools/claude_code_receipts.py observation`. Its
+`observed_at` is the result's recorded time and the actor is `/root`. Task
+managers and native Curator grants keep their Codex receipts.
 The owner rechecks the preview, authority and required guard context under
 the publication lock.
 `recover OPERATION_ID --grant-file grant.json` resumes only the recorded bounded

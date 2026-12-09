@@ -142,3 +142,77 @@ class ForkOntologyAuthorityTests(unittest.TestCase):
         with driver.authority.invoke(context):result=publish(fixture.root,fixture.proposal,value,expected_preview_sha256=value['preview_sha256'])
         self.assertEqual(result['status'],'complete');self.assertEqual(value['schema_version'],3)
         self.assertEqual(value['broker_binding']['call']['actor']['load_epoch'],2)
+
+
+def claude_code_receipt(observed):
+    """Synthetic fixture with the shape of a copied host-session ListAgents call."""
+    def z(moment):
+        return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
+    called = observed - timedelta(milliseconds=290)
+    return {"runtime": "claude-code", "tool": "claude-code.list-agents",
+            "session_id": "ccc7d769-2232-4020-b6cd-4d1f7a470e93",
+            "tool_use": {"uuid": "f7b01ae0-dd6e-4c0b-9087-05807b7b9039", "id": "toolu_01CYgvQvuNVeVkvYyvaQyoaw",
+                         "name": "ListAgents", "timestamp": z(called), "isSidechain": False},
+            "tool_result": {"uuid": "20d80402-9e43-4b47-8d22-78672bbfefa8",
+                            "sourceToolAssistantUUID": "f7b01ae0-dd6e-4c0b-9087-05807b7b9039",
+                            "tool_use_id": "toolu_01CYgvQvuNVeVkvYyvaQyoaw", "timestamp": z(observed), "isSidechain": False},
+            "records_sha256": ["1" * 64, "2" * 64]}, z(observed)
+
+
+class ClaudeCodeObservationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=make_project(Path(self.temp.name)/"project");bind_director(self.root)
+        self.proposal=proposal(self.root,[record("fixture")]);self.grant=self.claude_grant()
+
+    def claude_grant(self, ago=timedelta(seconds=5)):
+        observed=datetime.now(timezone.utc).replace(microsecond=0)-ago
+        candidate=copy.deepcopy(grant(self.root,self.proposal))
+        candidate["native_receipt"],candidate["observed_at"]=claude_code_receipt(observed)
+        candidate["expires_at"]=(observed+timedelta(minutes=4)).isoformat()
+        return candidate
+
+    def refused(self, candidate):
+        with self.assertRaises(OntologyError) as error:authorize(load_project(self.root),candidate,self.proposal,candidate["preview_sha256"])
+        return error.exception.code
+
+    def test_claude_code_director_publishes_and_codex_shape_still_works(self):
+        authorize(load_project(self.root),self.grant,self.proposal,self.grant["preview_sha256"])
+        result=publish(self.root,self.proposal,self.grant,expected_preview_sha256=self.grant["preview_sha256"])
+        self.assertEqual(result["status"],"complete")
+        codex=grant(self.root,proposal(self.root,[record("fixture")]))
+        self.assertEqual(codex["native_receipt"]["tool"],"collaboration.list_agents")
+
+    def test_malformed_or_relabelled_claude_code_receipts_fail(self):
+        edits={
+            "runtime":lambda r:r.update(runtime="codex"),
+            "tool":lambda r:r.update(tool="collaboration.list_agents"),
+            "name":lambda r:r["tool_use"].update(name="Agent"),
+            "sidechain":lambda r:r["tool_use"].update(isSidechain=True),
+            "result_sidechain":lambda r:r["tool_result"].update(isSidechain=True),
+            "tool_use_id":lambda r:r["tool_result"].update(tool_use_id="toolu_other"),
+            "parent":lambda r:r["tool_result"].update(sourceToolAssistantUUID="00000000-0000-0000-0000-000000000000"),
+            "session":lambda r:r.update(session_id="not-a-session"),
+            "same_uuid":lambda r:r["tool_result"].update(uuid=r["tool_use"]["uuid"]),
+            "records":lambda r:r.update(records_sha256=["1"*64]),
+            "duplicate_records":lambda r:r.update(records_sha256=["1"*64,"1"*64]),
+            "record_digest":lambda r:r.update(records_sha256=["1"*64,"XYZ"]),
+            "no_z":lambda r:r["tool_result"].update(timestamp=r["tool_result"]["timestamp"][:-1]+"+00:00"),
+            "order":lambda r:r["tool_use"].update(timestamp="2099-01-01T00:00:00.000Z"),
+        }
+        for name,edit in edits.items():
+            candidate=copy.deepcopy(self.grant);edit(candidate["native_receipt"])
+            with self.subTest(name=name):
+                self.assertIn(self.refused(candidate),{"native_receipt","invalid_digest"})
+        for extra in ("result","transcript"):
+            candidate=copy.deepcopy(self.grant);candidate["native_receipt"][extra]={}
+            with self.subTest(extra=extra):self.assertEqual(self.refused(candidate),"unsupported_fields")
+
+    def test_observed_at_actor_and_expiry_are_bound(self):
+        candidate=copy.deepcopy(self.grant);candidate["observed_at"]=(datetime.now(timezone.utc)-timedelta(seconds=30)).isoformat()
+        self.assertEqual(self.refused(candidate),"native_receipt")
+        candidate=copy.deepcopy(self.grant);candidate["actor_id"]="/root/claude_code/helper"
+        self.assertIn(self.refused(candidate),{"publisher_forbidden","director_unbound"})
+        candidate=copy.deepcopy(self.grant);candidate["actor_kind"]="manager"
+        self.assertEqual(self.refused(candidate),"publisher_forbidden")
+        self.assertEqual(self.refused(self.claude_grant(ago=timedelta(minutes=6))),"grant_expired")

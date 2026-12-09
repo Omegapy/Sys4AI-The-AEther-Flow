@@ -52,19 +52,29 @@ role-based children. Record the actual session model as evidence.
 ## Codex-only receipt gates
 
 Some helpers accept only Codex native receipts, for example
-`{"tool":"collaboration.spawn_agent", ...}`. They include:
+`{"tool":"collaboration.spawn_agent", ...}`. They are:
 
 - `agent-task` orchestration (`orchestration_state.py`: manager launch,
   activation and team dispatch)
 - `pursue-goal` native host (`goal_native_host.py`)
-- `project-commit` reviewer flow (`project_commit_flow.py`,
-  `project_commit_review_correction.py`)
-- `ontology` proposal generation (`ontology_generation.py`)
+- `ontology` proposal generation (`ontology_generation.py`) and Task-manager
+  publication grants (`ontology_authority.py`)
+- `memory` Task-manager publication grants (`memory_publish.py`)
+- `collaborate` native delivery (`collaboration_read.py`)
 
-Never fabricate, relabel or hand-write a Codex receipt from a Claude agent
-result. When a step needs one, stop at that gate and tell the user. They can
-run that step in Codex. Read-only status, list, show and validate commands,
-and all skills without these gates, work normally in Claude Code.
+The `project-commit` knowledge review also accepts Claude Code receipts: copy the
+launch and completion records verbatim from the session transcript as
+[coordinator.md](.agents/skills/project-commit/references/coordinator.md)
+describes. Director grants of the `ontology` and `memory` owners also accept a
+Claude Code observation of one host `ListAgents` call; make it with
+`tools/claude_code_receipts.py observation`. Owner steps after the review keep
+their own gates above.
+
+Never fabricate, relabel or hand-write a receipt, and never present a Claude
+agent result as a Codex receipt. When a step needs a Codex receipt, stop at that
+gate and tell the user. They can run that step in Codex. Read-only status, list,
+show and validate commands, and all skills without these gates, work normally in
+Claude Code.
 
 ## Claude Code specifics
 

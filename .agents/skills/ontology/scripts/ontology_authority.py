@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 import importlib.util
+import re
 import sys
 from ontology_core import (OntologyError, safe_path, read_json, read_bytes, decode_json, sha256, canonical_bytes, require, exact, digest)
 
@@ -77,6 +78,48 @@ def review_binding(current):
             "review_sha256": current["head"]["review_sha256"]}
 
 
+CLAUDE_CODE = "claude-code"
+CLAUDE_CODE_LIST_AGENTS = "claude-code.list-agents"
+CLAUDE_CODE_HOST = "/root"
+_CLAUDE_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+_CLAUDE_TOOL_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
+
+
+def _claude_time(value):
+    require(isinstance(value, str) and value.endswith("Z"), "native_receipt", "Claude Code record times are UTC with Z.")
+    try:
+        return datetime.fromisoformat(value[:-1] + "+00:00")
+    except ValueError as exc:
+        raise OntologyError("native_receipt", "Claude Code record time is not ISO 8601.") from exc
+
+
+def validate_claude_code_observation(grant, observed):
+    """Claude Code host evidence: fields copied verbatim from one ListAgents call and
+    its result in the host session transcript, plus SHA-256 of both raw JSONL lines.
+    The host session acts as the Director `/root`; Task managers need Codex receipts."""
+    native = grant["native_receipt"]
+    exact(native, ("runtime", "tool", "session_id", "tool_use", "tool_result", "records_sha256"))
+    use, result = native["tool_use"], native["tool_result"]
+    exact(use, ("uuid", "id", "name", "timestamp", "isSidechain"))
+    exact(result, ("uuid", "sourceToolAssistantUUID", "tool_use_id", "timestamp", "isSidechain"))
+    require(native["runtime"] == CLAUDE_CODE and native["tool"] == CLAUDE_CODE_LIST_AGENTS
+            and isinstance(native["session_id"], str) and _CLAUDE_UUID.fullmatch(native["session_id"])
+            and isinstance(use["uuid"], str) and _CLAUDE_UUID.fullmatch(use["uuid"])
+            and isinstance(result["uuid"], str) and _CLAUDE_UUID.fullmatch(result["uuid"]) and use["uuid"] != result["uuid"]
+            and isinstance(use["id"], str) and _CLAUDE_TOOL_ID.fullmatch(use["id"]) and use["name"] == "ListAgents"
+            and result["tool_use_id"] == use["id"] and result["sourceToolAssistantUUID"] == use["uuid"]
+            and use["isSidechain"] is False and result["isSidechain"] is False,
+            "native_receipt", "Use one actual host-session Claude Code ListAgents call and its result.")
+    records = native["records_sha256"]
+    require(isinstance(records, list) and len(records) == 2 and records[0] != records[1], "native_receipt", "Bind the two raw transcript lines.")
+    for value in records:
+        digest(value)
+    called, returned = _claude_time(use["timestamp"]), _claude_time(result["timestamp"])
+    require(called <= returned and observed == returned, "native_receipt", "observed_at must be the recorded time of the ListAgents result.")
+    require(grant["actor_kind"] == "director" and grant["actor_id"] == CLAUDE_CODE_HOST, "publisher_forbidden",
+            "A Claude Code observation shows the host session, which acts only as the Director /root.")
+
+
 def validate_native_observation(grant, *, now=None, native_helper=None):
     """Shared current native evidence gate, also usable by separately scoped setup."""
     require(grant.get("actor_kind") in {"director", "manager"} and isinstance(grant.get("actor_id"), str)
@@ -88,6 +131,9 @@ def validate_native_observation(grant, *, now=None, native_helper=None):
     except (ValueError, TypeError, AttributeError, KeyError):
         valid = False
     require(valid, "grant_expired", "A current native observation and grant lasting at most five minutes are required.")
+    if grant.get('schema_version') != 3 and isinstance(grant.get("native_receipt"), dict) and "runtime" in grant["native_receipt"]:
+        validate_claude_code_observation(grant, observed)
+        return grant
     if grant.get('schema_version') == 3:
         native = native_helper
         require(native is not None and grant.get('actor_kind') == 'manager' and grant.get('controller_origin') == 'curator', 'publisher_forbidden', 'Native Curator grant requires protected live manager context.')

@@ -1,0 +1,61 @@
+test_actual_family_matrix (test_guarded_dispatch.GuardedDispatchTests.test_actual_family_matrix) ... 
+  test_actual_family_matrix (test_guarded_dispatch.GuardedDispatchTests.test_actual_family_matrix) (family='setup') ... ERROR
+test_actual_under_lock_context_changes_block_each_family (test_guarded_dispatch.GuardedDispatchTests.test_actual_under_lock_context_changes_block_each_family) ... 
+  test_actual_under_lock_context_changes_block_each_family (test_guarded_dispatch.GuardedDispatchTests.test_actual_under_lock_context_changes_block_each_family) (family='setup') ... FAIL
+test_every_declared_public_boundary_rejects_without_backend (test_guarded_dispatch.GuardedDispatchTests.test_every_declared_public_boundary_rejects_without_backend) ... ok
+
+======================================================================
+ERROR: test_actual_family_matrix (test_guarded_dispatch.GuardedDispatchTests.test_actual_family_matrix) (family='setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_guarded_dispatch.py", line 262, in test_actual_family_matrix
+    receipt = call()
+              ^^^^^^
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_guarded_dispatch.py", line 149, in <lambda>
+    call = lambda: module.run_initialization(**args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 2996, in guarded
+    return module.dispatch(lambda: function(*args, **kwargs), family, function.__name__, selected_root, arguments, targets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/.agents/skills/ontology/scripts/ontology_guards.py", line 1138, in dispatch
+    return decision.finish(function())
+                           ^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 2996, in <lambda>
+    return module.dispatch(lambda: function(*args, **kwargs), family, function.__name__, selected_root, arguments, targets)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 2867, in run_initialization
+    record = _run_initialization_base(**arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 2684, in _run_initialization_base
+    proposed_all, sources, original = source_snapshot(depot, skill, identity, contract=contract,
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 833, in source_snapshot
+    original, origins, versions, renderer, policy = template_sources(depot, contract=contract)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 686, in template_sources
+    validate_learning_sources(template, copied)
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 745, in validate_learning_sources
+    check_memory_inspectors(files)
+  File "/private/tmp/claude-501/s/287813491190/scratchpad/takeover-guard/tmp/tmp4v87t6v5/Sys4AI/SKILLS-depo/init-new-project/scripts/init_new_project.py", line 765, in check_memory_inspectors
+    raise InitializationError("unknown memory inspector preserved without execution: " + name)
+guard_setup_owner.InitializationError: unknown memory inspector preserved without execution: .agents/skills/memory/scripts/memory_core.py
+
+======================================================================
+FAIL: test_actual_under_lock_context_changes_block_each_family (test_guarded_dispatch.GuardedDispatchTests.test_actual_under_lock_context_changes_block_each_family) (family='setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Volumes/P-SSD/AngryOwl/Sys4AI/Projects/Sys4AI-The-AEther-Flow/.agents/skills/ontology/tests/test_guarded_dispatch.py", line 311, in test_actual_under_lock_context_changes_block_each_family
+    self.assertEqual(changed, [True], str(rejected.exception))
+AssertionError: Lists differ: [] != [True]
+
+Second list contains 1 additional elements.
+First extra element 0:
+True
+
+- []
++ [True] : unknown memory inspector preserved without execution: .agents/skills/memory/scripts/memory_core.py
+
+----------------------------------------------------------------------
+Ran 3 tests in 72.933s
+
+FAILED (failures=1, errors=1)

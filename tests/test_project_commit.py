@@ -859,6 +859,100 @@ print(json.dumps({"status": "current", "checkpoint": args.checkpoint,
         self.write(ROLE_FILES[0], "# A different role artifact\n")
         self.assertEqual(self.deliver(reserved, actor)["code"], "review_stale")
 
+    # Claude Code receipts: synthetic records shaped like the observed harness transcript
+    # lines (TASK-026). They are fixtures and claim no actual launch.
+    def claude_launch(self, token, *, name=None, runtime="claude-code"):
+        description = (name or "knowledge_" + token) + " review"
+        use = {"type": "assistant", "uuid": "u-launch", "sessionId": "fixture-session",
+               "timestamp": "2026-12-08T00:00:01.000Z",
+               "message": {"content": [{"type": "tool_use", "id": "toolu_fixture", "name": "Agent",
+                                        "input": {"description": description, "subagent_type": "general-purpose",
+                                                  "prompt": "Fixture."}}]}}
+        result = {"type": "user", "uuid": "u-result", "sessionId": "fixture-session",
+                  "sourceToolAssistantUUID": "u-launch", "timestamp": "2026-12-08T00:00:02.000Z",
+                  "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_fixture",
+                                           "content": [{"type": "text", "text": "Async agent launched."}]}]},
+                  "toolUseResult": {"isAsync": True, "status": "async_launched", "agentId": "afixture0001",
+                                    "description": description}}
+        return self.json_file("claude-launch.json", {"runtime": runtime, "tool": "claude-code.agent-launch",
+                                                     "tool_use": use, "tool_result": result})
+
+    def claude_completion(self, final, *, agent="afixture0001"):
+        note = {"type": "queue-operation", "operation": "enqueue", "sessionId": "fixture-session",
+                "timestamp": "2026-12-08T00:00:09.000Z",
+                "content": f"<task-notification>\n<task-id>{agent}</task-id>\n<tool-use-id>toolu_fixture</tool-use-id>\n"
+                           "<status>completed</status>\n</task-notification>"}
+        back = {"type": "queue-operation", "operation": "enqueue", "sessionId": "fixture-session",
+                "timestamp": "2026-12-08T00:00:08.000Z",
+                "content": f'<agent-message from="{agent}">\n  {final}\n</agent-message>'}
+        return self.json_file("claude-completed.json", {"runtime": "claude-code", "tool": "claude-code.agent-completion",
+                                                        "notification": note, "handback": back})
+
+    def start_claude_review(self, source, *, name=None):
+        reserved = self.call("next-review", status="review_reserved")
+        self.assertEqual(reserved["packet"]["source"], source)
+        token = reserved["token"]
+        actor = "/root/claude_code/knowledge_" + token
+        reads = self.json_file("reads.json", {"actor": actor, "role_files": {
+            path: reserved["packet"]["context_files"][path] for path in ROLE_FILES}})
+        result = self.call("reviewer-start", source, "--token", token, "--receipt", self.claude_launch(token, name=name),
+                           "--role-reads", reads)
+        return reserved, actor, result
+
+    def deliver_claude(self, reserved, actor, *, bind=True, agent="afixture0001"):
+        source, token = reserved["packet"]["source"], reserved["token"]
+        subjects = [{"id": "editorial", "scope": "Fixture wording only", "paths": reserved["packet"]["paths"],
+                     "evidence": [], "memory": {"decision": "none", "reason": "No durable finding."},
+                     "ontology": {"decision": "none", "reason": "Meaning stayed the same."},
+                     "wiki": {"decision": "none", "reason": "No generator input changed."}}]
+        decision = self.json_file("decision.json", {"source": source, "packet_sha256": reserved["packet_sha256"],
+                                                    "actor": actor, "subjects": subjects})
+        final = f"decision_sha256: {digest(Path(decision).read_bytes())}" if bind else "No exact output."
+        return self.call("record-review", source, "--token", token, "--receipt",
+                         self.claude_completion(final, agent=agent), "--decision", decision)
+
+    def test_claude_code_receipts_bind_the_reserved_reviewer_and_decision(self):
+        source = self.direct_commit("editorial.md", "Editorial correction\n")
+        self.begin()
+        reserved, actor, started = self.start_claude_review(source)
+        self.assertEqual((started["status"], started["actor"]), ("review_running", actor))
+        self.assertEqual(self.deliver_claude(reserved, actor)["status"], "review_recorded")
+        self.assertEqual(self.call("advance", source)["status"], "complete")
+
+    def test_claude_code_launch_rejects_another_reviewer_name(self):
+        source = self.direct_commit("editorial.md", "Editorial correction\n")
+        self.begin()
+        _, _, started = self.start_claude_review(source, name="knowledge_other")
+        self.assertEqual(started["code"], "native_receipt")
+
+    def test_claude_code_completion_must_cite_the_delivered_decision_and_launch(self):
+        source = self.direct_commit("editorial.md", "Editorial correction\n")
+        self.begin()
+        reserved, actor, _ = self.start_claude_review(source)
+        self.assertEqual(self.deliver_claude(reserved, actor, bind=False)["code"], "review_delivery_unbound")
+        self.assertEqual(self.deliver_claude(reserved, actor, agent="aother0002")["code"], "review_running")
+        self.assertEqual(self.deliver_claude(reserved, actor)["status"], "review_recorded")
+
+    def test_claude_code_declared_runtime_must_match_the_receipt_structure(self):
+        source = self.direct_commit("editorial.md", "Editorial correction\n")
+        self.begin()
+        reserved = self.call("next-review", status="review_reserved")
+        token = reserved["token"]
+        codex_shape = self.json_file("mixed.json", {"runtime": "claude-code", "tool": "collaboration.spawn_agent",
+                                                    "result": {"task_name": "/root/claude_code/knowledge_" + token}})
+        reads = self.json_file("reads.json", {"actor": "/root/claude_code/knowledge_" + token, "role_files": {
+            path: reserved["packet"]["context_files"][path] for path in ROLE_FILES}})
+        self.assertEqual(self.call("reviewer-start", source, "--token", token, "--receipt", codex_shape,
+                                   "--role-reads", reads)["code"], "receipt_runtime")
+        relabelled = self.claude_launch(token, runtime="codex")
+        self.assertEqual(self.call("reviewer-start", source, "--token", token, "--receipt", relabelled,
+                                   "--role-reads", reads)["code"], "receipt_runtime")
+        reserved, actor = self.start_review(source)
+        final = "decision_sha256: " + "0" * 64
+        self.assertEqual(self.call("record-review", source, "--token", reserved["token"], "--receipt",
+                                   self.claude_completion(final), "--decision",
+                                   self.json_file("decision.json", {}))["code"], "receipt_runtime")
+
     def test_empty_stage_catches_an_existing_terminal_commit(self):
         self.assertEqual(self.begin()["sources"], [])
         source = self.direct_commit("editorial.md", "Committed independently\n")

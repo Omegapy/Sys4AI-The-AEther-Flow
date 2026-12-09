@@ -23,7 +23,9 @@ For an existing record, reopen it and use its actual prior SHA256 instead of
 null. The grant's `reviewed_records` binds the same path, post-hash and
 `expected_sha256`. Bind `config_sha256` to the actual `memory.yaml` bytes.
 Save the actual current native roster receipt with a validity window of at
-most five minutes. These fields record inspected authority; do not invent a
+most five minutes. A Director in Claude Code saves instead the observation that
+`tools/claude_code_receipts.py observation` copies from one host `ListAgents`
+call; `observed_at` is that result's recorded time. These fields record inspected authority; do not invent a
 native receipt or treat this example as permission to publish.
 
 The grant's `actor_kind` is `director` or `manager`. Director scope comes from
