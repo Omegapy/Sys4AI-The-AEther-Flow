@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-task-history-guard-capacity-20261209.json",
+    "sha256": "650a54487251dedba7bb5c78ca9e6a155766f7f33b3ef1ae40226749833d261d"
+  },
+  "operation_id": "MEMOP-task-history-guard-capacity-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-DB548CD3.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Guarded ontology owner operations in this project that fail with guard_resource_limit as Task histories grow.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"Full-project ontology guard checks count retained Task-history paths against their own 16,000-path limit, separate from the 10,000-path and 128 MiB limits.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-09T17:15:46.660026+00:00\",\n  \"id\": \"MEM-20261209-DB548CD3\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Observed in one plan-update replay for the 2026-12-04 repair, with 11,919 Task paths; about 4,000 paths of headroom remain.\",\n    \"A higher limit needs the guard-repair owner, a Director grant and qualification; this note authorizes no repair.\"\n  ],\n  \"modified\": \"2026-12-09T17:15:46.660026+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T17:15:46.660026+00:00\",\n    \"operation_id\": \"MEMOP-task-history-guard-capacity-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:28-31\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_guards.py\",\n      \"sha256\": \"9143a9feca8ccf2aa8fbc3a65c993e9f79d6ae89aecc9e3d16353489a227a52e\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"json:/original_plan_update\",\n      \"path\": \"Verification/gr-recovery-task-history-capacity/16000/candidate-verification.json\",\n      \"sha256\": \"86c25516aae120b3ac742aadc47e7da865459399a94732ba911fa72bd7d2160f\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"json:/candidate_plan_update\",\n      \"path\": \"Verification/gr-recovery-task-history-capacity/16000/candidate-verification.json\",\n      \"sha256\": \"86c25516aae120b3ac742aadc47e7da865459399a94732ba911fa72bd7d2160f\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"json:/fixture_boundaries\",\n      \"path\": \"Verification/gr-recovery-task-history-capacity/16000/candidate-verification.json\",\n      \"sha256\": \"86c25516aae120b3ac742aadc47e7da865459399a94732ba911fa72bd7d2160f\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"json:/retained_limits\",\n      \"path\": \"Verification/gr-recovery-task-history-capacity/16000/qualification.json\",\n      \"sha256\": \"deee85ddf28c1a6b2d7f07de03c7edbed3b9c477d79739403ca77f4aa223e030\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"Check the Task-history guard limit when a guarded operation fails on size\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nFull-project ontology guard checks walk the retained Task histories as well as the selected inputs. The guard counts those paths against `MAX_TASK_CONTEXT_PATHS`, separate from the 10,000-path inventory limit and the 128 MiB byte limit. With 11,919 Task paths, the 12,000-path engine rejected a plan update with `guard_resource_limit` at 12,000 visited paths. The 16,000-path engine accepted the same update at 12,002. A synthetic fixture accepted 16,000 Task-context paths, rejected 16,001 and kept the 10,000-path limit.\n\n## Lesson and applicability\n\nWhen a guarded owner operation fails with `guard_resource_limit` as Task histories grow, count the retained Task-history paths against this limit before suspecting the ordinary limits. Repair through the existing guard-repair owner with exact boundary and one-over tests.\n\n## Improvement disposition\n\nUse as contextual recall when a guard rejects a large project. The repair left about 4,000 paths of headroom, so expect a recurrence as Tasks accumulate.\n\n## Validation and follow-up\n\nReopen `.agents/skills/ontology/scripts/ontology_guards.py` for the current limit. Compare a fresh Task-history path count with it before planning a repair.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-DB548CD3.md",
+        "reviewed_record_sha256": "aab7dfab4e41965df0a8595b852491fe5e40e916edb7affbb4f9aa24b0f3ee9d"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-task-history-guard-capacity-20261209",
+    "reason": "Knowledge review of source e94dd2bbeb (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "06ac7f9409193647ebd81e667446a890f00d1f52ffe9792752eec827f0d219eb",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-task-history-guard-capacity-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-task-history-guard-capacity-20261209",
+    "reason": "Knowledge review of source e94dd2bbeb (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-DB548CD3.md",
+        "sha256": "aab7dfab4e41965df0a8595b852491fe5e40e916edb7affbb4f9aa24b0f3ee9d",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
