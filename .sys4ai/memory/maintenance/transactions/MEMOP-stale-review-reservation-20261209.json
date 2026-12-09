@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-stale-review-reservation-20261209.json",
+    "sha256": "f29baf10ada54cc7586e5100d1ca989aa7ef506cdabb184a527fddd98342c138"
+  },
+  "operation_id": "MEMOP-stale-review-reservation-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-EA261EF7.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Diagnosing a review_stale refusal or a review queue stuck on one reservation.\",\n    \"Planning a change to Roles/knowledge-curator or the bound policies while knowledge reviews are pending.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"A knowledge-review reservation binds the frozen packet and the role and policy files it lists. When those inputs change before a decision is recorded, next-review retires the reservation into retired_reviews with its token and actor and reserves the source again under the current inputs; the old token no longer leases, so the old reviewer's result cannot be recorded. A reservation that is current or already decided is kept.\"\n  },\n  \"confidence\": \"medium\",\n  \"created\": \"2026-12-09T21:15:17.119677+00:00\",\n  \"id\": \"MEM-20261209-EA261EF7\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: the fixture tests are synthetic and claim no actual run.\",\n    \"The stuck review that motivated the change is named only in the commit message, which keeps no result evidence for it.\"\n  ],\n  \"modified\": \"2026-12-09T21:15:17.119677+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T21:15:17.119677+00:00\",\n    \"operation_id\": \"MEMOP-stale-review-reservation-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:1-4\",\n      \"path\": \"tests/test_project_commit_stale_reservation.py\",\n      \"sha256\": \"36ca92f5b7d3eca3189af48d72e05f691f2e15435df7e221d6ff9a7383d7a591\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:23-42\",\n      \"path\": \"tests/test_project_commit_stale_reservation.py\",\n      \"sha256\": \"36ca92f5b7d3eca3189af48d72e05f691f2e15435df7e221d6ff9a7383d7a591\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:44-54\",\n      \"path\": \"tests/test_project_commit_stale_reservation.py\",\n      \"sha256\": \"36ca92f5b7d3eca3189af48d72e05f691f2e15435df7e221d6ff9a7383d7a591\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"A role or policy edit retires an undecided knowledge review\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nA knowledge-review decision binds the exact frozen packet, including the knowledge-curator role files and the policies it lists, so a reservation whose inputs changed can never record a decision. Before commit 521dbafe2a, `next-review` re-verified the same stale reservation on every call and the queue could not move. The commit retires such a reservation: it moves the token, packet digest and actor to `retired_reviews` and reserves the source again under the current inputs. The fixture tests show a policy edit retiring an undecided reservation, a fresh token being issued, the retired token no longer leasing, and a current or already recorded reservation being kept.\n\n## Lesson and applicability\n\nAn edit to `Roles/knowledge-curator/` or to a bound policy invalidates every undecided review reservation. Let `next-review` retire and reserve it again, and launch a new reviewer with the new token; a result from the old reviewer will not be accepted. To avoid repeated work, land such edits when no review is in flight.\n\n## Improvement disposition\n\nUse as contextual recall when a review reports `review_stale`, when the queue stops on one source, or before landing role or policy rewrites.\n\n## Validation and follow-up\n\nRun the stale-reservation tests to observe the behavior. Check `retired_reviews` in the commit workflow state to see which reservations were dropped.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-EA261EF7.md",
+        "reviewed_record_sha256": "4de6d98e518f1a744040c47b8f882c8194418c66459d679ba4e4d7935d2dff84"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-stale-review-reservation-20261209",
+    "reason": "Knowledge review of source 521dbafe2a (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "632c684df2046a1706c19220cdbe0cf279c3fc20be1b588a7a2efb19b14597d0",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-stale-review-reservation-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-stale-review-reservation-20261209",
+    "reason": "Knowledge review of source 521dbafe2a (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-EA261EF7.md",
+        "sha256": "4de6d98e518f1a744040c47b8f882c8194418c66459d679ba4e4d7935d2dff84",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
