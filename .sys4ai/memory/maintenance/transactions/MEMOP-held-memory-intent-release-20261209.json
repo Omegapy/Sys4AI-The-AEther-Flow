@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-held-memory-intent-release-20261209.json",
+    "sha256": "21a1120ad9c65d915dfba517ecf0bd57d214921f23ba5a10780f0c5390c78d5b"
+  },
+  "operation_id": "MEMOP-held-memory-intent-release-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-B1C0BBD6.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Diagnosing a refused or held memory step in a commit-stage knowledge review.\",\n    \"Correcting a reviewed memory payload after the memory owner refused it, for example with evidence_unqualified.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"The commit workflow releases a held memory capture intent when the reviewed payload changed, the intent is still started with no recorded change, and the memory owner wrote no transaction journal for its operation ID; once the journal exists, only exact-payload owner recovery applies.\"\n  },\n  \"confidence\": \"medium\",\n  \"created\": \"2026-12-09T19:52:34.854831+00:00\",\n  \"id\": \"MEM-20261209-B1C0BBD6\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: the source adds tests but retains no run receipt, and the owner-backed test skips without the installed owner packages.\",\n    \"The coordinator contract does not name the released_actions record.\"\n  ],\n  \"modified\": \"2026-12-09T19:52:34.854831+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T19:52:34.854831+00:00\",\n    \"operation_id\": \"MEMOP-held-memory-intent-release-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:1-4\",\n      \"path\": \"tests/test_project_commit_memory_release.py\",\n      \"sha256\": \"bdd049bcb2e1e139423536b7da386605763a9fe2d134d43845cc8c7d65f1b420\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:33-69\",\n      \"path\": \"tests/test_project_commit_memory_release.py\",\n      \"sha256\": \"bdd049bcb2e1e139423536b7da386605763a9fe2d134d43845cc8c7d65f1b420\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:72-107\",\n      \"path\": \"tests/test_project_commit_memory_release.py\",\n      \"sha256\": \"bdd049bcb2e1e139423536b7da386605763a9fe2d134d43845cc8c7d65f1b420\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:232-245\",\n      \"path\": \".agents/skills/memory/scripts/memory_recovery.py\",\n      \"sha256\": \"4a288ac8aaa33e1055f0ef878e90726df6d808385781c9f6a7b0e76be8ae2005\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"A refused memory payload can be corrected before the owner starts\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nBefore commit 49fbfc359d, a held memory capture intent refused any changed payload with `owner_action_changed`, so a reviewed payload that the memory owner rejected left the review's memory step stuck. The memory owner validates a payload before it writes its transaction journal, so a refused capture starts nothing. The commit now releases the held intent when the reviewed payload differs, the intent is still `started` with no recorded change, and no owner journal exists for its operation ID. The released binding stays in the review row under `released_actions`. The release-rule tests and the owner-backed test cover these conditions.\n\n## Lesson and applicability\n\nWhen a memory step is held after the owner refused a payload, correct the payload and capture again, even with the same operation ID. When the owner journal for that operation exists, the release does not apply: recover with the exact recorded payload through the memory owner.\n\n## Improvement disposition\n\nUse as contextual recall when a commit-stage memory step reports `owner_action_changed` or a refused payload.\n\n## Validation and follow-up\n\nCheck for the owner's transaction journal before assuming the release applies. Run the owner-backed test with the installed owner packages to observe the behavior.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-B1C0BBD6.md",
+        "reviewed_record_sha256": "5211300116e67242534db7ff9324885ddca779abbd5d38234cc7755ae69c4771"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-held-memory-intent-release-20261209",
+    "reason": "Knowledge review of source 49fbfc359d (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "df68817b6eea4a3219dc4c53f5ad38002375d4c9b1135bff0d8dfac2780b5745",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-held-memory-intent-release-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-held-memory-intent-release-20261209",
+    "reason": "Knowledge review of source 49fbfc359d (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-B1C0BBD6.md",
+        "sha256": "5211300116e67242534db7ff9324885ddca779abbd5d38234cc7755ae69c4771",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
