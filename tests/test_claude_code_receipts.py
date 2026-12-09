@@ -1,4 +1,7 @@
-"""tools/claude_code_receipts.py copies host ListAgents observations the owners accept."""
+"""Claude Code receipts: host ListAgents observations the owners accept, and reviewer completions.
+
+Records here are synthetic fixtures shaped like observed harness transcript lines; they claim no actual run.
+"""
 from __future__ import annotations
 
 from datetime import datetime
@@ -21,6 +24,9 @@ def load(name, path):
 
 
 receipts = load("claude_code_receipts", "tools/claude_code_receipts.py")
+sys.path.insert(0, str(ROOT / ".agents/skills/project-commit/scripts"))
+import project_commit_receipts as review_receipts  # noqa: E402
+from project_commit_git import Hold  # noqa: E402
 SESSION = "11111111-2222-4333-8444-555555555555"
 
 
@@ -77,6 +83,86 @@ class ClaudeCodeReceiptToolTests(unittest.TestCase):
         finally:
             sys.path.remove(str(ROOT / ".agents/skills/ontology/scripts"))
             sys.path.remove(str(ROOT / ".agents/skills/memory/scripts"))
+
+
+AGENT = "afixture0001"
+
+
+def stamp(seconds):
+    return f"2026-12-09T02:00:{seconds:02d}.000Z"
+
+
+def launch():
+    use = {"type": "assistant", "uuid": "u-launch", "sessionId": SESSION, "timestamp": stamp(1), "isSidechain": False,
+           "message": {"content": [{"type": "tool_use", "id": "toolu_launch", "name": "Agent",
+                                    "input": {"description": "knowledge_t1 review", "prompt": "Fixture."}}]}}
+    done = {"type": "user", "uuid": "u-launched", "sessionId": SESSION, "sourceToolAssistantUUID": "u-launch",
+            "timestamp": stamp(2), "isSidechain": False,
+            "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_launch", "content": "Launched."}]},
+            "toolUseResult": {"status": "async_launched", "agentId": AGENT, "description": "knowledge_t1 review"}}
+    return {"runtime": "claude-code", "tool": "claude-code.agent-launch", "tool_use": use, "tool_result": done}
+
+
+def resume(at=10, *, to=AGENT, resumed=AGENT, name="SendMessage", success=True, sidechain=False):
+    use = {"type": "assistant", "uuid": "u-resume", "sessionId": SESSION, "timestamp": stamp(at), "isSidechain": sidechain,
+           "message": {"content": [{"type": "tool_use", "id": "toolu_resume", "name": name,
+                                    "input": {"to": to, "message": "Revise the decision."}}]}}
+    done = {"type": "user", "uuid": "u-resumed", "sessionId": SESSION, "sourceToolAssistantUUID": "u-resume",
+            "timestamp": stamp(at + 1), "isSidechain": sidechain,
+            "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_resume", "content": "Resuming."}]},
+            "toolUseResult": {"success": success, "resumedAgentId": resumed}}
+    return {"tool_use": use, "tool_result": done}
+
+
+def completion(use_id, at, extra=None):
+    note = {"type": "queue-operation", "operation": "enqueue", "sessionId": SESSION, "timestamp": stamp(at + 1),
+            "content": f"<task-notification>\n<task-id>{AGENT}</task-id>\n<tool-use-id>{use_id}</tool-use-id>\n"
+                       "<status>completed</status>\n</task-notification>"}
+    back = {"type": "queue-operation", "operation": "enqueue", "sessionId": SESSION, "timestamp": stamp(at),
+            "content": f'<agent-message from="{AGENT}">\n  decision_sha256: fixture\n</agent-message>'}
+    return {"runtime": "claude-code", "tool": "claude-code.agent-completion", "notification": note, "handback": back,
+            **(extra or {})}
+
+
+class ResumedCompletionTests(unittest.TestCase):
+    actor = "/root/claude_code/knowledge_t1"
+
+    def observe(self, value):
+        return review_receipts.completion_observation(value, launch(), self.actor)
+
+    def refused(self, value):
+        with self.assertRaises(Hold) as caught:
+            self.observe(value)
+        return caught.exception.result["code"]
+
+    def test_the_first_completion_binds_the_launch(self):
+        observed = self.observe(completion("toolu_launch", 5))
+        self.assertEqual((observed["agent_id"], observed["agent_name"]), (AGENT, self.actor))
+
+    def test_a_resumed_completion_binds_through_its_exact_resume(self):
+        observed = self.observe(completion("toolu_resume", 20, {"resume": resume()}))
+        self.assertIn("decision_sha256", observed["agent_status"]["completed"])
+
+    def test_a_resumed_completion_needs_its_resume_records(self):
+        self.assertEqual(self.refused(completion("toolu_resume", 20)), "review_running")
+        self.assertEqual(self.refused(completion("toolu_launch", 20, {"resume": resume()})), "review_running")
+
+    def test_the_resume_must_reach_the_launched_agent(self):
+        for changed in ({"to": "aother0002"}, {"resumed": "aother0002"}, {"success": False}, {"sidechain": True}):
+            with self.subTest(changed=changed):
+                value = completion("toolu_resume", 20, {"resume": resume(**changed)})
+                self.assertEqual(self.refused(value), "review_running")
+
+    def test_the_resume_falls_between_the_launch_and_the_completion(self):
+        self.assertEqual(self.refused(completion("toolu_resume", 20, {"resume": resume(at=1)})), "review_running")
+        self.assertEqual(self.refused(completion("toolu_resume", 10, {"resume": resume(at=12)})), "review_running")
+
+    def test_only_a_sendmessage_record_can_resume(self):
+        self.assertEqual(self.refused(completion("toolu_resume", 20, {"resume": resume(name="Agent")})),
+                         "receipt_runtime")
+        malformed = completion("toolu_resume", 20, {"resume": {**resume(), "extra": {}}})
+        self.assertEqual(self.refused(malformed), "receipt_runtime")
+        self.assertEqual(self.refused(completion("toolu_launch", 5, {"other": {}})), "receipt_runtime")
 
 
 if __name__ == "__main__":

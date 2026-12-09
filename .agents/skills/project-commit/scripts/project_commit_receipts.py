@@ -71,16 +71,48 @@ def launch_inherits_settings(value):
             "The launch overrode the inherited model or reasoning effort.")
 
 
+def resume_identity(value, agent, session, launched):
+    """Return the tool_use id and time of one host SendMessage that resumed the launched agent."""
+    require(isinstance(value, dict) and set(value) == {"tool_use", "tool_result"}, STRUCTURE, STRUCTURE_TEXT)
+    use, result = value["tool_use"], value["tool_result"]
+    require(isinstance(use, dict) and isinstance(result, dict), STRUCTURE, STRUCTURE_TEXT)
+    calls = [p for p in _content(use) if isinstance(p, dict) and p.get("type") == "tool_use"]
+    require(use.get("type") == "assistant" and len(calls) == 1 and calls[0].get("name") == "SendMessage"
+            and isinstance(calls[0].get("id"), str) and isinstance(calls[0].get("input"), dict),
+            STRUCTURE, STRUCTURE_TEXT)
+    call = calls[0]
+    returned = [p for p in _content(result) if isinstance(p, dict) and p.get("type") == "tool_result"]
+    info = result.get("toolUseResult")
+    times = [r.get("timestamp") for r in (use, result)]
+    require(result.get("type") == "user" and len(returned) == 1 and returned[0].get("tool_use_id") == call["id"]
+            and isinstance(use.get("uuid"), str) and result.get("sourceToolAssistantUUID") == use["uuid"]
+            and use.get("sessionId") == session and result.get("sessionId") == session
+            and not use.get("isSidechain") and not result.get("isSidechain")
+            and call["input"].get("to") == agent
+            and isinstance(info, dict) and info.get("success") is True and info.get("resumedAgentId") == agent
+            and all(isinstance(t, str) for t in times) and min(times) > launched,
+            "review_running", "The completion follows no observed resume of the launched agent.")
+    return call["id"], max(times)
+
+
 def completion_observation(value, launch, actor):
-    """Bind a Claude Code completion to the recorded launch; return the observed completion."""
+    """Bind a Claude Code completion to the recorded launch; return the observed completion.
+
+    After a host SendMessage resumes the launched agent, its notification cites that call. The
+    receipt then adds `resume`, the verbatim SendMessage call and result records.
+    """
+    fields = {"runtime", "tool", "notification", "handback"}
     require(value.get("runtime") == RUNTIME and value.get("tool") == COMPLETION
-            and set(value) == {"runtime", "tool", "notification", "handback"}, STRUCTURE, STRUCTURE_TEXT)
+            and set(value) in (fields, fields | {"resume"}), STRUCTURE, STRUCTURE_TEXT)
     note, back = value["notification"], value["handback"]
     require(all(isinstance(r, dict) and r.get("type") == "queue-operation" and r.get("operation") == "enqueue"
                 and isinstance(r.get("content"), str) and isinstance(r.get("timestamp"), str) for r in (note, back)),
             STRUCTURE, STRUCTURE_TEXT)
     use_id, agent, _, session = launch_identity(launch)
     started = max(launch["tool_use"].get("timestamp") or "", launch["tool_result"].get("timestamp") or "")
+    if "resume" in value:
+        require(bool(started), "review_running", "The launched reviewer has no observed native completion.")
+        use_id, started = resume_identity(value["resume"], agent, session, started)
     text = note["content"]
     require(note.get("sessionId") == session and back.get("sessionId") == session
             and _tag(text, "task-id") == agent and _tag(text, "tool-use-id") == use_id
