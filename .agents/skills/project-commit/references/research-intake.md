@@ -110,8 +110,7 @@ manager, the actual current native roster and the validity interval. A manager
 also supplies the current Task binding. The coordinator checks the selected
 source and latest review, reuses owner receipts and verifies the generated
 pages. A held result identifies the pending operation or finding. Repeat
-the same command after that owner resolves the hold. For bounded session continuation, follow the
-[Curator session contract](../../curate/references/session-maintenance.md).
+the same command after that owner resolves the hold.
 
 The memory owner can reuse an exact current note or completed Task memory
 receipt. A separate reviewed memory capture may use `--action FILE` with an

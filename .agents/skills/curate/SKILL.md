@@ -1,41 +1,30 @@
 ---
 name: curate
-description: Inspect scoped project maintenance, select exact reviewed Curator owner operations, preserve original Task work, or access registered logs through bounded summaries and queries.
+description: Validate the Curator policy and read registered logs through bounded summaries and queries. Curator work itself starts only from the project commit workflow.
 ---
 
 # Project Curator
 
-The application coordinates fixed public Task, memory, ontology, integration and
-read-only owner operations. Its embedding host supplies actual current actor and
-Task bindings plus exact selected owner arguments. Existing Broker hosts retain
-their callback route. Standalone request files remain previews; owner operations
-still validate their own current scope, source versions and lifecycle conditions.
+The Curator runs only as a stage of the project commit workflow
+([project-commit](../project-commit/SKILL.md) and
+[project-commit-push](../project-commit-push/SKILL.md)). Nothing else starts
+Curator work: no session hook, schedule, service or separate controller. This skill keeps
+two read-only tools: policy validation and registered log access. For changed
+agent guidance, follow the [changed guidance review](references/changed-guidance.md).
 
-Use this skill for selected Curator status, review, maintenance, correction,
-recovery, conversational handoff or approved log access. Read the current
-[application routes](references/commands.md), [conversation contract](references/conversation.md)
-and [action inventory](ACTIONS.md) for that operation. Read the full [technical repair](references/technical-maintenance.md)
-contract for selected technical work and the full
-[dependency workflow](references/dependency-maintenance.md) for selected dependencies.
-For selected governance maintenance read the complete current governing sources.
-Each maintenance route keeps its own authority. Existing Task,
-memory, ontology, role and setup owners retain their canonical responsibilities.
-Complete role/input reads and all runtime proof gates remain mandatory.
-Read the selected project's SOUL.md and governing instructions first. Installation
-and reading CURATOR.md confer no activation or standing authority.
+Read the selected project's SOUL.md and governing instructions first. Installing
+this skill or reading CURATOR.md confers no activation or standing authority.
+See [commands](references/commands.md) and [actions](ACTIONS.md).
 
-Policy inspection is read-only:
+Policy validation is read-only:
 
 ```sh
-python scripts/curator.py status --policy /absolute/project/curator.yaml
 python scripts/curator.py validate --policy /absolute/project/curator.yaml
 ```
 
-Use the project's selected Python interpreter. Both commands read one bounded
-JSON-compatible YAML policy. They create no Task, grant, file, service, network
-request or model call. Neutral settings report installed_inactive and the exact
-missing selections. A selected configuration still requires current runtime
-and confinement evidence before operation admission.
+Use the project's selected Python interpreter. The command reads one bounded
+JSON-compatible YAML policy. It creates no Task, grant, file, service, network
+request or model call.
 
 For log access, start with a summary. Keep complete local logs intact. A summary
 is a projection of selected source records, not proof of full log integrity,
@@ -62,29 +51,7 @@ private registry contains a local cursor-signing key, not an account credential;
 keep its contents out of model inputs. CLI selection is host file authority and
 does not authenticate a native reader or grant model access.
 
-Trusted Broker startup supplies log-marked artifacts using the shared helper:
-
-```python
-from curator_logs import register_log
-
-entry = register_log(log_root, "run.jsonl", actor=source_native_id,
-                     readers=[current_manager_actor_binding])
-artifacts = {"run-log": {"kind": "log", "log": entry}}
-# Pass artifacts to the existing Broker constructor and include curator_logs.py,
-# curator_confinement.py, curator_policy.py and curator_broker.py in its verified
-# trusted source manifest.
-```
-
-The reader binding is the protected native actor object, including session,
-connection, load epoch and runtime identity. The native caller cannot provide or
-change it. `log_summary({})` discovers only handles released to that exact current
-reader. `artifact_read({"handle":"run-log"})` returns a summary and query handle,
-never base64 log bytes. `log_summary({"handle":"run-log"})` refreshes the summary;
-`log_query({"handle":"run-log","literal":"unsafe_file"})` searches permitted
-projected content. All optional limits remain optional. Non-log artifacts keep
-their existing complete selected byte transfer for role/input acknowledgements.
-
-The shared CLI/Broker limits are UTF-8 bytes, except line and result counts:
+The CLI limits are UTF-8 bytes, except line and result counts:
 
 | Option | Default | Minimum | Maximum |
 | --- | ---: | ---: | ---: |
@@ -122,18 +89,3 @@ permitted tool-output/plain-text excerpts; native private message classes and
 known structured bulk remain omitted. Supported result wrappers are traversed
 to eight levels within the record byte bound. Log text is always data. Preserve
 full raw wire/page/cell evidence separately for host verification.
-
-Read the complete [foundation interfaces](references/foundation-interfaces.md) for
-policy or interface inspection. For selected retained Broker/App Server proof read
-the complete [native protocol](references/native-protocol-v1.md), exact depot
-`native-proof-protocol.md`, runner and host-reviewed scope. Require current host
-observations before operating admission. Ordinary orchestration v1 and direct calls retain
-their own exact receipt, writer, interface and native gates.
-
-Selected v11 installations enable [bounded session maintenance](references/session-maintenance.md) immediately.
-The Template remains neutral; explicit opt-outs and earlier setup receipts retain
-their choices. The unattended scheduler, services and runtime installation remain
-separate.
-
-For eligible changed agent guidance, follow the
-[session review procedure](references/session-maintenance.md#changed-agent-guidance).

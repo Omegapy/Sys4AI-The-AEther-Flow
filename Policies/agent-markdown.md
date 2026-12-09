@@ -80,7 +80,7 @@ and the allowed staging location.
 | Publish or recover | Use the actual owner and its supported source, renderer, exact rebind or successor. Recheck live bytes, dependent bindings and writer before applying. Keep the owner's receipt and read back the actual route. If stale or partially applied, preserve intervening work and recover or supersede the exact version through that owner. |
 
 For changed guidance, review affected readers and bindings. The
-[Curator session contract](../.agents/skills/curate/references/session-maintenance.md)
-governs bounded maintenance; exact owner scope governs application. A proposal
+[changed guidance review](../.agents/skills/curate/references/changed-guidance.md)
+governs the review; exact owner scope governs application. A proposal
 alone grants no write. An unresolved owner or interface leaves the change
 pending with the original available.

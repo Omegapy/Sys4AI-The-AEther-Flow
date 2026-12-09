@@ -166,7 +166,7 @@ Generated views use their declared owner; completed history uses owner correctio
 ### Changed agent guidance
 
 For an eligible change, follow the
-[session review procedure](../../.agents/skills/curate/references/session-maintenance.md#changed-agent-guidance).
+[changed guidance review](../../.agents/skills/curate/references/changed-guidance.md).
 Return audience, baseline digest, affected ranges and readers, proposed diff,
 verified reading-cost change, uncovered obligations and declared owner action.
 Leave held changes pending. The current owner applies any approved correction

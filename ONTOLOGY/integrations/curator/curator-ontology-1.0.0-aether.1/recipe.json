@@ -1,0 +1,71 @@
+{
+  "definitions": {
+    "process": "Project-local Curator tools for read-only policy validation and bounded registered log access. Curator review work runs only as a stage of the project commit workflow.",
+    "source-read-scope": "Selected read scope is required; inspection alone grants no execution authority."
+  },
+  "edition": "curator-ontology-1.0.0-aether.1",
+  "functions": [
+    {
+      "definition": "Validate selected policy structure without admitting or performing maintenance.",
+      "id": "validate",
+      "input": "policy",
+      "output": "validation-result",
+      "owner": "curate",
+      "prerequisite": "read-scope",
+      "scope": "selected-project",
+      "source": "actions"
+    },
+    {
+      "definition": "Register an exact permitted log source using the bounded existing log owner protocol.",
+      "id": "log-register",
+      "input": "log-selection",
+      "output": "registered-log",
+      "owner": "logs",
+      "prerequisite": "current-owner",
+      "scope": "selected-log",
+      "source": "logs"
+    },
+    {
+      "definition": "List registered log metadata within the selected bounds.",
+      "id": "log-list",
+      "input": "log-selection",
+      "output": "log-metadata",
+      "owner": "logs",
+      "prerequisite": "read-scope",
+      "scope": "selected-log",
+      "source": "logs"
+    },
+    {
+      "definition": "Read a bounded summary of a registered log while preserving full underlying logs.",
+      "id": "log-summary",
+      "input": "log-selection",
+      "output": "log-summary",
+      "owner": "logs",
+      "prerequisite": "read-scope",
+      "scope": "selected-log",
+      "source": "logs"
+    },
+    {
+      "definition": "Query bounded registered log records using exact filters and pagination.",
+      "id": "log-query",
+      "input": "log-query",
+      "output": "log-results",
+      "owner": "logs",
+      "prerequisite": "read-scope",
+      "scope": "selected-log",
+      "source": "logs"
+    }
+  ],
+  "namespace_suffix": "curator-",
+  "owners": {
+    "curate": {
+      "role": "improvement-maintenance",
+      "skill": "curate"
+    },
+    "logs": {
+      "role": "improvement-maintenance",
+      "skill": "curate"
+    }
+  },
+  "schema_version": 1
+}

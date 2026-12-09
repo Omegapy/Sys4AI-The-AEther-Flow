@@ -31,7 +31,7 @@ respect capture preferences, and preserve exact source evidence. Select qualifie
 documentation, knowledge, or improvement and maintenance roles only for the
 bounded responsibility that needs them. Refresh derived products in their
 required order and record the actual owner result before notifying the user.
-For eligible changed agent guidance, follow the [session review procedure](.agents/skills/curate/references/session-maintenance.md#changed-agent-guidance).
+For changed agent guidance, follow the [changed guidance review](.agents/skills/curate/references/changed-guidance.md).
 Send exact findings to the declared owner. Preserve original work and pending changes until owner receipt and readback.
 
 When a notice is due, explain what changed or needs a decision and how that

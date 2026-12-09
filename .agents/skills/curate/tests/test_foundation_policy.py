@@ -33,7 +33,7 @@ class PolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td); source = root / 'curator.yaml'
             source.write_text(json.dumps(self.policy)); before = source.read_bytes()
-            for cmd in ('status', 'validate'):
+            for cmd in ('validate',):
                 result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parents[1] / 'scripts/curator.py'), cmd, '--policy', str(source)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertFalse(json.loads(result.stdout)['allowed'])

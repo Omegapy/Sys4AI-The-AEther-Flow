@@ -11,6 +11,16 @@ from ontology_core import (CORE, PROJECT, CONTEXT_PATH, OntologyError, require, 
 
 EDITION = 'curator-ontology-1.0.0'
 RECIPE_ROOT = 'reference-assets/ONTOLOGY-depo/integrations/curator/1.0.0'
+RECIPE_FILES = frozenset({'recipe.json','locators.json','competency.json','contract.md'})
+# Project-local edition (PLAN-20261207-5EC9300C): the Curator runs only as a project-commit stage and
+# cites no session file. Its manifest digest is pinned here, so any recipe change needs a reviewed code
+# change. Its migration.json grants one-time ownership of the existing targets; see _migrated.
+LOCAL_EDITION = 'curator-ontology-1.0.0-aether.1'
+EDITIONS = {
+    EDITION: {'root': RECIPE_ROOT, 'files': RECIPE_FILES, 'manifest_sha256': None, 'session': True, 'migration': False},
+    LOCAL_EDITION: {'root': 'ONTOLOGY/integrations/curator/' + LOCAL_EDITION, 'files': RECIPE_FILES | {'migration.json'},
+                    'manifest_sha256': 'dd2bd32c88a7832e66347386aed315c6e31bd805d52c367197999747d6558034', 'session': False, 'migration': True},
+}
 GRAPH = 'ONTOLOGY/modules/project/curator.jsonld'
 BINDINGS = 'ONTOLOGY/bindings/curator.jsonld'
 COMPETENCY = 'ONTOLOGY/modules/project/curator-competency.json'
@@ -18,14 +28,25 @@ TARGETS = (GRAPH, BINDINGS, COMPETENCY, 'ontology.yaml')
 CONTROL = 'control_records/ontology/integrations/'
 
 
-def resources(root):
-    manifest = read_json(safe_path(root, RECIPE_ROOT + '/manifest.json'))
-    require(manifest.get('schema_version') == 1 and manifest.get('edition') == EDITION
-            and set(manifest.get('files', {})) == {'recipe.json','locators.json','competency.json','contract.md'},
+def _spec(edition):
+    require(isinstance(edition, str) and edition in EDITIONS, 'integration_recipe', 'Select a known Curator recipe edition.')
+    return EDITIONS[edition]
+
+
+def _pinned(spec, raw_manifest):
+    return spec['manifest_sha256'] is None or sha256(raw_manifest) == spec['manifest_sha256']
+
+
+def resources(root, edition=EDITION):
+    spec = _spec(edition)
+    raw_manifest = read_bytes(safe_path(root, spec['root'] + '/manifest.json'))
+    manifest = decode_json(raw_manifest)
+    require(manifest.get('schema_version') == 1 and manifest.get('edition') == edition
+            and set(manifest.get('files', {})) == spec['files'] and _pinned(spec, raw_manifest),
             'integration_recipe', 'Select the complete reviewed Curator recipe edition.')
-    result = {'manifest.json': read_bytes(safe_path(root, RECIPE_ROOT + '/manifest.json'))}
+    result = {'manifest.json': raw_manifest}
     for name, digest in manifest['files'].items():
-        raw = read_bytes(safe_path(root, RECIPE_ROOT + '/' + name))
+        raw = read_bytes(safe_path(root, spec['root'] + '/' + name))
         require(sha256(raw) == digest, 'integration_recipe_changed', 'Recipe resource differs from its manifest.', path=name)
         result[name] = raw
     return result
@@ -44,18 +65,23 @@ def source_paths(recipe_bytes):
 def render(recipe_bytes, identity, sources, canonical_inventory=()):
     """Return exact graph/binding/competency bytes and additive config selection."""
     manifest = decode_json(recipe_bytes['manifest.json'])
-    require(manifest.get('edition') == EDITION and manifest.get('schema_version') == 1
-            and set(manifest.get('files',{})) == {'recipe.json','locators.json','competency.json','contract.md'}, 'integration_recipe', 'Unsupported recipe.')
+    edition = manifest.get('edition'); spec = EDITIONS.get(edition) if isinstance(edition, str) else None
+    require(spec is not None and manifest.get('schema_version') == 1
+            and set(manifest.get('files',{})) == spec['files'] and _pinned(spec, recipe_bytes['manifest.json']), 'integration_recipe', 'Unsupported recipe.')
     require(all(sha256(recipe_bytes[name]) == digest for name,digest in manifest['files'].items()), 'integration_recipe_changed', 'Reviewed recipe bytes changed.')
     recipe, locators, matrix = [decode_json(recipe_bytes[name]) for name in ('recipe.json','locators.json','competency.json')]
-    require(recipe.get('edition') == EDITION and recipe.get('namespace_suffix') == 'curator-', 'integration_recipe', 'Unsupported semantic recipe edition.')
+    require(recipe.get('edition') == edition and recipe.get('namespace_suffix') == 'curator-', 'integration_recipe', 'Unsupported semantic recipe edition.')
+    definitions = recipe.get('definitions', {})
+    require(isinstance(definitions, dict) and all(isinstance(v, str) and v.strip() for v in definitions.values()), 'integration_recipe', 'Recipe definitions must be non-empty text.')
+    retire = _migration(recipe_bytes, edition)['retire_sources'] if spec['migration'] else []
+    require(not set(retire) & set(source_paths(recipe_bytes)), 'integration_recipe', 'A retired source cannot be selected again.')
     pid=identity['id']; ns=PROJECT+pid+':'
     require(identity['namespace'] == ns and re.fullmatch('[a-z0-9][a-z0-9-]{0,79}',pid), 'identity_mismatch','Selected integration identity is unresolved.')
     require(set(source_paths(recipe_bytes)) <= sources.keys(),'integration_source_missing','Complete finalized source bytes are required.')
     def ref(path, locator='line:1'):
         allowed_source_path(path);check_locator(sources[path],locator)
         return {'path':path,'locator':locator,'sha256':sha256(sources[path])}
-    policy=decode_json(sources['curator.yaml']);session=decode_json(sources['curator-session.yaml'])
+    policy=decode_json(sources['curator.yaml']);session=decode_json(sources['curator-session.yaml']) if spec['session'] else {'project_id':pid}
     require(policy.get('project',{}).get('id')==pid and session.get('project_id')==pid,
             'identity_mismatch','Curator policy/session identity differs from selected ontology identity.')
     require(isinstance(policy['project'].get('coordination_root'),str) and Path(policy['project']['coordination_root']).is_absolute(),
@@ -74,9 +100,9 @@ def render(recipe_bytes, identity, sources, canonical_inventory=()):
     def edge(key,subject,predicate,obj,refs):
         record('edge-'+key,'relation','Relationship','Curator '+key,'Declared relationship; current owner evidence is required before execution.',refs,
                subject=subject,predicate=predicate,object=obj)
-    general=[named[k] for k in ('charter','policy','session','actions')]
+    general=[named[k] for k in ('charter','policy','session','actions') if k!='session' or spec['session']]
     project_entity=record('project','instance','Project','Curator project '+identity['name'],identity['purpose'],[named['policy']])
-    process=record('process','instance','Capability','Curator process','Bounded project-local coordination of maintenance observations, current-owner evaluation and separately authorized execution.',general,
+    process=record('process','instance','Capability','Curator process',definitions.get('process','Bounded project-local coordination of maintenance observations, current-owner evaluation and separately authorized execution.'),general,
         scope_note='Ontology is declared knowledge. It does not create a Task, native actor, permission, service or completed outcome.')
     skill=record('skill','instance','Skill','Installed curate skill','Project-local public Curator entry point.',[ref('.agents/skills/curate/SKILL.md')])
     binding('skill',skill,[ref('.agents/skills/curate/SKILL.md')],'skill')
@@ -105,7 +131,7 @@ def render(recipe_bytes, identity, sources, canonical_inventory=()):
         for field,typ in [('input','Artifact'),('output','Artifact'),('scope','Scope'),('prerequisite','Authority')]:
             key=('scope-' if typ=='Scope' else 'source-')+f[field]
             if key not in categories:
-                categories[key]=record(key,'instance',typ,'Curator category '+f[field], (('Current bound Director or confirmed Task manager, exact current grant and applicable native owner checks are required.' if f[field] in ('current-grant','current-owner','live-actor-budget') else 'Selected read scope or configured session budget is required; inspection alone grants no execution authority.') if typ=='Authority' else 'Category of '+field+' used by Curator; no actual receipt or runtime state is asserted.'),[named[f['source']]])
+                categories[key]=record(key,'instance',typ,'Curator category '+f[field], definitions.get(key,(('Current bound Director or confirmed Task manager, exact current grant and applicable native owner checks are required.' if f[field] in ('current-grant','current-owner','live-actor-budget') else 'Selected read scope or configured session budget is required; inspection alone grants no execution authority.') if typ=='Authority' else 'Category of '+field+' used by Curator; no actual receipt or runtime state is asserted.')),[named[f['source']]])
     questions=[];ids=[f['id'] for f in recipe['functions']]
     require(len(ids)==len(set(ids)) and ids==matrix['functions'],'integration_recipe','Function inventory differs from reviewed competencies.')
     for f in recipe['functions']:
@@ -132,27 +158,42 @@ def render(recipe_bytes, identity, sources, canonical_inventory=()):
     graph=lambda items:canonical_bytes({'@context':CONTEXT_PATH,'@graph':items})
     return {'files':{GRAPH:graph(records),BINDINGS:graph(bindings),COMPETENCY:canonical_bytes({'schema_version':1,'questions':questions})},
             'additions':{'project_files':[GRAPH],'binding_files':[BINDINGS],'competency_files':[COMPETENCY],
-                         'source_allowlist':source_paths(recipe_bytes)}, 'edition':EDITION}
+                         'source_allowlist':source_paths(recipe_bytes)}, 'edition':edition, 'retire':retire}
 
 
-def selection_config(config, additions):
+def selection_config(config, additions, retire=()):
     result=copy.deepcopy(config)
+    if retire:
+        result['source_allowlist']=[path for path in result.get('source_allowlist',[]) if path not in set(retire)]
     for key,paths in additions.items():
         for path in paths:
             if path not in result.setdefault(key,[]):result[key].append(path)
     return result
 
 
-def _inputs(root):
-    recipe=resources(root)
+def _migration(recipe_bytes, edition):
+    value=decode_json(recipe_bytes['migration.json'])
+    exact(value,('schema_version','edition','from_edition','retire_sources','ownership'))
+    require(value['schema_version']==1 and value['edition']==edition and value['from_edition']==EDITION
+            and isinstance(value['retire_sources'],list) and all(isinstance(p,str) for p in value['retire_sources'])
+            and isinstance(value['ownership'],list),'integration_recipe','Unsupported Curator migration record.')
+    for row in value['ownership']:
+        exact(row,('path','sha256','evidence'))
+        require(row['path'] in TARGETS and row['path']!='ontology.yaml' and isinstance(row['evidence'],dict)
+                and row['evidence'].get('kind') in ('ontology-publication','project-setup'),'integration_recipe','Unsupported Curator migration ownership row.')
+    return value
+
+
+def _inputs(root, edition=EDITION):
+    recipe=resources(root, edition)
     return recipe,{path:read_bytes(safe_path(root,path)) for path in source_paths(recipe)}
 
 
-def _owned(root, path, digest):
+def _owned(root, path, digest, edition=EDITION):
     folder=safe_path(root,CONTROL+'receipts',must_exist=False)
     for file in sorted(folder.glob('*.json')) if folder.exists() else ():
         receipt=read_json(safe_path(root,file.relative_to(root).as_posix()))
-        if receipt.get('status')=='complete' and receipt.get('edition')==EDITION and any(c['path']==path and c['sha256']==digest for c in receipt.get('files',[])):
+        if receipt.get('status')=='complete' and isinstance(receipt.get('edition'),str) and receipt['edition'] in EDITIONS and any(c['path']==path and c['sha256']==digest for c in receipt.get('files',[])):
             intent=_intent(root,receipt.get('operation_id'))
             require(receipt.get('intent_sha256')==intent['intent_sha256'] and receipt.get('preview_sha256')==intent['preview']['preview_sha256'],
                     'receipt_conflict','Integration ownership receipt differs from its immutable accepted intent.')
@@ -198,34 +239,80 @@ def _owned(root, path, digest):
                 require(operation.get('manifest_sha256')==sha256(canonical_bytes({key:operation[key] for key in frozen})), 'receipt_conflict','Generated module ownership manifest changed.')
                 require(sha256(safe_path(root,operation['base_receipt']['path']))==operation['base_receipt']['sha256'],'receipt_conflict','Original module setup receipt changed.')
                 if path in generated and sha256(generated[path].encode())==digest and all(sha256(safe_path(root,p))==sha256(raw.encode()) for p,raw in generated.items()):return True
+    if EDITIONS[edition]['migration']:
+        return _migrated(root, path, digest, edition)
     return False
+
+
+def _edition_receipt(root, edition):
+    folder=safe_path(root,CONTROL+'receipts',must_exist=False)
+    for file in sorted(folder.glob('*.json')) if folder.exists() else ():
+        receipt=read_json(safe_path(root,file.relative_to(root).as_posix()))
+        if receipt.get('status')=='complete' and receipt.get('edition')==edition:return True
+    return False
+
+
+def _migrated(root, path, digest, edition):
+    """One-time ownership of targets that no integration receipt owns, from the edition's reviewed evidence.
+
+    Accepted only until a completed receipt of this edition exists; that receipt then owns the targets.
+    """
+    if _edition_receipt(root, edition):return False
+    migration=_migration(resources(root, edition), edition)
+    rows=[row for row in migration['ownership'] if row['path']==path and row['sha256']==digest]
+    if len(rows)!=1:return False
+    evidence=rows[0]['evidence']
+    if evidence['kind']=='ontology-publication':
+        exact(evidence,('kind','operation_id'))
+        from ontology_publication import _intent_paths,_read_intent
+        _,receipt_path,_=_intent_paths(evidence['operation_id'])
+        receipt_file=safe_path(root,receipt_path,must_exist=False)
+        if not receipt_file.exists():return False
+        receipt=read_json(receipt_file);intent=_read_intent(root,evidence['operation_id'])
+        require(receipt.get('status')=='complete' and receipt.get('operation_id')==evidence['operation_id']
+                and receipt.get('intent_sha256')==intent['intent_sha256'] and receipt.get('preview_sha256')==intent['preview']['preview_sha256'],
+                'receipt_conflict','Migration evidence receipt differs from its accepted publication intent.')
+        return (any(row.get('path')==path and row.get('sha256')==digest and row.get('state')=='committed' for row in receipt.get('files',[]))
+                and any(change['path']==path and change['sha256']==digest for change in intent['proposal']['changes']))
+    exact(evidence,('kind','setup_contract','operation_id'))
+    setup=safe_path(root,'control_records/project-setup.json',must_exist=False)
+    if not setup.exists():return False
+    value=read_json(setup);integration=value.get('curator_integration',{})
+    return (value.get('schema_version')==1 and value.get('setup_contract')==evidence['setup_contract'] and value.get('operation_id')==evidence['operation_id']
+            and value.get('status')=='completed' and value.get('completed_stages')==['assets','registration','verification'] and value.get('project_root')==str(root)
+            and value.get('identity',{}).get('project_id')==read_json(safe_path(root,'ontology.yaml'))['project']['id']
+            and integration.get('edition')==migration['from_edition'] and integration.get('mode')=='setup-generated' and integration.get('status')=='completed'
+            and integration.get('files',{}).get(path)==digest and value.get('owned_files',{}).get(path)==digest
+            and value.get('generated_files',{}).get(path,{}).get('sha256')==digest)
 
 
 def preview(root, selection):
     from ontology_publication import _root
     root=_root(root)
     exact(selection,('schema_version','operation_id','reason'),('edition',))
-    require(selection['schema_version']==1 and selection.get('edition',EDITION)==EDITION and re.fullmatch(r'ONTOP-[A-Za-z0-9-]{4,100}',selection['operation_id'] or ''),'integration_selection','Expected exact Curator integration selection.')
+    edition=selection.get('edition',EDITION)
+    require(selection['schema_version']==1 and isinstance(edition,str) and edition in EDITIONS and re.fullmatch(r'ONTOP-[A-Za-z0-9-]{4,100}',selection['operation_id'] or ''),'integration_selection','Expected exact Curator integration selection.')
     require(isinstance(selection['reason'],str) and 0<len(selection['reason'].strip())<=2000,'integration_selection','A bounded reason is required.')
-    old=load_project(root);recipe,sources=_inputs(root)
+    old=load_project(root);recipe,sources=_inputs(root,edition)
     require(decode_json(sources['curator.yaml'])['project']['coordination_root']==str(root),'identity_mismatch','Curator policy names another coordination root.')
     inventory={r['@id'] for r in old.records if not any(old.locations[r['@id']].startswith(path+'#') for path in (GRAPH,BINDINGS))}
     rendered=render(recipe,old.config['project'],sources,inventory)
-    newcfg=selection_config(old.config,rendered['additions'])
+    newcfg=selection_config(old.config,rendered['additions'],rendered['retire'])
     files={**rendered['files'],'ontology.yaml':canonical_bytes(newcfg)}
     changes=[]
     for path in TARGETS:
         target=safe_path(root,path,must_exist=False);before=sha256(target) if target.exists() else None
-        require(path=='ontology.yaml' or before is None or _owned(root,path,before),'integration_unowned','Existing reserved integration files require an exact completed owner receipt.',path=path)
+        require(path=='ontology.yaml' or before is None or _owned(root,path,before,edition),'integration_unowned','Existing reserved integration files require an exact completed owner receipt.',path=path)
         changes.append({'path':path,'expected_sha256':before,'sha256':sha256(files[path]),'content':files[path].decode()})
-    proposal={'schema_version':1,'operation':'integrate-curator','operation_id':selection['operation_id'],'reason':selection['reason'],'edition':EDITION,'changes':changes,
-        'resources':{RECIPE_ROOT+'/'+name:sha256(raw) for name,raw in sorted(recipe.items())},'sources':{name:sha256(raw) for name,raw in sources.items()}}
+    proposal={'schema_version':1,'operation':'integrate-curator','operation_id':selection['operation_id'],'reason':selection['reason'],'edition':edition,'changes':changes,
+        'resources':{EDITIONS[edition]['root']+'/'+name:sha256(raw) for name,raw in sorted(recipe.items())},'sources':{name:sha256(raw) for name,raw in sources.items()}}
     return _preview(root,proposal,old=old)
 
 
 def check_proposal(root, proposal, prior=None):
     exact(proposal,('schema_version','operation','operation_id','reason','edition','changes','resources','sources'))
-    require(proposal['schema_version']==1 and proposal['operation']=='integrate-curator' and proposal['edition']==EDITION,'integration_proposal','Unsupported integration proposal.')
+    require(proposal['schema_version']==1 and proposal['operation']=='integrate-curator' and isinstance(proposal['edition'],str) and proposal['edition'] in EDITIONS,'integration_proposal','Unsupported integration proposal.')
+    edition=proposal['edition']
     require(re.fullmatch(r'ONTOP-[A-Za-z0-9-]{4,100}',proposal['operation_id'] or ''),'integration_proposal','Invalid operation identity.')
     require([c['path'] for c in proposal['changes']]==list(TARGETS),'integration_scope','Only the four reserved integration targets in commit order are permitted.')
     for c in proposal['changes']:
@@ -233,15 +320,15 @@ def check_proposal(root, proposal, prior=None):
         require(isinstance(c['content'],str) and len(c['content'].encode())<=250000 and sha256(c['content'].encode())==c['sha256'],'integration_content','Exact reviewed candidate bytes differ.')
         safe_path(root,c['path'],must_exist=False)
     oldcfg=decode_json(prior['ontology.yaml'].encode()) if prior else read_json(safe_path(root,'ontology.yaml'))
-    recipe,sources=_inputs(root)
+    recipe,sources=_inputs(root,edition)
     require(decode_json(sources['curator.yaml'])['project']['coordination_root']==str(root),'identity_mismatch','Curator source root differs from selected publication root.')
-    require(proposal['resources']=={RECIPE_ROOT+'/'+name:sha256(raw) for name,raw in sorted(recipe.items())} and proposal['sources']=={name:sha256(raw) for name,raw in sources.items()},'integration_input_changed','Selected recipe or finalized sources changed.')
+    require(proposal['resources']=={EDITIONS[edition]['root']+'/'+name:sha256(raw) for name,raw in sorted(recipe.items())} and proposal['sources']=={name:sha256(raw) for name,raw in sources.items()},'integration_input_changed','Selected recipe or finalized sources changed.')
     overrides={p:raw.encode() for p,raw in (prior or {}).items() if raw is not None and p!='ontology.yaml'}
     old=_load_project(root,config=oldcfg,overrides={p:b for p,b in overrides.items() if p in oldcfg['project_files']+oldcfg['binding_files']+oldcfg.get('competency_files',[])})
     inventory={r['@id'] for r in old.records if not any(old.locations[r['@id']].startswith(path+'#') for path in (GRAPH,BINDINGS))}
     generated=render(recipe,oldcfg['project'],sources,inventory)
-    expected={**generated['files'],'ontology.yaml':canonical_bytes(selection_config(oldcfg,generated['additions']))}
-    require(all(c['content'].encode()==expected[c['path']] for c in proposal['changes']),'integration_config_scope','Candidate must contain only deterministic recipe output and additive config selections.')
+    expected={**generated['files'],'ontology.yaml':canonical_bytes(selection_config(oldcfg,generated['additions'],generated['retire']))}
+    require(all(c['content'].encode()==expected[c['path']] for c in proposal['changes']),'integration_config_scope','Candidate must contain only deterministic recipe output and the edition\'s config selections.')
     newcfg=decode_json(expected['ontology.yaml'])
     new=_load_project(root,config=newcfg,overrides=generated['files'])
     for source in new.sources:
@@ -330,7 +417,7 @@ def _advance(root,intent,grant,fail_at=None,decision=None):
         if fail_at=='projection':raise OSError('Injected projection boundary')
         from ontology_build import compile_project
         projection=compile_project(root)
-        receipt={'schema_version':1,'edition':EDITION,'operation':'integrate-curator','operation_id':proposal['operation_id'],'status':'complete',
+        receipt={'schema_version':1,'edition':proposal['edition'],'operation':'integrate-curator','operation_id':proposal['operation_id'],'status':'complete',
             'intent_sha256':intent['intent_sha256'],'preview_sha256':pre['preview_sha256'],'payload_sha256':pre['payload_sha256'],'files':states,
             'publisher':intent['publisher'],'context':load_project(root).context(),'projection':projection}
         if fail_at=='receipt':raise OSError('Injected owner receipt boundary')
@@ -354,7 +441,7 @@ def publish(root,proposal,grant,*,expected_preview_sha256,fail_at=None):
             pre=_preview(root,proposal);require(pre['preview_sha256']==expected_preview_sha256,'preview_changed','Reviewed integration preview changed.')
             old,_=check_proposal(root,proposal);authorize(old,grant,proposal,pre)
             for c in proposal['changes']:
-                require(c['path']=='ontology.yaml' or c['expected_sha256'] is None or _owned(root,c['path'],c['expected_sha256']),'integration_unowned','Reserved integration bytes lack receipt ownership.')
+                require(c['path']=='ontology.yaml' or c['expected_sha256'] is None or _owned(root,c['path'],c['expected_sha256'],proposal['edition']),'integration_unowned','Reserved integration bytes lack receipt ownership.')
             decision.recheck()
             intent={'schema_version':1,'proposal':copy.deepcopy(proposal),'preview':pre,'prior_contents':{c['path']:read_bytes(safe_path(root,c['path'])).decode() if c['expected_sha256'] is not None else None for c in proposal['changes']},'publisher':{'actor_id':grant['actor_id'],'actor_kind':grant['actor_kind'],'grant_id':grant['grant_id'],'grant_sha256':sha256(canonical_bytes(grant))}}
             intent['intent_sha256']=sha256(canonical_bytes(intent))

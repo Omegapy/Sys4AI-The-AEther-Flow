@@ -21,11 +21,9 @@ A discussion answer, accepted review or memory publication grant establishes no
 scientific claim or ontology publication authority. Keep proposed assumptions
 explicit and preserve their original source status.
 
-For Curator, inspect the existing Application's public handoff/awareness routes and
-current canonical delivery owner. A recurring concern is only a linked proposal,
-not a new maintenance queue. The responsible Director/authorized Curator may select
-an exact current offered correction through its normal owner workflow. Do not create
-a duplicate Task, competing writer, unattended AI session or second queue.
+For Curator, a recurring concern is only a linked proposal for the Curator stage
+of the project commit workflow, not a new maintenance queue. Do not create a
+duplicate Task, competing writer, unattended AI session or second queue.
 
 Unavailable owner leaves the proposal status pending_owner. Posting, acknowledgement
 or acceptance of a discussion answer performs no publication or maintenance. Retain

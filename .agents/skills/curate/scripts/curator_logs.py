@@ -11,7 +11,7 @@ from pathlib import Path
 import secrets
 import stat
 
-from curator_confinement import canonical_root, parent_descriptor, read_native_header
+from curator_files import canonical_root, parent_descriptor, read_native_header
 from curator_policy import PolicyError, canonical, digest, exact, require
 
 DEFAULTS={'scan_bytes':8388608,'scan_lines':20000,'record_bytes':131072,'response_bytes':16000,'matches':12,'excerpt_bytes':768}

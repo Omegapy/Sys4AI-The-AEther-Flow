@@ -35,6 +35,8 @@ OP_RE = re.compile(r"ONTOP-[A-Za-z0-9-]{4,100}\Z")
 DIGEST_RE = re.compile(r"[0-9a-f]{64}\Z")
 INTEGRATION_TARGETS = ("ONTOLOGY/modules/project/curator.jsonld", "ONTOLOGY/bindings/curator.jsonld",
                        "ONTOLOGY/modules/project/curator-competency.json", "ontology.yaml")
+# The depot edition and the project-local edition (PLAN-20261207-5EC9300C).
+INTEGRATION_EDITIONS = ("curator-ontology-1.0.0", "curator-ontology-1.0.0-aether.1")
 DEFAULT_LIMITS = {"selected_files": 512, "selected_input_bytes": 32 * 1024**2,
                   "source_files": 512, "records": 60000, "relationships": 50000,
                   "journal_files": 4096, "journal_bytes": 32 * 1024**2,
@@ -513,7 +515,7 @@ def _intent(value, family, op):
         _need(pre["operation_id"] == op and pre["reason"] == prop["reason"]
               and pre["changes"] == [{k:c[k] for k in ("path", "expected_sha256", "sha256")} for c in prop["changes"]])
     else:
-        _need(prop["edition"] == "curator-ontology-1.0.0" and tuple(changes) == INTEGRATION_TARGETS)
+        _need(prop["edition"] in INTEGRATION_EDITIONS and tuple(changes) == INTEGRATION_TARGETS)
         for key in ("resources", "sources"):
             _need(isinstance(prop[key], dict))
             for p, h in prop[key].items(): _relative(p); _need(_is_digest(h))
@@ -558,7 +560,7 @@ def _receipt(value, intent, family, changes, *, partial=False):
         _need(value["publisher"] == intent["publisher"] and isinstance(value["projection"], dict))
         _context(value["context"])
         if family == "ordinary": _need(value["reason"] == prop["reason"])
-        else: _need(value["edition"] == "curator-ontology-1.0.0" and value["operation"] == "integrate-curator")
+        else: _need(value["edition"] in INTEGRATION_EDITIONS and value["operation"] == "integrate-curator")
         _file_records(value["files"], changes, family)
     _need(type(value["schema_version"]) is int and value["schema_version"] == 1
           and value["status"] == ("partial" if partial else "complete")

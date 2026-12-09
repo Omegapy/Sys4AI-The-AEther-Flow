@@ -2,12 +2,11 @@
 
 # Roles
 
-Catalog SHA-256: `a072566136c90686717b6a7696823534684c8a2d1c9b29fab67dbdc87d5f0fc0`
+Catalog SHA-256: `046aaec165bab6733b4605b866471a58f90fe6985e1e365c4edea2d020224952`
 
 | Role | Selection | AGENTS.md | ROLE.md | AGENTS SHA-256 | ROLE SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| curator-manager | Coordinate one explicitly assigned project Task as its confirmed native manager, not as an unassigned replacement for the host or another execution. | [AGENTS.md](./curator-manager/AGENTS.md) | [ROLE.md](./curator-manager/ROLE.md) | `1e906d251a90b35d53acc62148c8ec5a47bd42b59c706d118fe3b8163faf496b` | `af01107e6947ebfd954713e39202b3f2b3283017f3e319686221625fd34dd785` |
-| documentation-curator | Inspect and propose evidence-backed factual prose, section-bound documentation and declared generated-view maintenance. Use only for the explicitly assigned scope. | [AGENTS.md](./documentation-curator/AGENTS.md) | [ROLE.md](./documentation-curator/ROLE.md) | `68e0fa8dcc52813af98b6f0dc9ee179e36022825434678f481f3a9419e8e9978` | `6c4a0e4c4c1426ce40234e2ac47fa2966bbdfe5443829a30b0664e41fecfe9c7` |
+| documentation-curator | Inspect and propose evidence-backed factual prose, section-bound documentation and declared generated-view maintenance. Use only for the explicitly assigned scope. | [AGENTS.md](./documentation-curator/AGENTS.md) | [ROLE.md](./documentation-curator/ROLE.md) | `68e0fa8dcc52813af98b6f0dc9ee179e36022825434678f481f3a9419e8e9978` | `b0b68c1c3f421a373e0c5ee8ab2ec3371932e7f2a09c9bfc3d2edbabf96536cc` |
 | goal-manager | Host mode. Project Director host mode only for an explicitly invoked or resumed project research goal under its current mandate. | [AGENTS.md](./goal-manager/AGENTS.md) | [ROLE.md](./goal-manager/ROLE.md) | `d184466c2ae39e4e95f904cdfd8dd455d532bbed506004574778dca718f53679` | `2d09d304973dfd7a0e28821db52841f0b89a228c870014bb6433b63b9d3ba540` |
 | improvement-maintenance | Inspect and implement explicitly selected technical maintenance in the assigned isolated candidate workspace. Use only for the explicitly assigned scope. | [AGENTS.md](./improvement-maintenance/AGENTS.md) | [ROLE.md](./improvement-maintenance/ROLE.md) | `0269ee394ca513ff6cb535fc5d7bdb5a40cc72fef4bae83f7f7c64a1a9ad8c8e` | `9efb4455349563387b55b688469339c20f8f541125d5fe3d0f70fa6b54b29f0d` |
 | knowledge-curator | Inspect source-backed memory and ontology corrections and prepare independent owner publication proposals. Use only for the explicitly assigned scope. | [AGENTS.md](./knowledge-curator/AGENTS.md) | [ROLE.md](./knowledge-curator/ROLE.md) | `e08bbee21e0f1cf81593473d9197bfab58cf77502027c2ac536926e8dadc1b66` | `c52f728800d66f1577f98d0329476456cf8b8de7a54d2a25fcb3bf9c41ac6124` |

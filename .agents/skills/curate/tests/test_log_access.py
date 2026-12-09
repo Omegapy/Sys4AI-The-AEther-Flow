@@ -14,7 +14,6 @@ PACKAGE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PACKAGE/'scripts'))
 from curator_logs import DEFAULTS,MAXIMA,LogService,register_log
 from curator_policy import PolicyError,canonical
-from curator_confinement import source_manifest
 
 # Authentic selected output only, from native-p1-attempt11 poststop-owned-cells
 # 01a091b2-edae-7ad0-a0e7-109c19413adf-060.json (SHA256 cd712e3e9104f5f22432366aa207f8c16b078940b22c3ce51b97e7a6065c6974).
@@ -155,40 +154,6 @@ class LogAccessTests(unittest.TestCase):
         self.assertEqual(command('log-query','--registry',str(registry),'--handle',handle,'--literal','unsafe_file')['matches'][0]['line'],394)
         self.assertEqual(command('log-query','--registry',str(registry),'--handle',handle,'--mode','excerpt','--start-line','394','--lines','1')['matches'][0]['line'],394)
         self.assertEqual(before,hashlib.sha256(log.read_bytes()).hexdigest())
-
-
-class BrokerLogTests(unittest.TestCase):
-    def test_actual_current_broker_discovery_artifact_summary_query_and_nonlog_preservation(self):
-        from test_broker import ForkBrokerTests
-        from curator_broker import Broker,native_tool_specs
-        from curator_runtime_codex import shape
-        f=ForkBrokerTests();f.setUp();self.addCleanup(f.doCleanups);fixture=f.fixture
-        log=f.root/'selected.jsonl';log.write_bytes(reconstructed_log());actor=copy.deepcopy(fixture.actors[fixture.actor])
-        entry=register_log(f.root,log.name,actor=ACTOR,readers=[actor])
-        paths={item['path'] for item in f.manifest['files']}|{str(p.resolve()).lstrip('/') for p in (PACKAGE/'scripts').glob('*.py')}
-        manifest=source_manifest('/',sorted(paths));input_path=f.root/'role-input.txt';input_path.write_bytes(b'FULL REQUIRED ROLE INPUT')
-        artifacts={'log1':{'kind':'log','log':entry},'role':{'readers':[fixture.actor],'root':str(f.root),'path':input_path.name,
-            'max_bytes':1000,'sha256':hashlib.sha256(input_path.read_bytes()).hexdigest()}}
-        kwargs=dict(owners=f.owners,adapter=f.adapter,policy_path=f.root/'curator.yaml',ownership_map=f.broker.ownership_map,
-            manifest=manifest,profile=f.profile,runtime_binding={},enforcement_proof=None,private_directory=f.root/'log-private',
-            issuer='fixture-logs',accepted_operations={},artifacts=artifacts,runtime_pool=f.pool)
-        (f.root/'log-private').mkdir();broker=Broker(**kwargs);before=(fixture.folder/'task.json').read_bytes()
-        def invoke(tool,request):
-            context=fixture.context(tool)
-            with fixture.authority.invoke(context):return broker.dispatch_verified(context,request)
-        self.assertEqual(invoke('log_summary',{})['logs'][0]['handle'],'log1')
-        summary=invoke('artifact_read',{'handle':'log1'});self.assertEqual(summary['state'],'summary');self.assertNotIn('content',summary)
-        self.assertEqual(invoke('log_query',{'handle':'log1','literal':'unsafe_file'})['matches'][0]['line'],394)
-        self.assertEqual(base64.b64decode(invoke('artifact_read',{'handle':'role'})['content']),input_path.read_bytes())
-        broker.logs.entries['log1']['readers']=[{**actor,'load_epoch':actor['load_epoch']+1}]
-        with self.assertRaises(PolicyError):invoke('log_summary',{'handle':'log1'})
-        self.assertEqual(invoke('log_summary',{})['logs'],[]);self.assertEqual(before,(fixture.folder/'task.json').read_bytes())
-        missing=copy.deepcopy(manifest);missing['files']=[row for row in missing['files'] if not row['path'].endswith('/curator_logs.py')]
-        (f.root/'missing-helper').mkdir()
-        with self.assertRaises(PolicyError):Broker(**{**kwargs,'manifest':missing,'private_directory':f.root/'missing-helper'})
-        specs={row['name']:row for row in native_tool_specs()}
-        shape({},specs['log_summary']['inputSchema'],{});shape({'handle':'log1','literal':'unsafe_file'},specs['log_query']['inputSchema'],{})
-        with self.assertRaises(PolicyError):shape({'handle':'log1','path':'secret'},specs['log_query']['inputSchema'],{})
 
 
 if __name__=='__main__':unittest.main()

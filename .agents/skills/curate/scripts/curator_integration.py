@@ -13,7 +13,7 @@ import secrets
 import stat
 
 from curator_classification import relative
-from curator_confinement import file_snapshot, parent_descriptor
+from curator_files import file_snapshot, parent_descriptor
 from curator_policy import canonical, digest, exact, require, sha
 
 
