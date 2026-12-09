@@ -24,7 +24,7 @@ Discovery grants no execution, write or publication authority.
 
 ## Sources
 
-- [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-61` SHA256 `f7d1cbe74c67f30bad412f9ca98aeef7b66fdbb57321e877a9327a90c7143f01` (current)
+- [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-61` SHA256 `1ab26764d5aae8214c50f80b9272dc29457d46953b43042673f8c95b2449a83f` (current)
 
 ## Backlinks
 
