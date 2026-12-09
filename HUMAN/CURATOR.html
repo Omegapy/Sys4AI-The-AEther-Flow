@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="CURATOR.md">
-<meta name="sys4ai-twin-source-sha256" content="0baedee7251ef0a56727638fb0f00b2d700ef273ee54846e8c5358965efc6269">
-<meta name="sys4ai-twin-source-commit" content="02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c">
+<meta name="sys4ai-twin-source-sha256" content="4a5b0ce7bb3873a304184d3619f881005cf515d8509a70086302c3ca8a81bf07">
+<meta name="sys4ai-twin-source-commit" content="17c6a6227d40e292fc283829b3039e4fe6e96039">
 <title>CURATOR.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,12 +48,13 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../CURATOR.md"><code>CURATOR.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>0baedee7251ef0a56727638fb0f00b2d700ef273ee54846e8c5358965efc6269</code>, commit <code>02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c</code>.</p>
+<p>Source SHA-256 <code>4a5b0ce7bb3873a304184d3619f881005cf515d8509a70086302c3ca8a81bf07</code>, commit <code>17c6a6227d40e292fc283829b3039e4fe6e96039</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Project Curator charter">
 <h1>Project Curator charter</h1>
-<div class="plain"><p>The Curator is a stage of the project commit workflow, the project&#x27;s procedure for making Git commits. It has no controller, session step, schedule, service, hook, watcher or wake path of its own.</p></div>
+<div class="plain"><p>This charter describes the Curator, a review function that AI agents carry out in this project. The Curator is one stage of the project&#x27;s commit workflow, the procedure agents follow to record changes in Git.</p>
+<p>The Curator has no controller, session step, schedule, service, hook, watcher or wake path of its own. These are the usual means by which a program is started, kept running or woken up independently; the Curator has none of them for itself.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Project Curator charter
 
 Curator is stage of project commit workflow.
@@ -63,7 +64,8 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 </section>
 <section class="twin-section" data-index="1" data-level="2" data-heading="Trigger">
 <h2>Trigger</h2>
-<div class="plain"><ul><li>For which workflows start Curator work, see <a href="../AGENTS.md#project-memory">AGENTS.md, Project memory</a>.</li><li>When neither the <a href="../.agents/skills/project-commit/SKILL.md">project-commit</a> skill nor the <a href="../.agents/skills/project-commit-push/SKILL.md">project-commit-push</a> skill is invoked, no Curator code runs and no Curator record is written.</li><li>Reading this file or <code>curator.yaml</code> activates nothing.</li></ul></div>
+<div class="plain"><p>This section says what can start Curator work.</p>
+<ul><li>The workflows that start Curator work are named in <a href="../AGENTS.md#project-memory">AGENTS.md, Project memory</a>, the &quot;Project memory&quot; section of the project&#x27;s main guidance file for agents.</li><li>If neither the <a href="../.agents/skills/project-commit/SKILL.md">project-commit</a> workflow nor the <a href="../.agents/skills/project-commit-push/SKILL.md">project-commit-push</a> workflow is invoked, no Curator code runs and no Curator record is written. The first workflow makes local commits; the second also pushes them to a remote repository.</li><li>Reading this file, or reading <code>curator.yaml</code>, activates nothing.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Trigger
 
 - Which workflows start Curator work: [AGENTS.md, Project memory](AGENTS.md#project-memory).
@@ -74,16 +76,17 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 </section>
 <section class="twin-section" data-index="2" data-level="2" data-heading="Stages">
 <h2>Stages</h2>
-<div class="plain"><p>In this table, a role is one of the project&#x27;s defined jobs for an agent.</p>
-<table><thead><tr><th>Stage</th><th>Role</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Knowledge review</td><td><code>knowledge-curator</code></td><td>A frozen (fixed) review packet of one source commit</td><td>A decision file that gives the dispositions for memory, ontology and wiki</td></tr><tr><td>Documentation</td><td><code>documentation-curator</code></td><td>A deterministic work packet (built by a program, not by a model) of the newest pending source commit</td><td>Verified twins, density findings and proposals</td></tr></tbody></table>
-<p>A twin is a derived HTML page that gives a plain-English reading of one agent Markdown file, like this page. Density findings measure the length of agent Markdown against its budget. A proposal is a suggested change left for a decision.</p>
-<ul><li>For an empty packet, there is no subagent (no helper agent is launched) and no model call.</li><li>At most one documentation job runs.</li><li>The documentation job runs in the background; research continues.</li><li>For role selection through the current role catalog, and for model and reasoning-effort inheritance from the Project Director (the main agent session that the user works with), see <a href="../AGENTS.md#project-director-workflow">AGENTS.md, Project Director workflow</a>.</li><li>Pass no model or reasoning-effort override.</li><li>Record each launch and each completion with the actual receipts of the launching host, as the <a href="../.agents/skills/project-commit/references/coordinator.md">coordinator contract</a> states. A receipt is a record that proves an action actually ran.</li></ul></div>
+<div class="plain"><p>The Curator has two stages. For each stage, the table names the role of the agent that runs it, what that agent receives and what it produces.</p>
+<table><thead><tr><th>Stage</th><th>Role</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Knowledge review</td><td><code>knowledge-curator</code></td><td>A frozen (fixed, unchanging) review packet for one source commit</td><td>A decision file that records what to do (the dispositions) about memory, the ontology and the wiki</td></tr><tr><td>Documentation</td><td><code>documentation-curator</code></td><td>A deterministic work packet (built the same way every time from the same inputs) for the newest source commit that is still pending</td><td>Verified twins, made only for governance Markdown (see <a href="../.agents/skills/project-commit/references/documentation-assignments.md#twin-scope">twin scope</a>); density findings; and proposals</td></tr></tbody></table>
+<p>Some terms in the table need explaining. A <em>source commit</em> is an ordinary commit of project work, as opposed to a follow-up commit that the workflow itself makes. <em>Memory</em>, the <em>ontology</em> and the <em>wiki</em> are the project&#x27;s stores of recorded knowledge: notes, a structured map of terms and their relationships, and pages generated from that map. A <em>twin</em> is a plain-English HTML version of an agent Markdown file, written for human readers, like this page. <em>Governance Markdown</em> is Markdown that a person reads to understand how the project is governed. <em>Density findings</em> report agent Markdown files that are longer than their size budget. A <em>proposal</em> is a suggested change that is written down for a decision instead of being applied directly.</p>
+<p>These rules apply to the stages:</p>
+<ul><li>When a packet is empty, no subagent (a helper agent launched to do the job) is started, and no AI model is called.</li><li>At most one documentation job runs.</li><li>The documentation job runs in the background, and research work continues while it runs.</li><li>Roles are selected through the current role catalog (the project&#x27;s list of agent roles), and the model and the reasoning effort are inherited from the Project Director (the lead agent that directs the project&#x27;s work). The rules for both are in <a href="../AGENTS.md#project-director-workflow">AGENTS.md, Project Director workflow</a>.</li><li>Pass no model override and no reasoning-effort override. An override would replace the inherited model or reasoning effort with a different value.</li><li>Record each launch and each completion with the actual receipts of the launching host, as the <a href="../.agents/skills/project-commit/references/coordinator.md">coordinator contract</a> states. The launching host is the agent program that started the job; a receipt is the record that this program itself produces of the launch or of the completion.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Stages
 
 | Stage | Role | Input | Output |
 | --- | --- | --- | --- |
 | Knowledge review | `knowledge-curator` | Frozen review packet of one source commit | Decision file with memory, ontology and wiki dispositions |
-| Documentation | `documentation-curator` | Deterministic work packet of newest pending source commit | Verified twins, density findings, proposals |
+| Documentation | `documentation-curator` | Deterministic work packet of newest pending source commit | Verified twins of governance Markdown only ([twin scope](.agents/skills/project-commit/references/documentation-assignments.md#twin-scope)), density findings, proposals |
 
 - Empty packet: no subagent, no model call.
 - At most one documentation job runs.
@@ -96,8 +99,9 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 </section>
 <section class="twin-section" data-index="3" data-level="2" data-heading="Authority">
 <h2>Authority</h2>
-<div class="plain"><table><thead><tr><th>Change</th><th>Route</th></tr></thead><tbody><tr><td>Derived files: twins, generated views</td><td>Applied by the stage through their declared generators, in one follow-up commit per job</td></tr><tr><td>Agent Markdown rewrite, README or <code>docs/</code> correction</td><td>Proposal; enters <code>main</code> (the main Git branch) only after user approval, as an ordinary source commit</td></tr><tr><td>Skill or tool fix</td><td>Proposal prepared by the <code>improvement-maintenance</code> role in a sparse worktree (a separate Git working folder that holds only some files) on a <code>curator/&lt;topic&gt;</code> branch</td></tr><tr><td>Memory, ontology, wiki</td><td>Their owners and grants, through knowledge review</td></tr></tbody></table>
-<p>The Curator publishes nothing on its own authority except derived files.</p></div>
+<div class="plain"><p>This table shows, for each kind of change, the route by which that change enters the project.</p>
+<table><thead><tr><th>Change</th><th>Route</th></tr></thead><tbody><tr><td>Derived files, meaning twins and generated views (files that a program produces from other files)</td><td>The stage applies them through their declared generators, in one follow-up commit per job.</td></tr><tr><td>A rewrite of agent Markdown (Markdown written as instructions for AI agents), or a correction to a README or to <code>docs/</code></td><td>A proposal. It enters <code>main</code>, the project&#x27;s main branch, only after the user approves it, and then as an ordinary source commit.</td></tr><tr><td>A fix to a skill (a packaged set of agent instructions) or to a tool</td><td>A proposal, prepared by the <code>improvement-maintenance</code> role in a sparse worktree (a separate Git working folder that holds only some of the project&#x27;s files) on a <code>curator/&lt;topic&gt;</code> branch, where the part after the slash names the subject.</td></tr><tr><td>Memory, ontology, wiki</td><td>Handled by their owners, under the grants (permissions) given to those owners, through knowledge review.</td></tr></tbody></table>
+<p>The Curator publishes nothing on its own authority, except derived files.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Authority
 
 | Change | Route |
@@ -113,7 +117,7 @@ Curator publishes nothing on its own authority except derived files.
 </section>
 <section class="twin-section" data-index="4" data-level="2" data-heading="Work rules">
 <h2>Work rules</h2>
-<div class="plain"><ul><li>Skip an irrelevant change, a resolved finding and a repeated unchanged check.</li><li>An unfinished job stays pending. The next commit invocation collects it; a push does not wait for it.</li><li>A notice says what changed, what needs a decision, and whether the user&#x27;s work can continue.</li><li>Never rewrite scientific scope, claim strength or evidence requirements.</li></ul></div>
+<div class="plain"><ul><li>Skip any change that is irrelevant, any finding that is already resolved, and any check that would only repeat an earlier check with nothing changed.</li><li>A job that has not finished stays pending. The next invocation of the commit workflow collects it. A push does not wait for it.</li><li>A notice says three things: what changed, what needs a decision, and whether the user&#x27;s work can continue.</li><li>Never rewrite scientific scope, the strength of a claim, or evidence requirements.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Work rules
 
 - Skip irrelevant change, resolved finding and repeated unchanged check.
@@ -125,7 +129,9 @@ Curator publishes nothing on its own authority except derived files.
 </section>
 <section class="twin-section" data-index="5" data-level="2" data-heading="Configuration">
 <h2>Configuration</h2>
-<div class="plain"><p><code>curator.yaml</code> holds the project identity and the documentation stage settings. Check it with <code>python .agents/skills/curate/scripts/curator.py validate --policy ABSOLUTE_ROOT/curator.yaml</code>, where ABSOLUTE_ROOT stands for the absolute path of the project folder.</p></div>
+<div class="plain"><p>The file <code>curator.yaml</code> holds the project&#x27;s identity and the settings for the documentation stage.</p>
+<p>Check it with the command below. In it, <code>ABSOLUTE_ROOT</code> stands for the absolute path of the project&#x27;s root folder.</p>
+<p><code>python .agents/skills/curate/scripts/curator.py validate --policy ABSOLUTE_ROOT/curator.yaml</code></p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Configuration
 
 `curator.yaml` holds project identity and documentation stage settings.
