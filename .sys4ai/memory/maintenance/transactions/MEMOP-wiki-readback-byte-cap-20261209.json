@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-wiki-readback-byte-cap-20261209.json",
+    "sha256": "b0a0543aea6b97e36473e0bab78b341fe68485ab98bd95f13a8bed69d2b9c583"
+  },
+  "operation_id": "MEMOP-wiki-readback-byte-cap-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-E9116289.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Diagnosing ontology_lookup_pending during commit-workflow wiki readback.\",\n    \"Any consumer of the ontology read that treats an empty ok result as absence of the record.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"The ontology owner's read caps its context at retrieval.max_context_bytes (32,000, also the release maximum). When the one matching record does not fit, the read returns status ok with zero results and truncation.available_results 1 instead of an error. The commit workflow's wiki readback now reopens exactly that case from the project and binding files listed in ontology.yaml and checks each cited source's digest; every other empty result still holds with ontology_lookup_pending.\"\n  },\n  \"confidence\": \"medium\",\n  \"created\": \"2026-12-09T20:40:05.792013+00:00\",\n  \"id\": \"MEM-20261209-E9116289\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: the tests use synthetic owner results and claim no actual run.\",\n    \"The fallback reads the canonical project and binding files, not the compiled projection, and does not cover the core module.\",\n    \"The oversized record that motivated the change is named only in the commit message, which keeps no result evidence for it.\"\n  ],\n  \"modified\": \"2026-12-09T20:40:05.792013+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T20:40:05.792013+00:00\",\n    \"operation_id\": \"MEMOP-wiki-readback-byte-cap-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:1-4\",\n      \"path\": \"tests/test_project_commit_wiki_readback.py\",\n      \"sha256\": \"bf13da43ee06e8a75feec78986f2ba1b89b587008c62dd7883502ece76126bab\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:47-73\",\n      \"path\": \"tests/test_project_commit_wiki_readback.py\",\n      \"sha256\": \"bf13da43ee06e8a75feec78986f2ba1b89b587008c62dd7883502ece76126bab\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:12-22\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_retrieval.py\",\n      \"sha256\": \"43e6693e7a6d625e0a829e48e430f8e5d319a77e8d0679dfc29d7224a389da4f\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:86-110\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_retrieval.py\",\n      \"sha256\": \"43e6693e7a6d625e0a829e48e430f8e5d319a77e8d0679dfc29d7224a389da4f\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:153-157\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_retrieval.py\",\n      \"sha256\": \"43e6693e7a6d625e0a829e48e430f8e5d319a77e8d0679dfc29d7224a389da4f\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:71-77\",\n      \"path\": \"ontology.yaml\",\n      \"sha256\": \"870cf9605af56b1186eb531bf0ad4d91adb0843241c6da53c6b358b6874a1e68\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"An empty ok ontology read can mean the record was too large\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nThe ontology owner's read bounds its context by `retrieval.max_context_bytes` in `ontology.yaml`, set to 32,000 bytes, which is also the release maximum, so a caller cannot raise it. When the single matching record is larger, the read envelope drops it and still returns `status: ok` with no results and `truncation.available_results: 1`. Before commit d6dcfc8e41, the commit workflow's wiki readback required exactly one result and held such a record with `ontology_lookup_pending`. The commit adds a fallback for exactly that case: it reopens the ID from the project and binding files that `ontology.yaml` lists and recomputes each cited source's digest. The fixture tests cover the reopened record, a stale source, the other empty outcomes and an ID missing from the canonical files.\n\n## Lesson and applicability\n\nAn empty `ok` read with `available_results` above zero means the record exists but did not fit, not that it is absent. Check the truncation block before treating an empty result as a missing record. In the wiki readback, a stale source still holds with `wiki_source_pending`, and any other empty outcome keeps the `ontology_lookup_pending` refusal.\n\n## Improvement disposition\n\nUse as contextual recall when a wiki readback holds with `ontology_lookup_pending`, or when another reader of the ontology owner gets an empty `ok` result.\n\n## Validation and follow-up\n\nRun the readback tests to observe the behavior. The fallback does not read the core module or the compiled projection; a large record there would still hold.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-E9116289.md",
+        "reviewed_record_sha256": "abecbcbf0f48a1c9442eeb7881663166798c2d14479e8b9771a3e5ff7c54f37f"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-wiki-readback-byte-cap-20261209",
+    "reason": "Knowledge review of source d6dcfc8e41 (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "0bbe2763662908ec2b444ce5c423e66338b75ca8d07514b2cdb153ccca579660",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-wiki-readback-byte-cap-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-wiki-readback-byte-cap-20261209",
+    "reason": "Knowledge review of source d6dcfc8e41 (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-E9116289.md",
+        "sha256": "abecbcbf0f48a1c9442eeb7881663166798c2d14479e8b9771a3e5ff7c54f37f",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
