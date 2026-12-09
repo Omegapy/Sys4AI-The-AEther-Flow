@@ -381,6 +381,22 @@ def memory_payload(repo, subject, request):
     return payload, changes
 
 
+def release_unstarted_memory(cp, row, key, bound):
+    """Let a corrected reviewed payload replace a held memory intent that the owner never began.
+
+    The memory owner validates a payload before it writes its transaction journal, and it writes no
+    record without one. A held intent with no journal and no recorded change started nothing.
+    """
+    prior = row["actions"].get(key)
+    if not prior or prior["bound"] == bound or prior["status"] != "started" or prior["changes"]:
+        return
+    if raw(cp.repo, f"{JOURNALS}/{prior['bound']['operation_id']}.json", optional=True) is not None:
+        return
+    row.setdefault("released_actions", []).append({"key": key, "bound": prior["bound"]})
+    del row["actions"][key]
+    cp.save()
+
+
 def capture(cp, row, subject, request):
     decision = subject["memory"]
     key = subject["id"] + "/memory"
@@ -405,6 +421,7 @@ def capture(cp, row, subject, request):
     bound = {"operation": payload["operation"], "operation_id": operation_id,
              "payload_sha256": digest(canonical(payload)), "trigger": trigger}
     ensure_preimages(cp, row, changes)
+    release_unstarted_memory(cp, row, key, bound)
     existing = action_intent(cp, row, key, bound)
     journal_path = f"{JOURNALS}/{operation_id}.json"
     before = raw(repo, journal_path, optional=True)
