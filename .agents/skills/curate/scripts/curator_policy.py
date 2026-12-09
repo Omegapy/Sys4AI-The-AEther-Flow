@@ -95,8 +95,36 @@ def moment(value):
         raise PolicyError('timestamp', 'Expected an ISO timestamp with timezone.') from exc
 
 
+STAGE_ROLE = 'documentation-curator'
+
+
+def validate_stage_config(document):
+    """Schema 2: the commit-stage configuration. It names identity and settings and grants nothing."""
+    exact(document, ('schema_version', 'module_id', 'module_version', 'project', 'trigger', 'documentation_stage'))
+    require(document['module_id'] == 'project-curator' and document['module_version'] == '2.0.0',
+            'version', 'Unsupported Curator module.')
+    require(document['trigger'] == 'project-commit', 'trigger', 'The commit workflow is the only Curator trigger.')
+    exact(document['project'], ('id', 'repository_id', 'coordination_root'))
+    for value in document['project'].values():
+        text(value, True)
+    root = document['project']['coordination_root']
+    require(root is None or Path(root).is_absolute(), 'root', 'Coordination root must be absolute.')
+    stage = document['documentation_stage']
+    exact(stage, ('enabled', 'role', 'twin_scope', 'density_budgets'))
+    require(type(stage['enabled']) is bool, 'type', 'Expected explicit boolean.')
+    require(stage['role'] == STAGE_ROLE, 'role', 'The documentation stage uses the documentation-curator role.')
+    for key in ('twin_scope', 'density_budgets'):
+        value = stage[key]; text(value)
+        p = Path(value)
+        require(not p.is_absolute() and '..' not in p.parts and p.suffix == '.json', 'path', 'Expected a project-relative JSON path.')
+    return document
+
+
 def validate_policy(document):
     bounded(document)
+    require(type(document) is dict, 'fields', 'Missing or unknown fields.')
+    if type(document.get('schema_version')) is int and document['schema_version'] == 2:
+        return validate_stage_config(document)
     exact(document, ('schema_version', 'module_id', 'module_version', 'project', 'branches',
         'controller', 'runtime', 'accepted_policy', 'entitlements', 'autonomous_write',
         'schedule', 'bounds', 'trusted_sources', 'tools', 'network', 'notifications',
@@ -162,6 +190,12 @@ def decision(state, code, missing=(), observed=None, allowed=False):
 
 def inspect_policy(policy):
     validate_policy(policy)
+    if policy['schema_version'] == 2:
+        stage = policy['documentation_stage']
+        return decision('commit_stage', 'commit_workflow_only',
+                        [f'project.{k}' for k, v in policy['project'].items() if v is None and k != 'repository_id'],
+                        observed={'trigger': policy['trigger'], 'documentation_stage': stage['enabled'],
+                                  'twin_scope': stage['twin_scope'], 'density_budgets': stage['density_budgets']})
     missing = [f'project.{k}' for k, v in policy['project'].items() if v is None]
     missing += [k for k in ('branches', 'runtime', 'accepted_policy', 'entitlements') if not policy[k]]
     missing += [f'controller.{k}' for k, v in policy['controller'].items() if v is None]
@@ -174,6 +208,8 @@ def evaluate_operation(policy, accepted_entitlement, operation, observation, *, 
     """Issuer supplies previously verified entitlement data; candidate config never supplies authority."""
     try:
         current = inspect_policy(policy)
+        if current['state'] == 'commit_stage':
+            return decision('blocked', 'commit_stage_only')
         if current['missing']: return current
         exact(operation, ('class', 'project_id', 'repository_id', 'coordination_root', 'branch',
             'paths', 'tools', 'network', 'payload_sha256', 'cost', 'automatic'))

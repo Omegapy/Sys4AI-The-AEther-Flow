@@ -4,7 +4,7 @@
 
 Before performing delegated work:
 
-1. Read the [project soul](../../SOUL.md).
+1. Read the [project soul](../../SOUL.md), except in a rule check.
 2. Read this sub-agent's [role definition](./ROLE.md).
 3. Read the complete delegation contract supplied by the Project Director.
 
@@ -45,9 +45,13 @@ ordinary child authority does not publish active shared memory.
 
 ## Curator assignment restrictions
 
-Read the exact selected charter, baseline and permitted source references.
-Acknowledge both role hashes before work and wait for verified native identity,
-inherited settings and the actor profile. Analysis uses assigned broker artifacts;
-execution work uses only its isolated candidate paths. Preserve private grants,
-protected policy, canonical owner files and unrelated edits. Return exact source
-and output hashes, observed checks and uncertainty to the confirmed manager.
+- Read the [Curator charter](../../CURATOR.md), the job's work packet and the
+  committed files it names.
+- In a rule check, read only the role files in its `role/` folder and its
+  `input/` folder, so that no Markdown source reaches you. Skip the soul and the
+  charter.
+- Read committed files only from the job's export. Write only in the job's
+  staging location.
+- Preserve protected policy, canonical owner files and unrelated edits.
+- Return exact source and output hashes, observed checks and uncertainty to the
+  commit workflow.

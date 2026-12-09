@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -243,7 +246,219 @@ def read_cost(root, comparison):
             "runs": runs}
 
 
-def main():
+BUDGETS = "agent-markdown-budgets.json"
+PROXY = "utf8-bytes/4"
+O200K_URL = "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken"
+O200K_SHA256 = "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"
+ARTICLES = frozenset({"a", "an", "the"})
+WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’-]*")
+SENTENCE = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9\"'(\[`])")
+DUPLICATE_WORDS = 8
+CODE_SPAN = re.compile(r"(\x60+)(.+?)(?<!\x60)\1(?!\x60)", re.S)
+INLINE_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+URL = re.compile(r"\b[a-z][a-z0-9+.-]*://\S+", re.I)
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
+
+
+def tokenizer(proxy=False):
+    """o200k_base when tiktoken is installed and its encoding is cached and verified; otherwise the byte proxy.
+
+    Never downloads: a run that would need the network counts as tokenizer unavailable.
+    """
+    def fallback(reason):
+        return {"name": PROXY, "reason": reason, "count": lambda text: -(-len(text.encode()) // 4)}
+    if proxy:
+        return fallback("proxy selected")
+    try:
+        import tiktoken
+    except ImportError:
+        return fallback("tiktoken is not installed in this interpreter")
+    if "TIKTOKEN_CACHE_DIR" in os.environ:
+        cache = os.environ["TIKTOKEN_CACHE_DIR"]
+    elif "DATA_GYM_CACHE_DIR" in os.environ:
+        cache = os.environ["DATA_GYM_CACHE_DIR"]
+    else:
+        cache = os.path.join(tempfile.gettempdir(), "data-gym-cache")
+    cached = Path(cache, hashlib.sha1(O200K_URL.encode()).hexdigest()) if cache else None
+    if cached is None or not cached.is_file() or hashlib.sha256(cached.read_bytes()).hexdigest() != O200K_SHA256:
+        return fallback("o200k_base encoding is not cached; no download attempted")
+    os.environ["TIKTOKEN_CACHE_DIR"] = cache
+    encoding = tiktoken.get_encoding("o200k_base")
+    return {"name": "o200k_base", "version": tiktoken.__version__,
+            "count": lambda text: len(encoding.encode_ordinary(text))}
+
+
+def without_front_matter(text):
+    lines = text.splitlines(keepends=True)
+    if lines and lines[0].strip() == "---":
+        for index, line in enumerate(lines[1:], 1):
+            if line.strip() in ("---", "..."):
+                return "".join(lines[index + 1:])
+    return text
+
+
+def plain(unit):
+    unit = CODE_SPAN.sub(" ", unit)
+    unit = INLINE_LINK.sub(lambda match: match[1], unit)
+    unit = URL.sub(" ", unit)
+    return " ".join(re.sub(r"<[^>]+>", " ", unit).split())
+
+
+def prose_units(text):
+    """Paragraphs, list items and table cells; skips front matter, fences, comments, headings and code spans."""
+    units, current = [], []
+
+    def flush():
+        if current:
+            units.append(" ".join(current))
+            current.clear()
+
+    for line in prose_lines(COMMENT.sub(" ", without_front_matter(text))):
+        bare = line.strip()
+        if not bare or HEADING.match(line) or TABLE_SEP.match(line) or re.fullmatch(r"=+|-+|\*+", bare):
+            flush()
+        elif bare.startswith("|"):
+            flush()
+            units.extend(cell for cell in bare.strip("|").split("|") if cell.strip())
+        elif ITEM.match(line):
+            flush()
+            current.append(ITEM.sub("", line, count=1).strip())
+        else:
+            current.append(bare.lstrip(">").strip())
+    flush()
+    return [unit for unit in map(plain, units) if unit]
+
+
+def sentences(text):
+    return [s for unit in prose_units(text) for s in SENTENCE.split(unit) if WORD.search(s)]
+
+
+def density(text):
+    found = sentences(text)
+    words = [word.lower() for sentence in found for word in WORD.findall(sentence)]
+    articles = sum(word in ARTICLES for word in words)
+    return {"words": len(words), "articles": articles,
+            "article_rate": round(articles / len(words), 4) if words else 0.0, "sentences": len(found),
+            "average_sentence_words": round(len(words) / len(found), 2) if found else 0.0}
+
+
+def duplicates(texts):
+    """Sentences of at least DUPLICATE_WORDS words that occur in more than one file."""
+    seen = {}
+    for path, text in texts.items():
+        for sentence in sentences(text):
+            key = " ".join(word.lower() for word in WORD.findall(sentence))
+            if len(key.split()) >= DUPLICATE_WORDS:
+                seen.setdefault(key, {}).setdefault(path, sentence.strip())
+    return [{"passage": next(iter(found.values())), "words": len(key.split()), "paths": sorted(found)}
+            for key, found in sorted(seen.items()) if len(found) > 1]
+
+
+def budget_files(raw, name=BUDGETS):
+    document = json.loads(raw)
+    if (not isinstance(document, dict) or set(document) != {"schema_version", "files"}
+            or document["schema_version"] != 1 or not isinstance(document["files"], dict)):
+        raise ValueError(f"{name} needs schema_version 1 and a files object")
+    return document["files"]
+
+
+def load_budgets(root):
+    if not (root / BUDGETS).is_file():
+        return {}
+    return budget_files(read_exact(root, BUDGETS))
+
+
+def committed(root, commit, path):
+    """Exact bytes of a path at a commit, or None when the commit has no such file."""
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+        raise ValueError("Select a full commit ID")
+    done = subprocess.run(["git", "-C", str(root), "cat-file", "blob", f"{commit}:{path}"], capture_output=True)
+    if done.returncode:
+        exists = subprocess.run(["git", "-C", str(root), "cat-file", "-e", f"{commit}:{path}"], capture_output=True)
+        if exists.returncode:
+            return None
+        raise ValueError(f"Git could not read {path} at {commit}")
+    return done.stdout
+
+
+def markdown_text(root, path):
+    if Path(path).suffix.lower() not in MARKDOWN:
+        raise ValueError(f"Select Markdown: {path}")
+    raw = read_exact(root, path)
+    return raw, raw.decode()
+
+
+def lint(root, paths, *, proxy=False, commit=None, budgets_path=BUDGETS):
+    """Report density per file against its budget. Reads only; makes no model or network call.
+
+    With commit, the Markdown and the budget file are read from that commit, not the working tree.
+    """
+    if commit is None:
+        budgets = load_budgets(root)
+    else:
+        raw_budgets = committed(root, commit, budgets_path)
+        budgets = {} if raw_budgets is None else budget_files(raw_budgets, budgets_path)
+    selected = list(paths) or sorted(budgets)
+    if not selected:
+        raise ValueError(f"Select Markdown files or record budgets in {BUDGETS}")
+    raws = {}
+    for path in selected:
+        if commit is None:
+            raws[path] = markdown_text(root, path)[0]
+        else:
+            if Path(path).suffix.lower() not in MARKDOWN:
+                raise ValueError(f"Select Markdown: {path}")
+            raws[path] = committed(root, commit, path)
+            if raws[path] is None:
+                raise ValueError(f"{path} is not in {commit}")
+    result = lint_files(raws, budgets, proxy=proxy)
+    return {**result, "commit": commit} if commit else result
+
+
+def lint_files(raws, budgets, *, proxy=False):
+    """Lint exact Markdown bytes against budget entries; reads and writes nothing."""
+    measure = tokenizer(proxy)
+    texts, files = {}, []
+    for path, raw in raws.items():
+        text = raw.decode()
+        texts[path] = text
+        entry = budgets.get(path) or {}
+        tokens, budget = measure["count"](text), entry.get(measure["name"])
+        files.append({"path": path, "sha256": content_hash(raw), "tokens": tokens, "budget": budget,
+                      "budget_basis": entry.get("basis"), "over_budget": budget is not None and tokens > budget,
+                      **density(text)})
+    over = [entry["path"] for entry in files if entry["over_budget"]]
+    return {"state": "over_budget" if over else "within_budget",
+            "tokenizer": {key: value for key, value in measure.items() if key != "count"},
+            "over_budget": over, "without_budget": [entry["path"] for entry in files if entry["budget"] is None],
+            "files": files, "duplicates": duplicates(texts), "writes": 0}
+
+
+def record_budgets(root, paths, basis):
+    """Set each file's budget to its measured count: at inventory time, or for the version the user accepted."""
+    if basis not in ("inventory", "accepted") or not paths:
+        raise ValueError("Select --basis inventory or accepted and at least one file")
+    measure, proxy = tokenizer(), tokenizer(proxy=True)
+    files = dict(load_budgets(root))
+    for path in paths:
+        raw, text = markdown_text(root, path)
+        entry = {"basis": basis, "sha256": content_hash(raw), PROXY: proxy["count"](text)}
+        if measure["name"] == "o200k_base":
+            entry["o200k_base"] = measure["count"](text)
+        files[path] = entry
+    data = (json.dumps({"schema_version": 1, "files": files}, indent=2, sort_keys=True) + "\n").encode()
+    fd, tmp = tempfile.mkstemp(dir=root, prefix=".budgets-", suffix=".tmp")
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(data)
+    os.replace(tmp, root / BUDGETS)
+    return {"state": "recorded", "path": BUDGETS, "sha256": content_hash(data),
+            "tokenizer": {key: value for key, value in measure.items() if key != "count"},
+            "files": {path: files[path] for path in paths}}
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", required=True, type=Path)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -264,8 +479,17 @@ def main():
     change_args.add_argument("--candidate-route-tokens", type=int)
     cost_args = commands.add_parser("cost", help="Measure frozen complete delivery events")
     cost_args.add_argument("--manifest", required=True, type=Path)
+    lint_args = commands.add_parser("lint", help="Report tokens against budget, article rate, sentence length "
+                                                 "and duplicated passages; changes no file")
+    lint_args.add_argument("paths", nargs="*", help="Project-relative Markdown files; default: every budgeted file")
+    lint_args.add_argument("--proxy", action="store_true", help=f"Count with {PROXY} even when o200k_base is available")
+    lint_args.add_argument("--commit", help="Read the files and the budget file from this full commit ID")
+    lint_args.add_argument("--budgets", default=BUDGETS, help="Budget file path at --commit")
+    budget_args = commands.add_parser("budget", help=f"Record measured token budgets in {BUDGETS}")
+    budget_args.add_argument("paths", nargs="+")
+    budget_args.add_argument("--basis", required=True, choices=("inventory", "accepted"))
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         root = args.project_root.resolve(strict=True)
         if args.command == "check":
@@ -275,6 +499,12 @@ def main():
         elif args.command == "review":
             result = change_report(root, args.candidate_root.resolve(strict=True), args.path, args)
             success = result.get("classification", {}).get("state") == "proposed"
+        elif args.command == "lint":
+            result = lint(root, args.paths, proxy=args.proxy, commit=args.commit, budgets_path=args.budgets)
+            success = result["state"] == "within_budget"
+        elif args.command == "budget":
+            result = record_budgets(root, args.paths, args.basis)
+            success = True
         else:
             result = read_cost(root, json.loads(args.manifest.read_bytes()))
             success = result["state"] == "measured"

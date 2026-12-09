@@ -18,7 +18,8 @@ source selection, research intake, review and owner workflow.
    coverage without creating another commit.
 2. Review new sources and finish pending Knowledge Curator or owner work.
    Reuse completed memory, ontology and wiki receipts and their existing
-   follow-up commits. Read `research_intake` for current evidence or owner holds.
+   follow-up commits. Collect a finished documentation job; do not wait
+   for a running one. Read `research_intake` for current evidence or owner holds.
    Verify approved local publication and the actual outgoing range.
    Obtain the existing exact Git approval for any selected publication
    follow-up. Run `push` through the shared coordinator for the explicitly

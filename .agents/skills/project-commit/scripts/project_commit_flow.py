@@ -98,7 +98,8 @@ def push_remote(repo, name, endpoint):
 
 def valid_followup(cp, source):
     from project_commit_proof import verify_followup
-    return verify_followup(cp.repo, cp.project, source)
+    from project_commit_documentation_followup import verify_documentation_followup
+    return verify_followup(cp.repo, cp.project, source) or verify_documentation_followup(cp.repo, cp.project, source)
 
 
 def source_complete(cp, source, head):
@@ -641,7 +642,10 @@ def overview(cp):
                          if (row["worktree"], row["branch"]) == (cp.worktree_key, branch)
                          and superseded_here(cp, row, head)),
                         key=lambda row: row["review_id"])
+    from project_commit_documentation_job import status as documentation_status
+    documentation = documentation_status(cp)
     return {"branch": branch, "head": head, "baseline": cp.state["baseline"], "sources": sources,
+            **({"documentation": documentation} if documentation is not None else {}),
             **({"research_intake": selected} if selected else {}),
             **({"superseded_research": superseded} if superseded else {}),
             "ready": all(r["status"] == "complete" for r in sources)
@@ -801,6 +805,40 @@ def arguments(argv):
         command.add_argument("--approval", required=True)
         command.add_argument("--approval-sha256", required=True)
         command.add_argument("--authority", required=True)
+    command = commands.add_parser("next-documentation")
+    command.add_argument("--source")
+    for name in ("documentation-start", "record-documentation"):
+        command = commands.add_parser(name)
+        command.add_argument("source")
+        command.add_argument("--token", required=True)
+        command.add_argument("--receipt", required=True)
+        command.add_argument("--role-reads" if name == "documentation-start" else "--result", required=True)
+    command = commands.add_parser("documentation-abandon")
+    command.add_argument("source")
+    command.add_argument("--token", required=True)
+    command = commands.add_parser("documentation-followup")
+    command.add_argument("source")
+    command.add_argument("--leave-out", action="append")
+    command = commands.add_parser("documentation-prepare")
+    command.add_argument("proposal")
+    command.add_argument("--path", action="append")
+    command = commands.add_parser("documentation-proposal")
+    command.add_argument("proposal")
+    command.add_argument("--approval", required=True)
+    command.add_argument("--approval-sha256", required=True)
+    command.add_argument("--patch")
+    command = commands.add_parser("documentation-rulecheck")
+    command.add_argument("source")
+    command.add_argument("--again", action="store_true")
+    for name in ("rulecheck-start", "record-rulecheck"):
+        command = commands.add_parser(name)
+        command.add_argument("source")
+        command.add_argument("--token", required=True)
+        command.add_argument("--receipt", required=True)
+        command.add_argument("--role-reads" if name == "rulecheck-start" else "--result", required=True)
+    command = commands.add_parser("documentation-ledger")
+    command.add_argument("source")
+    command.add_argument("--ledger", required=True)
     commands.add_parser("push")
     return parser.parse_args(argv)
 
@@ -824,9 +862,31 @@ def execute_locked(cp, args, *, admission=nullcontext, expected_push=None, input
         from project_commit_research import register_explicit
         return register_explicit(cp, args, admission=admission, handoff=inputs.get("handoff"))
     if args.command == "status":
-        return {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"]}
+        from project_commit_documentation_followup import twin_view
+        twins = twin_view(cp)
+        return {"status": "ok", **overview(cp), "git_transaction": cp.state["git_transaction"],
+                **({"twins": twins} if twins is not None else {})}
     if args.command == "next-review":
         return next_review(cp, args.source)
+    if args.command in ("next-documentation", "documentation-start", "record-documentation", "documentation-abandon"):
+        import project_commit_documentation_job as documentation
+        if args.command == "next-documentation":
+            return documentation.next_documentation(cp, args.source)
+        if args.command == "documentation-start":
+            return documentation.documentation_start(cp, args)
+        if args.command == "documentation-abandon":
+            return documentation.documentation_abandon(cp, args)
+        return documentation.record_documentation(cp, args)
+    if args.command in ("documentation-followup", "documentation-prepare", "documentation-proposal"):
+        import project_commit_documentation_followup as delivery
+        return {"documentation-followup": delivery.documentation_followup,
+                "documentation-prepare": delivery.documentation_prepare,
+                "documentation-proposal": delivery.documentation_proposal}[args.command](cp, args)
+    if args.command in ("documentation-rulecheck", "rulecheck-start", "record-rulecheck", "documentation-ledger"):
+        import project_commit_documentation_rules as rules
+        return {"documentation-rulecheck": rules.documentation_rulecheck, "rulecheck-start": rules.rulecheck_start,
+                "record-rulecheck": rules.record_rulecheck,
+                "documentation-ledger": rules.documentation_ledger}[args.command](cp, args)
     if args.command == "reviewer-start":
         return reviewer_start(cp, args)
     if args.command == "record-review":

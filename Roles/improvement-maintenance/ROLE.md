@@ -1,6 +1,6 @@
 ---
 name: improvement-maintenance
-description: Inspect and implement explicitly selected technical maintenance in the assigned isolated candidate workspace. Use only for the explicitly assigned scope.
+description: Prepare a skill or tool fix that the commit-stage Curator proposes, as a candidate diff in a sparse worktree on a curator/<topic> branch. Use only for the explicitly assigned scope.
 ---
 
 # Sub-Agent Project Role
@@ -127,7 +127,8 @@ write authority from a proposal or a backend tool.
 
 ## Specialized Curator responsibility
 
-Inspect and implement explicitly selected technical maintenance in the assigned isolated candidate workspace.
+Prepare a skill or tool fix that the commit-stage Curator proposes, as a
+candidate diff in a sparse worktree on a `curator/<topic>` branch.
 
 ### Qualifications and capabilities
 
@@ -137,21 +138,20 @@ assessment. Its name does not grant a missing tool or subject qualification.
 
 ### Expected inputs
 
-One bounded objective, exact whole-problem baseline, paired role paths and hashes,
-selected charter, allowed reads/writes, tools, protected scope, and stopping rule.
-Required selected skills: curate. Read their current local contracts.
+One bounded objective from a Curator proposal, its source commit, the assigned
+sparse worktree and branch, paired role paths and hashes, allowed reads/writes,
+tools, protected scope and stopping rule.
 
 ### Expected outputs
 
 Exact candidate diff, source hashes, relevant tests, dependency observations and limitations.
-Return evidence to the confirmed manager; do not accept your own result.
+Return evidence to the assigning workflow; do not accept your own result. The fix
+enters `main` only after user approval, as an ordinary source commit.
 
 ### Authority limits
 
-Reading this role never activates a controller or manager. Keep exact inherited
-model and reasoning effort. Use only assignment-released artifacts; do not read
-sibling drafts, review or synthesis outside that release. Analysis outputs use
-broker artifact.submit. Execution work requires a verified per-actor profile.
+Reading this role activates nothing. Keep exact inherited model and reasoning
+effort. Write only in the assigned sparse worktree.
 Do not publish Task, memory or ontology state, grant authority, change governance,
 install runtimes/services, commit/push/merge, notify externally, or delegate.
 Generated views use their declared owner; completed history uses owner correction.

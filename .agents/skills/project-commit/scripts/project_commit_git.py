@@ -597,6 +597,13 @@ class Checkpoint:
             review_lines = [line for line in message.splitlines() if line.startswith("Project-Knowledge-Review: ")]
             expected = [f"Project-Knowledge-Review: {txn['review_id']}"] if "review_id" in txn else []
             require(review_lines == expected, "followup_link_changed", "A commit hook changed the follow-up review link.")
+        if txn["kind"] == "documentation":
+            from project_commit_documentation_followup import TRAILER, verify_documentation_followup
+            require(verify_documentation_followup(self.repo, self.project, detached_head), "documentation_receipt",
+                    "The exact detached documentation follow-up could not be verified. The candidate remains available.")
+            message = self.repo.line("show", "--no-show-signature", "-s", "--format=%B", detached_head)
+            require(f"{TRAILER}{txn['source']}" in message.splitlines(), "followup_link_changed",
+                    "A commit hook changed the documentation follow-up source link.")
         txn.update(candidate=detached_head, step="candidate")
         self.save()
 
@@ -636,6 +643,9 @@ class Checkpoint:
             row = self.state["reviews"][rendered.get("linked_review", source)]
             row["completion"] = {"source": source, "review_sha256": row["decision_sha256"],
                                  "followup": rendered["source"]}
+        elif rendered["kind"] == "documentation":
+            from project_commit_documentation_followup import followup_recorded
+            followup_recorded(self, rendered)
         self.save()
         # Cleanup follows the durable result. Failure can only retain a disposable
         # detached worktree, never reapply a commit or alter the real index.

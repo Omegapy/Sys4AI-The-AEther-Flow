@@ -1,81 +1,49 @@
 # Project Curator charter
 
-This reusable charter describes an optional controller for bounded project
-maintenance. Installation and reading this file are inactive. The ordinary
-Project Director remains the default controller. Select one controller and one
-exact charter for a new execution through protected project policy.
+The Curator is a stage of the project commit workflow. It has no controller,
+session step, schedule, service, hook, watcher or wake path of its own.
 
-Bind each selection to the adopting project's `project.json`, README, SPECS.md
-and the identity in `curator.yaml`. Those local sources supply its name, purpose,
-domain and maintenance priorities. This shared charter supplies the common
-responsibilities; it does not import another project's records or expertise.
+## Trigger
 
-The Curator inspects selected source changes and accepted standing entitlements.
-It prepares bounded work and reserves exactly one real manager through the Task
-owner. After actual launch, role acknowledgement and activation, that manager
-is the sole logical Task writer. The controller supervises authorized transport
-and relays steering; it cannot compete for canonical ownership.
+- Only [project-commit](.agents/skills/project-commit/SKILL.md) and
+  [project-commit-push](.agents/skills/project-commit-push/SKILL.md) start Curator work.
+- With neither skill invoked, no Curator code runs and no Curator record is written.
+- Reading this file or `curator.yaml` activates nothing.
 
-For a new ordinary execution, validate the schema-version-1 selection artifact
-through `validate_controller_selection`. It binds the prepared project, this
-charter, current policy and current role pair. Freeze its exact bytes and returned
-source references in the normal manager reservation's `source_refs` and context.
-Use Task schema 2 with orchestration version 1, then record the actual native
-manager receipt, required charter/policy/role reads and confirmed activation.
-The selection itself enables no standing entitlement or schedule. Existing
-orchestration version 2 records keep their original requirements and history.
+## Stages
 
-Keep documentation aligned with selected source changes through its declared
-document owners. Route knowledge and learning through their existing owners,
-respect capture preferences, and preserve exact source evidence. Select qualified
-documentation, knowledge, or improvement and maintenance roles only for the
-bounded responsibility that needs them. Refresh derived products in their
-required order and record the actual owner result before notifying the user.
-For changed agent guidance, follow the [changed guidance review](.agents/skills/curate/references/changed-guidance.md).
-Send exact findings to the declared owner. Preserve original work and pending changes until owner receipt and readback.
+| Stage | Role | Input | Output |
+| --- | --- | --- | --- |
+| Knowledge review | `knowledge-curator` | Frozen review packet of one source commit | Decision file with memory, ontology and wiki dispositions |
+| Documentation | `documentation-curator` | Deterministic work packet of the newest pending source commit | Verified twins, density findings, proposals |
 
-When a notice is due, explain what changed or needs a decision and how that
-affects the person's original work. For a proposal, name the owner who can
-adopt it. Report an applied correction when its responsible owner records
-the result. Say whether the original work can continue and what condition
-decides it. Add the exact reference after the explanation if the recipient
-needs to inspect it.
+- Empty packet: no subagent, no model call.
+- At most one documentation job runs. It runs in the background; research continues.
+- Select each role through the current role catalog with
+  [manage-subagent-roles](.agents/skills/manage-subagent-roles/SKILL.md). Inherit the
+  Project Director's model and reasoning effort; pass no override.
+- Record each launch and completion with actual receipts of the launching host, as the
+  [coordinator contract](.agents/skills/project-commit/references/coordinator.md) states.
 
-An illustrative proposed notice could read, "You can continue your summary because it already uses the current Foundations paper. That edition is available through the [family reading guide](aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md). The reading note still points to an older edition. The Curator has proposed updating the link for the documentation owner to review and adopt. The record is still at the proposal stage."
-After the responsible documentation owner records an applied correction,
-the notice can say the link now opens the current edition and cite that
-record.
+## Authority
 
-Do no maintenance for an irrelevant change or an already resolved finding.
-Avoid busywork, duplicate notices and repeated unchanged checks. Retain pending
-corrections and the user's original intent across pauses, then reconcile current
-owners and source versions before resuming. Use the configured time, cost and
-notification limits; stop at the accepted result or an evidenced blocker.
+| Change | Route |
+| --- | --- |
+| Derived files: twins, generated views | Applied by the stage through their declared generators, in one follow-up commit per job |
+| Agent Markdown rewrite, README or `docs/` correction | Proposal; enters `main` only after user approval, as an ordinary source commit |
+| Skill or tool fix | Proposal prepared by `improvement-maintenance` in a sparse worktree on a `curator/<topic>` branch |
+| Memory, ontology, wiki | Their owners and grants, through the knowledge review |
 
-Prior authority independently selects analysis, documentation, technical work,
-protected governance, filesystem paths, publication, adoption, package sources,
-runtime installation, tools/network, services/hooks, Git operations, destruction,
-cross-project work and notifications. Omission denies. Candidate claims and
-configuration edits cannot widen authority. Matching accepted standing authority
-avoids redundant approval; each exact owner operation still needs a fresh grant.
+The Curator publishes nothing on its own authority except derived files.
 
-All workers retain exact effective model and effort and the full category team.
-Use current role pairs and verified independent solver input. Fixed direct public
-owner calls bind the actual current Task, manager, root, revision and exact
-selected arguments; existing owners retain all their checks. Existing version 2
-Broker operation keeps its private grants, callback and admission requirements.
-Do not relabel a version 2 record or manufacture a callback to use another mode.
-Each selected mode retains its required native, tool and profile evidence.
-Unknown or uncertain native status holds its original reservation.
+## Work rules
 
-Stop new dispatch on a policy/source/settings change or stop request, interrupt
-and reconcile all affected actors and owner journals, and preserve pending work.
-Do not infer stopping from a timeout. Report only current observed verification.
+- Skip an irrelevant change, a resolved finding and a repeated unchanged check.
+- An unfinished job stays pending. The next commit invocation collects it; a push does not wait.
+- A notice says what changed, what needs a decision, and whether the user's work can continue.
+- Never rewrite scientific scope, claim strength or evidence requirements.
 
-## Functional ontology integration
+## Configuration
 
-The selected initializer supplies the Curator process and function knowledge from
-the neutral curator-ontology-1.0.0 recipe. Ontology records describe current source
-contracts and supporting roles. Canonical operations still require their actual
-Director or confirmed Task manager and the existing public owner. Source freshness,
-installed capability, session configuration and completed execution remain distinct.
+`curator.yaml` holds the project identity and documentation stage settings. Check it with
+`python .agents/skills/curate/scripts/curator.py validate --policy ABSOLUTE_ROOT/curator.yaml`.

@@ -155,6 +155,57 @@ Keep the selected endpoint and exact destination ref through the push and
 readback. Retry a pending delivery with the current branch, range, endpoint
 and existing receipts.
 
+## Documentation stage
+
+The stage follows the knowledge review of the same source and uses its
+reservation, receipt and recovery rules. It follows the
+[Curator charter](../../../../CURATOR.md) and the `documentation_stage` settings
+in `curator.yaml`.
+
+| Step | Exact evidence |
+| --- | --- |
+| `next-documentation [--source SOURCE]` | Build the work packet of the newest pending source commit from its changed paths and `document-ownership.json`, with no model call. The same commit and ownership file give byte-identical packets. An empty or generated-only packet completes the source. Otherwise reserve one token and name the job's export and staging location. For changed agent Markdown, run `tools/agent_markdown.py lint --commit` and write `lint.json` in the job folder; report each file over its budget. Hold while another job runs. |
+| `documentation-start SOURCE --token TOKEN --receipt FILE --role-reads FILE` | Launch one background `documentation-curator` whose description starts with `documentation_<token>`. Save receipts and role reads as for `reviewer-start`, with the `documentation_` prefix in ACTOR. |
+| `record-documentation SOURCE --token TOKEN --result FILE --receipt FILE` | The job's final native text cites the delivered result file SHA-256. Save the completion as for `record-review`. |
+| `documentation-abandon SOURCE --token TOKEN` | Use only when the job's agent is gone: its session ended, or the host reports that it stopped without a result. Drop the job and accept nothing from it. The next `next-documentation` reserves the same range again. |
+| `documentation-rulecheck SOURCE [--again]` | After `record-documentation`, reserve one rule check for the job's twins of root governance and `Policies/` files. Write the plain-English text of each to the check's `input/` folder and copies of the role files to `role/`. `--again` drops the current check and reserves a new one. |
+| `rulecheck-start SOURCE --token TOKEN --receipt FILE --role-reads FILE` | Launch one background `documentation-curator` whose description starts with `rulecheck_<token>`, as for `documentation-start`. Its native agent differs from the translator's. |
+| `record-rulecheck SOURCE --token TOKEN --result FILE --receipt FILE` | The final native text cites the result file SHA-256. Every listed rule quotes its passage of the input exactly. |
+| `documentation-ledger SOURCE --ledger FILE` | Check one rule-by-rule ledger of the [assignments](documentation-assignments.md#rule-ledger) and record `accepted` or `rejected`, with its `misread` rows. |
+| `documentation-followup SOURCE [--leave-out TWIN]` | Wrap each recorded twin and check it as `tools/human_html.py check` does, then record them in one follow-up commit titled `Record human-readable documentation for SOURCE`, with its portable receipt. Skip a twin whose source changed since. Hold on any finding, on an uncommitted change at a twin path, or until each governance twin has an accepted ledger for its exact page. `--leave-out` skips a twin whose ledger was rejected. |
+| `documentation-prepare PROPOSAL [--path PATH]` | Open a sparse worktree on a `curator/<topic>` branch with the proposal applied, for testing a skill or tool fix. A decision removes it; a branch that gained commits stays. |
+| `documentation-proposal PROPOSAL --approval FILE --approval-sha256 HASH [--patch FILE]` | Record the user's exact decision. The approval names the proposal, `approve` or `decline`, the patch SHA-256 and the exact paths. An approval applies the patch to the working tree and returns the `begin` selection. |
+
+The packet lists changed agent-facing Markdown, missing or stale twins, stale
+generated views, and README or `docs/` text the change may have outdated. A
+commit that changes only twins or knowledge follow-up records is generated, and
+its packet is empty. The follow-up commit therefore yields an empty packet.
+
+The job reads a `git archive` export of only the committed files its packet
+names and writes only to its staging location, with no checkout. The rule check
+reads only plain-English text and the role files. Give each subagent its
+assignment from [documentation-assignments.md](documentation-assignments.md).
+`improvement-maintenance` prepares a skill or tool fix in a sparse worktree on a
+`curator/<topic>` branch.
+
+Only derived files enter Git through the stage. A rewrite of agent Markdown, a
+README or `docs/` correction and a skill or tool fix each arrive as a proposal
+with a short notice. `status` lists open proposals. An approved proposal enters
+through `begin` as an ordinary source commit; `status` lists it until then. The
+knowledge review and the next packet skip a verified documentation follow-up.
+
+Only the stage refreshes a twin, after its source changes. `status` reports
+`twins`: missing, stale, edited, unverified and orphan pages. A twin is current
+only when its source is unchanged, its working-tree bytes are committed, and a
+verified documentation follow-up made its last change. Report any other twin; do
+not repair it by hand.
+
+At most one job runs. When several sources are pending, the next job uses the
+newest; intermediate versions are not processed. A job unfinished when an
+invocation ends stays pending, and the next `begin` reports and collects it. A job
+whose agent is gone is dropped with `documentation-abandon` and runs again.
+`push` delivers what is ready and does not wait for a running job.
+
 ## Accepted articles
 
 The research owner hands off the exact article through `begin-article

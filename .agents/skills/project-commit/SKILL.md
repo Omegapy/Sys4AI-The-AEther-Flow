@@ -42,6 +42,33 @@ user also authorizes remote delivery.
    completed steps, note IDs, ontology change and wiki status. If evidence or an
    owner is unavailable, report the item, finding and exact pending step.
 
+## Documentation stage
+
+The documentation stage is the Curator's second stage, with the same shape as the
+knowledge review. The [Curator charter](../../../CURATOR.md) gives its authority.
+
+1. After each new source commit, call `next-documentation`. It builds the work
+   packet from the changed paths and `document-ownership.json`, with no model call.
+   It lints changed agent Markdown at that commit and reports each file over its
+   budget; the lint changes no file. An empty packet ends the stage for that source.
+2. For a non-empty packet, refresh the catalog with
+   [manage-subagent-roles](../manage-subagent-roles/SKILL.md) and launch exactly one
+   background `documentation-curator` subagent with inherited model settings.
+   Record the actual launch with `documentation-start`, then return to the user's
+   work.
+3. At each later invocation, collect a finished job with `record-documentation`.
+   A twin of a root governance or `Policies/` file first needs a rule check by a
+   second subagent and an accepted rule ledger
+   ([assignments](references/documentation-assignments.md)). Record the verified
+   twins with `documentation-followup`, one follow-up commit per job. Deliver every other change as a proposal. A running job stays
+   pending, and a push does not wait for it. If its agent is gone, drop it with
+   `documentation-abandon`; the next `next-documentation` reserves it again.
+4. Report the stage state, the open proposals and the twins that are not current,
+   as `status` lists them. Record
+   the user's exact decision with `documentation-proposal`; an approved change
+   enters through `begin` as a source commit. To test a skill or tool fix first,
+   open its sparse `curator/<topic>` worktree with `documentation-prepare`.
+
 ## Research-owner intake
 
 When the research owner records scientific acceptance for a standalone finding,

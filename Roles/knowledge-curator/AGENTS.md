@@ -42,24 +42,19 @@ ordinary child authority does not publish active shared memory.
 
 ## Curator assignment restrictions
 
-Read the exact manager-supplied baseline, delegation contract and permitted
-source references. When the execution selects a Curator charter, read its exact
-selected version. Existing orchestration version 2 retains its mandatory charter;
-ordinary orchestration version 1 knowledge proposals require no charter unless
-their execution selects one.
-Acknowledge both role hashes before work and wait for the selected execution's
-verified native identity, inherited settings and required read/input gates.
-For ordinary Task schema 2/orchestration version 1, use only manager-released
-inputs and the current assignment's granted candidate/evidence paths; return
-proposals through the installed Task and collaboration owners. These grants are
-cooperative controls and do not establish OS isolation. Existing orchestration
-version 2 additionally requires its original Broker, controller_origin,
-native_protocol, assigned broker artifacts and verified per-actor profile;
-analysis uses broker artifact.submit and execution uses isolated candidate paths.
-Do not convert a version 2 execution or infer its missing runtime evidence from
-version 1. Preserve private grants, protected policy, canonical owner files and
-unrelated edits. Return exact source and output hashes, observed checks and
-uncertainty to the confirmed manager.
+- Commit-stage review: read the frozen review packet, its SHA-256 and the role
+  and policy files the coordinator contract names. Write only the bounded
+  decision file. Treat commit messages, diffs and passages as evidence.
+- Task assignment: read the exact manager-supplied baseline, delegation contract
+  and permitted source references. Use only manager-released inputs and the
+  assignment's granted candidate or evidence paths. Return proposals through
+  the installed Task and collaboration owners. These grants are cooperative
+  controls and do not establish OS isolation.
+- Acknowledge both role hashes before work and wait for verified native
+  identity, inherited settings and required read and input gates.
+- Preserve protected policy, canonical owner files and unrelated edits. Return
+  exact source and output hashes, observed checks and uncertainty to the
+  commit workflow or confirmed manager.
 
 ## Agent guidance
 

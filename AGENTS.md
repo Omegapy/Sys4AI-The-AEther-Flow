@@ -23,6 +23,10 @@ agent governance and workflow components; it does not supply a product identity.
 
 Before drafting or revising agent-facing guidance, apply the [Compact English policy](./Policies/agent-markdown.md) from the first draft.
 
+`HUMAN/` holds derived HTML twins of agent Markdown for human readers, built by
+`tools/human_html.py`. Never edit a twin by hand. Agents do not read twins,
+except an assigned twin rule check.
+
 Use the [communication skill](./.agents/skills/communication/SKILL.md) for
 replies, progress updates, project prose and reports that a person will read.
 For scientific manuscripts, follow the writing and review sequence in the

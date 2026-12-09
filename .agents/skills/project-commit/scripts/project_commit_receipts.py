@@ -53,14 +53,22 @@ def launch_identity(value):
     return call["id"], info["agentId"], info["description"], session
 
 
-def launch_actor(value, token):
-    """Bind a Claude Code launch to the reserved reviewer and return its actor."""
+def launch_actor(value, token, prefix="knowledge"):
+    """Bind a Claude Code launch to the reserved task name and return its actor."""
     _, _, description, _ = launch_identity(value)
-    name = "knowledge_" + token
+    name = f"{prefix}_{token}"
     words = description.split()
     require(bool(words) and words[0] == name, "native_receipt",
-            "The actual launch must use the reserved knowledge reviewer task name.", expected_name=name)
+            "The actual launch must use the reserved task name.", expected_name=name)
     return ACTOR_ROOT + name
+
+
+def launch_inherits_settings(value):
+    """A Claude Code launch inherits the session's model and effort: its Agent input names neither."""
+    launch_identity(value)
+    call = next(p for p in _content(value["tool_use"]) if isinstance(p, dict) and p.get("type") == "tool_use")
+    require(not {"model", "effort"} & set(call["input"]), "native_settings",
+            "The launch overrode the inherited model or reasoning effort.")
 
 
 def completion_observation(value, launch, actor):

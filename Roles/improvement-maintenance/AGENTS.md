@@ -42,12 +42,12 @@ ordinary child authority does not publish active shared memory.
 
 ## Curator assignment restrictions
 
-Read the exact selected charter, baseline and permitted source references.
-Acknowledge both role hashes before work and wait for verified native identity,
-inherited settings and the actor profile. Analysis uses assigned broker artifacts;
-execution work uses only its isolated candidate paths. Preserve private grants,
-protected policy, canonical owner files and unrelated edits. Return exact source
-and output hashes, observed checks and uncertainty to the confirmed manager.
+- Read the [Curator charter](../../CURATOR.md), the assignment and the source
+  references it permits.
+- Work only in the assigned sparse worktree on its `curator/<topic>` branch.
+- Preserve protected policy, canonical owner files and unrelated edits.
+- Return the candidate diff with exact source and output hashes, observed checks
+  and uncertainty to the assigning workflow.
 
 ## Agent guidance
 
