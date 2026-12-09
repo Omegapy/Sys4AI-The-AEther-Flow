@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/ontology/README.md">
+<meta name="sys4ai-twin-source-sha256" content="404ba9b0397a022e9dcb44b8fc7089024aeb0d459b2c294bf2d6a4181df17986">
+<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<title>.agents/skills/ontology/README.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../../../.agents/skills/ontology/README.md"><code>.agents/skills/ontology/README.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>404ba9b0397a022e9dcb44b8fc7089024aeb0d459b2c294bf2d6a4181df17986</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Ontology skill: compact core and advanced profiles">
+<h1>Ontology skill: compact core and advanced profiles</h1>
+<div class="plain"><p>The ontology is the project&#x27;s structured map of its terms, how they relate and where each comes from. This skill gives agents that local meaning and lets them discover what the project can do; it grants no permission to run anything. The installed command-line tool (CLI) loads the current canonical (authoritative) files and exact references to local sources. Generated data is an explicit projection (a derived view) that can be rebuilt.</p>
+<p>A repair of health reliability introduces version 2 of the health result: exit code zero and <code>ready: true</code> mean that every required component in the reported scope, at the reported level of assessment, passed. The default readiness check is static, and it is different from observing the system in operation. Selected projections that are out of date, invalid evidence dependencies and incomplete guards show up as failures; optional profiles that are disabled are still supported. See the <a href="../../../.agents/skills/ontology/references/commands.md">health compatibility and maintenance contract</a>.</p>
+<p>Start with <code>python scripts/ontology.py --project-root /absolute/project health</code> and <code>term Task</code>. For the exact supported arguments and limits, read <a href="../../../.agents/skills/ontology/references/commands.md">commands</a>, <a href="../../../.agents/skills/ontology/references/knowledge-routing.md">knowledge routing</a>, <a href="../../../.agents/skills/ontology/references/memory-integration.md">memory integration</a> and <a href="../../../.agents/skills/ontology/references/task-integration.md">Task integration</a>. The reusable <code>ONTOLOGY-depo</code> profile documents canonical authoring and recovery after publication.</p>
+<p>The core checks of structure and competency (whether the ontology can answer the questions it should) use Python 3.12&#x27;s standard library. Advanced tests select standards or semantic profiles that were provisioned separately, and throwaway project fixtures. Passing fixtures and syntax checks do not show that a real native manager was assigned (an agent started through the host platform&#x27;s own mechanism), that browser publication works, or that anything was deployed externally.</p>
+<p>The second release adds: read-only interchange in RDF and SPARQL (standard formats for linked data and for querying it), SHACL constraints (a standard way to state rules the data must meet), finite inference with evidence of how each conclusion was derived, generation and review of proposals by a native AI agent, semantic retrieval limited to the ontology, and semantic guards in the supported paths of owning helpers. These capabilities use a strict companion file, <code>ontology-advanced.yaml</code>; compact v1 records and imported core identities keep their meaning. Setup of a new project supplies these profiles disabled.</p>
+<p>Use <code>advanced-health</code> to tell the selected profiles apart and to see whether the current backend is ready. <code>profile-setup standards --provision</code> installs the exact reviewed lock of standards packages and certifies the actual confinement on a supported host. <code>profile-setup semantic --provision</code> and <code>prepare-model</code> separately provision the ontology&#x27;s embedding environment and the exact model files. A profile is turned on through <code>profile-configure</code> with a reviewed change, the exact configuration hash and current authority local to the destination. Enabled guards require their retained repair workflow for later changes to a profile. Queries perform none of these setup operations.</p>
+<p>See <a href="../../../.agents/skills/ontology/references/action-guards.md">typed action guards</a> for checks of observed targets and capabilities, rules for their lifecycle and exact upgrades of an enabled installation.</p>
+<p>The only route that builds the vector index is <code>build-semantic-index</code>. Exact IDs, labels, aliases and explicit resolution in the graph come before semantic suggestions. A semantic score expresses similarity, not equivalence or approval. The model and the index stay independent of memory&#x27;s corpus, configuration and backend.</p>
+<p><code>generation-prepare</code> creates an unchangeable handoff of the selected sources. The current permitted native agent then generates a result, and <code>generation-capture</code> records its actual attribution and exact bytes. Saved candidates have their own revisions, validation, review and publication outcomes. The trusted CLI keeps these interfaces. See <a href="../../../.agents/skills/ontology/references/proposal-generation.md">proposal generation</a> and <a href="../../../.agents/skills/ontology/references/task-integration.md">Task packets</a> for the limits on sources and ownership.</p>
+<p>Use <code>explore --open</code> for the read-only Project Knowledge Explorer. It opens Overview, Terms, Processes and a bounded Map, with an equivalent List. Reading sources keeps their recorded provenance and limits on how up to date they are. The old browser authoring command is retired; proposing and publishing remain operations of the trusted CLI. See <a href="../../../.agents/skills/ontology/references/explorer-operations.md">Explorer operations</a> for package configuration, normal launch, compatibility and rollback.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Ontology skill: compact core and advanced profiles
+
+Skill supplies project-local semantic context and capability discovery; it grants no execution permission.
+Installed CLI loads current canonical files and exact local source references.
+Generated data: explicit rebuildable projection.
+
+Health reliability repair introduces health result version 2: exit zero and `ready: true` mean every required component in reported scope and assessment level passed.
+Default static readiness is distinct from observed operation.
+Selected stale projections, invalid evidence dependencies and incomplete guards are visible failures; disabled optional profiles remain supported.
+See [health compatibility and maintenance contract](references/commands.md).
+
+Start with `python scripts/ontology.py --project-root /absolute/project health` and `term Task`.
+For precise supported arguments and boundaries, read [commands](references/commands.md), [knowledge routing](references/knowledge-routing.md), [memory integration](references/memory-integration.md) and [Task integration](references/task-integration.md).
+Reusable `ONTOLOGY-depo` profile documents canonical authoring and publication recovery.
+
+Core structural and competency checks use Python 3.12&#x27;s standard library.
+Advanced tests select separately provisioned standards or semantic profiles and disposable project fixtures.
+Passing fixtures and syntax checks do not establish real native manager assignment, browser publication or external deployment.
+
+Second release adds read-only RDF/SPARQL interchange, SHACL constraints, finite inference with derivation evidence, native AI proposal generation and review, ontology-only semantic retrieval, semantic guards in supported owning helper paths.
+These capabilities use strict `ontology-advanced.yaml` companion; compact v1 records and imported core identities retain their meaning.
+New project setup supplies disabled profiles.
+
+Use `advanced-health` to distinguish selected profiles and current backend readiness.
+`profile-setup standards --provision` installs exact reviewed standards wheel lock and certifies actual confinement on supported host.
+`profile-setup semantic --provision` and `prepare-model` separately provision ontology embedding environment and exact model artifacts.
+Profile is enabled through `profile-configure` with reviewed change, exact configuration hash and current destination-local authority.
+Enabled guards require their retained repair workflow for later profile changes.
+Queries perform none of these setup operations.
+
+See [typed action guards](references/action-guards.md) for observed target and capability checks, lifecycle rules and exact upgrades of enabled installation.
+
+Only vector-index build route: `build-semantic-index`.
+Exact IDs, labels, aliases and explicit graph resolution precede semantic suggestions.
+Semantic score expresses similarity, not equivalence or approval.
+Model and index remain independent of memory&#x27;s corpus, configuration and backend.
+
+`generation-prepare` creates immutable selected source handoff.
+Current permitted native agent then generates result; `generation-capture` records its actual attribution and exact bytes.
+Saved candidates have independent revisions, validation, review and publication outcomes.
+Trusted CLI retains these interfaces.
+See [proposal generation](references/proposal-generation.md) and [Task packets](references/task-integration.md) for source and ownership limits.
+
+Use `explore --open` for read-only Project Knowledge Explorer.
+It opens Overview, Terms, Processes and bounded Map with equivalent List.
+Source reading retains recorded provenance and freshness limits.
+Old browser authoring command is retired; proposal and publication remain trusted CLI operations.
+See [Explorer operations](references/explorer-operations.md) for package configuration, normal launch, compatibility and rollback.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

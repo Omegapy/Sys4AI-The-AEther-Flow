@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/init-new-project/SKILL.md">
+<meta name="sys4ai-twin-source-sha256" content="9b7fd252d37485d3734c65f3a6a7b167e1f73de9621fbfdd6564356a1277adc1">
+<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<title>.agents/skills/init-new-project/SKILL.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../../../.agents/skills/init-new-project/SKILL.md"><code>.agents/skills/init-new-project/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>9b7fd252d37485d3734c65f3a6a7b167e1f73de9621fbfdd6564356a1277adc1</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="0" data-heading="">
+<p class="section-label">Front matter</p>
+<div class="plain"><p>This page explains the <code>init-new-project</code> skill, version 13.0.0. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This one creates a selected Sys4AI project, or prepares an existing one, using the governance assets from the Sys4AI Template (the neutral starter kit projects are made from), while keeping the project&#x27;s existing content and registering the project with accurate facts.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
+name: init-new-project
+description: Create or prepare a selected Sys4AI project using Template governance assets, preserved project content and factual registration.
+metadata:
+  version: 13.0.0
+---
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Initialize a Sys4AI project">
+<h1>Initialize a Sys4AI project</h1>
+<div class="plain"><p>Use the <a href="../../../.agents/skills/init-new-project/scripts/init_new_project.py">helper</a> script for creation or preparation that has been authorized. Explaining the skill or assessing a project is read-only. Setup adopts the governance starter files, fills in the project&#x27;s own identity, registers the project and checks the local files. Take the actual destination, a stable project ID, the name and the purpose from the request or from the existing project&#x27;s identity. Keep credentials out of those inputs.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Initialize a Sys4AI project
+
+Use [helper](scripts/init_new_project.py) for authorized creation or preparation.
+Explain or assess read-only.
+Setup adopts governance starters, specializes identity, registers project and verifies local files.
+Take actual destination, stable project ID, name and purpose from request or existing project identity.
+Keep credentials out of those inputs.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Scope and ownership">
+<h2>Scope and ownership</h2>
+<div class="plain"><p>The helper works out which depot owns it from where it is installed: under <code>SKILLS-depo/init-new-project/</code>, or under a registered project&#x27;s <code>.agents/skills/init-new-project/</code>. The depot is the central repository that holds the Template and the projects. Select a destination under that depot&#x27;s <code>Projects/</code> folder, other than the registered Template. Reject overlapping registrations, path traversal (paths that climb out of their folder), symbolic links, aliased files and clashes of identity. The caller cannot override the depot or the Template.</p>
+<p>Every starter input comes from the registered <code>Sys4AI-Template-Project</code>: its schema-2 <code>.template/baseline-assets.json</code>, its README renderer, its soul file, its complete skill and role packages, and selected reference assets. There are eleven required skills: <code>agent-task</code>, <code>communication</code>, <code>init-new-project</code>, <code>manage-subagent-roles</code>, <code>task</code>, <code>memory</code>, <code>ontology</code>, <code>to-implementation-plan</code>, <code>to-trd</code>, <code>what-did-you-learn</code> and <code>curate</code>. New projects require the <code>project-sub-agent</code> and <code>task-manager</code> role pairs and a validated <code>Roles/INDEX.md</code>. The initializer reads the Template and does not refresh it.</p>
+<p>New installations of the Curator (the project&#x27;s reviewer of documentation and knowledge changes) turn on bounded maintenance of project sessions. The setup assessment is static and does not prove that a live session works. The reviewed package inventory ties down the current supported owner interfaces and the callers that are kept. Installing or assessing a package does not show that it runs on the native runtime (the host platform&#x27;s own agent system); the assessment reports the runtime as not exercised.</p>
+<p>Memory starters are: <code>memory.yaml</code>, <code>MEMORY/README.md</code>, the complete memory skill and the contract assets in <code>reference-assets/MEMORY-depo/</code>. The Template&#x27;s configuration has no project ID or name, no authorization to publish, no learned records and no enabled backend. A new installation turns on automatic capture and binds the local Director (the project&#x27;s main agent) to the destination&#x27;s current hashes of its SOUL, AGENTS and ROLE files and to bounded memory paths. Setup fills in <code>project.id</code> and <code>project.name</code>, keeps the project root as <code>.</code> and uses the local contract path <code>reference-assets/MEMORY-depo</code>. The memory helper validates the constrained YAML configuration, written in a form compatible with JSON, without contacting or provisioning a backend. Setup is rejected if the Template&#x27;s memory has content in it, or if a required memory starter, the skill or contract sources are missing.</p>
+<p>There are three required licensing starters: <code>LICENSE</code>, <code>LICENSE-CODE</code> and <code>LICENSE-DOCS</code>. They keep the Template&#x27;s split between Apache 2.0 (for code) and CC BY 4.0 (for documentation), and its default attribution. For a selected existing project, inspect its licensing before setup. The helper recognizes, at the root, <code>LICENSE</code> or <code>LICENCE</code> (including a <code>LICENSES/</code> folder), <code>COPYING</code>, <code>COPYRIGHT</code> and <code>UNLICENSE</code>, in any letter case and with a dot, underscore or hyphen suffix. It keeps that whole licensing system and skips the companion files that are absent. If licensing exists only in other prose or metadata, settle that project-specific adoption before running setup. Do not assume authority to relicense from registration or from the Template being present.</p>
+<p>Keep the project&#x27;s existing identity, README, specifications, skills, roles, Tasks (tracked pieces of work), configuration, data and registry metadata. Add missing starters only where they are eligible. Keep existing packages whole, including custom resources and missing resources, and do not automatically mix editions.</p>
+<ul><li>Keep the entire current <code>Roles/</code> collection. Generate a missing index from the actual role pairs, with diagnostics for invalid roles. An existing index that differs requires an explicit reindex before setup.</li><li>An existing lowercase <code>roles/</code> folder requires the role helper&#x27;s explicit case-rename preview and apply steps, and adoption of a compatible helper, before new setup. Inspecting directory entries directly rejects wrong casing or two collections, even on volumes that ignore letter case. Setup never performs that migration or creates a second collection.</li><li>A legacy <code>sub-agent-roles/</code> folder, or an incompatible role helper, requires a reviewed transition before starter files are adopted. After a completed copy-first transition, accept the kept legacy directory only with its strict receipt, the original source hashes, the current active role pairs and index, and a compatible helper.</li></ul>
+<p>Fill in an untouched manual copy of the Template README. Keep a customized README. Keep the existing bytes of <code>project.json</code> and any extra fields in it. Its project ID and relative destination must agree with the request; use its existing display name and purpose.</p>
+<p>Leave the bytes of a customized <code>memory.yaml</code> untouched, including older formats. Keep existing <code>MEMORY/</code>, <code>reference-assets/MEMORY-depo/</code> and memory skill packages whole, including missing resources. The first preparation fills in an untouched manual copy of the Template&#x27;s <code>memory.yaml</code>, turns capture on and binds local authority. The receipt (the record setup writes to prove what it did) reports what was kept, without certifying configuration that the project owns. Change that configuration through separate scoped work. Keep the original complete memory inventories for recovery. Completed reruns observe current edits without replacing the original hashes.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Scope and ownership
+
+Helper derives owning depot from its installed path under `SKILLS-depo/init-new-project/` or registered project&#x27;s `.agents/skills/init-new-project/`.
+Select destination under that depot&#x27;s `Projects/` other than registered Template.
+Reject overlapping registrations, traversal, symlinks, aliased files and identity collisions.
+Caller cannot override depot or Template.
+
+Every starter input comes from registered `Sys4AI-Template-Project`: its schema-2 `.template/baseline-assets.json`, README renderer, soul, complete skill and role packages, and selected reference assets.
+Eleven required skills: `agent-task`, `communication`, `init-new-project`, `manage-subagent-roles`, `task`, `memory`, `ontology`, `to-implementation-plan`, `to-trd`, `what-did-you-learn` and `curate`.
+New projects require `project-sub-agent` and `task-manager` pairs and validated `Roles/INDEX.md`.
+Initializer reads Template and does not refresh it.
+
+New Curator installations enable bounded project-session maintenance.
+Setup assessment is static and does not prove live session.
+Reviewed package inventory binds current supported owner interfaces and retained callers.
+Installing or assessing package does not establish native runtime operation; assessment reports runtime as not exercised.
+
+Memory starters: `memory.yaml`, `MEMORY/README.md`, complete memory skill and `reference-assets/MEMORY-depo/` contract assets.
+Template config has no project ID or name, publisher authorization, learned records or enabled backend.
+New installation enables automatic capture and binds local Director to destination&#x27;s current SOUL/AGENTS/ROLE hashes and bounded memory paths.
+Setup specializes `project.id` and `project.name`, retains project root `.` and uses local `reference-assets/MEMORY-depo` contract path.
+Memory helper validates constrained JSON-compatible YAML configuration without contacting or provisioning backend.
+Nonempty Template memory and missing required memory starter, skill or contract sources reject setup.
+
+Three required licensing starters: `LICENSE`, `LICENSE-CODE` and `LICENSE-DOCS`.
+They retain Template&#x27;s Apache 2.0 / CC BY 4.0 split and default attribution.
+For selected existing project, inspect its licensing before setup.
+Helper recognizes root `LICENSE`/`LICENCE` (including `LICENSES/`), `COPYING`, `COPYRIGHT` and `UNLICENSE`, case-insensitively and with dot, underscore or hyphen suffixes.
+It preserves that entire system and skips absent companions.
+If licensing exists only in other prose or metadata, resolve that project-specific adoption before invoking setup.
+Do not infer relicensing authority from registration or presence of template.
+
+Preserve project&#x27;s existing identity, README, specifications, skills, roles, Tasks, configuration, data and registry metadata.
+Add missing starters only where eligible.
+Keep existing packages whole, including custom and missing resources, without automatic edition mixing.
+
+- Preserve entire current `Roles/` collection. Generate missing index from actual role pairs with invalid-role diagnostics. Existing index that differs requires explicit reindex before setup.
+- Existing lowercase `roles/` requires role helper&#x27;s explicit case-rename preview/apply and compatible helper adoption before new setup. Directory-entry inspection rejects wrong casing or dual collections even on case-insensitive volumes. Setup never performs that migration or creates second collection.
+- Legacy `sub-agent-roles/` or incompatible role helper requires reviewed transition before starter adoption. Accept retained legacy directory after completed copy-first transition only with its strict receipt, original source hashes, current active pairs and index, and compatible helper.
+
+Specialize pristine manual Template README.
+Preserve customized README.
+Preserve existing `project.json` bytes and extra fields.
+Require its project ID and relative destination to agree with request, and use its existing display name and purpose.
+
+Keep customized `memory.yaml` bytes untouched, including older formats.
+Preserve existing `MEMORY/`, `reference-assets/MEMORY-depo/` and memory skill packages whole, including missing resources.
+First preparation specializes pristine manual Template `memory.yaml`, enables capture and binds local authority.
+Receipt reports preservation without certifying project-owned config.
+Change it through separate scoped work.
+Keep original complete memory inventories for recovery.
+Completed reruns observe current edits without replacing original hashes.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Run setup">
+<h2>Run setup</h2>
+<div class="plain"><p>Use the depot&#x27;s Python interpreter and explicit values:</p>
+<pre><code>python scripts/init_new_project.py create|prepare-existing
+  --destination ABSOLUTE_PROJECT_PATH
+  --project-id STABLE_PROJECT_ID
+  --project-name PROJECT_NAME
+  --purpose PRODUCT_CONTEXT</code></pre>
+<p>Use <code>create</code> for a destination that is absent or empty, or to resume its recorded setup. Use <code>prepare-existing</code> for a selected existing directory or a manual copy of the Template. The helper requires Python 3.12 and uses its standard library. Git is used only to observe an existing child repository. Installing dependencies, preparing models, starting services, creating Git repositories, publishing and deploying are separate pieces of work with their own scope.</p>
+<p>Version 3 deliberately removed the former <code>--principal-id</code>, <code>--dataset-id</code> and <code>--artifact-receipt</code> arguments and their parameters in the Python programming interface. They are rejected, not ignored. The starter policy has no optional root guide or runtime bundle.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Run setup
+
+Use depot&#x27;s Python interpreter and explicit values:
+
+```text
+python scripts/init_new_project.py create|prepare-existing
+  --destination ABSOLUTE_PROJECT_PATH
+  --project-id STABLE_PROJECT_ID
+  --project-name PROJECT_NAME
+  --purpose PRODUCT_CONTEXT
+```
+
+Use `create` for absent or empty destination, or to resume its recorded setup.
+Use `prepare-existing` for selected existing directory or manual Template copy.
+Helper requires Python 3.12 and uses its standard library.
+Git is used only to observe existing child repository.
+Dependency installation, model preparation, service startup, Git creation, publication and deployment are separately scoped work.
+
+Version 3 deliberately removes former `--principal-id`, `--dataset-id` and `--artifact-receipt` arguments and their Python API parameters.
+They are rejected, not ignored.
+Starter policy has no optional root guide or runtime bundle.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="Learning setup and selected adoption">
+<h2>Learning setup and selected adoption</h2>
+<div class="plain"><p>New setup and first preparation require the complete local learning skill and the full contract inventory in <code>reference-assets/LEARNING-depo/</code>. Existing packages are kept whole and assessed with exact diagnostics for missing or incompatible resources. For the first memory binding only, a missing stable completion link may be appended to <code>AGENTS.md</code> before the hash for the destination&#x27;s local authority is computed. Keep governance and configuration that are already bound. When the route for the shared capability is incompatible, report that capability as unavailable.</p>
+<p>An earlier completed setup receives learning only through an explicitly selected <code>prepare-existing --adopt-module what-did-you-learn</code> request with the same exact identity and destination arguments. The optional <code>--refresh-dependency memory</code> selects the whole memory skill and contract packages, but only when their full current inventory matches evidence owned by the completed receipt. Keep custom or incomplete dependencies, configuration, a choice to keep capture off, and memory history. A missing empty capability may be installed with new local provenance; do not rewrite the original setup contract.</p>
+<p>Use <code>assess-learning --destination ABSOLUTE_PROJECT_PATH</code> to read the current capability without changing anything. It reports separately the manual and shared interfaces, the actual capture choice, the publication binding and its scope, and the status of the optional backend. Publication always needs a current grant for the exact operation and owner checks. A backend status is never a successful runtime check. Bytes of unknown resolver or configuration inspectors are kept without being run, instead of being trusted to support a read-only claim.</p>
+<p>Record module operations in the existing receipt&#x27;s <code>module_adoptions</code>, with frozen source and target hashes and archived earlier receipts. Finish a partial base setup first. Resume only the exact module and dependency selection, with frozen inputs and the expected target bytes. Changed inputs or conflicting edits prevent a replay. Ordinary reruns take on no new edition. Equivalent completed requests check the current capability and keep later edits, without refreshing packages.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Learning setup and selected adoption
+
+New setup and first preparation require complete local learning skill and `reference-assets/LEARNING-depo/` contract inventory.
+Existing packages are preserved whole and assessed with exact missing/incompatible-resource diagnostics.
+For first memory binding only, missing stable completion link may be appended to `AGENTS.md` before its destination-local authority hash is computed.
+Preserve already-bound governance and configuration; report unavailable shared capability when its route is incompatible.
+
+Earlier completed setup receives learning only through explicitly selected `prepare-existing --adopt-module what-did-you-learn` request with same exact identity/destination arguments.
+Optional `--refresh-dependency memory` selects whole memory skill and contract packages only when their full current inventory matches completed receipt-owned evidence.
+Preserve custom/incomplete dependencies, configuration, capture off and memory history.
+Missing empty capability may be installed with new local provenance; do not rewrite original setup contract.
+
+Use `assess-learning --destination ABSOLUTE_PROJECT_PATH` for read-only current capability.
+It separates manual/shared interfaces, actual capture choice, publication binding/scope and optional backend status.
+Publication always needs current exact operation grant and owner checks.
+Backend status is never successful runtime check.
+Unknown resolver/configuration inspector bytes are preserved without execution instead of being trusted for read-only claim.
+
+Record module operations in existing receipt&#x27;s `module_adoptions` with frozen source/target hashes and archived earlier receipts.
+Finish partial base setup first.
+Resume only exact module/dependency selection with frozen inputs and expected target bytes.
+Changed inputs or conflicting edits prevent replay.
+Ordinary reruns acquire no new edition.
+Equivalent completed requests verify current capability and preserve later edits without refreshing packages.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Ontology setup and selected adoption">
+<h2>Ontology setup and selected adoption</h2>
+<div class="plain"><p>Edition v8 adds the ontology skill, local contracts, a locked core module, a neutral <code>ontology.yaml</code> and empty project and binding graphs in <code>ONTOLOGY/</code>. The ontology is the project&#x27;s structured map of its terms, relationships and sources. Creation and first preparation fill in the saved project ID, name, purpose, a unique namespace, import locks and a Director binding local to the destination. The binding covers only <code>ONTOLOGY/modules/project</code> and <code>ONTOLOGY/bindings</code>; publishing still requires grants for the exact operation. Setup neither installs nor starts a runtime or service.</p>
+<p>Use <code>assess-ontology --destination ABSOLUTE_PROJECT_PATH</code> for a read-only static assessment of the configuration, the complete import hashes and the current local authority. It runs no copied project Python. <code>structural_readiness: available</code> and <code>runtime: not-exercised</code> are separate facts. Use the installed ontology <code>health</code> command for semantic validation and to see whether sources are up to date. Copied files alone never establish that the runtime is ready or that publication is authorized.</p>
+<p>An earlier completed receipt gains the ontology only through an exact, selected <code>prepare-existing --adopt-module ontology</code> request. Ordinary reruns keep their base edition and locked versions. <code>prepare-existing --refresh-module ontology</code> selects a new reviewed Template inventory for an ontology installation the receipt already owned; it may be combined with <code>--adopt-module ontology</code>. It does not select a refresh of the memory dependency. Repeating a request with the same source checks the current capability. A changed Template source inventory creates a separate, hash-bound operation in <code>module_adoptions</code> and archives the earlier receipt&#x27;s bytes.</p>
+<p>Treat <code>ontology.yaml</code>, <code>ONTOLOGY/</code>, the ontology skill and its contracts as one unit. Keep it whole; if it is customized, incomplete or incompatible, report exact diagnostics. A complete, untouched manual copy of the Template may have its neutral configuration filled in. A refresh requires the whole inventory of files and directories to equal the evidence owned by the earlier receipt. Missing, extra or customized files block replacement. Keep the current ontology authority, memory choices, learning, governance, Tasks, roles, licensing and records. Resume a partial operation only with the same module and refresh selection, the frozen Template hashes and the expected target bytes.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Ontology setup and selected adoption
+
+Edition v8 adds ontology skill, local contracts, locked core module, neutral `ontology.yaml` and empty `ONTOLOGY/` project and binding graphs.
+Create and first preparation specialize saved project ID, name, purpose, unique namespace, import locks and destination-local Director binding.
+Binding covers only `ONTOLOGY/modules/project` and `ONTOLOGY/bindings`; exact operation grants remain required for publication.
+Setup neither installs nor starts runtime or service.
+
+Use `assess-ontology --destination ABSOLUTE_PROJECT_PATH` for read-only static assessment of configuration, complete import hashes and current local authority.
+It executes no copied project Python.
+`structural_readiness: available` and `runtime: not-exercised` are separate facts; use installed ontology `health` command for semantic validation and source freshness.
+Copied files alone never establish runtime readiness or publication authority.
+
+Earlier completed receipt acquires ontology only through exact selected `prepare-existing --adopt-module ontology` request.
+Ordinary reruns retain their base edition and locked versions.
+`prepare-existing --refresh-module ontology` selects new reviewed Template inventory for previously receipt-owned ontology installation; it may be combined with `--adopt-module ontology`.
+It does not select memory dependency refresh.
+Repeating same source request verifies current capability, while changed Template source inventory creates separate hash-bound operation in `module_adoptions` and archives prior receipt bytes.
+
+Treat `ontology.yaml`, `ONTOLOGY/`, ontology skill and contracts as unit.
+Keep it whole; if customized, incomplete or incompatible, report exact diagnostics.
+Complete pristine manual Template copy may specialize its neutral config.
+Refresh requires whole file and directory inventory to equal prior receipt-owned evidence.
+Missing, extra or customized files block replacement.
+Keep current ontology authority, memory choices, learning, governance, Tasks, roles, licensing and records.
+Resume partial operation only with same module/refresh selection, frozen Template hashes and expected target bytes.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="6" data-level="2" data-heading="Advanced ontology v9 and selected capability upgrades">
+<h2>Advanced ontology v9 and selected capability upgrades</h2>
+<div class="plain"><p>New projects, and projects prepared for the first time, receive <code>ontology-advanced.yaml</code>, the complete advanced ontology contracts and interfaces, browser assets, pinned dependency manifests, eight guarded families of actions and a reusable Template updater. All five advanced profiles start disabled. The companion gets its destination&#x27;s project ID and a separately scoped publication binding local to the destination. No environment, dependency, model, backend process, service or guard bootstrap is provisioned or turned on. These are reported separately in <code>ontology_advanced</code>: installation of the static capability, enabling of profiles, current authorization for an operation, certification of the backend, and runtime behavior actually observed.</p>
+<p>The initializer&#x27;s trusted static inventory requires complete current ontology, memory and initializer packages, including the shipped tests, the acceptance runner, local contracts and pinned specifications of dependencies and models. The inventory is bound to the reviewed digest of the initializer that is running. Unknown Python in the target is parsed for syntax without being run. During assessment, only known pure validators of memory configuration, the learning resolver and the role-index inspector may run; unknown customized inspectors are kept and reported as unavailable. Role inspection accepts only the reviewed current helper or its exact known v1 and v2 variants of the root folder name; an ordinary rerun never allows a custom helper to run.</p>
+<p>Use <code>assess-ontology-advanced --destination ABSOLUTE_PROJECT_PATH</code> to inspect the capability and the exact existing extension locks without running project Python. An installed capability with <code>runtime: not-exercised</code> is not a ready backend. Profiles and certification already configured may need a separately selected setup, or recertification, after code changes.</p>
+<p>For an earlier completed setup, select <code>prepare-existing --adopt-module ontology-advanced</code> with the exact existing identity arguments. Base editions v1 to v8, and their original records of sources and adoption, stay unchanged. This route updates only complete, verified capability packages owned by the receipt: the code of the ontology, memory, Task, TRD (Task Requirement Document), plan, role and initializer skills, the ontology reference contracts, and the selected updater helper. It keeps <code>ontology.yaml</code>, an existing <code>ontology-advanced.yaml</code>, authored project, binding and extension graphs, locked core imports, proposals, publication history, memory records and preferences, licensing and governance. It never treats the whole of <code>ONTOLOGY/</code> being equal as a reason to replace authored data.</p>
+<p>A missing baseline ontology can be installed as an explicitly recorded neutral prerequisite inside the same <code>module_adoptions</code> operation. Packages that are partial, customized, missing though owned by the receipt, or incompatible and not owned, are kept and refused before anything is written. Packages known to be exactly equal to the source may be kept without overwriting them. A destination whose guard configuration is already turned on requires its exact selected adapter repair before a capability upgrade; setup does not quietly change guard bindings or turn enforcement off.</p>
+<p>Repeating a selected adoption checks the current result when the Template inventory is unchanged. A newly selected Template capability inventory creates a new exact operation while keeping the original history of base receipts. Partial operations resume only with their original source inventory and recognized bytes from before or after. Changed authored data, configuration, source packages or unknown edits in the target stop a replay, and both the pending receipt and the project&#x27;s work are kept. The existing setup receipt and the guarded transaction entry points own this flow; there is no second setup ledger.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Advanced ontology v9 and selected capability upgrades
+
+New and first-prepared projects receive `ontology-advanced.yaml`, complete advanced ontology contracts and interfaces, browser assets, pinned dependency manifests, eight guarded action families and reusable Template updater.
+All five advanced profiles start disabled.
+Companion gets its destination project ID and separately scoped destination-local publication binding.
+No environment, dependency, model, backend process, service or guard bootstrap is provisioned or enabled.
+Static capability installation, profile enablement, current operation authorization, backend certification and observed runtime behavior are reported separately in `ontology_advanced`.
+
+Initializer&#x27;s trusted static inventory requires complete current ontology, memory and initializer packages, including shipped tests, acceptance runner, local contracts and pinned dependency/model specifications.
+Inventory is bound to executing initializer&#x27;s reviewed digest.
+Unknown target Python is parsed for syntax without executing it.
+Only known pure memory configuration validators, learning resolver and role-index inspector may execute during assessment; unknown customized inspectors are preserved and reported as unavailable.
+Role inspection accepts only reviewed current helper or its exact known v1/v2 root-name variants; ordinary rerun never grants custom helper execution.
+
+Use `assess-ontology-advanced --destination ABSOLUTE_PROJECT_PATH` to inspect capability and exact existing extension locks without executing project Python.
+Installed capability with `runtime: not-exercised` is not ready backend.
+Existing configured profiles and certification may need separately selected setup or recertification after code changes.
+
+For completed earlier setup, select `prepare-existing --adopt-module ontology-advanced` with exact existing identity arguments.
+V1-v8 base editions and their original source/adoption records remain unchanged.
+This route updates only complete verified receipt-owned capability packages: ontology, memory, Task, TRD, plan, role and initializer skill code, ontology reference contracts, and selected updater helper.
+It preserves `ontology.yaml`, existing `ontology-advanced.yaml`, authored project/binding/extension graphs, locked core imports, proposals, publication history, memory records/preferences, licensing and governance.
+It never uses whole `ONTOLOGY/` equality as reason to replace authored data.
+
+Missing baseline ontology can be installed as explicitly recorded neutral prerequisite inside same `module_adoptions` operation.
+Partial, customized, missing receipt-owned or unowned incompatible packages are preserved and refused before writing.
+Exact known source-equal packages may be retained without overwriting them.
+Already enabled destination guard configuration requires its exact selected adapter repair before capability upgrade; setup does not silently change guard bindings or disable enforcement.
+
+Repeated selected adoption verifies current result when Template inventory is unchanged.
+Newly selected Template capability inventory creates new exact operation while preserving original base receipt history.
+Partial operations resume only their original source inventory and recognized pre/post bytes.
+Changed authored data, configuration, source packages or unknown target edits stop replay and retain both pending receipt and project work.
+Existing setup receipt and guarded transaction entry points own this flow; there is no second setup ledger.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="7" data-level="2" data-heading="Default collaboration activation">
+<h2>Default collaboration activation</h2>
+<div class="plain"><p>Creation and first preparation install and turn on the complete collaboration capability (which lets agents on one Task exchange messages) automatically. An ordinary selected <code>prepare-existing</code> also adopts the missing capability for a setup that completed earlier. No adoption flag is needed. This added <code>collaborate</code> operation uses the existing receipt&#x27;s <code>module_adoptions</code>; it keeps the original base edition, source hashes, archived receipts and project identity. Enabled readiness requires a supported current Task owner and marked collaboration instructions in the Task and Agent Task guidance.</p>
+<p>An existing complete package equal to the source is kept. Customized, incomplete or unsupported packages and owner interfaces stay untouched and block readiness. Missing instruction sections may be appended only to Task guidance that is unchanged and owned by the receipt. Unknown project Python never runs during this assessment. <code>assess-collaboration --destination ABSOLUTE_PROJECT_PATH</code> reports the current static installation, enabled readiness and exact diagnostics. The runtime is not exercised.</p>
+<p>The manager (the agent in charge of a Task) still registers each Task&#x27;s policy and exact assignment grants. Setup creates no board, Task, native binding, background service or wake-up for idle agents. After an interruption, the automatic operation resumes through the same setup request; its frozen source and target hashes reject changed sources or conflicting edits. Reruns keep the base provenance and the complete module identity, without refreshing installed packages or replacing later project edits.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Default collaboration activation
+
+Create and first preparation install and enable complete collaboration capability automatically.
+Ordinary selected `prepare-existing` also adopts missing capability for previously completed setup.
+No adoption flag is required.
+This additive `collaborate` operation uses existing receipt&#x27;s `module_adoptions`; it preserves original base edition, source hashes, archived receipts and project identity.
+Enabled readiness requires supported current Task owner and marked Task/Agent Task collaboration instructions.
+
+Existing source-equal complete package is retained.
+Customized, incomplete or unsupported packages and owner interfaces remain untouched and block readiness.
+Missing instruction sections may be appended only to unchanged receipt-owned Task guidance.
+Unknown project Python never executes during this assessment.
+`assess-collaboration --destination ABSOLUTE_PROJECT_PATH` reports current static installation, enabled readiness and exact diagnostics.
+Runtime is not exercised.
+
+Manager still registers each Task policy and exact assignment grants.
+Setup creates no board, Task, native binding, background service or idle-agent wakeup.
+After interruption, automatic operation resumes through same setup request; its frozen source/target hashes reject changed sources or conflicting edits.
+Reruns preserve base provenance and complete module identity, without refreshing installed packages or replacing later project edits.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="8" data-level="2" data-heading="Completion and receipts">
+<h2>Completion and receipts</h2>
+<div class="plain"><p>The durable receipt is <code>control_records/project-setup.json</code>, schema version 1, with the setup contract <code>governance-starter-v11</code>. Edition v11 turns on session maintenance at installation; v10 keeps its inactive Curator defaults. Edition v9 adds the neutral advanced capability; edition v8 adds the ontology; edition v7 adds learning. Memory stays supported for v5 to v11, and capture for v6 to v11. Edition v6 turns automatic capture on by default and binds the destination&#x27;s own Director for reviewed memory writes. The <code>memory_capture</code> result reports the actual current setting and readiness. Edition v5 added memory starters, and records <code>specialized</code> identity and configuration assets separately from <code>adopted</code> copies and <code>preserved-project-owned</code> files. <code>preserved_memory</code> records the original complete configuration and collections; <code>current_memory</code> records the latest observation. Missing resources inside an existing memory collection use <code>skipped-existing-package</code>, and every Template source entry is kept.</p>
+<p>Editions v4, v5, v6, v7, v8 and v9 require the trio of license files, and record the original <code>preserved_licenses</code> inventory (empty when the trio is adopted) separately from <code>current_licenses</code> observed during verification. Entries for absent companion files use <code>skipped-existing-license</code>; every Template license source stays in the receipt. The original marker files must stay present; ordinary edits to their content are observed without rewriting the original hashes. During an interrupted adoption of assets, licensing must still match the reviewed inventory.</p>
+<p>Earlier <code>governance-starter-v5</code> receipts keep their original capture setting and publisher binding; reruns do not quietly upgrade them. Earlier <code>governance-starter-v4</code> receipts keep the seven-skill licensing edition without gaining memory. Earlier <code>governance-starter-v3</code> receipts keep their original starter requirement without licenses and their <code>Roles/</code> layout. Earlier <code>governance-starter-v1</code> and <code>governance-starter-v2</code> contracts keep their original source and adoption evidence for <code>sub-agent-roles/</code> and lowercase <code>roles/</code>. Reruns never convert their contract. A Version-2 rerun after an authorized rename requires the completed proof in <code>.sys4ai/roles-case-rename.json</code> and a compatible current helper. It records that proof separately and observes hashes under the actual <code>Roles/</code> paths in <code>current_files</code>; the original source, destination and adoption hashes stay intact. Its stages are <code>assets</code>, <code>registration</code> and <code>verification</code>. A completed result contains all three stages, with passed checks for project identity, project files and factual registration. <code>static_health</code> records the selected setup edition or module, the time of observation, the versions of the input inventory, the outcome for each required or preserved capability, and <code>runtime: not-exercised</code>. <code>static_ready</code> and <code>aggregate</code> describe this current assessment. They never establish that a backend, model, guard or service works. An adopted or explicitly selected capability that fails a required static check stops at <code>verification</code>, keeps the partial receipt and returns a nonzero exit code. Resolve its recorded cause and repeat the exact request; a successful copy is not enough.</p>
+<p>A preserved customized capability may stay unavailable. In that case the base receipt for assets and registration can complete, with <code>preserved-unverified</code> diagnostics, <code>static_ready: false</code>, <code>aggregate: degraded</code>, and command-line exit code 1. Its completed base receipt keeps a later governed module adoption possible. Do not describe that result as a complete, healthy installation of the capability. Valid choices to keep publication disabled and capture off stay as they are. Command-line exit code 0 requires the selected static assessment to pass; exit code 2 keeps the existing contract for invalid or incomplete setup errors. Reruns use the receipt&#x27;s recorded edition and original source inventory and then assess the current bytes; earlier evidence of completion does not certify new edits. The receipt keeps source hashes and original adoption hashes separate from the hashes observed during the latest verification. A preserved or skipped resource is named explicitly; the receipt does not claim copied Template bytes for it. The receipt must account for every source destination in both directions: adopted files match <code>owned_files</code>, preserved files match <code>preserved_files</code>, and both maps match the source adoption hashes. Only these may be absent from both maps: resources explicitly skipped inside an existing package, a Task tree that has content, or a preserved licensing system under v4, v5, v6, v7, v8 or v9. Standalone starters and the required source inventory cannot be left out.</p>
+<p>After the helper returns <code>status: completed</code>, read <code>memory_capture</code> and tell the user its actual setting. When it reports <code>status: on</code>, say: &quot;Memory automatic capture is on. Would you like to turn it off?&quot; Setup is already complete; do not wait for the answer before turning capture on. Keep it on unless the user opts out. If they ask for it to be off, use the installed memory <code>set-capture off</code> command with the current configuration hash. A kept preference for off stays off on reruns. If the status is unavailable, explain the limitation of the preserved configuration or package, and complete any upgrade that is separately authorized; never report capture as ready just because a flag is true. For the completion trigger, follow the memory skill&#x27;s reference on automatic capture.</p>
+<p>Reinspect the result and the affected files before reporting completion. State the checks actually performed and any conflict still unresolved. The receipt establishes the local starter setup, not that the project&#x27;s future software is ready. Existing setup records at other paths, and project-specific configuration or data, are kept. Earlier receipts from this helper are kept under <code>control_records/project-setup-history/</code>, filed by content hash.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Completion and receipts
+
+Durable receipt is `control_records/project-setup.json`, schema version 1, with setup contract `governance-starter-v11`.
+Edition v11 enables session maintenance on installation; v10 preserves its inactive Curator defaults.
+Edition v9 adds neutral advanced capability; edition v8 adds ontology; edition v7 adds learning.
+Memory remains supported for v5-v11 and capture for v6-v11.
+Edition v6 defaults automatic capture on and binds destination&#x27;s own Director for reviewed memory writes.
+`memory_capture` result reports actual current setting and readiness.
+Edition v5 added memory starters and records `specialized` identity/configuration assets separately from `adopted` copies and `preserved-project-owned` files.
+`preserved_memory` records original complete config and collections; `current_memory` records latest observation.
+Missing resources inside existing memory collection use `skipped-existing-package`, retaining every Template source entry.
+
+Editions v4, v5, v6, v7, v8 and v9 require license trio and record original `preserved_licenses` inventory (empty when adopting trio) separately from `current_licenses` observed during verification.
+Entries for absent companions use `skipped-existing-license`; every Template license source remains in receipt.
+Original markers must remain present; ordinary content edits are observed without rewriting original hashes.
+During interrupted asset adoption, licensing must still match reviewed inventory.
+
+Earlier `governance-starter-v5` receipts retain their original capture setting and publisher binding; reruns do not silently upgrade them.
+Earlier `governance-starter-v4` receipts retain seven-skill licensing edition without acquiring memory.
+Earlier `governance-starter-v3` receipts retain their original license-free starter requirement and `Roles/` layout.
+Earlier `governance-starter-v1` and `governance-starter-v2` contracts retain their original `sub-agent-roles/` and lowercase `roles/` source and adoption evidence.
+Reruns never convert their contract.
+Version-2 rerun after authorized rename requires completed `.sys4ai/roles-case-rename.json` proof and compatible current helper.
+It records that proof separately and observes hashes under actual `Roles/` paths in `current_files`; original source, destination and adoption hashes remain intact.
+Its stages are `assets`, `registration` and `verification`.
+Completed result contains all three stages and passed checks for project identity, project files and factual registration.
+`static_health` records selected setup edition or module, observation time, input inventory versions, each required/preserved capability outcome, and `runtime: not-exercised`.
+`static_ready` and `aggregate` describe this current assessment.
+They never establish backend, model, guard or service operation.
+Adopted or explicitly selected capability that fails required static check stops at `verification`, retains partial receipt and returns nonzero.
+Resolve its recorded cause and repeat exact request; copying success is insufficient.
+
+Preserved customized capability may remain unavailable.
+In that case base asset/registration receipt can complete, with `preserved-unverified` diagnostics, `static_ready: false`, `aggregate: degraded`, and CLI exit 1.
+Its completed base receipt keeps later governed module adoption possible.
+Do not describe that result as complete healthy capability installation.
+Valid disabled publication and capture-off choices remain disabled.
+CLI exit 0 requires passing selected static assessment; exit 2 retains existing invalid/incomplete setup error contract.
+Reruns use receipt&#x27;s recorded edition and original source inventory, then assess current bytes; earlier completion evidence does not certify new edits.
+Receipt retains source hashes and original adoption hashes separately from hashes observed during latest verification.
+Preserved or skipped resource is identified explicitly; copied Template bytes are not claimed for it.
+Receipt must account for every source destination in both directions: adopted files match `owned_files`, preserved files match `preserved_files`, and both maps match source adoption hashes.
+Only explicitly skipped resources inside existing package, nonempty Task tree, or v4/v5/v6/v7/v8/v9 preserved licensing system may be absent from both maps.
+Standalone starters and required source inventory cannot be omitted.
+
+After helper returns `status: completed`, read `memory_capture` and tell user its actual setting.
+When `status: on`, say: &quot;Memory automatic capture is on. Would you like to turn it off?&quot;
+Setup is already complete; do not wait for answer to enable it.
+Keep it on unless user opts out.
+If they ask for off, use installed memory `set-capture off` command with current config hash.
+Preserved off preference remains off on reruns.
+If status is unavailable, explain preserved configuration/package limitation and complete any separately authorized upgrade; never report capture ready just because flag is true.
+For completion trigger, follow memory skill&#x27;s automatic-capture reference.
+
+Reinspect result and affected files before reporting completion.
+State actual checks performed and any unresolved conflict.
+Receipt establishes local starter setup, not readiness of future project software.
+Existing setup records at other paths and project-specific configuration or data are preserved.
+Prior receipts from this helper are retained under `control_records/project-setup-history/` by content hash.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="9" data-level="2" data-heading="Reruns and recovery">
+<h2>Reruns and recovery</h2>
+<div class="plain"><p>An equivalent rerun checks the current files and registration and keeps normal project edits and registry metadata. It adds no duplicate registration and does not adopt a later Template edition. For a partial asset stage, keep the exact sources and the hashes before and after. A retry accepts bytes already published and writes the remaining targets that are unchanged. Changed Template inputs or conflicting edits stop recovery. Once asset adoption has completed, the remaining stages can resume without the original Template edition.</p>
+<p>Finish any interrupted asset stage with lowercase roles against its recorded Template edition before the case rename. A partial operation whose asset stage already completed can resume registration and verification after a proven rename. Proof that is missing, pending, from the wrong root or changed makes the rerun refuse before anything changes; the receipt is never relabeled to get around recovery.</p>
+<p>A partial result names the failed stage and the saved receipt. Resolve the reported cause and repeat the same request. Keep working project files; never delete the receipt to dodge a conflict of identity or ownership. Advisory locks for each project and for the registry reject competing writers that are live, and are released when the process exits. A shared Template lock prevents adoption during an updater transaction and is released after asset adoption.</p>
+<p>Verification commands and limits are described in <a href="../../../.agents/skills/init-new-project/README.md">README.md</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Reruns and recovery
+
+Equivalent rerun verifies current files and registration and preserves normal project edits and registry metadata.
+It adds no duplicate registration and does not adopt later Template edition.
+For partial asset stage, keep exact sources and before/after hashes.
+Retry accepts already-published bytes and writes remaining unchanged targets.
+Changed Template inputs or conflicting edits stop recovery.
+Once asset adoption has completed, remaining stages can resume without original Template edition.
+
+Finish any interrupted lowercase asset stage against its recorded Template edition before case rename.
+Partial operation whose asset stage already completed can resume registration and verification after proven rename.
+Missing, pending, wrong-root or changed proof refuses rerun before mutation; receipt is never relabeled to bypass recovery.
+
+Partial result identifies failed stage and saved receipt.
+Resolve reported cause and repeat same request.
+Preserve working project files; never delete receipt to evade identity or ownership conflict.
+Per-project and registry advisory locks reject live competing writers and release after process exit.
+Shared Template lock prevents adoption during updater transaction and is released after asset adoption.
+
+Verification commands and boundaries: [README.md](README.md).
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="10" data-level="2" data-heading="Curator session installation and explicit existing-project adoption">
+<h2>Curator session installation and explicit existing-project adoption</h2>
+<div class="plain"><p>New projects, and projects prepared for the first time, use <code>governance-starter-v11</code>. They receive <code>CURATOR.md</code>, a <code>curator.yaml</code> filled in for the destination, an enabled <code>curator-session.yaml</code>, a protected <code>document-ownership.json</code>, complete Curator and owner packages, current reference contracts and four paired Curator roles. The existing role owner generates <code>Roles/INDEX.md</code>. These stay disabled: selection of repository or branch, runtime, standing entitlements, autonomous writes, unattended schedules, external notifications, and activation of services and hooks. Automatic memory capture keeps the existing notice that it is on by default for new projects, and keeps existing explicit opt-outs.</p>
+<p>Earlier receipts from v1 to v10 keep their base edition and exact inventories. Ordinary reruns do not gain session maintenance or the Curator, and do not refresh an adopted Curator edition. For a selected completed project, use <code>prepare-existing --adopt-module curator</code> with its exact existing identity and destination. The existing receipt records the original receipt&#x27;s hash and history, the source manifest, the complete package inventories before and after, how the charter and configuration were kept, the role index and the current checks. No second store of adoptions and no canonical Task writer is created.</p>
+<p>Adoption may add missing Curator files or refresh complete, unchanged owner packages owned by the receipt. Customized, unknown or incomplete packages require a selected repair; existing charters, configuration and maps are kept. Legacy role layouts require the existing explicit role transition before active <code>Roles/</code> pairs are adopted. Authored knowledge, Tasks, project identity, licensing, the capture choice, unrelated roles and runtime state stay protected. An interrupted operation resumes only with its original source bytes and the exact recognized target bytes from before or after. Later edits and changed sources hold recovery. Completed reruns check the current installed state without implicitly refreshing to new source editions.</p>
+<p>Use <code>assess-curator --destination ABSOLUTE_PROJECT_PATH</code> for a read-only assessment of the Curator. It parses the selected sources and configuration without running unknown customized project Python. It reports installed, configured, authorized, compatible and observed at runtime as separate facts. A neutral capability may be statically available while authorization and runtime observation are false. Native, service and optional backend or model checks each have their own selected gate. Prefer <code>prepare-existing --adopt-module curator</code>; <code>project-curator</code> stays as a compatible alias for the canonical module ID.</p>
+<p>Fixture tests for affected owners use explicitly selected read-only depot sources and an isolated, existing work directory. They do not need private release snapshots or a special name for the source directory, and they never choose the live source root implicitly. Set <code>SYS4AI_CURATOR_TEST_SOURCE</code> to the real absolute root of the selected depot source, which contains its packaged starter assets and the registered Template. Set <code>SYS4AI_CURATOR_TEST_WORK</code> to a separate fixture directory (never that source root or a folder above it). Only new temporary folders inside the work directory are written. Run the selected interpreter with <code>PYTHONDONTWRITEBYTECODE=1</code> and with <code>PYTHONPATH</code> pointing to this package&#x27;s <code>tests</code> directory:</p>
+<pre><code>python -m unittest test_curator_setup test_curator_adoption test_curator_recovery -v</code></pre>
+<p>The source root is copied for testing; its registry, Template and reusable collections are read-only inputs. Earlier editions are explicitly rebuilt from packaged baseline assets. Historical role helpers run only after their rebuilt bytes match the existing approved pin. These fixtures are not the original historical programs. v1 and v2 keep incompatible role layouts and require the existing, separately selected transition; tests never force a migration or relabel completed receipts to make Curator adoption succeed.</p>
+<p>Selected v11 installations turn on bounded session maintenance immediately. The source links this phrase to <code>../curate/references/session-maintenance.md</code>, a file that is not present in the project at this commit. The Template stays neutral; explicit opt-outs and earlier setup receipts keep their choices. An unattended scheduler, services and runtime installation remain separate matters.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Curator session installation and explicit existing-project adoption
+
+New and first-prepared projects use `governance-starter-v11`.
+They receive `CURATOR.md`, destination-specialized `curator.yaml`, enabled `curator-session.yaml`, protected `document-ownership.json`, complete Curator/owner packages, current reference contracts and four paired Curator roles.
+Existing role owner generates `Roles/INDEX.md`.
+Repository/branch selection, runtime, standing entitlements, autonomous writes, unattended schedules, external notifications, service and hook activation remain disabled.
+Automatic memory capture retains existing new-project on/default notice and existing explicit opt-outs.
+
+Earlier v1-v10 receipts retain their base edition and exact inventories.
+Ordinary reruns do not acquire session maintenance or Curator or refresh adopted Curator edition.
+For selected completed project, use `prepare-existing --adopt-module curator` with its exact existing identity and destination.
+Existing receipt records original receipt hash/history, source manifest, complete package before/after inventories, charter/configuration preservation, role index and current checks.
+No second adoption store or canonical Task writer is created.
+
+Adoption may add missing Curator files or refresh complete unchanged receipt-owned owner packages.
+Customized, unknown or incomplete packages require selected repair; existing charters/configuration/maps are preserved.
+Legacy role layouts require existing explicit role transition before adopting active `Roles/` pairs.
+Authored knowledge, Tasks, project identity, licensing, capture choice, unrelated roles and runtime state remain protected.
+Interrupted operation resumes only with its original source bytes and exact recognized target pre/post bytes.
+Later edits and changed sources hold recovery.
+Completed reruns verify current installed state without refreshing new source editions implicitly.
+
+Use `assess-curator --destination ABSOLUTE_PROJECT_PATH` for read-only Curator assessment.
+Parse selected sources and configuration without executing unknown customized project Python.
+Report installed, configured, authorized, compatible and runtime-observed separately.
+Neutral capability may be statically available with authorization and runtime observation false.
+Native, service and optional backend/model checks have separate selected gates.
+Prefer `prepare-existing --adopt-module curator`; `project-curator` remains compatible alias for canonical module ID.
+
+Affected-owner fixture tests use explicitly selected read-only depot sources and isolated, existing work directory.
+They do not require private release snapshots or special source-directory name and never choose live source root implicitly.
+Set `SYS4AI_CURATOR_TEST_SOURCE` to real absolute selected depot source root containing its packaged starter assets and registered Template.
+Set `SYS4AI_CURATOR_TEST_WORK` to separate fixture directory (never that source root or its ancestor).
+Only new temporary children of work directory are written.
+Run selected interpreter with `PYTHONDONTWRITEBYTECODE=1` and `PYTHONPATH` pointing to this package&#x27;s `tests` directory:
+
+```sh
+python -m unittest test_curator_setup test_curator_adoption test_curator_recovery -v
+```
+
+Source root is copied for testing; its registry, Template and reusable collections are read-only inputs.
+Earlier editions are explicitly reconstructed from packaged baseline assets.
+Historical role helpers execute only after their reconstructed bytes match existing approved pin.
+These fixtures are not original historical binaries.
+v1/v2 retain incompatible role layouts and require existing separately selected transition; tests never force migration or relabel completed receipts to make Curator adoption succeed.
+
+Selected v11 installations enable [bounded session maintenance](../curate/references/session-maintenance.md) immediately.
+Template remains neutral; explicit opt-outs and earlier setup receipts retain their choices.
+Unattended scheduler, services and runtime installation remain separate.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="11" data-level="2" data-heading="Integrated Curator edition">
+<h2>Integrated Curator edition</h2>
+<div class="plain"><p>New setup and first preparation select governance-starter-v12. This edition fills in the Curator process and the meaning of every function after the identity, the session choice, the owner packages and Roles/INDEX.md have settled. The Template keeps empty active graphs, a null project identity, unbound authority and a disabled session policy.</p>
+<p>For a project initialized earlier, select <code>prepare-existing --adopt-module curator</code>. To refresh an earlier Curator installation, explicitly add <code>--refresh-module curator</code>; <code>project-curator</code> is kept as an alias. An ordinary rerun checks its recorded edition. The original setup receipts, and what v1 to v11 mean, stay unchanged. Unchanged completed selections are checked without creating new operations.</p>
+<p>Compatible authored ontology uses publication by the exact ontology owner. A missing grant leaves a resumable <code>curator_integration.preview</code> in the setup receipt. After exact review, supply <code>--integration-grant-file</code>, and optionally <code>--integration-proposal-file</code>, on the same request. Callers using the programming interface may supply a trusted callback that provides the current grant. This route adds no installation, no background AI, no Git and no authority over projects that were not selected. Static semantic success is separate from execution at runtime now.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Integrated Curator edition
+
+New and first preparation select governance-starter-v12.
+This edition specializes Curator process and all function semantics after identity, session choice, owner packages and Roles/INDEX.md settle.
+Template retains empty active graphs, null project identity, unbound authority and disabled session policy.
+
+For previously initialized project, select `prepare-existing --adopt-module curator`.
+To refresh earlier Curator installation, explicitly add `--refresh-module curator`; `project-curator` is retained alias.
+Ordinary rerun verifies its recorded edition.
+Original setup receipts and v1-v11 meanings remain unchanged.
+Unchanged completed selections verify without new operations.
+
+Compatible authored ontology uses exact ontology-owner publication.
+Missing grant leaves resumable `curator_integration.preview` in setup receipt.
+Supply `--integration-grant-file` and optionally `--integration-proposal-file` on same request after exact review.
+API callers may supply trusted current grant callback.
+This route adds no installation, background AI, Git or unselected-project authority.
+Static semantic success is separate from current runtime execution.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="12" data-level="2" data-heading="Shared Project app edition">
+<h2>Shared Project app edition</h2>
+<div class="plain"><p>New projects, and projects prepared for the first time, use <code>governance-starter-v14</code>, which carries the shared reader package plus <code>project-app.json</code>, <code>Launch Project.command</code> and <code>Project App Setup.html</code>. The identity is filled in. Explanatory starter sections stay marked as gaps until the project owner supplies reviewed text linked to sources. A new launcher is published with the recorded file mode 0755 (readable and runnable by everyone, writable only by its owner). Existing launcher modes and content written by users are kept.</p>
+<p>Use <code>prepare-existing --adopt-module project-app</code>, with the normal destination and identity arguments, for one selected setup that completed earlier. Its base receipt edition is kept. The module reuses the existing locks, the unchangeable base receipt, frozen source and target manifests, the rule that repeating a request has no further effect, and recovery of interrupted operations. A complete, unchanged ontology and Explorer package owned by the receipt may be refreshed as one unit. Unknown, incomplete or customized packages are held for a separate reviewed adoption. A completed rerun keeps later edits to the Home page.</p>
+<p><code>assess-project-app --destination ABSOLUTE_PROJECT_PATH</code> reads static files and the launcher&#x27;s mode; it starts no runtime. The app module does not widen the existing boundary for child-project destinations, and it creates no knowledge, Tasks or services.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Shared Project app edition
+
+New and first-prepared projects use `governance-starter-v14`, carrying shared reader package plus `project-app.json`, `Launch Project.command` and `Project App Setup.html`.
+Identity is specialized; explanatory starter sections remain labeled gaps until project owner supplies reviewed source-linked text.
+New launcher is published with recorded mode 0755.
+Existing launcher modes and user-authored content are preserved.
+
+Use `prepare-existing --adopt-module project-app` with normal destination and identity arguments for one selected earlier completed setup.
+Its base receipt edition is preserved.
+Module reuses existing locks, immutable base receipt, frozen source/target manifests, idempotence and interrupted-operation recovery.
+Complete unchanged receipt-owned ontology/Explorer package may be refreshed as one unit.
+Unknown, incomplete or customized packages are held for separate reviewed adoption.
+Completed rerun preserves later Home edits.
+
+`assess-project-app --destination ABSOLUTE_PROJECT_PATH` reads static files and launcher mode; it starts no runtime.
+App module does not widen existing child-project destination boundary or create knowledge, Tasks or services.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

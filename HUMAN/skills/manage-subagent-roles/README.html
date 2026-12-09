@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/manage-subagent-roles/README.md">
+<meta name="sys4ai-twin-source-sha256" content="40cd2996b54afc38c676aa57e8650741120e5b7f4caad45d5161f4200f9bb0c1">
+<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<title>.agents/skills/manage-subagent-roles/README.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../../../.agents/skills/manage-subagent-roles/README.md"><code>.agents/skills/manage-subagent-roles/README.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>40cd2996b54afc38c676aa57e8650741120e5b7f4caad45d5161f4200f9bb0c1</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Manage sub-agent roles skill">
+<h1>Manage sub-agent roles skill</h1>
+<div class="plain"><p>The Director (the main agent that runs the project session and directs other agents) uses this local skill to discover, validate, select, create and use reusable roles. A role is a written job description that a helper agent, or sub-agent, works under. Each live role definition in <code>Roles/</code> has an authoritative pair of files: <code>AGENTS.md</code> and <code>ROLE.md</code>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Manage sub-agent roles skill
+
+Director uses this local skill to discover, validate, select, create and use reusable roles.
+Each live `Roles/` definition has authoritative `AGENTS.md` and `ROLE.md` pair.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Contents">
+<h2>Contents</h2>
+<div class="plain"><table><thead><tr><th>Path</th><th>Use</th></tr></thead><tbody><tr><td><code>SKILL.md</code></td><td>The operating modes and who has authority.</td></tr><tr><td><code>agents/openai.yaml</code></td><td>Display and invocation metadata for Codex (one of the AI agent platforms the project uses).</td></tr><tr><td><code>scripts/role_catalog.py</code></td><td>Lists, validates, shows and creates role bundles. Regenerates navigation, or runs an explicit transition from the legacy layout.</td></tr><tr><td><code>references/role-schema.md</code></td><td>The role format, the routes for each operation and recovery after a partial publication.</td></tr><tr><td><code>assets/role-bundle/</code></td><td>Templates for new role pairs.</td></tr><tr><td><code>tests/test_role_catalog.py</code></td><td>Checks of the catalog and the project contract.</td></tr><tr><td><code>README.md</code></td><td>The purpose and the project scope.</td></tr></tbody></table></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Contents
+
+| Path | Use |
+| --- | --- |
+| `SKILL.md` | Operating modes and authority. |
+| `agents/openai.yaml` | Codex display and invocation metadata. |
+| `scripts/role_catalog.py` | List, validate, show and create bundles. Regenerate navigation or run an explicit legacy transition. |
+| `references/role-schema.md` | Role format, operation routes and partial-publication recovery. |
+| `assets/role-bundle/` | Templates for new pairs. |
+| `tests/test_role_catalog.py` | Catalog and project contract checks. |
+| `README.md` | Purpose and project scope. |
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Project scope">
+<h2>Project scope</h2>
+<div class="plain"><p>Codex discovers the skill in <code>.agents/skills/manage-subagent-roles/</code>. The root <code>ROLE.md</code> requires the Director to use it before selecting, creating or spawning (starting) a child agent based on a role.</p>
+<ul><li>Discover the physical <code>Roles/</code> directory, and reject lowercase <code>roles/</code> aliases. Its generated <code>INDEX.md</code> contains relative links, digests (hash fingerprints) and findings about invalid roles. The list, show and validate commands report an index that is missing or out of date, without repairing it. The authorized <code>reindex --format json</code> route publishes the index.</li><li>Read the legacy <code>sub-agent-roles/</code> folder only for an explicit <code>transition-preview</code>, or an authorized <code>transition-apply --preview-file FILE --confirmed</code>. Tie the move to exact source and destination hashes, reject collisions, keep the legacy bytes and references, and recover through <code>Roles/.transition.json</code>. If a valid new pair is committed but publishing the index then fails, keep the committed pair and recover through <code>reindex</code>. Recovery completes publication of the index for that same pair.</li><li>Use <code>case-rename-preview</code> and then a confirmed <code>case-rename-apply --preview-file FILE --confirmed</code> to move <code>roles/</code> to <code>Roles/</code>. Both steps refuse to overwrite anything. The receipt at <code>.sys4ai/roles-case-rename.json</code> ties down the complete original tree and the directory&#x27;s identity. The rename keeps custom files, empty directories, and the bytes of <code>INDEX.md</code> and <code>.transition.json</code>. Reindex after the rename. Recover with the same preview. Replaying a completed rename keeps later authorized edits. This scope does not include writes to what the Template updater owns, to setup receipts or to historical Task records.</li><li>Child agents launch from the project root. Supply both selected role paths, and require the child to read both before working, because nested instructions may lie outside what Codex discovers on its own. All children based on roles inherit the Director&#x27;s exact model and reasoning effort. Selecting a role sets only the instructions and the scope.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project scope
+
+Codex discovers `.agents/skills/manage-subagent-roles/`.
+Root `ROLE.md` requires Director to use it before selecting, creating or spawning role-based child.
+
+- Discover physical `Roles/` directory; reject lowercase `roles/` aliases.
+  Its generated `INDEX.md` contains relative links, digests and invalid-role findings.
+  List, show and validate report missing or stale index without repair.
+  Authorized `reindex --format json` route publishes it.
+- Read legacy `sub-agent-roles/` only for explicit `transition-preview` or authorized `transition-apply --preview-file FILE --confirmed`.
+  Bind exact source and destination hashes, reject collisions, preserve legacy bytes and references, and recover through `Roles/.transition.json`.
+  If valid new pair commits before index publication fails, preserve committed pair and recover through `reindex`.
+  Recovery completes index publication for that same pair.
+- Use `case-rename-preview` and confirmed `case-rename-apply --preview-file FILE --confirmed` to move `roles/` to `Roles/`.
+  Both hops refuse overwrite.
+  Receipt at `.sys4ai/roles-case-rename.json` binds complete original tree and directory identity.
+  Rename preserves custom files, empty directories, `INDEX.md` and `.transition.json` bytes.
+  Reindex after rename.
+  Recover with same preview.
+  Completed replay preserves later authorized edits.
+  This scope excludes writes to Template updater ownership, setup receipts and historical Task records.
+- Children launch from project root.
+  Supply both selected role paths and require both reads before work, because nested instructions may lie outside Codex discovery.
+  All role-based children inherit Director&#x27;s exact model and reasoning effort.
+  Role selection sets instructions and scope only.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

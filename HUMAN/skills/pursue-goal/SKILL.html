@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/pursue-goal/SKILL.md">
+<meta name="sys4ai-twin-source-sha256" content="7ee14f0c9c463f8d47c39855bd7d2f424f485ff503afb8ffc142b0c9b391bd99">
+<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<title>.agents/skills/pursue-goal/SKILL.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../../../.agents/skills/pursue-goal/SKILL.md"><code>.agents/skills/pursue-goal/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>7ee14f0c9c463f8d47c39855bd7d2f424f485ff503afb8ffc142b0c9b391bd99</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="0" data-heading="">
+<p class="section-label">Front matter</p>
+<div class="plain"><p>This page explains the <code>pursue-goal</code> skill. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This one pursues a project research goal that the user has explicitly selected, through governed study cycles (repeated rounds of study run under the project&#x27;s rules). On explicit request it also starts, inspects, pauses, resumes, cancels or revokes an exact local goal.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
+name: pursue-goal
+description: Pursue an explicitly selected project research goal through governed study cycles. Start, inspect, pause, resume, cancel or revoke an exact local goal on explicit request.
+---
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Pursue goal">
+<h1>Pursue goal</h1>
+<div class="plain"><p>Read the project&#x27;s SOUL, AGENTS, ROLE and SPECS files and the <a href="../../../Policies/goal-pursuit.md">goal policy</a>. Apply the <a href="../../../Policies/agent-markdown.md">Compact English</a> policy when writing guidance for agents. Before selecting scientific work, read the research and publication rules that apply.</p>
+<p>For a status request, read the exact goal with <code>scripts/goal_state.py</code> or <code>goal_cycle.inspect</code>. Report the current criterion, cycle, evidence, pending operation, next action and blocker. Opening Codex (one of the AI agent platforms the project uses), asking for status and unrelated input all leave the dispatching of goal work dormant.</p>
+<p>To start, resume or control a goal, read the <a href="../../../.agents/skills/pursue-goal/references/cycle-contract.md">cycle contract</a> and the <a href="../../../.agents/skills/pursue-goal/references/goal-contract.md">goal state</a> reference. A saved Codex goal can supply the research brief. Follow the cycle contract to match the active native selection (the goal as chosen in the host platform itself) and to tie it to the user&#x27;s actual start. Use the unchanged brief selected in the goal editor directly. The Director (the main agent running the session) writes and runs the prompts that follow. Use the role owner to select <code>goal-manager</code> in host mode, and read both exact role files. The Project Director remains the host. Use the actual native tools for each separate assignment.</p>
+<p>Work through the existing owners and reopen their exact results. Continue the same active session while a justified next study fits the mandate. On a turn triggered by a Codex goal, reopen the active goal and take its saved next action. The host checks the user&#x27;s original selection and any native turns in between. Pause new dispatch when the user stops the goal or when a material gate is held. Reconcile admitted effects before a retry or a transfer. Use an explicit resume after the application closes, after a reboot or after continuity of the session is lost. The user&#x27;s <code>Resume</code> reuses the matching saved Codex goal and mandate. When the user links a saved pause checkpoint after <code>Resume from</code>, verify its exact revision in the same project and chat.</p>
+<p>Follow the <a href="../../../.agents/skills/pursue-goal/references/selected-delivery.md">delivery contract</a> for Git work. Use <a href="../../../.agents/skills/project-commit/SKILL.md">project commit</a> for a local commit only when an unfinished Task (tracked piece of work) needs it. After the Task manager records completion, use <a href="../../../.agents/skills/project-commit-push/SKILL.md">project commit and push</a> for the authorized destination. Reuse completed reviews and reopen the remote ref. Keep any separate editor instruction together with its own receipt, and keep the scientific scope.</p>
+<p>Evaluate every original criterion with current evidence and an independent assessment. Leave scientific acceptance, local publication, Git delivery and completion of a Task or plan with their own owners.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Pursue goal
+
+Read project SOUL, AGENTS, ROLE, SPECS and [goal policy](../../../Policies/goal-pursuit.md).
+Apply [Compact English](../../../Policies/agent-markdown.md) when writing agent guidance.
+Before selecting scientific work, read applicable research and publication rules.
+
+For status, read exact goal with `scripts/goal_state.py` or `goal_cycle.inspect`.
+Report current criterion, cycle, evidence, pending operation, next action and blocker.
+Opening Codex, status and unrelated input leave goal dispatch dormant.
+
+For start, resume or control, read [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
+Saved Codex goal can supply research brief.
+Follow cycle contract to match active native selection and bind actual user start.
+Use unchanged brief selected in goal editor directly.
+Director formulates and runs subsequent prompts.
+Use role owner to select `goal-manager` in host mode and read both exact files.
+Project Director remains host.
+Use actual native tools for each separate assignment.
+
+Work through existing owners and reopen their exact results.
+Continue same active session while justified next study fits mandate.
+On Codex goal-triggered turn, reopen active goal and take its saved next action.
+Host checks original user selection and intervening native turns.
+Pause new dispatch when user stops goal or material gate is held.
+Reconcile admitted effects before retry or transfer.
+Use explicit resume after application closure, reboot or loss of session continuity.
+User&#x27;s `Resume` reuses matching saved Codex goal and mandate.
+When user links saved pause checkpoint after `Resume from`, verify its exact revision in same project and chat.
+
+Follow [delivery contract](references/selected-delivery.md) for Git work.
+Use [project commit](../project-commit/SKILL.md) for local commit only when unfinished Task needs it.
+After Task manager records completion, use [project commit and push](../project-commit-push/SKILL.md) for authorized destination.
+Reuse completed reviews and reopen remote ref.
+Retain any separate editor instruction with its own receipt and keep scientific scope.
+
+Evaluate every original criterion with current evidence and independent assessment.
+Keep scientific acceptance, local publication, Git delivery and Task or plan completion with their own owners.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>
