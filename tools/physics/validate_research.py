@@ -498,6 +498,9 @@ def validate_family(manifest_path):
     value = load_json(local_path(ROOT / safe_relative(str(manifest_path)), regular=True))
     version = record_version(value)
     if version == 3:
+        if value.get('version') == 'native-family-notation-correction-v1':
+            from edition_notation_publication import validate_family as validate_corrected_family
+            return validate_corrected_family(manifest_path)
         from edition_records import validate_family as validate_edition_family
         return validate_edition_family(manifest_path)
     if version == 2:
