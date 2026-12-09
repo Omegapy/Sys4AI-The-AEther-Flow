@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-ontology-citation-rebind-20261209.json",
+    "sha256": "5e2fa2f0096f3d94fae653779341c5531e12ff477847cc8a5f174dfde9169d24"
+  },
+  "operation_id": "MEMOP-ontology-citation-rebind-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-1E3986B2.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Editing, retiring or deleting any project file that ONTOLOGY records cite.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"An ontology citation binds the SHA-256 of the whole cited file, so any edit stales it, and one stale citation holds every later ontology publication and explicit build until a proposal repairs it.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-09T18:11:26.040722+00:00\",\n  \"id\": \"MEM-20261209-1E3986B2\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"The blocked-publication consequence is derived from the cited code and contract; no retained validator receipt records it.\",\n    \"The incident receipt verifies only the repair publication.\"\n  ],\n  \"modified\": \"2026-12-09T18:11:26.040722+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T18:11:26.040722+00:00\",\n    \"operation_id\": \"MEMOP-ontology-citation-rebind-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:314-335\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_core.py\",\n      \"sha256\": \"09bc25023e873e4d7b1fcf9163e90be9f3ae46c23b8bbbe1928695c5d92e8e52\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"line:401\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_core.py\",\n      \"sha256\": \"09bc25023e873e4d7b1fcf9163e90be9f3ae46c23b8bbbe1928695c5d92e8e52\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"line:113\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_publication.py\",\n      \"sha256\": \"98edba94ccab38da7a4c7e3549e44fd91c479616829da5ad04ecb9d7d8a3da8d\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"line:9\",\n      \"path\": \"reference-assets/ONTOLOGY-depo/publication-and-recovery.md\",\n      \"sha256\": \"e758a5684adce14b3ef342aa611c40b4e5f84ea5266c1c0f984726d2ca4516df\"\n    },\n    {\n      \"kind\": \"source\",\n      \"locator\": \"json:/preview/before/sources/579\",\n      \"path\": \"control_records/ontology/intents/ONTOP-curator-session-retirement-20261208.json\",\n      \"sha256\": \"a2bfa0bc28a1fdfe95805ba892da4e5a195cad8b65d39b2fe082ea3432042c4a\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"Rebind ontology citations in the same change that edits a cited file\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nThe ontology owner records each citation as a path, a locator and the SHA-256 of the whole file. Any edit to the file stales the citation, even outside the cited passage. A proposed complete graph must cite current sources, and explicit builds require every selected source to be current. Commit 26c9387759 changed only the `enabled` field of `curator-session.yaml`. Citations of that file went stale, including one at `json:/mode`, whose value did not change. Publication `ONTOP-curator-session-retirement-20261208` then rebound or replaced them.\n\n## Lesson and applicability\n\nBefore editing, retiring or deleting a file that ONTOLOGY records cite, find those records. In the same change, renew the digest through the ontology owner when the cited passage keeps its meaning. Otherwise re-source or deprecate the records.\n\n## Improvement disposition\n\nUse as contextual recall when a change touches a cited file, and when a publication or build fails with `source_not_current`.\n\n## Validation and follow-up\n\nRun an ontology preview after the edit. Its `before` sources list every stale citation with the recorded and actual digests.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-1E3986B2.md",
+        "reviewed_record_sha256": "19617b1b0d057305ef285215a010405fd32b90ab2564563a61290330a0748d96"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-ontology-citation-rebind-20261209",
+    "reason": "Knowledge review of source 8b7b301552 (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "3c9e9caf5b583ea2d2bfd42b8594040d58b4c88532ff0ad6f8af96de339d2c61",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-ontology-citation-rebind-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-ontology-citation-rebind-20261209",
+    "reason": "Knowledge review of source 8b7b301552 (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-1E3986B2.md",
+        "sha256": "19617b1b0d057305ef285215a010405fd32b90ab2564563a61290330a0748d96",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
