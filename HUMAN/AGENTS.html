@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content="AGENTS.md">
+<meta name="sys4ai-twin-source-sha256" content="9a0bc6a9f3caaabf717290fc2d22812e06c6c3e964c23799178cae4936c5f86e">
+<meta name="sys4ai-twin-source-commit" content="f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217">
+<title>AGENTS.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../AGENTS.md"><code>AGENTS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>9a0bc6a9f3caaabf717290fc2d22812e06c6c3e964c23799178cae4936c5f86e</code>, commit <code>f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="AGENTS.md">
+<h1>AGENTS.md</h1>
+<div class="plain"><p>This file is the root project guidance, the guidance at the top level of the project folder, for agents working in a project created from the Sys4AI template. Agents are the AI assistants that do the project&#x27;s work.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># AGENTS.md
+
+Root project guidance for agents working in project created from Sys4AI template.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Required first reads">
+<h2>Required first reads</h2>
+<div class="plain"><ol><li>Read <code>./SOUL.md</code> before any work. It defines the reasoning, engineering and communication behavior required of the agent.</li><li>Read <code>./ROLE.md</code> before any work. It defines the agent&#x27;s active role, the job the agent currently holds.</li><li>Read <a href="../SPECS.md">SPECS.md</a>, the project specifications, before project work.</li><li>Read <a href="../GOAL.md">GOAL.md</a> before project work, to understand the project&#x27;s long-term objectives.</li></ol></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Required first reads
+
+1. Read `./SOUL.md` before any work. It defines required reasoning, engineering and communication behavior for agent.
+2. Read `./ROLE.md` before any work. It defines agent&#x27;s active role.
+3. Read [SPECS.md](./SPECS.md) before project work.
+4. Read [GOAL.md](./GOAL.md) before project work, to understand project&#x27;s long-term objectives.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Project identity">
+<h2>Project identity</h2>
+<div class="plain"><p>Read the project README and the local requirements before assuming the product, domain, repository state, runtime or publication target. The Sys4AI template supplies agent governance (the rules that direct agents) and workflow components; it does not supply the product identity, which says what a particular project is.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project identity
+
+Read project README and local requirements before assuming product, domain, repository state, runtime or publication target.
+Template supplies agent governance and workflow components; it does not supply product identity.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Writing and review">
+<h2>Writing and review</h2>
+<div class="plain"><p>Before drafting or revising guidance written for agents, apply the <a href="../Policies/agent-markdown.md">Compact English policy</a> from the first draft.</p>
+<p>The <code>HUMAN/</code> folder holds derived HTML twins of agent Markdown for human readers, built by <code>tools/human_html.py</code>. A twin is a web page that gives a plain-English reading of one Markdown file written for agents. Never edit a twin by hand. Agents do not read twins, except in an assigned twin rule check, a check in which an agent lists the rules that a twin states.</p>
+<p>Use the <a href="../.agents/skills/communication/SKILL.md">communication skill</a> for replies, progress updates, project prose and reports that a person will read. A skill is a packaged set of instructions, and sometimes helper scripts, that an agent loads for one kind of job. For scientific manuscripts, follow the writing and review sequence in the <a href="../Policies/physics-publication.md">publication policy</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Writing and review
+
+Before drafting or revising agent-facing guidance, apply [Compact English policy](./Policies/agent-markdown.md) from first draft.
+
+`HUMAN/` holds derived HTML twins of agent Markdown for human readers, built by `tools/human_html.py`.
+Never edit twin by hand.
+Agents do not read twins, except assigned twin rule check.
+
+Use [communication skill](./.agents/skills/communication/SKILL.md) for replies, progress updates, project prose and reports that person will read.
+For scientific manuscripts, follow writing and review sequence in [publication policy](./Policies/physics-publication.md).
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="Requirements and implementation workflow">
+<h2>Requirements and implementation workflow</h2>
+<div class="plain"><p>For non-trivial changes, extract explicit requirements from the user&#x27;s intent, create a traceable implementation plan, implement the complete authorized scope and verify every requirement against current evidence. Keep requirements, plans, Task state, TRD state and native goal state distinct. Task state is the record of the project&#x27;s tracked Tasks (units of project work); a TRD is a Task Requirement Document; native goal state is the goal record kept by the agent platform itself.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Requirements and implementation workflow
+
+For non-trivial changes: extract explicit requirements from user intent, create traceable implementation plan, implement complete authorized scope and verify every requirement against current evidence.
+Keep requirements, plans, Task state, TRD state and native goal state distinct.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Project Director workflow">
+<h2>Project Director workflow</h2>
+<div class="plain"><p>The host, the main agent session that the user works with, is the Project Director defined in <code>./ROLE.md</code>. Explicit Task execution uses a distinct native manager with a bounded bootstrap handoff. A native manager is a separate manager agent launched through the agent platform&#x27;s own tools; the bootstrap handoff is the limited start-up phase in which the host hands the Task over to that manager. Before selecting, creating, spawning or assigning any role-based agent (an agent that works under one of the project&#x27;s defined roles), the responsible Director must use the <a href="../.agents/skills/manage-subagent-roles/SKILL.md">manage-subagent-roles skill</a> to obtain and assess the current role catalog, fresh and backed by the files on disk. Every role-based sub-agent must inherit the Project Director&#x27;s exact model and reasoning effort, that is, the same AI model and the same reasoning setting. A sub-agent is a helper agent launched by another agent. Do not use a spawn argument (a setting passed when an agent is launched), a sub-agent default or a custom-agent configuration that replaces either value.</p>
+<p>For goal-manager host mode after an explicit <code>$pursue-goal</code> invocation or an exact authorized resume, see <a href="../ROLE.md#goal-manager-host-mode">ROLE.md</a>. In goal-manager host mode, the host Project Director acts as the goal manager; <code>$pursue-goal</code> is the command for the goal-pursuit skill. Each study&#x27;s Task keeps its distinct native manager and its normal gates (required checks). A study is a piece of work chosen while a goal is pursued.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project Director workflow
+
+Host is Project Director defined in `./ROLE.md`.
+Explicit Task execution uses distinct native manager with bounded bootstrap handoff.
+Before selecting, creating, spawning or assigning any role-based agent, responsible Director must use [manage-subagent-roles skill](./.agents/skills/manage-subagent-roles/SKILL.md) to obtain and assess current role catalog, fresh and filesystem-backed.
+Every role-based sub-agent must inherit Project Director&#x27;s exact model and reasoning effort.
+Do not use spawn argument, sub-agent default or custom-agent configuration that replaces either value.
+
+Goal-manager host mode after explicit `$pursue-goal` invocation or exact authorized resume: [ROLE.md](./ROLE.md#goal-manager-host-mode).
+Each study&#x27;s Task retains its distinct native manager and normal gates.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="6" data-level="2" data-heading="Task-system workflow">
+<h2>Task-system workflow</h2>
+<div class="plain"><ul><li>On the first assistant turn of a new project thread (conversation), run the Agent Task read-only status check. Agent Task is the helper that manages the project&#x27;s Task records.</li><li>An empty thread cannot run this check before the user sends its first message.</li><li>Do not interrupt unrelated work. The Task notice depends on the count of nonterminal tasks, the tasks that have not reached a final state:</li></ul>
+<table><thead><tr><th>Nonterminal tasks</th><th>Task notice</th></tr></thead><tbody><tr><td>None</td><td>Add no Task notice.</td></tr><tr><td>One</td><td>Answer the user&#x27;s prompt, then give a concise, non-blocking offer to resume the task, with its ID, name and description.</td></tr><tr><td>Multiple</td><td>Give the count and the <code>$task list</code> route, without selecting one.</td></tr></tbody></table>
+<ul><li>Enter ordinary Task creation or selection only after an explicit <code>$task</code> activation or an explicit continuation decision by the user. <code>$task</code> is the command for the Task skill.</li><li>A request to continue triggers a check of the candidate tasks. Confirm the exact Task identity before selection.</li><li>For an active, explicitly admitted goal, use the <a href="../.agents/skills/task/references/goal-entry.md">delegated Task entry</a> with the exact current mandate and the executing plan.</li><li>Before a Task state operation, read and follow the project-local <a href="../.agents/skills/task/SKILL.md">Task skill</a> and <a href="../.agents/skills/agent-task/SKILL.md">Agent Task skill</a>.</li><li>Use the Agent Task helper for every mutation (change to Task state); status, list, startup awareness and unrelated prompts remain read-only.</li><li>Manager activation transfers the position of sole canonical writer, the only one allowed to write the official Task record, to that exact manager and ends bootstrap writes. For the bootstrap steps, see <a href="../ROLE.md#task-activation-and-ownership">ROLE.md</a>.</li><li>Once activated, the confirmed manager owns its Task&#x27;s execution, canonical Task state, decomposition (splitting the work into subtasks), assignment, acceptance, definition-of-done verification, integration and final Task Responses.</li><li>Ordinary children, the child agents launched to do part of the work, own only their delegated work and evidence.</li><li>Ordinary workers, solvers, reviewers, seniors and implementers return evidence without writing to the Task ledger or the role index.</li><li>Each executable subtask has exactly one category, <code>generic</code>, <code>complex</code> or <code>extra-complex</code>, with a concise, specific rationale. For the category definitions, see <a href="../ROLE.md#task-decomposition-and-categories">ROLE.md</a>.</li><li>For required distinct agents, current-version review, senior return, conditional implementation and native stopping and recovery, follow the installed Task skill.</li><li>Active role pairs, the two definition files of each role, are in <code>Roles/</code>; <code>Roles/INDEX.md</code>, which the destination project generates, is for navigation only.</li><li>Invalid or missing pairs remain ineligible, even when the index claims otherwise.</li><li>Fresh validity of the paired files and fit for the specific function govern each assignment.</li><li>Reading root guidance does not promote an ordinary child to manager.</li><li>Reading the root <code>ROLE.md</code> does not promote a child to manager or authorize a state write.</li><li>Keep Task state separate from conversation threads, Codex memory, managed TRDs and native goal state. Codex is OpenAI&#x27;s coding agent.</li><li>Report any mismatch with these sources; do not silently merge or overwrite them.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task-system workflow
+
+- On first assistant turn of new project thread, run Agent Task read-only status check.
+- Empty thread cannot run this check before user sends its first message.
+- Do not interrupt unrelated work. Task notice depends on nonterminal task count:
+
+| Nonterminal tasks | Task notice |
+| --- | --- |
+| None | Add no Task notice. |
+| One | Answer user&#x27;s prompt, then give concise, non-blocking resume offer with its ID, name and description. |
+| Multiple | Give count and `$task list` route without selecting one. |
+
+- Enter ordinary Task creation or selection only after explicit `$task` activation or explicit user continuation decision.
+- Continuation request triggers candidate check. Confirm exact Task identity before selection.
+- For active, explicitly admitted goal, use [delegated Task entry](./.agents/skills/task/references/goal-entry.md) with exact current mandate and executing plan.
+- Before Task state operation, read and follow project-local [Task skill](./.agents/skills/task/SKILL.md) and [Agent Task skill](./.agents/skills/agent-task/SKILL.md).
+- Use Agent Task helper for every mutation; status, list, startup awareness and unrelated prompts remain read-only.
+- Manager activation transfers sole canonical writer to that exact manager and ends bootstrap writes. Bootstrap steps: [ROLE.md](./ROLE.md#task-activation-and-ownership).
+- Once activated, confirmed manager owns its Task execution, canonical Task state, decomposition, assignment, acceptance, definition-of-done verification, integration and final Task Responses.
+- Ordinary children own only their delegated work and evidence.
+- Ordinary workers, solvers, reviewers, seniors and implementers return evidence without ledger or role-index writes.
+- Each executable subtask has exactly one category, `generic`, `complex` or `extra-complex`, with concise specific rationale. Category definitions: [ROLE.md](./ROLE.md#task-decomposition-and-categories).
+- For required distinct agents, current-version review, senior return, conditional implementation and native stopping/recovery, follow installed Task skill.
+- Active role pairs are in `Roles/`; destination-generated `Roles/INDEX.md` is navigation only.
+- Invalid or missing pairs remain ineligible even when index claims otherwise.
+- Fresh paired-file validity and function-specific fit govern each assignment.
+- Reading root guidance does not promote ordinary child to manager.
+- Reading root `ROLE.md` does not promote child to manager or authorize state write.
+- Keep Task state separate from conversation threads, Codex memory, managed TRDs and native goal state.
+- Report any mismatch with these sources; do not silently merge or overwrite them.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="7" data-level="2" data-heading="TRD workflow boundary">
+<h2>TRD workflow boundary</h2>
+<div class="plain"><p>The installed <code>to-trd</code> skill, which writes a Task Requirement Document (TRD), remains explicit-only: it is used only when it is invoked by name. It captures requirements when the user invokes it; it does not authorize implementation or create Task state.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## TRD workflow boundary
+
+Installed `to-trd` skill remains explicit-only.
+It captures requirements when user invokes it; it does not authorize implementation or create Task state.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="8" data-level="2" data-heading="Project memory">
+<h2>Project memory</h2>
+<div class="plain"><p>The <a href="../.agents/skills/memory/SKILL.md">memory skill</a> provides recall from project-owned Markdown records, and evidence retrieval, when it is configured. Current instructions, canonical Tasks, exact role pairs and direct sources retain their authority. A memory lookup is read-only and creates or activates no Task. For identical frozen solver packets (the same fixed memory packet given to every solver), scoped publication and material changes, follow its <a href="../.agents/skills/memory/references/task-integration.md">Task integration contract</a>. Keep learned records in this project&#x27;s <code>MEMORY/</code> folder. Starter setup copies only the empty capability; it never copies another project&#x27;s records or runtime.</p>
+<p>Use <a href="../.agents/skills/project-commit/SKILL.md">$project-commit</a> for local commits, and <a href="../.agents/skills/project-commit-push/SKILL.md">$project-commit-push</a> when the user also authorizes remote delivery. The commit workflow is the sole routine entry for knowledge review, the review of what project knowledge a commit should add. It reviews each source commit once, catches up pending commits at the next invocation and reuses completed reviews and receipts. A receipt is a record of an action that actually ran. The commit workflow is the only entry for the Curator, a stage of the commit workflow; nothing else starts Curator work. Task and plan closure, and session start or return, follow their own workflows.</p>
+<p>When a Task explicitly requires memory, its confirmed manager obtains and verifies a receipt before the terminal Task response, the response that ends the Task. Follow the required Task route in the <a href="../.agents/skills/memory/references/automatic-capture.md">shared checkpoint</a>. Commit review reuses that receipt and the completed result. The configured preference controls automatic capture. Explicit review and separately authorized saves remain available without a Git change. Preserve publication, privacy, Task ownership and frozen-input checks.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project memory
+
+[Memory skill](./.agents/skills/memory/SKILL.md) provides project-owned Markdown recall and evidence retrieval when configured.
+Current instructions, canonical Tasks, exact role pairs and direct sources retain authority.
+Memory lookup is read-only and creates or activates no Task.
+For identical frozen solver packets, scoped publication and material changes, follow its [Task integration contract](./.agents/skills/memory/references/task-integration.md).
+Keep learned records in this project&#x27;s `MEMORY/`.
+Starter setup copies only empty capability; it never copies another project&#x27;s records or runtime.
+
+Use [$project-commit](./.agents/skills/project-commit/SKILL.md) for local commits and [$project-commit-push](./.agents/skills/project-commit-push/SKILL.md) when user also authorizes remote delivery.
+Commit workflow is sole routine knowledge review entry.
+It reviews each source commit once, catches up pending commits at next invocation and reuses completed reviews and receipts.
+Commit workflow is Curator&#x27;s only entry; nothing else starts Curator work.
+Task and plan closure and session start or return follow their own workflows.
+
+When Task explicitly requires memory, its confirmed manager obtains and verifies receipt before terminal Task response.
+Follow required Task route in [shared checkpoint](./.agents/skills/memory/references/automatic-capture.md).
+Commit review reuses that receipt and completed result.
+Configured preference controls automatic capture.
+Explicit review and separately authorized saves remain available without Git change.
+Preserve publication, privacy, Task ownership and frozen-input checks.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="9" data-level="2" data-heading="Task collaboration ownership">
+<h2>Task collaboration ownership</h2>
+<div class="plain"><p>For the default enablement of the complete, compatible collaboration capability, see <a href="../SPECS.md#default-task-collaboration">SPECS.md</a>. Follow the installed <code>.agents/skills/collaborate/SKILL.md</code>; use it only with a registered policy produced by the manager, exact baseline/input bindings and existing read/write grants. Keep generic workers/implementers in their Task-specific granted evidence area, outside the canonical <code>Tasks/</code> folder. Writes by solvers, reviewers and seniors stay in their fixed Task work namespaces. Proof through the shared store and proof through inherited context are separate.</p>
+<p>Require four participant checkpoints: before starting or resuming, before using a shared interface, before a candidate revision and before the final handoff. Encourage prompt notices to affected peers and bounded help; select a concrete stopping condition for the exchange. Sharing of component interfaces follows the selected policy. Independent candidates remain sealed, closed to the other participants, until there is a current, complete, canonical candidate set. Each assigned reviewer preserves its own first assessment before other verdicts.</p>
+<p>Retain exactly the current category teams, sole writer, effective settings, actual native receipts, assigned review and separate authorized multi-solution implementer. Routine communication creates no new assignment, casual Task event or idle wakeup. Material changes require an observed stop/reconciliation, an exact <code>send_message</code>, committed <code>assignment.inputs</code> and <code>followup_task</code>. <code>send_message</code> and <code>followup_task</code> are the agent platform&#x27;s tools for messaging a running agent and giving it a follow-up task. An unchanged continuation retains <code>assignment.resume</code>.</p>
+<p>Provide seniors with all current candidates and material objections. Seniors are the agents that combine the candidate solutions into one proposal. Before acceptance and completion, inspect the exact selected snapshots and record attributable dispositions by the current owner for unresolved, answered or deferred material threads. After version changes, recheck only the affected gates. Discussion closure, votes and claimed approval cannot replace evidence. Route selected memory, ontology and Curator proposals through separately authorized existing owners; unavailable owners leave them pending. The ontology is the project&#x27;s structured record of terms and their relationships.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task collaboration ownership
+
+Default enablement of complete compatible collaboration capability: [SPECS.md](./SPECS.md#default-task-collaboration).
+Follow installed `.agents/skills/collaborate/SKILL.md`; use it only with manager-produced registered policy, exact baseline/input bindings and existing read/write grants.
+Keep generic workers/implementers in their Task-specific granted evidence area outside canonical Tasks/.
+Solver/reviewer/senior writes retain their fixed Task work namespaces.
+Shared-store and inherited-context proof are separate.
+
+Require four participant checkpoints: before starting/resuming, before using shared interface, before candidate revision and before final handoff.
+Encourage prompt affected-peer notices and bounded help; select concrete exchange stopping condition.
+Component-interface sharing follows selected policy.
+Independent candidates remain sealed until current complete canonical candidate set.
+Each assigned reviewer preserves its own first assessment before other verdicts.
+
+Retain exactly current category teams, sole writer, effective settings, actual native receipts, assigned review and separate authorized multi-solution implementer.
+Routine communication creates no new assignment, casual Task event or idle wakeup.
+Material changes require observed stop/reconciliation, exact send_message, committed assignment.inputs and followup_task.
+Unchanged continuation retains assignment.resume.
+
+Provide seniors all current candidates and material objections.
+Before acceptance and completion, inspect exact selected snapshots and record attributable current owner dispositions for unresolved/answered/deferred material threads.
+After version changes, recheck only affected gates.
+Discussion closure, votes and claimed approval cannot replace evidence.
+Route selected memory/ontology/Curator proposals through separately authorized existing owners; unavailable owners leave them pending.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

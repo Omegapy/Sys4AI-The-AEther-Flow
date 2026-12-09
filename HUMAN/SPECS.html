@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content="SPECS.md">
+<meta name="sys4ai-twin-source-sha256" content="16003fb3776472a709a5f613d01300803c377b03ab7696c09e6f90210d1ebc4d">
+<meta name="sys4ai-twin-source-commit" content="f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217">
+<title>SPECS.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../SPECS.md"><code>SPECS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>16003fb3776472a709a5f613d01300803c377b03ab7696c09e6f90210d1ebc4d</code>, commit <code>f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Æther-Flow project specifications">
+<h1>Æther-Flow project specifications</h1>
+<div class="plain"><p>This project is <code>sys4ai-the-aether-flow</code>, as recorded in <a href="../project.json">project.json</a>. It prepares accountable physics research into the question stated in the <a href="../README.md">README</a>. Initialization, the project&#x27;s setup, is intended to establish operating capability; it does not establish a source-to-General-Relativity derivation (a derivation of General Relativity from the project&#x27;s source model) or a scientific result.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Æther-Flow project specifications
+
+This project is `sys4ai-the-aether-flow`, as recorded in [project.json](project.json).
+It prepares accountable physics research into question stated in [README](README.md).
+Initialization is intended to establish operating capability; it does not establish source-to-General-Relativity derivation or scientific result.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Required project duties">
+<h2>Required project duties</h2>
+<div class="plain"><p>Every reasoning role must read and apply the <a href="../Policies/physics-research.md">physics research policy</a> and the <a href="../Policies/physics-publication.md">publication policy</a> before its assigned work. Reasoning roles include the Director, the Task manager, general workers, solvers, reviewers, seniors, computational/editorial/build participants and Curator roles. A role is a defined job that an AI agent takes on in the project. Apply the doctoral-level physics responsibilities appropriate to the assignment: explicit objects, assumptions, conventions, units and dimensions where relevant, supported deductions, boundary and approximation conditions, limiting checks and claims calibrated to evidence. These are performance duties, not claims of earned credentials. Deterministic tools, programs that are not reasoning agents, have no academic persona.</p>
+<p>The Director, the manager and the relevant implementation roles also apply systems and software engineering: preserve owners and interfaces, track dependencies and versions, verify compatibility and reproducibility, bound resources, identify change impact, retain recovery evidence and report untested behavior. The installed <a href="../.agents/skills/task/SKILL.md">Task</a>, <a href="../.agents/skills/agent-task/SKILL.md">Agent Task</a> and <a href="../.agents/skills/manage-subagent-roles/SKILL.md">role</a> owners retain their native identity, sole-writer, category, independence and generation gates. An owner here is the skill and helper that are responsible for one kind of record. Reading this specification grants no new authority or standing assignment.</p>
+<p>Use the <a href="../docs/physics-workflow.md">physics workflow</a> to prepare the exact question, source, research-mode, target and handoff boundaries. Preserve the physical source ontology (what the physical source model says exists), the separately adopted GR (General Relativity) benchmark and the Sys4AI ontology software as three distinct concepts. No operational configuration may silently add physical laws.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Required project duties
+
+Every reasoning role must read and apply [physics research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) before assigned work.
+Reasoning roles include Director, Task manager, general workers, solvers, reviewers, seniors, computational/editorial/build participants and Curator roles.
+Apply doctoral-level physics responsibilities appropriate to assignment: explicit objects, assumptions, conventions, units and dimensions where relevant, supported deductions, boundary and approximation conditions, limiting checks and claims calibrated to evidence.
+These are performance duties, not claims of earned credentials.
+Deterministic tools have no academic persona.
+
+Director, manager and relevant implementation roles also apply systems and software engineering: preserve owners and interfaces, track dependencies and versions, verify compatibility and reproducibility, bound resources, identify change impact, retain recovery evidence and report untested behavior.
+Installed [Task](.agents/skills/task/SKILL.md), [Agent Task](.agents/skills/agent-task/SKILL.md) and [role](.agents/skills/manage-subagent-roles/SKILL.md) owners retain their native identity, sole-writer, category, independence and generation gates.
+Reading this specification grants no new authority or standing assignment.
+
+Use [physics workflow](docs/physics-workflow.md) to prepare exact question, source, research-mode, target and handoff boundaries.
+Preserve physical source ontology, separately adopted GR benchmark and Sys4AI ontology software as three distinct concepts.
+No operational configuration may silently add physical laws.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Model and reasoning selection">
+<h2>Model and reasoning selection</h2>
+<div class="plain"><p>The model and the reasoning level that the user selects in the current Codex chat govern the Project Director, the Task manager and all role-based agents. Codex is OpenAI&#x27;s coding agent. Before starting or resuming a Task, verify that the host uses both selected values and that the team matches through direct observation or verified native inheritance. Saved receipts, the records of actions that actually ran, record the settings used for that work.</p>
+<p>When the selection changes, stop dependent dispatch, reconcile the existing owners and preserve their checkpoint. Reuse the existing team when its effective settings match and the continuation checks pass. If the saved team cannot run with the selected settings, use the Task owner&#x27;s authorized manager-replacement and handoff procedure to bind the next generation of agents to both selected values. Retain the same Task scope, evidence, required roles and review gates. Report any runtime or recovery blocker against the user&#x27;s current selection.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Model and reasoning selection
+
+Model and reasoning level user selects in current Codex chat govern Project Director, Task manager and all role-based agents.
+Before starting or resuming Task, verify that host uses both selected values and that team matches through direct observation or verified native inheritance.
+Saved receipts record settings used for that work.
+
+When selection changes, stop dependent dispatch, reconcile existing owners and preserve their checkpoint.
+Reuse existing team when its effective settings match and continuation checks pass.
+If saved team cannot run with selected settings, use Task owner&#x27;s authorized manager replacement and handoff procedure to bind next generation to both selected values.
+Retain same Task scope, evidence, required roles and review gates.
+Report any runtime or recovery blocker against user&#x27;s current selection.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Delivery and verification boundaries">
+<h2>Delivery and verification boundaries</h2>
+<div class="plain"><p>Scientific authoring starts with the complete regular communication parent (the general communication skill), the complete <a href="../.agents/skills/communication-physics-writing/SKILL.md">unchanged physics-writing specialization</a> at its exact publication-policy pin (the exact version that the publication policy fixes), and the current <a href="../.agents/skills/communication-physics-writing/references/lean-typst-publication.md">role-linked adapter</a>. For the scoped human-readable workflow, read the complete <a href="../.agents/skills/communication-physics-writing/references/human-readable-v2.md">human-readable physics-writing successor</a>, SHA-256 <code>e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c</code>, followed by the applicable <a href="../.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md">writing and review packet sections</a> and the exact assignment, profile, evidence and edit boundary. A SHA-256 value is a fingerprint of a file&#x27;s exact content. Record the actual versions and provenance for the full chain. The Task provides the assignment and the owner authority. Operational documentation may use regular communication.</p>
+<p>Use the <a href="../aether-flow-ontology/publication/">native manuscript compositions</a> and the <a href="../Research/manuscript-family.json">family record</a> to identify the current editable sources and the nine stable canonical PDF destinations. Lean, a language for machine-checked proofs, supplies formal evidence with explicit statements, scope and available proof checks. Typst, a document typesetting system, supplies the readable argument and its author-year citations through an authoritative native APA bibliography. Preserve the original TeX and bibliography bytes at their historical paths, with the provenance of the original and the last accepted PDF.</p>
+<p>Use the <a href="../docs/physics-builds-and-recovery.md">qualified delivery route</a> for build, all-page review, promotion and canonical publication. It binds the actual dependencies, outputs and current owner to exact observed evidence. The family record states which edition is current at each destination. For separately requested standalone LaTeX work, use the editor and compiler that the publication policy specifies.</p>
+<p><a href="../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md">PLAN-20261002-D5C7F0CB</a>, an implementation plan, requires only essential checks and reuse of unchanged evidence. It retains a thorough all-page PDF review, one small integrated native source-boundary audit and one app session. It excludes the old 52-scenario campaign, redundant pilots, speculative fixtures and broad suites. Report the actual coverage and gaps without claiming that superseded TRD (Task Requirement Document) testing obligations passed.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Delivery and verification boundaries
+
+Scientific authoring starts with complete regular communication parent, complete [unchanged physics-writing specialization](.agents/skills/communication-physics-writing/SKILL.md) at its exact publication-policy pin, and current [role-linked adapter](.agents/skills/communication-physics-writing/references/lean-typst-publication.md).
+For scoped human-readable workflow, read complete [human-readable physics-writing successor](.agents/skills/communication-physics-writing/references/human-readable-v2.md), SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`, followed by applicable [writing and review packet sections](.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md) and exact assignment, profile, evidence and edit boundary.
+Record actual versions and provenance for full chain.
+Task provides assignment and owner authority.
+Operational documentation may use regular communication.
+
+Use [native manuscript compositions](aether-flow-ontology/publication/) and [family record](Research/manuscript-family.json) to identify current editable sources and nine stable canonical PDF destinations.
+Lean supplies formal evidence with explicit statements, scope and available proof checks.
+Typst supplies readable argument and its author-year citations through authoritative native APA bibliography.
+Preserve original TeX and bibliography bytes at their historical paths, with original and last accepted PDF provenance.
+
+Use [qualified delivery route](docs/physics-builds-and-recovery.md) for build, all-page review, promotion and canonical publication.
+It binds actual dependencies, outputs and current owner to exact observed evidence.
+Family record states which edition is current at each destination.
+For separately requested standalone LaTeX work, use editor and compiler specified by publication policy.
+
+[PLAN-20261002-D5C7F0CB](Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md) requires only essential checks and reuse of unchanged evidence.
+It retains thorough all-page PDF review, one small integrated native source-boundary audit and one app session.
+It excludes old 52-scenario campaign, redundant pilots, speculative fixtures and broad suites.
+Report actual coverage and gaps without claiming superseded TRD testing obligations passed.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="Foundation contracts">
+<h2>Foundation contracts</h2>
+<div class="plain"><p>The installed foundation specifications that follow describe supported ownership and setup behavior. Current receipts establish actual installation; configuration, authorization, dependency readiness and runtime behavior require their own evidence. The authority-bearing <code>SOUL.md</code>, <code>AGENTS.md</code> and <code>ROLE.md</code>, and the destination memory and ontology bindings, remain unchanged by this specialization. New authority changes require the affected owner&#x27;s supported review and rebinding route. The initializer&#x27;s edition history and past handoff observations are in a <a href="../docs/initialization-history.md">reference</a> that is read on demand.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Foundation contracts
+
+Following installed foundation specifications describe supported ownership and setup behavior.
+Current receipts establish actual installation; configuration, authorization, dependency readiness and runtime behavior require their own evidence.
+Authority-bearing `SOUL.md`, `AGENTS.md` and `ROLE.md` and destination memory and ontology bindings remain unchanged by this specialization.
+New authority changes require affected owner&#x27;s supported review and rebinding route.
+Initializer edition history and past handoff observations, read on demand: [reference](docs/initialization-history.md).
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Python environment">
+<h2>Python environment</h2>
+<div class="plain"><p>Use the project-local Python 3 virtual environment at <code>.venv/</code> when Python-based project tools require one. Dependency installation needs its own authorization. The bundled governance and project-setup helpers use the Python standard library, the modules that come with Python itself. Use Python 3.12 for the depot&#x27;s documented checks. The depot is the parent Sys4AI workspace that holds the Template and the projects created from it.</p>
+<p>Depot-hosted standard-library setup and static checks use the existing depot Python 3.12 environment, with the target root explicitly selected. This does not provision the project runtime. Never copy or move another project&#x27;s installed environment.</p>
+<p>After authorized creation of this project&#x27;s environment, activate it with <code>source .venv/bin/activate</code> on macOS/Linux or <code>.venv\Scripts\Activate.ps1</code> in Windows PowerShell. Check <code>python --version</code>; leave the environment with <code>deactivate</code>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Python environment
+
+Use project-local Python 3 virtual environment at `.venv/` when Python-based project tools require one.
+Dependency installation needs its own authorization.
+Bundled governance and project-setup helpers use Python standard library.
+Use Python 3.12 for depot&#x27;s documented checks.
+
+Depot-hosted standard-library setup and static checks use existing depot Python 3.12 environment with target root explicitly selected.
+This does not provision project runtime.
+Never copy or move another project&#x27;s installed environment.
+
+After authorized creation of this project&#x27;s environment, activate it with `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell.
+Check `python --version`; leave it with `deactivate`.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="6" data-level="2" data-heading="Skill and runtime dependencies">
+<h2>Skill and runtime dependencies</h2>
+<div class="plain"><table><thead><tr><th>Dependency</th><th>Use in this project</th></tr></thead><tbody><tr><td>Python standard library</td><td>The bundled Task, role-catalog, implementation-plan, To-TRD and project-setup helpers require no third-party Python packages.</td></tr><tr><td><code>PyMuPDF</code></td><td>PDF inspection, text and image extraction and page rendering through <code>pymupdf</code> or <code>fitz</code> when that library is selected. The <code>pdf-pymupdf</code> skill is not one of this project&#x27;s embedded starter packages; verify its actual availability before use.</td></tr></tbody></table>
+<p>Declare the selected third-party dependencies in the project&#x27;s tracked dependency manifest before authorized provisioning. Verify the actual selected runtime before using a skill. Template or depot availability does not establish target dependency readiness; this governance work installs no package or environment.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Skill and runtime dependencies
+
+| Dependency | Use in this project |
+| --- | --- |
+| Python standard library | Bundled Task, role-catalog, implementation-plan, To-TRD and project-setup helpers require no third-party Python packages. |
+| `PyMuPDF` | PDF inspection, text and image extraction and page rendering through `pymupdf` or `fitz` when that library is selected. `pdf-pymupdf` skill is not one of this project&#x27;s embedded starter packages; verify actual availability before use. |
+
+Declare selected third-party dependencies in project&#x27;s tracked dependency manifest before authorized provisioning.
+Verify actual selected runtime before using skill.
+Template or depot availability does not establish target dependency readiness; this governance work installs no package or environment.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="7" data-level="2" data-heading="Governance setup">
+<h2>Governance setup</h2>
+<div class="plain"><p>The depot&#x27;s <code>init-new-project</code> helper reads starter assets only from the registered Template. Its <code>create</code> and <code>prepare-existing</code> routes specialize identity, adopt complete governance packages, preserve customized content and maintain factual project registration. Setup records the source hashes and checked stages in the project-owned <code>control_records/project-setup.json</code> receipt. Equivalent reruns preserve identity and avoid duplicate registration.</p>
+<p>The licensing starters are <code>LICENSE</code>, <code>LICENSE-CODE</code> and <code>LICENSE-DOCS</code>. They define the split of Apache 2.0 for code and CC BY 4.0 for documents, and the default attribution. The setup contracts <code>governance-starter-v4</code> and <code>governance-starter-v5</code> adopt the complete trio when no existing root license markers are present. It preserves existing licensing as a whole, records the original and observed marker hashes separately and skips missing companions. Earlier setup editions retain their own source requirements; a rerun does not adopt a later licensing edition. Follow the initializer skill for recognized markers and explicit adoption boundaries.</p>
+<p>Setup does not define the product runtime or configure the repository. Product implementation, dependency installation, Git setup and publication are separate project work. Existing independent project state remains project-owned.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Governance setup
+
+Depot&#x27;s `init-new-project` helper reads starter assets only from registered Template.
+Its `create` and `prepare-existing` routes specialize identity, adopt complete governance packages, preserve customized content and maintain factual project registration.
+Setup records source hashes and checked stages in project-owned `control_records/project-setup.json` receipt.
+Equivalent reruns preserve identity and avoid duplicate registration.
+
+Licensing starters: `LICENSE`, `LICENSE-CODE` and `LICENSE-DOCS`.
+They define Apache 2.0 code / CC BY 4.0 document split and default attribution.
+Setup contracts `governance-starter-v4` and `governance-starter-v5` adopt complete trio when no existing root license markers are present.
+It preserves existing licensing as whole, records original and observed marker hashes separately and skips missing companions.
+Earlier setup editions retain their own source requirements; rerun does not adopt later licensing edition.
+Follow initializer skill for recognized markers and explicit adoption boundaries.
+
+Setup does not define product runtime or configure repository.
+Product implementation, dependency installation, Git setup and publication are separate project work.
+Existing independent project state remains project-owned.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="8" data-level="2" data-heading="Git exclusions">
+<h2>Git exclusions</h2>
+<div class="plain"><p>Preserve the existing project-owned <a href="../.gitignore">.gitignore</a>, the file that lists what Git ignores, and the independent repository state. Initialization does not authorize Git mutations or replacement with the depot&#x27;s exclusions. Any later necessary exclusion change needs its exact project-local scope and review.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Git exclusions
+
+Preserve existing project-owned [.gitignore](./.gitignore) and independent repository state.
+Initialization does not authorize Git mutations or replacement with depot exclusions.
+Any later necessary exclusion change needs its exact project-local scope and review.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="9" data-level="2" data-heading="Task and role storage">
+<h2>Task and role storage</h2>
+<div class="plain"><p>The Task helper preserves schema-1 history and adds a versioned orchestration extension for enabled records. Task state, role definitions, native execution and managed document lifecycles stay separate. For role definition files, their location, the index and pair eligibility, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>. The role mutation helper uses Python standard-library POSIX advisory locking; unsupported hosts must report the missing capability rather than bypass it. Orchestration requires no database, queue service, memory/ontology backend or new production package.</p>
+<p>Use the installed Task and role contracts for current commands, exact writer and version checks, index repair, selected legacy transition and recovery. The initializer starter data excludes native handles, live execution and role transition runtime receipts. Existing customized projects require their own reviewed adoption; registration and read-only inspection do not migrate them.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task and role storage
+
+Task helper preserves schema-1 history and adds versioned orchestration extension for enabled records.
+Task state, role definitions, native execution and managed document lifecycles stay separate.
+Role definition files, location, index and pair eligibility: [AGENTS.md](AGENTS.md#task-system-workflow).
+Role mutation helper uses Python standard-library POSIX advisory locking; unsupported hosts must report missing capability rather than bypass it.
+Orchestration requires no database, queue service, memory/ontology backend or new production package.
+
+Use installed Task and role contracts for current commands, exact writer and version checks, index repair, selected legacy transition and recovery.
+Initializer starter data excludes native handles, live execution and role transition runtime receipts.
+Existing customized projects require their own reviewed adoption; registration and read-only inspection do not migrate them.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="10" data-level="2" data-heading="Project memory runtime">
+<h2>Project memory runtime</h2>
+<div class="plain"><p>The memory core, Task integration and lexical (word-based) source lookup use Python 3.12&#x27;s standard library. <code>memory.yaml</code> and record frontmatter (the header block of a record) accept the documented JSON object subset of YAML; governance helpers import no general YAML parser. Canonical notes live only in <code>MEMORY/</code>, with adopted contracts under <code>reference-assets/MEMORY-depo/</code>. Configuration and canonical records remain trackable; the Template starts empty, with a neutral identity and the backend disabled.</p>
+<p>Optional PDF extraction is declared in the memory skill&#x27;s <code>requirements-extraction.txt</code>. The pinned Basic Memory local pilot has a separate <code>requirements-backend-pilot.txt</code>, immutable model profile and runtime. Initialization and lookup install neither. The backend&#x27;s ordinary CLI/MCP writers (command-line and Model Context Protocol tools that write records) are not canonical publication tools; a guarded adapter uses derived products and exact result revalidation. A failed compatibility gate retains lexical use.</p>
+<p>The memory <a href="../.agents/skills/memory/references/state-paths.md">state-path contract</a> distinguishes rebuildable projection, normalization, index and model products from durable backend configuration and pending maintenance journals. Never classify the whole <code>.sys4ai</code> directory as disposable. Setup edition v6 selects the empty capability, turns automatic capture on by default and binds the destination Director to its local governance. It records copied, specialized or preserved assets and reports the setting, with a way to opt out, after completion. Existing choices and v1-v5 receipt editions retain their original adoption evidence.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project memory runtime
+
+Memory core, Task integration and lexical source lookup use Python 3.12&#x27;s standard library.
+`memory.yaml` and record frontmatter accept documented JSON object subset of YAML; governance helpers import no general YAML parser.
+Canonical notes live only in `MEMORY/`, with adopted contracts under `reference-assets/MEMORY-depo/`.
+Configuration and canonical records remain trackable; Template starts empty with neutral identity and backend disabled.
+
+Optional PDF extraction is declared in memory skill&#x27;s `requirements-extraction.txt`.
+Pinned Basic Memory local pilot has separate `requirements-backend-pilot.txt`, immutable model profile and runtime.
+Initialization and lookup install neither.
+Backend&#x27;s ordinary CLI/MCP writers are not canonical publication tools; guarded adapter uses derived products and exact result revalidation.
+Failed compatibility gate retains lexical use.
+
+Memory [state-path contract](./.agents/skills/memory/references/state-paths.md) distinguishes rebuildable projection, normalization, index and model products from durable backend configuration and pending maintenance journals.
+Never classify whole `.sys4ai` directory as disposable.
+Setup edition v6 selects empty capability, defaults automatic capture on and binds destination Director to its local governance.
+It records copied, specialized or preserved assets and reports setting with opt-out after completion.
+Existing choices and v1-v5 receipt editions retain their original adoption evidence.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="11" data-level="2" data-heading="Learning capability">
+<h2>Learning capability</h2>
+<div class="plain"><p>Initializer edition v7 adds the complete <code>what-did-you-learn</code> skill and the <code>reference-assets/LEARNING-depo/</code> resources. Memory remains supported for v5-v8, and automatic capture for v6-v8. The module supplies learning review and improvement disposition through the existing memory completion reference; record schema, publication, retrieval and recovery remain owned by memory. Canonical learned records remain project-local in <code>MEMORY/</code>.</p>
+<p>Selected prior-edition adoption uses <code>prepare-existing --adopt-module what-did-you-learn</code>. The optional <code>--refresh-dependency memory</code> requires a complete, unchanged, receipt-owned dependency package. The existing setup receipt gains validated <code>module_adoptions</code>, preserving its original base fields and content-hashed history. Existing configuration, capture-off setting, bound governance, customizations and notes remain intact. The first memory binding may add its missing stable completion link before local authority hashes are computed.</p>
+<p>A standard-library read-only assessment separates interface capability, capture preference, current binding, required operation grants and optional backend status. Unknown customized inspectors are preserved without execution. No setup or lookup installs a backend, starts a service, records transcripts, adds runtime hooks or provisions a model. Inspect the installed learning and initializer contracts for supported commands and exact recovery boundaries.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Learning capability
+
+Initializer edition v7 adds complete `what-did-you-learn` skill and `reference-assets/LEARNING-depo/` resources.
+Memory remains supported for v5-v8 and automatic capture for v6-v8.
+Module supplies learning review and improvement disposition through existing memory completion reference; record schema, publication, retrieval and recovery remain owned by memory.
+Canonical learned records remain project-local in `MEMORY/`.
+
+Selected prior-edition adoption uses `prepare-existing --adopt-module what-did-you-learn`.
+Optional `--refresh-dependency memory` requires complete unchanged receipt-owned dependency package.
+Existing setup receipt gains validated `module_adoptions`, preserving its original base fields and content-hashed history.
+Existing configuration, capture off, bound governance, customizations and notes remain intact.
+First memory binding may add its missing stable completion link before local authority hashes are computed.
+
+Standard-library read-only assessment separates interface capability, capture preference, current binding, required operation grants and optional backend status.
+Unknown customized inspectors are preserved without execution.
+No setup or lookup installs backend, starts service, records transcripts, adds runtime hooks or provisions model.
+Inspect installed learning and initializer contracts for supported commands and exact recovery boundaries.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="12" data-level="2" data-heading="Ontology starter and initialization v8">
+<h2>Ontology starter and initialization v8</h2>
+<div class="plain"><p>The ontology starter assets edition is <code>governance-starter-v8</code>. The ontology is the project&#x27;s structured record of terms and their relationships. The <a href="../reference-assets/ONTOLOGY-depo/profile.md">Ontology contract</a> defines a strict JSON-LD subset with pinned local contexts and versioned core imports. Canonical project graphs and bindings live under <code>ONTOLOGY/</code>; <code>ontology.yaml</code> configures the local project. Python 3.12 standard-library helpers provide core validation, lookup and explicit generated outputs without an ontology service. The generated <code>.sys4ai/ontology/</code> and <code>ONTOLOGY/WIKI/</code> paths are separate from the durable <code>control_records/ontology/</code> publication and recovery records.</p>
+<p>Setup specializes the saved project identity, namespace and local Director binding. The initializer statically verifies declaration/import integrity and the current binding without executing customized project code. The installed ontology <code>health</code> command inspects semantic/source readiness; setup grants no operation-specific publication authority. Existing receipts retain their original edition. Explicit ontology adoption and receipt-owned refresh use the <a href="../.agents/skills/init-new-project/SKILL.md">initializer contract</a>, preserving existing memory, learning, governance, Tasks, roles, licensing and project data.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Ontology starter and initialization v8
+
+Ontology starter assets edition: `governance-starter-v8`.
+[Ontology contract](./reference-assets/ONTOLOGY-depo/profile.md) defines strict JSON-LD subset with pinned local contexts and versioned core imports.
+Canonical project graphs and bindings live under `ONTOLOGY/`; `ontology.yaml` configures local project.
+Python 3.12 standard-library helpers provide core validation, lookup and explicit generated outputs without ontology service.
+Generated `.sys4ai/ontology/` and `ONTOLOGY/WIKI/` paths are separate from durable `control_records/ontology/` publication and recovery records.
+
+Setup specializes saved project identity, namespace and local Director binding.
+Initializer statically verifies declaration/import integrity and current binding without executing customized project code.
+Installed ontology `health` command inspects semantic/source readiness; setup grants no operation-specific publication authority.
+Existing receipts retain their original edition.
+Explicit ontology adoption and receipt-owned refresh use [initializer contract](./.agents/skills/init-new-project/SKILL.md), preserving existing memory, learning, governance, Tasks, roles, licensing and project data.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="13" data-level="2" data-heading="Project Knowledge Explorer and initialization v13">
+<h2>Project Knowledge Explorer and initialization v13</h2>
+<div class="plain"><p>Edition <code>governance-starter-v13</code> includes the read-only Project Knowledge Explorer and its static capability inventory. Earlier receipts keep their original edition and ownership. Setup copies the static capability without starting the reader, building frontend assets or provisioning a product environment.</p>
+<p>The reader uses Python 3.12 and a packaged local frontend. An explicit <code>explore --open</code> starts one loopback service (a service reachable only from the same computer) for the selected project root; Overview, Terms, Processes and Map read canonical knowledge and permitted sources. No browser route grants authoring or execution authority; core reads require no optional advanced profile. The old browser workbench is retired.</p>
+<p><code>ontology.yaml</code> owns the destination&#x27;s identity and permitted knowledge. The optional <code>ontology-explorer.yaml</code> controls presentation and must match that identity. The Template&#x27;s <code>project_id: null</code> is intentionally neutral and reports <code>configuration_needed</code> if launched directly. The destination uses the documented absent-file defaults or explicitly specializes its presentation configuration. Existing product packages require scoped adoption; Template synchronization does not update them.</p>
+<p>An active reading session has no automatic time limit. The <strong>Close reading session</strong> action revokes the selected session; a service stop or package replacement also invalidates it. Closing the browser tab alone does not revoke the server session. The one-use bootstrap keeps its 60-second lifetime; pagination cursors remain bounded. Loopback, Host/Origin, session/CSRF, source confinement and per-request budgets remain enforced. A reload can resume against the same live service.</p>
+<p>Use <a href="../.agents/skills/ontology/references/explorer-operations.md">Explorer operations</a> for launch and package adoption, the <a href="../.agents/skills/ontology/references/explorer-contract.md">reader contract</a> for API/resource rules and <a href="../.agents/skills/ontology/explorer/BUILD.md">BUILD.md</a> for explicit production builds. Static installation and package checks do not establish live browser, accessibility, performance or participant validation.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project Knowledge Explorer and initialization v13
+
+Edition `governance-starter-v13` includes read-only Project Knowledge Explorer and its static capability inventory.
+Earlier receipts keep their original edition and ownership.
+Setup copies static capability without starting reader, building frontend assets or provisioning product environment.
+
+Reader uses Python 3.12 and packaged local frontend.
+Explicit `explore --open` starts one loopback service for selected project root; Overview, Terms, Processes and Map read canonical knowledge and permitted sources.
+No browser route grants authoring or execution authority; core reads require no optional advanced profile.
+Old browser workbench is retired.
+
+`ontology.yaml` owns destination&#x27;s identity and permitted knowledge.
+Optional `ontology-explorer.yaml` controls presentation and must match that identity.
+Template&#x27;s `project_id: null` is intentionally neutral and reports `configuration_needed` if launched directly.
+Destination uses documented absent-file defaults or explicitly specializes its presentation configuration.
+Existing product packages require scoped adoption; Template synchronization does not update them.
+
+Active reading session has no automatic time limit.
+Close reading session revokes selected session; service stop or package replacement also invalidates it.
+Closing browser tab alone does not revoke server session.
+One-use bootstrap retains its 60-second lifetime; pagination cursors remain bounded.
+Loopback, Host/Origin, session/CSRF, source confinement and per-request budgets remain enforced.
+Reload can resume against same live service.
+
+Use [Explorer operations](./.agents/skills/ontology/references/explorer-operations.md) for launch and package adoption, [reader contract](./.agents/skills/ontology/references/explorer-contract.md) for API/resource rules and [BUILD.md](./.agents/skills/ontology/explorer/BUILD.md) for explicit production builds.
+Static installation and package checks do not establish live browser, accessibility, performance or participant validation.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="14" data-level="2" data-heading="Default Task collaboration">
+<h2>Default Task collaboration</h2>
+<div class="plain"><p>The complete collaborate package and the Task/Agent Task collaboration instructions are neutral starter assets. The current initializer create and prepare routes enable collaboration automatically after the complete package and exact owner compatibility checks. Selected earlier completed setup receipts gain the capability through an additive module transaction; their base edition and history remain preserved. Custom, incomplete or unsupported package/guidance/owner combinations block readiness without execution or overwrite. No populated board, Task assignment, policy, grant, learned record, backend or service belongs to this starter.</p>
+<p>The installed collaboration health check verifies the recorded package inventory, one complete reviewed owner profile and the default instruction markers. Static readiness enables the collaboration habit; actual Task execution still binds manager-produced policy, current native assignments, scoped grants and independence checkpoints. Posts, notification, reported reading and canonical decisions remain distinct.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Default Task collaboration
+
+Complete collaborate package and Task/Agent Task collaboration instructions are neutral starter assets.
+Current initializer create and prepare routes enable collaboration automatically after complete package and exact owner compatibility checks.
+Selected earlier completed setup receipts gain capability through additive module transaction; their base edition and history remain preserved.
+Custom, incomplete or unsupported package/guidance/owner combinations block readiness without execution or overwrite.
+No populated board, Task assignment, policy, grant, learned record, backend or service belongs to this starter.
+
+Installed collaboration health check verifies recorded package inventory, one complete reviewed owner profile and default instruction markers.
+Static readiness enables habit; actual Task execution still binds manager-produced policy, current native assignments, scoped grants and independence checkpoints.
+Posts, notification, reported reading and canonical decisions remain distinct.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="15" data-level="2" data-heading="Shared Project app and initialization v14">
+<h2>Shared Project app and initialization v14</h2>
+<div class="plain"><p>The Project app uses the same reviewed local build as the Knowledge Explorer, with an independent Home and project context. The primary identity comes from the child project&#x27;s <code>project.json</code>; the depot alone may use its exact registry self entry. Optional knowledge and memory readers retain their own compatible owner, identity and source limits. Static availability does not establish running services or agents.</p>
+<p><code>project-app.json</code> holds bounded, reviewed Home prose and source hashes. Reader requests never revise those records. Work, lexical search, source previews, capability notices and help use fixed, bounded read integrations. Browser actions provide no project-authoring, Task execution, maintenance or publication authority.</p>
+<p>Initializer <code>governance-starter-v14</code> adds neutral app content, static setup guidance and <code>Launch Project.command</code> with recorded executable mode 0755. Earlier receipt editions retain their meanings. An explicit <code>prepare-existing --adopt-module project-app</code> adds the app through the existing module transaction. Complete, unchanged, receipt-owned reader packages can be refreshed, while custom prose, configuration and conflicting packages are preserved. This route retains the beneath-Projects boundary, which keeps a project under the depot&#x27;s Projects folder. Depot adoption is a separate, exact manifest operation.</p>
+<p>Installation starts no app, backend or model and installs no dependencies. The <a href="../.agents/skills/ontology/references/project-app-operations.md">Operations</a> and <a href="../.agents/skills/ontology/references/project-app-contract.md">content/read contract</a> define supported behavior and limits.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Shared Project app and initialization v14
+
+Project app uses same reviewed local build as Knowledge Explorer, with independent Home and project context.
+Primary identity comes from child&#x27;s `project.json`; depot alone may use its exact registry self entry.
+Optional knowledge and memory readers retain their own compatible owner, identity and source limits.
+Static availability does not establish running services or agents.
+
+`project-app.json` holds bounded, reviewed Home prose and source hashes.
+Reader requests never revise those records.
+Work, lexical search, source previews, capability notices and help use fixed bounded read integrations.
+Browser actions provide no project-authoring, Task execution, maintenance or publication authority.
+
+Initializer `governance-starter-v14` adds neutral app content, static setup guidance and `Launch Project.command` with recorded executable mode 0755.
+Earlier receipt editions retain their meanings.
+Explicit `prepare-existing --adopt-module project-app` adds app through existing module transaction.
+Complete unchanged receipt-owned reader packages can be refreshed, while custom prose, configuration and conflicting packages are preserved.
+This route retains beneath-Projects boundary.
+Depot adoption is separate exact manifest operation.
+
+Installation starts no app, backend or model and installs no dependencies.
+[Operations](./.agents/skills/ontology/references/project-app-operations.md) and [content/read contract](./.agents/skills/ontology/references/project-app-contract.md) define supported behavior and limits.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>
