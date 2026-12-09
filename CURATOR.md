@@ -14,7 +14,7 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 | Stage | Role | Input | Output |
 | --- | --- | --- | --- |
 | Knowledge review | `knowledge-curator` | Frozen review packet of one source commit | Decision file with memory, ontology and wiki dispositions |
-| Documentation | `documentation-curator` | Deterministic work packet of newest pending source commit | Verified twins, density findings, proposals |
+| Documentation | `documentation-curator` | Deterministic work packet of newest pending source commit | Verified twins of governance Markdown only ([twin scope](.agents/skills/project-commit/references/documentation-assignments.md#twin-scope)), density findings, proposals |
 
 - Empty packet: no subagent, no model call.
 - At most one documentation job runs.
