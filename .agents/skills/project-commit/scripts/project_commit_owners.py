@@ -686,12 +686,30 @@ def apply_ontology(cp, row, subject, request, *, local=False):
                                           "compile_reused": True, "lookup_ids": sorted(retained)}, changes, local=local)
 
 
+def canonical_record(repo, identifier):
+    """Return one record from the canonical project and binding files, with its source digests checked."""
+    config = local_json(repo, "ontology.yaml")
+    found = [record for path in [*config["project_files"], *config["binding_files"]]
+             for record in local_json(repo, path).get("@graph", []) if record.get("@id") == identifier]
+    require(len(found) == 1, "ontology_lookup_pending", "The exact approved ontology ID could not be reopened.",
+            ontology_id=identifier)
+    record = dict(found[0])
+    record["source_status"] = [{**source, "status": "current" if current(repo, source["path"]) == source["sha256"] else "stale"}
+                               for source in record.get("sources", [])]
+    return record
+
+
 def wiki_page(repo, identifier):
     found = owner(repo, "ontology", "read", identifier)
     matches = found.get("results", [])
-    require(found.get("status") == "ok" and len(matches) == 1 and matches[0]["@id"] == identifier,
-            "ontology_lookup_pending", "The exact approved ontology ID could not be reopened.", ontology_id=identifier)
-    record = matches[0]
+    cut = found.get("truncation", {})
+    if found.get("status") == "ok" and not matches and cut.get("truncated") and cut.get("available_results") == 1:
+        # The owner caps read output at 32,000 bytes, and a record with many relationships can exceed it.
+        record = canonical_record(repo, identifier)
+    else:
+        require(found.get("status") == "ok" and len(matches) == 1 and matches[0]["@id"] == identifier,
+                "ontology_lookup_pending", "The exact approved ontology ID could not be reopened.", ontology_id=identifier)
+        record = matches[0]
     slug = re.sub(r"[^A-Za-z0-9_-]", "-", identifier.rsplit(":", 1)[-1])[:60] or "entity"
     path = f"ONTOLOGY/WIKI/{slug}-{digest(identifier.encode())[:12]}.md"
     data = raw(repo, path).decode()
