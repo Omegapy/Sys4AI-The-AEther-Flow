@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/0](<..
 
 ## Sources
 
-- [curator.yaml](<../../curator.yaml>) `json:/project` SHA256 `b500f333ecab0fd4355c5cca83dae076c6d9bac38666ba85b120cc27726b3ba0` (current)
+- [curator.yaml](<../../curator.yaml>) `json:/project` SHA256 `07db64edfe1fe1fb004b5874c60641f61891041cf47593b642b6f37b6c1cc976` (current)
 
 ## Backlinks
 

@@ -11,7 +11,7 @@ Module: project (project-local). Source freshness: current.
 
 Installed curate public owner contract.
 
-Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/17](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/17`
+Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/15](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/15`
 
 ## Relationships
 
@@ -22,7 +22,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/17](<.
 
 ## Sources
 
-- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `1f925d13ce86dd81364a175f0476d542b5b9b0c7d98a2185974239856246b161` (current)
+- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `6bf9ec694555b2b57480095466ecefbdb15d7cb04ab64236664aaf43d0da3b82` (current)
 
 ## Backlinks
 

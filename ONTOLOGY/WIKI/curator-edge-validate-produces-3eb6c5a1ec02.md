@@ -11,7 +11,7 @@ Module: project (project-local). Source freshness: current.
 
 Declared relationship; current owner evidence is required before execution.
 
-Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/69](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/69`
+Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/31](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/31`
 
 ## Relationships
 
@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/69](<.
 
 ## Sources
 
-- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `3ae676c3f350e92ab25ab8a02776f11b946ecea3ba9785b882ffae8ef3e97dc5` (current)
+- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `16a06928bda5574756b95d3ecea15ca50a397f99707a2ada18f822945f2ed758` (current)
 
 ## Backlinks
 

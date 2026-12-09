@@ -6,20 +6,23 @@
 
 Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:binding-session-maintenance`
 
-Kind: binding. Lifecycle: **approved**. Fact classification: asserted.
+Kind: binding. Lifecycle: **deprecated**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
 Exact selected source evidence describing Session Curator maintenance.
 
 Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/63](<../../ONTOLOGY/bindings/bindings.jsonld>) `/@graph/63`
 
+## Deprecation reason
+
+Retired 2026-12-07. The Curator runs only as a stage of the project commit workflow.
+
 ## Relationships
 
 
 ## Sources
 
-- [curator-session.yaml](<../../curator-session.yaml>) `json:` SHA256 `9a3eb0bc4eee633203d74126511ac73dc4e741f1d88244268a0085ff0219801f` (current)
-- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-85` SHA256 `943a5b11fc621bca9b8774247d149f21091c34322265be628e1cd75b86507943` (current)
+- [AGENTS.md](<../../AGENTS.md>) `line:92` SHA256 `9a0bc6a9f3caaabf717290fc2d22812e06c6c3e964c23799178cae4936c5f86e` (current)
 
 ## Backlinks
 

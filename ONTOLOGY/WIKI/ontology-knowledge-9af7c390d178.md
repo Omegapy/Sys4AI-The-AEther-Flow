@@ -22,7 +22,7 @@ A prepared native request, captured candidate or accepted review alone is not pu
 - [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) → [defined by](definedBy-862cf1c94edc.md) → [Ontology owner instruction source](ontology-owner-source-7e5508f8d87f.md) (asserted; approved)
 - [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) → [related to](relatedTo-1e7999f7fd74.md) → [Ontology owner skill](ontology-owner-skill-0008fe449b2a.md) (asserted; approved)
   Qualifiers: `{   "scope": "Owner discovery only" }`
-- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) (asserted; approved)
+- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) (asserted; deprecated)
 
 ## Sources
 

@@ -11,14 +11,14 @@ Module: project (project-local). Source freshness: current.
 
 Exact current source evidence for owner-skill-logs.
 
-Canonical edit location: [ONTOLOGY/bindings/curator.jsonld#/@graph/6](<../../ONTOLOGY/bindings/curator.jsonld>) `/@graph/6`
+Canonical edit location: [ONTOLOGY/bindings/curator.jsonld#/@graph/4](<../../ONTOLOGY/bindings/curator.jsonld>) `/@graph/4`
 
 ## Relationships
 
 
 ## Sources
 
-- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `1f925d13ce86dd81364a175f0476d542b5b9b0c7d98a2185974239856246b161` (current)
+- [.agents/skills/curate/SKILL.md](<../../.agents/skills/curate/SKILL.md>) `line:1` SHA256 `6bf9ec694555b2b57480095466ecefbdb15d7cb04ab64236664aaf43d0da3b82` (current)
 
 ## Backlinks
 

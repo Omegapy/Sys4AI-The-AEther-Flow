@@ -19,10 +19,9 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/11](<.
 
 ## Sources
 
-- [curator-session.yaml](<../../curator-session.yaml>) `json:/mode` SHA256 `9a3eb0bc4eee633203d74126511ac73dc4e741f1d88244268a0085ff0219801f` (current)
-- [curator.yaml](<../../curator.yaml>) `json:/project` SHA256 `b500f333ecab0fd4355c5cca83dae076c6d9bac38666ba85b120cc27726b3ba0` (current)
-- [CURATOR.md](<../../CURATOR.md>) `line:1` SHA256 `ca2f31b2ddb16b097e633c88f0abf5f1d5fd4cc4b9926c269e9541b7029e24b9` (current)
-- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `3ae676c3f350e92ab25ab8a02776f11b946ecea3ba9785b882ffae8ef3e97dc5` (current)
+- [curator.yaml](<../../curator.yaml>) `json:/project` SHA256 `07db64edfe1fe1fb004b5874c60641f61891041cf47593b642b6f37b6c1cc976` (current)
+- [CURATOR.md](<../../CURATOR.md>) `line:1` SHA256 `296219d61be322c45e0ea70a7dbb2b14aec963e07fafe655e75d0f1fdacc185a` (current)
+- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `16a06928bda5574756b95d3ecea15ca50a397f99707a2ada18f822945f2ed758` (current)
 
 ## Backlinks
 

@@ -6,21 +6,24 @@
 
 Stable ID: `urn:sys4ai:ontology:project:sys4ai-the-aether-flow:session-ontology-owner`
 
-Kind: relation. Lifecycle: **approved**. Fact classification: asserted.
+Kind: relation. Lifecycle: **deprecated**. Fact classification: asserted.
 Module: project (project-local). Source freshness: current.
 
 Session maintenance routes eligible ontology work through its existing separately authorized owner and retains pending obligations.
 
 Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/190](<../../ONTOLOGY/modules/project/project.jsonld>) `/@graph/190`
 
+## Deprecation reason
+
+Retired 2026-12-07. The Curator runs only as a stage of the project commit workflow.
+
 ## Relationships
 
-- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) (asserted; approved)
+- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Ontology meaning review and publication](ontology-knowledge-9af7c390d178.md) (asserted; deprecated)
 
 ## Sources
 
 - [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-26` SHA256 `6b8c22d082031a46c7cf702f6e40f4ea33537c8dad2e3bd08cfd91614676f4a7` (current)
-- [.agents/skills/curate/references/session-maintenance.md](<../../.agents/skills/curate/references/session-maintenance.md>) `lines:1-85` SHA256 `943a5b11fc621bca9b8774247d149f21091c34322265be628e1cd75b86507943` (current)
 
 ## Backlinks
 

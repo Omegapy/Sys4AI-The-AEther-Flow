@@ -22,7 +22,7 @@ Capture preference, current authority and exact publication receipts remain sepa
 - [Memory finding review and publication](memory-knowledge-8023fc10d993.md) → [defined by](definedBy-862cf1c94edc.md) → [Memory owner instruction source](memory-owner-source-f14ece3ad7f5.md) (asserted; approved)
 - [Memory finding review and publication](memory-knowledge-8023fc10d993.md) → [related to](relatedTo-1e7999f7fd74.md) → [Memory owner skill](memory-owner-skill-00cfe905019b.md) (asserted; approved)
   Qualifiers: `{   "scope": "Owner discovery only" }`
-- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Memory finding review and publication](memory-knowledge-8023fc10d993.md) (asserted; approved)
+- [Session Curator maintenance](session-maintenance-1bd1bfdb5fd4.md) → [related to](relatedTo-1e7999f7fd74.md) → [Memory finding review and publication](memory-knowledge-8023fc10d993.md) (asserted; deprecated)
 
 ## Sources
 

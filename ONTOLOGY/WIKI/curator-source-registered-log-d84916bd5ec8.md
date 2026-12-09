@@ -11,7 +11,7 @@ Module: project (project-local). Source freshness: current.
 
 Category of output used by Curator; no actual receipt or runtime state is asserted.
 
-Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/51](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/51`
+Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/21](<../../ONTOLOGY/modules/project/curator.jsonld>) `/@graph/21`
 
 ## Relationships
 
@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/51](<.
 
 ## Sources
 
-- [.agents/skills/curate/scripts/curator_logs.py](<../../.agents/skills/curate/scripts/curator_logs.py>) `line:1` SHA256 `d2326f2d91206d389f476b14d905eb191df9753dc54c25782aab8cb413de1c93` (current)
+- [.agents/skills/curate/scripts/curator_logs.py](<../../.agents/skills/curate/scripts/curator_logs.py>) `line:1` SHA256 `eb557dc9af0540332319b9a190c27959f7cef33cfc14c7d3a35d3b89627db7e4` (current)
 
 ## Backlinks
 
