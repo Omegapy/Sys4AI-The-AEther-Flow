@@ -44,14 +44,24 @@ class DeliveredOntologyTests(unittest.TestCase):
             receipt = case.owner_call("ontology", "publish", payload_path, "--grant-file", grant_path,
                                       "--expected-preview-sha256", grant["preview_sha256"])
             self.assertEqual(receipt["status"], "complete")
-            fixture.git(case.root, "add", "--all")
-            fixture.git(case.root, "commit", "-m", "deliver " + operation_id)
-            return grant["preview_sha256"], fixture.oid(case.root)
+            return grant["preview_sha256"]
 
+        def commit(message):
+            fixture.git(case.root, "add", "--all")
+            fixture.git(case.root, "commit", "-m", message)
+            return fixture.oid(case.root)
+
+        # One delivering commit composes the reviewed operation with another one on the same file,
+        # so the file there differs from the reviewed receipt's postimage.
         first = ontology.record("readback-record", identity="fixture", sources=[cited])
-        preview, delivered = publish([first], "ONTOP-commit-fixture-delivered", "ONTGRANT-fixture-delivered")
-        second = ontology.record("later-record", identity="fixture", sources=[cited])
-        _, moved = publish([first, second], "ONTOP-commit-fixture-later", "ONTGRANT-fixture-later")
+        preview = publish([first], "ONTOP-commit-fixture-delivered", "ONTGRANT-fixture-delivered")
+        other = ontology.record("other-record", identity="fixture", sources=[cited])
+        publish([first, other], "ONTOP-commit-fixture-composed", "ONTGRANT-fixture-composed")
+        delivered = commit("deliver two operations")
+        # A later commit changes the reviewed record itself.
+        revised = dict(first, scope_note="A later revision narrows this entry.")
+        publish([revised, other], "ONTOP-commit-fixture-later", "ONTGRANT-fixture-later")
+        moved = commit("revise the reviewed record")
 
         case.begin()
         reserved, actor = case.start_review(source)

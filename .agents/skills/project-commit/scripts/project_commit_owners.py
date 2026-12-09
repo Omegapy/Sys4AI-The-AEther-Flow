@@ -537,7 +537,9 @@ def delivered_ontology(cp, row, key, decision, sources, request, operation_id, p
     A catch-up review can run after the owner published the reviewed change and a commit delivered
     it. Later commits may change the same files again, so the current files cannot match the
     receipt. Verify the intent and receipt exactly as that commit holds them, and require both to
-    be unchanged since. The follow-up then commits nothing for this subject.
+    be unchanged since. A delivering commit can also compose other operations into the same files,
+    so check each record the operation changed rather than whole files. The follow-up then commits
+    nothing for this subject.
     """
     repo = cp.repo
     _, head = repo.head()
@@ -559,7 +561,6 @@ def delivered_ontology(cp, row, key, decision, sources, request, operation_id, p
             "Select the current ordinary canonical ontology publication or its actual receipt.")
     changes, retained = graph_delta(repo, proposal, decision, sources,
                                     {p: c.encode() if c is not None else None for p, c in intent["prior_contents"].items()})
-    delivered = repo.tree_entries(commit, [f["path"] for f in receipt["files"]])
     require(intent["intent_sha256"] == digest(canonical({k: v for k, v in intent.items() if k != "intent_sha256"}))
             and pre["valid"] is True and pre["preview_sha256"] == preview_sha ==
             digest(canonical({k: v for k, v in pre.items() if k != "preview_sha256"}))
@@ -568,9 +569,22 @@ def delivered_ontology(cp, row, key, decision, sources, request, operation_id, p
             and receipt["intent_sha256"] == intent["intent_sha256"] and receipt["preview_sha256"] == preview_sha
             and receipt["payload_sha256"] == pre["payload_sha256"] and receipt["publisher"] == intent["publisher"]
             and changes_from_rows(receipt["files"]) == changes
-            and all(f["state"] == "committed" and digest(repo.blob(delivered.get(f["path"]))) == f["sha256"]
-                    for f in receipt["files"]), "ontology_readback",
-            "The delivered canonical files and receipt do not match the exact reviewed ontology intent.")
+            and all(f["state"] == "committed" for f in receipt["files"]), "ontology_readback",
+            "The delivered owner receipt does not match the exact reviewed ontology intent.")
+    delivered = repo.tree_entries(commit, list(changes))
+    owned, found = {}, {}
+    for item in proposal["changes"]:
+        graph, records = graph_records(item["content"].encode())
+        entry = delivered.get(item["path"])
+        require(entry is not None, "ontology_readback", "The delivering commit lacks a published file.", path=item["path"])
+        held, present = graph_records(repo.blob(entry))
+        require({k: v for k, v in graph.items() if k != "@graph"} == {k: v for k, v in held.items() if k != "@graph"},
+                "ontology_readback", "The delivered graph header differs from the owner's result.", path=item["path"])
+        owned.update(records)
+        found.update(present)
+    differing = sorted(i for i in decision["affected_ids"] if owned.get(i) != found.get(i))
+    require(not differing, "ontology_readback", "The delivering commit lacks a record exactly as the owner published it.",
+            ontology_ids=differing[:20])
     bound = {"operation_id": operation_id, "preview_sha256": preview_sha, "delivered_in": commit}
     return complete(cp, row, key, bound, {"operation_id": operation_id, "receipt": receipt_path,
                                           "receipt_sha256": digest(receipt_raw), "delivered_in": commit,
