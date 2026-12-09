@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/42](<../../O
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `1a538cf072c9595d18e88714203cf36815ee9b51305aec5f03324901c817122c` (current)
 
 ## Backlinks
 

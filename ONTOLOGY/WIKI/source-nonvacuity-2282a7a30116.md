@@ -26,7 +26,7 @@ The retained audit realizes the smooth-manifold clause with R^4 but leaves full 
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-174` SHA256 `7bcb0f4306e8769a495705360cb598e4806d0dc61dd65e50d627ef1932cc1ddd` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `1a538cf072c9595d18e88714203cf36815ee9b51305aec5f03324901c817122c` (current)
 - [Research/Problems/source-boundary-audit/migration-v2/audit-final.typ](<../../Research/Problems/source-boundary-audit/migration-v2/audit-final.typ>) `lines:19-74` SHA256 `42596cf75227f0d03321cf85d87a83cdb7a15f7dfdadac7c3afde8a687070ef0` (current)
 - [README.md](<../../README.md>) `lines:98-98` SHA256 `519471e83faf76a4eb3e9b459e879fd1cbc229ffa99fe9a00d76fda7f3b0ba17` (current)
 

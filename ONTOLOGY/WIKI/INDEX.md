@@ -9,4 +9,4 @@ Project: `sys4ai-the-aether-flow`
 - [Modules](modules.md)
 - [Capabilities and skills](capabilities.md)
 
-Input snapshot: `8e1ff12c87313023e8e3597c18c84c2657a1aa4deec4d61bcae4f42b9fabf6bf`
+Input snapshot: `273bb18ac6275422475ec74799966169eab152030a459ce8443648eaa7c42b5c`
