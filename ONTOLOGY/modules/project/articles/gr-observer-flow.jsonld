@@ -1,0 +1,255 @@
+{
+  "@context": "ONTOLOGY/contexts/context-v1.jsonld",
+  "@graph": [
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-time-orientation-and-chronology",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What does a time orientation select, and what must a rule for choosing an observer respect? A time orientation selects the future component of each timelike cone. Many future unit vectors occupy that component. A natural observer rule must commute with restriction and with time-orientation-preserving isometries. An isometric diffeomorphism carries timelike curves in both directions, so it preserves chronology on the compared regions.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Time orientation, chronology and observer selection",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The input is a smooth, connected, globally hyperbolic four-dimensional Lorentzian spacetime with a chosen time orientation. Each proposed observer is a smooth future unit timelike field. Chronology on a region uses curves inside that region. Causal convexity of both regions suffices to compare their ambient chronology. Normalizing the negative gradient of a chosen Cauchy temporal function supplies additional data.",
+      "sources": [
+        {
+          "locator": "lines:21-29",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/0",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-minkowski-vacuum",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Can the metric and time orientation choose a preferred observer on every GR spacetime? Every class that admits Minkowski vacuum and its time-orientation-preserving null-coordinate boost B(r,s,y,z)=(2r,s/2,y,z) rules out such a rule. The boost fixes the origin. Any covariantly chosen vector there would be fixed by B, forcing r=s=0 and leaving squared norm y²+z²≥0. A future unit timelike vector cannot satisfy this condition.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Flat vacuum obstructs a universal rest observer",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The proposed field depends on the metric and chosen future cones and must commute with every admitted isometry. Minkowski vacuum satisfies the stipulated field equations with zero cosmological constant. The obstruction uses one admissible spacetime and one symmetry. Individual curved spacetimes can distinguish a rest direction. The separate Lean theorem checks the finite fixed-vector step.",
+      "sources": [
+        {
+          "locator": "lines:19-29",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "lines:125-127",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/1",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-perfect-fluid-rest-frame",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "When does the total stress tensor select a unique observer at rest with the matter? Suppose the total stress has perfect-fluid form with H=ρ+p≠0. For a future unit observer v the flux is Hγ(w−γv), with γ=−g(w,v). Its vanishing forces v to equal the future fluid velocity w. The tensor also gives a direct reconstruction. Set A=g⁻¹T and S=A−tr(A)I/4. Then H=−2 tr(S³)/tr(S²), p=(tr(A)+H)/4 and P=(pI−A)/H. Normalizing the projection of any future timelike probe gives the same smooth w.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Unique zero-flux observer of perfect-fluid total stress",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use the metric with signature (−,+,+,+), its time orientation and smooth total stress on a nonempty open perfect-fluid region. The rule receives the tensor T without a supplied fluid velocity. The eigenvalue gap must remain nonzero on the region. Both signs of H satisfy the algebraic result. The paper’s negative-gap control violates the null energy condition. The rest direction belongs to the total matter described by T.",
+      "sources": [
+        {
+          "locator": "lines:34-45",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "lines:85-91",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/2",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-curvature-and-stress-agreement",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "When does an observer selected from curvature coincide with the observer selected from independently given matter? Form the mixed Einstein tensor g⁻¹G. On a region with a simple timelike eigenline and an equal eigenvalue on its three-dimensional spacelike complement, its timelike projector defines a geometric observer. On a solution of G=κT, the curvature and stress trace-free tensors differ by the constant κ. Their normalized projectors agree, so both give the same future unit observer.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "When curvature recovers the matter rest observer",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The metric and time orientation are given. The physical identification requires a nondegenerate perfect-fluid region, independently specified total stress, positive κ and the stated Einstein equation with zero cosmological constant. A nonzero quadratic trace invariant alone does not certify the required eigenstructure. A check made by defining T=G/κ tests the projector algebra. Identifying separately specified matter requires the field equation.",
+      "sources": [
+        {
+          "locator": "lines:42-51",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "lines:87-91",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/3",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-static-sphere-and-radiation",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which exact nonvacuum spacetimes realize both observer constructions? On the static product of time with a round three-sphere of radius L, Einstein’s equation holds with ρ=3/(κL²) and p=−1/(κL²). Both rules return ∂t. In the spatially flat radiation solution with a(η)=η/L and η>0, ρ=3/(κa²η²) and p=ρ/3. Both rules return a⁻¹∂η. Here the scalar curvature vanishes while the Einstein tensor remains nonzero.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Two Einstein solutions with a distinguished fluid rest frame",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Take L>0, κ>0, zero cosmological constant and the future direction of increasing t or η. Use the full static product and the positive-conformal-time radiation spacetime with spatial slices ℝ³. The two globally hyperbolic solutions establish nonempty domains. They exhibit specific matter and metric pairs. Their component checks do not establish a preferred observer for every solution of Einstein’s equation.",
+      "sources": [
+        {
+          "locator": "lines:54-70",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/4",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-supplied-ray-and-scalar-stress",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What changes when a timelike ray is supplied, or when perfect-fluid total stress becomes proportional to the metric? A supplied future timelike field V determines the unique future unit vector in its ray, V/√(−g(V,V)). Positive rescaling preserves it. At H=ρ+p=0, total stress is T=pg and every future unit observer measures zero energy flux. On an Einstein solution g⁻¹G is scalar there too. The algebraic projectors then lose their distinguished line.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "A supplied timelike ray and the scalar-stress limit",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The first control supplies the metric, time orientation and a particular future timelike field. The second uses perfect-fluid total stress at a point or throughout a region. Curvature agreement assumes G=κT. Uniqueness of the normalized field is within the supplied ray. A degenerate point can lie on a smooth extension of a field selected nearby. Other curvature information may single out a direction in special geometries.",
+      "sources": [
+        {
+          "locator": "lines:73-85",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/5",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-inequivalent-geodesic-congruences",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Can two complete, freely falling observer flows on the same flat vacuum remain inequivalent under every local isometry? Yes. On Minkowski spacetime take U=∂t and V=cosh(x/L)∂t+sinh(x/L)∂y. Each worldline of V has constant x and z and constant timelike velocity, so it is a complete geodesic. Contracting the covariant derivative of the field with itself gives 0 for U and 1/L² for V. No isometry between nonempty open regions can carry the restricted U into V.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Inequivalent freely falling observer flows on one flat spacetime",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Take the full boundaryless Minkowski spacetime with L>0 and compare the metric together with its supplied future unit test field. The isometries preserve the Levi-Civita connection. V has vorticity and its rapidity grows with |x|. Imposed irrotationality, boundary data or a prescribed asymptotic frame change the problem. Establishing distinct observable physical predictions would require a carrier, a coupling and a measurement rule.",
+      "sources": [
+        {
+          "locator": "lines:94-112",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/6",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-scope-of-aether-inference",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Does a matter rest frame in GR establish a physically prior Æther or recover spacetime from the original source proposal? The reverse calculation starts with GR geometry. A nondegenerate perfect fluid gives a rest observer once its stress or the corresponding Einstein curvature is available. Empty flat vacuum admits inequivalent test flows and no natural choice. Identifying a physically prior carrier still requires a typed source variable, a correspondence with spacetime observers, and evolution and coupling laws.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "What GR observer selection establishes about Æther-Flow",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The original Æther-Flow proposal supplies a smooth four-manifold and an intrinsic order of unspecified mathematical type. The earlier forward construction adds a regular X, a clock covector τ with τ(X)=1, a positive spatial metric on ker τ and a positive conversion speed. Physical clock readings, light propagation and gravitational field equations from the original source remain open. The accepted result register labels this wider inference an unresolved search. The two AI derivations shared the question and some leads, including the boost. A human authorized the research, and the case contains no human comprehension test.",
+      "sources": [
+        {
+          "locator": "lines:112-121",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "lines:132-136",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/7",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-selection-finite-boost-lean-theorem",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which part of the observer-selection argument did Lean check? The declaration AEtherFlow.GRBenchmark.VacuumObserverBoost.noTimelikeFixedBoost proves that y²+z²<rs implies (r+r,s/2,y,z)≠(r,s,y,z) for real r,s,y,z. Equality of the first coordinates would give r=0 and contradict the strict inequality. Lean 4.34.0 rechecked the declaration in fresh-kernel mode, and all 6,585 imported declarations in the 6,586-declaration closure matched their trusted export. The logical axioms are propext, Classical.choice and Quot.sound.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Lean theorem for the fixed-vector step of the vacuum obstruction",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The timelike inequality is strict and allows either time cone and any normalization. The tuple (1,1,0,0) satisfies it, while (0,0,1,0) is a spacelike fixed control. The replay uses the same pinned Lean implementation. The written scientific arguments establish the isometry, naturality step, global spacetime properties and fluid constructions. Two earlier evidence submissions required correction before the typed and structural records agreed.",
+      "sources": [
+        {
+          "locator": "lines:123-129",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "lines:138-140",
+          "path": "Research/Problems/gr-observer-flow/note.typ",
+          "sha256": "8afe9c2a6f1530f6dc0c2ff664e032648158b393591ca7240b3f1c5b967bf815"
+        },
+        {
+          "locator": "json:/results/8",
+          "path": "Research/Problems/gr-observer-flow/results.json",
+          "sha256": "8e09db83966608465942cbbb8c98915e3259878cf1a59b41b9fe93243d540029"
+        }
+      ]
+    }
+  ]
+}

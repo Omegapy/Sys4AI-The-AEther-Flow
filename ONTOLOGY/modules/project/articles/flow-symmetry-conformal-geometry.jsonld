@@ -1,0 +1,290 @@
+{
+  "@context": "ONTOLOGY/contexts/context-v1.jsonld",
+  "@graph": [
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-naturality-at-a-fixed-event",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What structure does the regular-flow test add to Æther Flow, and what must a geometric reconstruction respect? The original proposal supplies a smooth four-dimensional manifold of events and an intrinsic order of change whose mathematical type is open. This test represents the order by a smooth parametrized nowhere-zero vector field X. It asks for one positive conformal class of real Lorentz forms on each original tangent space, natural under every local isomorphism of the supplied data. At a fixed event the derivative A of any source symmetry must therefore satisfy AᵀHA = λH with λ > 0.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Naturality of a conformal class at a fixed event",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The tangent space is four-dimensional and H is real, symmetric and of signature (−,+,+,+). Positive rescaling defines the class. The multiplier may depend on the point and the transformation. The fixed-point equation is a necessary condition. It assigns neither a causal character to X nor an absolute scale. The GR benchmark motivates the target. Its metric and field equations enter no source assumption.",
+      "sources": [
+        {
+          "locator": "lines:16-22",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "json:/results/0",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-uniform-source-obstruction",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Can the uniform flow, even with its normalized clock covector and oriented volume, select a Lorentz conformal class? No. At the origin of ℝ⁴ the stretch D = diag(1,2,2,1/4) preserves the uniform flow, its normalized clock covector and its oriented volume. For nonsingular H the determinant of DᵀHD = λH gives λ⁴ = 1. Positivity then gives λ = 1. Only the time–time entry can survive, which leaves rank at most one. Every source class containing this example consequently lacks a rule assigning a natural positive conformal class throughout that class.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Conformal obstruction for the uniform flow",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use X = ∂t, and when included use τ = dt and Ω = dt ∧ dx ∧ dy ∧ dz. Local isomorphisms preserve all chosen fields. Assume the target form is nonsingular and λ > 0 in the determinant argument. The rank-one bound concerns λ = 1. At λ = 4 the central two rows and columns can support rank two. The reciprocal stretch diag(1,2,1/2,1) preserves a Lorentz form with mixed x–y entries. The specific incompatible entry weights of D matter.",
+      "sources": [
+        {
+          "locator": "lines:25-39",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:33-53",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_weights.py",
+          "sha256": "4aa8549cf5299f6a9a556e28c4896ca6f5162f29b1aa8265dcb864bb59349302"
+        },
+        {
+          "locator": "json:/results/1",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-germ-and-enrichment-quantifiers",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which individual flow germs does the stretch argument exclude? Every germ of a bare smooth nowhere-zero X admits a flow box. Conjugating D through the chart produces a local symmetry fixing the event and preserving the whole germ. Its derivative excludes a natural Lorentz conformal class there, even for a rule using derivatives of X. For classes that also supply a normalized covector, an oriented volume, or both, the uniform example excludes a rule valid on every member of each class.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Local scope of the bare and enriched flow obstructions",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "A germ identifies nearby descriptions of the same field at one event. Source isomorphisms are local and preserve each supplied field. The flow-box argument assumes X is smooth and nonzero at the chosen event. Whether a particular nonuniform enriched germ determines a class requires its own argument. For example, under D the normalized τ = dt + x dy pulls back to dt + 4x dy. Smooth transport through the flow box received written mathematical review. The Lean theorems cover the finite algebra.",
+      "sources": [
+        {
+          "locator": "lines:42-48",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "json:/results/2",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-normalized-clock-and-spatial-metric",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which additional measurements suffice to construct a natural Lorentz metric from a regular flow? Supply a normalized covector τ, a positive-definite inner product h on E = ker τ, and a positive conversion speed c. The projection P(v) = v − τ(v)X gives g(v,w) = h(Pv,Pw) − c²τ(v)τ(w). The metric has g(X,X) = −c², g(X,E) = 0 and g restricted to E equal to h. A source isomorphism with derivative A satisfies P′A = AP and preserves h and c, so it preserves g.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Lorentz metric from a normalized clock and spatial ruler",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "X and τ are smooth with τ(X) = 1. The field h is a smooth positive-definite form on the three-plane bundle E. The positive speed c is constant or a smooth scalar field preserved by the isomorphisms. The direct sum of the flow line and E gives one negative and three positive directions. Integrability of E is unnecessary. This construction supplies one sufficient set of data. It leaves open constructions from other augmentations. Identifying the resulting null directions with physical signals requires independent propagation laws.",
+      "sources": [
+        {
+          "locator": "lines:50-54",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:57-59",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:101-119",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_geometry.py",
+          "sha256": "28a54b5ba9384068650764e75535d345f2e6aa337bff9febaf91e95cfdd51b66"
+        },
+        {
+          "locator": "json:/results/3",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-equal-volume-unequal-null-cones",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Do a normalized clock and a common oriented spatial volume fix the null directions of the ruler construction? No. With X = ∂t, τ = dt and c = 1, the spatial rulers I and diag(4,1/4,1) have determinant one and the same oriented spatial volume. The corresponding spacetime determinants are both −1. For the same tangent vector (1,1,0,0) the squared intervals are respectively 0 and 3, so its null status changes.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Equal-volume spatial rulers with different null cones",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use the same ordered coordinates, orientation, vector, covector and speed for both choices of positive-definite spatial ruler. Each comparison metric is constructed from its own ruler by the projection formula. This homogeneous example proves that determinant data leave directional lengths undetermined. An independently specified volume Ω need not coincide with the metric volume. Equality of the two examples’ induced volumes does not impose such compatibility.",
+      "sources": [
+        {
+          "locator": "lines:57-61",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:56-67",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_weights.py",
+          "sha256": "4aa8549cf5299f6a9a556e28c4896ca6f5162f29b1aa8265dcb864bb59349302"
+        },
+        {
+          "locator": "json:/results/4",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-generic-entry-weights",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What does the generic Lean theorem prove about a four-row array? For k = (4,8,8,1), any nonzero entry fixes the common multiplier μ to the embedded weight kᵢkⱼ. The four rows have no common weight. The theorem AEtherFlow.Countermodels.RegularFlowConformal.noConformalNonzeroRows therefore rules out the entrywise scaling identity in an array with at least one nonzero entry in every row. Its checked export contained 127 declarations, of which 95 were reachable from the theorem, with zero logical axioms.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Finite row-weight theorem and its Lean assumptions",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Supply a scalar type with a chosen zero, a binary operation m and an injective map ι from the natural numbers. At each nonzero final factor v, m(a,v) = m(b,v) implies a = b. For all i,j the scaling hypothesis is m(ι(kᵢkⱼ),Hᵢⱼ) = m(μ,Hᵢⱼ), with the same μ for all four rows. The zero-axiom count belongs to the generic theorem's checked export. The separate theorem about literal real matrices has its own dependency closure. This result verifies a finite algebraic step. The smooth flow-box and metric constructions have written proofs.",
+      "sources": [
+        {
+          "locator": "lines:70-76",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:11-33",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowConformal.lean",
+          "sha256": "18758a8cfea7341caf0a0c29311bd437c853e0457cc756411eed30b8eed6a7d6"
+        },
+        {
+          "locator": "lines:19-24",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/README.md",
+          "sha256": "900167c6cb1e29357b41eeb18719ea5ec395430a295a9bd1a75f17300963b748"
+        },
+        {
+          "locator": "json:/results/5",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-real-matrix-congruence",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What does the literal real-matrix theorem exclude, and how does it use the finite result? For D = diag(1,2,2,1/4), no nonsingular real 4 × 4 matrix G satisfies DᵀGD = λG for any real λ. Nonsingularity supplies a nonzero entry in each row. Multiplying the entry equations by sixteen and using kᵢ = 4dᵢ and μ = 16λ reduces them to the generic contradiction. The Lean declaration is AEtherFlow.Countermodels.RegularFlowRealMatrix.noRealMatrixConformal.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Real matrix congruence obstruction for the diagonal stretch",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "G is a real matrix indexed by Fin 4 with det G ≠ 0. Its symmetry, signature and the sign of λ are unrestricted. The reduction uses the real embedding of natural numbers, cancellation at a nonzero real entry, and the correspondence between the four matrix indices and the four row labels. The identity witnesses nonsingularity alone. The matrix supported only at the time–time entry witnesses congruence at λ = 1 when nonsingularity is dropped. The checked real dependency closure uses classical choice, quotient soundness and propositional extensionality. The theorem's conclusion concerns a fixed real matrix equation.",
+      "sources": [
+        {
+          "locator": "lines:74-80",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:28-40",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowRealMatrix.lean",
+          "sha256": "d3ebdd124f5016b29b8fd3213d22658539fef5591da5791f5b0a6ea774beaf55"
+        },
+        {
+          "locator": "lines:45-82",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/lean/AEtherFlow/Countermodels/RegularFlowRealMatrix.lean",
+          "sha256": "d3ebdd124f5016b29b8fd3213d22658539fef5591da5791f5b0a6ea774beaf55"
+        },
+        {
+          "locator": "json:/results/6",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-real-proof-dependency-audit",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What did the dependency audit change after the first real proof had compiled? Eleven directly referenced library declarations lay outside the original frozen inventory despite a successful kernel replay. A separate owner authenticated those declarations and their dependencies against the original template. The enlarged inventory retained all 9,174 original rows and added 657 in total, including the eleven. The unchanged proof and statement passed fresh kernel replay, and all 9,770 reachable declarations matched the expanded inventory.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Dependency correction for the real matrix proof",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The counts refer to this accepted edition’s exact real declaration, original inventory, corrected inventory and reachable dependency export. The real proof's only logical axioms were classical choice, propositional extensionality and quotient soundness. Inventory rows, directly used declarations, reachable declarations and logical axioms count different things. The checked result applies to this proof and dependency baseline. The audit delivers no general measure of AI reliability.",
+      "sources": [
+        {
+          "locator": "lines:78-84",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:17-24",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/README.md",
+          "sha256": "900167c6cb1e29357b41eeb18719ea5ec395430a295a9bd1a75f17300963b748"
+        },
+        {
+          "locator": "lines:48-94",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/verify_lean.py",
+          "sha256": "b29bc5cefd2107538dffce32a610147a0e3ca75c49518307c6e55c4349bb6a8e"
+        },
+        {
+          "locator": "json:/results/7",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:regular-flow-physical-and-methodological-scope",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What remains to connect the constructed cone to light, clocks and gravity, and what did this research case test? A physical light cone requires disturbance equations with the proposed characteristics. A calibrated clock requires a material system, a coupling to accumulated time and a physical scale. Einstein dynamics require metric and matter-coupling equations. In this case the project supplied the stretch, two investigators developed arguments separately and two reviewers assessed them. Exact rational checks and Lean verified specified algebraic steps. The human authorized the wider GR inquiry and the Director selected this test.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Physical laws and scope of the regular-flow study",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "The geometric construction assumes the normalized clock covector, positive spatial metric and positive conversion speed. A positive conformal class alone leaves proper-time scale undetermined. The acoustic comparison assumes an irrotational, inviscid, barotropic Newtonian fluid and its linearized disturbance equation. A common cone for different physical modes, operational Æther-Flow clocks, gravitational dynamics and the reverse inference from GR to the source ontology remain open. This is one documented case. A general evaluation of research reliability requires further cases and a controlled comparison.",
+      "sources": [
+        {
+          "locator": "lines:63-67",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:78-84",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/note.typ",
+          "sha256": "8a8a12675a0b5df4974cc647ad6420c9c2d20648c03926248bf6838766789186"
+        },
+        {
+          "locator": "lines:26-30",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/README.md",
+          "sha256": "900167c6cb1e29357b41eeb18719ea5ec395430a295a9bd1a75f17300963b748"
+        },
+        {
+          "locator": "json:/results/8",
+          "path": "Research/Problems/flow-symmetry-conformal-geometry/results.json",
+          "sha256": "928833258bc08b705f8cb89b8f6cea80fc4b150b6c5a3a6c44690f77b60a44f4"
+        }
+      ]
+    }
+  ]
+}

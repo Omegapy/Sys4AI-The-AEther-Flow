@@ -1,0 +1,215 @@
+{
+  "@context": "ONTOLOGY/contexts/context-v1.jsonld",
+  "@graph": [
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-local-einstein-correspondence",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Under what assumptions does the prescribed affine action recover the Einstein–scalar field equations? Write S for symmetric Ricci curvature divided by κ, u for the scalar gradient and K = S − u⊗u. For L = √|det K|/V, the curvature momentum P = 2∂L/∂S gives g = K/V. Connection variation fixes the Levi-Civita connection of g. The remaining equations are Ric(g) = κ(u⊗u + Vg) and the massless scalar wave equation. The correspondence runs in both directions for smooth local solutions and their on-shell linear perturbations modulo coordinate gauge.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Local Einstein–scalar correspondence of the affine determinant action",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Work on the same smooth four-dimensional patch with a torsion-free connection, one real canonical scalar, positive constants κ and V, and invertible K of signature (−,+,+,+). Use compactly supported variations or matched endpoints with the appropriate boundary term. The study adopts the affine density, couplings and Lorentzian branch. Their derivation from intrinsic order and a nonlinear initial-value theory for arbitrary connection data remain open. Kijowski and Werpachowski give the underlying affine–metric Legendre correspondence.",
+      "sources": [
+        {
+          "locator": "lines:23-29",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "lines:34-49",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/results/0",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-curvature-and-gradient-hessians",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "How can the scalar-gradient Hessian vanish while the coupled affine response stays regular? At fixed symmetric curvature S the four-dimensional scalar-gradient block is −L(det S/det K)K⁻¹. All four eigenvalues vanish at det S = 0. The curvature block has rank ten and the mixed scalar–curvature block has rank four for u ≠ 0. Allowing S to respond while holding the curvature momentum P fixed gives the scalar Schur complement −P, which is nonsingular on the selected branch.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Curvature and scalar-gradient Hessians at singular Ricci curvature",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use K = S − u⊗u, invertible Lorentzian K, V > 0 and P = LK⁻¹. Vary all ten independent symmetric curvature components with both off-diagonal entries included. The rank-four mixed-block conclusion uses a nonzero scalar gradient. These are pointwise derivatives of the affine density. The sign of the propagating scalar kinetic energy requires a separate constraint calculation.",
+      "sources": [
+        {
+          "locator": "lines:54-66",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/matrix",
+          "path": "Research/Problems/affine-scalar-rank-crossing/arithmetic/expected/review-affine.json",
+          "sha256": "b51bcb9ddc338d75b53fbc7775a44f223e74b32cb3a7ea7223a78069bb602609"
+        },
+        {
+          "locator": "json:/results/1",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-rolling-ricci-rank-crossing",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Can an actual affine–scalar solution pass through rank-three Ricci curvature with a regular Lorentzian metric? Yes. On the expanding flat solution let r = a³ and choose a³φ̇ = 1. In comoving coordinates det S = 1 − r² and det K = −r², with K = g in the chosen units. At r = 3/4, 1 and 4/3 the ranks of S are 4, 3 and 4. The frozen-gradient Hessian has positive, negative and zero eigenvalue counts (3,1,0), (0,0,4) and (1,3,0), respectively.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Ricci rank on the rolling flat Einstein–scalar solution",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use the homogeneous flat expanding solution with κ = 2, V = 1 and a = H = φ̇ = 1 at the crossing. Its relative volume is r = sinh(√6(t − t_B))/√2 on t > t_B. This is an existence result on a specified rolling branch. The displayed events lie on one solution and do not classify general affine histories.",
+      "sources": [
+        {
+          "locator": "lines:69-80",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/determinant_checks",
+          "path": "Research/Problems/affine-scalar-rank-crossing/arithmetic/expected/affine.json",
+          "sha256": "51830e0256c706b52ec56ee01745a4d996cebb8d0bf9123dda3ffa93295008d5"
+        },
+        {
+          "locator": "json:/matrix_inertias_positive_negative_zero",
+          "path": "Research/Problems/affine-scalar-rank-crossing/arithmetic/expected/cosmology.json",
+          "sha256": "3916478ec4e6bfcc0f611157024f9b0485ec0a61fa0666cd337c6bb9090073bc"
+        },
+        {
+          "locator": "json:/results/2",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-reduced-wave-cone",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Which cone governs the physical linear scalar at the Ricci rank crossing? Eliminating the lapse and shift gives the curvature perturbation ℛ the quadratic action with common weight z²/2 for its conformal-time kinetic term and the negative spatial-gradient term, where z = aφ̇/H. The weight stays finite and positive through the crossing. The scalar characteristic cone therefore coincides with the reconstructed metric null cone. On uniform-scalar slices the intrinsic curvature perturbation is U = −4Δℛ/a².",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Scalar characteristics after eliminating lapse and shift",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use the smooth, rolling, spatially flat Einstein–scalar background on the regular affine branch, H ≠ 0, φ̇ ≠ 0 and a nonzero Fourier wave number. Use decaying spatial wave packets or periodic zero-mean modes to discard the spatial boundary contributions and invert the spatial Laplacian. The derivation concerns the linear scalar sector. Electromagnetic propagation, a calibrated material clock, a detector and the homogeneous perturbation require their own treatment.",
+      "sources": [
+        {
+          "locator": "lines:82-86",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "lines:89-101",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "lines:112-120",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/results/3",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-transfer-through-rank-crossing",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "Does a nonzero scalar mode retain two independent initial data through the crossing, and how can the two data be distinguished? For v = zℛ the canonical mode equation has a smooth coefficient and no first-derivative term. The crossing-normalized columns X and Y have Wronskian XY′ − X′Y = 1 throughout the interval. At k/(aH) = 2 at the crossing, their conformal accelerations are −7 and 0 for data (1,0) and (0,1). Their geometric data (U,dU/dφ) are (16,−16) and (0,16), so a vanishing initial slice curvature can have a nonzero rate between scalar-defined slices.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Two scalar data through the Ricci rank crossing",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Use the rolling solution with a = H = φ̇ = 1 and z″/z = −3 at r = 1. Primes denote conformal-time derivatives. The two initial data refer to a real sine or cosine component with k > 0. ODE uniqueness and the Wronskian establish exact transfer on the smooth interval. The finite-precision endpoint comparisons support numerical reproduction only at those controls. The ratio involving v″/v requires nonzero v. A device to read slice curvature or a physical clock would require further matter dynamics.",
+      "sources": [
+        {
+          "locator": "lines:125-135",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "lines:142-158",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "lines:163-176",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/rows/1",
+          "path": "Research/Problems/affine-scalar-rank-crossing/arithmetic/expected/intrinsic-curvature.json",
+          "sha256": "2c758c715c820c7c1dabe9ea059c8e0393fde7a155918c197abbcea185a48586"
+        },
+        {
+          "locator": "json:/results/4",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    },
+    {
+      "@id": "urn:sys4ai:ontology:project:sys4ai-the-aether-flow:affine-scalar-involutive-curvature-response",
+      "@type": [
+        "urn:sys4ai:ontology:core:Artifact"
+      ],
+      "definition": "What does the checked Lean theorem establish about the curvature response at the crossing event? AEtherFlow.GRBenchmark.AffineScalarRank.curvatureResponse_involutive proves that two applications of the stated component map restore every ordered real ten-tuple. Its signed half-trace is invariant, and the off-diagonal signs restore after the second application. The project matched the proof to its frozen statement and dependency inventory. The reported logical axioms are propositional extensionality, classical choice and quotient soundness.",
+      "fact_kind": "asserted",
+      "kind": "instance",
+      "label": "Finite Lean theorem for the curvature response",
+      "lifecycle": "approved",
+      "module": "project",
+      "scope_note": "Identify covariant input and contravariant output in the specified ordered orthonormal components 00, 11, 22, 33, 01, 02, 03, 12, 13, 23. For the physical interpretation fix u, K = diag(−1,1,1,1) and V = 1 at the normalized event. The theorem quantifies over a finite component function. The physical identification with the curvature derivative, the continuum field equations, the cosmological solution and wave propagation rely on separate analytic and scientific assessments.",
+      "sources": [
+        {
+          "locator": "lines:6-21",
+          "path": "Research/Problems/affine-scalar-rank-crossing/lean/AEtherFlow/GRBenchmark/AffineScalarRank.lean",
+          "sha256": "15697bdc282a49b9895599ada8cc699bfe7f30b7e675b421a557710676d7ee5a"
+        },
+        {
+          "locator": "lines:27-51",
+          "path": "Research/Problems/affine-scalar-rank-crossing/lean/AEtherFlow/GRBenchmark/AffineScalarRank.lean",
+          "sha256": "15697bdc282a49b9895599ada8cc699bfe7f30b7e675b421a557710676d7ee5a"
+        },
+        {
+          "locator": "lines:179-185",
+          "path": "Research/Problems/affine-scalar-rank-crossing/note.typ",
+          "sha256": "2e2adc1522f25fc01bfa7995bcdc500cfc4a518c2f5c3e1b624512965bdab6cd"
+        },
+        {
+          "locator": "json:/scope",
+          "path": "Research/Problems/affine-scalar-rank-crossing/lean/evidence.json",
+          "sha256": "3081545dd447d05c08563e5cf469f9f5cb0536e002a3f6cb9d58c5cb92a3d4d6"
+        },
+        {
+          "locator": "json:/results/5",
+          "path": "Research/Problems/affine-scalar-rank-crossing/results.json",
+          "sha256": "3152003ea4044c1ea62388951a788485d863f49d972940cde1892d99ce6fa545"
+        }
+      ]
+    }
+  ]
+}
