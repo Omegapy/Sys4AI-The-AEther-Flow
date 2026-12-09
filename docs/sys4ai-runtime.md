@@ -43,7 +43,7 @@ exercise guard validation; they do not establish a guarded production write.
 Curator also completed an actual selected wiki maintenance operation and
 [consumed only its exact obligation](../Verification/aether-complete-initialization/manager/g2/curator-wiki-consumption.json).
 Other catch-up items remain pending where metadata alone cannot establish source
-validation. Session maintenance creates no unattended AI service.
+validation. Session maintenance was later removed; the Curator runs only as a commit-workflow stage.
 
 These receipts establish their named operations and exact input versions.
 Use the checks below for current readiness, and the [complete-initialization
