@@ -1,10 +1,13 @@
 # Compact English for agent Markdown
 
-Reader: model agent. Human reader: file's derived HTML twin; twin rule in [AGENTS.md](../AGENTS.md).
+Reader: model agent.
+Human reader: file's derived HTML twin; twin rule in [AGENTS.md, Writing and review](../AGENTS.md#writing-and-review).
 Scope: root governance, `Policies/`, role pairs, skill entries and references, nested READMEs, prompts, runbooks, assignments, handoffs and sources that render them.
-Read this policy before drafting or revising agent Markdown. Use Compact English from first draft.
+Read this policy before drafting or revising agent Markdown.
+Use Compact English from first draft.
 Assignment that asks agent to write agent Markdown: link this policy.
-Exempt: root `README.md`; stays comprehensive for humans. Human replies and deliverables: [communication skill](../.agents/skills/communication/SKILL.md).
+Exempt: root `README.md`; stays comprehensive for humans.
+Human replies and deliverables: [communication skill](../.agents/skills/communication/SKILL.md).
 Guidance on research or publication jobs: preserve scientific scope, claim strength, audience and evidence requirements of [research](physics-research.md) and [publication](physics-publication.md) policies.
 
 ## Rules
