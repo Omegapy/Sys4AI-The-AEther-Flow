@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/55](<../../O
 
 ## Sources
 
-- [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-26` SHA256 `6b8c22d082031a46c7cf702f6e40f4ea33537c8dad2e3bd08cfd91614676f4a7` (current)
+- [.agents/skills/ontology/SKILL.md](<../../.agents/skills/ontology/SKILL.md>) `lines:1-61` SHA256 `f7d1cbe74c67f30bad412f9ca98aeef7b66fdbb57321e877a9327a90c7143f01` (current)
 
 ## Backlinks
 
