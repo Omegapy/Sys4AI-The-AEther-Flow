@@ -283,6 +283,27 @@ def begin_selected(cp, args, branch, parent, selected):
     return {"status": "ready", "source_commit": result, "binding": binding, **overview(cp)}
 
 
+def retire_stale(cp, selected, row):
+    """Drop an undecided reservation whose committed packet or role/policy inputs changed.
+
+    A decision binds the exact frozen inputs, so a stale reservation can never record one. Its
+    source is reserved again under the current inputs; the old token no longer leases, so the old
+    reviewer's result cannot be accepted.
+    """
+    try:
+        verified_packet(cp, row)
+        return row
+    except Hold as error:
+        if error.result.get("code") != "review_stale":
+            raise
+    cp.state.setdefault("retired_reviews", []).append({
+        "source": selected, "token": row["token"], "packet_sha256": row["packet_sha256"],
+        "actor": row["native"]["actor"] if row["native"] else None, "reason": "review_stale"})
+    del cp.state["reviews"][selected]
+    cp.save()
+    return None
+
+
 def next_review(cp, source=None):
     from project_commit_article import article_for_source, verify_article_source
 
@@ -298,6 +319,8 @@ def next_review(cp, source=None):
                 return {**source_status(row), "status": "review_recorded", "packet": row["packet"],
                         "token": row["token"], "decision_sha256": row["decision_sha256"]}
             continue
+        if row:
+            row = retire_stale(cp, selected, row)
         if not row:
             packet = frozen_packet(cp, selected)
             row = {"packet": packet, "packet_sha256": digest(encode(packet)), "token": uuid.uuid4().hex,
