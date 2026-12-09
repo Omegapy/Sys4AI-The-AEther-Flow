@@ -211,7 +211,7 @@ Focused acceptance is in `test_advanced_ontology_setup.py`, `test_advanced_ontol
 Complete initializer suite also checks earlier editions, licenses, memory, learning, roles, CLI boundaries and recovery.
 All fixtures use disposable registered depots; they do not update real Template or projects.
 
-Selected v11 installations enable [bounded session maintenance](../curate/references/session-maintenance.md) immediately.
+Selected v11 installations enable bounded session maintenance (depot `SKILLS-depo/curate/references/session-maintenance.md`) immediately.
 Template remains neutral; explicit opt-outs and earlier setup receipts retain their choices.
 Unattended scheduler, services and runtime installation remain separate.
 

@@ -28,7 +28,7 @@ Do not modify memory schema, configuration, corpus or backend.
 Do not create, activate or mutate Task through ontology operations.
 
 Canonical edits use exact proposal, read-only `preview`, current ontology-specific grant and `publish`; partial results require exact-operation `recover`.
-Read adopted [publication contract](../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md) or source [contract](../../ONTOLOGY-depo/publication-and-recovery.md).
+Read adopted [publication contract](../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md) or depot source contract `ONTOLOGY-depo/publication-and-recovery.md`.
 Publication requires current Director or confirmed Task manager with exact permitted scope.
 Ordinary children return proposals and evidence.
 Memory publication grant does not authorize ontology writes.

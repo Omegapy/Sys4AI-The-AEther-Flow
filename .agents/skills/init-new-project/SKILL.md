@@ -321,7 +321,7 @@ Historical role helpers execute only after their reconstructed bytes match exist
 These fixtures are not original historical binaries.
 v1/v2 retain incompatible role layouts and require existing separately selected transition; tests never force migration or relabel completed receipts to make Curator adoption succeed.
 
-Selected v11 installations enable [bounded session maintenance](../curate/references/session-maintenance.md) immediately.
+Selected v11 installations enable bounded session maintenance (depot `SKILLS-depo/curate/references/session-maintenance.md`) immediately.
 Template remains neutral; explicit opt-outs and earlier setup receipts retain their choices.
 Unattended scheduler, services and runtime installation remain separate.
 
