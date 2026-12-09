@@ -125,6 +125,7 @@ subject, component and missing input.
 | `admission` | Supply `changes` with exact `path`, `before_sha256` and `sha256` after the configuration owner adds the reviewed primary path. Include any separately selected empty project graph and the exact `owner_receipt` path and `owner_receipt_sha256`. Recheck canonical readiness. |
 | `ontology` | Supply `operation_id`, `preview_sha256`, `proposal` and `grant_file` for the current ordinary owner. Let the existing owner publish or recover the accepted operation. |
 | `ontology-receipt` | Supply the exact `operation_id` and `preview_sha256` after the owner publishes. Use the ontology skill's native proposal and validation route when required, then verify the canonical publication receipt. |
+| `ontology-delivered` | Supply `operation_id`, `preview_sha256` and `commit`: the later commit on this branch that delivered the reviewed publication. Use it when later commits changed the same files, so the current files no longer match the receipt. The owner intent and receipt must be unchanged since that commit, and the files there must match the receipt. The source commits nothing for it. |
 | `reindex` | Supply the separate memory reindex `grant_file`, `actor` and `payload_sha256` when selected products need it. For recovery include the actual `operation_id`. |
 | `link-memory` | Supply the existing `selection` as `project-default` or `explicit`. For an explicit sidecar include its `records` and `concepts` lists. |
 

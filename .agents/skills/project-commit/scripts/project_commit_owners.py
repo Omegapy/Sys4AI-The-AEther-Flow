@@ -531,6 +531,52 @@ def product_preimages(repo, operation):
     return {path: sha, **manifest.get("outputs", {})}
 
 
+def delivered_ontology(cp, row, key, decision, sources, request, operation_id, preview_sha):
+    """Accept a reviewed publication that a later commit on this branch already delivered.
+
+    A catch-up review can run after the owner published the reviewed change and a commit delivered
+    it. Later commits may change the same files again, so the current files cannot match the
+    receipt. Verify the intent and receipt exactly as that commit holds them, and require both to
+    be unchanged since. The follow-up then commits nothing for this subject.
+    """
+    repo = cp.repo
+    _, head = repo.head()
+    source = row["packet"]["source"]
+    commit = repo.oid(request.get("commit"))
+    require(commit != source and repo.ancestor(source, commit) and repo.ancestor(commit, head), "ontology_delivery",
+            "Select the exact later commit on this branch that delivered the owner receipt.", commit=commit)
+    journal_path = f"{CONTROL}/intents/{operation_id}.json"
+    receipt_path = f"{CONTROL}/receipts/{operation_id}.json"
+    records = repo.tree_entries(commit, [journal_path, receipt_path])
+    require(journal_path in records and receipt_path in records, "ontology_delivery",
+            "The selected commit holds no owner intent and receipt for this operation.", commit=commit)
+    intent_raw, receipt_raw = repo.blob(records[journal_path]), repo.blob(records[receipt_path])
+    require(current(repo, journal_path) == digest(intent_raw) and current(repo, receipt_path) == digest(receipt_raw),
+            "ontology_delivery", "The delivered owner intent or receipt changed after delivery.")
+    intent, receipt = json.loads(intent_raw), json.loads(receipt_raw)
+    proposal, pre = intent["proposal"], intent["preview"]
+    require(proposal["operation_id"] == operation_id and proposal["schema_version"] == 1, "ontology_operation",
+            "Select the current ordinary canonical ontology publication or its actual receipt.")
+    changes, retained = graph_delta(repo, proposal, decision, sources,
+                                    {p: c.encode() if c is not None else None for p, c in intent["prior_contents"].items()})
+    delivered = repo.tree_entries(commit, [f["path"] for f in receipt["files"]])
+    require(intent["intent_sha256"] == digest(canonical({k: v for k, v in intent.items() if k != "intent_sha256"}))
+            and pre["valid"] is True and pre["preview_sha256"] == preview_sha ==
+            digest(canonical({k: v for k, v in pre.items() if k != "preview_sha256"}))
+            and pre["payload_sha256"] == digest(canonical(proposal))
+            and receipt["operation_id"] == operation_id and receipt["status"] == "complete"
+            and receipt["intent_sha256"] == intent["intent_sha256"] and receipt["preview_sha256"] == preview_sha
+            and receipt["payload_sha256"] == pre["payload_sha256"] and receipt["publisher"] == intent["publisher"]
+            and changes_from_rows(receipt["files"]) == changes
+            and all(f["state"] == "committed" and digest(repo.blob(delivered.get(f["path"]))) == f["sha256"]
+                    for f in receipt["files"]), "ontology_readback",
+            "The delivered canonical files and receipt do not match the exact reviewed ontology intent.")
+    bound = {"operation_id": operation_id, "preview_sha256": preview_sha, "delivered_in": commit}
+    return complete(cp, row, key, bound, {"operation_id": operation_id, "receipt": receipt_path,
+                                          "receipt_sha256": digest(receipt_raw), "delivered_in": commit,
+                                          "lookup_ids": sorted(retained)})
+
+
 def apply_ontology(cp, row, subject, request, *, local=False):
     repo = cp.repo
     decision = subject["ontology"]
@@ -545,6 +591,8 @@ def apply_ontology(cp, row, subject, request, *, local=False):
     require(isinstance(operation_id, str) and re.fullmatch(r"ONTOP-[A-Za-z0-9-]{4,100}", operation_id),
             "ontology_operation", "Select the exact stable ontology operation ID.")
     preview_sha = hash_value(request.get("preview_sha256"), "preview_sha256")
+    if request["kind"] == "ontology-delivered":
+        return delivered_ontology(cp, row, key, decision, sources, request, operation_id, preview_sha)
     journal_path = f"{CONTROL}/intents/{operation_id}.json"
     receipt_path = f"{CONTROL}/receipts/{operation_id}.json"
     intent_raw = raw(repo, journal_path, optional=True)
@@ -786,7 +834,8 @@ def advance(cp, args):
     require(row.get("decision"), "review_missing", "Complete the actual native source review first.")
     request = load_json(Path(args.action)) if args.action else None
     if request:
-        require(request.get("kind") in {"admission", "memory", "ontology", "ontology-receipt", "reindex", "link-memory"},
+        require(request.get("kind") in {"admission", "memory", "ontology", "ontology-receipt", "ontology-delivered",
+                                        "reindex", "link-memory"},
                 "invalid_action", "Select an exact supported owner action.")
         if request["kind"] not in {"reindex", "link-memory"}:
             require(request.get("subject") in {s["id"] for s in row["decision"]["subjects"]},
@@ -814,7 +863,8 @@ def advance(cp, args):
             if ontology["decision"] == "publish":
                 if scoped and scoped["kind"] == "admission":
                     admission(cp, row, subject, scoped)
-                saved = apply_ontology(cp, row, subject, scoped if scoped and scoped["kind"] in {"ontology", "ontology-receipt"} else None)
+                saved = apply_ontology(cp, row, subject, scoped if scoped and scoped["kind"] in {
+                    "ontology", "ontology-receipt", "ontology-delivered"} else None)
                 ontology_changed = ontology_changed or bool(saved["changes"])
                 lookup.update(saved["result"]["lookup_ids"])
             elif ontology["decision"] == "blocked":
