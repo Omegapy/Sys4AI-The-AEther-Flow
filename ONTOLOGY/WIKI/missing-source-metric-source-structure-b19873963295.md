@@ -21,7 +21,7 @@ Canonical edit location: [ONTOLOGY/modules/project/project.jsonld#/@graph/101](<
 ## Sources
 
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:109-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
-- [README.md](<../../README.md>) `lines:20-22` SHA256 `519471e83faf76a4eb3e9b459e879fd1cbc229ffa99fe9a00d76fda7f3b0ba17` (current)
+- [README.md](<../../README.md>) `lines:20-22` SHA256 `ebc1214d0be8bc72abd0e79fb148e88201a353a03b908e8b549629219065fb0d` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:22-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 
 ## Backlinks
