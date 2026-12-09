@@ -11,6 +11,7 @@ import argparse
 import fnmatch
 import importlib.util
 import json
+import os
 from pathlib import Path
 import posixpath
 import re
@@ -141,12 +142,23 @@ def _twins(repo, tree, scope_path, changed, helper):
     scope = _json(repo, tree, scope_path)
     if scope is None:
         return "unconfigured", [], []
-    sources = scope.get("sources")
-    require(scope.get("schema_version") == 1 and isinstance(sources, list)
-            and all(isinstance(s, str) and s for s in sources) and len(set(sources)) == len(sources),
-            "documentation_input", "The committed twin scope is invalid.", path=scope_path)
-    if helper is None:
-        return "helper_unavailable", sorted(sources), []
+    if scope.get("schema_version") == 2:
+        # Path patterns of the governance Markdown that gets twins, expanded over the committed tree.
+        if helper is None or not hasattr(helper, "match_scope"):
+            return "helper_unavailable", [], []
+        try:
+            patterns = helper.scope_patterns(scope)
+        except helper.TwinError as exc:
+            raise Hold("documentation_input", "The committed twin scope is invalid.", path=scope_path) from exc
+        paths = os.fsdecode(repo.git("ls-tree", "-r", "-z", "--name-only", "--full-tree", tree)).split("\0")
+        sources = helper.match_scope(patterns, [p for p in paths if p])
+    else:
+        sources = scope.get("sources")
+        require(scope.get("schema_version") == 1 and isinstance(sources, list)
+                and all(isinstance(s, str) and s for s in sources) and len(set(sources)) == len(sources),
+                "documentation_input", "The committed twin scope is invalid.", path=scope_path)
+        if helper is None:
+            return "helper_unavailable", sorted(sources), []
     rows = []
     for source in sorted(sources):
         if source not in changed and scope_path not in changed:

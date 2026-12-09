@@ -4,6 +4,8 @@
 Standard library only. No command calls a model or the network.
 
   status   report missing, stale, current and orphan twins for the configured scope
+
+Scope: human-html.json. Schema 2 names governance Markdown by path patterns; schema 1 lists sources.
   packet   build the translation job input for one source at one commit
   wrap     wrap a plain-English translation into one self-contained twin page
   check    accept or reject twins
@@ -246,17 +248,48 @@ def refused(root: Path, path: str) -> bool:
     return False
 
 
+def scope_patterns(doc) -> list[str]:
+    """Validate a schema 2 scope: a stated purpose and path patterns of the Markdown that gets twins."""
+    if not isinstance(doc, dict) or set(doc) != {"schema_version", "purpose", "include"} \
+            or not isinstance(doc["purpose"], str) or not doc["purpose"].strip() \
+            or not isinstance(doc["include"], list) or not doc["include"]:
+        raise TwinError("scope_format", f"{SCOPE_FILE} schema 2 needs a purpose and an include list")
+    for pattern in doc["include"]:
+        if not isinstance(pattern, str) or not pattern.endswith(".md") or pattern.startswith("/") \
+                or any(part in ("", ".", "..") or "**" in part for part in pattern.split("/")):
+            raise TwinError("scope_pattern", repr(pattern))
+    if len(set(doc["include"])) != len(doc["include"]):
+        raise TwinError("scope_duplicate", "include")
+    return list(doc["include"])
+
+
+def match_scope(patterns: list[str], paths) -> list[str]:
+    """Return the paths a pattern names. `*` and `?` match within one path segment only."""
+    def matches(pattern: str, path: str) -> bool:
+        want, have = pattern.split("/"), path.split("/")
+        return len(want) == len(have) and all(fnmatch.fnmatchcase(h, w) for w, h in zip(want, have))
+    return sorted({path for path in paths if any(matches(p, path) for p in patterns)
+                   and not any(fnmatch.fnmatchcase(path, n) for n in NO_TWIN)})
+
+
 def load_scope(root: Path) -> list[str] | None:
     """Return the configured sources, or None when no scope file exists."""
     path = root / SCOPE_FILE
     if not path.is_file():
         return None
     doc = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(doc, dict) or set(doc) != {"schema_version", "sources"} or doc["schema_version"] != 1 \
+    if isinstance(doc, dict) and doc.get("schema_version") == 2:
+        patterns = scope_patterns(doc)
+        found = {p.relative_to(root).as_posix() for pattern in patterns for p in root.glob(pattern)
+                 if p.is_file() and not p.is_symlink()}
+        sources = [s for s in match_scope(patterns, found) if not refused(root, s)]
+    elif not isinstance(doc, dict) or set(doc) != {"schema_version", "sources"} or doc["schema_version"] != 1 \
             or not isinstance(doc["sources"], list):
         raise TwinError("scope_format", f"{SCOPE_FILE} needs schema_version 1 and a sources list")
+    else:
+        sources = doc["sources"]
     seen, twins = set(), {}
-    for source in doc["sources"]:
+    for source in sources:
         normalized(source)
         if not source.endswith(".md"):
             raise TwinError("scope_path", f"{source} is not a .md file")
@@ -269,7 +302,7 @@ def load_scope(root: Path) -> list[str] | None:
             raise TwinError("scope_collision", f"{source} and {twins[key]} map to one twin")
         seen.add(source)
         twins[key] = source
-    return list(doc["sources"])
+    return list(sources)
 
 
 def require_scope(root: Path, source: str) -> list[str]:

@@ -111,6 +111,19 @@ class PacketClasses(Fixture):
         packet = self.packet(source)["packet"]
         self.assertEqual(packet["twins"], [{"source": "SOUL.md", "twin": "HUMAN/SOUL.html", "state": "missing"}])
 
+    def test_pattern_scope_names_twins_of_governance_files_only(self):
+        source = self.commit("Pattern scope", {"human-html.json": json.dumps({
+            "schema_version": 2, "purpose": "Governance only.", "include": ["AGENTS.md", "SOUL.md", "Roles/*/ROLE.md"]}),
+            ".agents/skills/x/ACTIONS.md": "# Actions\n"})
+        packet = self.packet(source)["packet"]
+        self.assertEqual(packet["scope"]["twins"], "configured")
+        self.assertEqual(packet["twins"], [{"source": "Roles/a/ROLE.md", "twin": "HUMAN/Roles/a/ROLE.html", "state": "missing"},
+                                           {"source": "SOUL.md", "twin": "HUMAN/SOUL.html", "state": "missing"}])
+        bad = self.commit("Bad scope", {"human-html.json": json.dumps({"schema_version": 2, "include": ["AGENTS.md"]})})
+        with self.assertRaises(Hold) as caught:
+            self.packet(bad)
+        self.assertEqual(caught.exception.result["code"], "documentation_input")
+
     def test_generated_view_is_stale_only_without_its_regeneration(self):
         packet = self.packet(self.commit("Role", {"Roles/a/ROLE.md": "# Role\n\nNew.\n"}))["packet"]
         self.assertEqual(packet["generated_views"], [{"id": "role-index", "path": "Roles/INDEX.md",

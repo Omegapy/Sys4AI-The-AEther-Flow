@@ -6,6 +6,26 @@ the reserving command returns. The commands are in the
 [coordinator reference](coordinator.md#documentation-stage). Each subagent keeps
 the session's model and reasoning effort.
 
+## Twin scope
+
+Only governance Markdown gets a twin: Markdown a person reads to understand how
+the project is governed.
+
+- Root governance files: `AGENTS.md`, `CLAUDE.md`, `CURATOR.md`, `GOAL.md`,
+  `ROLE.md`, `SOUL.md` and `SPECS.md`.
+- `Policies/*.md`.
+- Role files: `Roles/*/AGENTS.md`, `ROLE.md` and `README.md`.
+- Skill entry files: `.agents/skills/*/SKILL.md`, `README.md` and `AGENTS.md`.
+
+Markdown written only for agents to run a step gets no twin: skill `ACTIONS.md`
+and `references/`, indexes, `docs/`, reference assets, and Task, plan, research
+and memory records.
+
+`human-html.json` holds this rule as path patterns. `tools/human_html.py` and
+the work packet apply it, so the packet names every twin a job writes. Never add
+or drop a twin by judgement. To change the scope, propose a change to
+`human-html.json`.
+
 ## Translation job
 
 Description: `documentation_<token>`. Read the job's work packet, its export and

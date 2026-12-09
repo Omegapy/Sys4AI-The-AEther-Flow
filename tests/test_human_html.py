@@ -149,6 +149,30 @@ class MappingAndScope(TwinFixture):
         self.set_scope(["Roles/knowledge-curator/README.md"])
         self.assertEqual(hh.load_scope(self.root), ["Roles/knowledge-curator/README.md"])
 
+    def test_pattern_scope_names_only_governance_markdown(self):
+        for name in ("Policies/p.md", "Roles/r/ROLE.md", "Roles/r/AGENTS.md", ".agents/skills/task/README.md",
+                     ".agents/skills/task/ACTIONS.md", "Evidence/x/.agents/skills/task/SKILL.md", "Policies/sub/deep.md"):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("# Text\n", encoding="utf-8")
+        (self.root / hh.SCOPE_FILE).write_text(json.dumps({"schema_version": 2, "purpose": "Governance only.", "include": [
+            "AGENTS.md", "SOUL.md", "README.md", "Policies/*.md", "Roles/*/ROLE.md", "Roles/*/AGENTS.md",
+            ".agents/skills/*/SKILL.md", ".agents/skills/*/README.md"]}))
+        self.assertEqual(hh.load_scope(self.root), [".agents/skills/task/README.md", SKILL_PATH, "AGENTS.md",
+                                                    "Policies/p.md", "Roles/r/AGENTS.md", "Roles/r/ROLE.md", "SOUL.md"])
+
+    def test_pattern_scope_format_is_checked(self):
+        for doc, code in (({"schema_version": 2, "include": ["AGENTS.md"]}, "scope_format"),
+                          ({"schema_version": 2, "purpose": "x", "include": []}, "scope_format"),
+                          ({"schema_version": 2, "purpose": "x", "include": ["AGENTS.txt"]}, "scope_pattern"),
+                          ({"schema_version": 2, "purpose": "x", "include": ["../AGENTS.md"]}, "scope_pattern"),
+                          ({"schema_version": 2, "purpose": "x", "include": ["**/SKILL.md"]}, "scope_pattern"),
+                          ({"schema_version": 2, "purpose": "x", "include": ["AGENTS.md", "AGENTS.md"]}, "scope_duplicate")):
+            (self.root / hh.SCOPE_FILE).write_text(json.dumps(doc))
+            with self.assertRaises(hh.TwinError, msg=doc) as caught:
+                hh.load_scope(self.root)
+            self.assertEqual(caught.exception.code, code, doc)
+
     def test_status_without_scope_says_unconfigured(self):
         (self.root / hh.SCOPE_FILE).unlink()
         self.assertEqual(hh.status(self.root)["state"], "unconfigured")
