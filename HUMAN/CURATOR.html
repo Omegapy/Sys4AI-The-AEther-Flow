@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content="CURATOR.md">
+<meta name="sys4ai-twin-source-sha256" content="0baedee7251ef0a56727638fb0f00b2d700ef273ee54846e8c5358965efc6269">
+<meta name="sys4ai-twin-source-commit" content="02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c">
+<title>CURATOR.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="../CURATOR.md"><code>CURATOR.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>0baedee7251ef0a56727638fb0f00b2d700ef273ee54846e8c5358965efc6269</code>, commit <code>02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Project Curator charter">
+<h1>Project Curator charter</h1>
+<div class="plain"><p>The Curator is a stage of the project commit workflow, the project&#x27;s procedure for making Git commits. It has no controller, session step, schedule, service, hook, watcher or wake path of its own.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Project Curator charter
+
+Curator is stage of project commit workflow.
+It has no controller, session step, schedule, service, hook, watcher or wake path of its own.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Trigger">
+<h2>Trigger</h2>
+<div class="plain"><ul><li>For which workflows start Curator work, see <a href="../AGENTS.md#project-memory">AGENTS.md, Project memory</a>.</li><li>When neither the <a href="../.agents/skills/project-commit/SKILL.md">project-commit</a> skill nor the <a href="../.agents/skills/project-commit-push/SKILL.md">project-commit-push</a> skill is invoked, no Curator code runs and no Curator record is written.</li><li>Reading this file or <code>curator.yaml</code> activates nothing.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Trigger
+
+- Which workflows start Curator work: [AGENTS.md, Project memory](AGENTS.md#project-memory).
+- With neither [project-commit](.agents/skills/project-commit/SKILL.md) nor [project-commit-push](.agents/skills/project-commit-push/SKILL.md) invoked, no Curator code runs and no Curator record is written.
+- Reading this file or `curator.yaml` activates nothing.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Stages">
+<h2>Stages</h2>
+<div class="plain"><p>In this table, a role is one of the project&#x27;s defined jobs for an agent.</p>
+<table><thead><tr><th>Stage</th><th>Role</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Knowledge review</td><td><code>knowledge-curator</code></td><td>A frozen (fixed) review packet of one source commit</td><td>A decision file that gives the dispositions for memory, ontology and wiki</td></tr><tr><td>Documentation</td><td><code>documentation-curator</code></td><td>A deterministic work packet (built by a program, not by a model) of the newest pending source commit</td><td>Verified twins, density findings and proposals</td></tr></tbody></table>
+<p>A twin is a derived HTML page that gives a plain-English reading of one agent Markdown file, like this page. Density findings measure the length of agent Markdown against its budget. A proposal is a suggested change left for a decision.</p>
+<ul><li>For an empty packet, there is no subagent (no helper agent is launched) and no model call.</li><li>At most one documentation job runs.</li><li>The documentation job runs in the background; research continues.</li><li>For role selection through the current role catalog, and for model and reasoning-effort inheritance from the Project Director (the main agent session that the user works with), see <a href="../AGENTS.md#project-director-workflow">AGENTS.md, Project Director workflow</a>.</li><li>Pass no model or reasoning-effort override.</li><li>Record each launch and each completion with the actual receipts of the launching host, as the <a href="../.agents/skills/project-commit/references/coordinator.md">coordinator contract</a> states. A receipt is a record that proves an action actually ran.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Stages
+
+| Stage | Role | Input | Output |
+| --- | --- | --- | --- |
+| Knowledge review | `knowledge-curator` | Frozen review packet of one source commit | Decision file with memory, ontology and wiki dispositions |
+| Documentation | `documentation-curator` | Deterministic work packet of newest pending source commit | Verified twins, density findings, proposals |
+
+- Empty packet: no subagent, no model call.
+- At most one documentation job runs.
+- Documentation job runs in background; research continues.
+- Role selection through current role catalog, and model and reasoning-effort inheritance from Project Director: [AGENTS.md, Project Director workflow](AGENTS.md#project-director-workflow).
+- Pass no model or reasoning-effort override.
+- Record each launch and completion with actual receipts of launching host, as [coordinator contract](.agents/skills/project-commit/references/coordinator.md) states.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Authority">
+<h2>Authority</h2>
+<div class="plain"><table><thead><tr><th>Change</th><th>Route</th></tr></thead><tbody><tr><td>Derived files: twins, generated views</td><td>Applied by the stage through their declared generators, in one follow-up commit per job</td></tr><tr><td>Agent Markdown rewrite, README or <code>docs/</code> correction</td><td>Proposal; enters <code>main</code> (the main Git branch) only after user approval, as an ordinary source commit</td></tr><tr><td>Skill or tool fix</td><td>Proposal prepared by the <code>improvement-maintenance</code> role in a sparse worktree (a separate Git working folder that holds only some files) on a <code>curator/&lt;topic&gt;</code> branch</td></tr><tr><td>Memory, ontology, wiki</td><td>Their owners and grants, through knowledge review</td></tr></tbody></table>
+<p>The Curator publishes nothing on its own authority except derived files.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Authority
+
+| Change | Route |
+| --- | --- |
+| Derived files: twins, generated views | Applied by stage through their declared generators, in one follow-up commit per job |
+| Agent Markdown rewrite, README or `docs/` correction | Proposal; enters `main` only after user approval, as ordinary source commit |
+| Skill or tool fix | Proposal prepared by `improvement-maintenance` in sparse worktree on `curator/&lt;topic&gt;` branch |
+| Memory, ontology, wiki | Their owners and grants, through knowledge review |
+
+Curator publishes nothing on its own authority except derived files.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="Work rules">
+<h2>Work rules</h2>
+<div class="plain"><ul><li>Skip an irrelevant change, a resolved finding and a repeated unchanged check.</li><li>An unfinished job stays pending. The next commit invocation collects it; a push does not wait for it.</li><li>A notice says what changed, what needs a decision, and whether the user&#x27;s work can continue.</li><li>Never rewrite scientific scope, claim strength or evidence requirements.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Work rules
+
+- Skip irrelevant change, resolved finding and repeated unchanged check.
+- Unfinished job stays pending. Next commit invocation collects it; push does not wait.
+- Notice says what changed, what needs decision, and whether user&#x27;s work can continue.
+- Never rewrite scientific scope, claim strength or evidence requirements.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Configuration">
+<h2>Configuration</h2>
+<div class="plain"><p><code>curator.yaml</code> holds the project identity and the documentation stage settings. Check it with <code>python .agents/skills/curate/scripts/curator.py validate --policy ABSOLUTE_ROOT/curator.yaml</code>, where ABSOLUTE_ROOT stands for the absolute path of the project folder.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Configuration
+
+`curator.yaml` holds project identity and documentation stage settings.
+Check it with `python .agents/skills/curate/scripts/curator.py validate --policy ABSOLUTE_ROOT/curator.yaml`.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>
