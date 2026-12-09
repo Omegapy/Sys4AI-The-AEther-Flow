@@ -25,7 +25,7 @@ Ontology is declared knowledge. It does not create a Task, native actor, permiss
 ## Sources
 
 - [curator.yaml](<../../curator.yaml>) `json:/project` SHA256 `07db64edfe1fe1fb004b5874c60641f61891041cf47593b642b6f37b6c1cc976` (current)
-- [CURATOR.md](<../../CURATOR.md>) `line:1` SHA256 `0baedee7251ef0a56727638fb0f00b2d700ef273ee54846e8c5358965efc6269` (current)
+- [CURATOR.md](<../../CURATOR.md>) `line:1` SHA256 `4a5b0ce7bb3873a304184d3619f881005cf515d8509a70086302c3ca8a81bf07` (current)
 - [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `0637529b8c3dbede6ed1818d3eb1ca48462e70c796e34649ede824a370a6e806` (current)
 
 ## Backlinks
