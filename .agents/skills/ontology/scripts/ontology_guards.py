@@ -27,7 +27,7 @@ BASE = "urn:sys4ai:ontology:action:"
 FAMILIES = {"ontology", "memory", "task", "trd", "plan", "role", "template", "setup"}
 MAX_FILES = 10000
 # Full project authority checks traverse the retained Task histories as well as the selected inputs.
-MAX_TASK_CONTEXT_PATHS = 12000
+MAX_TASK_CONTEXT_PATHS = 16000
 MAX_BYTES = 128 * 1024 * 1024
 MIGRATION_SHAPE_FOLDER = "Task-full-lean-4-and-typst-migration-2026-10-10--66C3AADA"
 OWNER_STAMP_BYTES = 1 << 20
