@@ -1,9 +1,9 @@
 # To-TRD actions
 
-Action IDs identify **operation types**, not response records or job IDs. The
-helper records only the last operation that mutated a TRD in `last_action_id`.
-Read operations and `reindex` do not change that field. These IDs do not establish
-permission: the current user's request and host permissions still govern work.
+Action IDs identify **operation types**, not response records or job IDs.
+Helper records in `last_action_id` only last operation that mutated TRD.
+Read operations and `reindex` do not change that field.
+These IDs establish no permission: current user's request and host permissions still govern work.
 
 | ID | User operation | Helper route | Writes |
 | --- | --- | --- | --- |
@@ -21,28 +21,24 @@ permission: the current user's request and host permissions still govern work.
 | TO-TRD-012 | Return a completed document to draft | `set-status ... --status draft` from trd_done | Metadata and index |
 | TO-TRD-013 | Migrate a legacy schema-1 document | `migrate <selector> --expect-sha256 ... --reason ... --confirmed` | Selected schema-2 document and index, or validated no-op when already current |
 
-Capture reaches `create` only at the authorized synthesis boundary after
-[discovery](references/wayfinding.md), or when an incomplete draft is explicitly
-requested. A material question ends the response and waits; neither asking nor
-receiving an answer automatically writes. Resume remains read-only until
-explicit save. Revision resolves and reads the exact record before its authorized
-update; list/show/validate and lifecycle-only requests do not start an interview.
-When follow-ups are prohibited, report material gaps and save only an authorized
-incomplete artifact. No operation changes its ID or gains write authority from
-these conversational rules.
+Capture reaches `create` only at authorized synthesis boundary after [discovery](references/wayfinding.md), or when incomplete draft is explicitly requested.
+Material question ends response and waits; neither asking nor receiving answer automatically writes.
+Resume remains read-only until explicit save.
+Revision resolves and reads exact record before its authorized update.
+List/show/validate and lifecycle-only requests do not start interview.
+When follow-ups are prohibited, report material gaps and save only authorized incomplete artifact.
+No operation changes its ID or gains write authority from these conversational rules.
 
-Every `set-status` call requires `--expect-sha256 HASH`, `--reason TEXT`, and
-`--confirmed`. Every existing-document update requires the current content hash.
-Migration writes require the same hash, reason, and confirmation preconditions.
-`migrate <selector> --check` runs read-only preflight; it never records an action
-or repairs the index. Repeated same-state changes are no-ops, not new actions.
-A scope edit through TO-TRD-003 that automatically returns a document to draft still records
-TO-TRD-003 because revision was the operation performed.
+Every `set-status` call requires `--expect-sha256 HASH`, `--reason TEXT` and `--confirmed`.
+Every existing-document update requires current content hash.
+Migration writes require same hash, reason and confirmation preconditions.
+`migrate <selector> --check` runs read-only preflight; it never records action or repairs index.
+Repeated same-state changes are no-ops, not new actions.
+Scope edit through TO-TRD-003 that automatically returns document to draft still records TO-TRD-003, because revision was operation performed.
 
-User-facing phrases such as `$to-trd approve <ID>` are interpreted by the agent;
-they are not extra Python CLI subcommands. Use the exact helper routes above.
-The helper has eight subcommands: create, update, set-status, migrate, list, show,
-validate, and reindex. Current status choices are `draft`, `trd_done`, and `retired`.
-Legacy `not_done` and `done` are recognized only by labeled schema-1 readers and
-migration, never as current CLI choices. Document approval does not authorize
-downstream planning or execution.
+Agent interprets user-facing phrases such as `$to-trd approve <ID>`; they are not extra Python CLI subcommands.
+Use exact helper routes above.
+Helper has eight subcommands: create, update, set-status, migrate, list, show, validate and reindex.
+Current status choices: `draft`, `trd_done` and `retired`.
+Legacy `not_done` and `done`: recognized only by labeled schema-1 readers and migration, never as current CLI choices.
+Document approval does not authorize downstream planning or execution.

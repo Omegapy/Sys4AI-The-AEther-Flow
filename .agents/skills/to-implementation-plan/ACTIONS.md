@@ -1,6 +1,8 @@
 # Action reference
 
-The action ID is written to canonical history for a successful mutation. Use one action per helper call. `show`, `list`, and `validate` are read-only; they must not initialize a catalog or repair generated files.
+Successful mutation writes its action ID to canonical history.
+Use one action per helper call.
+`show`, `list` and `validate` are read-only; they must not initialize catalog or repair generated files.
 
 | Action ID | User operation | Helper route | Canonical mutation | Generated-file write | Required authority or precondition |
 | --- | --- | --- | --- | --- | --- |
@@ -17,18 +19,26 @@ The action ID is written to canonical history for a successful mutation. Use one
 | `TO-IP-011` | Rebuild the managed catalog index | `reindex` | None | Replaces only `Implementation_Plans/INDEX.md` | Every managed canonical record must validate; unmanaged content is ignored and preserved |
 | `TO-IP-012` | Apply one bounded recovery | `reconcile SELECTOR --input FILE|- --confirmed` | Only when the reviewed recovery specification explicitly permits it | Only the reviewed recovery scope | Exact plan selector for plan scope or literal `catalog` for catalog scope, current confirmation, active-writer check, valid recovery specification |
 
-Before any existing-plan mutation, run `show`, then pass the returned canonical revision and SHA-256 exactly. Mutation and recovery payloads are defined in [plan-contract.md](references/plan-contract.md).
+Before any existing-plan mutation, run `show`, then pass returned canonical revision and SHA-256 exactly.
+[plan-contract.md](references/plan-contract.md) defines mutation and recovery payloads.
 
 ## Operation notes
 
-- Resume is a read-only `show`. Continue with a separate, explicitly requested mutation.
-- Creation records a planning baseline only. It cannot preload completed tasks, satisfied requirements, or implementation evidence.
-- Pause or block active tasks before a material baseline, phase, or task-content revision.
-- `update-phase` cannot set an independent phase status or blocker. Record a blocker on its bounded task through `update-task`; the helper then derives phase state.
-- A task can become `completed` only when its acceptance criteria have meaningful current evidence.
-- A task cannot start or complete until its task predecessors and declared predecessor phases are complete or validly dispositioned as the contract permits.
-- Evidence records separate type, `result_status`, and verification level. A planned result never reports a command or test as run.
-- A task can become `skipped` only with a nonblank reason and current explicit authority. Its requirement coverage must also have an accepted disposition before plan completion. Revising either skip field while it remains skipped requires a new current confirmation.
-- `set-status` does not execute work. The `ready` to `in_progress` transition records that the user separately authorized the exact plan; it does not broaden that authority.
-- If a canonical write succeeds and projection publication fails, do not repeat the mutating action. Use `TO-IP-010` and, if needed, `TO-IP-011`.
-- `reconcile` is not a general repair or migration command. Its only actions are reviewed `remove_abandoned_lock`, `remove_released_lock`, `remove_orphan_temp`, and `remove_partial_create` scopes. It never guesses missing intent or evidence, steals a live lock, adopts unmanaged plans, or deletes a managed plan.
+- Resume is read-only `show`; continue with separate, explicitly requested mutation.
+- Creation records planning baseline only; it cannot preload completed tasks, satisfied requirements or implementation evidence.
+- Pause or block active tasks before material baseline, phase or task-content revision.
+- `update-phase` cannot set independent phase status or blocker.
+- Record phase blocker on its bounded task through `update-task`; helper then derives phase state.
+- Task can become `completed` only when its acceptance criteria have meaningful current evidence.
+- Task cannot start or complete until its task predecessors and declared predecessor phases are complete or validly dispositioned as contract permits.
+- Evidence records separate type, `result_status` and verification level.
+- Planned result never reports command or test as run.
+- Task can become `skipped` only with nonblank reason and current explicit authority.
+- Skipped task's requirement coverage must also have accepted disposition before plan completion.
+- Revising either skip field while task remains skipped requires new current confirmation.
+- `set-status` does not execute work.
+- `ready` to `in_progress` transition records that user separately authorized exact plan; it does not broaden that authority.
+- If canonical write succeeds and projection publication fails, do not repeat mutating action; use `TO-IP-010` and, if needed, `TO-IP-011`.
+- `reconcile` is not general repair or migration command.
+- `reconcile` actions: only reviewed `remove_abandoned_lock`, `remove_released_lock`, `remove_orphan_temp` and `remove_partial_create` scopes.
+- `reconcile` never guesses missing intent or evidence, steals live lock, adopts unmanaged plans or deletes managed plan.

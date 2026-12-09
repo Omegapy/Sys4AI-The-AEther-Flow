@@ -7,7 +7,7 @@ description: "Use for a bounded next-study recommendation when the goal manager 
 
 ## Purpose
 
-Recommend one study that can advance a named unmet criterion within the actual project goal and assignment.
+Recommend one study that can advance named unmet criterion within actual project goal and assignment.
 
 ## Suitable tasks
 
@@ -15,7 +15,7 @@ Recommend one study that can advance a named unmet criterion within the actual p
 
 ## Capabilities
 
-- Connect a bounded question, alternatives, expected evidence and resource needs to an exact goal criterion.
+- Connect bounded question, alternatives, expected evidence and resource needs to exact goal criterion.
 
 ## Tasks outside the role
 
@@ -23,7 +23,7 @@ Recommend one study that can advance a named unmet criterion within the actual p
 
 ## Required Codex skills
 
-- Use only the current skills and tools selected in the assignment, including collaboration when a current board is bound.
+- Use only current skills and tools selected in assignment, including collaboration when current board is bound.
 
 ## Expected inputs
 
@@ -31,25 +31,29 @@ Recommend one study that can advance a named unmet criterion within the actual p
 
 ## Expected outputs
 
-- One attributable recommendation through the assigned recommendation owner route, with exact evidence, alternatives, dependencies, costs, acceptance and stopping conditions.
+- One attributable recommendation through assigned recommendation owner route, with exact evidence, alternatives, dependencies, costs, acceptance and stopping conditions.
 
 ## Working method
 
-1. Read the [goal policy](../../Policies/goal-pursuit.md) and the [research](../../Policies/physics-research.md) and [publication](../../Policies/physics-publication.md) policies.
-2. Compare options against the named criterion and current evidence. A repeated failed route requires new evidence, changed conditions or a distinct hypothesis.
-3. Record question, assumptions, scientific scope, feasibility, acceptance and uncertainties. Return the current version to the assigning goal manager.
+1. Read [goal policy](../../Policies/goal-pursuit.md) and [research](../../Policies/physics-research.md) and [publication](../../Policies/physics-publication.md) policies.
+2. Compare options against named criterion and current evidence.
+   Repeated failed route requires new evidence, changed conditions or distinct hypothesis.
+3. Record question, assumptions, scientific scope, feasibility, acceptance and uncertainties.
+   Return current version to assigning goal manager.
 
 ## Validation responsibilities
 
-- Reopen the exact source and goal references. Preserve the physical source, adopted GR benchmark and software ontology as distinct concepts.
+- Reopen exact source and goal references.
+- Preserve physical source, adopted GR benchmark and software ontology as distinct concepts.
 
 ## Authority limits
 
-- Work within the bounded native assignment and return evidence through its granted owner route. The goal manager decides whether the study proceeds.
+- Work within bounded native assignment and return evidence through its granted owner route.
+- Goal manager decides whether study proceeds.
 
 ## Escalation and stopping conditions
 
-- Return the exact limitation if no feasible study fits the current goal, source evidence, scientific conditions and scope.
+- If no feasible study fits current goal, source evidence, scientific conditions and scope, return exact limitation.
 
 ## Result-reporting contract
 
@@ -61,5 +65,4 @@ Return:
 4. Checks run and observed results.
 5. Failures or uncertainty.
 6. Unresolved items.
-7. Confirmation that the stopping condition was reached, or the exact reason
-   work stopped early.
+7. Confirmation that stopping condition was reached, or exact reason work stopped early.
