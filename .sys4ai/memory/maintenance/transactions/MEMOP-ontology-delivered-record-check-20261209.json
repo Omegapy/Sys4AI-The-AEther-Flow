@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-ontology-delivered-record-check-20261209.json",
+    "sha256": "7c909d47ebfe036697092d1ffbbd6e98a6d1c085cea8cc35e166130c1049af16"
+  },
+  "operation_id": "MEMOP-ontology-delivered-record-check-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261209-06BC55E5.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Diagnosing an ontology_delivery or ontology_readback hold on an ontology-delivered step in a commit-stage knowledge review.\",\n    \"Landing several ontology owner operations on the same module or bindings file in one commit.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"An ontology owner receipt binds whole-file postimage digests for its one operation. When a single Git commit delivers several owner operations on the same canonical files, no earlier receipt matches the committed files, so the commit workflow checks each record the reviewed operation changed (present as the owner's result, or absent when deleted) plus the unchanged graph header, and ignores records the operation did not touch.\"\n  },\n  \"confidence\": \"medium\",\n  \"created\": \"2026-12-09T20:19:40.767327+00:00\",\n  \"id\": \"MEM-20261209-06BC55E5\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: the source adds a fixture test but retains no run receipt, and the test skips without the installed owner packages.\",\n    \"The fixtures are synthetic; the motivating real case is the family notation citations receipt, whose recorded postimages differ from the files of the commit that delivered it.\"\n  ],\n  \"modified\": \"2026-12-09T20:19:40.767327+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-09T20:19:40.767327+00:00\",\n    \"operation_id\": \"MEMOP-ontology-delivered-record-check-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:1-14\",\n      \"path\": \"tests/test_project_commit_ontology_delivered.py\",\n      \"sha256\": \"dd823a8cd239a40266e7690327fa679f5395201d182e7ad969c914d86b028ce9\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:54-97\",\n      \"path\": \"tests/test_project_commit_ontology_delivered.py\",\n      \"sha256\": \"dd823a8cd239a40266e7690327fa679f5395201d182e7ad969c914d86b028ce9\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"One commit can deliver several ontology operations on the same files\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nAn ontology owner receipt records the whole-file digests its one operation produced. Before commit b89f47a157, the commit workflow accepted an `ontology-delivered` step only when the delivering commit held exactly those files. A commit that composes two operations on the same module therefore never matched the first receipt: the family notation citations receipt records `project.jsonld` and `bindings.jsonld` postimages that differ from the files in the commit that delivered it. The commit replaces whole-file equality with a record check. The fixture test composes two operations in one delivering commit, accepts it, and refuses a later commit that revised the reviewed record.\n\n## Lesson and applicability\n\nTo verify that a commit delivered an ontology operation, compare the records that operation changed, not the whole files. Each changed record must appear exactly as the owner's result, or be absent when the operation deleted it, and the graph header must be unchanged. Records the operation did not touch may differ. A changed receipt or a commit that revised the reviewed record still holds the step.\n\n## Improvement disposition\n\nUse as contextual recall when an `ontology-delivered` step reports `ontology_delivery` or `ontology_readback`, or when several ontology operations land in one commit.\n\n## Validation and follow-up\n\nRun the fixture test with the installed owner packages to observe the behavior. Point the step at the commit that actually delivered the operation.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261209-06BC55E5.md",
+        "reviewed_record_sha256": "20b7ecdb379d216763653804fff6a828b7f74bd19b09947efc01028f9c9ea816"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-ontology-delivered-record-check-20261209",
+    "reason": "Knowledge review of source b89f47a157 (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "635435ef651c9bfce827c88ba61fb1f442ccb92098e926888b08c09d7a8d66aa",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-ontology-delivered-record-check-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-ontology-delivered-record-check-20261209",
+    "reason": "Knowledge review of source b89f47a157 (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261209-06BC55E5.md",
+        "sha256": "20b7ecdb379d216763653804fff6a828b7f74bd19b09947efc01028f9c9ea816",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
