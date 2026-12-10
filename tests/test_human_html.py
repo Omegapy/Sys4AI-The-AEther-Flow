@@ -193,6 +193,17 @@ class StatusAndPacket(TwinFixture):
         self.assertEqual((result["state"], result["orphans"]), ("pending", ["HUMAN/notes.txt"]))
         self.assertIn("orphan", self.codes(hh.check(self.root, [])["findings"]))
 
+    def test_status_ignores_folder_metadata(self):
+        self.wrap_both()
+        for name in ("HUMAN/.DS_Store", "HUMAN/skills/.DS_Store", "HUMAN/.localized", "HUMAN/._AGENTS.html"):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_bytes(b"\x00\x00\x00\x01Bud1")
+        result = hh.status(self.root)
+        self.assertEqual((result["state"], result["orphans"]), ("current", []))
+        self.assertNotIn("orphan", self.codes(hh.check(self.root, [])["findings"]))
+        (self.root / "HUMAN/skills/notes.txt").write_text("not a twin")
+        self.assertEqual(hh.status(self.root)["orphans"], ["HUMAN/skills/notes.txt"])
+
     def test_packet_is_byte_identical_and_lists_literals(self):
         first = json.dumps(hh.packet(self.root, "AGENTS.md", "HEAD"), sort_keys=True).encode()
         second = json.dumps(hh.packet(self.root, "AGENTS.md", self.commit), sort_keys=True).encode()

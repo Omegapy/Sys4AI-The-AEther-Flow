@@ -30,6 +30,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 MIRROR = "HUMAN"
 SCOPE_FILE = "human-html.json"
+# Folder metadata macOS writes when a person opens the mirror; .gitignore excludes it, so it is never an orphan twin.
+OS_METADATA = frozenset({".DS_Store", ".localized"})
 FORMAT = "sys4ai-human-twin-1"
 # Never twinned (REQ-014). Generated and historical ownership entries are refused as well.
 NO_TWIN = ("README.md", "INDEX.md", "*/INDEX.md", "Tasks/*", "TRDs/*", "Implementation_Plans/*",
@@ -763,6 +765,8 @@ def status(root: Path) -> dict:
     if (root / MIRROR).is_dir():
         for path in sorted((root / MIRROR).rglob("*")):
             rel = path.relative_to(root).as_posix()
+            if path.name in OS_METADATA or path.name.startswith("._"):
+                continue
             if (path.is_file() or path.is_symlink()) and fold(rel) not in expected:
                 orphans.append(rel)
     pending = orphans or any(r["state"] != "current" for r in rows)
