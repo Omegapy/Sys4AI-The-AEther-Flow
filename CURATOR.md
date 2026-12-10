@@ -5,7 +5,7 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 
 ## Trigger
 
-- Which workflows start Curator work: [AGENTS.md, Project memory](AGENTS.md#project-memory).
+- Which workflows start Curator work: [AGENTS.md, Standing rules](AGENTS.md#standing-rules).
 - With neither [project-commit](.agents/skills/project-commit/SKILL.md) nor [project-commit-push](.agents/skills/project-commit-push/SKILL.md) invoked, no Curator code runs and no Curator record is written.
 - Reading this file or `curator.yaml` activates nothing.
 
@@ -19,7 +19,7 @@ It has no controller, session step, schedule, service, hook, watcher or wake pat
 - Empty packet: no subagent, no model call.
 - At most one documentation job runs.
 - Documentation job runs in background; research continues.
-- Role selection through current role catalog, and model and reasoning-effort inheritance from Project Director: [AGENTS.md, Project Director workflow](AGENTS.md#project-director-workflow).
+- Role selection through current role catalog, and model and reasoning-effort inheritance from Project Director: [AGENTS.md, Standing rules](AGENTS.md#standing-rules).
 - Pass no model or reasoning-effort override.
 - Record each launch and completion with actual receipts of launching host, as [coordinator contract](.agents/skills/project-commit/references/coordinator.md) states.
 

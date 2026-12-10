@@ -13,7 +13,7 @@
    - Record each delegated decision under its actual actor.
    - Goal store owns mandate and decision records.
 
-Drafting agent guidance: [AGENTS.md, Writing and review](../AGENTS.md#writing-and-review).
+Drafting agent guidance: [Compact English policy](agent-markdown.md).
 Research and publication policies, and physical source, reference theory and software ontology boundaries: [SPECS.md, Required project duties](../SPECS.md#required-project-duties).
 
 ## Research cycle

@@ -7,6 +7,7 @@ description: Start, continue, inspect, update, pause, complete, or cancel a proj
 
 Use this skill for explicitly activated project Task work.
 Task is governed user objective, separate from its internal subtasks, role definitions, native agent instances, Codex conversations, native goals, managed TRDs, implementation plans, Git, deployment and release state.
+Report mismatch between them; never silently merge or overwrite.
 Opening or approving a document does not start Task execution.
 
 ## Intake and mode
@@ -60,6 +61,7 @@ Repeated intake reconnects only confirmed matching live execution.
 Uncertain launch is reconciled against its original reservation; it never authorizes blind second launch.
 
 Confirmed manager acts as owning project's Project Director for assigned execution.
+Confirmed manager owns Task execution, canonical Task state, decomposition, assignment, acceptance, completion checks, integration and final Task Response.
 Reading root guidance alone does not promote any ordinary child to manager or writer.
 Use current actor/generation and revision checks for every mutation, including lifecycle changes requested through other routes.
 

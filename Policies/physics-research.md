@@ -125,7 +125,7 @@ Manager inspects directly before acceptance.
 
 Use [collaboration owner](../.agents/skills/collaborate/SKILL.md) after health and common-store checks, registered manager policy and exact input/grant bindings.
 Read permitted discussion at start/resume, shared-interface use, candidate revision and final handoff.
-Exchange stopping condition: [AGENTS.md, Task collaboration ownership](../AGENTS.md#task-collaboration-ownership).
+Exchange stopping condition: [Task skill, Task collaboration ownership](../.agents/skills/task/SKILL.md#task-collaboration-ownership).
 Track post, sender notice, recipient-observed notice, read acknowledgment and formal owner disposition separately.
 Report scientific conflicts and failed checks against exact affected versions.
 Give seniors all eligible current candidates and material objections.
@@ -136,7 +136,7 @@ Material changes invalidate affected claim support, reviews, synthesis, acceptan
 Retain history and recheck only affected gates.
 Before material rebinding, stop and reconcile current owners.
 Queue exact non-waking message, commit `assignment.inputs`, then use native follow-up.
-Unchanged continuation: [AGENTS.md, Task collaboration ownership](../AGENTS.md#task-collaboration-ownership).
+Unchanged continuation: [Task skill, Task collaboration ownership](../.agents/skills/task/SKILL.md#task-collaboration-ownership).
 Pause, cancel, uncertain launch and replacement retain actual observations, reservations, execution generation and current-writer checks.
 Missing roster entries and elapsed time alone cannot establish revocation.
 

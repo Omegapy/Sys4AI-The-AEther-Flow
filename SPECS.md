@@ -6,7 +6,7 @@ Initialization is intended to establish operating capability; it does not establ
 
 ## Required project duties
 
-Every reasoning role must read and apply [physics research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) before assigned work.
+Before assignment that produces, reviews or records scientific content or manuscript, every reasoning role must read and apply [physics research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md).
 Reasoning roles include Director, Task manager, general workers, solvers, reviewers, seniors, computational/editorial/build participants and Curator roles.
 Apply doctoral-level physics responsibilities appropriate to assignment: explicit objects, assumptions, conventions, units and dimensions where relevant, supported deductions, boundary and approximation conditions, limiting checks and claims calibrated to evidence.
 These are performance duties, not claims of earned credentials.
@@ -115,7 +115,7 @@ Any later necessary exclusion change needs its exact project-local scope and rev
 
 Task helper preserves schema-1 history and adds versioned orchestration extension for enabled records.
 Task state, role definitions, native execution and managed document lifecycles stay separate.
-Role definition files, location, index and pair eligibility: [AGENTS.md](AGENTS.md#task-system-workflow).
+Role definition files, location, index and pair eligibility: [role skill](.agents/skills/manage-subagent-roles/SKILL.md).
 Role mutation helper uses Python standard-library POSIX advisory locking; unsupported hosts must report missing capability rather than bypass it.
 Orchestration requires no database, queue service, memory/ontology backend or new production package.
 

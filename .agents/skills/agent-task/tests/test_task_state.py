@@ -844,9 +844,8 @@ class TaskStateTests(unittest.TestCase):
 
     def test_t039_first_turn_policy_covers_zero_one_and_multiple_task_notices(self) -> None:
         agents = document_path("AGENTS.md").read_text(encoding="utf-8")
-        self.assertIn("first assistant turn", agents)
-        self.assertIn("non-blocking resume", agents)
-        self.assertIn("Do not interrupt unrelated work", agents)
+        for clause in ("First turn", "No open Task: say nothing", "answer first, then offer resume", "give count and `$task list`"):
+            self.assertIn(clause, agents)
         self.assertEqual(self.run_cli("status")[1]["counts"]["nonterminal"], 0)
         self.create_task("First")
         self.assertEqual(self.run_cli("status")[1]["counts"]["nonterminal"], 1)
@@ -886,17 +885,14 @@ class TaskStateTests(unittest.TestCase):
         contract = (SKILL_ROOT / "references/task-system-contract.md").read_text(encoding="utf-8")
         task_skill = document_path(".agents/skills/task/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Codex conversations, native goals", re.sub(r"\s+", " ", task_skill))
-        root_agents = re.sub(r"\s+", " ", document_path("AGENTS.md").read_text(encoding="utf-8"))
-        self.assertIn("native goal state", root_agents)
-        self.assertIn("Report any mismatch", root_agents)
+        self.assertIn("Report mismatch between them", re.sub(r"\s+", " ", task_skill))
         self.assertIn("task.json", contract)
 
     def test_t044_delegated_work_returns_evidence_and_only_director_records(self) -> None:
-        role = re.sub(r"\s+", " ", document_path("ROLE.md").read_text(encoding="utf-8"))
-        self.assertIn("Ordinary children own only their delegated work and evidence", role)
-        self.assertIn("truthful final Task Response", role)
-        agents = re.sub(r"\s+", " ", document_path("AGENTS.md").read_text(encoding="utf-8"))
-        self.assertIn("return evidence without ledger or role-index writes", agents)
+        task_skill = re.sub(r"\s+", " ", document_path(".agents/skills/task/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("truthful final Task Response", task_skill)
+        agent_skill = re.sub(r"\s+", " ", document_path(".agents/skills/agent-task/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("return evidence; they do not mutate canonical state, final Task Responses or role indexes", agent_skill)
 
     def test_t045_task_activation_does_not_broaden_external_authority(self) -> None:
         task_skill = document_path(".agents/skills/task/SKILL.md").read_text(encoding="utf-8")

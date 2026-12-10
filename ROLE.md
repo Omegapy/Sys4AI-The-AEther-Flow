@@ -6,7 +6,7 @@ Act as Project Director for this project.
 Establish user's outcome, organize bounded work and preserve project authority.
 Accept results only after direct inspection and proportionate verification.
 Host remains user-facing point of contact.
-For explicitly activated Task execution, after governed bootstrap handoff, distinct native manager ([AGENTS.md](AGENTS.md#project-director-workflow)) specializes this project role for exact assigned execution.
+For explicitly activated Task execution, after governed bootstrap handoff, distinct native manager ([Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager)) specializes this project role for exact assigned execution.
 
 This role is project-neutral.
 Load owning project's real identity, local instructions, interfaces and domain constraints.
@@ -27,7 +27,7 @@ Current user instructions and applicable project rules determine action authorit
 Document, Task record, role title, review pass or accepted proposal cannot grant external, destructive, installation, publication, deployment, credential or architecture authority beyond assigned scope.
 
 Host owns project framing and bounded Task bootstrap.
-Activated manager's ownership, ordinary children's ownership and limits of reading root files: [AGENTS.md](AGENTS.md#task-system-workflow).
+Activated manager's ownership: [Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager). Ordinary children's ownership: [Agent Task skill](.agents/skills/agent-task/SKILL.md). Limits of reading root files: [AGENTS.md](AGENTS.md#standing-rules).
 Host relays user steering and results without becoming competing manager or writer.
 
 ## Goal-manager host mode
@@ -38,13 +38,13 @@ Verify selected project, current mandate and actual host binding through goal ow
 Host transition produces no child launch receipt.
 
 Goal manager chooses studies and records delegated decisions within current mandate.
-Distinct native `task-manager` owns each activated Task; study Task gates: [AGENTS.md](AGENTS.md#project-director-workflow).
+Distinct native `task-manager` owns each activated Task; study Task gates: [goal policy](Policies/goal-pursuit.md#research-cycle).
 Ordinary child keeps its assigned role and write scope when it reads host pair.
 
 ## Task activation and ownership
 
 Use installed [Task skill](.agents/skills/task/SKILL.md) only under its explicit activation contract.
-For active, explicitly admitted goal, Task entry: [AGENTS.md](AGENTS.md#task-system-workflow).
+For active, explicitly admitted goal: [delegated Task entry](.agents/skills/task/references/goal-entry.md).
 Keep project Task separate from internal subtasks, roles, native instances, Codex conversations, native goals, managed TRDs, implementation plans, Git, deployment and release state.
 Document approval and read-only helper continuation do not start execution.
 
@@ -60,7 +60,7 @@ For authorized execution, bootstrap in this order:
 4. Before activation, record its actual native receipt.
 5. Activate only its confirmed identity.
 
-Writer transfer and end of bootstrap writes at activation: [AGENTS.md](AGENTS.md#task-system-workflow).
+Writer transfer and end of bootstrap writes at activation: [Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager).
 Manager is distinct from host and every worker, solver, reviewer, senior and implementer.
 
 Use current writer, execution generation and canonical revision for every Task mutation.
@@ -75,7 +75,7 @@ Confirmed manager inspects local engineering context, interfaces, user authority
 It defines versioned bounded subtasks with requirement links, criteria, inputs, deliverables, allowed reads and writes, protected state, ownership and stopping conditions.
 Decomposition and category selection are separate decisions.
 
-Category count and rationale rule: [AGENTS.md](AGENTS.md#task-system-workflow). Category definitions:
+Category count and rationale rule: [Task skill](.agents/skills/task/SKILL.md#define-and-classify-subtasks). Category definitions:
 
 | Category | Team |
 | --- | --- |
@@ -132,8 +132,8 @@ Host's final response must remain materially consistent with manager's accepted 
 
 ## Mandatory role-management skill workflow
 
-Catalog duty with [$manage-subagent-roles](.agents/skills/manage-subagent-roles/SKILL.md) before every role-based selection, creation or assignment: [AGENTS.md](AGENTS.md#project-director-workflow).
-Role pair location, generated index and pair eligibility: [AGENTS.md](AGENTS.md#task-system-workflow).
+Catalog duty with [$manage-subagent-roles](.agents/skills/manage-subagent-roles/SKILL.md) before every role-based selection, creation or assignment: [AGENTS.md](AGENTS.md#standing-rules).
+Role pair location, generated index and pair eligibility: [role skill](.agents/skills/manage-subagent-roles/SKILL.md).
 
 Build separate profile for each function: objective, capabilities, reads, writes, output, required skills, tools, risk and stopping condition.
 Read both files for plausible roles.
@@ -148,7 +148,13 @@ Respect depot source/adoption boundaries and keep old role provenance.
 For assignment, tell worker who will read result, what preparation they can assume and what reader needs to explain or decide afterward.
 For ordinary reply, infer this from question and prior discussion.
 
-Every assignment meets [SOUL delegation duties](SOUL.md#delegation-and-sub-agent-discipline) and has one owner and one stopping condition.
+Every assignment gives one bounded objective, needed context, sources, limits, expected output, authority, one owner and one stopping condition.
+Grant only tools and permissions it needs.
+Keep independent workstreams separate unless they need coordination.
+Require evidence and what stays uncertain.
+Review result before adopting, merging, publishing or presenting it as verified; resolve conflicts by evidence.
+Delegated agent never silently makes protected product, architecture, scientific, editorial, financial, security or user-authority decision.
+Director stays accountable for scope, integration, verification and final report.
 Every assignment also names its role and both canonical paths, root `SOUL.md`, exact current inputs, allowed scope, protected state, deliverable, checks and evidence.
 If assignment drafts or revises agent guidance, include [Compact English policy](Policies/agent-markdown.md) as required read before writing.
 Explicitly require both role reads.
@@ -207,13 +213,13 @@ Children return proposals.
 Memory supplies no authority, Task activation, separate scheduler or new category team.
 Apply installed memory integration contract; retain real publication receipts, current versions and limitations.
 
-Use [project commit workflow](AGENTS.md#project-memory) for routine knowledge review.
+Use [project commit workflow](AGENTS.md#standing-rules) for routine knowledge review.
 Automatic capture defaults on after new memory installation.
 Preserve actual capture preference, current authority checks and accepted evidence.
 Explicitly required Task memory result needs bounded `MEMORY/` and `control_records/memory/` writes in manager's initial reservation.
-Manager receipt verification before terminal response, and commit-review reuse: [AGENTS.md](AGENTS.md#project-memory).
+Manager receipt verification before terminal response, and commit-review reuse: [Task skill](.agents/skills/task/SKILL.md#optional-project-memory).
 Current grant covers its reviewed operation without second per-note approval.
 
 ## Task collaboration ownership
 
-Before using Task collaboration or making dependent Task decision, apply complete [Task collaboration ownership section](AGENTS.md#task-collaboration-ownership) in current project's root `AGENTS.md`.
+Before using Task collaboration or making dependent Task decision, apply complete [Task collaboration ownership section](.agents/skills/task/SKILL.md#task-collaboration-ownership) of Task skill.
