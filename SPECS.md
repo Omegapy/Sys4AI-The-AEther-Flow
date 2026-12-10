@@ -61,7 +61,7 @@ Following installed foundation specifications describe supported ownership and s
 Current receipts establish actual installation; configuration, authorization, dependency readiness and runtime behavior require their own evidence.
 Authority-bearing `SOUL.md`, `AGENTS.md` and `ROLE.md` and destination memory and ontology bindings remain unchanged by this specialization.
 New authority changes require affected owner's supported review and rebinding route.
-Initializer edition history and past handoff observations, read on demand: [reference](docs/initialization-history.md).
+Initializer edition history, rules tied to numbered editions and past handoff observations, read on demand: [reference](docs/initialization-history.md).
 
 ## Python environment
 
@@ -97,10 +97,9 @@ Equivalent reruns preserve identity and avoid duplicate registration.
 
 Licensing starters: `LICENSE`, `LICENSE-CODE` and `LICENSE-DOCS`.
 They define Apache 2.0 code / CC BY 4.0 document split and default attribution.
-Setup contracts `governance-starter-v4` and `governance-starter-v5` adopt complete trio when no existing root license markers are present.
-It preserves existing licensing as whole, records original and observed marker hashes separately and skips missing companions.
 Earlier setup editions retain their own source requirements; rerun does not adopt later licensing edition.
 Follow initializer skill for recognized markers and explicit adoption boundaries.
+Numbered-edition rules: [initializer skill](./.agents/skills/init-new-project/SKILL.md); moved edition text: [reference](docs/initialization-history.md#from-specsmd-section-governance-setup).
 
 Setup does not define product runtime or configure repository.
 Product implementation, dependency installation, Git setup and publication are separate project work.
@@ -139,16 +138,13 @@ Failed compatibility gate retains lexical use.
 
 Memory [state-path contract](./.agents/skills/memory/references/state-paths.md) distinguishes rebuildable projection, normalization, index and model products from durable backend configuration and pending maintenance journals.
 Never classify whole `.sys4ai` directory as disposable.
-Setup edition v6 selects empty capability, defaults automatic capture on and binds destination Director to its local governance.
-It records copied, specialized or preserved assets and reports setting with opt-out after completion.
-Existing choices and v1-v5 receipt editions retain their original adoption evidence.
+Numbered-edition rules: [initializer skill](./.agents/skills/init-new-project/SKILL.md); moved edition text: [reference](docs/initialization-history.md#from-specsmd-section-project-memory-runtime).
 
 ## Learning capability
 
-Initializer edition v7 adds complete `what-did-you-learn` skill and `reference-assets/LEARNING-depo/` resources.
-Memory remains supported for v5-v8 and automatic capture for v6-v8.
-Module supplies learning review and improvement disposition through existing memory completion reference; record schema, publication, retrieval and recovery remain owned by memory.
+Complete `what-did-you-learn` skill and `reference-assets/LEARNING-depo/` resources supply learning review and improvement disposition through existing memory completion reference; record schema, publication, retrieval and recovery remain owned by memory.
 Canonical learned records remain project-local in `MEMORY/`.
+Numbered-edition rules: [initializer skill](./.agents/skills/init-new-project/SKILL.md); moved edition text: [reference](docs/initialization-history.md#from-specsmd-section-learning-capability).
 
 Selected prior-edition adoption uses `prepare-existing --adopt-module what-did-you-learn`.
 Optional `--refresh-dependency memory` requires complete unchanged receipt-owned dependency package.
@@ -161,9 +157,8 @@ Unknown customized inspectors are preserved without execution.
 No setup or lookup installs backend, starts service, records transcripts, adds runtime hooks or provisions model.
 Inspect installed learning and initializer contracts for supported commands and exact recovery boundaries.
 
-## Ontology starter and initialization v8
+## Ontology starter
 
-Ontology starter assets edition: `governance-starter-v8`.
 [Ontology contract](./reference-assets/ONTOLOGY-depo/profile.md) defines strict JSON-LD subset with pinned local contexts and versioned core imports.
 Canonical project graphs and bindings live under `ONTOLOGY/`; `ontology.yaml` configures local project.
 Python 3.12 standard-library helpers provide core validation, lookup and explicit generated outputs without ontology service.
@@ -175,9 +170,9 @@ Installed ontology `health` command inspects semantic/source readiness; setup gr
 Existing receipts retain their original edition.
 Explicit ontology adoption and receipt-owned refresh use [initializer contract](./.agents/skills/init-new-project/SKILL.md), preserving existing memory, learning, governance, Tasks, roles, licensing and project data.
 
-## Project Knowledge Explorer and initialization v13
+## Project Knowledge Explorer
 
-Edition `governance-starter-v13` includes read-only Project Knowledge Explorer and its static capability inventory.
+Setup includes read-only Project Knowledge Explorer and its static capability inventory.
 Earlier receipts keep their original edition and ownership.
 Setup copies static capability without starting reader, building frontend assets or provisioning product environment.
 
@@ -214,7 +209,7 @@ Installed collaboration health check verifies recorded package inventory, one co
 Static readiness enables habit; actual Task execution still binds manager-produced policy, current native assignments, scoped grants and independence checkpoints.
 Posts, notification, reported reading and canonical decisions remain distinct.
 
-## Shared Project app and initialization v14
+## Shared Project app
 
 Project app uses same reviewed local build as Knowledge Explorer, with independent Home and project context.
 Primary identity comes from child's `project.json`; depot alone may use its exact registry self entry.
@@ -226,7 +221,7 @@ Reader requests never revise those records.
 Work, lexical search, source previews, capability notices and help use fixed bounded read integrations.
 Browser actions provide no project-authoring, Task execution, maintenance or publication authority.
 
-Initializer `governance-starter-v14` adds neutral app content, static setup guidance and `Launch Project.command` with recorded executable mode 0755.
+Setup adds neutral app content, static setup guidance and `Launch Project.command` with recorded executable mode 0755.
 Earlier receipt editions retain their meanings.
 Explicit `prepare-existing --adopt-module project-app` adds app through existing module transaction.
 Complete unchanged receipt-owned reader packages can be refreshed, while custom prose, configuration and conflicting packages are preserved.
