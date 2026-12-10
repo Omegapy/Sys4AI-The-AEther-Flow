@@ -18,7 +18,7 @@ Canonical edit location: [ONTOLOGY/bindings/bindings.jsonld#/@graph/61](<../../O
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `1a538cf072c9595d18e88714203cf36815ee9b51305aec5f03324901c817122c` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `e7774eabae66fa113c696084e4bd79d2d74f301c94313107f6dd0983ca75dfeb` (current)
 - [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-256` SHA256 `182130508195bf4068c583260bf5e8b0b0db5d6de713f8720166e096e4ad7a02` (current)
 - [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-59` SHA256 `036f4d192157b1fbac421dbf8228f223c23e4c7610a47623f77f8ffbbe8dcfdb` (current)
 

@@ -22,7 +22,7 @@ Retired 2026-12-07. The Curator runs only as a stage of the project commit workf
 
 ## Sources
 
-- [AGENTS.md](<../../AGENTS.md>) `line:92` SHA256 `9a0bc6a9f3caaabf717290fc2d22812e06c6c3e964c23799178cae4936c5f86e` (current)
+- [AGENTS.md](<../../AGENTS.md>) `line:17` SHA256 `bff13e58b502dd1c1c912057a2bb7bec27267197d362bc2db16dcd61f6ab3848` (current)
 
 ## Backlinks
 
