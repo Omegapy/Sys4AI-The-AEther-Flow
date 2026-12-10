@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/task/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="1a63ceab262e107a1e8a1fd000c261606974b4cc139bc6e6451e75839b4cefc9">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="fa4b43cf423d7594f3aecb26f58f37429f8ff0ee6304629849fc3899881561dd">
+<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
 <title>.agents/skills/task/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/task/SKILL.md"><code>.agents/skills/task/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>1a63ceab262e107a1e8a1fd000c261606974b4cc139bc6e6451e75839b4cefc9</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>fa4b43cf423d7594f3aecb26f58f37429f8ff0ee6304629849fc3899881561dd</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -63,11 +63,12 @@ description: Start, continue, inspect, update, pause, complete, or cancel a proj
 </section>
 <section class="twin-section" data-index="1" data-level="1" data-heading="Task">
 <h1>Task</h1>
-<div class="plain"><p>Use this skill only for project Task work that has been explicitly activated. A Task is a governed objective set by the user. It is separate from its internal subtasks, from role definitions (the job descriptions helper agents work under), from native agent instances (agents running on the host platform), from Codex conversations, from native goals, from managed TRDs (Task Requirement Documents), from implementation plans, and from the state of Git, deployment and releases. Opening or approving a document does not start a Task&#x27;s execution.</p></div>
+<div class="plain"><p>Use this skill only for project Task work that has been explicitly activated. A Task is a governed objective set by the user. It is separate from its internal subtasks, from role definitions (the job descriptions helper agents work under), from native agent instances (agents running on the host platform), from Codex conversations, from native goals, from managed TRDs (Task Requirement Documents), from implementation plans, and from the state of Git, deployment and releases. Report a mismatch between them; never silently merge or overwrite them. Opening or approving a document does not start a Task&#x27;s execution.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Task
 
 Use this skill for explicitly activated project Task work.
 Task is governed user objective, separate from its internal subtasks, role definitions, native agent instances, Codex conversations, native goals, managed TRDs, implementation plans, Git, deployment and release state.
+Report mismatch between them; never silently merge or overwrite.
 Opening or approving a document does not start Task execution.
 
 </code></pre></details>
@@ -118,7 +119,7 @@ Do not silently propagate either policy across projects.
 <p>For authorized execution, use a Task created with <code>orchestration_enabled: true</code> and the <a href="../../../.agents/skills/agent-task/references/orchestration-contract.md">orchestration contract</a>. Historical schema-1 records stay readable; upgrade only an explicitly selected record, under the helper&#x27;s reviewed upgrade procedure.</p>
 <p>The host (the main agent running the session) performs a bounded bootstrap. It checks the current native capability, the effective inheritance of model and reasoning effort, the availability of roles and the project&#x27;s authority. Then it uses <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md">Manage Sub-Agent Roles</a> to select a suitable saved manager definition. Reserve exactly one manager assignment before launch. Spawn a real native manager that is distinct from the host, record the actual receipt (the host platform&#x27;s proof of the launch), require explicit reads of the role files and activate the exact assignment. Never work out a native ID from a role name, and never fabricate a launch receipt.</p>
 <p>Activation transfers the role of canonical writer to that manager and ends the bootstrap&#x27;s authority to write. The host passes on the user&#x27;s steering and the manager&#x27;s accepted result, without managing at the same time. Repeated intake reconnects only to a confirmed matching live execution. An uncertain launch is reconciled against its original reservation; it never authorizes a second launch made blindly.</p>
-<p>The confirmed manager acts as the owning project&#x27;s Project Director for the execution assigned to it. Reading root guidance alone does not promote any ordinary child agent to manager or writer. Use the current actor, generation and revision checks for every change, including lifecycle changes requested through other routes.</p></div>
+<p>The confirmed manager acts as the owning project&#x27;s Project Director for the execution assigned to it. The confirmed manager owns Task execution, canonical Task state, decomposition (splitting the work into subtasks), assignment, acceptance, completion checks, integration and the final Task Response. Reading root guidance alone does not promote any ordinary child agent to manager or writer. Use the current actor, generation and revision checks for every change, including lifecycle changes requested through other routes.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Bootstrap and the real manager
 
 For cycle under active, explicitly invoked project goal, read [delegated Task entry](references/goal-entry.md) before reserving decision or creating Task.
@@ -139,6 +140,7 @@ Repeated intake reconnects only confirmed matching live execution.
 Uncertain launch is reconciled against its original reservation; it never authorizes blind second launch.
 
 Confirmed manager acts as owning project&#x27;s Project Director for assigned execution.
+Confirmed manager owns Task execution, canonical Task state, decomposition, assignment, acceptance, completion checks, integration and final Task Response.
 Reading root guidance alone does not promote any ordinary child to manager or writer.
 Use current actor/generation and revision checks for every mutation, including lifecycle changes requested through other routes.
 

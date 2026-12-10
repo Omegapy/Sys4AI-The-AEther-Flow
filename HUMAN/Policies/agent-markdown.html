@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="Policies/agent-markdown.md">
-<meta name="sys4ai-twin-source-sha256" content="0eaa575a8f3fd99e1b541e38f30f831f59e4f1adb1aed8f7a912ba88898a9959">
-<meta name="sys4ai-twin-source-commit" content="02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c">
+<meta name="sys4ai-twin-source-sha256" content="437fc78bfe7cf182819b5fdd6f779f5b8ff89d774a8eb63cda63c14a572f3a09">
+<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
 <title>Policies/agent-markdown.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,30 +48,76 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../Policies/agent-markdown.md"><code>Policies/agent-markdown.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>0eaa575a8f3fd99e1b541e38f30f831f59e4f1adb1aed8f7a912ba88898a9959</code>, commit <code>02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c</code>.</p>
+<p>Source SHA-256 <code>437fc78bfe7cf182819b5fdd6f779f5b8ff89d774a8eb63cda63c14a572f3a09</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Compact English for agent Markdown">
 <h1>Compact English for agent Markdown</h1>
 <div class="plain"><p>Agent Markdown is project guidance written in Markdown for AI agents. Compact English is the short style of English that this policy defines for it.</p>
-<p>The reader of agent Markdown is a model agent, an AI model working as an agent. A human reader uses the file&#x27;s derived HTML twin, a web page that gives a plain-English reading of the file, like this page; the rule for twins is in <a href="../../AGENTS.md#writing-and-review">AGENTS.md, Writing and review</a>. This policy covers root governance files, the files in <code>Policies/</code>, role pairs (the two files that define one agent role), skill entries and references, nested READMEs (README files inside subfolders), prompts, runbooks, assignments, handoffs and the sources that render them. Read this policy before drafting or revising agent Markdown. Use Compact English from the first draft. When an assignment asks an agent to write agent Markdown, link this policy in that assignment. The root <code>README.md</code> is exempt; it stays comprehensive for human readers. For replies and deliverables meant for people, see the <a href="../../.agents/skills/communication/SKILL.md">communication skill</a>. In guidance on research or publication jobs, preserve the scientific scope, claim strength, audience and evidence requirements of the <a href="../../Policies/physics-research.md">research</a> and <a href="../../Policies/physics-publication.md">publication</a> policies.</p></div>
+<ul><li>The reader of agent Markdown is a model agent, an AI model working as an agent.</li><li>A human reader uses the file&#x27;s derived HTML twin in <code>HUMAN/</code>, built by <code>tools/human_html.py</code>: a web page that gives a plain-English reading of the file, like this page. Agents read a twin only for an assigned twin rule check (a check, given to an agent as its assignment, of the rules that a twin states).</li><li>This policy covers root governance files, the files in <code>Policies/</code>, role pairs (the two files that define one agent role), skill entries and references (the entry file and the reference files of a skill, a packaged set of instructions for agents), nested READMEs (README files inside subfolders), prompts, runbooks, assignments, handoffs and the sources that render them.</li><li>Read this policy before drafting or revising agent Markdown.</li><li>Use Compact English from the first draft.</li><li>When an assignment asks an agent to write agent Markdown, link this policy in that assignment.</li><li>The root <code>README.md</code> is exempt; it stays comprehensive for human readers.</li><li>For replies and deliverables meant for people, see <a href="../../SOUL.md#communication">SOUL.md, Communication</a>.</li><li>In guidance on research or publication jobs, preserve the scientific scope, claim strength, audience and evidence requirements of the <a href="../../Policies/physics-research.md">research</a> and <a href="../../Policies/physics-publication.md">publication</a> policies.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Compact English for agent Markdown
 
 Reader: model agent.
-Human reader: file&#x27;s derived HTML twin; twin rule in [AGENTS.md, Writing and review](../AGENTS.md#writing-and-review).
+Human reader: file&#x27;s derived HTML twin in `HUMAN/`, built by `tools/human_html.py`. Agents read twin only for assigned twin rule check.
 Scope: root governance, `Policies/`, role pairs, skill entries and references, nested READMEs, prompts, runbooks, assignments, handoffs and sources that render them.
 Read this policy before drafting or revising agent Markdown.
 Use Compact English from first draft.
 Assignment that asks agent to write agent Markdown: link this policy.
 Exempt: root `README.md`; stays comprehensive for humans.
-Human replies and deliverables: [communication skill](../.agents/skills/communication/SKILL.md).
+Human replies and deliverables: [SOUL.md, Communication](../SOUL.md#communication).
 Guidance on research or publication jobs: preserve scientific scope, claim strength, audience and evidence requirements of [research](physics-research.md) and [publication](physics-publication.md) policies.
 
 </code></pre></details>
 </section>
-<section class="twin-section" data-index="1" data-level="2" data-heading="Rules">
+<section class="twin-section" data-index="1" data-level="2" data-heading="Test for every sentence">
+<h2>Test for every sentence</h2>
+<div class="plain"><p>Ask these questions of each sentence, existing or new, in order:</p>
+<ol><li>Would a current frontier model (one of the most capable AI models of today) do this anyway? If so, remove the sentence.</li><li>Does a helper script (a program that the project gives agents for a task) already reject the wrong action and say what to do? If so, remove the prose.</li><li>Is it a fact that the model cannot guess: a path, a helper script, a decision by the user, a scientific boundary? If so, keep it in one home (the one file that states it); a short reason and its condition may stay with it.</li><li>Does it serve one workflow only? If so, move it to the skill for that workflow.</li><li>Is it history? If so, move it to a reference that is read on demand.</li></ol>
+<p>The test never retires (drops) these; keep them or move them:</p>
+<ul><li>a decision by the user that is recorded in an approved requirements document</li><li>a scientific boundary or evidence requirement</li><li>an approval or authority limit</li><li>a literal that a tool reads (exact text, such as a path or a command)</li></ul>
+<p>When an agent makes a mistake, the first remedy is a deterministic check (a check by a program that always gives the same answer for the same input) or a clearer message from the tool. Add a sentence only when neither is possible and the sentence passes the test.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Test for every sentence
+
+Ask of each sentence, existing or new, in order:
+
+1. Would current frontier model do this anyway? Remove it.
+2. Does helper script already reject wrong action and say what to do? Remove prose.
+3. Is it fact model cannot guess: path, helper script, user&#x27;s decision, scientific boundary? Keep it in one home; short reason and its condition may stay with it.
+4. Does it serve one workflow only? Move it to that skill.
+5. Is it history? Move it to reference read on demand.
+
+Test never retires these; keep or move them:
+
+- user&#x27;s decision recorded in approved requirement document
+- scientific boundary or evidence requirement
+- approval or authority limit
+- literal that tool reads
+
+Agent makes mistake: first remedy is deterministic check or clearer tool message. Add sentence only when neither is possible and sentence passes test.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Rule account">
+<h2>Rule account</h2>
+<div class="plain"><p>A change made under the test in the section above carries a rule account: for each changed file, one entry per rule of the previous version, each with exactly one outcome. These are the outcomes, each with what its entry gives:</p>
+<ul><li><strong>Kept:</strong> the place in the new version.</li><li><strong>Moved:</strong> the home that already states the rule.</li><li><strong>Enforced:</strong> the script check that rejects the wrong action.</li><li><strong>Retired:</strong> the reason.</li></ul>
+<p>The rule account is not the twin rule ledger of the documentation stage. (The documentation stage is the part of the commit workflow that makes twins; its ledger compares the rules of a twin with those of its source file.)</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Rule account
+
+Change made under test carries rule account: for each changed file, one entry per rule of previous version, each with exactly one outcome.
+
+- Kept: place in new version.
+- Moved: home that already states it.
+- Enforced: script check that rejects wrong action.
+- Retired: reason.
+
+Rule account is not twin rule ledger of documentation stage.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Rules">
 <h2>Rules</h2>
-<div class="plain"><ol><li>Write for an agent; measure tokens (the units of text that a model counts) with <code>tools/agent_markdown.py lint</code>. Shorter text wins only when it has the same meaning.</li><li>Drop articles (such as &quot;a&quot; and &quot;the&quot;), linking verbs (such as &quot;is&quot;), filler and courtesy. Keep every logic word: must, never, may, only, unless, each, any, all, exactly one, before, after, same, current. Keep quantities, causal order and scope.</li><li>Write one rule per line, in this order: condition, action, exception, evidence. Name the actor or trigger when the section does not. Add a stop or recovery condition when the source has one.</li><li>Use one term per concept. Use no private abbreviations, code tables or legends. Make each file understandable on its own: define a project term at its first use, or link its home (the file that defines it).</li><li>Keep paths, commands, flags, IDs, numbers, field names, frontmatter, markers, anchors and tool-bound headings (headings that a tool depends on) exact. Never paraphrase a literal.</li><li>Give each rule one home. Elsewhere, link the home; never restate the rule. A link names its trigger (when to follow it) and the section, or a full read.</li><li>Put no history in the startup files, the files an agent reads before it starts work: <code>SOUL.md</code>, <code>AGENTS.md</code>, <code>ROLE.md</code>, <code>SPECS.md</code>, <code>GOAL.md</code>, <code>CLAUDE.md</code>. Put edition history, past decisions and rationale in a reference file that is read on demand.</li><li>Use tables for branches (choices between cases). Use numbered lists only for a required order. Otherwise, use bullets.</li></ol></div>
+<div class="plain"><ol><li>Write for an agent; measure tokens (the units of text that a model counts) with <code>tools/agent_markdown.py lint</code>. Shorter text wins only when it has the same meaning.</li><li>Drop articles (such as &quot;a&quot; and &quot;the&quot;), linking verbs (such as &quot;is&quot;), filler and courtesy. Keep every logic word: must, never, may, only, unless, each, any, all, exactly one, before, after, same, current. Keep quantities, causal order and scope.</li><li>Write one rule per line, in this order: condition, action, exception, evidence. Name the actor or trigger when the section does not. Add a stop or recovery condition when the source has one.</li><li>Use one term per concept. Use no private abbreviations, code tables or legends. Make each file understandable on its own: define a project term at its first use, or link its home (the file that defines it).</li><li>Keep paths, commands, flags, IDs, numbers, field names, frontmatter, markers, anchors and tool-bound headings (headings that a tool depends on) exact. Never paraphrase a literal.</li><li>Give each rule one home. Elsewhere, link the home; never restate the rule. A link names its trigger (when to follow it) and the section, or a full read.</li><li>Put no history in the startup files, the files an agent reads before it starts work: <code>SOUL.md</code>, <code>AGENTS.md</code>, <code>ROLE.md</code>, <code>SPECS.md</code>, <code>GOAL.md</code>, <code>CLAUDE.md</code>. Put edition history, past decisions and rationale in a reference file that is read on demand. A kept rule may carry a short reason.</li><li>Use tables for branches (choices between cases). Use numbered lists only for a required order. Otherwise, use bullets.</li></ol></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Rules
 
 1. Write for agent; measure tokens with `tools/agent_markdown.py lint`. Shorter text wins only at same meaning.
@@ -80,35 +126,36 @@ Guidance on research or publication jobs: preserve scientific scope, claim stren
 4. One term per concept. No private abbreviations, code tables or legends. Each file understandable alone: define project term at first use or link its home.
 5. Exact paths, commands, flags, IDs, numbers, field names, frontmatter, markers, anchors and tool-bound headings. Never paraphrase literal.
 6. One home per rule. Elsewhere link home; never restate. Link names trigger and section or full read.
-7. No history in startup files: `SOUL.md`, `AGENTS.md`, `ROLE.md`, `SPECS.md`, `GOAL.md`, `CLAUDE.md`. Edition history, past decisions and rationale: reference file read on demand.
+7. No history in startup files: `SOUL.md`, `AGENTS.md`, `ROLE.md`, `SPECS.md`, `GOAL.md`, `CLAUDE.md`. Edition history, past decisions and rationale: reference file read on demand. Kept rule may carry short reason.
 8. Tables for branches. Numbered lists only for required order. Otherwise bullets.
 
 </code></pre></details>
 </section>
-<section class="twin-section" data-index="2" data-level="2" data-heading="Rewrite">
+<section class="twin-section" data-index="4" data-level="2" data-heading="Rewrite">
 <h2>Rewrite</h2>
-<div class="plain"><ul><li>A rewrite changes the form only. Preserve every rule, permission, prohibition, condition and exact literal.</li><li>A meaning change, a factual fix or a new rule goes in a separate proposal, never inside a rewrite.</li><li>When the source is genuinely ambiguous, keep the ambiguity and report it to the owner.</li><li>An agent Markdown change reaches <code>main</code>, the main Git branch, only after user approval. The documentation stage of the <code>project-commit</code> workflow delivers such a change as a proposal.</li></ul></div>
+<div class="plain"><ul><li>A rewrite without a rule account changes the form only. Preserve every rule, permission, prohibition, condition and exact literal.</li><li>A meaning change, a factual fix or a new rule goes in a separate proposal, never inside a rewrite.</li><li>When the source is genuinely ambiguous, keep the ambiguity and report it to the owner.</li><li>An agent Markdown change reaches <code>main</code>, the main Git branch, only after user approval. The documentation stage of the <code>project-commit</code> workflow delivers such a change as a proposal.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Rewrite
 
-- Rewrite changes form only. Preserve every rule, permission, prohibition, condition and exact literal.
+- Rewrite without rule account changes form only. Preserve every rule, permission, prohibition, condition and exact literal.
 - Meaning change, factual fix or new rule: separate proposal, never inside rewrite.
 - Genuine ambiguity in source: keep; report to owner.
 - Agent Markdown change reaches `main` only after user approval. Documentation stage of `project-commit` delivers it as proposal.
 
 </code></pre></details>
 </section>
-<section class="twin-section" data-index="3" data-level="2" data-heading="Review gate">
+<section class="twin-section" data-index="5" data-level="2" data-heading="Review gate">
 <h2>Review gate</h2>
 <div class="plain"><p>A gate is a check that a change must pass before it is adopted.</p>
-<table><thead><tr><th>File</th><th>Gate before adoption</th></tr></thead><tbody><tr><td>Startup files and <code>Policies/</code></td><td>An independent rule-by-rule comparison with the previous version accounts for each rule. A fresh subagent (a newly launched helper agent) answers fixed decision questions from the new text only, and its answers match the answer key. The questions and the key are written from the previous text before the rewrite starts.</td></tr><tr><td>Other agent Markdown</td><td><code>tools/agent_markdown.py lint</code> is within budget. <code>tools/agent_markdown.py check</code>, the link checks and the owner interface checks pass.</td></tr></tbody></table>
-<ul><li>When a commit changes <code>SOUL.md</code>, <code>AGENTS.md</code> or <code>ROLE.md</code>, the same commit updates their SHA-256 bindings (the recorded fingerprints of those files) in <code>memory.yaml</code>, <code>ontology.yaml</code> and <code>ontology-advanced.yaml</code>, through the owners.</li><li>Role pairs, skill frontmatter, loader markers and tool-bound headings must pass the owner&#x27;s validation.</li><li>Apply the change through the file&#x27;s owner. A proposal alone grants no write.</li></ul></div>
+<table><thead><tr><th>File</th><th>Gate before adoption</th></tr></thead><tbody><tr><td>All agent Markdown</td><td><code>tools/agent_markdown.py lint</code> is within budget. <code>tools/agent_markdown.py check</code>, the link checks and the owner interface checks pass.</td></tr><tr><td>Startup files and <code>Policies/</code>, in addition</td><td>An independent rule-by-rule comparison with the previous version accounts for each rule. A fresh subagent (a newly launched helper agent) answers fixed decision questions from the new text only, and its answers match the answer key. The questions and the key are written from the previous text or from approved requirements before the rewrite starts.</td></tr></tbody></table>
+<ul><li><code>tools/agent_markdown.py lint</code> reports passages that are duplicated across files. Keep one copy, unless a validator (a program that checks files) requires the text in each file.</li><li>When a commit changes <code>SOUL.md</code>, <code>AGENTS.md</code> or <code>ROLE.md</code>, the same commit updates their SHA-256 bindings (the recorded fingerprints of those files) in <code>memory.yaml</code>, <code>ontology.yaml</code> and <code>ontology-advanced.yaml</code>, through the owners.</li><li>Role pairs, skill frontmatter, loader markers and tool-bound headings must pass the owner&#x27;s validation.</li><li>Apply the change through the file&#x27;s owner. A proposal alone grants no write.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Review gate
 
 | File | Gate before adoption |
 | --- | --- |
-| Startup files and `Policies/` | Independent rule-by-rule comparison with previous version accounts for each rule. Fresh subagent answers fixed decision questions from new text only; answers match answer key. Questions and key written from previous text before rewrite starts. |
-| Other agent Markdown | `tools/agent_markdown.py lint` within budget. `tools/agent_markdown.py check`, link checks and owner interface checks pass. |
+| All agent Markdown | `tools/agent_markdown.py lint` within budget. `tools/agent_markdown.py check`, link checks and owner interface checks pass. |
+| Startup files and `Policies/`, in addition | Independent rule-by-rule comparison with previous version accounts for each rule. Fresh subagent answers fixed decision questions from new text only; answers match answer key. Questions and key written from previous text or approved requirements before rewrite starts. |
 
+- `tools/agent_markdown.py lint` reports passages duplicated across files. Keep one copy, unless validator requires text in each file.
 - Commit changing `SOUL.md`, `AGENTS.md` or `ROLE.md`: same commit updates their SHA-256 bindings in `memory.yaml`, `ontology.yaml` and `ontology-advanced.yaml` through owners.
 - Role pairs, skill frontmatter, loader markers and tool-bound headings: pass owner validation.
 - Apply through file&#x27;s owner. Proposal alone grants no write.

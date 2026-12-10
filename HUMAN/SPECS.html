@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="SPECS.md">
-<meta name="sys4ai-twin-source-sha256" content="fd3a89db4b198b4481325d8782188e0a74b10db1b8d4f946655c82b3a92806bc">
-<meta name="sys4ai-twin-source-commit" content="a4b53c647a5791291deb7fd3302990dee34dfb8f">
+<meta name="sys4ai-twin-source-sha256" content="dfb62f4167715d9127f9a9c04a508eb4a292fc965ff3716cda86a3317caeec12">
+<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
 <title>SPECS.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../SPECS.md"><code>SPECS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>fd3a89db4b198b4481325d8782188e0a74b10db1b8d4f946655c82b3a92806bc</code>, commit <code>a4b53c647a5791291deb7fd3302990dee34dfb8f</code>.</p>
+<p>Source SHA-256 <code>dfb62f4167715d9127f9a9c04a508eb4a292fc965ff3716cda86a3317caeec12</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Æther-Flow project specifications">
@@ -65,7 +65,7 @@ Initialization is intended to establish operating capability; it does not establ
 </section>
 <section class="twin-section" data-index="1" data-level="2" data-heading="Required project duties">
 <h2>Required project duties</h2>
-<div class="plain"><p>Every reasoning role must read and apply the <a href="../Policies/physics-research.md">physics research policy</a> and the <a href="../Policies/physics-publication.md">publication policy</a> before its assigned work. Reasoning roles include the Director, the Task manager, general workers, solvers, reviewers, seniors, computational, editorial and build participants, and the Curator roles.</p>
+<div class="plain"><p>Before an assignment that produces, reviews or records scientific content or a manuscript, every reasoning role must read and apply the <a href="../Policies/physics-research.md">physics research policy</a> and the <a href="../Policies/physics-publication.md">publication policy</a>. Reasoning roles include the Director, the Task manager, general workers, solvers, reviewers, seniors, computational, editorial and build participants, and the Curator roles.</p>
 <p>Apply doctoral-level physics responsibilities suited to the assignment:</p>
 <ul><li>explicit objects, assumptions, conventions, units and dimensions where relevant;</li><li>supported deductions;</li><li>boundary and approximation conditions;</li><li>limiting checks;</li><li>claims calibrated to the evidence.</li></ul>
 <p>These are duties about how the work is performed. They are not claims that anyone holds an earned degree or credential. Deterministic tools, programs that follow fixed procedures, have no academic persona.</p>
@@ -74,7 +74,7 @@ Initialization is intended to establish operating capability; it does not establ
 <p>Use the <a href="../docs/physics-workflow.md">physics workflow</a> to prepare the exact boundaries of the question, the source, the research mode, the target and the handoff. Keep three concepts distinct: the physical source ontology (the Æther-Flow proposal about what physically exists), the separately adopted GR benchmark, and the Sys4AI ontology software (the project&#x27;s tool for recording terms and their relationships). No operational configuration may silently add physical laws.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Required project duties
 
-Every reasoning role must read and apply [physics research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md) before assigned work.
+Before assignment that produces, reviews or records scientific content or manuscript, every reasoning role must read and apply [physics research policy](Policies/physics-research.md) and [publication policy](Policies/physics-publication.md).
 Reasoning roles include Director, Task manager, general workers, solvers, reviewers, seniors, computational/editorial/build participants and Curator roles.
 Apply doctoral-level physics responsibilities appropriate to assignment: explicit objects, assumptions, conventions, units and dimensions where relevant, supported deductions, boundary and approximation conditions, limiting checks and claims calibrated to evidence.
 These are performance duties, not claims of earned credentials.
@@ -231,14 +231,14 @@ Any later necessary exclusion change needs its exact project-local scope and rev
 </section>
 <section class="twin-section" data-index="9" data-level="2" data-heading="Task and role storage">
 <h2>Task and role storage</h2>
-<div class="plain"><p>The Task helper preserves the schema-1 history (records in version 1 of the Task format) and adds a versioned orchestration extension for records where it is enabled. Task state, role definitions, native execution (the agents the platform actually runs) and the lifecycles of managed documents stay separate. For the role definition files, their location, the role index and when a role&#x27;s pair of files is eligible, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>.</p>
+<div class="plain"><p>The Task helper preserves the schema-1 history (records in version 1 of the Task format) and adds a versioned orchestration extension for records where it is enabled. Task state, role definitions, native execution (the agents the platform actually runs) and the lifecycles of managed documents stay separate. For the role definition files, their location, the role index and when a role&#x27;s pair of files is eligible, see the <a href="../.agents/skills/manage-subagent-roles/SKILL.md">role skill</a>.</p>
 <p>The helper that changes roles uses POSIX advisory locking from the Python standard library, a file lock that cooperating programs respect. Hosts that do not support it must report the missing capability rather than bypass it. Orchestration requires no database, queue service, memory or ontology backend, or new production package.</p>
 <p>Use the installed Task and role contracts for current commands, exact writer and version checks, index repair, selected legacy transition and recovery. The initializer&#x27;s starter data excludes native handles, live execution and runtime receipts for role transitions. Existing customized projects require their own reviewed adoption; registration and read-only inspection do not migrate them.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task and role storage
 
 Task helper preserves schema-1 history and adds versioned orchestration extension for enabled records.
 Task state, role definitions, native execution and managed document lifecycles stay separate.
-Role definition files, location, index and pair eligibility: [AGENTS.md](AGENTS.md#task-system-workflow).
+Role definition files, location, index and pair eligibility: [role skill](.agents/skills/manage-subagent-roles/SKILL.md).
 Role mutation helper uses Python standard-library POSIX advisory locking; unsupported hosts must report missing capability rather than bypass it.
 Orchestration requires no database, queue service, memory/ontology backend or new production package.
 

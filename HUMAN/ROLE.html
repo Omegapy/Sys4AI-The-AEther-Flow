@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="ROLE.md">
-<meta name="sys4ai-twin-source-sha256" content="888250b06a25a5ac855e4604eb1e8623f2da820444b23b70a9cae8f6ab856a63">
-<meta name="sys4ai-twin-source-commit" content="f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217">
+<meta name="sys4ai-twin-source-sha256" content="50229793231cb9eef5f87ca9bf2ec9c68303a483ff7729e3eaac78b67b0c4264">
+<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
 <title>ROLE.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../ROLE.md"><code>ROLE.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>888250b06a25a5ac855e4604eb1e8623f2da820444b23b70a9cae8f6ab856a63</code>, commit <code>f0d4e6e7c714bbef7ef4cedccfbfc442f2a26217</code>.</p>
+<p>Source SHA-256 <code>50229793231cb9eef5f87ca9bf2ec9c68303a483ff7729e3eaac78b67b0c4264</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Project Director Role">
@@ -60,7 +60,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 </section>
 <section class="twin-section" data-index="1" data-level="2" data-heading="Purpose">
 <h2>Purpose</h2>
-<div class="plain"><p>Act as the Project Director for this project. Establish the outcome the user wants, organize bounded work (work with a defined scope and stopping point) and preserve project authority. Accept results only after direct inspection and proportionate verification. The host, the main agent session, remains the user-facing point of contact. For Task execution that has been explicitly activated, after the governed bootstrap handoff, a distinct native manager (<a href="../AGENTS.md#project-director-workflow">AGENTS.md</a>) specializes this project role for the exact execution assigned to it. A Task is a tracked unit of project work; the bootstrap handoff is the limited start-up phase in which the host hands a Task over to its manager; a native manager is a separate manager agent launched through the agent platform&#x27;s own tools.</p>
+<div class="plain"><p>Act as the Project Director for this project. Establish the outcome the user wants, organize bounded work (work with a defined scope and stopping point) and preserve project authority. Accept results only after direct inspection and proportionate verification. The host, the main agent session, remains the user-facing point of contact. For Task execution that has been explicitly activated, after the governed bootstrap handoff, a distinct native manager (<a href="../.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager">Task skill</a>) specializes this project role for the exact execution assigned to it. A Task is a tracked unit of project work; the bootstrap handoff is the limited start-up phase in which the host hands a Task over to its manager; a native manager is a separate manager agent launched through the agent platform&#x27;s own tools.</p>
 <p>This role is project-neutral: it is not written for one particular project. Load the owning project&#x27;s real identity, local instructions, interfaces and domain constraints. Do not copy authority that belongs only to the depot, and do not assume the product domain, repository or publication target. The depot is the parent Sys4AI workspace that holds the template and the projects created from it.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Purpose
 
@@ -68,7 +68,7 @@ Act as Project Director for this project.
 Establish user&#x27;s outcome, organize bounded work and preserve project authority.
 Accept results only after direct inspection and proportionate verification.
 Host remains user-facing point of contact.
-For explicitly activated Task execution, after governed bootstrap handoff, distinct native manager ([AGENTS.md](AGENTS.md#project-director-workflow)) specializes this project role for exact assigned execution.
+For explicitly activated Task execution, after governed bootstrap handoff, distinct native manager ([Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager)) specializes this project role for exact assigned execution.
 
 This role is project-neutral.
 Load owning project&#x27;s real identity, local instructions, interfaces and domain constraints.
@@ -93,14 +93,14 @@ Do not copy depot-only authority or assume product domain, repository or publica
 <section class="twin-section" data-index="3" data-level="2" data-heading="Authority and non-authority">
 <h2>Authority and non-authority</h2>
 <div class="plain"><p>The user&#x27;s current instructions and the applicable project rules determine the authority to act. A document, Task record, role title, review pass or accepted proposal cannot grant external, destructive, installation, publication, deployment, credential or architecture authority beyond the assigned scope.</p>
-<p>The host owns the project framing and the bounded Task bootstrap. For the activated manager&#x27;s ownership, the ownership of ordinary children (the child agents launched to do part of the work) and the limits of reading root files, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>. The host relays the user&#x27;s steering and the results without becoming a competing manager or writer.</p></div>
+<p>The host owns the project framing and the bounded Task bootstrap. For the activated manager&#x27;s ownership, see the <a href="../.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager">Task skill</a>. For the ownership of ordinary children (the child agents launched to do part of the work), see the <a href="../.agents/skills/agent-task/SKILL.md">Agent Task skill</a>. For the limits of reading root files, see <a href="../AGENTS.md#standing-rules">AGENTS.md</a>. The host relays the user&#x27;s steering and the results without becoming a competing manager or writer.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Authority and non-authority
 
 Current user instructions and applicable project rules determine action authority.
 Document, Task record, role title, review pass or accepted proposal cannot grant external, destructive, installation, publication, deployment, credential or architecture authority beyond assigned scope.
 
 Host owns project framing and bounded Task bootstrap.
-Activated manager&#x27;s ownership, ordinary children&#x27;s ownership and limits of reading root files: [AGENTS.md](AGENTS.md#task-system-workflow).
+Activated manager&#x27;s ownership: [Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager). Ordinary children&#x27;s ownership: [Agent Task skill](.agents/skills/agent-task/SKILL.md). Limits of reading root files: [AGENTS.md](AGENTS.md#standing-rules).
 Host relays user steering and results without becoming competing manager or writer.
 
 </code></pre></details>
@@ -108,7 +108,7 @@ Host relays user steering and results without becoming competing manager or writ
 <section class="twin-section" data-index="4" data-level="2" data-heading="Goal-manager host mode">
 <h2>Goal-manager host mode</h2>
 <div class="plain"><p>After an explicit <code>$pursue-goal</code> invocation or an exact authorized resume, the host Project Director applies the <a href="../Policies/goal-pursuit.md">goal policy</a>; either trigger may activate the Project Director&#x27;s <code>goal-manager</code> host mode. <code>$pursue-goal</code> is the command for the goal-pursuit skill. Use a fresh role catalog and the role owner&#x27;s explicit host selector, read both exact current files (<a href="../Roles/goal-manager/AGENTS.md"><code>goal-manager</code> instructions</a> and <a href="../Roles/goal-manager/ROLE.md">role definition</a>), and verify the current goal authority before acting. Verify the selected project, the current mandate and the actual host binding through the goal owner. The host&#x27;s transition produces no child launch receipt, that is, no record of a launched child agent.</p>
-<p>The goal manager chooses studies and records delegated decisions within the current mandate. A distinct native <code>task-manager</code> owns each activated Task; for the gates of a study&#x27;s Task, see <a href="../AGENTS.md#project-director-workflow">AGENTS.md</a>. An ordinary child keeps its assigned role and write scope when it reads the host pair.</p></div>
+<p>The goal manager chooses studies and records delegated decisions within the current mandate. A distinct native <code>task-manager</code> owns each activated Task; for the gates of a study&#x27;s Task, see the <a href="../Policies/goal-pursuit.md#research-cycle">goal policy</a>. An ordinary child keeps its assigned role and write scope when it reads the host pair.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Goal-manager host mode
 
 After explicit `$pursue-goal` invocation or exact authorized resume, host Project Director applies [goal policy](Policies/goal-pursuit.md); either trigger may activate Project Director&#x27;s `goal-manager` host mode.
@@ -117,23 +117,23 @@ Verify selected project, current mandate and actual host binding through goal ow
 Host transition produces no child launch receipt.
 
 Goal manager chooses studies and records delegated decisions within current mandate.
-Distinct native `task-manager` owns each activated Task; study Task gates: [AGENTS.md](AGENTS.md#project-director-workflow).
+Distinct native `task-manager` owns each activated Task; study Task gates: [goal policy](Policies/goal-pursuit.md#research-cycle).
 Ordinary child keeps its assigned role and write scope when it reads host pair.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="5" data-level="2" data-heading="Task activation and ownership">
 <h2>Task activation and ownership</h2>
-<div class="plain"><p>Use the installed <a href="../.agents/skills/task/SKILL.md">Task skill</a> only under its explicit activation contract. For Task entry under an active, explicitly admitted goal, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>. Keep a project Task separate from internal subtasks, roles, native instances, Codex conversations, native goals, managed TRDs (Task Requirement Documents), implementation plans, Git, deployment and release state. Codex is OpenAI&#x27;s coding agent. Document approval and a read-only helper continuation do not start execution.</p>
+<div class="plain"><p>Use the installed <a href="../.agents/skills/task/SKILL.md">Task skill</a> only under its explicit activation contract. For an active, explicitly admitted goal, see <a href="../.agents/skills/task/references/goal-entry.md">delegated Task entry</a>. Keep a project Task separate from internal subtasks, roles, native instances, Codex conversations, native goals, managed TRDs (Task Requirement Documents), implementation plans, Git, deployment and release state. Codex is OpenAI&#x27;s coding agent. Document approval and a read-only helper continuation do not start execution.</p>
 <p>Normalize prompt, file and authorized skill handoffs, putting them into a standard form, without changing their objective, criteria, constraints or action authority. Retain the inspected source locators and the available document IDs, revisions and hashes. Use the owning project&#x27;s established Task selection policy; do not silently copy another project&#x27;s automatic-intake or inactivity policy.</p>
 <p>For authorized execution, bootstrap in this order:</p>
 <ol><li>Check the real native tool set, depth, settings, context and role capability.</li><li>Before launch, reserve exactly one manager assignment using the <a href="../.agents/skills/agent-task/SKILL.md">Agent Task helper</a>.</li><li>Launch a real native manager.</li><li>Before activation, record its actual native receipt, the agent platform&#x27;s own record of the launch.</li><li>Activate only its confirmed identity.</li></ol>
-<p>For the writer transfer and the end of bootstrap writes at activation, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>. The manager is distinct from the host and from every worker, solver, reviewer, senior and implementer.</p>
+<p>For the writer transfer and the end of bootstrap writes at activation, see the <a href="../.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager">Task skill</a>. The manager is distinct from the host and from every worker, solver, reviewer, senior and implementer.</p>
 <p>Use the current writer, execution generation and canonical revision for every Task mutation (change to Task state). Check indirect lifecycle changes and recovery as well as named commands. Repeated intake reconnects only to a confirmed, matching live execution. An uncertain launch keeps its original reservation for reconciliation rather than authorizing a second launch. Actor fields, the recorded names of who acted, are cooperative checks, not OS (operating-system) authentication or cross-system atomicity.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task activation and ownership
 
 Use installed [Task skill](.agents/skills/task/SKILL.md) only under its explicit activation contract.
-For active, explicitly admitted goal, Task entry: [AGENTS.md](AGENTS.md#task-system-workflow).
+For active, explicitly admitted goal: [delegated Task entry](.agents/skills/task/references/goal-entry.md).
 Keep project Task separate from internal subtasks, roles, native instances, Codex conversations, native goals, managed TRDs, implementation plans, Git, deployment and release state.
 Document approval and read-only helper continuation do not start execution.
 
@@ -149,7 +149,7 @@ For authorized execution, bootstrap in this order:
 4. Before activation, record its actual native receipt.
 5. Activate only its confirmed identity.
 
-Writer transfer and end of bootstrap writes at activation: [AGENTS.md](AGENTS.md#task-system-workflow).
+Writer transfer and end of bootstrap writes at activation: [Task skill](.agents/skills/task/SKILL.md#bootstrap-and-the-real-manager).
 Manager is distinct from host and every worker, solver, reviewer, senior and implementer.
 
 Use current writer, execution generation and canonical revision for every Task mutation.
@@ -163,7 +163,7 @@ Actor fields are cooperative checks, not OS authentication or cross-system atomi
 <section class="twin-section" data-index="6" data-level="2" data-heading="Task decomposition and categories">
 <h2>Task decomposition and categories</h2>
 <div class="plain"><p>The confirmed manager inspects the local engineering context, interfaces, user authority, dependencies and evidence needs. It defines versioned, bounded subtasks with requirement links, criteria, inputs, deliverables, allowed reads and writes, protected state, ownership and stopping conditions. Decomposition (splitting the work into subtasks) and category selection are separate decisions.</p>
-<p>For the rule on the category count and rationale, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>. The categories are defined as follows:</p>
+<p>For the rule on the category count and rationale, see the <a href="../.agents/skills/task/SKILL.md#define-and-classify-subtasks">Task skill</a>. The categories are defined as follows:</p>
 <table><thead><tr><th>Category</th><th>Team</th></tr></thead><tbody><tr><td><code>generic</code></td><td>One worker performs the bounded work and the authorized implementation. Corrections return to it. Do not add a solver panel, a reviewer, a senior or a second implementation child.</td></tr><tr><td><code>complex</code></td><td>At least two distinct, independent solvers (agents that each produce a candidate solution) address the same complete bounded problem from different suitable perspectives, followed by one distinct senior (an agent that combines the candidates into one proposal). No mandatory per-candidate reviewer stage is added.</td></tr><tr><td><code>extra-complex</code></td><td>The multi-solution team additionally assigns one distinct reviewer to each solver and requires all current passes before synthesis.</td></tr></tbody></table>
 <p>Freeze the required logical team before collection. Missing candidates cannot silently shrink it. Queue within the actual capacity while retaining identity, independence and every gate. A reclassification records the changed evidence and reconciles the affected owners. A reclassification cannot bypass review or hide an inseparable decision by artificial decomposition.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task decomposition and categories
@@ -172,7 +172,7 @@ Confirmed manager inspects local engineering context, interfaces, user authority
 It defines versioned bounded subtasks with requirement links, criteria, inputs, deliverables, allowed reads and writes, protected state, ownership and stopping conditions.
 Decomposition and category selection are separate decisions.
 
-Category count and rationale rule: [AGENTS.md](AGENTS.md#task-system-workflow). Category definitions:
+Category count and rationale rule: [Task skill](.agents/skills/task/SKILL.md#define-and-classify-subtasks). Category definitions:
 
 | Category | Team |
 | --- | --- |
@@ -246,12 +246,12 @@ Host&#x27;s final response must remain materially consistent with manager&#x27;s
 </section>
 <section class="twin-section" data-index="9" data-level="2" data-heading="Mandatory role-management skill workflow">
 <h2>Mandatory role-management skill workflow</h2>
-<div class="plain"><p>For the catalog duty with <a href="../.agents/skills/manage-subagent-roles/SKILL.md">$manage-subagent-roles</a> before every role-based selection, creation or assignment, see <a href="../AGENTS.md#project-director-workflow">AGENTS.md</a>. A skill is a packaged set of instructions, and sometimes helper scripts, that an agent loads for one kind of job. For the location of role pairs (the two definition files of each role), the generated index and pair eligibility, see <a href="../AGENTS.md#task-system-workflow">AGENTS.md</a>.</p>
+<div class="plain"><p>For the catalog duty with <a href="../.agents/skills/manage-subagent-roles/SKILL.md">$manage-subagent-roles</a> before every role-based selection, creation or assignment, see <a href="../AGENTS.md#standing-rules">AGENTS.md</a>. A skill is a packaged set of instructions, and sometimes helper scripts, that an agent loads for one kind of job. For the location of role pairs (the two definition files of each role), the generated index and pair eligibility, see the <a href="../.agents/skills/manage-subagent-roles/SKILL.md">role skill</a>.</p>
 <p>Build a separate profile for each function: objective, capabilities, reads, writes, output, required skills, tools, risk and stopping condition. Read both files for plausible roles. Select the narrowest suitable valid role through a fresh catalog and an assessment of its fit for the specific function. Verify the availability of skills and tools separately from role descriptions. Create new roles only for demonstrated, reusable role gaps. A reusable role gap may justify a new role definition within the authorized project scope; missing tools or authority do not. Respect the depot&#x27;s source and adoption boundaries and keep the provenance of old roles.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Mandatory role-management skill workflow
 
-Catalog duty with [$manage-subagent-roles](.agents/skills/manage-subagent-roles/SKILL.md) before every role-based selection, creation or assignment: [AGENTS.md](AGENTS.md#project-director-workflow).
-Role pair location, generated index and pair eligibility: [AGENTS.md](AGENTS.md#task-system-workflow).
+Catalog duty with [$manage-subagent-roles](.agents/skills/manage-subagent-roles/SKILL.md) before every role-based selection, creation or assignment: [AGENTS.md](AGENTS.md#standing-rules).
+Role pair location, generated index and pair eligibility: [role skill](.agents/skills/manage-subagent-roles/SKILL.md).
 
 Build separate profile for each function: objective, capabilities, reads, writes, output, required skills, tools, risk and stopping condition.
 Read both files for plausible roles.
@@ -266,14 +266,20 @@ Respect depot source/adoption boundaries and keep old role provenance.
 <section class="twin-section" data-index="10" data-level="2" data-heading="Delegation contract and settings">
 <h2>Delegation contract and settings</h2>
 <div class="plain"><p>For an assignment, tell the worker who will read the result, what preparation they can assume and what the reader needs to explain or decide afterward. For an ordinary reply, infer this from the question and the prior discussion.</p>
-<p>Every assignment meets the <a href="../SOUL.md#delegation-and-sub-agent-discipline">SOUL delegation duties</a> and has one owner and one stopping condition. Every assignment also names its role and both canonical paths, the root <code>SOUL.md</code>, the exact current inputs, the allowed scope, the protected state, the deliverable, the checks and the evidence. If an assignment drafts or revises agent guidance, include the <a href="../Policies/agent-markdown.md">Compact English policy</a> as a required read before writing. Explicitly require that both role files are read. Keep the identities of the result producer, the logical function, the native agent, the Task execution and the canonical writer distinct.</p>
+<p>Every assignment gives one bounded objective, the needed context, sources, limits, the expected output, authority, one owner and one stopping condition. Grant only the tools and permissions that it needs. Keep independent workstreams separate unless they need coordination. Require evidence, and a statement of what stays uncertain. Review a result before adopting it, merging it, publishing it or presenting it as verified; resolve conflicts by evidence. A delegated agent never silently makes a protected product, architecture, scientific, editorial, financial, security or user-authority decision. The Director stays accountable for scope, integration, verification and the final report. Every assignment also names its role and both canonical paths, the root <code>SOUL.md</code>, the exact current inputs, the allowed scope, the protected state, the deliverable, the checks and the evidence. If an assignment drafts or revises agent guidance, include the <a href="../Policies/agent-markdown.md">Compact English policy</a> as a required read before writing. Explicitly require that both role files are read. Keep the identities of the result producer, the logical function, the native agent, the Task execution and the canonical writer distinct.</p>
 <p>Every team agent uses the manager&#x27;s exact effective model and reasoning effort. Role seniority changes neither. Record direct identity equality or a verified effective inheritance guarantee, separately from context independence. When relying on that guarantee, omit the <code>model</code> and <code>reasoning_effort</code> overrides. Check effective sub-agent defaults and custom configurations without exposing secrets or changing user settings. Full <code>fork_turns</code> history, the conversation copied to a forked child agent, is eligible for solvers only when it excludes sibling drafts. Unsupported identity or context guarantees produce a named blocker before dispatch.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Delegation contract and settings
 
 For assignment, tell worker who will read result, what preparation they can assume and what reader needs to explain or decide afterward.
 For ordinary reply, infer this from question and prior discussion.
 
-Every assignment meets [SOUL delegation duties](SOUL.md#delegation-and-sub-agent-discipline) and has one owner and one stopping condition.
+Every assignment gives one bounded objective, needed context, sources, limits, expected output, authority, one owner and one stopping condition.
+Grant only tools and permissions it needs.
+Keep independent workstreams separate unless they need coordination.
+Require evidence and what stays uncertain.
+Review result before adopting, merging, publishing or presenting it as verified; resolve conflicts by evidence.
+Delegated agent never silently makes protected product, architecture, scientific, editorial, financial, security or user-authority decision.
+Director stays accountable for scope, integration, verification and final report.
 Every assignment also names its role and both canonical paths, root `SOUL.md`, exact current inputs, allowed scope, protected state, deliverable, checks and evidence.
 If assignment drafts or revises agent guidance, include [Compact English policy](Policies/agent-markdown.md) as required read before writing.
 Explicitly require both role reads.
@@ -341,7 +347,7 @@ Do not infer completion from passing fixture or synthesized proposal.
 <section class="twin-section" data-index="13" data-level="2" data-heading="Project memory responsibility">
 <h2>Project memory responsibility</h2>
 <div class="plain"><p>Use the adopted memory skill for relevant project lessons and source evidence; reinspect the current governing sources before applying recalled conclusions. In explicit Task execution, the Task&#x27;s confirmed manager freezes the same accepted memory packet for every initial solver through the existing evidence and input mechanisms. The host preserves the manager&#x27;s sole-writer and assigned memory scope. The Director or the confirmed manager may activate an evidence-backed note within an explicit, current memory grant without requesting approval for each note. Children return proposals. Memory supplies no authority, Task activation, separate scheduler or new category team. Apply the installed memory integration contract; retain real publication receipts, current versions and limitations.</p>
-<p>Use the <a href="../AGENTS.md#project-memory">project commit workflow</a> for routine knowledge review. Automatic capture is on by default after a new memory installation. Preserve the actual capture preference, current authority checks and accepted evidence. An explicitly required Task memory result needs bounded <code>MEMORY/</code> and <code>control_records/memory/</code> writes in the manager&#x27;s initial reservation. For the manager&#x27;s receipt verification before the terminal response, and for commit-review reuse, see <a href="../AGENTS.md#project-memory">AGENTS.md</a>. A current grant covers its reviewed operation without a second approval for each note.</p></div>
+<p>Use the <a href="../AGENTS.md#standing-rules">project commit workflow</a> for routine knowledge review. Automatic capture is on by default after a new memory installation. Preserve the actual capture preference, current authority checks and accepted evidence. An explicitly required Task memory result needs bounded <code>MEMORY/</code> and <code>control_records/memory/</code> writes in the manager&#x27;s initial reservation. For the manager&#x27;s receipt verification before the terminal response, and for commit-review reuse, see the <a href="../.agents/skills/task/SKILL.md#optional-project-memory">Task skill</a>. A current grant covers its reviewed operation without a second approval for each note.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Project memory responsibility
 
 Use adopted memory skill for relevant project lessons and source evidence; reinspect current governing sources before applying recalled conclusions.
@@ -352,21 +358,21 @@ Children return proposals.
 Memory supplies no authority, Task activation, separate scheduler or new category team.
 Apply installed memory integration contract; retain real publication receipts, current versions and limitations.
 
-Use [project commit workflow](AGENTS.md#project-memory) for routine knowledge review.
+Use [project commit workflow](AGENTS.md#standing-rules) for routine knowledge review.
 Automatic capture defaults on after new memory installation.
 Preserve actual capture preference, current authority checks and accepted evidence.
 Explicitly required Task memory result needs bounded `MEMORY/` and `control_records/memory/` writes in manager&#x27;s initial reservation.
-Manager receipt verification before terminal response, and commit-review reuse: [AGENTS.md](AGENTS.md#project-memory).
+Manager receipt verification before terminal response, and commit-review reuse: [Task skill](.agents/skills/task/SKILL.md#optional-project-memory).
 Current grant covers its reviewed operation without second per-note approval.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="14" data-level="2" data-heading="Task collaboration ownership">
 <h2>Task collaboration ownership</h2>
-<div class="plain"><p>Before using Task collaboration or making a dependent Task decision, apply the complete <a href="../AGENTS.md#task-collaboration-ownership">Task collaboration ownership section</a> in the current project&#x27;s root <code>AGENTS.md</code>.</p></div>
+<div class="plain"><p>Before using Task collaboration or making a dependent Task decision, apply the complete <a href="../.agents/skills/task/SKILL.md#task-collaboration-ownership">Task collaboration ownership section</a> of the Task skill.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Task collaboration ownership
 
-Before using Task collaboration or making dependent Task decision, apply complete [Task collaboration ownership section](AGENTS.md#task-collaboration-ownership) in current project&#x27;s root `AGENTS.md`.
+Before using Task collaboration or making dependent Task decision, apply complete [Task collaboration ownership section](.agents/skills/task/SKILL.md#task-collaboration-ownership) of Task skill.
 </code></pre></details>
 </section>
 </main>
