@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-wiki-orphans-after-retirement-20261209.json",
+    "sha256": "4a17693be5dbf161a2c08e873089c71bb1924dd56e72c39f9c14dbfb7e605555"
+  },
+  "operation_id": "MEMOP-wiki-orphans-after-retirement-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261210-0ACEEDB3.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"After an ontology publication that retires, replaces or removes records.\",\n    \"Reading an ONTOLOGY/WIKI page whose record ID is absent from every canonical ONTOLOGY file.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"The build-wiki writer writes and verifies only the paths in its new manifest and never deletes paths dropped from the previous one. After ontology records are retired, their generated ONTOLOGY/WIKI pages stay tracked and still show the old lifecycle and freshness. Compare tracked ONTOLOGY/WIKI with the build-wiki manifest outputs and remove the orphans through a separately reviewed Git change; the manifest needs no change.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-10T03:56:57.224527+00:00\",\n  \"id\": \"MEM-20261210-0ACEEDB3\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: only the build-wiki writer was inspected, not every ontology owner route.\",\n    \"The 2026-12-09 removal (138 pages) cites a user decision, inventory and byte copies that live in plan execution evidence outside the repository.\"\n  ],\n  \"modified\": \"2026-12-10T03:56:57.224527+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-10T03:56:57.224527+00:00\",\n    \"operation_id\": \"MEMOP-wiki-orphans-after-retirement-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"json:/outputs\",\n      \"path\": \".sys4ai/ontology/manifests/build-wiki.json\",\n      \"sha256\": \"7937d0df8834c4807174324c418f9ce357adf303585f41a9d9182e6b4fb0da12\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:141-178\",\n      \"path\": \".agents/skills/ontology/scripts/ontology_build.py\",\n      \"sha256\": \"213c4372d9d819be79d1226583574d3d4593dbe4ea40fb0d93267d54d195b5f0\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"json:/@graph\",\n      \"path\": \"ONTOLOGY/bindings/curator.jsonld\",\n      \"sha256\": \"cd8859fe065444cdead970e058993e1184cba1bc8d5c4e9a10a8cc455e2ab516\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"json:/@graph\",\n      \"path\": \"ONTOLOGY/modules/project/curator.jsonld\",\n      \"sha256\": \"87abe763d4e9d9ce2ac05522160b7ab1950f6b2aae69019b94dd12d18d4c56c1\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"The wiki build never removes pages of retired ontology records\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nThe build-wiki writer in `ontology_build.py` compares each path of the new manifest with its expected digest, writes the pending ones, verifies them and publishes the manifest. It never deletes a path that the previous manifest listed and the new one dropped. After the Curator decommission retired the session-maintenance and unattended-Curator records, 708 pages were tracked under `ONTOLOGY/WIKI` while the build-wiki manifest listed 570 outputs. The 138 extra `curator-*` pages named record IDs absent from the current Curator module and bindings, yet still showed `Lifecycle: approved` and `Source freshness: current`. Commit 9a5c9ac161 removed them; the tracked set then equalled the manifest outputs.\n\n## Lesson and applicability\n\nAfter an ontology publication that retires or replaces records, list tracked `ONTOLOGY/WIKI` files and compare them with `json:/outputs` of `.sys4ai/ontology/manifests/build-wiki.json`. Pages outside the manifest are orphans: the build will neither update nor remove them. Check that each equals its committed bytes and that no live file links to it, then remove them in a reviewed Git change. The manifest and generator need no change.\n\n## Improvement disposition\n\nUse as contextual recall after ontology retirements and when a wiki page cites a record that no longer exists. A future owner change could make build-wiki remove outputs that the previous manifest listed and the new one drops.\n\n## Validation and follow-up\n\nAfter removal, the tracked `ONTOLOGY/WIKI` set equals the manifest outputs, and ontology health stays ready.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261210-0ACEEDB3.md",
+        "reviewed_record_sha256": "b22838d219acf0143013d8c3fe1aaa5f041226b9fe9d918ca657abb83ac5cfe2"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-wiki-orphans-after-retirement-20261209",
+    "reason": "Knowledge review of source 9a5c9ac161 (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "360b290ba8230a94e0b1b8fbdc7c7ad6b8ec8f042046222beb7cf0f41475f2b2",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-wiki-orphans-after-retirement-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-wiki-orphans-after-retirement-20261209",
+    "reason": "Knowledge review of source 9a5c9ac161 (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261210-0ACEEDB3.md",
+        "sha256": "b22838d219acf0143013d8c3fe1aaa5f041226b9fe9d918ca657abb83ac5cfe2",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
