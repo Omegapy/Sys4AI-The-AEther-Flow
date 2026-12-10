@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/task/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="fa4b43cf423d7594f3aecb26f58f37429f8ff0ee6304629849fc3899881561dd">
-<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
+<meta name="sys4ai-twin-source-sha256" content="e2671f4db6be2b8423e7cbff0ac664512463c6fb9f7a1147f3f6c370f8a24709">
+<meta name="sys4ai-twin-source-commit" content="17fe92fba499bc4756bce8255525dae23744844f">
 <title>.agents/skills/task/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/task/SKILL.md"><code>.agents/skills/task/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>fa4b43cf423d7594f3aecb26f58f37429f8ff0ee6304629849fc3899881561dd</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
+<p>Source SHA-256 <code>e2671f4db6be2b8423e7cbff0ac664512463c6fb9f7a1147f3f6c370f8a24709</code>, commit <code>17fe92fba499bc4756bce8255525dae23744844f</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -117,9 +117,9 @@ Do not silently propagate either policy across projects.
 <h2>Bootstrap and the real manager</h2>
 <div class="plain"><p>For a cycle under an active project goal that was explicitly invoked, read the <a href="../../../.agents/skills/task/references/goal-entry.md">delegated Task entry</a> before reserving a decision or creating a Task. The goal manager handles bootstrap (the setup period before a Task&#x27;s manager takes over) through the existing Task owner, and its writes end when activation is confirmed.</p>
 <p>For authorized execution, use a Task created with <code>orchestration_enabled: true</code> and the <a href="../../../.agents/skills/agent-task/references/orchestration-contract.md">orchestration contract</a>. Historical schema-1 records stay readable; upgrade only an explicitly selected record, under the helper&#x27;s reviewed upgrade procedure.</p>
-<p>The host (the main agent running the session) performs a bounded bootstrap. It checks the current native capability, the effective inheritance of model and reasoning effort, the availability of roles and the project&#x27;s authority. Then it uses <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md">Manage Sub-Agent Roles</a> to select a suitable saved manager definition. Reserve exactly one manager assignment before launch. Spawn a real native manager that is distinct from the host, record the actual receipt (the host platform&#x27;s proof of the launch), require explicit reads of the role files and activate the exact assignment. Never work out a native ID from a role name, and never fabricate a launch receipt.</p>
+<p>The host (the main agent running the session) performs a bounded bootstrap. It checks the current native capability, the effective inheritance of model and reasoning effort, the availability of roles and the project&#x27;s authority. Then it uses <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md">Manage Sub-Agent Roles</a> to select a suitable saved manager definition. Reserve exactly one manager assignment before launch. Spawn a real native manager that is distinct from the host and from every worker, solver, reviewer, senior and implementer, record the actual receipt (the host platform&#x27;s proof of the launch), require explicit reads of the role files and activate the exact assignment. Never work out a native ID from a role name, and never fabricate a launch receipt.</p>
 <p>Activation transfers the role of canonical writer to that manager and ends the bootstrap&#x27;s authority to write. The host passes on the user&#x27;s steering and the manager&#x27;s accepted result, without managing at the same time. Repeated intake reconnects only to a confirmed matching live execution. An uncertain launch is reconciled against its original reservation; it never authorizes a second launch made blindly.</p>
-<p>The confirmed manager acts as the owning project&#x27;s Project Director for the execution assigned to it. The confirmed manager owns Task execution, canonical Task state, decomposition (splitting the work into subtasks), assignment, acceptance, completion checks, integration and the final Task Response. Reading root guidance alone does not promote any ordinary child agent to manager or writer. Use the current actor, generation and revision checks for every change, including lifecycle changes requested through other routes.</p></div>
+<p>The confirmed manager acts as the owning project&#x27;s Project Director for the execution assigned to it. The confirmed manager owns Task execution, canonical Task state, decomposition (splitting the work into subtasks), assignment, acceptance, completion checks, integration and the final Task Response. Reading root guidance alone does not promote any ordinary child agent to manager or writer. Use the current actor, generation and revision checks for every change, including recovery and lifecycle changes requested through other routes. Actor fields, the recorded names of who acted, are cooperative checks, not OS (operating-system) authentication or cross-system atomicity (a guarantee that a change takes effect in every system or in none).</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Bootstrap and the real manager
 
 For cycle under active, explicitly invoked project goal, read [delegated Task entry](references/goal-entry.md) before reserving decision or creating Task.
@@ -131,7 +131,7 @@ Historical schema-1 records remain readable; upgrade only explicitly selected re
 Host performs bounded bootstrap.
 It checks current native capability, effective model/effort inheritance, role availability and project authority, then uses [Manage Sub-Agent Roles](../manage-subagent-roles/SKILL.md) to select suitable persisted manager definition.
 Reserve exactly one manager assignment before launch.
-Spawn a real native manager distinct from the host, record actual receipt, require explicit role reads and activate exact assignment.
+Spawn a real native manager distinct from the host and from every worker, solver, reviewer, senior and implementer, record actual receipt, require explicit role reads and activate exact assignment.
 Never infer native ID from role name or fabricate launch receipt.
 
 Activation transfers canonical writer to that manager and ends bootstrap write authority.
@@ -142,20 +142,22 @@ Uncertain launch is reconciled against its original reservation; it never author
 Confirmed manager acts as owning project&#x27;s Project Director for assigned execution.
 Confirmed manager owns Task execution, canonical Task state, decomposition, assignment, acceptance, completion checks, integration and final Task Response.
 Reading root guidance alone does not promote any ordinary child to manager or writer.
-Use current actor/generation and revision checks for every mutation, including lifecycle changes requested through other routes.
+Use current actor/generation and revision checks for every mutation, including recovery and lifecycle changes requested through other routes.
+Actor fields are cooperative checks, not OS authentication or cross-system atomicity.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="4" data-level="2" data-heading="Define and classify subtasks">
 <h2>Define and classify subtasks</h2>
-<div class="plain"><p>Inspect the project&#x27;s context, interfaces, permissions and requirements for what must be preserved. Break the main objective into parts only where a bounded piece of work has a coherent scope and dependencies. Each subtask that can be executed has its own versioned complete baseline, links to requirements, deliverables, criteria, dependencies, authorized read and write scope, accountable owner and stopping condition.</p>
+<div class="plain"><p>Inspect the project&#x27;s context, interfaces, permissions and requirements for what must be preserved. Break the main objective into parts only where a bounded piece of work has a coherent scope and dependencies. This breaking into parts (decomposition) and the choice of a category are separate decisions. Each subtask that can be executed has its own versioned complete baseline, links to requirements, deliverables, criteria, dependencies, authorized read and write scope, accountable owner and stopping condition.</p>
 <p>Assign exactly one category, with a concise reason specific to the task:</p>
 <table><thead><tr><th>Category</th><th>Required team and result</th></tr></thead><tbody><tr><td><code>generic</code></td><td>One accountable worker carries out the work, including any authorized implementation. No panel of solvers, no reviewer, no senior and no additional implementer.</td></tr><tr><td><code>complex</code></td><td>At least two independent solvers, each working on the full problem from a different suitable perspective, then one distinct senior who synthesizes their results. No compulsory reviewer stage.</td></tr><tr><td><code>extra-complex</code></td><td>The complex team plus one distinct independent reviewer per solver; every required current candidate must pass review before the senior&#x27;s synthesis.</td></tr></tbody></table>
-<p>Freeze the required logical team before candidates are collected. Queue work within the actual native capacity, without reducing the team&#x27;s size or its gates. Independent work has authorized writes that do not overlap; run conflicting work one after another. A change of category keeps the evidence that changed and reconciles the assignments it affects. Do not relabel work, split a decision that cannot be separated, or shrink the team to get around a gate that is unresolved.</p></div>
+<p>Freeze the required logical team before candidates are collected. Queue work within the actual native capacity, without reducing the team&#x27;s size or its gates. Native status (what the host platform reports about its agents) and an accepted new dispatch show free capacity; a final message alone does not. Use the actual native operations that spawn, message, follow up with, list, wait for and interrupt agents; no agent launched from a shell and no user-visible task replaces them. Independent work has authorized writes that do not overlap; run conflicting work one after another. A change of category keeps the evidence that changed and reconciles the assignments it affects. Do not relabel work, split a decision that cannot be separated, or shrink the team to get around a gate that is unresolved.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Define and classify subtasks
 
 Inspect project context, interfaces, permissions and preservation requirements.
 Decompose main objective only where bounded work has coherent scope and dependencies.
+Decomposition and category selection are separate decisions.
 Each executable subtask has its own versioned complete baseline, requirement links, deliverables, criteria, dependencies, authorized read/write scope, accountable ownership and stopping condition.
 
 Assign exactly one category with concise task-specific rationale:
@@ -168,6 +170,8 @@ Assign exactly one category with concise task-specific rationale:
 
 Freeze the required logical team before candidate collection.
 Queue within actual native capacity without reducing its size or gates.
+Native status and accepted new dispatch show free capacity; final message alone does not.
+Use actual native spawn, message, follow-up, list, wait and interrupt operations; no shell-launched agent or user-visible task replaces them.
 Independent work has non-overlapping authorized writes; serialize conflicts.
 Category changes retain changed evidence and reconcile affected assignments.
 Do not relabel work, split inseparable decision or reduce team to bypass unresolved gate.
@@ -209,7 +213,7 @@ Another isolation mechanism needs its own verified runtime guarantee.
 <h2>Review, conflict and synthesis</h2>
 <div class="plain"><p>For extra-complex work, tie each solver slot to its own reviewer instance. Reviewing your own work, and sharing one reviewer across solvers, are invalid. The manager records who produced a result separately from its own identity as canonical writer. Reviews refer to the exact bytes of the candidate, the baseline and the current conflict round.</p>
 <p>Send compulsory defects back to the solver who produced the work, rejected with evidence and corrections that can be acted on. Keep earlier versions, and review the current revision again. A pass that is missing, rejected, out of date or based on mixed baselines blocks dispatch to the senior. Optional improvements do not prolong review once the compulsory criteria pass.</p>
-<p>Send every eligible current candidate and every material finding to one distinct senior, who is separate from the manager, the solvers and the reviewers. Require one coherent proposal that identifies the contributions kept, omissions and their justification, assumptions, interfaces, evidence, coverage of the criteria and how each material difference was handled. Tell apart contributions that complement each other, differences of terms, alternatives of scope, disagreements about evidence and commitments that exclude each other. Joining texts end to end, voting or hiding an opposing core commitment does not count as fusing them.</p>
+<p>Send every eligible current candidate and every material finding to one distinct senior, who is separate from the manager, the solvers and the reviewers. Require one coherent proposal that identifies the source versions, the contributions kept, omissions and their justification, assumptions, interfaces, evidence, coverage of the criteria and how each material difference was handled. The proposal says which evidence settled each material disagreement, and names any objection that still affects the recommendation. Tell apart contributions that complement each other, differences of terms, alternatives of scope, disagreements about evidence and commitments that exclude each other. Joining texts end to end, voting or hiding an opposing core commitment does not count as fusing them.</p>
 <p>If commitments cannot coexist, record one exact, versioned, shared conflict and deliver the same explanation to every solver who produced the conflicting work. Keep the recipients and the evidence of delivery. Revised candidates, or candidates explicitly confirmed as still valid, keep their attribution; extra-complex candidates go back through their assigned reviewers. Begin another synthesis only with a complete set whose members are all current with one another. Contradictory requirements need a bounded decision by the user, rather than an invented intent or lowered criteria. The senior returns its proposal to the manager; only that manager accepts the exact current proposal.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Review, conflict and synthesis
 
@@ -224,7 +228,8 @@ Missing, rejected, stale or mixed-baseline pass blocks senior dispatch.
 Optional improvements do not prolong review after mandatory criteria pass.
 
 Send every eligible current candidate and material finding to one distinct senior, separate from manager, solvers and reviewers.
-Require one coherent proposal identifying retained contributions, justified omissions, assumptions, interfaces, evidence, criteria coverage and dispositions of material differences.
+Require one coherent proposal identifying source versions, retained contributions, justified omissions, assumptions, interfaces, evidence, criteria coverage and dispositions of material differences.
+Proposal says which evidence settled each material disagreement and names any objection that still affects recommendation.
 Distinguish complementary contributions, terminology, scope alternatives, evidence disagreements and mutually exclusive commitments.
 Concatenation, voting or hiding opposing core commitment does not establish fusion.
 
@@ -239,20 +244,20 @@ Senior returns to manager; only that manager accepts exact current proposal.
 </section>
 <section class="twin-section" data-index="7" data-level="2" data-heading="Performed work and completion">
 <h2>Performed work and completion</h2>
-<div class="plain"><p>Corrections to generic work go back to its worker. After a complex or extra-complex proposal is accepted, assign exactly one dedicated implementation child when authorized changes are required. Its native instance differs from the manager, the solvers, the reviewers and the senior, and it works only toward the exact accepted proposal. Work that is analysis only finishes when its accepted deliverable is satisfactory.</p>
-<p>An edit to a candidate&#x27;s bytes, a change to the Task or subtask baseline, a change to an upstream dependency or a new conflict context invalidates the passes and acceptance it affects. Implementation must stop if its target changes, and return the design defect to the manager. Names and paths alone do not keep work eligible.</p>
+<div class="plain"><p>Corrections to generic work go back to its worker. After a complex or extra-complex proposal is accepted, assign exactly one dedicated implementation child when authorized changes are required. Its native instance differs from the manager, the solvers, the reviewers and the senior, and it works only toward the exact accepted proposal, with exclusive write ownership (it alone may write what it changes). Work that is analysis only finishes when its accepted deliverable is satisfactory.</p>
+<p>An edit to a candidate&#x27;s bytes, a change to the Task or subtask baseline, a change to an upstream dependency or a new conflict context invalidates the passes and acceptance it affects. Implementation must stop if its target changes, and return the design defect to the manager, who reopens the affected decision. Names and paths alone do not keep work eligible; historical evidence stays, without counting as current.</p>
 <p>When a material input changes for the same native instance, first observe that the instance has completed or stopped. Queue the exact packet with the native <code>send_message</code>, which does not wake an idle agent. Commit <code>assignment.inputs</code> with its actual receipt, to tie down the current context and write ownership. Then use <code>followup_task</code> to resume the agent. Do not wake a writer before that gate is committed. A running owner is stopped and reconciled before a material rebind. Observing a status alone never gives a completed or revoked assignment a new right to write.</p>
 <p>The manager directly reopens the delivered artifacts and the canonical state, verifies each criterion of the main Task, checks dependencies, interfaces, protected behavior and integration across categories, and resolves new integration conflicts before completion. A child&#x27;s status, a review pass or a proposal is not proof that implementation was performed. Record exactly one truthful final Task Response, and complete the Task through the helper only when current evidence proves the intended outcome. The host&#x27;s final reply stays consistent in substance with that response.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Performed work and completion
 
 Generic corrections return to its worker.
 After accepted complex or extra-complex proposal, assign exactly one dedicated implementation child when authorized changes are required.
-Its native instance differs from manager, solvers, reviewers and senior, and it targets the exact accepted proposal alone.
+Its native instance differs from manager, solvers, reviewers and senior, and it targets the exact accepted proposal alone, with exclusive write ownership.
 Analysis-only work finishes at its satisfactory accepted deliverable.
 
 Candidate byte edit, Task/subtask baseline change, upstream dependency change or new conflict context invalidates affected passes and acceptance.
-Implementation must stop on a changed target and return design defect to manager.
-Names and paths alone do not retain eligibility.
+Implementation must stop on a changed target and return design defect to manager, which reopens affected decision.
+Names and paths alone do not retain eligibility; historical evidence stays without counting as current.
 
 For material input change on same native instance, first observe it completed or stopped.
 Queue exact packet with native `send_message`, which does not wake idle agent; commit `assignment.inputs` with its actual receipt to bind current context and write ownership, then use `followup_task` to resume.
@@ -271,8 +276,8 @@ Host&#x27;s final reply remains materially consistent with that response.
 <h2>Stopping and durable continuation</h2>
 <div class="plain"><p>Keep decisions, typed events, exact references to artifacts and append-only responses in the existing Task ledger. Do not add another store for orchestration. Use concise accounts of work and evidence, a current summary, the next gate, blockers, questions and relevant files; never hidden reasoning, credentials or full transcripts.</p>
 <p>Answer the recipient&#x27;s question in the existing response fields. For example, for the <a href="../../../docs/physics-status-and-capabilities.md#remaining-mathematical-work">recorded finite-basis verification</a>, the user may ask whether the checks have finished. The <code>user_response_summary</code> field could read, &quot;The code for the finite-basis tensor and inverse-metric result compiled, and independent reviewers checked the compilation and replay. The separate public verification stopped at its five-minute limit and its result is still open.&quot; Use the reviewed records of compilation, replay and the public timeout for <code>verification_evidence</code>. State the actual state of the work in <code>current_summary</code>. Use <code>blockers</code> for an issue that actually holds up assigned work, and <code>next_step</code> for the next action when one is due. A bounded task can finish while a separate scientific check stays open. When the task is complete, set <code>next_step</code> to null and keep &quot;Task completed. No next step required.&quot;</p>
-<p>Continue loops only for a targeted revision, material new evidence or a new hypothesis. A failure that does not change, a conflict that cannot be resolved, authority or capability that is unavailable, and exhausted resources all produce an explicit blocker that is not completion. Do not pass a review automatically, drop a required agent or change model settings.</p>
-<p>On a pause, cancellation, replacement or change of model settings, stop dispatch that depends on it and account for every native assignment and every owner of writes. Request the applicable interruption, inspect the actual statuses and known changes, and then use the bounded reconciliation and transfer protocol. Stopping that has not been confirmed stays visible. Timestamps, missing roster entries on their own and old summaries do not prove that an assignment was revoked. Keep the original reservations, the history and the receipts for partial commits.</p>
+<p>Continue loops only for a targeted revision, material new evidence or a new hypothesis. A failure that does not change, a conflict that cannot be resolved, authority or capability that is unavailable, and exhausted resources all produce an explicit blocker that is not completion. Do not pass a review automatically, drop a required agent, lower the criteria or change model settings because resources are scarce.</p>
+<p>On a pause, cancellation, replacement or change of model settings, stop dispatch that depends on it and account for every native assignment and every owner of writes. Request the applicable interruption, inspect the actual statuses and known changes, and then use the bounded reconciliation and transfer protocol. Stopping that has not been confirmed stays visible; a worker that is unavailable or unconfirmed stays an explicit blocker. Revoke a manager only through that protocol; reject delayed work from its old generation (the manager and agents that ran the Task before the change). Timestamps, missing roster entries on their own and old summaries do not prove that an assignment was revoked. Keep the original reservations, the history and the receipts for partial commits.</p>
 <p>Report the exact checks, and tell apart inspection of contracts, repeatable test fixtures, native observations and end-to-end delivery. State behavior that was not exercised, whether by consumers, native systems, external systems or future projects, without claiming it passed.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Stopping and durable continuation
 
@@ -291,11 +296,12 @@ When task is complete, set `next_step` to null and retain &quot;Task completed. 
 
 Continue loops only for targeted revision, material new evidence or new hypothesis.
 Unchanged failure, irreducible conflict, unavailable authority or capability and exhausted resources produce explicit non-complete blocker.
-Do not auto-pass review, drop required agent or change model settings.
+Do not auto-pass review, drop required agent, lower criteria or change model settings because resources are scarce.
 
 On pause, cancellation, replacement or model-setting changes, stop dependent dispatch and account for every native assignment and write owner.
 Request applicable interruption, inspect actual statuses and known changes, then use bounded reconciliation and transfer protocol.
-Unconfirmed stopping remains visible.
+Unconfirmed stopping remains visible; unavailable or unconfirmed worker stays explicit blocker.
+Revoke manager only through that protocol; reject delayed work of its old generation.
 Timestamps, missing roster entries alone and old summaries do not prove revocation.
 Preserve original reservations, history and partial-commit receipts.
 
