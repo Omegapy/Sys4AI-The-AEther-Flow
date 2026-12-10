@@ -3,19 +3,15 @@
 Apply writing and delivery requirements under [research policy](physics-research.md).
 Keep scientific, editorial, build, visual, Task, knowledge and external-distribution acceptance separate.
 
-User's implementation request for approved [PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md) selects scoped native Lean/Typst route.
-[Project format adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md) replaces only earlier LaTeX format duties for migrated assignments.
-Preserve original TeX and prior deliveries as history.
-Replace canonical outputs only through later actual delivery gates.
-Runtime, proof and publication need their own evidence.
+Lean and Typst migration, its authority and its history: [migration reference](../docs/physics-lean-typst-migration.md).
 
 ## Exact writing dependency and edit boundary
 
 Before scientific authoring, in this order:
 
-1. Read complete installed [communication parent](../.agents/skills/communication/SKILL.md).
+1. Read complete installed communication parent: [skill entry](../.agents/skills/communication/SKILL.md), then its [patterns and self-audit](../.agents/skills/communication/references/patterns-and-self-audit.md).
 2. Read complete unchanged `communication-physics-writing.md` specialization at [project-local physics-writing path](../.agents/skills/communication-physics-writing/SKILL.md) at SHA-256 `867498867ad42e02ae520b18b49b58834ca4c301fdb35920347987d92e777c87`.
-3. Read complete role-linked project Lean/Typst adapter.
+3. Read complete [project Lean/Typst adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md).
 
 Preserve user-supplied skill bytes and [adoption evidence](../Verification/aether-initialization/governance/writing-adoption-result.json) that records their exact provenance.
 
@@ -78,10 +74,7 @@ Bibliography membership alone does not prove citation supports claim.
 
 Use native Typst bibliography with APA presentation and verified authoritative entries.
 Preserve citation keys, names and diacritics, dates, titles, identifiers, citation meaning, notation, figures and attribution.
-One-time conversion may read historical TeX and BibTeX source as data, with exact comparison against authoritative bibliography.
-Preserve original biblatex/Biber conventions and shared preamble in historical sources; they are not current build dependencies.
 Current builds require no TeX, Biber, BibTeX, source converter, auxiliary-file convergence, hidden absolute-path fallback or online package service.
-Mathematics remains architectural reference, not transferable runtime profile or receipt.
 Build compatibility requires actual native corpus execution with complete inputs.
 
 Build in dedicated staging from declared native inputs.
@@ -96,10 +89,8 @@ Keep historical TeX inert and shell escape off.
 Report cooperative validation and observed host enforcement distinctly.
 Argument validation alone is cooperative.
 Use suitable existing runtimes first.
-Current implementation request authorizes required project-local provisioning under plan, with exact owner scope and qualification checks.
 Missing tools or unqualified confinement hold dependent delivery.
 Resolve them within the grant and keep required checks.
-Use the existing grant without reconfirming it.
 
 Successful build leaves pending-review candidate.
 Promotion requires admitted current writer and all-page review at exact current source, dependency, build, PDF and rendered-page versions.
@@ -107,12 +98,6 @@ Changes to source, bibliography, meaningful macros, figures, tools or trusted co
 On failure, keep attributable build history and last good PDF as historical.
 Replace it only with complete reviewed output.
 Use supported exact-request recovery; retry only diagnosed change within selected bounds.
-
-Outside this migration, separately requested standalone LaTeX creation/editing in Codex uses its built-in source editor and compiler by default.
-Open and preserve `.tex` source, inspect actual compiler diagnostics and apply its bounded repair procedure.
-That editor requires no terminal TeX installation or plugin.
-Opening file is not compilation proof; standalone editor result does not qualify native manuscript pipeline.
-Standalone editor route is not fallback for migrated research.
 
 ## Essential visual review and handoff
 
@@ -128,8 +113,6 @@ Hold delivery on undefined labels, unresolved citations, missing glyphs or mater
 
 Require formal Gate A, native delivery Gate B and knowledge/reader Gate C, real nine-document batch and all-page review.
 Check changed behavior and required acceptance.
-Preserve earlier initialization evidence as history.
-Exclude old 52-scenario campaign, broad suites, seeded editorial fixtures and redundant pilots.
 Hand off complete editable sources/dependencies, current PDFs, exact evidence and remaining limits.
 Readable PDF does not repair incomplete scientific argument.
 

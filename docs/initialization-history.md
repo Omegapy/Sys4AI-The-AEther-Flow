@@ -2,7 +2,8 @@
 
 Reference file, read on demand. It holds initializer edition history, rules
 tied to numbered editions and past handoff observations, moved unchanged out of
-the startup files. Current requirements stay in [SPECS.md](../SPECS.md); current
+the startup files. Current requirements are in the
+[local runtime guide](sys4ai-runtime.md#project-configuration-and-setup-rules); current
 numbered-edition rules are in the [initializer skill](../.agents/skills/init-new-project/SKILL.md).
 
 ## From SPECS.md, section "Python environment"

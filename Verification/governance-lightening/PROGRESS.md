@@ -18,3 +18,7 @@ Newest entry last. All times are 10 December 2026, UTC-7, unless stated.
 | 14:20–15:26 | The nine `HUMAN/` pages of the changed files translated, checked rule by rule and committed as `2d6f534069`. Phase 2 is complete; its [summary](phase-2/SUMMARY.md) is written. |
 | 14:20–15:26 | Meanwhile in the working copy: Phases 3, 4 and 5 tested with fresh sessions on both hosts, and Phase 6 corrected after three readers checked it, then tested the same way. |
 | 15:26–15:35 | Phase 3 placed on `main`: `ROLE.md`, `SPECS.md`, the two guides that receive their text and the `task` skill, with the renewed checksums, three ontology bindings and size budgets. |
+| 15:35 | Phase 3 committed as `306364de32`. All 13 test suites run on the commit: no new failure. |
+| 15:38–16:15 | Knowledge review of the commit: one memory note's citation renewed, memory index and links rebuilt, wiki refreshed; follow-up commit `17fe92fba4`. Meanwhile the two contracts and the skill files of Phase 6 read again in the working copy, the 23 questions of Phase 6 asked once more, and the audit drafted. |
+| 16:15–16:36 | The three `HUMAN/` pages of the changed files translated, checked rule by rule and committed as `bb961f64dc`. Phase 3 is complete; its [summary](phase-3/SUMMARY.md) is written. |
+| 16:41–16:45 | Phase 4 placed on `main`: the research and publication policies, the research workflow guide, the migration reference and the `communication` skill with its new reference file, with the renewed checksums, 73 ontology records and size budgets. |

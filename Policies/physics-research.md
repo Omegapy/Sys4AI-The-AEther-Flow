@@ -3,9 +3,11 @@
 ## Purpose and authority
 
 This policy implements common duties required by [SPECS.md](../SPECS.md) for `sys4ai-the-aether-flow`.
-It adapts operational ideas from Mathematics under approved initialization plan; it imports no learned history, qualification receipt, Task/native identity, write grant or scientific premise.
 Installed owners retain their formats and authority.
 Role, source, plan, board post or successful check cannot authorize installation, external publication or new work.
+New source laws, unrelated manuscript revision, additional services and external distribution need separate scope.
+Claims of runtime or scientific qualification need separate evidence.
+Finding, premise, receipt or execution state of another project, such as Mathematics, is never local evidence.
 
 Reading duty for this policy and [publication policy](physics-publication.md), and common doctoral-level physics duties: [SPECS.md, Required project duties](../SPECS.md#required-project-duties).
 
@@ -17,23 +19,22 @@ Every reasoning participant:
 - Distinguish physical interpretation, mathematical consequence, numerical observation and proof.
 - Use only conventions material to question.
 
-Director, manager and relevant implementation roles retain systems/software engineering duties for ownership, interfaces, provenance, reproducibility, resource bounds and recovery.
-They distinguish installed, configured, authorized, dependency-ready, statically checked, runtime-observed and end-to-end states.
+Director, manager and implementation roles distinguish installed, configured, authorized, dependency-ready, statically checked, runtime-observed and end-to-end states.
 Academic responsibility label supplies no missing expertise, tool or authority.
 
-## Scoped Lean and Typst migration
+## Proposal lane
 
-User's implementation request for approved [PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md) authorizes scoped format replacement defined by [publication adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md).
-For assignments under this migration, Lean 4 carries formal mathematics and native Typst carries editable human exposition.
-This newer format rule replaces older TeX-specific duties in local specifications, policies, workflow and role guidance for that route only.
-Scientific meaning, complete skill reads, Task teams, exact owner grants, review, recovery and all-page PDF gates remain in force.
-This format rule introduces no source law or mathematical type for unresolved source flow.
+Any participant may propose new definition, law, construction, reformulation or question at any time, also during audit, review or delivery, whether or not assignment asks.
+Research answer offers at least one, labelled, after its result: [SOUL.md, Innovation and novelty](../SOUL.md#innovation-and-novelty).
 
-Retain original TeX, version-1 research records, earliest PDFs and distinct accepted predecessors as exact historical evidence.
-They remain readable without running TeX.
-Existing canonical PDFs remain in place until later reviewed native delivery replaces them through publication owner.
-Policy adoption alone establishes no qualified runtime, checked proof, converted corpus or current PDF.
-Current user request covers required local provisioning and local promotion within plan and existing owner grants; it creates no external distribution, sibling-project, depot or global-removal authority.
+Proposal states:
+
+- label `proposal`, and whether it is conjecture, argued, derived or checked;
+- what it would explain;
+- cheapest test that could sink it.
+
+Proposal changes no baseline, record or claim until adopted under open construction through existing gates.
+Work in progress keeps its frozen question and assumptions.
 
 ## Source, target and research mode
 
@@ -87,77 +88,23 @@ Span or label alone gives no proof acceptance.
 Drafts can state unproved goals, conditional results or gaps with explicit limits.
 Readable incomplete drafts stay outside accepted-proof publication.
 
+Report scientific conflicts and failed checks against exact affected versions.
+Material change invalidates affected claim support, reviews, synthesis, acceptance, manuscript companions, knowledge links and PDFs.
+Retain history and recheck only affected gates.
+
 Preserve supported partial results, failed routes and reasons, objections and smallest justified next inquiry.
 Proof-required Task stays incomplete without its proof.
 Bounded investigation may finish with open scientific question.
 Continue only for targeted revision, material evidence or justified new hypothesis.
 
-## Roles, native execution and collaboration
+## Where other rules live
 
-Before selection, creation or assignment, use [role owner](../.agents/skills/manage-subagent-roles/SKILL.md) for fresh filesystem catalog and both full role reads.
-Match objective to physics, physics/mathematics, physics/philosophy or combined expertise.
-Add computation, independent verification, synthesis, editorial or build capability as needed.
-Role definitions are reusable.
-Each required function uses its distinct native instance.
-Missing tools or privileges do not make role-definition gap.
-
-Follow [Task](../.agents/skills/task/SKILL.md) and [Agent Task](../.agents/skills/agent-task/SKILL.md).
-Reserve one distinct manager, record actual native launch receipt and complete all applicable reads.
-Confirm activation to transfer sole canonical ownership.
-
-| Category | Team |
+| Subject | Home |
 | --- | --- |
-| Generic | One accountable worker. |
-| Complex | At least two independent full-problem solvers and distinct senior. |
-| Extra-complex | Adds one distinct assigned reviewer per solver and all current required passes. |
-
-Authorized accepted multi-solution implementation uses separate dedicated implementer.
-Queue frozen team within actual capacity and keep category gates.
-Every participant retains Director/manager's exact effective model and reasoning effort.
-Verify inheritance and independence separately.
-
-Bind each assignment to exact role/skill versions, complete baseline, permitted reads/writes, outputs, checks, native identity and stop condition.
-Initial solvers get same complete frozen question and selected source/memory/ontology packet, with separate output paths and meaningfully distinct perspectives.
-Keep initial and queued contexts free of sibling drafts.
-Protect each first assigned review.
-Shared-file reads and instructions to ignore visible drafts cannot establish independence.
-Manager inspects directly before acceptance.
-
-Use [collaboration owner](../.agents/skills/collaborate/SKILL.md) after health and common-store checks, registered manager policy and exact input/grant bindings.
-Read permitted discussion at start/resume, shared-interface use, candidate revision and final handoff.
-Exchange stopping condition: [Task skill, Task collaboration ownership](../.agents/skills/task/SKILL.md#task-collaboration-ownership).
-Track post, sender notice, recipient-observed notice, read acknowledgment and formal owner disposition separately.
-Report scientific conflicts and failed checks against exact affected versions.
-Give seniors all eligible current candidates and material objections.
-Synthesis resolves differences with attribution and supported omissions.
-Voting supplies no resolution.
-
-Material changes invalidate affected claim support, reviews, synthesis, acceptance, manuscript companions, knowledge links and PDFs.
-Retain history and recheck only affected gates.
-Before material rebinding, stop and reconcile current owners.
-Queue exact non-waking message, commit `assignment.inputs`, then use native follow-up.
-Unchanged continuation: [Task skill, Task collaboration ownership](../.agents/skills/task/SKILL.md#task-collaboration-ownership).
-Pause, cancel, uncertain launch and replacement retain actual observations, reservations, execution generation and current-writer checks.
-Missing roster entries and elapsed time alone cannot establish revocation.
-
-## Knowledge, maintenance and scope
-
-Memory stores supported local findings.
-Ontology stores sourced meanings.
-Tasks own execution.
-Lean, native Typst and exact evidence carry migrated arguments.
-Original TeX keeps history.
-Preserve source/status links, locked ontology imports, owner schemas and separate publication grants.
-Children return proposals only in assigned evidence scope.
-Never import Mathematics findings or active execution state as local evidence.
-
-Use existing memory/learning completion checkpoint under current grant and capture preference.
-Curator uses current owners and bounded session policy to preserve active work and pending obligations.
-Curator maintenance never rewrites science claims, assumptions or role authority.
-Optional semantic, cloud and model services require authorization before selection.
-Approved migration selects local Lean/Typst provisioning and conversion within current Task grants.
-Apply existing owner and qualification gates without asking for same authority again.
-New source laws, unrelated manuscript revision, additional services and external distribution need separate scope.
-Apply current plan's essential verification.
-This policy establishes duties.
-Claims of runtime or scientific qualification need separate evidence.
+| Choosing role; Director's model and effort | [role skill](../.agents/skills/manage-subagent-roles/SKILL.md) |
+| Task teams, sealed candidates, review, synthesis, versions, stopping | [Task skill](../.agents/skills/task/SKILL.md) |
+| Task team's board | [collaborate skill](../.agents/skills/collaborate/SKILL.md) |
+| Findings | [memory skill](../.agents/skills/memory/SKILL.md) |
+| Sourced meanings | [ontology skill](../.agents/skills/ontology/SKILL.md) |
+| Curator: stage of commit workflow, never rewrites scientific scope, claim strength or evidence requirements | [CURATOR.md](../CURATOR.md) |
+| Lean and Typst migration of PLAN-20261010-626FC890 | [migration reference](../docs/physics-lean-typst-migration.md) |

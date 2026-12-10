@@ -1,89 +1,57 @@
 # Physics research workflow
 
-Begin an authorized research request with `$task`, original question, source
-version, research mode, target, requested outcome and intended reader. Ordinary
-inspection stays read-only. The
-[Task owner](../.agents/skills/task/SKILL.md) preserves these inputs and whether
-the objective requires proof or a bounded investigation.
+This guide is for agents and people who start, carry out or check physics research in this project.
+It says what a research assignment is for, where its boundaries lie and when it is done.
+How to get there is the researcher's choice. Only three steps have a [fixed order](#fixed-order).
 
-The user's implementation request for approved
-[PLAN-20261010-626FC890](../Implementation_Plans/Plan_aether-flow-full-lean-4-and-typst-migration_2026-10-10_626FC890/PLAN.md)
-selects Lean 4 and native Typst for the scoped migration. The [format adapter](../.agents/skills/communication-physics-writing/references/lean-typst-publication.md)
-replaces older TeX-specific duties only on that route. Retain exact original
-TeX, old records, earliest PDFs and distinct accepted predecessors. Keep current
-canonical PDFs until actual native delivery clears its owner gates. Final family
-cutover and external distribution remain outside that migration scope. Proof and publication each need evidence beyond policy adoption.
+## Goal
 
-1. Read [SPECS.md](../SPECS.md), the [research policy](../Policies/physics-research.md)
-   and [publication policy](../Policies/physics-publication.md). Keep the physical
-   source, adopted GR benchmark and Sys4AI ontology software distinct.
-2. Freeze question, exact source, assumptions, admissible models, permitted
-   reconstructions, target/subtarget, regime, approximation status, deliverable,
-   methods, resource and stop bounds. Declare fixed-assumption audit or open
-   construction. In open construction enumerate every authorized added premise. Name the reader, preparation and intended
-   decision or explanation.
-3. The Director/activated manager reads the fresh [role catalog](../Roles/INDEX.md)
-   via its owner and checks role fit, tools and exact available skills. Record
-   actual native reservation, launch, reads and activation. Keep category teams, equal
-   settings, independent contexts and current write scope.
-4. Work within the frozen inputs. Label imported target structures. Check model existence or leave it unresolved.
-   Keep formal mathematics in Lean and human arguments in native Typst. Bind exact
-   typed declarations, narrative labels, provenance spans, computation evidence
-   and distinct status dimensions. Do not duplicate scientific claims or canonical Task state in a domain register. Keep unresolved source flow untyped.
-   Migration introduces no physical law. Put premise or observation beside the finding and show
-   why it supports the finding under the stated conditions.
-5. Use the scoped [collaboration skill](../.agents/skills/collaborate/SKILL.md) at start/resume,
-   shared interfaces, revision and final handoff. Honor seals and stop bounds. For
-   material changes stop and reconcile, deliver exact inputs, bind through the
-   owner and require applicable current review before continuing.
-6. When required by category, reviewers and a senior assess exact current
-   candidates under their independence rules. For scoped human-readable work,
-   keep each first reconstruction from the frozen reader packet, then compare
-   it with the separate fidelity check on the same exact candidate. Locate missing steps and attribute each to the candidate, declared
-   prerequisite or reader. Keep worked answers outside first accounts. Record
-   exact findings and rerun affected gates. The manager directly checks the integrated result and
-   distinguishes derivation, counterexample to entailment, scoped obstruction and unresolved
-   search at the declared extent.
-7. Deliver editable formal Lean, native Typst exposition and context-sufficient
-   current PDFs at saved research checkpoints, candidate submission, review
-   handoff and final delivery. Compose
-   retained fragments with explicit assumptions, notation and dependencies.
-   Mark incomplete draft limits and keep those drafts outside accepted-proof
-   publication. Build success leaves review pending until actual visual
-   observations cover every page on exact current source, dependency, build, PDF and
-   rendered-page versions. The current qualified owner alone adopts. Preserve
-   distinct scientific, computation, formal, reader reconstruction, editorial,
-   build, visual,
-   Task and external-distribution evidence.
-8. Return exact evidence, useful partial results, failed routes, objections and
-   justified continuation if needed. The Director answers the original question from the manager's
-   accepted evidence with established result, its premises/observations and
-   what remains open for the reader's intended use. Only the current owner accepts, publishes
-   scoped memory/ontology proposals or closes the canonical Task.
+Answer one physics question so that another person can check the answer, and say what the answer means for Æther-Flow.
 
-Scientific assignments read the complete communication parent, complete
-unchanged physics-writing specialization at its publication-policy pin and
-current role-linked adapter, in that order. For [PLAN-20261115-1065D00E revision 2](../Implementation_Plans/Plan_aether-flow-human-readable-research-workflow_2026-11-15_1065D00E/PLAN.md)
-also read the complete [human-readable physics-writing successor](../.agents/skills/communication-physics-writing/references/human-readable-v2.md),
-SHA-256 `e9cf4346843644676d84ddb62e6c8166819479e633d37629c2f1fad6129a2b3c`, then
-applicable [writing and review packets](../.agents/skills/communication-physics-writing/references/human-readable-packets-v2.md).
-Finish the assignment read with its exact evidence, profile and edit boundary.
-Record actual versions read. Follow the [research record guide](physics-research-records.md) to bind
-current readable Typst/PDF through the owner. Preserve citation meaning and
-native APA entries. The current native route uses local Typst and bibliography
-dependencies.
+Start an authorized research request with `$task`: the original question, source version, research mode, target, requested outcome and intended reader.
+The [Task skill](../.agents/skills/task/SKILL.md) keeps these inputs and records whether the objective needs a proof or a bounded investigation.
+Looking around needs no Task and stays read-only.
+For the science, start from the [manuscript reading guide](../README.md#reading-the-manuscripts).
 
-Reviewed local provisioning and promotion authority is scoped to
-PLAN-20261010-626FC890. The assigned AI team performs internal production and
-acceptance within its actual grants. Human readers use the edition. Verify qualification, current
-build, PDF review and scientific outcome separately.
+At intake, name the intended reader, what that reader already knows, and what the reader wants to decide or explain.
 
-Use the [original manuscript reading guide](../README.md#reading-the-manuscripts)
-for scientific entry. The [earlier initialization plan](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
-retains historical scope. Current migration requires formal Gate A, native
-delivery Gate B, knowledge/reader Gate C and the actual nine-document batch
-with all delivered pages inspected. Both retain full team requirements, scientific
-boundaries, review and recovery gates.
+## Boundaries
+
+| Subject | Where its rules are |
+| --- | --- |
+| Science: source, reference theory and ontology software kept apart; research modes; outcomes; new ideas | [Research policy](../Policies/physics-research.md), read in full |
+| Writing, reading order for scientific writing, delivery | [Publication policy](../Policies/physics-publication.md), read in full |
+| Team: ownership, role fit, native receipts, equal model settings, independent contexts | [Task](../.agents/skills/task/SKILL.md) and [role](../.agents/skills/manage-subagent-roles/SKILL.md) skills |
+| Research records, which point to claims and evidence and repeat neither a claim nor Task state | [Record guide](physics-research-records.md) |
+| Lean and Typst migration | [Migration reference](physics-lean-typst-migration.md) |
+
+Choose a role for physics, physics and mathematics, physics and philosophy, or all three, and add computation, verification, synthesis, editorial or build work as the question needs.
+Where the Task's category requires them, independent reviewers and a senior assess the exact current candidates.
+
+## Fixed order
+
+1. **Freeze the question before solving.** Fix the question, exact source, assumptions, admissible models, permitted reconstructions, target, regime and approximation status, deliverable, methods, and resource and stopping bounds. Declare a fixed-assumption audit or an open construction. In an open construction, list every authorized added premise.
+2. **Seal candidates before comparing them.** Independent solvers and first readers work from the same frozen packet, without each other's drafts, verdicts or a worked answer, until the set is complete. Only then is a first account compared with the separate fidelity check on the same exact candidate.
+3. **Build before page review.** A successful build is a candidate. Every page is then inspected at the exact current source, dependency, build, PDF and rendered-page versions before the qualified owner adopts it.
+
+## While working
+
+- Work within the frozen inputs. Label imported target structures, keep the unresolved source flow untyped, and check that a model exists or leave its existence open.
+- Draft for the reader named at intake: put the premise or observation beside each finding and show why it supports the finding under the stated conditions.
+- At review, locate each missing step and say whether it is missing from the candidate, from a declared prerequisite or from the reader's preparation. Rerun only the checks that a correction affects.
+- Report an idea beyond the question as a labeled proposal.
+
+## Done
+
+A research assignment is done when:
+
+- the original question has its answer: one of the four outcomes at its declared extent, the premises and observations behind it, and what remains open for the reader's purpose. A bounded investigation may finish with the physics question open; it says which work is finished;
+- the manager has checked the integrated result directly;
+- editable Lean and Typst sources and a current PDF that carries its own context, or the exact reason why one is blocked, were handed over at each saved checkpoint, candidate submission, review handoff and final delivery. Drafts state their limits and stay outside accepted-proof publication;
+- scientific, computation, formal, reader-reconstruction, editorial, build, visual, Task and external-distribution evidence are recorded separately;
+- partial results, failed routes with their reasons, objections and any justified next step are recorded.
+
+Only the current owner accepts a result, publishes memory or ontology proposals, or closes the Task.
 
 ## Accepted article review
 
