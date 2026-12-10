@@ -375,3 +375,29 @@ isolated freshness change and representative memory/ontology/app observation.
 Report workflow completion, publication completion and mathematical formalization
 separately. Unknown runtime compatibility or required source evidence blocks only
 the affected operation without lowering its criteria.
+
+## Manuscript sources and verification scope
+
+Use the [native manuscript compositions](../aether-flow-ontology/publication/)
+and the [family record](../Research/manuscript-family.json) to identify the
+current editable sources and the nine stable canonical PDF destinations. The
+family record states which edition is current at each destination. Task
+provides the assignment and the owner authority.
+
+Lean supplies formal evidence with explicit statements, scope and available
+proof checks. Typst supplies the readable argument and its author-year
+citations through the authoritative native APA bibliography. Preserve the
+original TeX and bibliography bytes at their historical paths, with the
+provenance of the original and the last accepted PDF. Record the actual
+versions and provenance of the full writing chain.
+
+The qualified delivery route in this guide covers build, all-page review,
+promotion and canonical publication. It binds actual dependencies, outputs and
+the current owner to exact observed evidence.
+
+[PLAN-20261002-D5C7F0CB](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
+requires only essential checks and reuse of unchanged evidence. It retains
+thorough all-page PDF review, one small integrated native source-boundary
+audit and one app session. It excludes the old 52-scenario campaign, redundant
+pilots, speculative fixtures and broad suites. Report actual coverage and gaps
+without claiming that superseded TRD testing obligations passed.

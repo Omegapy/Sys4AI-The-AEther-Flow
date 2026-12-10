@@ -156,11 +156,14 @@ class TaskProjectDirectorOrchestrationTests(unittest.TestCase):
         self.assertTrue(self.task.startswith("---\nname: task\n"))
 
     def test_manager_director_contract_covers_all_three_paths_and_completion(self):
-        text = normalized(self.director)
-        for clause in ("confirmed manager", "canonical", "generic", "complex", "extra-complex",
-                       "distinct", "fresh", "one bounded objective", "stopping condition",
-                       "mixed-category integration", "directly", "recovery", "incomplete"):
-            self.assertIn(clause, text)
+        director = normalized(self.director)
+        for clause in ("confirmed manager", "canonical", "fresh", "one bounded objective", "stopping condition",
+                       "directly", "incomplete"):
+            self.assertIn(clause, director)
+        task = normalized(self.task)
+        for clause in ("confirmed manager", "generic", "complex", "extra-complex", "distinct",
+                       "mixed-category integration", "directly", "recovery"):
+            self.assertIn(clause, task)
 
 
 if __name__ == "__main__":

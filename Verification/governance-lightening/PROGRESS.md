@@ -11,3 +11,10 @@ Newest entry last. All times are 10 December 2026, UTC-7, unless stated.
 | 10:38–11:06 | Phase 2 tests done. Fresh sessions answered the questions in both hosts, the research prompt was run against three wordings of the ideas section, three reply prompts were repeated and the test suites were compared. Results: [COMPARISON.md](phase-2/COMPARISON.md) and [CHECKS.md](phase-2/CHECKS.md). |
 | 11:08 | [REVIEW.md](phase-2/REVIEW.md) sent to the user: approval of `SOUL.md` and `AGENTS.md` with four decisions. |
 | 11:10–11:30 | Plan record: tasks 4 to 7 completed, task 8 started (revision 33). Meanwhile Phase 4 (research, publication and goal policies, workflow guide, communication skill) and Phase 5 (role files) drafted in the working copy with their rule accounts. |
+| 13:31 | The user approved `SOUL.md` and `AGENTS.md`, chose the firmer sentence on new ideas and agreed to drop both old rules: [APPROVAL.md](phase-2/APPROVAL.md). |
+| 13:32–13:42 | Phase 2 delivered. The files, their tests, the bound checksums, 58 ontology records, the Curator edition and the size budgets committed as `4de36d68b6`. |
+| 13:42–13:59 | All 13 test suites run on the commit: no new failure. |
+| 13:45–14:20 | Knowledge review of the commit: two memory notes replaced, memory index and links rebuilt, wiki refreshed; follow-up commit `0ba63a2e7c`. Meanwhile Phase 6 (skill files, Task guidance) drafted in the working copy. |
+| 14:20–15:26 | The nine `HUMAN/` pages of the changed files translated, checked rule by rule and committed as `2d6f534069`. Phase 2 is complete; its [summary](phase-2/SUMMARY.md) is written. |
+| 14:20–15:26 | Meanwhile in the working copy: Phases 3, 4 and 5 tested with fresh sessions on both hosts, and Phase 6 corrected after three readers checked it, then tested the same way. |
+| 15:26–15:35 | Phase 3 placed on `main`: `ROLE.md`, `SPECS.md`, the two guides that receive their text and the `task` skill, with the renewed checksums, three ontology bindings and size budgets. |
