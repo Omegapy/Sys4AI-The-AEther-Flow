@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/memory-grant-MEMOP-collaboration-installation-renewal-20261209.json",
+    "sha256": "a5784316702d785eff1737c398f49c91deb7db8bf451d35486eea73fa75b4d06"
+  },
+  "operation_id": "MEMOP-collaboration-installation-renewal-20261209",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261210-EF2ACEFB.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"Editing any file under .agents/skills/collaborate/, including Compact English rewrites of its entry files.\",\n    \"Diagnosing collaborate health status unavailable with COLLAB_PACKAGE_VERSION.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"Collaborate health compares every file of the collaborate package with the package inventory in control_records/collaboration-installation.json. Any mismatch, including a form-only rewrite of SKILL.md or README.md, reports COLLAB_PACKAGE_VERSION and turns Task collaboration off. A change that edits a collaborate package file must renew the record through collaboration_install.renew_installation in the same change, then run collaborate health.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-10T03:31:42.277510+00:00\",\n  \"id\": \"MEM-20261210-EF2ACEFB\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"Design-level evidence: the source commit retains no health receipt; the before and after health results are stated only in its commit message.\",\n    \"The renewal's source_refs cite a plan file that is not tracked in Git, so a fresh clone cannot recheck that reference.\"\n  ],\n  \"modified\": \"2026-12-10T03:31:42.277510+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-10T03:31:42.277510+00:00\",\n    \"operation_id\": \"MEMOP-collaboration-installation-renewal-20261209\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:5-7\",\n      \"path\": \"control_records/collaboration-installation.json\",\n      \"sha256\": \"fb5202c98ba042237822c59b950c9c8042d71e31ef0c9eab38bb04020e42fe7c\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:63-79\",\n      \"path\": \".agents/skills/collaborate/scripts/collaboration_install.py\",\n      \"sha256\": \"cbe79cfc7f6635b9a1dfbdf37b2b3b21a1b57d611fefdc90743785dea8a958be\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:102-117\",\n      \"path\": \".agents/skills/collaborate/scripts/collaboration_install.py\",\n      \"sha256\": \"cbe79cfc7f6635b9a1dfbdf37b2b3b21a1b57d611fefdc90743785dea8a958be\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:187-199\",\n      \"path\": \".agents/skills/collaborate/scripts/collaboration_install.py\",\n      \"sha256\": \"cbe79cfc7f6635b9a1dfbdf37b2b3b21a1b57d611fefdc90743785dea8a958be\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:222-225\",\n      \"path\": \".agents/skills/collaborate/scripts/collaboration_install.py\",\n      \"sha256\": \"cbe79cfc7f6635b9a1dfbdf37b2b3b21a1b57d611fefdc90743785dea8a958be\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:43-49\",\n      \"path\": \".agents/skills/collaborate/tests/test_installation.py\",\n      \"sha256\": \"a99a81cff82fa1194d117db63730681004e2d81f59d78d443dadcf5988ea08b0\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:112-121\",\n      \"path\": \".agents/skills/collaborate/references/commands.md\",\n      \"sha256\": \"1d146697f925bbdde694bbbba33348555f290be526876198dbc689e23dbd26c7\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"Renew the collaboration installation record whenever a collaborate package file changes\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nCollaborate health reads the reviewed package inventory from `control_records/collaboration-installation.json` and compares it with the digest of every package file. A mismatch adds `COLLAB_PACKAGE_VERSION`; any diagnostic sets `enabled` false and status `unavailable`. The installation test shows that a one-line edit to a package file disables collaboration. Commit 306ec0604b rewrote the collaborate SKILL.md and README.md in Compact English without renewing the record, so Task collaboration and its default habit were off from that commit until f2bdbf1b61 renewed the record.\n\n## Lesson and applicability\n\nTreat every file under `.agents/skills/collaborate/` as pinned. When a change edits one, including a form-only rewrite, call `collaboration_install.renew_installation` in the same change. It needs the exact previous inventory, current `source_refs` and `preserved_inventory` digests, and a ready assessment, and it archives the predecessor record. Then run `collaborate.py health` and expect status `enabled` with no diagnostics. The health section of `references/commands.md` documents the check, not this renewal duty.\n\n## Improvement disposition\n\nUse as contextual recall before editing the collaborate package and when health reports `COLLAB_PACKAGE_VERSION`. A future change could add the renewal duty to `references/commands.md` or make the rewrite workflow check collaborate health.\n\n## Validation and follow-up\n\nAfter renewal, `collaborate.py --project-root ROOT health` must report `enabled`. Cite tracked files only in `source_refs` so a fresh clone can recheck them.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261210-EF2ACEFB.md",
+        "reviewed_record_sha256": "ae6fa8fb9e4e947bb9c9ef98753dc12bd8d66d492de98d3e87e852f016410f87"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-collaboration-installation-renewal-20261209",
+    "reason": "Knowledge review of source f2bdbf1b61 (commit-stage catch-up) selected this lesson for publication."
+  },
+  "payload_sha256": "46102d5a2c8ed09791cb49a503136a7a23041297926f18d5b23d09f4b683fd92",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-collaboration-installation-renewal-20261209.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-collaboration-installation-renewal-20261209",
+    "reason": "Knowledge review of source f2bdbf1b61 (commit-stage catch-up) selected this lesson for publication.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261210-EF2ACEFB.md",
+        "sha256": "ae6fa8fb9e4e947bb9c9ef98753dc12bd8d66d492de98d3e87e852f016410f87",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
