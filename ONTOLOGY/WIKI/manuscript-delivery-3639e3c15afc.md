@@ -27,8 +27,8 @@ Build success does not establish scientific correctness or distribution permissi
 ## Sources
 
 - [Policies/physics-publication.md](<../../Policies/physics-publication.md>) `lines:1-137` SHA256 `f7fda31aabd2e8f5774459b04e0ed02cbd764d23509bed635dba93bfa4516173` (current)
-- [docs/physics-builds-and-recovery.md](<../../docs/physics-builds-and-recovery.md>) `lines:1-377` SHA256 `0292553ff23fb4ecf39599310795e0359bc69d29801a3d6abf01a53437a00e51` (current)
 - [Verification/aether-initialization/RESULT.md](<../../Verification/aether-initialization/RESULT.md>) `lines:1-38` SHA256 `b271fa974b11549bc60be19279d5f2b8857f4c7199412d8156b28aedd42fa142` (current)
+- [docs/physics-builds-and-recovery.md](<../../docs/physics-builds-and-recovery.md>) `lines:1-403` SHA256 `bfacd72d9f7524e48d69ae5e1cb93738fdcbbaff3fd05f537c73a64807bd6893` (current)
 - [docs/physics-workflow.md](<../../docs/physics-workflow.md>) `lines:1-86` SHA256 `e13544162977fc155f9cdebc1bf68a8c3bdd6e2081cf4e291fdec92e9144953f` (current)
 - [docs/physics-status-and-capabilities.md](<../../docs/physics-status-and-capabilities.md>) `lines:1-95` SHA256 `e2949636d0a362054c9ef962ff1492af535edc21e0987d85255d3ec591cfa7df` (current)
 
