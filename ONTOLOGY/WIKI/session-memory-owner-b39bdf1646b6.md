@@ -23,7 +23,7 @@ Retired 2026-12-07. The Curator runs only as a stage of the project commit workf
 
 ## Sources
 
-- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-59` SHA256 `036f4d192157b1fbac421dbf8228f223c23e4c7610a47623f77f8ffbbe8dcfdb` (current)
+- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-49` SHA256 `475384c5d73280846307b5e8661d77ca489d6a5ce969332846e1302145b21831` (current)
 
 ## Backlinks
 

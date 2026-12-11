@@ -12,15 +12,15 @@
   "created": "2026-12-10T03:31:42.277510+00:00",
   "id": "MEM-20261210-EF2ACEFB",
   "lifecycle": {
-    "reason": null,
-    "superseded_by": null,
+    "reason": "Commit 4aef11f011 renewed control_records/collaboration-installation.json, the file that MEM-20261210-EF2ACEFB cites at lines 5-7. Every renewal rewrites that file, so the note looked unsupported each time someone followed it. The successor keeps the lesson and cites the archived copy of the same bytes, which no renewal overwrites.",
+    "superseded_by": "MEM-20261211-F6D6813D",
     "supersedes": []
   },
   "limitations": [
     "Design-level evidence: the source commit retains no health receipt; the before and after health results are stated only in its commit message.",
     "The renewal's source_refs cite a plan file that is not tracked in Git, so a fresh clone cannot recheck that reference."
   ],
-  "modified": "2026-12-10T03:31:42.277510+00:00",
+  "modified": "2026-12-11T02:21:27.079632+00:00",
   "origin": {
     "execution_id": null,
     "generation": null,
@@ -32,8 +32,8 @@
   "publication": {
     "actor_id": "/root",
     "actor_kind": "director",
-    "approved_at": "2026-12-10T03:31:42.277510+00:00",
-    "operation_id": "MEMOP-collaboration-installation-renewal-20261209"
+    "approved_at": "2026-12-11T02:21:27.079632+00:00",
+    "operation_id": "MEMOP-collaboration-renewal-note-rebind-20261210"
   },
   "schema_version": 1,
   "sources": [
@@ -80,7 +80,7 @@
       "sha256": "1d146697f925bbdde694bbbba33348555f290be526876198dbc689e23dbd26c7"
     }
   ],
-  "state": "active",
+  "state": "superseded",
   "title": "Renew the collaboration installation record whenever a collaborate package file changes",
   "type": "lesson"
 }

@@ -19,7 +19,7 @@ Canonical edit location: [ONTOLOGY/modules/project/curator.jsonld#/@graph/34](<.
 
 ## Sources
 
-- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `0637529b8c3dbede6ed1818d3eb1ca48462e70c796e34649ede824a370a6e806` (current)
+- [.agents/skills/curate/ACTIONS.md](<../../.agents/skills/curate/ACTIONS.md>) `section:Curator actions` SHA256 `3a7068d0b9bf8c79d28a6b2893a68cac90646878068c94c8a6e00dacbecc6f1f` (current)
 
 ## Backlinks
 

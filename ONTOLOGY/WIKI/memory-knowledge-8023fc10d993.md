@@ -28,7 +28,7 @@ Capture preference, current authority and exact publication receipts remain sepa
 
 - [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-110` SHA256 `8b848386462ec0e7bf6e8274da7b16d4dc3dcd8b784369d3c26981aa059c08c4` (current)
 - [docs/sys4ai-runtime.md](<../../docs/sys4ai-runtime.md>) `lines:1-438` SHA256 `3355b6a1eb8a7bee4dfda9dbff3f1f81e5be852a141548e56d95413e380d9245` (current)
-- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-59` SHA256 `036f4d192157b1fbac421dbf8228f223c23e4c7610a47623f77f8ffbbe8dcfdb` (current)
+- [.agents/skills/memory/SKILL.md](<../../.agents/skills/memory/SKILL.md>) `lines:1-49` SHA256 `475384c5d73280846307b5e8661d77ca489d6a5ce969332846e1302145b21831` (current)
 
 ## Backlinks
 
