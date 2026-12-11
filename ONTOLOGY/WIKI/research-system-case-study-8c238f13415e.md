@@ -25,7 +25,7 @@ One ontology does not establish general scientific competence; the manuscripts r
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `e7774eabae66fa113c696084e4bd79d2d74f301c94313107f6dd0983ca75dfeb` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-110` SHA256 `8b848386462ec0e7bf6e8274da7b16d4dc3dcd8b784369d3c26981aa059c08c4` (current)
 - [README.md](<../../README.md>) `lines:102-108` SHA256 `ebc1214d0be8bc72abd0e79fb148e88201a353a03b908e8b549629219065fb0d` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_flagship_article.typ>) `section:title: "Æther-flow as an Interpretation\nof General Relativity",` SHA256 `a789117f53f1373e360d4a4d5016a51e7434f222622b35b0bdf4b46ba559e269` (current)
 

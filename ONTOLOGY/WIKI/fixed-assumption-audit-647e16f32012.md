@@ -30,7 +30,7 @@ Missing source laws remain missing; importing a metric or target action changes 
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `e7774eabae66fa113c696084e4bd79d2d74f301c94313107f6dd0983ca75dfeb` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-110` SHA256 `8b848386462ec0e7bf6e8274da7b16d4dc3dcd8b784369d3c26981aa059c08c4` (current)
 - [README.md](<../../README.md>) `lines:102-102` SHA256 `ebc1214d0be8bc72abd0e79fb148e88201a353a03b908e8b549629219065fb0d` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:109-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 

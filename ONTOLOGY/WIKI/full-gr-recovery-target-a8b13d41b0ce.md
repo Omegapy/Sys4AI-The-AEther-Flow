@@ -28,7 +28,7 @@ A selected solution or finite comparison does not establish the full specified t
 
 ## Sources
 
-- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-163` SHA256 `e7774eabae66fa113c696084e4bd79d2d74f301c94313107f6dd0983ca75dfeb` (current)
+- [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-110` SHA256 `8b848386462ec0e7bf6e8274da7b16d4dc3dcd8b784369d3c26981aa059c08c4` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:30-70` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
 - [aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ](<../../aether-flow-ontology/publication/aether_flow_relativistic_recovery.typ>) `section:title: "Relativistic Recovery and\nOperational Predictions",` SHA256 `f803bf1bf88416a388f16cbf12794040d2856ecd1d864eb09a0b97b6260035ce` (current)
 

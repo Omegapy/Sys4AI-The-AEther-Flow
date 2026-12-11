@@ -23,7 +23,7 @@ Discovery grants no execution, write or publication authority.
 
 ## Sources
 
-- [Policies/physics-publication.md](<../../Policies/physics-publication.md>) `lines:1-137` SHA256 `f7fda31aabd2e8f5774459b04e0ed02cbd764d23509bed635dba93bfa4516173` (current)
+- [Policies/physics-publication.md](<../../Policies/physics-publication.md>) `lines:1-120` SHA256 `774c52059b1c22d953da4cdaade90f8c39e563572bde2ee7ab6f7d14a1862e41` (current)
 
 ## Backlinks
 
