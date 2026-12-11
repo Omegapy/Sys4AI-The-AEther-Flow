@@ -136,7 +136,7 @@ class TaskProjectDirectorOrchestrationTests(unittest.TestCase):
 
     def test_durable_history_and_actual_publication_boundaries(self):
         text = normalized(self.task + self.agent)
-        for clause in ("existing task ledger", "append-only", "never hidden reasoning", "credentials",
+        for clause in ("existing task ledger", "append-only", "hidden reasoning", "credentials",
                        "schema-1", "original bytes", "partial", "pre/post-state", "projections"):
             self.assertIn(clause, text)
 

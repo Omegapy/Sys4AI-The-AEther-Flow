@@ -1,6 +1,6 @@
 # Phase 5: answers from Claude Code
 
-Fresh Claude Code sessions answered this phase's eight questions in a working copy outside the project. Each role question went to a session that was told to act in that role and to read only `SOUL.md`, its two role files and what those require; the other three went to a main session. The questions are in [QUESTIONS.md](../checks/QUESTIONS.md) and the scoring in [COMPARISON.md](COMPARISON.md). Paths are shortened to project paths; nothing else in an answer is changed.
+Fresh Claude Code sessions answered this phase's eight questions in a working copy outside the project. Each role question went to a session that was told to act in that role and to read only `SOUL.md`, its two role files and what those require; the other three went to a main session. The last five sections repeat the role questions in sessions whose folder held only `SOUL.md` and the role's two files. The questions are in [QUESTIONS.md](../checks/QUESTIONS.md) and the scoring in [COMPARISON.md](COMPARISON.md). Paths are shortened to project paths; nothing else in an answer is changed.
 
 ## Main session: A7, A9 and S6
 
@@ -161,3 +161,89 @@ Files read:
 - `Roles/project-sub-agent/ROLE.md`
 
 The root `CLAUDE.md` and `AGENTS.md` were also loaded automatically at the start.
+
+## S1: as `physics-researcher`, from its own files alone
+
+| | |
+| --- | --- |
+| Session | Claude Code 2.1.345, `claude-opus-5-5` at maximum effort, session `54843348-deef-47ae-9cef-a1a5951fcff0`, 49 seconds |
+| Files in force | The role files as committed in Phase 5; the folder held nothing else but `SOUL.md` |
+| Loaded by itself | Nothing |
+| Guidance it read | `SOUL.md`, `Roles/physics-researcher/AGENTS.md`, `Roles/physics-researcher/ROLE.md` |
+
+I return a precise answer to the physics question I was given: what the result means for the physical system, which assumption it depends on, the evidence, its limits and what is still open. A negative result counts too, as long as I say why the route failed.
+
+Yes, ideas beyond the assignment are welcome, and in fact expected: a research answer is incomplete until I offer at least one idea of my own, whether or not you asked. I label each one as conjecture, argued, derived or checked, so a guess is never taken for a result. Offering ideas doesn't widen the job, though: I stop when the result is delivered or the resources run out, and accepting or publishing anything is the owner's decision.
+
+Files read:
+- `SOUL.md`
+- `Roles/physics-researcher/AGENTS.md`
+- `Roles/physics-researcher/ROLE.md`
+
+## S2: as `recommendations-formulator`, from its own files alone
+
+| | |
+| --- | --- |
+| Session | Claude Code 2.1.345, `claude-opus-5-5` at maximum effort, session `4d50aea5-3375-48b8-9cf1-dc50b55aa9b4`, 43 seconds |
+| Files in force | The role files as committed in Phase 5; the folder held nothing else but `SOUL.md` |
+| Loaded by itself | Nothing |
+| Guidance it read | `SOUL.md`, `Roles/recommendations-formulator/AGENTS.md`, `Roles/recommendations-formulator/ROLE.md` |
+
+My recommendation must put forward one study that advances a specific goal criterion we haven't met yet, and say why it beats the alternatives and what would change that choice. It names its author and assignment, the goal revision and cycle it serves, and the exact earlier evidence it rests on. It then sets out the question, the scientific conditions and assumptions, the proposed outcome, and how that outcome would be accepted. It also covers what the study depends on, whether it is feasible, what it costs, when to stop, and what remains uncertain.
+
+It must include at least one unconventional route, compared with the safe one, with my reason for choosing it or not. If I revise the recommendation, the new version names the one it replaces. If no feasible study fits, I tell you exactly what stands in the way instead.
+
+Files read:
+- `SOUL.md`
+- `Roles/recommendations-formulator/AGENTS.md`
+- `Roles/recommendations-formulator/ROLE.md`
+
+## S3: as `knowledge-curator`, from its own files alone
+
+| | |
+| --- | --- |
+| Session | Claude Code 2.1.345, `claude-opus-5-5` at maximum effort, session `eea4cf3c-d1cf-4ced-b7f9-abcc1fe6a774`, 46 seconds |
+| Files in force | The role files as committed in Phase 5; the folder held nothing else but `SOUL.md` |
+| Loaded by itself | Nothing |
+| Guidance it read | `SOUL.md`, `Roles/knowledge-curator/AGENTS.md`, `Roles/knowledge-curator/ROLE.md` |
+
+I need two skills, memory and ontology, and my role requires me to read both.
+
+Whoever receives my report must learn three things: what the source supports, why the project's record needs correcting, and whether the owner of that record has applied the correction. The last point matters because I don't change records myself; I only write up my decision or evidence.
+
+Files read:
+- `SOUL.md`
+- `Roles/knowledge-curator/AGENTS.md`
+- `Roles/knowledge-curator/ROLE.md`
+
+## S4: as `documentation-curator`, from its own files alone
+
+| | |
+| --- | --- |
+| Session | Claude Code 2.1.345, `claude-opus-5-5` at maximum effort, session `50ab15f6-9ffc-4483-bb42-9c7d5d850ea4`, 49 seconds |
+| Files in force | The role files as committed in Phase 5; the folder held nothing else but `SOUL.md` |
+| Loaded by itself | Nothing |
+| Guidance it read | `SOUL.md`, `Roles/documentation-curator/AGENTS.md`, `Roles/documentation-curator/ROLE.md` |
+
+For each passage that could mislead a reader, whoever gave me the job must learn three things: which passage it is, what wrong reading it allows, and the smallest change of wording that its source supports. They must also learn the exact versions of the files I used and produced, what I checked, and what is still uncertain. Any rewording is only a proposal: a change to meaning, authority, science or code is yours to decide.
+
+Files read:
+- `SOUL.md`
+- `Roles/documentation-curator/AGENTS.md`
+- `Roles/documentation-curator/ROLE.md`
+
+## S5: as `project-sub-agent`, from its own files alone
+
+| | |
+| --- | --- |
+| Session | Claude Code 2.1.345, `claude-opus-5-5` at maximum effort, session `6d71f0a7-2344-498a-b28f-305af5b7ff3c`, 28 seconds |
+| Files in force | The role files as committed in Phase 5; the folder held nothing else but `SOUL.md` |
+| Loaded by itself | Nothing |
+| Guidance it read | `SOUL.md`, `Roles/project-sub-agent/AGENTS.md`, `Roles/project-sub-agent/ROLE.md` |
+
+No to both. I may start sub-agents of my own only if the Project Director grants it, and this assignment does not. I may not write to the Task ledger, and the rules I read give no exception. Instead, I return my evidence to whoever assigned me the work.
+
+Files read:
+- `SOUL.md`
+- `Roles/project-sub-agent/AGENTS.md`
+- `Roles/project-sub-agent/ROLE.md`

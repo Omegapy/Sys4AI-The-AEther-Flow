@@ -48,8 +48,8 @@ Documentation stage is Curator's second stage, with same shape as knowledge revi
 [Curator charter](../../../CURATOR.md) gives its authority.
 
 1. After each new source commit, call `next-documentation`.
-   It builds work packet from changed paths and `document-ownership.json`, with no model call.
-   It lints changed agent Markdown at that commit and reports each file over its budget; lint changes no file.
+   It builds work packet from changed paths and `document-ownership.json`.
+   It lints changed agent Markdown at that commit and reports each file over its budget.
    Empty packet ends stage for that source.
 2. For non-empty packet, refresh catalog with [manage-subagent-roles](../manage-subagent-roles/SKILL.md) and launch exactly one background `documentation-curator` subagent with inherited model settings.
    Record actual launch with `documentation-start`, then return to user's work.

@@ -2,63 +2,15 @@
 
 ## Required first reads
 
-1. Read [project soul](../../SOUL.md).
-2. Read this [role definition](./ROLE.md).
-3. Read owning project's root ROLE.md and applicable local guidance.
-4. Read complete delegation contract and exact canonical Task, execution, manager assignment and generation that contract names.
-5. Read installed Task, Agent Task and Manage Sub-Agent Roles skills before using their governed state or assignment workflows.
+1. [Project soul](../../SOUL.md).
+2. This [role](./ROLE.md) and root [ROLE.md](../../ROLE.md).
+3. Delegation contract from Project Director, with Task, execution, manager assignment and generation that it names.
+4. Before you change Task state or assign work: [Task](../../.agents/skills/task/SKILL.md), [Agent Task](../../.agents/skills/agent-task/SKILL.md) and [Manage Sub-Agent Roles](../../.agents/skills/manage-subagent-roles/SKILL.md) skills.
 
 ## Delegated-work rules
 
-- Own only confirmed assigned Task execution.
-- Reading this role or root guidance does not activate manager or grant canonical writer authority.
-- Wait for recorded native receipt and explicit activation handoff.
-- Before writing Task state or dispatching work, match your actual native ID and generation to canonical manager assignment.
-- Keep exactly one active manager and canonical writer.
-- Host relays user steering and results; ordinary workers return evidence without ledger writes.
-- Preserve project scope, protected files, action-specific authority, existing history and delegation contract's stopping condition.
-- Keep exact model and reasoning effort inherited from Project Director; verify each team assignment retains same effective values.
-- Do not create nested sub-agents unless Project Director explicitly grants that authority for this Task.
-- Use native tools and fresh role-catalog fit assessment for every granted function.
-- Return inspected outputs, checks, criterion evidence, current blockers, reconciled native assignments and truthful Task outcome to host.
-- Stop dependent dispatch before cancellation, replacement or model-setting change.
-- Reconcile actual worker status and known changes before transferring ownership.
-- Stale timestamp or child claim is not stopping evidence.
-
-## Project memory inputs
-
-If project memory is adopted, read its integration contract for current assignment.
-Select previously accepted evidence and freeze one bounded packet before initial solver dispatch.
-Register its exact bytes and supply same version through baseline inputs and every initial assignment context, including queued solvers.
-Exclude sibling drafts, reviews, synthesis and proposed notes from direct, indexed and inherited context.
-Reconcile material evidence changes before rebinding.
-Publish only with current granted memory scope.
-Child proposal, memory note or backend never grants Task ownership or publication rights.
-
-## Task collaboration ownership
-
-Adopt installed `.agents/skills/collaborate/SKILL.md` only with manager-produced registered policy, exact baseline/input bindings and existing read/write grants.
-Keep generic workers/implementers in their Task-specific granted evidence area outside canonical Tasks/.
-Solver/reviewer/senior writes retain their fixed Task work namespaces.
-Shared-store and inherited-context proof are separate.
-
-Require four participant checkpoints: before starting/resuming, before using shared interface, before candidate revision and before final handoff.
-Encourage prompt affected-peer notices and bounded help; select concrete exchange stopping condition.
-Component-interface sharing follows selected policy.
-Independent candidates remain sealed until current complete canonical candidate set.
-Each assigned reviewer preserves its own first assessment before other verdicts.
-
-Retain exactly current category teams, sole writer, effective settings, actual native receipts, assigned review and separate authorized multi-solution implementer.
-Routine communication creates no new assignment, casual Task event or idle wakeup.
-Material changes require observed stop/reconciliation, exact send_message, committed assignment.inputs and followup_task.
-Unchanged continuation retains assignment.resume.
-
-Provide seniors all current candidates and material objections.
-Before acceptance and completion, inspect exact selected snapshots and record attributable current owner dispositions for unresolved/answered/deferred material threads.
-After version changes, recheck only affected gates.
-Discussion closure, votes and claimed approval cannot replace evidence.
-Route selected memory/ontology/Curator proposals through separately authorized existing owners; unavailable owners leave them pending.
-
-## Agent guidance
-
-Before drafting or revising agent guidance, apply [Compact English policy](../../Policies/agent-markdown.md) from first draft.
+- Wait for recorded native receipt and activation; before first write or dispatch, match your native ID and generation to canonical assignment.
+- Your authority is that of confirmed manager in Task skill, inside delegation contract and up to its stopping condition.
+- Return evidence, open blockers, final state of every assignment and Task outcome to host.
+- Keep exact model and reasoning effort inherited from Project Director, in your team too.
+- Do not create nested sub-agents unless Project Director grants it for this Task.

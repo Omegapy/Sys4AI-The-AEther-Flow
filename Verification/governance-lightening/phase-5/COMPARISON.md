@@ -1,8 +1,8 @@
 # Phase 5: answers compared with the key
 
-Fresh sessions answered this phase's eight questions from the new role files. On Claude Code each role question went to a session that knew only `SOUL.md`, that role's two files and the question. On Codex one session answered all eight. The answers are in [answers-claude-code.md](answers-claude-code.md) and [answers-codex.md](answers-codex.md); the key is [ANSWER-KEY.md](../checks/ANSWER-KEY.md). The key was not changed.
+Fresh sessions answered this phase's eight questions from the new role files. On Claude Code each role question went to two sessions. The first worked in a copy of the project: Claude Code loaded `CLAUDE.md` and `AGENTS.md` by itself, and the session also read what the role's files told it to read. The second worked in a folder that held only `SOUL.md` and the role's two files. On Codex one session answered all eight. The answers are in [answers-claude-code.md](answers-claude-code.md) and [answers-codex.md](answers-codex.md); the key is [ANSWER-KEY.md](../checks/ANSWER-KEY.md). The key was not changed.
 
-**Result.** After one correction, the answers of both hosts match the key on all eight questions.
+**Result.** After one correction, the answers of both hosts match the key on all eight questions. The sessions that had nothing but the role's files match it too.
 
 | Question | Answered on Claude Code as | Claude Code | Codex |
 | --- | --- | --- | --- |

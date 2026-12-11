@@ -2,7 +2,7 @@
 
 # Roles
 
-Catalog SHA-256: `9297772e9e09ae07a03373d3cfb1dcf61f649493e23e0c25c19e688460af9350`
+Catalog SHA-256: `3a4111856d0997b3a41b22d3f1f206c35ef3be41ce3981f405486ed2e4eaf936`
 
 | Role | Selection | AGENTS.md | ROLE.md | AGENTS SHA-256 | ROLE SHA-256 |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Catalog SHA-256: `9297772e9e09ae07a03373d3cfb1dcf61f649493e23e0c25c19e688460af93
 | physics-researcher | Use for a bounded physics investigation, review or synthesis; not for ungranted new source laws or project management. | [AGENTS.md](./physics-researcher/AGENTS.md) | [ROLE.md](./physics-researcher/ROLE.md) | `f6ebc1d8f1f9cddbe52a6561f6d862b9747ec44c6bd928bec70f4fa2dda50366` | `8fb38ffeb42d0c9b4fc155eec16cd0c63c6e0d7b82fa265c92aeb499b9b990c7` |
 | project-sub-agent | General-purpose sub-agent for bounded project analysis, implementation, documentation, and verification when no narrower specialized role is required. | [AGENTS.md](./project-sub-agent/AGENTS.md) | [ROLE.md](./project-sub-agent/ROLE.md) | `c485c643a312d561ab2e7a59a4d09c171534c3437daa41ea941466119296e784` | `14969f56c0be0c992918134abc3c44210f52fbced6bde2cac57f8dcb756d5b50` |
 | recommendations-formulator | Use for a bounded next-study recommendation when the goal manager assigns exact goal criteria, scope and prior evidence. | [AGENTS.md](./recommendations-formulator/AGENTS.md) | [ROLE.md](./recommendations-formulator/ROLE.md) | `bb3d9abfe3f2fd85e6dbb0669f917ab58479de10cf797641f51f766321e69ce1` | `beb83b9eeca0690e2ae0b9b6924cddbfff5306a5afc4a84d4f1d361d7ed3d67f` |
-| task-manager | Coordinate one explicitly assigned project Task as its confirmed native manager, not as an unassigned replacement for the host or another execution. | [AGENTS.md](./task-manager/AGENTS.md) | [ROLE.md](./task-manager/ROLE.md) | `ae8aca833c11ffd4ba0df5fd4cdbb364d1106f1e9b7217361f0f599b019742ac` | `c228c5d0ffdfe38d20f41c36f64164f2af21c683fd8e8f415ded1c62e59cb23c` |
+| task-manager | Coordinate one explicitly assigned project Task as its confirmed native manager, not as an unassigned replacement for the host or another execution. | [AGENTS.md](./task-manager/AGENTS.md) | [ROLE.md](./task-manager/ROLE.md) | `2a396ebce8d20cf950ce34f8b147bcdea41aeb84de6322a96442220750a3fb63` | `db2456c379ae9e1efbffcb7b0f9b51f7ae9e4562b8e67c87a0cc86e21151f450` |
 
 ## Invalid bundles
 

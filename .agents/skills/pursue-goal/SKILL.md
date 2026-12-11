@@ -5,38 +5,29 @@ description: Pursue an explicitly selected project research goal through governe
 
 # Pursue goal
 
-Read project SOUL, AGENTS, ROLE, SPECS and [goal policy](../../../Policies/goal-pursuit.md).
-Apply [Compact English](../../../Policies/agent-markdown.md) when writing agent guidance.
-Before selecting scientific work, read applicable research and publication rules.
+Pursue one research goal that user selected, study after study, under [goal policy](../../../Policies/goal-pursuit.md).
+Read it in full, with `SOUL.md`, `AGENTS.md`, `ROLE.md` and `SPECS.md`; before choosing scientific work, research and publication policies too.
 
-For status, read exact goal with `scripts/goal_state.py` or `goal_cycle.inspect`.
-Report current criterion, cycle, evidence, pending operation, next action and blocker.
-Opening Codex, status and unrelated input leave goal dispatch dormant.
+## Command
 
-For start, resume or control, read [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
-Saved Codex goal can supply research brief.
-Follow cycle contract to match active native selection and bind actual user start.
-Use unchanged brief selected in goal editor directly.
-Director formulates and runs subsequent prompts.
-Use role owner to select `goal-manager` in host mode and read both exact files.
-Project Director remains host.
-Use actual native tools for each separate assignment.
+- Status: `scripts/goal_state.py` or `goal_cycle.inspect` on exact goal.
+  Report criterion, cycle, evidence, pending operation, next action and blocker.
+- Start, resume, control: [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
+- Git: [delivery contract](references/selected-delivery.md).
+  [Project commit](../project-commit/SKILL.md) when unfinished Task needs local commit; after its manager records completion, [project commit and push](../project-commit-push/SKILL.md) to authorized destination.
 
-Work through existing owners and reopen their exact results.
-Continue same active session while justified next study fits mandate.
-On Codex goal-triggered turn, reopen active goal and take its saved next action.
-Host checks original user selection and intervening native turns.
-Pause new dispatch when user stops goal or material gate is held.
-Reconcile admitted effects before retry or transfer.
-Use explicit resume after application closure, reboot or loss of session continuity.
-User's `Resume` reuses matching saved Codex goal and mandate.
-When user links saved pause checkpoint after `Resume from`, verify its exact revision in same project and chat.
+## What script checks
 
-Follow [delivery contract](references/selected-delivery.md) for Git work.
-Use [project commit](../project-commit/SKILL.md) for local commit only when unfinished Task needs it.
-After Task manager records completion, use [project commit and push](../project-commit-push/SKILL.md) for authorized destination.
-Reuse completed reviews and reopen remote ref.
-Retain any separate editor instruction with its own receipt and keep scientific scope.
+User's actual start, mandate and its limits, host session and role, goal revision, order of cycle, unchanged evidence files.
 
-Evaluate every original criterion with current evidence and independent assessment.
-Keep scientific acceptance, local publication, Git delivery and Task or plan completion with their own owners.
+## What you judge
+
+- Start. Opening Codex, status or unrelated input starts nothing.
+  Saved Codex goal can serve as research brief: use it unchanged.
+- Host. Project Director stays host in `goal-manager` role, selected with [roles skill](../manage-subagent-roles/SKILL.md#select-the-goal-host); each assignment gets its own native agent.
+- Next study. Continue in same session while justified study fits mandate; on goal-triggered turn, take saved next action.
+- Stop. User stops goal, or material gate is held: no new dispatch, and settle effects already admitted before retry or transfer.
+- Resume. After closed app, reboot or lost session only user's explicit resume counts.
+  `Resume` reuses matching saved goal and mandate; `Resume from` names checkpoint whose revision, project and chat you verify.
+- Done. Each original criterion has current evidence and independent assessment.
+  Scientific acceptance, local publication, Git delivery, Task and plan completion keep their owners.

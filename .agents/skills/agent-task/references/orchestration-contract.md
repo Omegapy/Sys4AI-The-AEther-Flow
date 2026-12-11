@@ -1,10 +1,12 @@
 # Canonical Task orchestration
 
 This contract extends the existing `task_state.py` and response transaction.
-The Task ledger remains the only execution record. Native spawning and
+Native spawning and
 messaging remain agent operations; no helper starts an agent or installs a
-dependency. Exact event fields and implemented examples are checked against
-the CLI before adoption.
+dependency.
+
+Task rules on manager, teams, assignments, review, synthesis, implementation and stopping:
+[Task skill](../../task/SKILL.md). Who may write and how: [Agent Task skill](../SKILL.md).
 
 ## Storage and identities
 
@@ -12,9 +14,6 @@ New workflow Tasks use `orchestration_enabled: true` to select schema 2: the
 schema-1 fields plus `orchestration`. Omitting the flag retains schema 1 for
 legacy API compatibility; future execution workflow instructions always enable it. Historical
 schema-1 records remain strictly readable with their historical semantics.
-Read-only routes never upgrade them. Explicit selected-record upgrade previews
-the current revision and digest, retains original bytes, and preserves identity
-and responses. Unknown versions and unknown fields fail closed.
 
 The orchestration object contains a version, execution ID, generation, stage,
 bootstrap actor, designated manager assignment, current writer, inspected source
@@ -23,157 +22,7 @@ conflicts, syntheses, acceptances, implementation results, blockers and concise
 events. A new unassigned record contains no invented native identity. Internal
 subtasks and assignments are not additional top-level Tasks.
 
-Each subtask baseline contains its objective, project context, requirement IDs,
-criteria, dependencies, constraints, protected state, allowed actions, write
-scope, one category and its rationale, and whether authorized implementation is
-required. A content digest binds the material baseline. Dependencies resolve,
-are acyclic, and complete before dependent dispatch. Categories are `generic`,
-`complex` and `extra-complex`; decomposition is a separate decision.
-
-Each assignment contains its function, subtask, exact role pair and digests,
-fresh catalog/fit evidence, required capabilities, baseline, perspective,
-permitted writes, stopping condition, runtime capability evidence, identity
-guarantee, and eventual native receipt. Role names and native IDs are distinct.
-Actual native IDs originate in tool receipts. Role pairs in `Roles/` determine
-eligibility; their generated index is navigation. Historical role hashes retain
-the originally inspected provenance even if the current role later changes.
-
-The active directory is spelled exactly `Roles/`, including on case-insensitive
-hosts. New reservations require that directory, its current catalog and the
-matching capitalized pair paths. Structural validation retains earlier `roles/`
-paths as immutable historical provenance; it neither renames stored references
-nor treats them as a fresh selection. A role-path change is not a context-only
-rebind: reconcile the prior owners and use the existing replacement protocol
-for a newly loaded pair. Worker scopes cannot include the role root or its
-index through trailing slashes, normalized path segments or case aliases.
-
-## Writer and publication protocol
-
-`task_state.py orchestrate SELECTOR --expected-revision N --payload-file FILE`
-applies one typed event through the existing catalog/task locks and response
-transaction. The payload includes event ID, actor, execution generation, kind
-and kind-specific data, plus the normal concise response fields. Unknown keys,
-unsafe paths, duplicate events, stale actors and stale revisions are rejected.
-
-Bootstrap reserves one manager assignment before native launch. It records the
-actual receipt before activating the manager. Activation transfers canonical
-writer ownership to the manager and ends bootstrap write authority. Ordinary
-response and lifecycle routes also check the designated writer and generation.
-Workers, reviewers and seniors return evidence without writing canonical state
-or promoting themselves through root guidance.
-
-Native launch and file publication are separate transactions. An uncertain
-launch retains the original reservation and blocks a blind second launch.
-Reconcile that assignment against native status and known changes. Repeated
-intake reconnects only a confirmed matching live execution. Actor/generation
-checks enforce a cooperative protocol; they are not OS authentication,
-filesystem isolation or cross-system exactly-once execution.
-
-| Event family | Required gate and rejection case |
-| --- | --- |
-| Manager reservation, receipt, activation | Exactly one reservation and matching native receipt; reject duplicate owners, stale generations and uncertain relaunch. |
-| Subtask definition or revision | Complete baseline, valid dependencies and category; reject cycles and reclassification that bypasses an unresolved gate. |
-| Assignment reservation and receipt | Fresh valid role fit, native capability, exact settings and exclusive write scope; reject duplicate generic workers, shared reviewers or competing implementers. |
-| Assignment reconciliation | Current native observation and known changes for the original ID; reject timestamp-only stopping and replacement of unresolved owners. |
-| Candidate or generic result | Exact producer, current baseline and separate artifact version; reject missing solvers or wrong producers. |
-| Review | Assigned reviewer, exact current candidate and baseline; reject self-review, shared reviewers, stale passes and unsupported outcomes. |
-| Conflict | Exact inputs, shared explanation, evidence, recipients and targeted next change or bounded blocker; reject omitted originating solvers. |
-| Synthesis | Distinct senior and every eligible current candidate; extra-complex requires every current reviewer pass. Reject mixed baselines, incomplete sets and unresolved core commitments. |
-| Manager acceptance | Exact coherent current proposal returned to its manager; reject another actor or changed inputs. |
-| Implementation result | One distinct dedicated implementer targeting the authorized accepted multi-solution proposal; reject proposal-only completion. |
-| Subtask verification and execution finish | Manager artifact inspection, every criterion and integrated evidence; reject unresolved dependencies or ownership. |
-| Stop and recovery | Stop dispatch, reconcile assignments, then revoke/replace or resume; reject blind replacement and silent setting changes. |
-
-## Artifacts, review and implementation
-
-Bounded regular evidence files live in the selected Task's
-`artifacts/orchestration/`. Register unique version IDs and SHA-256 digests;
-preserve prior versions and reject traversal, symlinks, collisions and duplicate
-IDs. Artifact copies and receipts are evidence, not a second ledger. Solver
-candidates have separate writable paths.
-
-Reread referenced bytes before accepting results. A byte edit, material baseline
-revision or required-input change invalidates dependent reviews, synthesis,
-acceptance and implementation targets. Retain old records as history. A current
-candidate and any required re-review establish eligibility again. A matching
-name or path never preserves a pass by itself.
-
-Generic work has exactly one worker, including authorized implementation;
-corrections return to that worker. Multi-solution work has at least two distinct
-solvers with the same complete baseline and different suitable perspectives,
-then one distinct senior. Extra-complex work has one independent reviewer per
-solver. Every required current candidate needs its assigned reviewer pass.
-Complex work adds no mandatory reviewer stage.
-
-Return the same versioned synthesis-conflict explanation to all originating
-solvers. Revised or explicitly revalidated candidates retain solver attribution.
-Extra-complex candidates return through their reviewers before further fusion.
-The senior records retained contributions, justified omissions, assumptions,
-interfaces and dispositions for complementary contributions, terminology,
-scope alternatives, evidence disagreements and mutually exclusive commitments.
-Contradictory requirements need a bounded user decision. Voting, concatenation
-or hidden discarded opposition cannot establish a coherent solution. Only the
-manager accepts the returned proposal.
-
-For accepted multi-solution work requiring authorized changes, exactly one
-dedicated implementation child performs them. It differs from manager,
-solvers, reviewers and senior. Analysis-only work finishes at the accepted
-deliverable; generic work retains its own worker. Manager verification checks
-actual outputs, interfaces, main-Task criteria and integration before completion.
-
-## Native settings, context and capacity
-
-Before dispatch, check current native APIs and applicable instructions. Record
-observed exact model/effort equality or a verified effective inheritance
-guarantee. Prompt assertions and unverified aliases are insufficient. Seniority
-does not change settings; no user-configuration rewrite supplies an exception.
-
-Context independence is a separate gate. A full-history fork is eligible only
-when its supplied history excludes sibling candidate drafts. The verified
-queued protocol returns only paths, hashes and status and defers candidate reads
-until every initial solver has been dispatched. Another isolation mechanism
-needs its own supported runtime guarantee. Shared-filesystem instructions do
-not constitute a security sandbox.
-
-Use observed capacity, with no product concurrency constant. Queue logical
-assignments while retaining all required distinct agents and gates. Count
-reserved, active and uncertain owners and serialize overlapping writes.
-Completion messages alone do not prove capacity release: observe native status
-and accepted new dispatch. The prerequisite probe observed this reuse and
-same-ID follow-up without an explicit close API.
-
-## Stop, recovery and compatibility
-
-Pause, cancel, replacement and setting changes stop new dependent dispatch.
-Request native interruption, inspect actual statuses and known edits, and retain
-unconfirmed ownership as a blocker. Timestamps never prove stopping. Revoke an
-old manager only after required team reconciliation. Replacement begins a new
-generation and rejects delayed results from the former one.
-
-Continue loops only for a targeted revision, material new evidence or a new
-hypothesis. Unchanged failure, irreducible conflict, unavailable capability and
-exhausted resources produce a non-complete blocker. Resource pressure cannot
-remove required agents, lower criteria or auto-pass review. Optional improvements
-stop after mandatory criteria are met.
-
-Keep strict validation, lock order, revision checks, append-only responses,
-transaction intents and partial-publication recovery. After a committed write,
-repair only pending projections; never blindly replay the event. An upgrade
-retains original bytes and stable identity without inventing active agents.
-
-Root automatic intake and 30-day `close-old-task` policy remain separate from
-generic source/Template policy. Root age closure reconciles known managers and
-unresolved write owners first. Read-only routes and unrelated prompts never
-create, age, dispatch, migrate, reindex or repair.
-
-## Verification boundary
-
-Fixtures cover ownership, schemas, version invalidation, category paths and
-interrupted publication. Negative controls show a gate's observable effect.
-Native receipts separately establish topology, role reads, settings, context
-and controls. Reports distinguish inspection, deterministic tests, runtime
-observations and end-to-end delivery. Keep concise decisions and evidence;
-exclude credentials, hidden reasoning and full transcripts.
+Bounded regular evidence files live in the selected Task's `artifacts/orchestration/`.
 
 ## Implemented CLI and exact payloads
 
@@ -375,19 +224,6 @@ Explicit upgrade requires the normal response fields plus `user_authorized`,
 are retained under `artifacts/orchestration/legacy-v1-<sha256>.json`. No read,
 intake inspection, or catalog rebuild upgrades historical records automatically.
 
-## Optional memory artifacts
-
-The installed memory capability uses the evidence contracts above without
-extending this schema. A confirmed manager registers a bounded immutable memory
-packet, includes its exact reference in baseline inputs and every initial solver
-context, and preserves it for queued dispatch. The memory-side assignment check
-validates those bindings. Current-execution drafts and proposals are excluded.
-Changed material memory follows existing reconciliation, baseline revision,
-conflict and assignment-input gates. A publication receipt is normal evidence;
-memory recovery cannot manufacture acceptance or replay committed Task events.
-See the [memory integration contract](../../memory/references/task-integration.md)
-for packet selection, limits and retrieval behavior.
-
 ## Explicit Curator version 2
 
 New Task creation can select `orchestration_enabled: true` and
@@ -405,31 +241,3 @@ recovery and exact artifact rules remain mandatory. Version 2 writes require a
 current protected broker context; serialized evidence is insufficient. This is
 a logical owner check whose security depends on independently proven process
 confinement. No migration, Task creation or activation occurs during inspection.
-
-## Task collaboration ownership
-
-Adopt the [collaboration contract](../../collaborate/references/collaboration-contract.md) only with a manager-
-produced registered policy, exact baseline/input bindings and existing read/write
-grants. Keep generic workers/implementers in their Task-specific granted evidence
-area outside canonical Tasks/; solver/reviewer/senior writes retain their fixed
-Task work namespaces. Shared-store and inherited-context proof are separate.
-
-Require the four participant checkpoints: before starting/resuming, before using
-a shared interface, before candidate revision and before final handoff. Encourage
-prompt affected-peer notices and bounded help; select a concrete exchange stopping
-condition. Component-interface sharing follows the selected policy. Independent
-candidates remain sealed until the current complete canonical candidate set;
-each assigned reviewer preserves its own first assessment before other verdicts.
-
-Retain exactly the current category teams, sole writer, effective settings, actual
-native receipts, assigned review and separate authorized multi-solution implementer.
-Routine communication creates no new assignment, casual Task event or idle wakeup.
-Material changes require observed stop/reconciliation, exact send_message, committed
-assignment.inputs and followup_task; unchanged continuation retains assignment.resume.
-
-Provide seniors all current candidates and material objections. Before acceptance
-and completion, inspect exact selected snapshots and record attributable current
-owner dispositions for unresolved/answered/deferred material threads. Recheck only
-affected gates after version changes. Discussion closure, votes and claimed approval
-cannot replace evidence. Route selected memory/ontology/Curator proposals through
-separately authorized existing owners; unavailable owners leave them pending.

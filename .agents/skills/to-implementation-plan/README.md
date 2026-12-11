@@ -186,25 +186,8 @@ Maintainers can inspect same interface directly:
 python scripts/plan_state.py --project-root PROJECT [--plans-root PATH] COMMAND ...
 ```
 
-Command routes and stable action IDs:
-
-| Action | Route | Purpose | Writes canonical state |
-| --- | --- | --- | --- |
-| `TO-IP-001` | `create --input FILE|-` | Create one draft plan. | Yes |
-| `TO-IP-002` | `show SELECTOR` | Show or resume an exact plan. | No |
-| `TO-IP-003` | `list [--status STATE]` | List valid managed plans. | No |
-| `TO-IP-004` | `update SELECTOR --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise the baseline using stale-state preconditions. | Yes |
-| `TO-IP-005` | `update-phase SELECTOR PHASE-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise phase content, dependencies, gates, scope, or risks; status remains derived. | Yes |
-| `TO-IP-006` | `update-task SELECTOR TASK-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise task content or request a legal task transition. | Yes |
-| `TO-IP-007` | `record-evidence SELECTOR TARGET-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Append classified evidence to a task or requirement. | Yes |
-| `TO-IP-008` | `set-status SELECTOR --expect-revision N --expect-sha256 HASH --status STATE --reason TEXT --confirmed` | Request a gated plan-state transition. | Yes |
-| `TO-IP-009` | `validate [SELECTOR]` | Validate one plan or the catalog without repair. | No |
-| `TO-IP-010` | `rebuild-projections SELECTOR` | Regenerate only one plan's Markdown. | No canonical write |
-| `TO-IP-011` | `reindex` | Regenerate only the managed catalog index. | No canonical write |
-| `TO-IP-012` | `reconcile SELECTOR --input FILE|- --confirmed` | Apply one reviewed, bounded recovery. Use an exact plan selector for plan scope or literal `catalog` for catalog scope. | Reviewed scope only |
-
+[ACTIONS.md](ACTIONS.md): every route with its action ID, flags, write set and authority gate.
 Use `python scripts/plan_state.py COMMAND --help` to inspect live interface.
-[ACTIONS.md](ACTIONS.md) documents same flags, write sets and authority gates.
 Existing-plan mutations require current revision and canonical SHA-256 returned by `show`.
 
 Every command returns one structured JSON envelope with command, project root, plans root, result status, mutation flag, warnings, errors, recovery requirement, plan receipt and command-specific data.

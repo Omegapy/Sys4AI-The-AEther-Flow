@@ -5,28 +5,26 @@ description: Run the project commit workflow and push its verified Git range to 
 
 # Project commit and push
 
-Use this skill when user authorizes remote Git delivery for selected project.
-Follow [Compact English policy](../../../Policies/agent-markdown.md) and full [project commit skill](../project-commit/SKILL.md).
-Use its shared source selection, research intake, review and owner workflow.
+Use it when user authorizes remote delivery of selected project.
+It is [project commit](../project-commit/SKILL.md) with delivery at end.
 
-1. Select one configured remote and exact destination branch.
-   Run shared `begin` command with `--mode push --remote NAME --ref refs/heads/BRANCH`.
-   Keep same project and reachable rollout baseline.
-   For project-wide delivery, use [Lean source selection](../project-commit/references/coordinator.md#select-project-lean-sources).
-   If local work is already committed, empty Lean selection verifies coverage without creating another commit.
-2. Review new sources and finish pending Knowledge Curator or owner work.
-   Reuse completed memory, ontology and wiki receipts and their existing follow-up commits.
-   Collect finished documentation job; do not wait for running one.
-   Read `research_intake` for current evidence or owner holds.
-   Verify approved local publication and actual outgoing range.
-   Obtain existing exact Git approval for any selected publication follow-up.
-   Run `push` through shared coordinator for explicitly authorized range.
-   Keep normal Git hooks, including Git LFS, and use fast-forward update.
-3. Report selected destination ref and commit ID observed at its push endpoint.
-   For rejected or unobserved result, retain local commits.
-   On retry, reopen selected range and destination.
-   Reuse completed reviews, owner receipts and follow-up commits.
+## Command
 
-Read [coordinator contract](../project-commit/references/coordinator.md) for exact commands and recovery evidence.
+`begin --mode push --remote NAME --ref refs/heads/BRANCH`, same project and baseline, then `push`.
+Exact commands and recovery: [coordinator contract](../project-commit/references/coordinator.md); research handoffs: [accepted research contract](../project-commit/references/research-intake.md).
 
-Use [accepted research contract](../project-commit/references/research-intake.md) for handoffs, finding review and local publication recovery.
+## What script checks
+
+Branch and destination are those selected; each outgoing source after baseline is reviewed, its knowledge steps and research gates done; selected Lean sources are in; Git LFS push is not switched off; destination really holds commit afterwards.
+
+## What you judge
+
+- Authority: user named remote and branch for this range, and approved any publication follow-up in it.
+- Range: `push` sends everything from remote tip to current commit and does not ask; look at those commits first.
+- Coverage of project-wide delivery: [Lean source selection](../project-commit/references/coordinator.md#select-project-lean-sources).
+  Empty selection confirms that all Lean sources are committed.
+- Open work: finish pending reviews and owner steps; reuse completed ones.
+  Running documentation job holds nothing.
+- Update is fast-forward, with normal Git hooks.
+- Result: report ref and commit ID seen at destination.
+  Rejected or unseen: keep local commits and reopen same range.

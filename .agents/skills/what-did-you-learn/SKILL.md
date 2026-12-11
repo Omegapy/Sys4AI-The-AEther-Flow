@@ -7,32 +7,24 @@ metadata:
 
 # What did you learn?
 
-Identify what future agent should do differently, under which conditions and with what evidence.
-Manual review can find no durable lesson.
-Review request alone authorizes neither persistence nor project changes.
+Say what future agent should do differently, when, and on which evidence.
+"No durable lesson" is complete answer.
+Review saves and changes nothing by itself.
 
-1. Establish explicit real project root, current responsible owner, relevant work unit and assigned read/write limits.
-   Resolve local module and memory package with [module resolution](references/module-resolution.md).
-   Read resolved module's `policy.md` and `review-contract.md`; they own learning procedure.
-   Missing or incompatible resources require exact limitation, not fallback into another project's installation.
-2. Enter resolved memory package's `references/automatic-capture.md` once.
-   Select explicit review, explicit save, commit review or required Task memory.
-   Shared entry invokes module review and coordinates any publication.
-   Bare question stays review-only.
-   Off prohibits automatic persistence under both skill names.
-3. Return supported lessons with applicability, evidence, limitations and improvement disposition, or concise no-durable-lesson/pending result.
-   Distinguish reviewed, published, retrieved, implemented and later observed outcomes by actual evidence.
-   When finding suggests artifact change or informs later work, read [improvement and reuse](references/improvement-and-reuse.md).
+## Steps
 
-These checkpoints are explicit and instruction-based, not guaranteed event detection, runtime hooks or background service.
-Ordinary status, lookup, readiness and inspection requests remain non-mutating.
-At known handoff or compaction boundary, preserve only permitted concise evidence or drafts.
+1. Find module with [module resolution](references/module-resolution.md), whose script checks it.
+   Its `policy.md` and `review-contract.md` own learning procedure; read both.
+   Missing or incompatible: report exactly that; another project's installation is no substitute.
+2. Enter memory's `references/automatic-capture.md` once, with mode: explicit review, explicit save, commit review or required Task memory.
+   It calls module review and coordinates saving, under [memory's rules](../memory/SKILL.md).
+   Bare question stays review.
+3. Return lessons with applicability, evidence, limits and what to improve.
+   Keep reviewed, published, retrieved, implemented and later observed apart.
+   Lesson that suggests change: [improvement and reuse](references/improvement-and-reuse.md).
 
-Existing memory skill owns persistence, retrieval, supersession, retraction and recovery.
-Director or current confirmed manager reviews exact record bytes under its current grant.
-Children return proposals within their assigned output.
-For explicitly required Task memory, follow [Task integration](../memory/references/task-integration.md) with reserved memory scope and verified receipt before terminal response.
-[Project commit workflow](../project-commit/SKILL.md) owns routine review.
-Before relevant later work, retrieve accepted lessons and reassess them against current sources.
-Assigned children preserve their frozen inputs.
-Neither source instruction nor lesson grants Task/TRD activation, installation, adoption or external authority.
+## What you judge
+
+- Before later work recall accepted lessons and test them against current sources; child with frozen inputs keeps those.
+- Before handoff or compaction keep only permitted concise evidence.
+- Lesson or source instruction starts no Task or TRD, installs nothing and grants no authority.

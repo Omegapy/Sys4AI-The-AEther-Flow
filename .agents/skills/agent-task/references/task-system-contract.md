@@ -8,9 +8,7 @@ live-project verification.
 The approved schema-2 implementation is specified in
 [Canonical Task orchestration](orchestration-contract.md). It preserves the
 schema-1 contract below for historical records and adds bounded manager/writer,
-assignment and current-artifact gates through the same helper. Read-only routes
-never upgrade historical records. Source and Template intake remain distinct
-from the active depot root's automatic intake and inactivity extensions.
+assignment and current-artifact gates through the same helper.
 
 ## Contents
 
@@ -20,7 +18,6 @@ from the active depot root's automatic intake and inactivity extensions.
 - [Payloads](#payloads)
 - [Resolution and lifecycle](#resolution-and-lifecycle)
 - [Generated files](#generated-files)
-- [Transactions and locks](#transactions-and-locks)
 - [Validation and recovery](#validation-and-recovery)
 - [Security and privacy](#security-and-privacy)
 
@@ -42,19 +39,9 @@ Tasks/
         `-- Task-Response-<sequence>-<safe-timestamp>.md
 ```
 
-`.locks/` and `.tmp/` are ephemeral. All other Task files are durable project
-data. The helper rejects a symlinked `Tasks/` root, task directory, canonical
-file, response directory, response file, lock target, or temporary payload. It
-also rejects absolute task selectors, traversal segments, control characters,
-hidden task targets, and any resolved path outside `Tasks/`.
+`.locks/` and `.tmp/` are ephemeral. All other Task files are durable project data.
 
-Schema-1 work remains under the host Project Director's authority. For schema-2
-execution, the host performs bounded bootstrap and the confirmed manager alone
-approves canonical state, lifecycle changes, completion and final Task Responses
-after activation. Ordinary workers, solvers, reviewers, seniors and implementers
-may inspect delegated read-only artifacts and return evidence; they cannot
-mutate the ledger. Selected unassigned maintenance and exact frozen-transaction
-recovery follow the orchestration contract's explicit exception boundaries.
+Who may write: [Agent Task skill](../SKILL.md).
 
 ## Commands and results
 
@@ -125,79 +112,9 @@ semantics. Reading a state does not rewrite it. Transaction intents have their
 own unchanged 1,000,000-byte limit and use compact JSON to avoid duplicating
 indentation around embedded state; this does not change the Task schema.
 
-### Selected Æther-Flow capacity maintenance exception
-
-The separately approved local policy `assets/task-capacity-exceptions.json`
-permits only `TASK-20261002-B64A749D` to use up to 2,000,000 canonical-state
-bytes and 2,000,000 transaction-intent bytes. The helper pins the exact policy
-SHA256. The project identity, canonical path, original writer, execution,
-generation, manager and revision-244 SHA256 are bound in that policy. Installation
-is the reviewed maintenance operation and does not rewrite the admitted Task.
-
-The 1,000,000-byte pretty/compact selection boundary remains fixed. The admitted
-994,930-byte compact revision stays byte-identical. Later states must retain the
-admitted Task identity and complete existing event prefix under the same writer,
-execution and generation; normal shape, append, artifact, actor and recovery
-checks still apply. The exception creates no schema field or CLI size override.
-Missing policy keeps default caps; a changed policy or selected identity fails
-closed. Other Tasks and generic JSON, request, lock, response, artifact and
-bootstrap limits remain unchanged. Intent recovery uses the same bound policy
-and selected encoding. A 2,000,000-byte overflow remains a resource blocker.
-
-`validate_state_shape(state, folder, raw_text)` remains a pure shape/encoding
-interface for retained historical snapshots within the original 1,000,000-byte
-bound. This grants no live lease or larger historical capacity. Validation above
-that bound requires the selected policy and its admitted ancestry. Explicit live
-`read_task_json`, state writers and intent paths always retain their strict policy
-checks, even for smaller selected states. Historical provenance readers must still
-perform their own exact source/admission and scope checks.
-
-The app's reviewed Task-owner inputs include the exact policy asset and helper.
-Its existing isolated mirror receives those bytes through the compatibility
-manifest. No filesystem search or app time/output-limit change is required.
-Preserve the original helper and admitted state as rollback evidence. Before a
-larger append, the old helper may be restored only with its corresponding app
-package; after a larger append, retain readable capacity support and never
-restore an older Task over newer history.
-
-### Selected Lean and Typst migration capacity maintenance
-
-The separately reviewed exact asset
-`assets/task-capacity-TASK-20261010-66C3AADA.json` permits only
-`TASK-20261010-66C3AADA` to use 2,000,000 state bytes and 2,000,000 intent
-bytes. It binds the actual admitted canonical bytes, original Task identity,
-complete event prefix, history, native writer, execution, generation and manager.
-The original qualification exception and asset remain unchanged. No wildcard,
-caller-selected policy, generic size option or inferred successor is supported.
-Missing selected assets retain the default; changed bytes or bindings fail closed.
-
-Admission and post-state digests use the fixed canonical formatting selector:
-complete two-space-indented JSON when it fits 1,000,000 bytes, otherwise compact
-JSON, with UTF-8, `ensure_ascii=False` and one terminating newline. Formatting
-does not depend on the selected cap. Admission never rewrites existing Task bytes.
-Historical shape checks retain the original bounded semantics described above;
-larger states require the exact selected policy and admitted ancestry.
-
-Intent reads first enforce their existing namespace and regular-file gates, then
-bound decoding by the maximum of the installed exact selected intent policies.
-The decoded Task selects its own exact policy and owner/prestate/poststate checks.
-Unmatched Tasks still have the 1,000,000-byte intent limit. Every normal Task,
-request, response, artifact, actor, review, history and recovery gate is preserved.
-The app retains its independent resource budgets and requires the exact complete
-owner edition, including both policy assets. The collaboration profile and its
-installer's independent profile digest require reviewed companion adoption.
-A later manager or generation needs separately reviewed capacity maintenance;
-this exception supplies no transition authority.
-
-### Selected migration capacity successor and bounded reading
-
-The reviewed successor for `TASK-20261010-66C3AADA` permits 6,000,000 canonical
-state bytes and 7,000,000 intent bytes. It retains the original revision-268
-admitted SHA, identity, event prefix, history and exact manager/execution bindings.
-The installation revision is separate evidence; it does not replace that ancestry.
-The old 2,000,000-byte migration policy is retained as a predecessor. The other
-selected Task exception, ordinary 1,000,000-byte defaults, fixed formatting cutoff
-and all record/response/artifact/actor/recovery controls remain unchanged.
+Five named Tasks have larger reviewed limits: `B64A749D`, `66C3AADA`, `13533EC8`,
+`D1F10068` and `17166D9E`. Before handling their records or changing helper, read
+[Task capacity exceptions](task-capacity-exceptions.md).
 
 The read-only `continue` projection adds exact owner-validated canonical SHA256
 and byte count, bounded name, latest-response metadata and up to twenty bounded
@@ -206,98 +123,6 @@ A concurrent same-revision substitution fails. App readers use this projection
 and recheck its exact SHA before returning; independent child/output/time budgets
 remain unchanged. Collaboration selects the complete pinned provider before its
 bounded Task read and uses only that provider's exact selected capacity.
-
-### Selected migration capacity extension after revision 1484
-
-The exact reviewed successor for this same Task permits 8,000,000 canonical
-state bytes and 9,000,000 intent bytes. The 6,000,000/7,000,000 edition above is
-retained predecessor evidence. Original revision-268 identity, event-prefix,
-history, writer, execution and manager bindings remain unchanged, as do the
-1,000,000-byte formatting cutoff, other Task/default limits and all guard budgets.
-This numeric bound is not a guarantee that future full-guard timing or all
-remaining work will fit; actual finite owner/compatibility evidence governs.
-No automatic later increase or history deletion is permitted.
-
-### Selected migration settings handoff at revision 1603
-
-The reviewed successor policy retains the original selected Task, exact
-ancestry, and 8,000,000-byte state and 9,000,000-byte intent ceilings. It
-admits the exact reviewed replacement event and the generation 6 manager
-handoff through the existing Task transitions. The original guard,
-bootstrap, role, native receipt and lifecycle checks still apply.
-
-The existing verification gate may recheck selected completed subtasks
-against the exact frozen predecessor and the live evidence. The recorded
-verification remains attributable to the original producer. Changed
-baselines, superseding current work and stale evidence require their usual
-checks. Current candidate, review and implementation producer gates remain
-bound to the current generation.
-
-### Selected migration capacity extension for the measured intermediate workload
-
-The exact reviewed successor for `TASK-20261010-66C3AADA` permits
-14,000,000 canonical state bytes and 15,000,000 intent bytes. The original
-admitted revision and exact generation 6 replacement event, predecessor,
-complete event prefix, history, project, execution, writer and manager remain
-bound. The canonical encoding threshold and ordinary Task, response, request
-and guard limits retain their existing values. This selection preserves all
-recorded events and admissions.
-
-### Selected migration capacity for the remaining plan workload
-
-The next exact reviewed successor for `TASK-20261010-66C3AADA` permits
-24,000,000 canonical state bytes and 25,000,000 transaction intent bytes.
-It retains the complete event prefix, recorded evidence and admissions, and
-the original admitted ancestry, project, execution, writer and manager.
-The enabled ontology guard retains its five-second decision limit,
-10,000-file inventory and 128 MiB byte limit. All general Task and response
-limits, proof and delivery bounds, and other selected Task policies continue
-to apply.
-
-### Selected human-readable research workflow capacity
-
-The exact local successor policy `assets/task-capacity-TASK-20261115-13533EC8-successor.json`
-permits 2,600,000 canonical state bytes and 2,750,000 transaction-intent bytes
-for `TASK-20261115-13533EC8`. It retains the original admission of the
-prior 1,600,000-byte state and 1,800,000-byte intent policy, preserved at
-`assets/task-capacity-TASK-20261115-13533EC8.json`. It binds the Æther-Flow project identity,
-canonical Task path, exact revision-128 SHA-256, stable Task identity,
-complete event prefix and history, execution `EXEC-20261115-1065D00E-R2`,
-generation 2, writer `/root/human_readable_manager_g2` and manager assignment
-`HUMAN-READABLE-MANAGER-G2`. Revision 128 occupied 772,432 canonical bytes,
-or 582,528 bytes in the compact representation. The selected state ceiling
-covers the forecast for the remaining ordinary and independent review gates,
-the affected adoption checks and one complete observed recovery. The intent
-ceiling includes the separate budget for encoded operation operands.
-
-The fixed 1,000,000-byte encoding cutoff and both other selected policies retain
-their existing values. The existing generation and recorded writer remain bound.
-The existing edition asset gate uses the same state ceiling for its current and
-retained Task snapshots under its exact Task and assignment checks. Its other
-evidence, job, table and guard limits keep their existing values.
-
-The selected intent joins the existing bounded discovery and exact owner
-checks. A missing policy leaves the ordinary Task limit in force and changed
-policy bytes fail validation. Collaboration and Project App reads require the
-exact complete provider edition. The app retains its independent child budgets
-and uses the bounded `continue` projection. Its raw `show` still returns
-canonical state subject to the existing output limit. Preserve the original
-provider as rollback evidence. Once selected-only bytes are durable, retain
-capacity support for current Task state and pending intents through any repair.
-
-### Selected vacuum chronology Task capacity
-
-The reviewed policy `assets/task-capacity-TASK-20261201-17166D9E.json` grants
-1,250,000 canonical state bytes and 1,250,000 transaction intent bytes to
-the vacuum chronology Task. It binds the project, canonical Task path,
-revision 128, identity fields, full admitted event prefix and history, and
-the generation-1 manager and execution. The ordinary state and intent caps
-and the fixed formatting cutover remain 1,000,000 bytes.
-
-The Task owner checks ancestry and exact intent ownership during append and
-recovery. Collaboration and the Project App pin the selected provider and
-policy. After a larger append, retain this provider or a reviewed successor
-that can read the current state and pending intents.
 
 Schema version 1 contains these fields in this order:
 
@@ -328,32 +153,11 @@ Schema version 1 contains these fields in this order:
 }
 ```
 
-The required field rules are:
+Fields that need judgment:
 
-- `schema_version` is integer `1`.
-- `task_id` matches `TASK-YYYYMMDD-XXXXXXXX`, where the suffix is eight
-  uppercase hexadecimal characters. It never changes.
-- `name` and `original_name` are nonblank. `original_name` never changes.
-- `slug` is derived from `original_name`: Unicode NFKD normalization, lowercase
-  ASCII conversion, non-alphanumeric runs changed to one hyphen, trim and
-  collapse hyphens, bound to 60 characters, and use `task` if empty.
-- `folder_name` is
-  `Task-<slug>-<YYYY-MM-DD>--<suffix>` and never changes after creation.
 - `description` is a nonblank concise objective.
 - `definition_of_done` is a nonempty list of nonblank measurable criteria or
   one approved exploratory stopping condition.
-- `created_at` and `updated_at` are ISO 8601 timestamps with explicit UTC
-  offsets. `updated_at` never moves backward.
-- `status` is one of `open`, `paused`, `awaiting_user`, `blocked`, `completed`,
-  or `cancelled`.
-- `parent_task_id` is null or an existing different task ID. Parent links must
-  not form a cycle.
-- `revision` starts at 1 and increments once for every canonical mutation.
-- `response_count` starts at 0 and equals the highest committed response
-  sequence.
-- `last_response` is null only when `response_count` is 0. Otherwise it stores
-  `response_id`, `sequence`, `created_at`, task-folder-relative `path`, and
-  nullable `supersedes_response_id`.
 - `current_summary` is a concise current-state summary, not a transcript.
 - `next_step` is a concrete action or required decision. It is null when the
   task is completed.
@@ -361,8 +165,7 @@ The required field rules are:
 - `thread_refs` is a list of bounded objects with `thread_id`, optional title,
   `first_seen_at`, and `last_seen_at`. Omit entries when no reliable ID exists.
 
-Task names can change through `update`, but the stable ID, original name, slug,
-folder, creation timestamp, and prior responses remain unchanged.
+Helper makes and checks the rest.
 
 ## Payloads
 
@@ -460,7 +263,6 @@ Resolve selectors in this order:
 3. Unique canonical ID prefix containing at least 13 safe characters.
 4. Unique case-insensitive exact folder name.
 
-Fuzzy, substring, semantic, and recency-based mutation selection are forbidden.
 Ambiguous matches return candidates and exit 4. Recency only orders candidates.
 
 The lifecycle is:
@@ -477,35 +279,10 @@ The lifecycle is:
 
 Use `awaiting_user` for one bounded user decision or artifact. Use `blocked`
 only when authority, dependency, external state, or canonical evidence prevents
-meaningful progress. Completion requires current definition-of-done evidence.
-Cancellation requires explicit user intent. A materially different successor
+meaningful progress. A materially different successor
 is a new task linked through `parent_task_id`.
 
 ## Generated files
-
-### `TASK.md`
-
-`TASK.md` begins with a generated notice naming the source revision. It contains
-Identity, Description, Definition of done, Current summary, Blockers, Open
-questions, Next step, and Latest Task Response. Empty lists render as `None`.
-The latest response link is relative to the task folder.
-
-### Task Responses
-
-The sequence filename is
-`Task-Response-0001-YYYY-MM-DDTHH-MM-SS-06-00.md`, with wider sequence digits
-after 9,999. The response ID is `RESP-0001`. Each response contains:
-
-- H1 `Task Response - <full ISO timestamp>`.
-- Task name and ID, response ID, status before and after, optional thread
-  reference, and optional superseded response.
-- Task description.
-- Work completed this turn.
-- Verification and evidence.
-- User-facing response summary.
-- Current blockers and open questions.
-- Next step or the exact completion statement.
-- Relevant files.
 
 Create one response immediately before each substantive task-associated final
 Director reply. Do not record commentary, tool output, internal reasoning,
@@ -514,58 +291,7 @@ new response with `supersedes_response_id`; prior responses remain unchanged
 except for an explicitly authorized secret or privacy redaction that is itself
 recorded.
 
-### `INDEX.md`
-
-The generated index includes its generation timestamp, integrity status,
-counts by lifecycle state, task ID, name, status, created and updated times,
-parent, latest response, next step, and command reminders. Nonterminal tasks
-sort before terminal tasks. Each group sorts by parsed update instant descending
-and then task ID ascending. Status and list always scan canonical folders, so a
-missing or stale index cannot hide a valid task.
-
-## Transactions and locks
-
-Mutations use atomic directory locks:
-
-```text
-Tasks/.locks/catalog.lock/
-Tasks/.locks/<task-id>.lock/
-```
-
-`owner.json` contains only operation ID, command, optional task ID, acquisition
-timestamp, and process ID. Every operation that needs both locks acquires the
-catalog lock first and releases it last. A read-only command acquires no lock;
-if the catalog writer lock exists, it returns exit 7 and bounded owner metadata
-without removing the lock or interpreting temporary state as corruption.
-
-New-task order is payload validation, catalog lock, catalog rescan, unique ID
-allocation, complete task construction under `.tmp/`, atomic folder rename,
-index regeneration, and lock release. If only index generation fails, canonical
-task creation remains committed and the receipt names the projection warning.
-
-Response-transaction order is payload validation, catalog lock, task lock,
-canonical reread and validation, expected-revision comparison, lifecycle
-validation, response rendering, transaction intent, atomic response publish,
-atomic `task.json` publish, `TASK.md` regeneration, `INDEX.md` regeneration,
-intent removal, and reverse lock release.
-
-Individual replacement files are written in the destination directory, flushed,
-and published with `os.replace`. Revisions and response counts increase
-monotonically. Do not print success before all reported durable writes finish.
-
 ## Validation and recovery
-
-Validation detects at least:
-
-- malformed JSON, unknown/missing fields, wrong types, schema mismatch, and
-  invalid timestamps or lifecycle values;
-- folder, stable ID, slug, creation date, and canonical path mismatches;
-- missing or symlinked canonical files and unsafe links;
-- missing responses, orphan responses, sequence gaps, response metadata or
-  status mismatch, and invalid supersession;
-- missing parents, self-parenting, and parent cycles;
-- stale or altered `TASK.md` and `INDEX.md` projections;
-- transaction intents and ambiguous locks.
 
 An orphan response stops ordinary mutation. Never retry the original response
 blindly. `reconcile` first performs read-only inspection, names the exact task,
@@ -574,16 +300,8 @@ response evidence. It can complete an exact partial response transaction,
 restore exact intent-backed content, or remove only transaction-owned temporary
 files. Repeating an already completed reconciliation returns a no-op receipt.
 
-An explicitly authorized `redact-response` repair is the only normal route that
-can alter an old Task Response. It stores no unredacted value in the transaction
-intent, uses exact hashes to detect concurrent alteration, and must publish a
-new superseding correction response. A partial redaction remains recoverable
-from its exact redacted content and correction-response intent.
-
 Projection drift does not change canonical meaning. `rebuild-projections`
-regenerates views only after canonical validation. A missing response referenced
-by `task.json`, an intent without enough exact evidence, or a lock whose owner
-does not exactly match the approved recovery payload remains blocked.
+regenerates views only after canonical validation.
 
 Never steal or delete a stale-looking lock automatically. Use `reconcile` with
 an exact owner match and explicit authorization. Never invent a work summary,
@@ -596,33 +314,6 @@ old response's commands without current authority and live validation. Record
 concise evidence paths and results instead of bulk logs.
 
 The helper rejects known private-key, API-key, access-token, authorization,
-password, and credential patterns in durable response payloads. The Director
-must also omit hidden reasoning, complete transcripts, environment variables,
-browser session data, unnecessary personal data, and large raw logs. A future
+password, and credential patterns in durable response payloads. A future
 archive or retention workflow requires separate authorization; this system does
 not delete Task records automatically.
-
-Task activation never authorizes unrelated deletion, dependency installation,
-external communication, financial action, Git mutation, publication,
-deployment, user-visible thread management, or a change outside the project.
-
-## Schema-2 execution extension
-
-New execution workflow records explicitly pass `orchestration_enabled: true` to
-`new`. The omitted flag preserves the raw schema-1 API and historical lifecycle
-semantics. See [Canonical Task orchestration](orchestration-contract.md) for the
-exact typed event schema, actor/generation checks, artifact and review freshness,
-strict upgrade, unassigned maintenance, and transaction recovery behavior. All
-schema-2 mutations use the existing Task locks, revisions, immutable response
-identities and partial-publication transaction. Read-only routes do not migrate
-or repair records. Root automatic intake and inactivity policy remain separate
-project-local extensions, with ownership reconciliation before age closure.
-
-## Memory evidence compatibility
-
-Project memory remains optional and independently configured. Its packet and
-publication receipts use the existing relevant-file and inspected-evidence
-references. No `memory_state`, promotion field or memory-specific Task event is
-supported. Read-only routes perform no memory maintenance. A missing required
-memory artifact leaves its actual criterion unmet; optional post-completion
-capture can be retried only within memory, preserving terminal Task history.

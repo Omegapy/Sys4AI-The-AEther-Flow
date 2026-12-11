@@ -13,10 +13,8 @@ Director stays user's point of contact, also while Task manager works.
 
 ## Limits
 
-Authority comes from user's current request and project rules.
-Document, record, role title, review pass or accepted proposal grants none.
-It ends at action that needs user's approval and at active Task.
-There only confirmed manager writes canonical Task state; Director relays steering and results, never acts as second manager.
+Where authority comes from: [standing rules](AGENTS.md#standing-rules).
+It ends at action that needs user's approval and at active Task, whose canonical state belongs to [confirmed manager](.agents/skills/task/SKILL.md#manager).
 
 ## Delegation
 
