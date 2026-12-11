@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/ontology/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="f56b3c7899d257991c50d2413fdc47e3e912e44556706b5292782b0a0755df83">
-<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
+<meta name="sys4ai-twin-source-sha256" content="3f392fdb41ae436e452c0610a2d2fe54b64f793f555a898ccafcb021e3a0c1c2">
+<meta name="sys4ai-twin-source-commit" content="2f54a9edd345abd9fc8100880bb3cc0d7d077e27">
 <title>.agents/skills/ontology/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,12 +48,14 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/ontology/SKILL.md"><code>.agents/skills/ontology/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>f56b3c7899d257991c50d2413fdc47e3e912e44556706b5292782b0a0755df83</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
+<p>Source SHA-256 <code>3f392fdb41ae436e452c0610a2d2fe54b64f793f555a898ccafcb021e3a0c1c2</code>, commit <code>2f54a9edd345abd9fc8100880bb3cc0d7d077e27</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
 <p class="section-label">Front matter</p>
-<div class="plain"><p>This page is the instruction file for the <code>ontology</code> skill. A skill is a packaged set of instructions and scripts that an AI agent on the project can use. An ontology here is a structured, machine-readable map of the project&#x27;s terms, what they mean and how they relate. This skill retrieves meanings that are local to the project, typed relationships, capabilities and the exact sources behind them (their provenance). On explicit request, it also builds projections (derived views) or publishes reviewed ontology changes through current authority that is limited in scope.</p></div>
+<div class="plain"><p>This file is the entry point of the ontology skill. A skill is a packaged set of instructions and scripts that the project&#x27;s AI agents use for one kind of work. The ontology is the project&#x27;s structured vocabulary: its terms, what each term means and how the terms relate to one another.</p>
+<p>The file begins with a short header that names the skill, ontology, and says what it is for: to retrieve project-local meanings, typed relationships, capabilities and exact source provenance, and to explicitly build projections or publish reviewed ontology changes through current scoped authority.</p>
+<p>Some of these words need explaining. Project-local means belonging to this project. A typed relationship is a link of a named kind between two terms. A capability is a described ability that helps an agent find the right skill or role. Source provenance is the record of which source supports a statement. A projection is a view derived from the ontology&#x27;s authoritative records. Scoped authority is permission limited to a stated scope.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
 name: ontology
 description: Retrieve project-local meanings, typed relationships, capabilities and exact source provenance; explicitly build projections or publish reviewed ontology changes through current scoped authority.
@@ -63,7 +65,7 @@ description: Retrieve project-local meanings, typed relationships, capabilities 
 </section>
 <section class="twin-section" data-index="1" data-level="1" data-heading="Ontology">
 <h1>Ontology</h1>
-<div class="plain"><p>The ontology holds what the project&#x27;s terms mean, how they relate and which source says so. It describes. Current instructions, Tasks (tracked pieces of project work) and permissions rule; a stale meaning (one that is out of date) overrides none of them.</p></div>
+<div class="plain"><p>The ontology says what the project&#x27;s terms mean, how they relate and which source says so. It describes. Current instructions, Tasks and permissions rule, and a stale meaning overrides none of them. A Task is the project&#x27;s managed record of a piece of work, and a meaning is stale when it is out of date.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Ontology
 
 What project&#x27;s terms mean, how they relate and which source says so.
@@ -73,16 +75,16 @@ It describes. Current instructions, Tasks and permissions rule; stale meaning ov
 </section>
 <section class="twin-section" data-index="2" data-level="2" data-heading="Command">
 <h2>Command</h2>
-<div class="plain"><p>Use <code>scripts/ontology.py --project-root ROOT</code> with one root, the main folder of one project, and with a specialized <code>ontology.yaml</code>, one that is filled in for that project. The commands reference gives the <a href="../../../.agents/skills/ontology/references/commands.md">syntax</a>.</p>
-<table><thead><tr><th>Purpose</th><th>Routes (forms of the command)</th></tr></thead><tbody><tr><td>Look up</td><td><code>health</code>, <code>term</code>, <code>search</code>, <code>read</code>, <code>neighbors</code>, <code>path</code>, <code>capability</code>, <code>knowledge</code>, <code>validate</code>; the <a href="../../../.agents/skills/ontology/references/explorer-operations.md">Explorer</a> with <code>explore --open</code></td></tr><tr><td>Build</td><td><code>compile</code>, <code>build-wiki</code>, <code>link-memory</code>, <code>freeze-packet</code> (<a href="../../../.agents/skills/ontology/references/memory-integration.md">memory</a>, <a href="../../../.agents/skills/ontology/references/task-integration.md">Task</a>)</td></tr><tr><td>Propose</td><td><code>proposal-save</code>, <code>proposal-show</code>, <code>proposal-validate</code>, <code>proposal-decide</code> (<a href="../../../.agents/skills/ontology/references/proposal-generation.md">generation</a>)</td></tr><tr><td>Publish</td><td>A proposal, <code>preview</code>, a grant (the permission to publish), <code>publish</code> or <code>proposal-publish</code>; after a partial result, <code>recover</code> that operation (<a href="../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md">contract</a>)</td></tr></tbody></table>
-<p>Look-up routes write nothing. <code>advanced-health</code> comes before any use of an advanced profile (an optional set of extra features).</p></div>
+<div class="plain"><p>The command is <code>scripts/ontology.py --project-root ROOT</code>. It takes one root, which is the project&#x27;s top folder, with a specialized <code>ontology.yaml</code>. That file is the ontology&#x27;s configuration, and specialized means that it carries this project&#x27;s own identity. The commands reference gives the <a href="../../../.agents/skills/ontology/references/commands.md">syntax</a>. The table lists the command&#x27;s routes by purpose.</p>
+<table><thead><tr><th>Purpose</th><th>Routes</th><th>What the routes do</th></tr></thead><tbody><tr><td>Look up</td><td><code>health</code>, <code>term</code>, <code>search</code>, <code>read</code>, <code>neighbors</code>, <code>path</code>, <code>capability</code>, <code>knowledge</code>, <code>validate</code></td><td>They answer questions about the ontology and about its state.</td></tr><tr><td>Build</td><td><code>compile</code>, <code>build-wiki</code>, <code>link-memory</code>, <code>freeze-packet</code> (<a href="../../../.agents/skills/ontology/references/memory-integration.md">memory</a>, <a href="../../../.agents/skills/ontology/references/task-integration.md">Task</a>)</td><td>They write derived products: a compiled form of the ontology, wiki pages, links between memory records and ontology terms, and a frozen packet of ontology content for a Task.</td></tr><tr><td>Propose</td><td><code>proposal-save</code>, <code>proposal-show</code>, <code>proposal-validate</code>, <code>proposal-decide</code> (<a href="../../../.agents/skills/ontology/references/proposal-generation.md">generation</a>)</td><td>They save, show, validate and decide a proposal, which is a suggested change to the ontology.</td></tr><tr><td>Publish</td><td>A proposal, <code>preview</code>, a grant, <code>publish</code> or <code>proposal-publish</code>; after a partial result, <code>recover</code> that operation (<a href="../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md">contract</a>)</td><td>Publication puts a reviewed change into the ontology&#x27;s authoritative records. A grant is a recorded permission for a stated action, and a partial result is a publication that stopped before it finished.</td></tr></tbody></table>
+<p>The look-up routes write nothing. <code>advanced-health</code> comes before any use of an advanced profile, which means that it is run first. A profile is an optional advanced part of the ontology system, and <code>advanced-health</code> reports which profiles are selected and whether the software behind them is ready.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
 
 `scripts/ontology.py --project-root ROOT`, one root, with specialized `ontology.yaml` ([syntax](references/commands.md)):
 
 | Purpose | Routes |
 | --- | --- |
-| Look up | `health`, `term`, `search`, `read`, `neighbors`, `path`, `capability`, `knowledge`, `validate`; [Explorer](references/explorer-operations.md) with `explore --open` |
+| Look up | `health`, `term`, `search`, `read`, `neighbors`, `path`, `capability`, `knowledge`, `validate` |
 | Build | `compile`, `build-wiki`, `link-memory`, `freeze-packet` ([memory](references/memory-integration.md), [Task](references/task-integration.md)) |
 | Propose | `proposal-save`, `proposal-show`, `proposal-validate`, `proposal-decide` ([generation](references/proposal-generation.md)) |
 | Publish | proposal, `preview`, grant, `publish` or `proposal-publish`; after partial result, `recover` that operation ([contract](../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md)) |
@@ -93,7 +95,9 @@ Look-up routes write nothing. `advanced-health` comes before any use of advanced
 </section>
 <section class="twin-section" data-index="3" data-level="2" data-heading="When to publish, and who approves">
 <h2>When to publish, and who approves</h2>
-<div class="plain"><p>Publish when the user or a commit review asks for a new or changed meaning, relationship or provenance, reviewed against its source. The current Director (the project&#x27;s main agent), or a confirmed Task manager (the agent in charge of a Task) with exact permitted scope, approves under a current ontology grant; a memory grant (the permission to save findings) is no ontology grant. Others return a proposal and evidence.</p></div>
+<div class="plain"><p>Publish when the user or the commit review asks for a new or changed meaning, relationship or provenance that has been reviewed against its source. The commit review is the review of project knowledge in the project&#x27;s commit workflow.</p>
+<p>The one who approves is the current Director, or a confirmed Task manager with exact permitted scope, under a current ontology grant. A memory grant is no ontology grant. The Director is the agent that coordinates the project&#x27;s work, and a Task manager is the agent confirmed as the manager of one Task. Memory is the project&#x27;s separate store of recorded findings, and it has grants of its own.</p>
+<p>Others return a proposal and evidence.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## When to publish, and who approves
 
 When user or commit review asks for new or changed meaning, relationship or provenance, reviewed against its source.
@@ -104,7 +108,9 @@ Others return proposal and evidence.
 </section>
 <section class="twin-section" data-index="4" data-level="2" data-heading="What script checks">
 <h2>What script checks</h2>
-<div class="plain"><p>The script checks the project&#x27;s identity and locked imports (shared terms fixed at an exact version), the sources and their hashes (fingerprints of their content), the graph (the network of terms and relationships) and competency questions (test questions that the ontology must answer), the previewed bytes, and the grant. It reports a stale or missing source, an ambiguous label and a truncated walk (a path through the relationships that was cut short).</p></div>
+<div class="plain"><p>The script checks the project identity and the locked imports, the sources and their hashes, the graph and the competency questions, the previewed bytes and the grant. It reports a stale or missing source, an ambiguous label and a truncated walk.</p>
+<p>These terms mean the following:</p>
+<ul><li>The locked imports are the shared core vocabulary that the project imports at a fixed version.</li><li>A hash is a fingerprint computed from a file&#x27;s exact content.</li><li>The graph is the network of terms and relationships, and the competency questions are prepared questions with expected answers.</li><li>The previewed bytes are the exact content shown in the preview of a publication.</li><li>A source is stale when it has changed since the ontology recorded it.</li><li>A label is ambiguous when it fits more than one term.</li><li>A walk is a trip through the graph from term to term, and it is truncated when a limit cuts it short.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What script checks
 
 Project identity and locked imports, sources and their hashes, graph and competency questions, previewed bytes, grant.
@@ -114,8 +120,8 @@ It reports stale or missing source, ambiguous label and truncated walk.
 </section>
 <section class="twin-section" data-index="5" data-level="2" data-heading="What you judge">
 <h2>What you judge</h2>
-<div class="plain"><p>You, the agent that uses this skill, judge the following points.</p>
-<ul><li>For the rule in force, open its governing source.</li><li>For an ambiguous label, choose among the candidates by their sources. <code>term Task</code> tells a Task from a TRD (Task Requirement Document), a plan, a native goal (a goal that the agent platform itself keeps) and a conversation.</li><li>A capability that was found is a candidate; its own skill says whether you may use it.</li><li>A prepared request, a fixture (a prewritten test example) or a captured candidate is no publication. Propose once and revise twice at most; stop on a failure that does not change.</li><li>Enabled, installed, certified, guarded and exercised (actually used) are five different states.</li><li>Shared vocabulary changes only in its source collection, with a review of module versions and Template distribution (how the change reaches the model that new projects are built from); nothing enters another product unless the user selected it. Leave locked imported core IDs, retired systems and the content of child projects alone; keep the project&#x27;s own customizations.</li></ul></div>
+<div class="plain"><p>Here &quot;you&quot; is the agent that uses the skill. These points are left to its judgement.</p>
+<ul><li>When you need a rule that is in force, open its governing source, the file that states the rule.</li><li>When a label is ambiguous, choose among the candidates by their sources. <code>term Task</code> tells a Task from a TRD, a plan, a native goal and a conversation. A TRD is a Task Requirement Document, a plan is an implementation plan, a native goal is an objective kept by the program that runs the agents, and a conversation is a chat with an agent.</li><li>A capability that you find is a candidate. Its own skill says whether you may use it.</li><li>A prepared request, a fixture or a captured candidate is no publication. Propose once and revise twice at most, and stop when a failure repeats unchanged. A prepared request is the package of sources made ready for the agent that will write a proposal, a fixture is test data, and a captured candidate is a proposed change that has been recorded.</li><li>Enabled, installed, certified, guarded and exercised are five different states. They describe how far a part of the ontology system has been set up and used.</li><li>Shared vocabulary changes only in its source collection, with review of module versions and Template distribution. Nothing enters another product unless the user selected it. Leave locked imported core IDs, retired systems and child projects&#x27; content alone, and keep the project&#x27;s own customizations. Shared vocabulary is vocabulary that more than one project uses, and its source collection is the place where it is kept. A module is a versioned package of vocabulary. The Template is the reusable starter from which projects receive their skills and governing files. Locked imported core IDs are the identifiers of the shared core terms that the project imports at a fixed version.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
 
 - Rule in force: open its governing source.
