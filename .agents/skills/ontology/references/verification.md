@@ -67,7 +67,7 @@ memory, inferences and proposals. Tests preserve host process module identities
 after switching to installed fixture packages.
 
 Release evidence binds current exact source/root/Template versions, actual
-backend and native/browser observations, exact adoption and publication receipts,
+backend and native observations, exact adoption and publication receipts,
 and protected before/after state. Report supported-host and cooperative dispatch limits.
 Record distinct evidence for core tests, installed scope, enabled profiles,
 valid guards, actual execution and preserved canonical history.

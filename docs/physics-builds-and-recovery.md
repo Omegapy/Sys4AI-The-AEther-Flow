@@ -359,7 +359,7 @@ provenance; it is no generic v2 repair or publication mechanism.
 The native migration's required evidence remains the real pilot plus separate
 incomplete-proof and changed-target negatives, affected boundary probes,
 TeX-free execution, corpus correspondence/citations, every delivered page, one
-isolated freshness change and representative memory/ontology/app observation.
+isolated freshness change and representative memory/ontology observation.
 Report workflow completion, publication completion and mathematical formalization
 separately. Unknown runtime compatibility or required source evidence blocks only
 the affected operation without lowering its criteria.
@@ -385,7 +385,7 @@ the current owner to exact observed evidence.
 
 [PLAN-20261002-D5C7F0CB](../Implementation_Plans/Plan_aether-flow-initialization-minimal-testing_2026-10-02_D5C7F0CB/PLAN.md)
 requires only essential checks and reuse of unchanged evidence. It retains
-thorough all-page PDF review, one small integrated native source-boundary
-audit and one app session. It excludes the old 52-scenario campaign, redundant
+thorough all-page PDF review and one small integrated native source-boundary
+audit. It excludes the old 52-scenario campaign, redundant
 pilots, speculative fixtures and broad suites. Report actual coverage and gaps
 without claiming that superseded TRD testing obligations passed.
