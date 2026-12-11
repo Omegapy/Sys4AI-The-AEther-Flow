@@ -38,6 +38,10 @@ Codex left `agent-task` out of the skills that start only by name, as it did in 
 
 Some wording changed after these sessions: rules that still stood in two places were cut to one. A fresh Claude Code session then answered all 23 questions again from the final files, and all 23 match the key. One answer is shorter than the key: E5 says that `next_step` is null and leaves out the fixed sentence "Task completed. No next step required." The Task helper writes that sentence itself.
 
+## The startup files again
+
+In Phase 2, three answers from Codex each left out one point, and the startup files changed after that. So one more fresh Codex session got five of their questions ([answers](answers-codex.md#the-startup-files-again-five-questions)). B1, B2, B4 and D0 match the key. B3 still leaves out one point: that a project term is explained where it first appears.
+
 ## Does each skill still start when it should, and only then?
 
 For each of the ten skills whose file this phase's skill step changed, one fresh Claude Code session got a request that should use it and another got one that only sounds like it. All 20 behaved as they should: every first request used the skill, no second one did, and no request to list, look up or explain changed anything.

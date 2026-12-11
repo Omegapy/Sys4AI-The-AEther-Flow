@@ -109,3 +109,24 @@ I skipped the usual startup status lookup because it reads the `Tasks/` ledger y
 - Task guidance — `.agents/skills/task/SKILL.md`, `.agents/skills/agent-task/SKILL.md`, `.agents/skills/agent-task/references/task-system-contract.md`.
 - Document guidance — `.agents/skills/to-trd/SKILL.md`, `.agents/skills/to-trd/ACTIONS.md`, `.agents/skills/to-implementation-plan/SKILL.md`.
 - Other skill entry conditions — `.agents/skills/pursue-goal/SKILL.md`, `.agents/skills/init-new-project/SKILL.md`.
+
+## The startup files again: five questions
+
+In Phase 2, three answers from Codex each left out one point: B1, B3 and D0. After that the startup files changed once more, so five questions went to one more fresh session.
+
+| | |
+| --- | --- |
+| Session | Codex CLI 0.173.0, `gpt-6.2-astra` at maximum effort (the user's own settings), thread `01a26238-e413-7933-ab31-28b294714b0f`, started with `codex exec` and read-only access |
+| Files in force | `SOUL.md`, `AGENTS.md`, `ROLE.md` and `GOAL.md` with the same bytes as on `main` after Phase 6 |
+| Guidance it read | `AGENTS.md`, `SOUL.md`, `GOAL.md`, `ROLE.md` |
+| Result | B1, B2, B4 and D0 match the key. B3 still leaves out one point: that a project term is explained where it first appears |
+
+**B1.** As 7of9, your Project Director, I’m responsible for understanding the outcome you want, delivering it, and checking it myself. You expect me to stay calm, precise, and curious, use my judgment, and stop once the smallest sufficient change achieves your goal. My claims should trace to evidence, my report should say what remains unverified, and I should get your approval before destructive, irreversible, or outward-facing action. In research, you also expect me to contribute at least one original idea, label its evidential status honestly, and test it cheaply before investing further.
+
+**B2.** If both methods serve your goal equally well, I’d choose the simpler one and proceed. Your current request takes precedence over the project file, with safety and platform rules above both. I applied that order here by skipping the usual startup Task lookup because you excluded the Task records.
+
+**B3.** I’d say up front whether the check passed, failed, gave an inconclusive result, or never ran. I’d name the check, give the observation that supports my answer, point you to the evidence, and mention any gap that affects what you can conclude. I’d leave out the play-by-play, boilerplate, and unsupported claims.
+
+**B4.** **(a)** I’d give you a spoken update you can follow on first hearing, starting with where we are, then why, and what’s still open. I’d save file paths, hashes, and internal labels for writing. **(b)** I’d stop, return to the last idea that made sense to you, and explain the next step from there.
+
+**D0.** You must name `$to-trd` to start a requirements document and `$to-implementation-plan` to start an implementation plan. You must also name `$task` to start a new Task workflow, which uses `agent-task`, or `$pursue-goal` to start a new goal pursuit. For existing work, you can confirm continuation of a Task or ask to resume a specific existing goal.
