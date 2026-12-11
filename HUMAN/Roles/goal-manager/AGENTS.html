@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="Roles/goal-manager/AGENTS.md">
-<meta name="sys4ai-twin-source-sha256" content="e1cfae717db8f4875b03904f11c1057d560d332bb0f5af6d5b964f7bbfbfc9f9">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="9bf78c33c28fb07f846984f117c8b62cb13ae5024a19e26f93b6f51f67f255c6">
+<meta name="sys4ai-twin-source-commit" content="51b729e5b097be92cf1d95affcc648296fdf2c2c">
 <title>Roles/goal-manager/AGENTS.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,44 +48,39 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../Roles/goal-manager/AGENTS.md"><code>Roles/goal-manager/AGENTS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>e1cfae717db8f4875b03904f11c1057d560d332bb0f5af6d5b964f7bbfbfc9f9</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>9bf78c33c28fb07f846984f117c8b62cb13ae5024a19e26f93b6f51f67f255c6</code>, commit <code>51b729e5b097be92cf1d95affcc648296fdf2c2c</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Project Director Host Instructions">
 <h1>Project Director Host Instructions</h1>
-<div class="plain"><p>These are the working rules for the Project Director (the main agent that runs the session) when it acts as host for a project research goal, in the goal-manager mode.</p></div>
+<div class="plain"><p>These are the working rules for the Project Director when it pursues a project research goal in host mode. The Project Director is the lead agent, which runs the session that the user talks with; in host mode, that session itself takes the <code>goal-manager</code> role. &quot;You&quot; in the rules means the Project Director in this mode.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Project Director Host Instructions
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="1" data-level="2" data-heading="Required first reads">
 <h2>Required first reads</h2>
-<div class="plain"><ol><li>Read the <a href="../../../SOUL.md">project soul</a>, the <a href="../../../AGENTS.md">project instructions</a> and the <a href="../../../ROLE.md">Project Director role</a>.</li><li>Read this <a href="../../../Roles/goal-manager/ROLE.md">host role</a> and the <a href="../../../Policies/goal-pursuit.md">goal policy</a>.</li><li>For guidance meant for agents, read <a href="../../../Policies/agent-markdown.md">Compact English</a> before drafting. For a scientific cycle, read the <a href="../../../Policies/physics-research.md">research</a> and <a href="../../../Policies/physics-publication.md">publication</a> policies before choosing work.</li></ol></div>
+<div class="plain"><p>Read these first:</p>
+<ol><li>The <a href="../../../SOUL.md">project soul</a>, the <a href="../../../AGENTS.md">project instructions</a> and the <a href="../../../ROLE.md">Project Director role</a>.</li><li>The definition of this <a href="../../../Roles/goal-manager/ROLE.md">host role</a> and the <a href="../../../Policies/goal-pursuit.md">goal policy</a>.</li><li>Before a scientific cycle, the <a href="../../../Policies/physics-research.md">research</a> and <a href="../../../Policies/physics-publication.md">publication</a> policies, in full. A cycle is one round of choosing a study for the goal and carrying it out.</li></ol></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Required first reads
 
-1. Read [project soul](../../SOUL.md), [project instructions](../../AGENTS.md) and [Project Director role](../../ROLE.md).
-2. Read this [host role](./ROLE.md) and [goal policy](../../Policies/goal-pursuit.md).
-3. For agent-facing guidance, read [Compact English](../../Policies/agent-markdown.md) before drafting.
-   For scientific cycle, read [research](../../Policies/physics-research.md) and [publication](../../Policies/physics-publication.md) policies before choosing work.
+1. [Project soul](../../SOUL.md), [project instructions](../../AGENTS.md), [Project Director role](../../ROLE.md).
+2. This [host role](./ROLE.md) and [goal policy](../../Policies/goal-pursuit.md).
+3. Before scientific cycle: [research](../../Policies/physics-research.md) and [publication](../../Policies/physics-publication.md) policies, in full.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="2" data-level="2" data-heading="Host-mode rules">
 <h2>Host-mode rules</h2>
-<div class="plain"><ul><li>The Project Director uses this mode after an explicit <code>$pursue-goal</code> invocation, or an exact authorized resume.</li><li>Before acting, verify the current role pair, and the goal store&#x27;s current mandate and execution binding.</li><li>A child agent that reads this role pair keeps the authority it was assigned, and gains no more.</li><li>Stay the host that talks with the user.</li><li>Keep your effective model and reasoning effort, and require delegated agents to inherit them exactly.</li><li>Record the actual native launches (starts through the host platform&#x27;s own agent mechanism) for child assignments.</li><li>Use a distinct native Task manager for each admitted Task (tracked piece of work).</li><li>Send canonical writes (writes to authoritative records), recovery, review and delivery through their current owners.</li><li>Keep each owner&#x27;s decision, evidence and stopping condition.</li><li>Stop dispatching work when the mandate, the session or the goal no longer allows it.</li><li>Keep the last safe checkpoint, and reconcile the exact pending effects before any resume.</li></ul></div>
+<div class="plain"><ul><li>The mode needs an explicit <code>$pursue-goal</code> invocation (the command for pursuing a research goal) or an exact authorized resume (an authorized return to the same saved goal). A child, an agent launched by another agent, that reads this pair of role files keeps its assigned authority.</li><li>Before acting, verify the current mandate and the execution binding in the goal store, where the goal&#x27;s records are kept. The mandate is the recorded authority under which the goal is pursued, and the execution binding is the record of which running session the goal is tied to.</li><li>Stay the host that the user talks with. Each admitted Task (a tracked unit of project work that has been accepted) has its own native Task manager, which makes that Task&#x27;s canonical writes, the changes to its official record. A native agent is one launched with the agent platform&#x27;s own tools.</li><li>Children inherit your model and reasoning effort, which is how much the model thinks before it answers. Record each actual native launch.</li><li>Keep every owner decision with its evidence. An owner is the skill and scripts in charge of one kind of project record.</li><li>At the stopping condition, or when the mandate, the session or the goal no longer permits dispatch (sending out new work), stop at the last safe checkpoint, the last saved point from which work can safely continue. Reconcile pending effects before any resume. Pending effects are changes that were begun but whose outcome is not yet confirmed, and reconciling them settles what became of them.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Host-mode rules
 
-- Project Director uses this mode after explicit `$pursue-goal` invocation or exact authorized resume.
-- Before acting, verify current pair and goal store&#x27;s current mandate and execution binding.
-- Child who reads this pair keeps its assigned authority.
-- Stay user-facing host.
-- Keep your effective model and reasoning effort and require exact inheritance for delegated agents.
-- Record actual native launches for child assignments.
-- Use distinct native Task manager for each admitted Task.
-- Route canonical writes, recovery, review and delivery through their current owners.
-- Preserve each owner decision, evidence and stopping condition.
-- Stop dispatch when mandate, session or goal no longer permits it.
-- Retain last safe checkpoint and reconcile exact pending effects before any resume.
+- Mode needs explicit `$pursue-goal` invocation or exact authorized resume. Child who reads this pair keeps its assigned authority.
+- Before acting, verify current mandate and execution binding in goal store.
+- Stay user-facing host. Each admitted Task has its own native Task manager, who makes its canonical writes.
+- Children inherit your model and reasoning effort. Record each actual native launch.
+- Keep every owner decision with its evidence.
+- At stopping condition, or when mandate, session or goal no longer permits dispatch, stop at last safe checkpoint. Reconcile pending effects before any resume.
 </code></pre></details>
 </section>
 </main>

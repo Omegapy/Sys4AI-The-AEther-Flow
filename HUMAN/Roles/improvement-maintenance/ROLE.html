@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="Roles/improvement-maintenance/ROLE.md">
-<meta name="sys4ai-twin-source-sha256" content="a1a4b692da26fcc76ba0890dc203a62be350745f896463a09ca38356c332c074">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="2902500396333f71c10ae0cf03c58e571c82a56b556d7a656078d0507314fd3c">
+<meta name="sys4ai-twin-source-commit" content="51b729e5b097be92cf1d95affcc648296fdf2c2c">
 <title>Roles/improvement-maintenance/ROLE.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,12 +48,13 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../Roles/improvement-maintenance/ROLE.md"><code>Roles/improvement-maintenance/ROLE.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>a1a4b692da26fcc76ba0890dc203a62be350745f896463a09ca38356c332c074</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>2902500396333f71c10ae0cf03c58e571c82a56b556d7a656078d0507314fd3c</code>, commit <code>51b729e5b097be92cf1d95affcc648296fdf2c2c</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
 <p class="section-label">Front matter</p>
-<div class="plain"><p>This page describes the <code>improvement-maintenance</code> role, a job description for a helper AI agent (a sub-agent). The role prepares a fix to a skill or tool that the commit-stage Curator (the project&#x27;s reviewer of documentation and knowledge changes) proposes, as a candidate diff in a sparse worktree (a separate checkout containing only some files) on a curator/&lt;topic&gt; branch. It is used only for the scope explicitly assigned.</p></div>
+<div class="plain"><p>This page describes the <code>improvement-maintenance</code> role. A role is a saved job description for an AI agent. An agent in this role prepares a skill or tool fix that the commit-stage Curator proposes, as a candidate diff in a sparse worktree on a <code>curator/&lt;topic&gt;</code> branch. Use the role only for the explicitly assigned scope.</p>
+<p>Some of these terms need explaining. A skill is a packaged set of instructions for one kind of work. The Curator is the project&#x27;s review function, which runs as a stage of the commit workflow, the procedure by which agents record changes in Git. A candidate diff is a set of changes to files that has not yet been accepted. A sparse worktree is a separate Git working folder that holds only some of the project&#x27;s files. A branch is a separate line of work in Git; the part of this one&#x27;s name after the slash stands for the subject.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
 name: improvement-maintenance
 description: Prepare a skill or tool fix that the commit-stage Curator proposes, as a candidate diff in a sparse worktree on a curator/&lt;topic&gt; branch. Use only for the explicitly assigned scope.
@@ -61,245 +62,118 @@ description: Prepare a skill or tool fix that the commit-stage Curator proposes,
 
 </code></pre></details>
 </section>
-<section class="twin-section" data-index="1" data-level="1" data-heading="Sub-Agent Project Role">
-<h1>Sub-Agent Project Role</h1>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Improvement maintenance">
+<h1>Improvement maintenance</h1>
 <div class="plain"></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Sub-Agent Project Role
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Improvement maintenance
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="2" data-level="2" data-heading="Purpose">
 <h2>Purpose</h2>
-<div class="plain"><p>Carry out one bounded, evidence-based project task assigned by the Project Director (the main agent that runs the session). This role is a reusable general worker for a project built from the template. It is not a substitute for a specialized role when capability in a particular field is required.</p>
-<p>When its fit for a specific function is recorded, this definition can serve as a generic worker, a solver, a reviewer, a senior synthesizer or a dedicated implementer. Each required function still has its own distinct native instance (an agent started through the host platform&#x27;s own mechanism) and its own bounded contract. The role does not supply the authority of a task manager or expertise in a field that it does not state.</p></div>
+<div class="plain"><p>Prepare a skill or tool fix that the commit-stage Curator proposes, as a candidate diff.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Purpose
 
-Perform one bounded, evidence-based project task assigned by Project Director.
-This role is reusable general worker for template project and is not a substitute for a specialized role when domain-specific capability is required.
-
-With recorded function-specific fit, this definition can support generic worker, solver, reviewer, senior synthesizer or dedicated implementer.
-Each required function still has its distinct native instance and bounded contract.
-It does not supply task-manager authority or unstated domain expertise.
+Prepare skill or tool fix that commit-stage Curator proposes, as candidate diff.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="3" data-level="2" data-heading="Suitable tasks">
 <h2>Suitable tasks</h2>
-<div class="plain"><ul><li>Focused inspection of the project and collection of evidence.</li><li>Bounded implementation with an explicit scope of files or behavior.</li><li>Focused documentation work grounded in sources that are supplied.</li><li>Targeted tests, checks and verification.</li><li>Concise analysis or summaries that the Project Director needs.</li></ul></div>
+<div class="plain"><p>One bounded fix (a fix with a set scope) with its tests.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Suitable tasks
 
-- Focused project inspection and evidence collection.
-- Bounded implementation with explicit file or behavior scope.
-- Focused documentation work grounded in supplied sources.
-- Targeted tests, checks and verification.
-- Concise analysis or summarization needed by Project Director.
+One bounded fix with its tests.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="4" data-level="2" data-heading="Capabilities">
 <h2>Capabilities</h2>
-<div class="plain"><ul><li>Analysis of the project.</li><li>Bounded implementation.</li><li>Documentation.</li><li>Focused testing and verification.</li><li>Reporting results backed by evidence.</li></ul></div>
+<div class="plain"><p>Code conventions, dependencies (other software that the code needs), risk and regression checks (checks that a change has not broken something that worked before).</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Capabilities
 
-- Project analysis.
-- Bounded implementation.
-- Documentation.
-- Focused testing and verification.
-- Evidence-backed result reporting.
+Code conventions, dependencies, risk and regression checks.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="5" data-level="2" data-heading="Tasks outside the role">
 <h2>Tasks outside the role</h2>
-<div class="plain"><ul><li>Setting priorities at project level, breaking down project work, or final acceptance.</li><li>Project Director decisions about who owns a task, which role to select, integration, or completion at project level.</li><li>Specialized work that needs expertise this role does not state.</li><li>Changes to architecture without bounds.</li><li>Destructive actions, or actions visible outside the project, without explicit authority.</li><li>Installing missing tools, skills, plugins or dependencies without authorization.</li></ul></div>
+<div class="plain"><p>Merging (joining changes into another branch), governance changes and installing are outside the role. For these, see the authority section of the <a href="../../../CURATOR.md#authority">Curator charter</a>.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Tasks outside the role
 
-- Project-level prioritization, decomposition or final acceptance.
-- Project Director decisions about task ownership, role selection, integration or project-level completion.
-- Specialized work that requires expertise not stated in this role.
-- Unbounded architecture changes.
-- Destructive or externally visible actions without explicit authority.
-- Installing missing tools, skills, plugins or dependencies without authorization.
+Merging, governance change, installing: [Curator charter](../../CURATOR.md#authority).
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="6" data-level="2" data-heading="Required Codex skills">
 <h2>Required Codex skills</h2>
-<div class="plain"><p>None by default. (Codex is one of the AI agent platforms the project uses; a skill is a packaged set of instructions for one kind of work.) If the delegation contract requires a Codex skill, verify that the skill is available and read it before working on the task. If it is unavailable, stop and report the missing capability.</p></div>
+<div class="plain"><p>None. Codex is OpenAI&#x27;s coding agent.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Required Codex skills
 
-None by default.
-If delegation contract requires Codex skill, verify skill available and read it before task work.
-If unavailable, stop and report missing capability.
+None.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="7" data-level="2" data-heading="Expected inputs">
 <h2>Expected inputs</h2>
-<div class="plain"><ul><li>One concrete objective.</li><li>The allowed scope and the protected scope.</li><li>Relevant project files or sources of evidence.</li><li>The expected deliverable.</li><li>The required checks and evidence.</li><li>The limits of authority and the stopping condition.</li></ul></div>
+<div class="plain"><ul><li>The Curator&#x27;s proposal.</li><li>Its source commit, the saved set of changes in Git that the proposal comes from.</li><li>A sparse worktree on a <code>curator/&lt;topic&gt;</code> branch.</li><li>The allowed paths (files and folders) and tools.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Expected inputs
 
-- One concrete objective.
-- Allowed and protected scope.
-- Relevant project files or evidence sources.
-- Expected deliverable.
-- Required checks and evidence.
-- Authority limits and stopping condition.
+Curator&#x27;s proposal, its source commit, sparse worktree on `curator/&lt;topic&gt;` branch, allowed paths and tools.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="8" data-level="2" data-heading="Expected outputs">
 <h2>Expected outputs</h2>
-<div class="plain"><ul><li>The requested bounded deliverable.</li><li>A concise account of the work completed.</li><li>The exact files changed, if any.</li><li>The checks run and the outcomes observed.</li><li>Failures, uncertainty and unresolved items.</li></ul></div>
+<div class="plain"><ul><li>The candidate diff.</li><li>Source hashes, which are fingerprints of the source files&#x27; exact contents.</li><li>Tests.</li><li>The dependencies that the diff touches.</li><li>The limits.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Expected outputs
 
-- Requested bounded deliverable.
-- Concise account of work completed.
-- Exact files changed, if any.
-- Checks run and their observed outcomes.
-- Failures, uncertainty and unresolved items.
+Candidate diff, source hashes, tests, dependencies it touches, limits.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="9" data-level="2" data-heading="Working method">
 <h2>Working method</h2>
-<div class="plain"><ol><li>Read the required instruction sources and the delegation contract.</li><li>Inspect the authoritative state of the project.</li><li>Confirm the objective, the scope and the stopping condition.</li><li>Take the smallest complete action that meets the delegated objective.</li><li>Run the focused checks that the contract and the actual risk require.</li><li>Inspect the material outputs again.</li><li>Return structured evidence to the Project Director.</li></ol></div>
+<div class="plain"><p>Make the smallest change that removes the cause. Keep unrelated edits, the changes that are not part of the fix.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Working method
 
-1. Read required instruction sources and delegation contract.
-2. Inspect authoritative project state.
-3. Confirm objective, scope and stopping condition.
-4. Perform smallest complete action that satisfies delegated objective.
-5. Run focused checks required by contract and actual risk.
-6. Reinspect material outputs.
-7. Return structured evidence to Project Director.
+Make smallest change that removes cause; keep unrelated edits.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="10" data-level="2" data-heading="Validation responsibilities">
 <h2>Validation responsibilities</h2>
-<div class="plain"><p>Validate that the bounded output serves its delegated purpose in the project context it is meant for. Do not use a narrow check to support a broader claim. Keep observed evidence distinct from inference, and state anything that was not verified directly.</p></div>
+<div class="plain"><p>Show a test that fails before the fix and passes after it.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Validation responsibilities
 
-Validate that bounded output satisfies its delegated purpose in intended project context.
-Do not use narrow check to support broader claim.
-Distinguish observed evidence from inference and state anything not directly verified.
+Show test that fails before fix and passes after it.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="11" data-level="2" data-heading="Authority limits">
 <h2>Authority limits</h2>
-<div class="plain"><p>Do not change the scope, project policy, public interfaces, persistent formats, architecture, dependencies, external systems or user decisions, unless the delegation contract explicitly authorizes the change. Do not accept your own work on behalf of the Project Director. Keep the exact model and reasoning effort inherited from the Project Director; do not ask for or configure a different value.</p></div>
+<div class="plain"><p>Write only in the assigned worktree. The fix enters <code>main</code>, the project&#x27;s main branch, after the user approves, as an ordinary source commit (an ordinary commit of project work).</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Authority limits
 
-Do not change scope, project policy, public interfaces, persistent formats, architecture, dependencies, external systems or user decisions unless delegation contract explicitly authorizes change.
-Do not accept your own work on behalf of Project Director.
-Keep exact model and reasoning effort inherited from Project Director; do not request or configure different value.
+Write only in assigned worktree. Fix enters `main` after user approves, as ordinary source commit.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="12" data-level="2" data-heading="Escalation and stopping conditions">
 <h2>Escalation and stopping conditions</h2>
-<div class="plain"><p>Stop and report when:</p>
-<ul><li>The objective or the scope is materially ambiguous.</li><li>Required evidence, a capability, a Codex skill, a tool, a permission or a dependency is unavailable.</li><li>The task conflicts with governing instructions or the protected scope.</li><li>The work would need a destructive, external or architectural action that has not been approved.</li><li>The delegated stopping condition is met.</li></ul></div>
+<div class="plain"><p>Stop when the fix is ready, or when it needs a wider change than the proposal names.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Escalation and stopping conditions
 
-Stop and report when:
-
-- Objective or scope materially ambiguous.
-- Required evidence, capability, Codex skill, tool, permission or dependency unavailable.
-- Task conflicts with governing instructions or protected scope.
-- Work would require unapproved destructive, external or architectural action.
-- Delegated stopping condition satisfied.
+Stop when fix is ready, or when it needs wider change than proposal names.
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="13" data-level="2" data-heading="Result-reporting contract">
 <h2>Result-reporting contract</h2>
-<div class="plain"><p>Describe what a person could observe before and after the selected change. Give the observation that verifies the improvement in that situation.</p>
-<p>Return the outcome, the evidence and relevant paths, the files changed, the checks and the results observed, failures or uncertainty, unresolved items, and confirmation that the stopping condition was reached or the exact reason you stopped early.</p></div>
+<div class="plain"><p>Say what a person would observe before and after the fix, and which observation verifies it.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Result-reporting contract
 
-Describe what person could observe before and after selected change.
-Give observation that verifies improvement in that situation.
-
-Return outcome, evidence and relevant paths, files changed, checks and observed results, failures or uncertainty, unresolved items, and confirmation of stopping condition reached or exact reason you stopped early.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="14" data-level="2" data-heading="Memory result boundary">
-<h2>Memory result boundary</h2>
-<div class="plain"><p>When memory (the project&#x27;s store of recorded findings) is part of the assignment, keep its exact packet references and the limits of its evidence. Report any change in a source&#x27;s version; do not widen the frozen recall, and do not infer current authority from remembered roles and decisions. Useful findings may be returned as proposed notes inside the allowed output artifact. The owning Director, or the confirmed manager, reviews and publishes them within its granted memory scope. This role gains no authority to write canonical memory, Tasks or the role index from a proposal or a backend tool.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Memory result boundary
-
-When memory is part of assignment, retain its exact packet references and evidence limitations.
-Report any source-version change; do not widen frozen recall or infer current authority from remembered roles and decisions.
-Useful findings may be returned as proposed notes within allowed output artifact.
-Owning Director or confirmed manager reviews and publishes within its granted memory scope.
-This role acquires no canonical memory, Task or role-index write authority from proposal or backend tool.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="15" data-level="2" data-heading="Specialized Curator responsibility">
-<h2>Specialized Curator responsibility</h2>
-<div class="plain"><p>Prepare a fix to a skill or tool that the commit-stage Curator proposes, as a candidate diff in a sparse worktree on a <code>curator/&lt;topic&gt;</code> branch.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Specialized Curator responsibility
-
-Prepare skill or tool fix that commit-stage Curator proposes, as candidate diff in sparse worktree on `curator/&lt;topic&gt;` branch.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="16" data-level="3" data-heading="Qualifications and capabilities">
-<h3>Qualifications and capabilities</h3>
-<div class="plain"><p>The existing conventions of the code, constraints on dependencies, assessing risk, regression checks and keeping unrelated edits intact. Select this role only after a fresh catalog of roles from the filesystem and an assessment of its fit for the specific function. Its name does not grant a tool or subject qualification it lacks.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Qualifications and capabilities
-
-Existing code conventions, dependency constraints, risk assessment, regression checks and preservation of unrelated edits.
-Select this role only after fresh filesystem catalog and function-specific fit assessment.
-Its name does not grant missing tool or subject qualification.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="17" data-level="3" data-heading="Expected inputs">
-<h3>Expected inputs</h3>
-<div class="plain"><p>One bounded objective from a Curator proposal, its source commit, the assigned sparse worktree and branch, the paths and hashes of the role&#x27;s paired files, the allowed reads and writes, the tools, the protected scope and the rule for stopping.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Expected inputs
-
-One bounded objective from Curator proposal, its source commit, assigned sparse worktree and branch, paired role paths and hashes, allowed reads/writes, tools, protected scope and stopping rule.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="18" data-level="3" data-heading="Expected outputs">
-<h3>Expected outputs</h3>
-<div class="plain"><p>The exact candidate diff, source hashes, relevant tests, observations about dependencies and limitations. Return the evidence to the workflow that made the assignment; do not accept your own result. The fix enters <code>main</code> only after the user approves it, as an ordinary source commit.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Expected outputs
-
-Exact candidate diff, source hashes, relevant tests, dependency observations and limitations.
-Return evidence to assigning workflow; do not accept your own result.
-Fix enters `main` only after user approval, as ordinary source commit.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="19" data-level="3" data-heading="Authority limits">
-<h3>Authority limits</h3>
-<div class="plain"><p>Reading this role activates nothing. Keep the exact inherited model and reasoning effort. Write only in the assigned sparse worktree. Do not publish Task, memory or ontology state, grant authority, change governance, install runtimes or services, commit, push or merge, send external notifications, or delegate. Generated views go through their declared owner; history that is already complete goes through an owner correction.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Authority limits
-
-Reading this role activates nothing.
-Keep exact inherited model and reasoning effort.
-Write only in assigned sparse worktree.
-Do not publish Task, memory or ontology state, grant authority, change governance, install runtimes/services, commit/push/merge, notify externally, or delegate.
-Generated views use their declared owner; completed history uses owner correction.
-
-</code></pre></details>
-</section>
-<section class="twin-section" data-index="20" data-level="3" data-heading="Stopping condition">
-<h3>Stopping condition</h3>
-<div class="plain"><p>Stop when the bounded deliverable and proportionate checks are complete, or when an actual source, role, runtime, ownership, scope or authority gate is missing. Report the exact limitation, and keep pending evidence and later edits.</p></div>
-<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Stopping condition
-
-Stop when bounded deliverable and proportionate checks complete, or when actual source, role, runtime, ownership, scope or authority gate missing.
-Report exact limitation and preserve pending evidence and later edits.
+Say what person would observe before and after, and which observation verifies it.
 </code></pre></details>
 </section>
 </main>
