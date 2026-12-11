@@ -29,6 +29,8 @@ Test never retires these; keep or move them:
 
 Agent makes mistake: first remedy is deterministic check or clearer tool message. Add sentence only when neither is possible and sentence passes test.
 
+Test drops something user asked file to say: tell user, or agent that assigned you, what and why.
+
 ## Rule account
 
 Change made under test carries rule account: for each changed file, one entry per rule of previous version, each with exactly one outcome.

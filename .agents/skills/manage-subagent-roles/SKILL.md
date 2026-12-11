@@ -38,6 +38,7 @@ A role capability is not the same as a Codex skill dependency, and remembered ro
 Reusable responsibility gap, missing skill or tool, missing permission, or Director's own work?
 Only the first case enters role creation.
 Role that writes agent guidance names [Compact English policy](../../../Policies/agent-markdown.md) in `--working-method`.
+`create` fills every new pair from older, longer template: shorten both files by hand (this pair only) under that policy, keep what [role schema](references/role-schema.md) requires, then run `reindex` and `validate`.
 Committed valid bundle with pending index needs `reindex`; do not create the role again.
 Creation-only requests stop after validation.
 Inventory alone creates no role, agent or Task.
