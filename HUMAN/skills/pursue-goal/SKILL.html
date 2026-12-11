@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/pursue-goal/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="7ee14f0c9c463f8d47c39855bd7d2f424f485ff503afb8ffc142b0c9b391bd99">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="7f9ba14f706a97a88e33758c3720deca4bd0ac1e356c877c4113187ca9ddbe8a">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
 <title>.agents/skills/pursue-goal/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/pursue-goal/SKILL.md"><code>.agents/skills/pursue-goal/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>7ee14f0c9c463f8d47c39855bd7d2f424f485ff503afb8ffc142b0c9b391bd99</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>7f9ba14f706a97a88e33758c3720deca4bd0ac1e356c877c4113187ca9ddbe8a</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -63,49 +63,52 @@ description: Pursue an explicitly selected project research goal through governe
 </section>
 <section class="twin-section" data-index="1" data-level="1" data-heading="Pursue goal">
 <h1>Pursue goal</h1>
-<div class="plain"><p>Read the project&#x27;s SOUL, AGENTS, ROLE and SPECS files and the <a href="../../../Policies/goal-pursuit.md">goal policy</a>. Apply the <a href="../../../Policies/agent-markdown.md">Compact English</a> policy when writing guidance for agents. Before selecting scientific work, read the research and publication rules that apply.</p>
-<p>For a status request, read the exact goal with <code>scripts/goal_state.py</code> or <code>goal_cycle.inspect</code>. Report the current criterion, cycle, evidence, pending operation, next action and blocker. Opening Codex (one of the AI agent platforms the project uses), asking for status and unrelated input all leave the dispatching of goal work dormant.</p>
-<p>To start, resume or control a goal, read the <a href="../../../.agents/skills/pursue-goal/references/cycle-contract.md">cycle contract</a> and the <a href="../../../.agents/skills/pursue-goal/references/goal-contract.md">goal state</a> reference. A saved Codex goal can supply the research brief. Follow the cycle contract to match the active native selection (the goal as chosen in the host platform itself) and to tie it to the user&#x27;s actual start. Use the unchanged brief selected in the goal editor directly. The Director (the main agent running the session) writes and runs the prompts that follow. Use the role owner to select <code>goal-manager</code> in host mode, and read both exact role files. The Project Director remains the host. Use the actual native tools for each separate assignment.</p>
-<p>Work through the existing owners and reopen their exact results. Continue the same active session while a justified next study fits the mandate. On a turn triggered by a Codex goal, reopen the active goal and take its saved next action. The host checks the user&#x27;s original selection and any native turns in between. Pause new dispatch when the user stops the goal or when a material gate is held. Reconcile admitted effects before a retry or a transfer. Use an explicit resume after the application closes, after a reboot or after continuity of the session is lost. The user&#x27;s <code>Resume</code> reuses the matching saved Codex goal and mandate. When the user links a saved pause checkpoint after <code>Resume from</code>, verify its exact revision in the same project and chat.</p>
-<p>Follow the <a href="../../../.agents/skills/pursue-goal/references/selected-delivery.md">delivery contract</a> for Git work. Use <a href="../../../.agents/skills/project-commit/SKILL.md">project commit</a> for a local commit only when an unfinished Task (tracked piece of work) needs it. After the Task manager records completion, use <a href="../../../.agents/skills/project-commit-push/SKILL.md">project commit and push</a> for the authorized destination. Reuse completed reviews and reopen the remote ref. Keep any separate editor instruction together with its own receipt, and keep the scientific scope.</p>
-<p>Evaluate every original criterion with current evidence and an independent assessment. Leave scientific acceptance, local publication, Git delivery and completion of a Task or plan with their own owners.</p></div>
+<div class="plain"><p>Pursue one research goal that the user selected, study after study, under the <a href="../../../Policies/goal-pursuit.md">goal policy</a>. Read that policy in full, together with the project files <code>SOUL.md</code>, <code>AGENTS.md</code>, <code>ROLE.md</code> and <code>SPECS.md</code>. Before choosing scientific work, read the research and publication policies too.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Pursue goal
 
-Read project SOUL, AGENTS, ROLE, SPECS and [goal policy](../../../Policies/goal-pursuit.md).
-Apply [Compact English](../../../Policies/agent-markdown.md) when writing agent guidance.
-Before selecting scientific work, read applicable research and publication rules.
+Pursue one research goal that user selected, study after study, under [goal policy](../../../Policies/goal-pursuit.md).
+Read it in full, with `SOUL.md`, `AGENTS.md`, `ROLE.md` and `SPECS.md`; before choosing scientific work, research and publication policies too.
 
-For status, read exact goal with `scripts/goal_state.py` or `goal_cycle.inspect`.
-Report current criterion, cycle, evidence, pending operation, next action and blocker.
-Opening Codex, status and unrelated input leave goal dispatch dormant.
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Command">
+<h2>Command</h2>
+<div class="plain"><ul><li><strong>Status:</strong> use <code>scripts/goal_state.py</code> or <code>goal_cycle.inspect</code> on the exact goal. Report the criterion, cycle, evidence, pending operation, next action and blocker.</li><li><strong>Start, resume, control:</strong> to start, resume or control a goal (for example, to pause or cancel it), use the <a href="../../../.agents/skills/pursue-goal/references/cycle-contract.md">cycle contract</a> and the <a href="../../../.agents/skills/pursue-goal/references/goal-contract.md">goal state</a> reference.</li><li><strong>Git:</strong> for Git work, use the <a href="../../../.agents/skills/pursue-goal/references/selected-delivery.md">delivery contract</a>. Use <a href="../../../.agents/skills/project-commit/SKILL.md">project commit</a> when an unfinished Task (a tracked piece of work) needs a local commit. After that Task&#x27;s manager records its completion, use <a href="../../../.agents/skills/project-commit-push/SKILL.md">project commit and push</a> to the authorized destination.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
 
-For start, resume or control, read [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
-Saved Codex goal can supply research brief.
-Follow cycle contract to match active native selection and bind actual user start.
-Use unchanged brief selected in goal editor directly.
-Director formulates and runs subsequent prompts.
-Use role owner to select `goal-manager` in host mode and read both exact files.
-Project Director remains host.
-Use actual native tools for each separate assignment.
+- Status: `scripts/goal_state.py` or `goal_cycle.inspect` on exact goal.
+  Report criterion, cycle, evidence, pending operation, next action and blocker.
+- Start, resume, control: [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
+- Git: [delivery contract](references/selected-delivery.md).
+  [Project commit](../project-commit/SKILL.md) when unfinished Task needs local commit; after its manager records completion, [project commit and push](../project-commit-push/SKILL.md) to authorized destination.
 
-Work through existing owners and reopen their exact results.
-Continue same active session while justified next study fits mandate.
-On Codex goal-triggered turn, reopen active goal and take its saved next action.
-Host checks original user selection and intervening native turns.
-Pause new dispatch when user stops goal or material gate is held.
-Reconcile admitted effects before retry or transfer.
-Use explicit resume after application closure, reboot or loss of session continuity.
-User&#x27;s `Resume` reuses matching saved Codex goal and mandate.
-When user links saved pause checkpoint after `Resume from`, verify its exact revision in same project and chat.
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="What script checks">
+<h2>What script checks</h2>
+<div class="plain"><p>The skill&#x27;s script checks:</p>
+<ul><li>the user&#x27;s actual start of the goal;</li><li>the mandate (what the user has authorized for the goal) and its limits;</li><li>the host session (the session that runs the goal) and role;</li><li>the goal&#x27;s revision (which saved version of the goal is in use);</li><li>the order of the cycle;</li><li>that the evidence files are unchanged.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What script checks
 
-Follow [delivery contract](references/selected-delivery.md) for Git work.
-Use [project commit](../project-commit/SKILL.md) for local commit only when unfinished Task needs it.
-After Task manager records completion, use [project commit and push](../project-commit-push/SKILL.md) for authorized destination.
-Reuse completed reviews and reopen remote ref.
-Retain any separate editor instruction with its own receipt and keep scientific scope.
+User&#x27;s actual start, mandate and its limits, host session and role, goal revision, order of cycle, unchanged evidence files.
 
-Evaluate every original criterion with current evidence and independent assessment.
-Keep scientific acceptance, local publication, Git delivery and Task or plan completion with their own owners.
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="What you judge">
+<h2>What you judge</h2>
+<div class="plain"><p>You, the agent that uses this skill, judge the following points.</p>
+<ul><li><strong>Start.</strong> Opening Codex (one of the AI agent platforms the project uses), asking for status or giving unrelated input starts nothing. A saved Codex goal can serve as the research brief; use it unchanged.</li><li><strong>Host.</strong> The Project Director (the main session, which the user talks to) stays the host, in the <code>goal-manager</code> role, selected with the <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md#select-the-goal-host">roles skill</a>. Each assignment gets its own native agent (an agent started with the platform&#x27;s own tools).</li><li><strong>Next study.</strong> Continue in the same session while a justified study fits the mandate. On a goal-triggered turn (a turn that the goal starts, not a new message from the user), take the saved next action.</li><li><strong>Stop.</strong> When the user stops the goal, or when a material gate (a check that the work depends on) is held, dispatch no new work, and settle the effects already admitted (changes already allowed to begin) before a retry or a transfer.</li><li><strong>Resume.</strong> After the app was closed, after a reboot or after the session was lost, only the user&#x27;s explicit resume counts. <code>Resume</code> reuses the matching saved goal and mandate. <code>Resume from</code> names a checkpoint (a saved point in the goal&#x27;s work) whose revision, project and chat you verify.</li><li><strong>Done.</strong> Each original criterion has current evidence and an independent assessment. Scientific acceptance, local publication, Git delivery, and the completion of Tasks and plans stay with their own owners.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
+
+- Start. Opening Codex, status or unrelated input starts nothing.
+  Saved Codex goal can serve as research brief: use it unchanged.
+- Host. Project Director stays host in `goal-manager` role, selected with [roles skill](../manage-subagent-roles/SKILL.md#select-the-goal-host); each assignment gets its own native agent.
+- Next study. Continue in same session while justified study fits mandate; on goal-triggered turn, take saved next action.
+- Stop. User stops goal, or material gate is held: no new dispatch, and settle effects already admitted before retry or transfer.
+- Resume. After closed app, reboot or lost session only user&#x27;s explicit resume counts.
+  `Resume` reuses matching saved goal and mandate; `Resume from` names checkpoint whose revision, project and chat you verify.
+- Done. Each original criterion has current evidence and independent assessment.
+  Scientific acceptance, local publication, Git delivery, Task and plan completion keep their owners.
 </code></pre></details>
 </section>
 </main>

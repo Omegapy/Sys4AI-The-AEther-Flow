@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/project-commit-push/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="b6e2fe16a8c7be0b1d1de5260bf76ff19a0801140746fef21f3a72fbe60e8df7">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="f92ca1e85ebce59ff3ad1115f051379cc7ec86afa56b284cb470697e071b833c">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
 <title>.agents/skills/project-commit-push/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/project-commit-push/SKILL.md"><code>.agents/skills/project-commit-push/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>b6e2fe16a8c7be0b1d1de5260bf76ff19a0801140746fef21f3a72fbe60e8df7</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>f92ca1e85ebce59ff3ad1115f051379cc7ec86afa56b284cb470697e071b833c</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -63,37 +63,49 @@ description: Run the project commit workflow and push its verified Git range to 
 </section>
 <section class="twin-section" data-index="1" data-level="1" data-heading="Project commit and push">
 <h1>Project commit and push</h1>
-<div class="plain"><p>Use this skill when the user authorizes delivery to a remote Git repository for the selected project. Follow the <a href="../../../Policies/agent-markdown.md">Compact English policy</a> and the full <a href="../../../.agents/skills/project-commit/SKILL.md">project commit skill</a>. Use that skill&#x27;s shared workflow for selecting sources, taking in research, reviewing and running owner steps.</p>
-<ol><li>Select one configured remote and the exact destination branch. Run the shared <code>begin</code> command with <code>--mode push --remote NAME --ref refs/heads/BRANCH</code>. Keep the same project and a rollout baseline (starting commit) that can be reached. For delivery covering the whole project, use <a href="../../../.agents/skills/project-commit/references/coordinator.md#select-project-lean-sources">Lean source selection</a>. Lean is the proof language some project files are written in. If local work is already committed, an empty Lean selection checks coverage without creating another commit.</li><li>Review new sources and finish any pending work by the Knowledge Curator (the agent that reviews project knowledge) or by owners. Reuse completed memory, ontology and wiki receipts and the follow-up commits that already exist for them. Collect a documentation job that has finished; do not wait for one that is still running. Read <code>research_intake</code> for current evidence or holds placed by owners. Verify the approved local publication and the actual range of commits going out. Obtain the existing exact Git approval for any selected follow-up commit for publication. Run <code>push</code> through the shared coordinator, only for the range that was explicitly authorized. Keep the normal Git hooks, including Git LFS (large file storage), and use a fast-forward update (one that only adds commits on top of the remote branch).</li><li>Report the selected destination ref and the commit ID observed at its push endpoint. If the push is rejected or its result is not observed, keep the local commits. On a retry, reopen the selected range and destination. Reuse completed reviews, owner receipts and follow-up commits.</li></ol>
-<p>Read the <a href="../../../.agents/skills/project-commit/references/coordinator.md">coordinator contract</a> for the exact commands and recovery evidence.</p>
-<p>Use the <a href="../../../.agents/skills/project-commit/references/research-intake.md">accepted research contract</a> for handoffs, review of findings and recovery of local publication.</p></div>
+<div class="plain"><p>Use this skill when the user authorizes delivery of the selected project to a remote Git repository. It is <a href="../../../.agents/skills/project-commit/SKILL.md">project commit</a> with delivery at the end.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Project commit and push
 
-Use this skill when user authorizes remote Git delivery for selected project.
-Follow [Compact English policy](../../../Policies/agent-markdown.md) and full [project commit skill](../project-commit/SKILL.md).
-Use its shared source selection, research intake, review and owner workflow.
+Use it when user authorizes remote delivery of selected project.
+It is [project commit](../project-commit/SKILL.md) with delivery at end.
 
-1. Select one configured remote and exact destination branch.
-   Run shared `begin` command with `--mode push --remote NAME --ref refs/heads/BRANCH`.
-   Keep same project and reachable rollout baseline.
-   For project-wide delivery, use [Lean source selection](../project-commit/references/coordinator.md#select-project-lean-sources).
-   If local work is already committed, empty Lean selection verifies coverage without creating another commit.
-2. Review new sources and finish pending Knowledge Curator or owner work.
-   Reuse completed memory, ontology and wiki receipts and their existing follow-up commits.
-   Collect finished documentation job; do not wait for running one.
-   Read `research_intake` for current evidence or owner holds.
-   Verify approved local publication and actual outgoing range.
-   Obtain existing exact Git approval for any selected publication follow-up.
-   Run `push` through shared coordinator for explicitly authorized range.
-   Keep normal Git hooks, including Git LFS, and use fast-forward update.
-3. Report selected destination ref and commit ID observed at its push endpoint.
-   For rejected or unobserved result, retain local commits.
-   On retry, reopen selected range and destination.
-   Reuse completed reviews, owner receipts and follow-up commits.
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Command">
+<h2>Command</h2>
+<div class="plain"><p>Run <code>begin --mode push --remote NAME --ref refs/heads/BRANCH</code>, with the same project and baseline (starting commit), and then <code>push</code>. The exact commands and recovery are in the <a href="../../../.agents/skills/project-commit/references/coordinator.md">coordinator contract</a>; for research handoffs, see the <a href="../../../.agents/skills/project-commit/references/research-intake.md">accepted research contract</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
 
-Read [coordinator contract](../project-commit/references/coordinator.md) for exact commands and recovery evidence.
+`begin --mode push --remote NAME --ref refs/heads/BRANCH`, same project and baseline, then `push`.
+Exact commands and recovery: [coordinator contract](../project-commit/references/coordinator.md); research handoffs: [accepted research contract](../project-commit/references/research-intake.md).
 
-Use [accepted research contract](../project-commit/references/research-intake.md) for handoffs, finding review and local publication recovery.
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="What script checks">
+<h2>What script checks</h2>
+<div class="plain"><p>The script checks that:</p>
+<ul><li>the branch and the destination are the ones selected;</li><li>each outgoing source (commit to be delivered) after the baseline is reviewed, and its knowledge steps and research gates are done;</li><li>the selected Lean sources are in (Lean is the proof language some project files are written in);</li><li>the Git LFS push (the upload of large files) is not switched off;</li><li>the destination really holds the commit afterwards.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What script checks
+
+Branch and destination are those selected; each outgoing source after baseline is reviewed, its knowledge steps and research gates done; selected Lean sources are in; Git LFS push is not switched off; destination really holds commit afterwards.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="What you judge">
+<h2>What you judge</h2>
+<div class="plain"><p>You, the agent that uses this skill, judge the following points.</p>
+<ul><li><strong>Authority:</strong> the user named the remote and the branch for this range (the commits to be sent), and approved any publication follow-up in it.</li><li><strong>Range:</strong> <code>push</code> sends everything from the remote tip (the newest commit already at the remote) to the current commit and does not ask; look at those commits first.</li><li><strong>Coverage of a project-wide delivery:</strong> see <a href="../../../.agents/skills/project-commit/references/coordinator.md#select-project-lean-sources">Lean source selection</a>. An empty selection confirms that all Lean sources are committed.</li><li><strong>Open work:</strong> finish pending reviews and owner steps; reuse completed ones. A running documentation job holds nothing up.</li><li>The update is fast-forward (it only adds commits on top of the remote branch), with the normal Git hooks (checks that Git runs on its own).</li><li><strong>Result:</strong> report the ref and the commit ID seen at the destination. If the push is rejected or its result is unseen, keep the local commits and reopen the same range.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
+
+- Authority: user named remote and branch for this range, and approved any publication follow-up in it.
+- Range: `push` sends everything from remote tip to current commit and does not ask; look at those commits first.
+- Coverage of project-wide delivery: [Lean source selection](../project-commit/references/coordinator.md#select-project-lean-sources).
+  Empty selection confirms that all Lean sources are committed.
+- Open work: finish pending reviews and owner steps; reuse completed ones.
+  Running documentation job holds nothing.
+- Update is fast-forward, with normal Git hooks.
+- Result: report ref and commit ID seen at destination.
+  Rejected or unseen: keep local commits and reopen same range.
 </code></pre></details>
 </section>
 </main>

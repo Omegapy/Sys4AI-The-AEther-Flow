@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/project-commit/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="71df0fcbb9d41d93a9c410f3fde48eb27b45fb07db45a8056dec7dafbe553f42">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="1c06f4ae40e08443ed1c997c09ffc56948856caaeb695481bc17c5141bbb819b">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
 <title>.agents/skills/project-commit/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/project-commit/SKILL.md"><code>.agents/skills/project-commit/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>71df0fcbb9d41d93a9c410f3fde48eb27b45fb07db45a8056dec7dafbe553f42</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>1c06f4ae40e08443ed1c997c09ffc56948856caaeb695481bc17c5141bbb819b</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -113,15 +113,15 @@ Use project push skill when user also authorizes remote delivery.
 <section class="twin-section" data-index="3" data-level="2" data-heading="Documentation stage">
 <h2>Documentation stage</h2>
 <div class="plain"><p>The documentation stage is the Curator&#x27;s second stage, and it has the same shape as the knowledge review. The <a href="../../../CURATOR.md">Curator charter</a> gives it its authority.</p>
-<ol><li>After each new source commit, call <code>next-documentation</code>. It builds a work packet from the changed paths and <code>document-ownership.json</code>, without calling a model. It lints (checks the style of) changed agent Markdown at that commit and reports each file that exceeds its budget; linting changes no file. An empty packet ends the stage for that source.</li><li>For a packet that is not empty, refresh the catalog with <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md">manage-subagent-roles</a> and launch exactly one <code>documentation-curator</code> subagent in the background, with inherited model settings. Record the actual launch with <code>documentation-start</code>, and then go back to the user&#x27;s work.</li><li>At each later invocation, collect a finished job with <code>record-documentation</code>. A twin (a plain-English HTML page derived from a Markdown file) of a root governance file or a file in <code>Policies/</code> first needs a rule check by a second subagent and an accepted rule ledger (<a href="../../../.agents/skills/project-commit/references/documentation-assignments.md">assignments</a>). Record verified twins with <code>documentation-followup</code>, one follow-up commit per job. Deliver every other change as a proposal. A job that is still running stays pending, and a push does not wait for it. If its agent is gone, drop the job with <code>documentation-abandon</code>; the next <code>next-documentation</code> reserves it again.</li><li>Report the stage&#x27;s state, the open proposals and the twins that are not current, as <code>status</code> lists them. Record the user&#x27;s exact decision with <code>documentation-proposal</code>; an approved change enters through <code>begin</code> as a source commit. To test a fix to a skill or tool first, open its sparse <code>curator/&lt;topic&gt;</code> worktree (a separate checkout with only some files) with <code>documentation-prepare</code>.</li></ol></div>
+<ol><li>After each new source commit, call <code>next-documentation</code>. It builds a work packet from the changed paths and <code>document-ownership.json</code>. It lints (checks the style of) changed agent Markdown at that commit and reports each file that exceeds its budget. An empty packet ends the stage for that source.</li><li>For a packet that is not empty, refresh the catalog with <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md">manage-subagent-roles</a> and launch exactly one <code>documentation-curator</code> subagent in the background, with inherited model settings. Record the actual launch with <code>documentation-start</code>, and then go back to the user&#x27;s work.</li><li>At each later invocation, collect a finished job with <code>record-documentation</code>. A twin (a plain-English HTML page derived from a Markdown file) of a root governance file or a file in <code>Policies/</code> first needs a rule check by a second subagent and an accepted rule ledger (<a href="../../../.agents/skills/project-commit/references/documentation-assignments.md">assignments</a>). Record verified twins with <code>documentation-followup</code>, one follow-up commit per job. Deliver every other change as a proposal. A job that is still running stays pending, and a push does not wait for it. If its agent is gone, drop the job with <code>documentation-abandon</code>; the next <code>next-documentation</code> reserves it again.</li><li>Report the stage&#x27;s state, the open proposals and the twins that are not current, as <code>status</code> lists them. Record the user&#x27;s exact decision with <code>documentation-proposal</code>; an approved change enters through <code>begin</code> as a source commit. To test a fix to a skill or tool first, open its sparse <code>curator/&lt;topic&gt;</code> worktree (a separate checkout with only some files) with <code>documentation-prepare</code>.</li></ol></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Documentation stage
 
 Documentation stage is Curator&#x27;s second stage, with same shape as knowledge review.
 [Curator charter](../../../CURATOR.md) gives its authority.
 
 1. After each new source commit, call `next-documentation`.
-   It builds work packet from changed paths and `document-ownership.json`, with no model call.
-   It lints changed agent Markdown at that commit and reports each file over its budget; lint changes no file.
+   It builds work packet from changed paths and `document-ownership.json`.
+   It lints changed agent Markdown at that commit and reports each file over its budget.
    Empty packet ends stage for that source.
 2. For non-empty packet, refresh catalog with [manage-subagent-roles](../manage-subagent-roles/SKILL.md) and launch exactly one background `documentation-curator` subagent with inherited model settings.
    Record actual launch with `documentation-start`, then return to user&#x27;s work.

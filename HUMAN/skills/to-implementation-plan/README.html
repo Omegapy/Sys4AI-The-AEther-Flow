@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/to-implementation-plan/README.md">
-<meta name="sys4ai-twin-source-sha256" content="d0afa43431fe38c2d6ba12a1b5025643a45da2063d137e25ce83d3bc5fae0ed3">
-<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<meta name="sys4ai-twin-source-sha256" content="a012c81d9d1043d2d3bc8300561a0408c154e687b9e6fd75a23168ce15afd705">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
 <title>.agents/skills/to-implementation-plan/README.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/to-implementation-plan/README.md"><code>.agents/skills/to-implementation-plan/README.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>d0afa43431fe38c2d6ba12a1b5025643a45da2063d137e25ce83d3bc5fae0ed3</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+<p>Source SHA-256 <code>a012c81d9d1043d2d3bc8300561a0408c154e687b9e6fd75a23168ce15afd705</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="To Implementation Plan">
@@ -342,9 +342,7 @@ Ambiguous title returns candidates and changes nothing.
 <h2>Helper commands</h2>
 <div class="plain"><p>The agent normally calls the helper. Maintainers can inspect the same interface directly:</p>
 <pre><code>python scripts/plan_state.py --project-root PROJECT [--plans-root PATH] COMMAND ...</code></pre>
-<p>Command routes and stable action IDs:</p>
-<table><thead><tr><th>Action</th><th>Route</th><th>Purpose</th><th>Writes canonical state</th></tr></thead><tbody><tr><td><code>TO-IP-001</code></td><td><code>create --input FILE|-</code></td><td>Create one draft plan.</td><td>Yes</td></tr><tr><td><code>TO-IP-002</code></td><td><code>show SELECTOR</code></td><td>Show an exact plan, or resume it.</td><td>No</td></tr><tr><td><code>TO-IP-003</code></td><td><code>list [--status STATE]</code></td><td>List valid managed plans.</td><td>No</td></tr><tr><td><code>TO-IP-004</code></td><td><code>update SELECTOR --expect-revision N --expect-sha256 HASH --input FILE|-</code></td><td>Revise the baseline, with preconditions that reject stale state.</td><td>Yes</td></tr><tr><td><code>TO-IP-005</code></td><td><code>update-phase SELECTOR PHASE-ID --expect-revision N --expect-sha256 HASH --input FILE|-</code></td><td>Revise a phase&#x27;s content, dependencies, gates, scope or risks; its status stays derived.</td><td>Yes</td></tr><tr><td><code>TO-IP-006</code></td><td><code>update-task SELECTOR TASK-ID --expect-revision N --expect-sha256 HASH --input FILE|-</code></td><td>Revise a task&#x27;s content, or request a permitted change of task state.</td><td>Yes</td></tr><tr><td><code>TO-IP-007</code></td><td><code>record-evidence SELECTOR TARGET-ID --expect-revision N --expect-sha256 HASH --input FILE|-</code></td><td>Append classified evidence to a task or requirement.</td><td>Yes</td></tr><tr><td><code>TO-IP-008</code></td><td><code>set-status SELECTOR --expect-revision N --expect-sha256 HASH --status STATE --reason TEXT --confirmed</code></td><td>Request a change of plan state that must pass its gates.</td><td>Yes</td></tr><tr><td><code>TO-IP-009</code></td><td><code>validate [SELECTOR]</code></td><td>Validate one plan or the catalog without repairing anything.</td><td>No</td></tr><tr><td><code>TO-IP-010</code></td><td><code>rebuild-projections SELECTOR</code></td><td>Regenerate only one plan&#x27;s Markdown.</td><td>No canonical write</td></tr><tr><td><code>TO-IP-011</code></td><td><code>reindex</code></td><td>Regenerate only the managed catalog index.</td><td>No canonical write</td></tr><tr><td><code>TO-IP-012</code></td><td><code>reconcile SELECTOR --input FILE|- --confirmed</code></td><td>Apply one reviewed, bounded recovery. Use an exact plan selector for a single plan, or the literal word <code>catalog</code> for the whole catalog.</td><td>Only the reviewed scope</td></tr></tbody></table>
-<p>Use <code>python scripts/plan_state.py COMMAND --help</code> to inspect the live interface. <a href="../../../.agents/skills/to-implementation-plan/ACTIONS.md">ACTIONS.md</a> documents the same flags, the files each action writes and the authority gates. Changes to an existing plan require the current revision and the canonical SHA-256 that <code>show</code> returns.</p>
+<p><a href="../../../.agents/skills/to-implementation-plan/ACTIONS.md">ACTIONS.md</a> documents every route (each form of the command) with its action ID, its flags, the files it writes and its authority gate. Use <code>python scripts/plan_state.py COMMAND --help</code> to inspect the live interface. Changes to an existing plan require the current revision and the canonical SHA-256 that <code>show</code> returns.</p>
 <p>Every command returns one structured JSON envelope containing: the command, project root, plans root, result status, whether anything changed, warnings, errors, any recovery requirement, a receipt for the plan and data specific to the command. Distinct nonzero exit codes identify: invalid input, a missing target, an ambiguous selector, unsafe or corrupt state, stale state, an active lock, a prohibited transition, an unmet gate, an input or output failure, and partial success where the canonical write succeeded but the projections did not.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Helper commands
 
@@ -355,25 +353,8 @@ Maintainers can inspect same interface directly:
 python scripts/plan_state.py --project-root PROJECT [--plans-root PATH] COMMAND ...
 ```
 
-Command routes and stable action IDs:
-
-| Action | Route | Purpose | Writes canonical state |
-| --- | --- | --- | --- |
-| `TO-IP-001` | `create --input FILE|-` | Create one draft plan. | Yes |
-| `TO-IP-002` | `show SELECTOR` | Show or resume an exact plan. | No |
-| `TO-IP-003` | `list [--status STATE]` | List valid managed plans. | No |
-| `TO-IP-004` | `update SELECTOR --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise the baseline using stale-state preconditions. | Yes |
-| `TO-IP-005` | `update-phase SELECTOR PHASE-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise phase content, dependencies, gates, scope, or risks; status remains derived. | Yes |
-| `TO-IP-006` | `update-task SELECTOR TASK-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Revise task content or request a legal task transition. | Yes |
-| `TO-IP-007` | `record-evidence SELECTOR TARGET-ID --expect-revision N --expect-sha256 HASH --input FILE|-` | Append classified evidence to a task or requirement. | Yes |
-| `TO-IP-008` | `set-status SELECTOR --expect-revision N --expect-sha256 HASH --status STATE --reason TEXT --confirmed` | Request a gated plan-state transition. | Yes |
-| `TO-IP-009` | `validate [SELECTOR]` | Validate one plan or the catalog without repair. | No |
-| `TO-IP-010` | `rebuild-projections SELECTOR` | Regenerate only one plan&#x27;s Markdown. | No canonical write |
-| `TO-IP-011` | `reindex` | Regenerate only the managed catalog index. | No canonical write |
-| `TO-IP-012` | `reconcile SELECTOR --input FILE|- --confirmed` | Apply one reviewed, bounded recovery. Use an exact plan selector for plan scope or literal `catalog` for catalog scope. | Reviewed scope only |
-
+[ACTIONS.md](ACTIONS.md): every route with its action ID, flags, write set and authority gate.
 Use `python scripts/plan_state.py COMMAND --help` to inspect live interface.
-[ACTIONS.md](ACTIONS.md) documents same flags, write sets and authority gates.
 Existing-plan mutations require current revision and canonical SHA-256 returned by `show`.
 
 Every command returns one structured JSON envelope with command, project root, plans root, result status, mutation flag, warnings, errors, recovery requirement, plan receipt and command-specific data.
