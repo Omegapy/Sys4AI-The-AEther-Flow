@@ -8,24 +8,23 @@ source-to-GR recovery or a theorem excluding every possible completion.
 
 Start with the [family reading guide](../aether-flow-ontology/editions/47923dbfdbdf7665f8a992ac848be102-reading-guide.md). It gives the order of the 4 comprehensive parts, the eight companion works, and the exact editable sources. The [comprehensive Typst composition](../aether-flow-ontology/publication/human-readable-r2-g2/task-space/r5-corrections-g3/aether-flow-ontology/54f6704a0f23daabd2370e7e7d8c87e4/edition.typ) keeps the source assumptions and the adopted GR benchmark distinct. Its Foundations chapter states the research modes and the limits of the current results.
 
-The Project app reads. **Home** links selected manuscripts and guidance. **Work**
-shows recorded Task, requirements and plan states. **Project knowledge** shows
-sourced definitions and relationships. **Lessons and decisions** reads the separate
-Memory owner. Availability and empty views establish no verification. Global
-search covers permitted text and selected PDF titles/paths. Isolated Memory can
+Recorded Task, requirement and plan states are in `Tasks/`, `TRDs/` and
+`Implementation_Plans/`. Sourced definitions and relationships are in the project
+ontology, with generated pages under `ONTOLOGY/WIKI/`. Lessons and decisions are in
+`MEMORY/`, read through the separate Memory owner. To query any of them, ask an
+agent in a session. Memory can
 retrieve selected Lean declaration evidence, Typst text and owner-normalized
 PDF text when its corresponding source, producer and required maintenance
 receipt remain current.
 
-Read the paper, then use the pilot's formal-status links for checked scope, exact
-source ranges and current evidence. Selected Lean and Typst open bounded source
-text. For a selected PDF, use **Prepare PDF**, then **Open PDF** or **Download PDF**.
-The app checks that version before supplying the links. The [family record](../Research/manuscript-family.json) gives current accepted
+Read the paper, then use the Memory owner's `formal-status` command for checked
+scope, exact source ranges and current evidence.
+The [family record](../Research/manuscript-family.json) gives current accepted
 editions and all-page review. Original PDFs and prior accepted editions retain
 separate provenance.
 Keep scientific scope and source-to-GR duties distinct from visual review.
 
-Initial app build and package publication passed. That initialization published
+Initialization published
 the source-backed vocabulary. Qualification `TASK-20261002-B64A749D` completed at revision 309 and
 `PLAN-20261002-D5C7F0CB` at 103. The [initialization result](../Verification/aether-initialization/RESULT.md)
 bounds the accepted source-boundary audit and reader session. Separate `TASK-20261003-F0EBF352`
@@ -34,6 +33,8 @@ covers qualified Memory/Ontology operations, exact setup and recovery routes and
 required current-health checks.
 The [complete-initialization result](../Verification/aether-complete-initialization/RESULT.md)
 owns final integration, browser and acceptance status for that work.
+The browser-based Project app that those results accepted has since been removed
+from the project; the results remain as history.
 
 ## Lean and Typst migration
 
@@ -84,10 +85,7 @@ audits preserve their premises. Open construction identifies every added premise
 entailment, scoped obstruction and unresolved search distinct.
 
 Installed roles and skills describe available responsibilities. They establish no
-running agents, configured services or completed qualification. The app cannot run
-research, edit records or approve results. Opening it installs no dependencies.
-Closing the tab leaves the session running. **Close reading session** revokes it.
-**Stop app** stops the local reader.
+running agents, configured services or completed qualification.
 
 The [research policy](../Policies/physics-research.md) and
 [publication policy](../Policies/physics-publication.md) define evidence and delivery

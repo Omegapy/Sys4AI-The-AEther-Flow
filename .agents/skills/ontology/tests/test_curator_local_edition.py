@@ -11,7 +11,6 @@ from ontology_core import OntologyError, decode_json, CONTEXT_PATH
 from ontology_integration import (EDITION, LOCAL_EDITION, EDITIONS, GRAPH, BINDINGS, COMPETENCY, TARGETS,
                                   resources, source_paths, check_proposal, _migrated, _owned)
 from ontology_publication import integration_preview, integration_publish, integration_recover, publish as ordinary_publish
-from ontology_explorer_snapshot import open_store
 from check_ontology import run_checks
 
 CONTEXT = fixture_context()
@@ -254,36 +253,19 @@ class LocalEditionTests(unittest.TestCase):
         write_json(path, value)
         self.assert_code('receipt_conflict', lambda: integration_preview(root, selection('ONTOP-local-tampered')))
 
-    def test_recovery_and_explorer_snapshot(self):
-        # Both codes refuse the read. With the targets already configured, a mid-commit state cites
-        # sources the not-yet-written ontology.yaml does not allow, and the reader's canonical check
-        # runs before its journal check; this order does not depend on the edition.
-        for fault, refused in (('after_commit:2', 'canonical_invalid'), ('receipt', 'knowledge_updating')):
+    def test_recovery_is_idempotent_and_completes_the_edition(self):
+        from ontology_core import load_project
+        for fault in ('after_commit:2', 'receipt'):
             with self.subTest(fault=fault):
                 root, digest = migrating_fixture(self.base / fault.replace(':', '-'))
                 with mock.patch.dict(EDITIONS[LOCAL_EDITION], {'manifest_sha256': digest}):
                     pre, g, partial = publish_local(root, 'ONTOP-local-recovery', fault)
                     self.assertEqual(partial['status'], 'partial')
-                    scripts = self.base / ('scripts-' + fault.replace(':', '-'))
-                    scripts.mkdir()
-                    for p in (PACKAGE / 'scripts').glob('ontology*.py'):
-                        shutil.copyfile(p, scripts / p.name)
-                    schema = CONTEXT['contracts'] / 'schema/explorer-v1.json'
-                    store = open_store(root, schema_path=schema, scripts=scripts)
-                    try:
-                        with self.assertRaises(ValueError) as error:
-                            with store.lease():
-                                pass
-                        self.assertEqual(getattr(error.exception, 'code', None), refused)
-                        one = integration_recover(root, 'ONTOP-local-recovery', g)
-                        two = integration_recover(root, 'ONTOP-local-recovery', g)
-                        self.assertEqual(one, two)
-                        self.assertEqual((one['status'], one['edition']), ('complete', LOCAL_EDITION))
-                        with store.lease() as view:
-                            self.assertTrue(any(':curator-function-validate' in r['@id'] for r in view.project.records))
-                    finally:
-                        if not store._readers:
-                            store.close()
+                    one = integration_recover(root, 'ONTOP-local-recovery', g)
+                    two = integration_recover(root, 'ONTOP-local-recovery', g)
+                    self.assertEqual(one, two)
+                    self.assertEqual((one['status'], one['edition']), ('complete', LOCAL_EDITION))
+                    self.assertTrue(any(':curator-function-validate' in r['@id'] for r in load_project(root).records))
 
 
 

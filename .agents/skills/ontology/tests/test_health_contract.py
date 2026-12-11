@@ -11,8 +11,6 @@ from support import make_project, write_json, read_json, PACKAGE, record, add_re
 from ontology import health
 from ontology_build import compile_project
 from ontology_health import advanced_health
-from ontology_workbench import Workbench, assess_service
-from workbench_fixture import make_workbench_project
 
 
 def snapshot(root):
@@ -92,32 +90,6 @@ class HealthContractTests(unittest.TestCase):
         self.assertEqual(guarded["profiles"]["guards"]["diagnostics"][0]["code"], "guard_unavailable")
         self.assertEqual(set(before), set(snapshot(self.root)))
 
-    def test_workbench_is_on_demand_and_probe_matches_exact_project(self):
-        service_root = make_workbench_project(Path(self.temp.name) / "service project")
-        self.assertTrue(advanced_health(service_root)["ready"])
-        self.assertIsNone(advanced_health(service_root)["profiles"]["workbench"]["running"])
-        before = snapshot(service_root)
-        service = Workbench(service_root).start()
-        try:
-            matched = assess_service(service_root, service.origin)
-            self.assertTrue(matched["running"])
-            other_root = make_workbench_project(Path(self.temp.name) / "other project")
-            wrong = assess_service(other_root, service.origin)
-            self.assertFalse(wrong["running"])
-            self.assertEqual(wrong["service_state"], "wrong_project")
-            self.assertEqual(snapshot(service_root), before)
-        finally:
-            service.close()
-        stopped = assess_service(service_root, service.origin)
-        self.assertFalse(stopped["running"])
-        self.assertEqual(stopped["service_state"], "stopped")
-
-    def test_probe_rejects_external_credentials_and_redirect_surfaces(self):
-        from ontology_core import OntologyError
-        for origin in ("https://example.com", "http://localhost:80", "http://127.0.0.1:80/#secret",
-                       "http://user:secret@127.0.0.1:80", "http://127.0.0.1:80/private", "http://127.0.0.1:80?url=x"):
-            with self.subTest(origin=origin), self.assertRaises(OntologyError):
-                assess_service(self.root, origin)
 
 
 if __name__ == "__main__":

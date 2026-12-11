@@ -14,7 +14,7 @@ It describes. Current instructions, Tasks and permissions rule; stale meaning ov
 
 | Purpose | Routes |
 | --- | --- |
-| Look up | `health`, `term`, `search`, `read`, `neighbors`, `path`, `capability`, `knowledge`, `validate`; [Explorer](references/explorer-operations.md) with `explore --open` |
+| Look up | `health`, `term`, `search`, `read`, `neighbors`, `path`, `capability`, `knowledge`, `validate` |
 | Build | `compile`, `build-wiki`, `link-memory`, `freeze-packet` ([memory](references/memory-integration.md), [Task](references/task-integration.md)) |
 | Propose | `proposal-save`, `proposal-show`, `proposal-validate`, `proposal-decide` ([generation](references/proposal-generation.md)) |
 | Publish | proposal, `preview`, grant, `publish` or `proposal-publish`; after partial result, `recover` that operation ([contract](../../../reference-assets/ONTOLOGY-depo/publication-and-recovery.md)) |

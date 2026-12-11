@@ -44,15 +44,13 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s .agents/skill
 The setup installs only its pinned standards environment. Profile enablement,
 semantic package/model preparation and index builds need separate selection.
 The core checker needs none. A missing backend leaves advanced acceptance
-incomplete. The authoring workbench command is retired. Its old HTTP fixture now holds
-at `workbench_retired` during construction.
+incomplete.
 
 | Test | Scope and evidence limit |
 | --- | --- |
 | `test_advanced_standards.py` | Actual worker confinement, RDF datasets, PROV-O provenance, interchange, SPARQL, SHACL, finite rules, proof replay, conflicts, cancellation, limits and stale inputs. |
 | `test_guarded_dispatch.py` | Every declared owning-helper boundary, all eight action families and changes inside existing locks. Fixture native receipts are synthetic. Setup needs exact installed adapter evidence plus a separate current real native authorizer. |
 | `test_proposals.py`, `test_advanced_publication.py`, `test_generation_contract.py` | Durable revisions, semantic impact, finding-directed refinement, exact approval, rejection and partial recovery. |
-| `test_workbench_security.py` | Retains assertions for the HTTP service, browser cookie isolation, conflicts, read-only sessions and authority/source limits. Current fixture setup stops at `workbench_retired` before those assertions. Actual browser operation and native generation require separate observations beyond HTTP fixtures or prewritten candidates. |
 
 The opt-in actual-model packet check copies an existing prepared local semantic
 runtime to a disposable project without downloading or enabling a runtime.

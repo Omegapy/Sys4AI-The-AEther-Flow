@@ -40,9 +40,3 @@ Current permitted native agent then generates result; `generation-capture` recor
 Saved candidates have independent revisions, validation, review and publication outcomes.
 Trusted CLI retains these interfaces.
 See [proposal generation](references/proposal-generation.md) and [Task packets](references/task-integration.md) for source and ownership limits.
-
-Use `explore --open` for read-only Project Knowledge Explorer.
-It opens Overview, Terms, Processes and bounded Map with equivalent List.
-Source reading retains recorded provenance and freshness limits.
-Old browser authoring command is retired; proposal and publication remain trusted CLI operations.
-See [Explorer operations](references/explorer-operations.md) for package configuration, normal launch, compatibility and rollback.

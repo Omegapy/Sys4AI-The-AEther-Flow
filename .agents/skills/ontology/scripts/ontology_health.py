@@ -12,8 +12,6 @@ def arguments(parser, *, advanced=False):
     parser.add_argument("--scope", choices=("canonical", "selected"), default="selected")
     parser.add_argument("--level", choices=("static", "operational"), default="static")
     parser.add_argument("--require", action="append", default=[], choices=sorted(PROFILES if advanced else PRODUCTS))
-    if advanced:
-        parser.add_argument("--workbench-url", help="Retired workbench option; use explorer-health --url.")
 
 
 def aggregate(result, root, scope, level, components, context=None):
@@ -54,7 +52,7 @@ def guard_health(root):
                                  "details": getattr(exc, "details", {})}], "next_operation": "guard preview/repair"}
 
 
-def advanced_health(root, *, scope="selected", level="static", required=(), workbench_url=None):
+def advanced_health(root, *, scope="selected", level="static", required=()):
     from ontology_advanced import load_advanced
     from ontology_profiles import health
     from ontology_semantic import health as semantic_health
@@ -71,11 +69,11 @@ def advanced_health(root, *, scope="selected", level="static", required=(), work
         profiles["workbench"] = {
             "status": "retired", "enabled": enabled, "running": None,
             "service_state": "retired", "observed_operation": "not_exercised",
-            "next_operation": "explorer-health"}
+            "next_operation": None}
         components = {}
         for name, detail in profiles.items():
             selected = bool(cfg and cfg["profiles"].get(name, {}).get("enabled"))
-            needed = name in required or (scope == "selected" and selected) or (name == "workbench" and bool(workbench_url))
+            needed = name in required or (scope == "selected" and selected)
             components[name] = {"required": needed, "enabled": selected,
                                 "ready": detail["status"] == "ready", "status": detail["status"],
                                 "observed_operation": "not_exercised"}
@@ -116,9 +114,6 @@ def advanced_health(root, *, scope="selected", level="static", required=(), work
                         except GuardError as exc:
                             component["ready"] = False
                             observed = {"status": exc.code, "diagnostics": [{"message": str(exc)[:1000]}]}
-                    elif name == "workbench":
-                        component["ready"] = bool(workbench_url) and profiles[name].get("running") is True
-                        observed = profiles[name]
                 component["observed_operation"] = observed or "not_exercised"
         result = {"operation": "advanced-health", "implemented": True, "profiles": profiles}
         if cfg is None:

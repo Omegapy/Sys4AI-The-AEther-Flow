@@ -32,9 +32,7 @@ The independent environments `.venv-ontology-standards/` and
 environment also holds host certification and bounded worker-capacity slots.
 Ontology model artifacts and their exact manifest live under
 `.sys4ai/ontology/semantic/`; only an explicit build replaces `index-v1.json`.
-Reads neither download a model nor refresh an index. Workbench session files
-belong only in `.sys4ai/ontology/workbench/` with private filesystem permissions;
-session credentials do not belong in saved operational evidence.
+Reads neither download a model nor refresh an index.
 
 Advanced Task packets retain the existing 250,000-byte and 200-reference bounds
 and exact manager-owned artifact paths. Version 2 includes selected contracts,

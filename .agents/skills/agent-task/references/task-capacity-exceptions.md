@@ -33,13 +33,9 @@ that bound requires the selected policy and its admitted ancestry. Explicit live
 checks, even for smaller selected states. Historical provenance readers must still
 perform their own exact source/admission and scope checks.
 
-The app's reviewed Task-owner inputs include the exact policy asset and helper.
-Its existing isolated mirror receives those bytes through the compatibility
-manifest. No filesystem search or app time/output-limit change is required.
 Preserve the original helper and admitted state as rollback evidence. Before a
-larger append, the old helper may be restored only with its corresponding app
-package; after a larger append, retain readable capacity support and never
-restore an older Task over newer history.
+larger append, the old helper may be restored; after a larger append, retain
+readable capacity support and never restore an older Task over newer history.
 
 ### Selected Lean and Typst migration capacity maintenance
 
@@ -64,8 +60,7 @@ bound decoding by the maximum of the installed exact selected intent policies.
 The decoded Task selects its own exact policy and owner/prestate/poststate checks.
 Unmatched Tasks still have the 1,000,000-byte intent limit. Every normal Task,
 request, response, artifact, actor, review, history and recovery gate is preserved.
-The app retains its independent resource budgets and requires the exact complete
-owner edition, including both policy assets. The collaboration profile and its
+The collaboration profile and its
 installer's independent profile digest require reviewed companion adoption.
 A later manager or generation needs separately reviewed capacity maintenance;
 this exception supplies no transition authority.
@@ -154,10 +149,8 @@ evidence, job, table and guard limits keep their existing values.
 
 The selected intent joins the existing bounded discovery and exact owner
 checks. A missing policy leaves the ordinary Task limit in force and changed
-policy bytes fail validation. Collaboration and Project App reads require the
-exact complete provider edition. The app retains its independent child budgets
-and uses the bounded `continue` projection. Its raw `show` still returns
-canonical state subject to the existing output limit. Preserve the original
+policy bytes fail validation. Collaboration reads require the
+exact complete provider edition. Preserve the original
 provider as rollback evidence. Once selected-only bytes are durable, retain
 capacity support for current Task state and pending intents through any repair.
 
@@ -172,7 +165,7 @@ preserves the admitted Task bytes. Later writes must pass the existing owner,
 ancestry, intent and recovery checks.
 
 The 1,000,000-byte canonical encoding cutover, ordinary limits and other
-selected policies retain their current values. Collaboration and Project App
+selected policies retain their current values. Collaboration
 readers select the reviewed provider edition with the exact policy asset.
 After any larger append, preserve support for the current state and pending
 intents through recovery.
@@ -187,6 +180,6 @@ the generation-1 manager and execution. The ordinary state and intent caps
 and the fixed formatting cutover remain 1,000,000 bytes.
 
 The Task owner checks ancestry and exact intent ownership during append and
-recovery. Collaboration and the Project App pin the selected provider and
+recovery. Collaboration pins the selected provider and
 policy. After a larger append, retain this provider or a reviewed successor
 that can read the current state and pending intents.

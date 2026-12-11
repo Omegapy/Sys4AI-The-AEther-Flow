@@ -16,7 +16,6 @@ from ontology import health
 from ontology_build import compile_project
 from ontology_core import OntologyError
 from ontology_health import advanced_health
-from ontology_workbench import assess_service
 
 
 def snapshot(root):
@@ -81,52 +80,6 @@ class HealthReviewRegressions(unittest.TestCase):
                                   '--require', 'inference').returncode, 1)
         self.assertEqual(before, snapshot(self.root))
 
-    def test_service_deadline_covers_trickled_headers_and_body(self):
-        for slow_part in ('headers', 'body'):
-            with self.subTest(slow_part=slow_part):
-                finished = threading.Event()
-                class Handler(socketserver.BaseRequestHandler):
-                    def handle(self):
-                        try:
-                            self.request.recv(4096)
-                            headers = b'HTTP/1.1 200 OK\r\nContent-Length: 52\r\nConnection: close\r\n\r\n'
-                            body = b'{' + b' ' * 50 + b'}'
-                            if slow_part == 'body':
-                                self.request.sendall(headers)
-                            for value in headers if slow_part == 'headers' else body:
-                                self.request.sendall(bytes([value]))
-                                time.sleep(.04)
-                        except (BrokenPipeError, ConnectionResetError):
-                            pass
-                        finally:
-                            finished.set()
-                server = socketserver.ThreadingTCPServer(('127.0.0.1', 0), Handler)
-                thread = threading.Thread(target=server.serve_forever)
-                thread.start()
-                before = snapshot(self.root)
-                try:
-                    started = time.monotonic()
-                    result = assess_service(self.root, f'http://127.0.0.1:{server.server_address[1]}', timeout=.15)
-                    self.assertLess(time.monotonic() - started, .8)
-                    self.assertEqual(result['service_state'], 'timeout')
-                    self.assertEqual(result['diagnostics'][0]['code'], 'service_timeout')
-                    self.assertFalse(result['running'])
-                    self.assertFalse(result['mutated'])
-                    self.assertTrue(finished.wait(1))
-                    self.assertEqual(before, snapshot(self.root))
-                finally:
-                    server.shutdown(); thread.join(); server.server_close()
-
-    def test_malformed_endpoint_has_structured_invalid_request(self):
-        before = snapshot(self.root)
-        with self.assertRaises(OntologyError) as error:
-            assess_service(self.root, 'http://[')
-        self.assertEqual(error.exception.code, 'invalid_service')
-        result = self.cli('advanced-health', '--workbench-url', 'http://[')
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(json.loads(result.stdout)['status'], 'invalid')
-        self.assertEqual(result.stderr, '')
-        self.assertEqual(before, snapshot(self.root))
 
 
 if __name__ == '__main__':

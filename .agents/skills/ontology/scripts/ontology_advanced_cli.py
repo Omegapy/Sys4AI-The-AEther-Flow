@@ -9,7 +9,7 @@ READ_COMMANDS = {"advanced-health", "dataset", "sparql", "shacl", "infer", "sema
                  "proposal-list", "proposal-show", "generation-show"}
 COMMANDS = READ_COMMANDS | {"profile-setup", "profile-configure", "prepare-model", "build-semantic-index",
                            "export-rdf", "import-rdf", "proposal-save", "proposal-validate", "proposal-decide", "proposal-publish",
-                           "generation-prepare", "generation-capture", "guard-preview", "guard-apply", "guard-recover", "workbench"}
+                           "generation-prepare", "generation-capture", "guard-preview", "guard-apply", "guard-recover"}
 
 
 def register(commands):
@@ -59,7 +59,6 @@ def register(commands):
     publish = commands.add_parser("proposal-publish")
     publish.add_argument("proposal_id"); publish.add_argument("--revision", type=int, required=True)
     publish.add_argument("--grant-file", required=True); publish.add_argument("--expected-review-sha256", required=True)
-    commands.add_parser("workbench", help="Retired browser authoring command; use explore --open.")
 
 
 def _json(root, path):
@@ -70,7 +69,7 @@ def dispatch(root, args):
     name = args.command
     if name == "advanced-health":
         from ontology_health import advanced_health
-        return advanced_health(root, scope=args.scope, level=args.level, required=args.require, workbench_url=args.workbench_url)
+        return advanced_health(root, scope=args.scope, level=args.level, required=args.require)
     if name == "profile-setup":
         if args.profile == "semantic":
             from ontology_semantic import setup_profile, health
@@ -163,7 +162,4 @@ def dispatch(root, args):
         if name == "guard-apply":
             exact(data, ("preview", "grant")); return guards.apply(root, **data)
         exact(data, ("operation_id", "grant")); return guards.recover(root, **data)
-    if name == "workbench":
-        require(False, "workbench_retired",
-                "The browser workbench is retired. Use explore --open for the read-only Explorer; use trusted proposal commands for authoring.")
     require(False, "unsupported_operation", "Unknown advanced operation.")

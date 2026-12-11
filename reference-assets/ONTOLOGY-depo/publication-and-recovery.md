@@ -80,8 +80,7 @@ target compare-and-swap, receipt and recovery responsibility. A guard's
 conformant semantic result is never a substitute for those checks.
 
 See [the proposal workflow](proposal-workflow.md) for immutable draft storage,
-native generation, local authoring, read-only Explorer entry and lossless RDF
-staging.
+native generation, local authoring and lossless RDF staging.
 
 ## Native Curator grant version 3
 

@@ -228,17 +228,6 @@ recovery, including enabled adapter/bootstrap/config coherence and companion
 last. Preserve immutable repair prefixes, current native/Task binding and backend
 checks. The route cannot publish arbitrary config, assets or role pairs.
 
-Reviewed reader compatibility metadata is an authored package input. Review the
-complete changed code/producer closure before adopting its exact successor; do
-not copy new hashes to bless unknown code. Stop the owned reader, retain source
-and package preimages, apply non-guard inputs in manager scope and guarded
-scripts through repair, then run the actual documented build and runtime
-publisher. Retain `.explorer-build.json` and the complete generated inventory.
-The runtime publisher replaces only its owned assets and manifest; it does not
-publish owner-compatibility metadata or root configuration. Restart only after
-the complete package is valid. Preserve old installation receipts as history;
-record an attributable local successor without falsifying initializer ownership.
-
 Memory and ontology canonical publication, learned-note lifecycle and derived
 products continue through their existing separately granted owners. Source
 selection config changes preserve identity, authority hashes, backend/capture
@@ -282,9 +271,8 @@ carry actual domain/assumptions/status; previews without acceptance are unverifi
 Lookup executes neither compiler, reindex nor service. Exclude historical TeX,
 dependencies and sealed candidate trees; merge representations only through
 evidenced source groups. Ontology bindings use supported line/section/JSON-pointer
-locators and exact allowed files. The Project app remains a bounded read-only
-reader with its current source protections, session/Host/Origin checks and paper
-PDFs primary; status projections can live under approved `docs/` paths.
+locators and exact allowed files. Status projections can live under approved
+`docs/` paths.
 
 ## Read current native evidence
 

@@ -51,7 +51,7 @@ result](../Verification/aether-complete-initialization/RESULT.md) for final
 guarded publication, product freshness, browser acceptance and Task completion.
 Installation, enablement, observed use and scientific acceptance remain separate.
 
-## Core setup and launch
+## Core setup
 
 From this project root, run the explicit setup only within authorized dependency
 scope. It verifies host/interpreter boundaries, creates a missing environment and
@@ -67,17 +67,6 @@ content and configuration alone.
 `memory.py validate` checks retained historical records and may report origin
 diagnostics after a manager generation changes; evidence for active records and
 the selected operational health checks below are separate current readiness gates.
-
-Open `Launch Project.command`, or explicitly run:
-
-```sh
-.venv/bin/python -I -S -B .agents/skills/ontology/scripts/project_app.py --project-root "$PWD" --open
-```
-
-The launcher chooses the child `.venv/bin/python` before host fallback candidates
-and requires Python 3.12. Launch and reader requests never install packages,
-download models, build frontend assets or maintain knowledge products. Closing a
-browser tab does not stop the service; use the existing app stop operation.
 
 ## Optional owner setup
 
@@ -207,10 +196,8 @@ bounded-output lesson MEM-20261004-B012C9E7 also retains supported history, but 
 generation-2 execution origin leaves current applicability unverified. Neither historical notes nor earlier completion receipts are rewritten
 to describe later code.
 
-The app owner runs with `-I -S`, verified helper bytes, bounded execution, denied
-network and denied writes. It imports only selected owner modules. The current
-research selection uses Lean declaration and status evidence and bounded Typst
-text. These reads do not execute manuscript or proof code. PDF text comes from
+The current research selection uses Lean declaration and status evidence and
+bounded Typst text. These reads do not execute manuscript or proof code. PDF text comes from
 explicit maintenance in the extraction environment. Lookup requires current
 project, source, producer and extractor pins and an exact product hash in a
 completed current-configuration reindex receipt. It checks at most 200 receipts
@@ -224,13 +211,10 @@ body indexing.
 
 ## Process watchdogs
 
-Curator's Git reads, setup and recall helpers, the ontology standards
-worker, and the Project app's accepted requests use a 60-second default
-deadline. The Explorer connection can stay open for 62 seconds so the
-service can return a result, and its browser client waits up to 75 seconds.
+Curator's Git reads, setup and recall helpers, and the ontology standards
+worker use a 60-second default deadline.
 Longer build, indexing, and native compiler deadlines reflect their
-workloads. The app's short header and body deadline covers incomplete
-connections. Curator's 30-second maintenance budget applies to the separate
+workloads. Curator's 30-second maintenance budget applies to the separate
 owner work allowed per session.
 
 ## Qualified Lean and Typst workflow
@@ -240,16 +224,14 @@ The [exact selected runtime](../control_records/physics/runtime-selection-four-m
 ```sh
 .venv/bin/python -B .agents/skills/memory/scripts/memory.py --project-root "$PWD" search --mode hybrid --limit 10 restProjector_orthogonal
 .venv/bin/python -B .agents/skills/ontology/scripts/ontology.py --project-root "$PWD" read urn:sys4ai:ontology:project:sys4ai-the-aether-flow:observer-rest-projector-assumptions
-.venv/bin/python -I -S -B .agents/skills/ontology/scripts/project_app.py --project-root "$PWD" --open
 ```
 
-Use the app's **Close reading session** to revoke the session. The local service stops through **Stop app** or the same launcher with `--stop`. The [active ontology sources](../ONTOLOGY/modules/project/project.jsonld), [formal-status selection](../Research/formal-status.json) and installed memory owner give exact source lineage. The [retired TeX reading guide](../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md) retains the source archive. Current commands produce native output under the qualified owner.
+The [active ontology sources](../ONTOLOGY/modules/project/project.jsonld), [formal-status selection](../Research/formal-status.json) and installed memory owner give exact source lineage. The [retired TeX reading guide](../aether-flow-ontology/aether_flow_manuscript-sets/TeX/README.md) retains the source archive. Current commands produce native output under the qualified owner.
 
 ## External prerequisites and evidence limits
 
-The standards owner requires Darwin `/usr/bin/sandbox-exec`. The reviewed app
-frontend is a separate packaged build; rebuilding it requires the existing
-Node/npm lock and build instructions. Manuscript delivery additionally requires
+The standards owner requires Darwin `/usr/bin/sandbox-exec`.
+Manuscript delivery additionally requires
 the qualified Typst, native fonts and PDF tools, with all-page rendering and review under
 [the publication policy](../Policies/physics-publication.md). Core environment
 setup installs none of those host tools. Linux, Windows and another Python or
@@ -257,7 +239,7 @@ architecture are not qualified by this host's receipts.
 
 ## Project configuration and setup rules
 
-The sections below, from Foundation contracts to Shared Project app, hold the
+The sections below, from Foundation contracts to Default Task collaboration, hold the
 project's rules for configuration, storage, setup and optional components.
 [SPECS.md](../SPECS.md) links here.
 
@@ -376,32 +358,9 @@ Installed ontology `health` command inspects semantic/source readiness; setup gr
 Existing receipts retain their original edition.
 Explicit ontology adoption and receipt-owned refresh use [initializer contract](../.agents/skills/init-new-project/SKILL.md), preserving existing memory, learning, governance, Tasks, roles, licensing and project data.
 
-## Project Knowledge Explorer
-
-Setup includes read-only Project Knowledge Explorer and its static capability inventory.
-Earlier receipts keep their original edition and ownership.
-Setup copies static capability without starting reader, building frontend assets or provisioning product environment.
-
-Reader uses Python 3.12 and packaged local frontend.
-Explicit `explore --open` starts one loopback service for selected project root; Overview, Terms, Processes and Map read canonical knowledge and permitted sources.
-No browser route grants authoring or execution authority; core reads require no optional advanced profile.
-Old browser workbench is retired.
-
-`ontology.yaml` owns destination's identity and permitted knowledge.
-Optional `ontology-explorer.yaml` controls presentation and must match that identity.
-Template's `project_id: null` is intentionally neutral and reports `configuration_needed` if launched directly.
-Destination uses documented absent-file defaults or explicitly specializes its presentation configuration.
-Existing product packages require scoped adoption; Template synchronization does not update them.
-
-Active reading session has no automatic time limit.
-Close reading session revokes selected session; service stop or package replacement also invalidates it.
-Closing browser tab alone does not revoke server session.
-One-use bootstrap retains its 60-second lifetime; pagination cursors remain bounded.
-Loopback, Host/Origin, session/CSRF, source confinement and per-request budgets remain enforced.
-Reload can resume against same live service.
-
-Use [Explorer operations](../.agents/skills/ontology/references/explorer-operations.md) for launch and package adoption, [reader contract](../.agents/skills/ontology/references/explorer-contract.md) for API/resource rules and [BUILD.md](../.agents/skills/ontology/explorer/BUILD.md) for explicit production builds.
-Static installation and package checks do not establish live browser, accessibility, performance or participant validation.
+Project Knowledge Explorer, Project app and workbench are removed from this project (user decision, 2026-12-11); agents answer questions about project knowledge.
+`init-new-project` still lists their files and reports them missing, for example through `assess-project-app`; expected.
+Re-adopt them only on user's request.
 
 ## Default Task collaboration
 
@@ -414,25 +373,3 @@ No populated board, Task assignment, policy, grant, learned record, backend or s
 Installed collaboration health check verifies recorded package inventory, one complete reviewed owner profile and default instruction markers.
 Static readiness enables habit; actual Task execution still binds manager-produced policy, current native assignments, scoped grants and independence checkpoints.
 Posts, notification, reported reading and canonical decisions remain distinct.
-
-## Shared Project app
-
-Project app uses same reviewed local build as Knowledge Explorer, with independent Home and project context.
-Primary identity comes from child's `project.json`; depot alone may use its exact registry self entry.
-Optional knowledge and memory readers retain their own compatible owner, identity and source limits.
-Static availability does not establish running services or agents.
-
-`project-app.json` holds bounded, reviewed Home prose and source hashes.
-Reader requests never revise those records.
-Work, lexical search, source previews, capability notices and help use fixed bounded read integrations.
-Browser actions provide no project-authoring, Task execution, maintenance or publication authority.
-
-Setup adds neutral app content, static setup guidance and `Launch Project.command` with recorded executable mode 0755.
-Earlier receipt editions retain their meanings.
-Explicit `prepare-existing --adopt-module project-app` adds app through existing module transaction.
-Complete unchanged receipt-owned reader packages can be refreshed, while custom prose, configuration and conflicting packages are preserved.
-This route retains beneath-Projects boundary.
-Depot adoption is separate exact manifest operation.
-
-Installation starts no app, backend or model and installs no dependencies.
-[Operations](../.agents/skills/ontology/references/project-app-operations.md) and [content/read contract](../.agents/skills/ontology/references/project-app-contract.md) define supported behavior and limits.

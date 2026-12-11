@@ -70,9 +70,9 @@ The implemented capabilities include:
 - **Project memory.** Source-backed records preserve findings, decisions, and lessons. Local lexical, vector, and hybrid retrieval help recover relevant material. Retrieved information retains its provenance and must be checked against current sources.
 - **A software ontology.** A separate knowledge system records sourced concepts and relationships, with validation, bounded inference, and a generated wiki. This is distinct from the Æther-Flow physical ontology. A valid knowledge graph does not prove the physics it describes.
 - **Curator maintenance.** The Curator runs only as a stage of the project commit workflow, where it identifies eligible documentation and knowledge work and routes it through the responsible owner. Pending work and active research remain subject to their existing ownership and review requirements.
-- **Human-readable research.** Typst sources provide editable scientific exposition and produce PDF papers. A local browser-based Project app gives access to manuscripts, recorded work, knowledge, lessons, and source evidence.
+- **Human-readable research.** Typst sources provide editable scientific exposition and produce PDF papers.
 
-The [runtime guide](docs/sys4ai-runtime.md) documents the recorded operational checks, setup, and recovery procedures. The qualified full runtime is macOS on Apple Silicon. Portability to another host or agent environment requires its own integration and verification. The Project app is a reader; opening it does not start research or approve a result.
+The [runtime guide](docs/sys4ai-runtime.md) documents the recorded operational checks, setup, and recovery procedures. The qualified full runtime is macOS on Apple Silicon. Portability to another host or agent environment requires its own integration and verification.
 
 ## Verification and reproducibility
 

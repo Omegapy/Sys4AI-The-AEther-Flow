@@ -14,8 +14,7 @@ Saving a revision invalidates the previous review. Two clients cannot silently
 overwrite the same saved revision. A stale expected draft revision returns
 `draft_conflict`. Keep the submitted text and reopen the current proposal
 before comparing revisions. Earlier saved revisions remain available. A saved
-candidate can carry stale target hashes. The local `draft_form` helper returns
-`target_conflict` for a changed target. The publisher's expected-state check in `preview` returns
+candidate can carry stale target hashes. The publisher's expected-state check in `preview` returns
 `expected_changed` when the target digest or absence differs from
 `expected_sha256`. Reopen the target before preparing a successor.
 
@@ -79,17 +78,3 @@ blank nodes, literals and unsupported semantics remain staged and diagnosed.
 The candidate preserves the original import, retains previous extension
 statements, and changes only the selected extension and its companion lock.
 Standards validation, review and publication remain separate required steps.
-
-## Browser entry and retained local helpers
-
-Use the installed ontology skill's `explore --open` command for the read-only
-Project Knowledge Explorer. Authoring uses the trusted proposal, validation,
-review, publication and recovery commands described above. The old `workbench`
-command returns `workbench_retired` and rejects former authority/session options.
-
-`TrustedAuthority`, `trusted_authority` and `draft_form` retain their local helper
-interfaces for trusted callers. They confer no browser access. Historical setup
-receipts and six exact workbench assets remain compatibility resources; the
-current package has no authoring HTTP implementation. Old session credentials
-are not migrated. Review the installed `references/explorer-operations.md` for
-normal launch, configuration and code/assets/configuration rollback boundaries.

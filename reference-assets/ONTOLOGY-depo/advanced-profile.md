@@ -9,7 +9,7 @@ structure. The neutral configuration is
 
 Profiles select standards, inference, semantic retrieval, guards, and the
 legacy workbench configuration separately. The workbench service is retired;
-its retained profile does not enable Explorer. A disabled or absent profile leaves core operations
+its profile name is retained and enables nothing. A disabled or absent profile leaves core operations
 available. A selected enabled profile with absent or incompatible dependencies
 reports that state. Reading a profile, query, validation, inference, or document
 does not install packages, prepare a model, start a service, or enable a profile.
