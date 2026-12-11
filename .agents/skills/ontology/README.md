@@ -15,7 +15,7 @@ Reusable `ONTOLOGY-depo` profile documents canonical authoring and publication r
 
 Core structural and competency checks use Python 3.12's standard library.
 Advanced tests select separately provisioned standards or semantic profiles and disposable project fixtures.
-Passing fixtures and syntax checks do not establish real native manager assignment, browser publication or external deployment.
+Passing fixtures and syntax checks do not establish real native manager assignment or external deployment.
 
 Second release adds read-only RDF/SPARQL interchange, SHACL constraints, finite inference with derivation evidence, native AI proposal generation and review, ontology-only semantic retrieval, semantic guards in supported owning helper paths.
 These capabilities use strict `ontology-advanced.yaml` companion; compact v1 records and imported core identities retain their meaning.
