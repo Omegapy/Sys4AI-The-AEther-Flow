@@ -1,0 +1,48 @@
+{
+  "actor_id": "/root",
+  "grant": {
+    "path": ".local-recipe-scratch/p2/memory-grant-MEMOP-system-update-paper-check-20261210.json",
+    "sha256": "f3dc58a9badfe988e2c938fbc5ed9c4246bc504975e7311a08e295a2c2b2c302"
+  },
+  "operation_id": "MEMOP-system-update-paper-check-20261210",
+  "originals": [
+    {
+      "content_base64": null,
+      "path": "MEMORY/MEM-20261211-8FFC8223.md",
+      "sha256": null
+    }
+  ],
+  "payload": {
+    "changes": [
+      {
+        "content": "---\n{\n  \"applicability\": [\n    \"validate_research.py answers document_delivery_not_current for a study whose files have not changed.\",\n    \"Planning a proof run or a paper build after a macOS update.\"\n  ],\n  \"claim\": {\n    \"level\": \"accepted_design\",\n    \"summary\": \"The check of a single study (validate_research.py with a version-2 manifest) compares the running system with the one recorded in the profile that its paper names, and does so before it looks at the paper. After a macOS update the two differ, so every paper built before the update is refused with document_delivery_not_current. The real code, native_host_changed, is not shown. The answer then says nothing about the paper. A new proof run or build meets the same comparison until a Task prepares and qualifies a profile for the new system.\"\n  },\n  \"confidence\": \"high\",\n  \"created\": \"2026-12-11T03:46:51.617146+00:00\",\n  \"id\": \"MEM-20261211-8FFC8223\",\n  \"lifecycle\": {\n    \"reason\": null,\n    \"superseded_by\": null,\n    \"supersedes\": []\n  },\n  \"limitations\": [\n    \"The refusals were seen in read-only runs on 10 December 2026 that left no receipt, so the claim rests on the code.\",\n    \"No build has been tried on the new system. That a build would stop too is read from the code.\",\n    \"Every other failure of the same check comes back under the same answer, so the systems must be compared before the update is blamed.\"\n  ],\n  \"modified\": \"2026-12-11T03:46:51.617146+00:00\",\n  \"origin\": {\n    \"execution_id\": null,\n    \"generation\": null,\n    \"role\": null,\n    \"task_id\": null,\n    \"task_path\": null\n  },\n  \"project_id\": \"sys4ai-the-aether-flow\",\n  \"publication\": {\n    \"actor_id\": \"/root\",\n    \"actor_kind\": \"director\",\n    \"approved_at\": \"2026-12-11T03:46:51.617146+00:00\",\n    \"operation_id\": \"MEMOP-system-update-paper-check-20261210\"\n  },\n  \"schema_version\": 1,\n  \"sources\": [\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:180-181\",\n      \"path\": \"tools/physics/run_confined.py\",\n      \"sha256\": \"a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:191-193\",\n      \"path\": \"tools/physics/run_confined.py\",\n      \"sha256\": \"a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:240-265\",\n      \"path\": \"tools/physics/run_confined.py\",\n      \"sha256\": \"a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:574-585\",\n      \"path\": \"tools/physics/run_confined.py\",\n      \"sha256\": \"a236a0eb20df2e9d49c881368883affe1ff63ee3a7df88ea18f50baf99bb95e6\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:306-312\",\n      \"path\": \"tools/physics/native_delivery.py\",\n      \"sha256\": \"77c77ad64e33385638a9b0f75713f6a016d29455ee7e04c137fd18f7c31c5b8f\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:516-517\",\n      \"path\": \"tools/physics/native_delivery.py\",\n      \"sha256\": \"77c77ad64e33385638a9b0f75713f6a016d29455ee7e04c137fd18f7c31c5b8f\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"lines:366-367\",\n      \"path\": \"tools/physics/records_v2.py\",\n      \"sha256\": \"9213be07fedadc5df3eac42e0400689200ee6cf2f7696d07bfd393e542ddaf59\"\n    },\n    {\n      \"kind\": \"design\",\n      \"locator\": \"json:/host/release\",\n      \"path\": \"control_records/physics/native-profiles/independent-review-B4465D05-v1.json\",\n      \"sha256\": \"6ddb0f97b27f1037abcdeb8e8ce985a6abbd1fb94e974cefe392805fac947f0a\"\n    }\n  ],\n  \"state\": \"active\",\n  \"title\": \"After a macOS update, document_delivery_not_current can mean only that the system changed\",\n  \"type\": \"lesson\"\n}\n---\n## Observation and evidence\n\nOn 10 December 2026, after this Mac went from Darwin 25.6.0 to 27.2.0, the check of a single study refused 14 of 19 studies with `document_delivery_not_current`. Git showed no change in the studies or their papers. For all 14, `native_delivery.freshness` had returned `native_host_changed`, but `records_v2.py` raises its own code and drops that one. All 14 papers name the profile `independent-review-B4465D05-v1.json`, which records Darwin 25.6.0. The profile also holds the checksum of `/usr/bin/sandbox-exec`, which no longer matches either.\n\n## Lesson and applicability\n\nWhen a study answers `document_delivery_not_current`, compare `uname -r` with `host.release` in the profile that its paper names. If they differ, report that this study can't be checked on this system. Don't call the paper stale, and don't rebuild it for this reason. The check of the nine manuscripts (`--family`) makes no such comparison and still passes, but it doesn't cover the studies' own papers.\n\nA new proof run or build needs a profile for the new system first. A Task prepares and qualifies it.\n\n## Improvement disposition\n\nUse as contextual recall when a single study is refused after a system update. A future change to the research tools could show the dropped code in the answer.\n\n## Validation and follow-up\n\nTo see the dropped code without writing anything, call `native_delivery.freshness` with the study's manifest, its owner and `checkpoint='final_delivery'`, and read `code`.\n",
+        "expected_sha256": null,
+        "path": "MEMORY/MEM-20261211-8FFC8223.md",
+        "reviewed_record_sha256": "0951eaefd9defdb750c8ed5ed60e63279557496a53ffd60577f8785346d7a5c7"
+      }
+    ],
+    "operation": "publish",
+    "operation_id": "MEMOP-system-update-paper-check-20261210",
+    "reason": "The final audit of the lighter guidance found that single studies can no longer be checked on this Mac since its update. No note, policy or guide explains the answer the check gives."
+  },
+  "payload_sha256": "7927ec7c28870cb193bb4596ccd3d14101f5101d82c2bbd3a9bd57474803409b",
+  "receipt": {
+    "journal_path": ".sys4ai/memory/maintenance/transactions/MEMOP-system-update-paper-check-20261210.json",
+    "operation": "publish",
+    "operation_id": "MEMOP-system-update-paper-check-20261210",
+    "reason": "The final audit of the lighter guidance found that single studies can no longer be checked on this Mac since its update. No note, policy or guide explains the answer the check gives.",
+    "records": [
+      {
+        "path": "MEMORY/MEM-20261211-8FFC8223.md",
+        "sha256": "0951eaefd9defdb750c8ed5ed60e63279557496a53ffd60577f8785346d7a5c7",
+        "state": "committed"
+      }
+    ],
+    "state": "complete",
+    "task_events_replayed": false
+  },
+  "redacted_paths": [],
+  "redaction_sha256": null,
+  "schema_version": 1,
+  "state": "complete"
+}
