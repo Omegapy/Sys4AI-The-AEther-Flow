@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content=".agents/skills/manage-subagent-roles/SKILL.md">
-<meta name="sys4ai-twin-source-sha256" content="0f84d05119594ddc371d1c722adcc99eddce2f4e3611920517f87c2b23604975">
-<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
+<meta name="sys4ai-twin-source-sha256" content="c5747b8963a56080d2c8e9962b7ba8a84ab0664ecdfd219c32a6e0f8d9680201">
+<meta name="sys4ai-twin-source-commit" content="9f718401f1463ce833cc6f664411bfff2030b630">
 <title>.agents/skills/manage-subagent-roles/SKILL.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../../.agents/skills/manage-subagent-roles/SKILL.md"><code>.agents/skills/manage-subagent-roles/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>0f84d05119594ddc371d1c722adcc99eddce2f4e3611920517f87c2b23604975</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
+<p>Source SHA-256 <code>c5747b8963a56080d2c8e9962b7ba8a84ab0664ecdfd219c32a6e0f8d9680201</code>, commit <code>9f718401f1463ce833cc6f664411bfff2030b630</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="0" data-heading="">
@@ -111,7 +111,7 @@ Pair it calls invalid is not eligible.
 <section class="twin-section" data-index="5" data-level="3" data-heading="Choose role">
 <h3>Choose role</h3>
 <div class="plain"><p>Refresh the catalog before each selection, creation and assignment. Read both files of the plausible candidates; compare their capabilities, exclusions, authority, tools and required Codex skills with the function at hand. Prefer the narrowest suitable valid role. A role&#x27;s capability is not the same thing as a dependency on a Codex skill, and a remembered role name or hash is history.</p>
-<p>Is the need a gap in reusable responsibility, a missing skill or tool, a missing permission, or the Director&#x27;s own work? Only the first case leads to creating a role. A role that writes guidance for agents names the <a href="../../../Policies/agent-markdown.md">Compact English policy</a> in <code>--working-method</code>. A valid bundle (the pair of role files) that is committed with its index still pending needs <code>reindex</code>; do not create the role again. Requests only to create a role stop after validation. Taking inventory alone creates no role, agent or Task.</p></div>
+<p>Is the need a gap in reusable responsibility, a missing skill or tool, a missing permission, or the Director&#x27;s own work? Only the first case leads to creating a role. A role that writes guidance for agents names the <a href="../../../Policies/agent-markdown.md">Compact English policy</a> in <code>--working-method</code>. The <code>create</code> command fills every new pair from an older, longer template: shorten both files by hand (for this pair only) under that policy, keep what the <a href="../../../.agents/skills/manage-subagent-roles/references/role-schema.md">role schema</a> requires, then run <code>reindex</code> and <code>validate</code>. A valid bundle (the pair of role files) that is committed with its index still pending needs <code>reindex</code>; do not create the role again. Requests only to create a role stop after validation. Taking inventory alone creates no role, agent or Task.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Choose role
 
 Refresh catalog before each selection, creation and assignment.
@@ -122,6 +122,7 @@ A role capability is not the same as a Codex skill dependency, and remembered ro
 Reusable responsibility gap, missing skill or tool, missing permission, or Director&#x27;s own work?
 Only the first case enters role creation.
 Role that writes agent guidance names [Compact English policy](../../../Policies/agent-markdown.md) in `--working-method`.
+`create` fills every new pair from older, longer template: shorten both files by hand (this pair only) under that policy, keep what [role schema](references/role-schema.md) requires, then run `reindex` and `validate`.
 Committed valid bundle with pending index needs `reindex`; do not create the role again.
 Creation-only requests stop after validation.
 Inventory alone creates no role, agent or Task.

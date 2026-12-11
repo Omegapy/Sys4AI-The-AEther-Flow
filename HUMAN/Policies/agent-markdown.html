@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="Policies/agent-markdown.md">
-<meta name="sys4ai-twin-source-sha256" content="437fc78bfe7cf182819b5fdd6f779f5b8ff89d774a8eb63cda63c14a572f3a09">
-<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
+<meta name="sys4ai-twin-source-sha256" content="365b2409ca06320cfc348dd848ebe723d553d213102c80fc3164b6f338651bc3">
+<meta name="sys4ai-twin-source-commit" content="9f718401f1463ce833cc6f664411bfff2030b630">
 <title>Policies/agent-markdown.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,7 +48,7 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="../../Policies/agent-markdown.md"><code>Policies/agent-markdown.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>437fc78bfe7cf182819b5fdd6f779f5b8ff89d774a8eb63cda63c14a572f3a09</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
+<p>Source SHA-256 <code>365b2409ca06320cfc348dd848ebe723d553d213102c80fc3164b6f338651bc3</code>, commit <code>9f718401f1463ce833cc6f664411bfff2030b630</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="Compact English for agent Markdown">
@@ -75,7 +75,8 @@ Guidance on research or publication jobs: preserve scientific scope, claim stren
 <ol><li>Would a current frontier model (one of the most capable AI models of today) do this anyway? If so, remove the sentence.</li><li>Does a helper script (a program that the project gives agents for a task) already reject the wrong action and say what to do? If so, remove the prose.</li><li>Is it a fact that the model cannot guess: a path, a helper script, a decision by the user, a scientific boundary? If so, keep it in one home (the one file that states it); a short reason and its condition may stay with it.</li><li>Does it serve one workflow only? If so, move it to the skill for that workflow.</li><li>Is it history? If so, move it to a reference that is read on demand.</li></ol>
 <p>The test never retires (drops) these; keep them or move them:</p>
 <ul><li>a decision by the user that is recorded in an approved requirements document</li><li>a scientific boundary or evidence requirement</li><li>an approval or authority limit</li><li>a literal that a tool reads (exact text, such as a path or a command)</li></ul>
-<p>When an agent makes a mistake, the first remedy is a deterministic check (a check by a program that always gives the same answer for the same input) or a clearer message from the tool. Add a sentence only when neither is possible and the sentence passes the test.</p></div>
+<p>When an agent makes a mistake, the first remedy is a deterministic check (a check by a program that always gives the same answer for the same input) or a clearer message from the tool. Add a sentence only when neither is possible and the sentence passes the test.</p>
+<p>When the test drops something that the user asked the file to say, tell the user, or the agent that assigned you the work, what it dropped and why.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Test for every sentence
 
 Ask of each sentence, existing or new, in order:
@@ -94,6 +95,8 @@ Test never retires these; keep or move them:
 - literal that tool reads
 
 Agent makes mistake: first remedy is deterministic check or clearer tool message. Add sentence only when neither is possible and sentence passes test.
+
+Test drops something user asked file to say: tell user, or agent that assigned you, what and why.
 
 </code></pre></details>
 </section>
