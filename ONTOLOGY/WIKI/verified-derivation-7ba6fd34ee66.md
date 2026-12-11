@@ -25,7 +25,7 @@ Outcome category, not a claim that source-to-GR recovery has occurred.
 
 - [Policies/physics-research.md](<../../Policies/physics-research.md>) `lines:1-110` SHA256 `8b848386462ec0e7bf6e8274da7b16d4dc3dcd8b784369d3c26981aa059c08c4` (current)
 - [aether-flow-ontology/publication/aether_flow_exact_closure_note.typ](<../../aether-flow-ontology/publication/aether_flow_exact_closure_note.typ>) `lines:109-135` SHA256 `0b34e96b1d10a8532326dd4de28bf90ca4b45d9e6da7c11510360258614780e9` (current)
-- [README.md](<../../README.md>) `lines:89-98` SHA256 `ebc1214d0be8bc72abd0e79fb148e88201a353a03b908e8b549629219065fb0d` (current)
+- [README.md](<../../README.md>) `lines:89-98` SHA256 `2aab4d5b39e7cf25a19c5c247c65d8c755c473029467d94343d87cc28096e2d2` (current)
 
 ## Backlinks
 
