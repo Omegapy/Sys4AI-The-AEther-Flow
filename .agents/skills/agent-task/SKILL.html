@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/agent-task/SKILL.md">
+<meta name="sys4ai-twin-source-sha256" content="3865137a3c88d649980d5694028c6b8702d7443c699b0b7ac3b31943112d424e">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
+<title>.agents/skills/agent-task/SKILL.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="SKILL.md"><code>.agents/skills/agent-task/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>3865137a3c88d649980d5694028c6b8702d7443c699b0b7ac3b31943112d424e</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="0" data-heading="">
+<p class="section-label">Front matter</p>
+<div class="plain"><p>This page explains the <code>agent-task</code> skill. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This one manages the project&#x27;s Task ledger: the records under <code>Tasks/</code> that track each piece of tracked work, called a Task. Only two kinds of agent may use it: the authorized Project Director (the main agent that runs the session and directs other agents) and a confirmed Task manager (the one agent put in charge of a specific Task). The skill covers creating Tasks, continuing an exact existing Task, governed orchestration (coordinating helper agents under the project&#x27;s rules), responses, the Task lifecycle, validation and recovery. It must not be used as a general way to route any kind of task, and an ordinary child role (a helper agent working under a manager) must not use it.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
+name: agent-task
+description: Manage the project-local Task ledger for the authorized Project Director or confirmed Task manager, including creation, exact continuation, governed orchestration, responses, lifecycle, validation, and recovery. Do not use as a general task router or from an ordinary child role.
+---
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Agent Task">
+<h1>Agent Task</h1>
+<div class="plain"><p>This skill keeps the ledger (the official record) of the project&#x27;s Tasks, under <code>Tasks/</code>. It is explicit-only, like the <code>task</code> skill: it starts when the user names it or <code>$task</code>, or confirms that a Task continues. The host Project Director uses it for bootstrap (setting up a Task before its manager takes over), for inspection and for schema-1 Tasks (Tasks recorded in the first version of the record format). The confirmed manager uses it for its own Task. Ordinary workers, solvers, reviewers, seniors and implementers (the helper agents that do parts of a Task) return evidence. They do not change canonical state (the authoritative Task records), final Task Responses or role indexes. For teams, reviews and stopping, see the <a href="../task/SKILL.md">Task skill</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Agent Task
+
+Ledger of project Tasks, under `Tasks/`.
+Explicit-only, like `task`: starts when user names it or `$task`, or confirms Task&#x27;s continuation.
+Host Project Director uses it for bootstrap, inspection and schema-1 Tasks; confirmed manager for its own Task.
+Ordinary workers, solvers, reviewers, seniors and implementers return evidence; they do not mutate canonical state, final Task Responses or role indexes.
+Teams, reviews and stopping: [Task skill](../task/SKILL.md).
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Command">
+<h2>Command</h2>
+<div class="plain"><p>The helper script does the recording. This command shows its help:</p>
+<pre><code>.venv/bin/python .agents/skills/agent-task/scripts/task_state.py --project-root . --help</code></pre>
+<p>Before writing, read the <a href="references/task-system-contract.md">Task system contract</a>; for a Task with a manager, also read <a href="references/orchestration-contract.md">Canonical Task orchestration</a>. Never edit <code>task.json</code>, <code>TASK.md</code>, <code>Tasks/INDEX.md</code>, responses, transaction intents (the helper&#x27;s records of a change in progress) or locks by hand. After each change, inspect its receipt and validate the Task.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
+
+```text
+.venv/bin/python .agents/skills/agent-task/scripts/task_state.py --project-root . --help
+```
+
+Before writing, read [Task system contract](references/task-system-contract.md); for Task with manager, also [Canonical Task orchestration](references/orchestration-contract.md).
+Never hand-edit `task.json`, `TASK.md`, `Tasks/INDEX.md`, responses, transaction intents or locks.
+After each change inspect its receipt and validate Task.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="What helper checks">
+<h2>What helper checks</h2>
+<div class="plain"><p>The helper checks the selector (which Task is meant) and paths, the expected revision, the current writer and generation, the lifecycle step, the required team, the role pair (the two files that define a role) and role catalog, the native receipts (the host platform&#x27;s proof that an agent was started), overlap between writes, the current bytes of every input, and the completion evidence. In recovery, it checks the exact state before and after a change.</p>
+<p>The helper&#x27;s error names the problem. Where the error does not name the next step, this table does:</p>
+<table><thead><tr><th>Error</th><th>Next step</th></tr></thead><tbody><tr><td><code>REVISION_CONFLICT</code></td><td>Show the Task, and use its current revision</td></tr><tr><td><code>ORCH_WRITER</code></td><td>Give the evidence to the manager</td></tr><tr><td><code>ORCH_DEPENDENCY</code>, alone or ending in <code>_CYCLE</code>, <code>_PENDING</code> or <code>_CHANGED</code></td><td>Correct the baseline (the agreed specification of the work), or verify that subtask first</td></tr><tr><td><code>ORCH_ROLE_CHANGED</code> on a rebind (tying an existing assignment to changed inputs)</td><td>Reconcile the prior owner, and make a new assignment</td></tr><tr><td><code>ORCH_PRODUCER</code></td><td>Record the producer&#x27;s receipt and role reads first</td></tr><tr><td><code>ORCH_VERSION</code>, <code>SCHEMA_VERSION</code></td><td>Stop: the record needs another helper</td></tr><tr><td><code>CLOCK_ROLLBACK</code></td><td>Correct the clock, and retry</td></tr><tr><td><code>REDACTION_TARGET_CHANGED</code></td><td>Inspect again, and get a new approval</td></tr></tbody></table></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What helper checks
+
+Selector and paths, expected revision, current writer and generation, lifecycle step, required team, role pair and catalog, native receipts, write overlap, current bytes of every input, and completion evidence; in recovery, exact pre/post-state.
+Its error names problem; where it does not name next step:
+
+| Error | Next step |
+| --- | --- |
+| `REVISION_CONFLICT` | Show Task; use its current revision |
+| `ORCH_WRITER` | Give evidence to manager |
+| `ORCH_DEPENDENCY`, `_CYCLE`, `_PENDING`, `_CHANGED` | Correct baseline, or verify that subtask first |
+| `ORCH_ROLE_CHANGED` on rebind | Reconcile prior owner; make new assignment |
+| `ORCH_PRODUCER` | Record producer&#x27;s receipt and role reads first |
+| `ORCH_VERSION`, `SCHEMA_VERSION` | Stop: record needs other helper |
+| `CLOCK_ROLLBACK` | Correct clock; retry |
+| `REDACTION_TARGET_CHANGED` | Inspect again; get new approval |
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="What you judge">
+<h2>What you judge</h2>
+<div class="plain"><p>You, the agent that uses this skill, judge the following points.</p>
+<ul><li><strong>Writer.</strong> Bootstrap authority ends when the exact native manager (the manager started through the host platform&#x27;s own agent tools) is activated; all later routes for changing the Task&#x27;s records belong to that manager. There is an exception, with the user&#x27;s authority: once the manager and every worker are observed to have stopped, the original host records <code>manager.replace</code> and reserves a new manager, or reopens a Task that has ended. Actor fields (the recorded names of who acted) are checks that cooperating agents follow, not operating-system authentication.</li><li><strong>Final response.</strong> Only the confirmed manager records the final Task Response for an active execution.</li><li><strong>Content.</strong> Keep hidden reasoning, credentials, transcripts, environment variables, browser session data, unnecessary personal data and large raw logs out of durable Task content (the Task content that is kept).</li><li><strong>Partial result.</strong> Report the boundary that was actually committed (how much of the change was saved) and follow the exact recovery steps; never blindly replay an event or a native launch. Projections (views generated from the records) can be rebuilt; a missing intent cannot be guessed.</li><li><strong>Upgrade.</strong> A schema-1 record changes only when the user selects it, through a preview, with its original bytes, identity and append-only responses kept.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
+
+- Writer. Bootstrap authority ends when exact native manager is activated; all later mutation routes belong to that manager.
+  Exception, with user&#x27;s authority: once manager and every worker are observed stopped, original host records `manager.replace` and reserves new manager, or reopens ended Task.
+  Actor fields are cooperative protocol checks, not OS authentication.
+- Final response. Only the confirmed manager records the final Task Response for active execution.
+- Content. Keep hidden reasoning, credentials, transcripts, environment variables, browser session data, unnecessary personal data and large raw logs out of durable Task content.
+- Partial result. Report committed boundary and follow exact recovery; never blindly replay event or native launch.
+  Projections can be rebuilt; missing intent cannot be guessed.
+- Upgrade. Schema-1 record changes only when user selects it, through preview, with original bytes, identity and append-only responses kept.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Collaboration message and owner gates">
+<h2>Collaboration message and owner gates</h2>
+<div class="plain"><p>See <a href="../task/SKILL.md#task-collaboration-ownership">Task collaboration ownership</a> in the Task skill.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Collaboration message and owner gates
+
+&lt;!-- sys4ai:collaboration-owner-gates-v1 --&gt;
+
+[Task collaboration ownership](../task/SKILL.md#task-collaboration-ownership).
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

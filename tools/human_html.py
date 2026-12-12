@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derived plain-English HTML twins of agent Markdown, kept under HUMAN/.
+"""Derived plain-English HTML twins of agent Markdown, each kept beside its source.
 
 Standard library only. No command calls a model or the network.
 
@@ -28,14 +28,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
-MIRROR = "HUMAN"
 SCOPE_FILE = "human-html.json"
-# Folder metadata macOS writes when a person opens the mirror; .gitignore excludes it, so it is never an orphan twin.
-OS_METADATA = frozenset({".DS_Store", ".localized"})
+# One mirror folder held every twin before each moved beside its source. Kept to read and move those pages.
+LEGACY_MIRROR = "HUMAN"
 FORMAT = "sys4ai-human-twin-1"
+MARKER = b'<meta name="sys4ai-twin-format"'
 # Never twinned (REQ-014). Generated and historical ownership entries are refused as well.
 NO_TWIN = ("README.md", "INDEX.md", "*/INDEX.md", "Tasks/*", "TRDs/*", "Implementation_Plans/*",
-           "ONTOLOGY/WIKI/*", "MEMORY/*", "aether-flow-ontology/*", "Research/*", MIRROR + "/*")
+           "ONTOLOGY/WIKI/*", "MEMORY/*", "aether-flow-ontology/*", "Research/*")
 TRANSLATION_FORMAT = (
     "Markdown. Repeat every source heading line exactly and in the same order, with plain English for a "
     "human reader under each. Put text for the part before the first heading before the first heading. "
@@ -120,9 +120,22 @@ def norm(text: str) -> str:
 
 
 def twin_path(source: str) -> str:
-    """DEC-006: drop a leading .agents/, replace .md with .html, place under HUMAN/."""
+    """A twin sits beside its source: same folder and name, with .html for .md."""
+    return f"{source[:-3]}.html"
+
+
+def legacy_twin_path(source: str) -> str:
+    """Where the twin was in the former mirror: under HUMAN/, a leading .agents/ dropped."""
     rel = source[len(".agents/"):] if source.startswith(".agents/") else source
-    return f"{MIRROR}/{rel[:-3]}.html"
+    return f"{LEGACY_MIRROR}/{rel[:-3]}.html"
+
+
+def is_twin_page(path: Path) -> bool:
+    """True for an HTML file that declares itself a twin."""
+    if path.suffix != ".html" or path.is_symlink() or not path.is_file():
+        return False
+    with path.open("rb") as handle:
+        return MARKER in handle.read(4096)
 
 
 def fold(path: str) -> str:
@@ -333,7 +346,7 @@ def git(root: Path, *args: str) -> bytes:
 # Rendering -----------------------------------------------------------------------------------------------
 
 def link_target(target: str, source: str, twin: str) -> str:
-    """DEC-008: point at the original target, relative to the twin, never at another twin."""
+    """DEC-008: point at the original target, relative to the twin. The page check rejects a link to a twin."""
     parts = urlsplit(target)
     if parts.scheme:
         if parts.scheme.lower() not in SAFE_SCHEMES:
@@ -342,7 +355,7 @@ def link_target(target: str, source: str, twin: str) -> str:
     if target.startswith("//") or parts.path.startswith("/"):
         raise TwinError("link_absolute", target)
     dest = source if not parts.path else posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parts.path)))
-    if dest == ".." or dest.startswith("../") or dest == MIRROR or dest.startswith(MIRROR + "/"):
+    if dest == ".." or dest.startswith("../"):
         raise TwinError("link_outside", target)
     rel = posixpath.relpath(dest, posixpath.dirname(twin))
     if parts.path.endswith("/") and not rel.endswith("/"):
@@ -543,6 +556,21 @@ def page(source: str, commit: str, raw: bytes, translation: str) -> str:
     return "\n".join(parts)
 
 
+def moved(data: bytes, old: str, new: str) -> bytes:
+    """The same page at another twin path: each relative link re-based, every other byte kept."""
+    def rebase(match):
+        href = html.unescape(match.group(1))
+        parts = urlsplit(href)
+        if parts.scheme or not parts.path:
+            return match.group(0)
+        dest = posixpath.normpath(posixpath.join(posixpath.dirname(old), unquote(parts.path)))
+        rel = posixpath.relpath(dest, posixpath.dirname(new) or ".")
+        if parts.path.endswith("/") and not rel.endswith("/"):
+            rel += "/"
+        return f'href="{esc(quote(rel, safe="/._-~") + (f"#{parts.fragment}" if parts.fragment else ""))}"'
+    return re.sub(r'href="([^"]*)"', rebase, data.decode("utf-8")).encode("utf-8")
+
+
 # Checking ------------------------------------------------------------------------------------------------
 
 READING_ITEM = re.compile(r"(?:- |\d+\. )")
@@ -683,11 +711,11 @@ def resolve_link(root: Path, twin: str, href: str):
     dest = posixpath.normpath(posixpath.join(posixpath.dirname(twin), unquote(parts.path)))
     if dest == ".." or dest.startswith("../"):
         return {"code": "link_outside", "target": href}
-    if dest == MIRROR or dest.startswith(MIRROR + "/"):
-        return {"code": "twin_link", "target": href}
     target = root / dest
     if not target.exists():
         return {"code": "missing_link", "target": href}
+    if is_twin_page(target):
+        return {"code": "twin_link", "target": href}
     if parts.fragment and target.suffix.lower() == ".md" and target.is_file():
         if unquote(parts.fragment) not in anchors(target.read_text(encoding="utf-8", errors="replace")):
             return {"code": "missing_fragment", "target": href}
@@ -741,10 +769,18 @@ def check_twin(root: Path, source: str, data: bytes, current: bytes | None = Non
 
 # Commands ------------------------------------------------------------------------------------------------
 
+def twin_places(root: Path, scope: list[str]) -> list[str]:
+    """Glob patterns of every path where a twin of this scope, or of the former mirror, can be."""
+    doc = json.loads((root / SCOPE_FILE).read_text(encoding="utf-8"))
+    named = doc["include"] if doc.get("schema_version") == 2 else \
+        [posixpath.join(posixpath.dirname(source), "*.md") for source in scope]
+    return [pattern[:-3] + ".html" for pattern in named] + [LEGACY_MIRROR + "/**/*.html"]
+
+
 def status(root: Path) -> dict:
     scope = load_scope(root)
     if scope is None:
-        return {"state": "unconfigured", "mirror": MIRROR, "scope": SCOPE_FILE, "twins": [], "orphans": []}
+        return {"state": "unconfigured", "scope": SCOPE_FILE, "twins": [], "orphans": []}
     rows = []
     for source in scope:
         twin = twin_path(source)
@@ -760,18 +796,12 @@ def status(root: Path) -> dict:
             state = ("wrong_source" if meta.get("source") != source else "source_missing" if current is None
                      else "current" if meta.get("source-sha256") == current else "stale")
         rows.append({"source": source, "twin": twin, "state": state})
+    # An orphan is a twin page with no source in scope: its source is gone, or it is still in the former mirror.
     expected = {fold(r["twin"]) for r in rows}
-    orphans = []
-    if (root / MIRROR).is_dir():
-        for path in sorted((root / MIRROR).rglob("*")):
-            rel = path.relative_to(root).as_posix()
-            if path.name in OS_METADATA or path.name.startswith("._"):
-                continue
-            if (path.is_file() or path.is_symlink()) and fold(rel) not in expected:
-                orphans.append(rel)
+    found = {path.relative_to(root).as_posix() for place in twin_places(root, scope) for path in root.glob(place)}
+    orphans = sorted(rel for rel in found if fold(rel) not in expected and is_twin_page(root / rel))
     pending = orphans or any(r["state"] != "current" for r in rows)
-    return {"state": "pending" if pending else "current", "mirror": MIRROR, "scope": SCOPE_FILE,
-            "twins": rows, "orphans": orphans}
+    return {"state": "pending" if pending else "current", "scope": SCOPE_FILE, "twins": rows, "orphans": orphans}
 
 
 def packet(root: Path, source: str, commit: str) -> dict:
@@ -831,7 +861,7 @@ def main(argv=None) -> int:
     w.add_argument("source")
     w.add_argument("--commit", required=True)
     w.add_argument("--translation", required=True, type=Path)
-    w.add_argument("--output", type=Path, help="Write here, for example a staging location, not under HUMAN/")
+    w.add_argument("--output", type=Path, help="Write here, for example a staging location, not beside the source")
     c = commands.add_parser("check", help="Accept or reject twins")
     c.add_argument("sources", nargs="*")
     r = commands.add_parser("reading", help="Print a twin's plain-English text without the exact agent text")

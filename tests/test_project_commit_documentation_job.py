@@ -169,7 +169,7 @@ class Lifecycle(JobTests):
         exported = sorted(p.relative_to(export).as_posix() for p in export.rglob("*") if p.is_file())
         self.assertEqual(exported, sorted({"AGENTS.md", *JOB_CONTEXT}))
         self.assertEqual(list(Path(reserved["staging"]).iterdir()), [])
-        twin_packet = Path(reserved["export"]).parent / "twin-packets/HUMAN/AGENTS.html.json"
+        twin_packet = Path(reserved["export"]).parent / "twin-packets/AGENTS.html.json"
         self.assertEqual(json.loads(twin_packet.read_text())["source"], "AGENTS.md")
         self.assertEqual([l for l in self.git("worktree", "list", "--porcelain").splitlines()
                           if l.startswith("worktree ")], worktrees)

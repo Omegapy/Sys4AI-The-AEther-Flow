@@ -36,6 +36,11 @@ def _read(root, raw):
     return path.read_bytes()
 
 
+def _derived_twin(path):
+    """A human-readable HTML twin beside package Markdown; tools/human_html.py derives it and no agent reads it."""
+    return path.suffix == '.html' and path.with_suffix('.md').is_file()
+
+
 def owner_profiles(raw):
     """Read only the declarative reviewed provider pins, never import the target."""
     tree = ast.parse(raw.decode('utf-8'))
@@ -182,7 +187,7 @@ def assess_project(root, *, expected_inventory=None):
                 continue
             if path.is_symlink():
                 diagnostics.append({'code': 'COLLAB_UNSAFE_PACKAGE', 'path': str(path.relative_to(root))})
-            elif path.is_file():
+            elif path.is_file() and not _derived_twin(path):
                 actual[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     if expected_inventory is None:
         expected_inventory = reviewed_inventory(root)

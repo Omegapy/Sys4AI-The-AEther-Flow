@@ -18,7 +18,7 @@ TRANSLATION = "# Agents\n\nRun the check, then stop.\n"
 NEW_TEXT = "# Agents\n\nCheck, then stop.\n"
 PATCH = ("diff --git a/AGENTS.md b/AGENTS.md\n--- a/AGENTS.md\n+++ b/AGENTS.md\n"
          "@@ -1,3 +1,3 @@\n # Agents\n \n-Run the check. Stop.\n+Check, then stop.\n")
-TWIN = "HUMAN/AGENTS.html"
+TWIN = "AGENTS.html"
 RULES = [{"id": "R1", "section": "# Agents", "rule": "Run the check, then stop.", "quote": "Run the check, then stop."}]
 ROWS = [{"source_rule": {"section": 0, "quote": "Run the check."}, "check_rules": ["R1"], "verdict": "match", "note": ""},
         {"source_rule": {"section": 0, "quote": "Stop."}, "check_rules": ["R1"], "verdict": "match", "note": ""}]
@@ -42,7 +42,7 @@ class DeliveryTests(JobTests):
         path, digest = approval
         return self.call("documentation-proposal", key, "--approval", path, "--approval-sha256", digest, **extra)
 
-    def rule_check(self, reserved, rules=RULES, recorded="rule_check_recorded", again=False):
+    def rule_check(self, reserved, rules=RULES, recorded="rule_check_recorded", again=False, twin=TWIN):
         """Reserve, launch and record a fixture rule check; return the reservation."""
         source = reserved["source"]
         check = self.call("documentation-rulecheck", source, *(["--again"] if again else []),
@@ -53,25 +53,26 @@ class DeliveryTests(JobTests):
                   self.claude_launch(check["description"] + " check", agent="arule001", use_id="toolu_rule",
                                      name="rule-launch.json"), "--role-reads", reads, status="rule_check_running")
         listed = Path(check["staging"]) / "AGENTS.rules.json"
-        listed.write_text(json.dumps({"twin": TWIN, "rules": rules}))
+        listed.write_text(json.dumps({"twin": twin, "rules": rules}))
         result = self.json_file("rule-result.json", {"source": source, "actor": actor, "rules": [
-            {"twin": TWIN, "file": "AGENTS.rules.json", "sha256": sha(listed.read_bytes())}]})
+            {"twin": twin, "file": "AGENTS.rules.json", "sha256": sha(listed.read_bytes())}]})
         value = self.call("record-rulecheck", source, "--token", check["token"], "--receipt",
                           self.claude_completion(f"Rules {sha(Path(result).read_bytes())}", agent="arule001",
                                                  use_id="toolu_rule", name="rule-completed.json"),
                           "--result", result, status=recorded)
-        return {**check, "rules_sha256": sha(listed.read_bytes()), "record": value}
+        return {**check, "rules_sha256": sha(listed.read_bytes()), "record": value, "twin": twin}
 
     def ledger(self, check, rows=ROWS, unmatched=(), name="ledger.json", **changes):
-        value = {"schema_version": 1, "kind": "documentation-rule-ledger", "source": check["source"], "twin": TWIN,
-                 "reading_sha256": check["twins"][TWIN]["reading_sha256"], "rules_sha256": check["rules_sha256"],
+        twin = check.get("twin", TWIN)
+        value = {"schema_version": 1, "kind": "documentation-rule-ledger", "source": check["source"], "twin": twin,
+                 "reading_sha256": check["twins"][twin]["reading_sha256"], "rules_sha256": check["rules_sha256"],
                  "reviewer": "Fixture reviewer; claims no actual review.", "rows": rows, "unmatched": list(unmatched),
                  **changes}
         return self.call("documentation-ledger", check["source"], "--ledger", self.json_file(name, value))
 
-    def checked(self, reserved):
+    def checked(self, reserved, twin=TWIN):
         """A fixture rule check with an accepted ledger, so the governance twin may be committed."""
-        self.assertEqual(self.ledger(self.rule_check(reserved))["decision"], "accepted")
+        self.assertEqual(self.ledger(self.rule_check(reserved, twin=twin))["decision"], "accepted")
 
     def changed(self, commit):
         return sorted(self.git("diff-tree", "-r", "--no-commit-id", "--name-only", commit).splitlines())
@@ -90,10 +91,10 @@ class Followup(DeliveryTests):
         self.assertEqual(self.git("log", "-1", "--format=%s", commit),
                          "Record human-readable documentation for " + source)
         self.assertIn("Project-Documentation-Source: " + source, self.git("log", "-1", "--format=%B", commit))
-        self.assertEqual(self.changed(commit), ["HUMAN/AGENTS.html", receipt])
+        self.assertEqual(self.changed(commit), [TWIN, receipt])
         proof = json.loads(self.git("show", f"{commit}:{receipt}"))
         self.assertEqual((proof["kind"], proof["source"], proof["parent"], sorted(proof["changes"])),
-                         ("project-commit-documentation-followup", source, head, ["HUMAN/AGENTS.html"]))
+                         ("project-commit-documentation-followup", source, head, [TWIN]))
         self.assertEqual(list(proof["rule_ledgers"]), [TWIN])
         self.assertEqual(proof["rule_ledgers"][TWIN]["sha256"], sha((self.folder / "ledger.json").read_bytes()))
         self.assertTrue(verify_documentation_followup(Repository(self.root), "fixture", commit))
@@ -122,15 +123,15 @@ class Followup(DeliveryTests):
         reserved = self.recorded(proposals=[], translation="# Other\n\nText.\n")
         held = self.call("documentation-followup", reserved["source"])
         self.assertEqual(held["code"], "twin_rejected")
-        self.assertFalse((self.root / "HUMAN").exists())
+        self.assertFalse((self.root / TWIN).exists())
         self.assertEqual(self.oid(), reserved["source"])
 
     def test_uncommitted_twin_edit_is_preserved(self):
         reserved = self.recorded(proposals=[])
-        self.write("HUMAN/AGENTS.html", "<p>My notes.</p>\n")
+        self.write(TWIN, "<p>My notes.</p>\n")
         held = self.call("documentation-followup", reserved["source"])
         self.assertEqual(held["code"], "documentation_path_changed")
-        self.assertEqual((self.root / "HUMAN/AGENTS.html").read_text(), "<p>My notes.</p>\n")
+        self.assertEqual((self.root / TWIN).read_text(), "<p>My notes.</p>\n")
         self.assertEqual(self.oid(), reserved["source"])
 
     def test_a_commit_that_reuses_the_trailer_is_not_trusted(self):
@@ -138,7 +139,7 @@ class Followup(DeliveryTests):
         self.checked(reserved)
         commit = self.call("documentation-followup", reserved["source"])["followup"]
         message = self.git("log", "-1", "--format=%B", commit)
-        self.write("HUMAN/AGENTS.html", (self.root / "HUMAN/AGENTS.html").read_text() + "<!-- edited -->\n")
+        self.write(TWIN, (self.root / TWIN).read_text() + "<!-- edited -->\n")
         self.git("commit", "-a", "-m", message)
         edited = self.oid()
         self.assertFalse(verify_documentation_followup(Repository(self.root), "fixture", edited))

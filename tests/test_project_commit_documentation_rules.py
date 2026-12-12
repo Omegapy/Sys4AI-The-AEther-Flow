@@ -48,7 +48,7 @@ class RuleCheck(DeliveryTests):
         self.assertEqual([(m["verdict"], m["quote"]) for m in ledger["mismatches"]], [("missing", "Stop.")])
         held = self.call("documentation-followup", reserved["source"])
         self.assertEqual((held["code"], held["twins"]), ("rule_check_pending", [{"twin": TWIN, "ledger": "rejected"}]))
-        self.assertFalse((self.root / "HUMAN").exists())
+        self.assertFalse((self.root / TWIN).exists())
         self.assertEqual(self.oid(), reserved["source"])
         self.assertEqual(self.call("status")["documentation"]["rule_checks"],
                          [{"source": reserved["source"], "state": "recorded", "ledgers": {TWIN: "rejected"}}])
@@ -57,7 +57,7 @@ class RuleCheck(DeliveryTests):
                          status="documentation_followup_not_needed")
         self.assertEqual((left["state"], left["skipped"]),
                          ("left_out", [{"source": "AGENTS.md", "reason": "rule_check_rejected"}]))
-        self.assertFalse((self.root / "HUMAN").exists())
+        self.assertFalse((self.root / TWIN).exists())
         self.assertEqual(self.call("status")["documentation"]["followups_pending"], [])
 
     def test_only_a_rejected_twin_can_be_left_out(self):

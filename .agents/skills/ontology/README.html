@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/ontology/README.md">
+<meta name="sys4ai-twin-source-sha256" content="35da14590afd8ce615fc3854496d18e459b6270ba5beb18da8518e99ad612036">
+<meta name="sys4ai-twin-source-commit" content="a816efdf852134487d5d65ff7ec533bf45d981ae">
+<title>.agents/skills/ontology/README.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="README.md"><code>.agents/skills/ontology/README.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>35da14590afd8ce615fc3854496d18e459b6270ba5beb18da8518e99ad612036</code>, commit <code>a816efdf852134487d5d65ff7ec533bf45d981ae</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Ontology skill: compact core and advanced profiles">
+<h1>Ontology skill: compact core and advanced profiles</h1>
+<div class="plain"><p>The ontology is the project&#x27;s own record of what its terms mean and how they relate to one another. A skill is a packaged set of instructions and scripts that an AI agent uses for one kind of work. The ontology skill supplies project-local semantic context and capability discovery. Project-local means belonging to this project, semantic context is information about what things mean, and capability discovery is a way to find out which capabilities exist. The skill grants no execution permission: it gives no one permission to execute anything.</p>
+<p>The installed command-line program, called the CLI, loads the current canonical files and the exact local source references. Canonical files are the authoritative files of the ontology, and a source reference points to where a piece of information comes from. Generated data is an explicit projection that can be rebuilt. A projection is data derived from other records.</p>
+<p>The health reliability repair introduces health result version 2. The repair concerns the reliability of the skill&#x27;s health check, and the health result is what that check reports. In this version, exit zero and <code>ready: true</code> mean that every required component in the reported scope and assessment level passed. Exit zero means that the command ended with exit code zero, the usual sign of success. Static readiness is the default, and it is distinct from observed operation. Selected stale projections, invalid evidence dependencies and incomplete guards are visible failures. Stale means out of date, and a guard is a check applied to an action. Disabled optional profiles remain supported. An optional profile is a set of capabilities that can be enabled or left disabled. See the <a href="references/commands.md">health compatibility and maintenance contract</a>.</p>
+<p>Start with the health check, <code>python scripts/ontology.py --project-root /absolute/project health</code>, and with <code>term Task</code>. A Task, written with a capital T, is the project&#x27;s name for a tracked piece of work. For the precise supported arguments and boundaries, read <a href="references/commands.md">commands</a>, <a href="references/knowledge-routing.md">knowledge routing</a>, <a href="references/memory-integration.md">memory integration</a> and <a href="references/task-integration.md">Task integration</a>. The reusable <code>ONTOLOGY-depo</code> profile documents canonical authoring, which is the writing of canonical content, and publication recovery.</p>
+<p>The core structural and competency checks use Python 3.12&#x27;s standard library, the set of modules that comes with Python itself. Advanced tests select separately provisioned standards or semantic profiles and disposable project fixtures. Provisioned means installed and made ready, and disposable project fixtures are throwaway sample projects made for testing. Passing fixtures and syntax checks do not establish real native manager assignment or external deployment. Native refers to the host program, the AI agent program in which the project&#x27;s agents run, so a native manager assignment is the assignment of a manager in that program.</p>
+<p>The second release adds these capabilities:</p>
+<ul><li>Read-only RDF/SPARQL interchange. RDF is a standard way of describing data as a graph of statements, and SPARQL is the standard language for querying such data.</li><li>SHACL constraints. SHACL is a standard language for stating conditions that such data must meet.</li><li>Finite inference with derivation evidence. Inference draws new statements from recorded ones, and derivation evidence is the record of how a statement was derived.</li><li>Native AI proposal generation and review.</li><li>Ontology-only semantic retrieval. Semantic retrieval finds entries by similarity of meaning, and here it covers the ontology only.</li><li>Semantic guards in supported owning helper paths. An owning helper is the helper script responsible for a kind of shared record.</li></ul>
+<p>These capabilities use the strict <code>ontology-advanced.yaml</code> companion file. Compact v1 records and imported core identities retain their meaning; v1 stands for version 1. The setup of a new project supplies disabled profiles.</p>
+<p>Use <code>advanced-health</code> to distinguish selected profiles and current backend readiness, that is, to see which profiles are selected and, separately, whether the backend is ready now. A backend is the underlying software that does the work.</p>
+<p><code>profile-setup standards --provision</code> installs the exact reviewed standards wheel lock and certifies actual confinement on a supported host. A wheel is a Python package file, a wheel lock fixes the exact package files to install, and confinement means that software is kept within set limits. <code>profile-setup semantic --provision</code> and <code>prepare-model</code> separately provision the ontology embedding environment and the exact model artifacts. An embedding is a numeric form of text that lets software compare meanings, and model artifacts are the files that make up a model. A profile is enabled through <code>profile-configure</code> with a reviewed change, the exact configuration hash and current destination-local authority. A configuration hash is a fingerprint computed from the exact configuration. Guards that are enabled require their retained repair workflow for later profile changes. Queries perform none of these setup operations.</p>
+<p>See <a href="references/action-guards.md">typed action guards</a> for observed target and capability checks, lifecycle rules and exact upgrades of an enabled installation.</p>
+<p>The only route for a vector-index build is <code>build-semantic-index</code>. A vector index is a searchable store of embeddings. Exact IDs, labels, aliases and explicit graph resolution come before semantic suggestions, which are matches offered because their meaning is similar. A semantic score expresses similarity, not equivalence or approval. The model and the index remain independent of memory&#x27;s corpus, configuration and backend. Memory is the project&#x27;s system for recalling and saving findings, and a corpus is a collection of texts.</p>
+<p><code>generation-prepare</code> creates an immutable selected source handoff, which is a handoff of the selected source material that cannot be changed afterwards. The current permitted native agent then generates the result, and <code>generation-capture</code> records its actual attribution and exact bytes, meaning who actually produced the result and its exact content. Saved candidates have independent revisions, validation, review and publication outcomes. The trusted CLI retains these interfaces. See <a href="references/proposal-generation.md">proposal generation</a> and <a href="references/task-integration.md">Task packets</a> for source and ownership limits.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Ontology skill: compact core and advanced profiles
+
+Skill supplies project-local semantic context and capability discovery; it grants no execution permission.
+Installed CLI loads current canonical files and exact local source references.
+Generated data: explicit rebuildable projection.
+
+Health reliability repair introduces health result version 2: exit zero and `ready: true` mean every required component in reported scope and assessment level passed.
+Default static readiness is distinct from observed operation.
+Selected stale projections, invalid evidence dependencies and incomplete guards are visible failures; disabled optional profiles remain supported.
+See [health compatibility and maintenance contract](references/commands.md).
+
+Start with `python scripts/ontology.py --project-root /absolute/project health` and `term Task`.
+For precise supported arguments and boundaries, read [commands](references/commands.md), [knowledge routing](references/knowledge-routing.md), [memory integration](references/memory-integration.md) and [Task integration](references/task-integration.md).
+Reusable `ONTOLOGY-depo` profile documents canonical authoring and publication recovery.
+
+Core structural and competency checks use Python 3.12&#x27;s standard library.
+Advanced tests select separately provisioned standards or semantic profiles and disposable project fixtures.
+Passing fixtures and syntax checks do not establish real native manager assignment or external deployment.
+
+Second release adds read-only RDF/SPARQL interchange, SHACL constraints, finite inference with derivation evidence, native AI proposal generation and review, ontology-only semantic retrieval, semantic guards in supported owning helper paths.
+These capabilities use strict `ontology-advanced.yaml` companion; compact v1 records and imported core identities retain their meaning.
+New project setup supplies disabled profiles.
+
+Use `advanced-health` to distinguish selected profiles and current backend readiness.
+`profile-setup standards --provision` installs exact reviewed standards wheel lock and certifies actual confinement on supported host.
+`profile-setup semantic --provision` and `prepare-model` separately provision ontology embedding environment and exact model artifacts.
+Profile is enabled through `profile-configure` with reviewed change, exact configuration hash and current destination-local authority.
+Enabled guards require their retained repair workflow for later profile changes.
+Queries perform none of these setup operations.
+
+See [typed action guards](references/action-guards.md) for observed target and capability checks, lifecycle rules and exact upgrades of enabled installation.
+
+Only vector-index build route: `build-semantic-index`.
+Exact IDs, labels, aliases and explicit graph resolution precede semantic suggestions.
+Semantic score expresses similarity, not equivalence or approval.
+Model and index remain independent of memory&#x27;s corpus, configuration and backend.
+
+`generation-prepare` creates immutable selected source handoff.
+Current permitted native agent then generates result; `generation-capture` records its actual attribution and exact bytes.
+Saved candidates have independent revisions, validation, review and publication outcomes.
+Trusted CLI retains these interfaces.
+See [proposal generation](references/proposal-generation.md) and [Task packets](references/task-integration.md) for source and ownership limits.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

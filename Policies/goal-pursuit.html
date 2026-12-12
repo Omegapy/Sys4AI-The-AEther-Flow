@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content="Policies/goal-pursuit.md">
+<meta name="sys4ai-twin-source-sha256" content="d96e180ba7c7c0ce67102796719cb862a9c32c0465ce4925e5c2b9bcd3446678">
+<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
+<title>Policies/goal-pursuit.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="goal-pursuit.md"><code>Policies/goal-pursuit.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>d96e180ba7c7c0ce67102796719cb862a9c32c0465ce4925e5c2b9bcd3446678</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="Goal pursuit policy">
+<h1>Goal pursuit policy</h1>
+<div class="plain"></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Goal pursuit policy
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Entry and authority">
+<h2>Entry and authority</h2>
+<div class="plain"><p>Goal mode is the mode in which agents pursue a selected project goal through cycles of studies.</p>
+<ol><li>Enter goal mode on an explicit <code>$pursue-goal</code> invocation with a project goal, or on an exact authorized resume of a saved goal. <code>$pursue-goal</code> is the command for the goal-pursuit skill.<ul><li>Reading guidance, inspecting status, opening Codex (OpenAI&#x27;s coding agent) and ordinary prompts provide no activation.</li></ul></li><li>The host Project Director, the main agent session that the user works with, refreshes the <a href="../.agents/skills/manage-subagent-roles/SKILL.md">role catalog</a> and explicitly selects the <code>goal-manager</code> role in host mode, in which the host session itself takes that role.<ul><li>Read both the <a href="../Roles/goal-manager/AGENTS.md">instructions</a> and the <a href="../Roles/goal-manager/ROLE.md">role</a> at the exact selected digests (the SHA-256 fingerprints of the selected file versions).</li><li>Before any goal action, the goal owner verifies the project, the actual host binding and the current mandate. The mandate is the recorded authority under which the goal is pursued.</li><li>Role selection is read-only and creates no native child (no helper agent launched through the agent platform&#x27;s own tools) and no authority.</li></ul></li><li>Preserve the user&#x27;s original goal and criteria.<ul><li>Bind the current mandate to the exact project, the permitted actions and paths, the resource limits, the delivery scope and the execution generation (which run of the working agents is current).</li><li>Record each delegated decision under its actual actor.</li><li>The goal store owns the mandate and decision records.</li></ul></li></ol>
+<p>For drafting agent guidance, see the <a href="agent-markdown.md">Compact English policy</a>. For the research and publication policies, and for the boundaries of the physical source, the reference theory and the software ontology, see <a href="../SPECS.md#required-project-duties">SPECS.md, Required project duties</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Entry and authority
+
+1. Enter goal mode on explicit `$pursue-goal` invocation with project goal or on exact authorized resume of saved goal.
+   - Reading guidance, inspecting status, opening Codex and ordinary prompts provide no activation.
+2. Host Project Director refreshes [role catalog](../.agents/skills/manage-subagent-roles/SKILL.md) and explicitly selects `goal-manager` in host mode.
+   - Read both [instructions](../Roles/goal-manager/AGENTS.md) and [role](../Roles/goal-manager/ROLE.md) at exact selected digests.
+   - Before goal action, goal owner verifies project, actual host binding and current mandate.
+   - Role selection is read-only and creates no native child or authority.
+3. Preserve user&#x27;s original goal and criteria.
+   - Bind current mandate to exact project, permitted actions and paths, resource limits, delivery scope and execution generation.
+   - Record each delegated decision under its actual actor.
+   - Goal store owns mandate and decision records.
+
+Drafting agent guidance: [Compact English policy](agent-markdown.md).
+Research and publication policies, and physical source, reference theory and software ontology boundaries: [SPECS.md, Required project duties](../SPECS.md#required-project-duties).
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Research cycle">
+<h2>Research cycle</h2>
+<div class="plain"><ol><li>Assign a distinct <code>recommendations-formulator</code> child (a helper agent in that role) through the role owner, the skill that manages roles.<ul><li>Require current evidence, a bounded study, its contribution to an unmet criterion, alternatives, dependencies, cost and testable acceptance.</li></ul></li><li>Select and authorize work within the current mandate.<ul><li>Use the original TRD (Task Requirement Document) and plan owners for exact review and lifecycle decisions.</li><li>Obtain the applicable delegated decision at the existing owner&#x27;s mutation boundary, the point where that owner changes its records.</li></ul></li><li>Use the existing Task entry and a distinct native <code>task-manager</code> for each admitted study. A Task is a tracked unit of project work, and a native <code>task-manager</code> is a separate manager agent launched through the agent platform&#x27;s own tools.<ul><li>Preserve the canonical writer (the only one allowed to write the official Task record), the category team, the inherited settings, the exact inputs, and the required independence and review.</li><li>Accept results through their current owners with attributable evidence.</li></ul></li><li>Use the existing accepted-research, knowledge and publication owners.<ul><li>Follow standing local grants where they cover the exact result.</li><li>After verified Task completion, use the <a href="../.agents/skills/pursue-goal/references/selected-delivery.md">goal delivery contract</a> for needed local commits and authorized pushes.</li><li>Retain the destination readback, the check that reads back what arrived at the destination.</li><li>Keep publication and delivery pending when their respective criteria lack proof.</li></ul></li><li>Check the original goal criteria against current evidence.<ul><li>Continue justified work within the current mandate and the available session.</li><li>Complete the goal when its evidence and required delivery satisfy the original criteria.</li></ul></li></ol></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Research cycle
+
+1. Assign distinct `recommendations-formulator` child through role owner.
+   - Require current evidence, bounded study, its contribution to unmet criterion, alternatives, dependencies, cost and testable acceptance.
+2. Select and authorize work within current mandate.
+   - Use original TRD and plan owners for exact review and lifecycle decisions.
+   - Obtain applicable delegated decision at existing owner&#x27;s mutation boundary.
+3. Use existing Task entry and distinct native `task-manager` for each admitted study.
+   - Preserve canonical writer, category team, inherited settings, exact inputs, and required independence and review.
+   - Accept results through their current owners with attributable evidence.
+4. Use existing accepted-research, knowledge and publication owners.
+   - Follow standing local grants where they cover exact result.
+   - After verified Task completion, use [goal delivery contract](../.agents/skills/pursue-goal/references/selected-delivery.md) for needed local commits and authorized pushes.
+   - Retain destination readback.
+   - Keep publication and delivery pending when their respective criteria lack proof.
+5. Check original goal criteria against current evidence.
+   - Continue justified work within current mandate and available session.
+   - Complete goal when its evidence and required delivery satisfy original criteria.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Stopping and resuming">
+<h2>Stopping and resuming</h2>
+<div class="plain"><p>At a pause, revocation, cancellation, unavailable session, scope conflict or exhausted limit, stop new dispatch (stop sending out new work). Preserve the exact last safe checkpoint; reconcile pending ownership and committed effects through their original owners. Record what blocks the affected work. Within an available authorized session, continue after the current owner verifies the repair of a recoverable hold. Application closure or a reboot leaves the goal dormant. For a paused or dormant goal, require an exact authorized resume and the current goal owner&#x27;s validation of the inputs and authority.</p>
+<p>Keep goal records as references to owner results. Managed TRDs and plans, project Tasks, native goals, Git, the Curator and knowledge have their own state and authority. The goal manager never becomes the Task writer by selecting a study. Ordinary children, the child agents launched to do part of the work, retain their bounded assignment.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Stopping and resuming
+
+At pause, revocation, cancellation, unavailable session, scope conflict or exhausted limit, stop new dispatch.
+Preserve exact last safe checkpoint; reconcile pending ownership and committed effects through their original owners.
+Record what blocks affected work.
+Within available authorized session, continue after current owner verifies repair of recoverable hold.
+Application closure or reboot leaves goal dormant.
+For paused or dormant goal, require exact authorized resume and current goal-owner validation of inputs and authority.
+
+Keep goal records as references to owner results.
+Managed TRDs and plans, project Tasks, native goals, Git, Curator and knowledge have their own state and authority.
+Goal manager never becomes Task writer by selecting study.
+Ordinary children retain their bounded assignment.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

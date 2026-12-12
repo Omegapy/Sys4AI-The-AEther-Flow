@@ -25,10 +25,8 @@ OWNERSHIP = {"schema_version": 1, "entries": [
      "owner": "project", "generator": None, "sources": [], "sections": [], "interfaces": []},
     {"id": "role-index", "path": "Roles/INDEX.md", "pattern": False, "sha256": None, "class": "generated",
      "owner": "project", "generator": "role_catalog.reindex", "sources": ["Roles", "tools/catalog.py"],
-     "sections": [], "interfaces": []},
-    {"id": "human-readable-twins", "path": "HUMAN/*", "pattern": True, "sha256": None, "class": "generated",
-     "owner": "project", "generator": "human_html.wrap", "sources": ["human-html.json", "tools/human_html.py"],
      "sections": [], "interfaces": []}]}
+TWIN_RECORD = "project-commit-documentation-followup"
 GIT_ENV = {"GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
            "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
            "GIT_AUTHOR_DATE": "2026-12-07T00:00:00Z", "GIT_COMMITTER_DATE": "2026-12-07T00:00:00Z"}
@@ -58,7 +56,7 @@ class Fixture(unittest.TestCase):
             "Roles/INDEX.md": "# Index\n", "tools/catalog.py": "print(1)\n", "Research/note.md": "# Note\n",
             "README.md": "Use `tools/catalog.py` to list roles. Read [the agents](AGENTS.md).\n",
             "docs/guide.md": "See [agents](../AGENTS.md#start) and [web](https://example.invalid/AGENTS.md).\n",
-            "HUMAN/AGENTS.html": twin_page("AGENTS.md", self.agents)})
+            "AGENTS.html": twin_page("AGENTS.md", self.agents)})
         self.base = self.commit("Initial fixture")
         self.repo = Repository(self.root)
 
@@ -101,7 +99,7 @@ class PacketClasses(Fixture):
         packet = self.packet(self.commit("Agents", {"AGENTS.md": self.agents + "Stop.\n"}))["packet"]
         self.assertEqual(packet["class"], "work")
         self.assertEqual([r["path"] for r in packet["agent_markdown"]], ["AGENTS.md"])
-        self.assertEqual(packet["twins"], [{"source": "AGENTS.md", "twin": "HUMAN/AGENTS.html", "state": "stale"}])
+        self.assertEqual(packet["twins"], [{"source": "AGENTS.md", "twin": "AGENTS.html", "state": "stale"}])
         self.assertEqual([(r["path"], r["references"]) for r in packet["documentation"]],
                          [("README.md", ["AGENTS.md"]), ("docs/guide.md", ["AGENTS.md"])])
 
@@ -109,7 +107,7 @@ class PacketClasses(Fixture):
         source = self.commit("Scope", {"human-html.json": json.dumps(
             {"schema_version": 1, "sources": ["AGENTS.md", "SOUL.md"]})})
         packet = self.packet(source)["packet"]
-        self.assertEqual(packet["twins"], [{"source": "SOUL.md", "twin": "HUMAN/SOUL.html", "state": "missing"}])
+        self.assertEqual(packet["twins"], [{"source": "SOUL.md", "twin": "SOUL.html", "state": "missing"}])
 
     def test_pattern_scope_names_twins_of_governance_files_only(self):
         source = self.commit("Pattern scope", {"human-html.json": json.dumps({
@@ -117,8 +115,8 @@ class PacketClasses(Fixture):
             ".agents/skills/x/ACTIONS.md": "# Actions\n"})
         packet = self.packet(source)["packet"]
         self.assertEqual(packet["scope"]["twins"], "configured")
-        self.assertEqual(packet["twins"], [{"source": "Roles/a/ROLE.md", "twin": "HUMAN/Roles/a/ROLE.html", "state": "missing"},
-                                           {"source": "SOUL.md", "twin": "HUMAN/SOUL.html", "state": "missing"}])
+        self.assertEqual(packet["twins"], [{"source": "Roles/a/ROLE.md", "twin": "Roles/a/ROLE.html", "state": "missing"},
+                                           {"source": "SOUL.md", "twin": "SOUL.html", "state": "missing"}])
         bad = self.commit("Bad scope", {"human-html.json": json.dumps({"schema_version": 2, "include": ["AGENTS.md"]})})
         with self.assertRaises(Hold) as caught:
             self.packet(bad)
@@ -143,15 +141,21 @@ class PacketClasses(Fixture):
         self.assertEqual(packet["documentation"], [{"path": "README.md", "references": ["tools/catalog.py"]}])
         self.assertEqual([v["id"] for v in packet["generated_views"]], ["role-index"])
 
-    def test_twin_only_commit_is_generated(self):
+    def test_twin_record_is_generated(self):
         page = twin_page("AGENTS.md", self.agents).replace("<body>", "<body><main></main>")
-        packet = self.packet(self.commit("Record human-readable documentation for x", {"HUMAN/AGENTS.html": page}))
+        packet = self.packet(self.commit("Record human-readable documentation for x", {
+            "AGENTS.html": page, doc.FOLLOWUPS + "x-documentation.json": self.receipt("AGENTS.html", kind=TWIN_RECORD)}))
         self.assertEqual(packet["packet"]["class"], "generated")
         self.assertEqual(len(packet["packet"]["generated_commits"]), 1)
 
-    def receipt(self, *paths):
-        return json.dumps({"kind": "project-commit-followup", "schema_version": 1,
-                           "changes": {p: {"sha256": "0" * 64} for p in paths}})
+    def test_twin_changed_without_a_receipt_is_a_source_commit(self):
+        page = twin_page("AGENTS.md", self.agents).replace("<body>", "<body><main></main>")
+        packet = self.packet(self.commit("Edit a twin by hand", {"AGENTS.html": page}))["packet"]
+        # No source changed, and a twin page is never a path that documentation refers to.
+        self.assertEqual((packet["class"], packet["generated_commits"], packet["documentation"]), ("empty", [], []))
+
+    def receipt(self, *paths, kind="project-commit-followup"):
+        return json.dumps({"kind": kind, "schema_version": 1, "changes": {p: {"sha256": "0" * 64} for p in paths}})
 
     def test_knowledge_followup_is_generated(self):
         source = self.commit("Record project knowledge for x", {
@@ -193,7 +197,8 @@ class PacketClasses(Fixture):
 class Range(Fixture):
     def test_range_unites_source_commits_and_skips_generated_ones(self):
         first = self.commit("Soul", {"SOUL.md": "# Soul\n\nNew.\n"})
-        self.commit("Twin", {"HUMAN/AGENTS.html": twin_page("AGENTS.md", "other")})
+        self.commit("Twin", {"AGENTS.html": twin_page("AGENTS.md", "other"), doc.FOLLOWUPS + "t-documentation.json":
+                             json.dumps({"kind": TWIN_RECORD, "schema_version": 1, "changes": {"AGENTS.html": {}}})})
         last = self.commit("Research", {"Research/note.md": "# Changed\n"})
         packet = self.packet(last, self.base)["packet"]
         self.assertEqual(packet["commits"], [first, last])

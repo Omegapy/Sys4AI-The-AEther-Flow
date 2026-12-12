@@ -80,7 +80,7 @@ Description: `rulecheck_<token>`. Launch a second subagent, not the translator.
    guidance, such as the root `AGENTS.md`; list no rule from it. The stage
    refuses a rule whose passage is not in its section of the input.
 4. Write one JSON file per input file in `staging/`:
-   `{"twin": "HUMAN/<path>.html", "rules": [{"id", "section", "rule", "quote"}]}`.
+   `{"twin": "<path>.html", "rules": [{"id", "section", "rule", "quote"}]}`.
    Then write the result file `{"source", "actor", "rules": [{"twin", "file",
    "sha256"}]}` and cite its SHA-256 in the final message.
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+import fnmatch
 import io
 import json
 from pathlib import Path
@@ -119,25 +120,27 @@ class TwinFixture(unittest.TestCase):
 
 
 class MappingAndScope(TwinFixture):
-    def test_mapping_follows_dec_006(self):
-        self.assertEqual(hh.twin_path("AGENTS.md"), "HUMAN/AGENTS.html")
-        self.assertEqual(hh.twin_path(".agents/skills/task/SKILL.md"), "HUMAN/skills/task/SKILL.html")
-        self.assertEqual(hh.twin_path("Roles/knowledge-curator/ROLE.md"), "HUMAN/Roles/knowledge-curator/ROLE.html")
-        self.assertEqual(hh.twin_path("Policies/agent-markdown.md"), "HUMAN/Policies/agent-markdown.html")
+    def test_a_twin_sits_beside_its_source(self):
+        self.assertEqual(hh.twin_path("AGENTS.md"), "AGENTS.html")
+        self.assertEqual(hh.twin_path(".agents/skills/task/SKILL.md"), ".agents/skills/task/SKILL.html")
+        self.assertEqual(hh.twin_path("Roles/knowledge-curator/ROLE.md"), "Roles/knowledge-curator/ROLE.html")
+        self.assertEqual(hh.twin_path("Policies/agent-markdown.md"), "Policies/agent-markdown.html")
+        # The former mirror folder, read only to move or verify a page made before the move.
+        self.assertEqual(hh.legacy_twin_path("AGENTS.md"), "HUMAN/AGENTS.html")
+        self.assertEqual(hh.legacy_twin_path(".agents/skills/task/SKILL.md"), "HUMAN/skills/task/SKILL.html")
 
     def set_scope(self, sources):
         (self.root / hh.SCOPE_FILE).write_text(json.dumps({"schema_version": 1, "sources": sources}))
 
     def test_two_sources_for_one_twin_are_refused(self):
-        self.set_scope([".agents/skills/x/SKILL.md", "skills/x/SKILL.md"])
+        self.set_scope(["Policies/Note.md", "Policies/note.md"])
         with self.assertRaises(hh.TwinError) as caught:
             hh.load_scope(self.root)
         self.assertEqual(caught.exception.code, "scope_collision")
 
     def test_excluded_files_have_no_twin(self):
         for path in ("README.md", "Roles/INDEX.md", "Tasks/T-1/task.md", "TRDs/trd.md", "Implementation_Plans/p/PLAN.md",
-                     "ONTOLOGY/WIKI/page.md", "MEMORY/note.md", "aether-flow-ontology/README.md", "Research/a/b.md",
-                     "HUMAN/AGENTS.md"):
+                     "ONTOLOGY/WIKI/page.md", "MEMORY/note.md", "aether-flow-ontology/README.md", "Research/a/b.md"):
             self.set_scope([path])
             with self.assertRaises(hh.TwinError, msg=path) as caught:
                 hh.load_scope(self.root)
@@ -188,28 +191,33 @@ class StatusAndPacket(TwinFixture):
         self.assertEqual(states()["AGENTS.md"], "stale")
         self.assertEqual(self.codes(hh.check(self.root, ["AGENTS.md"])["findings"]), {"stale"})
         (self.root / "AGENTS.md").write_text(AGENTS, encoding="utf-8")
-        (self.root / "HUMAN/notes.txt").write_text("not a twin")
+        # A twin page with no source in scope is an orphan: beside the sources, or left in the former mirror.
+        page = self.twin().read_bytes()
+        (self.root / "HUMAN/skills").mkdir(parents=True)
+        for name in ("stray.html", "HUMAN/AGENTS.html", "HUMAN/skills/old.html"):
+            (self.root / name).write_bytes(page)
         result = hh.status(self.root)
-        self.assertEqual((result["state"], result["orphans"]), ("pending", ["HUMAN/notes.txt"]))
+        self.assertEqual((result["state"], result["orphans"]),
+                         ("pending", ["HUMAN/AGENTS.html", "HUMAN/skills/old.html", "stray.html"]))
         self.assertIn("orphan", self.codes(hh.check(self.root, [])["findings"]))
 
-    def test_status_ignores_folder_metadata(self):
+    def test_status_ignores_files_that_are_not_twin_pages(self):
         self.wrap_both()
-        for name in ("HUMAN/.DS_Store", "HUMAN/skills/.DS_Store", "HUMAN/.localized", "HUMAN/._AGENTS.html"):
+        for name in (".DS_Store", "._AGENTS.html", ".agents/skills/task/.DS_Store", "HUMAN/.localized"):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             (self.root / name).write_bytes(b"\x00\x00\x00\x01Bud1")
+        (self.root / "notes.html").write_text("<html><body>A person's own page.</body></html>")
+        (self.root / "HUMAN/notes.txt").write_text("not a twin")
         result = hh.status(self.root)
         self.assertEqual((result["state"], result["orphans"]), ("current", []))
         self.assertNotIn("orphan", self.codes(hh.check(self.root, [])["findings"]))
-        (self.root / "HUMAN/skills/notes.txt").write_text("not a twin")
-        self.assertEqual(hh.status(self.root)["orphans"], ["HUMAN/skills/notes.txt"])
 
     def test_packet_is_byte_identical_and_lists_literals(self):
         first = json.dumps(hh.packet(self.root, "AGENTS.md", "HEAD"), sort_keys=True).encode()
         second = json.dumps(hh.packet(self.root, "AGENTS.md", self.commit), sort_keys=True).encode()
         self.assertEqual(first, second)
         job = json.loads(first)
-        self.assertEqual((job["commit"], job["twin"]), (self.commit, "HUMAN/AGENTS.html"))
+        self.assertEqual((job["commit"], job["twin"]), (self.commit, "AGENTS.html"))
         self.assertEqual([s["heading"] for s in job["sections"]], ["Agents", "Startup"])
         startup = job["sections"][1]["literals"]
         self.assertEqual(startup["code"], ["ROLE.md"])
@@ -237,9 +245,23 @@ class AcceptedTwin(TwinFixture):
         self.assertNotIn("<link", page.lower())
         self.assertIn("<style>", page)
         skill = self.twin(SKILL_PATH).read_text(encoding="utf-8")
-        self.assertIn('href="../../../.agents/skills/task/references/goal-entry.md#entry"', skill)
+        # A twin sits beside its source, so its links read as the source writes them.
+        self.assertIn('href="references/goal-entry.md#entry"', skill)
         self.assertIn('href="../../../AGENTS.md"', skill)
-        self.assertNotIn("HUMAN/", skill.split("<main", 1)[1].split("<details", 1)[0])
+        self.assertIn('<a href="SKILL.md">', skill)
+
+    def test_a_page_moved_out_of_the_former_mirror_equals_a_fresh_page(self):
+        for source, text, plain in (("AGENTS.md", AGENTS, AGENTS_PLAIN), (SKILL_PATH, SKILL, SKILL_PLAIN)):
+            fresh = hh.page(source, self.commit, text.encode(), plain).encode()
+            beside, hh.twin_path = hh.twin_path, hh.legacy_twin_path
+            try:
+                old = hh.page(source, self.commit, text.encode(), plain).encode()
+            finally:
+                hh.twin_path = beside
+            self.assertNotEqual(old, fresh, source)
+            self.assertEqual(hh.moved(old, hh.legacy_twin_path(source), hh.twin_path(source)), fresh, source)
+            self.assertEqual(hh.check_twin(self.root, source, hh.moved(old, hh.legacy_twin_path(source),
+                                                                       hh.twin_path(source))), [], source)
 
     def test_embedded_agent_text_round_trips_exactly(self):
         self.wrap_both()
@@ -275,8 +297,7 @@ class AcceptedTwin(TwinFixture):
                       "control_records/project-commit/ for 30 days.\n  - One receipt per commit.\n3. It stops.\n",
                       hh.reading(self.twin().read_bytes()))
         # The page links relative to the twin; the reading names the target as the source writes it.
-        self.assertIn('href="../../../.agents/skills/task/references/goal-entry.md#entry"',
-                      self.twin(SKILL_PATH).read_text(encoding="utf-8"))
+        self.assertIn('href="references/goal-entry.md#entry"', self.twin(SKILL_PATH).read_text(encoding="utf-8"))
         self.assertIn("Read the goal entry (references/goal-entry.md#entry) section and the root Agents "
                       "(../../../AGENTS.md) file.", hh.reading(self.twin(SKILL_PATH).read_bytes()))
         self.assertEqual(hh.check_twin(self.root, "AGENTS.md", self.twin().read_bytes()), [])
@@ -297,7 +318,7 @@ class AcceptedTwin(TwinFixture):
             self.assertEqual(hh.main(["--project-root", str(self.root), "check"]), 0)
             self.assertEqual(hh.main(["--project-root", str(self.root), "status"]), 0)
             self.assertEqual(hh.main(["--project-root", str(self.root), "packet", "AGENTS.md", "--commit", "HEAD"]), 0)
-            (self.root / "HUMAN/stray.html").write_text("<html></html>")
+            (self.root / "stray.html").write_bytes(self.twin().read_bytes())
             self.assertEqual(hh.main(["--project-root", str(self.root), "check"]), 1)
             self.assertEqual(hh.main(["--project-root", str(self.root), "packet", "SOUL.md", "--commit", "HEAD"]), 2)
 
@@ -339,28 +360,48 @@ class RejectedTwin(TwinFixture):
     def test_translation_must_keep_headings_and_safe_links(self):
         for text, code in ((AGENTS_PLAIN.replace("## Startup", "## Start up"), "translation_headings"),
                            (AGENTS_PLAIN.replace("(SOUL.md)", "(javascript:alert(1))"), "link_scheme"),
-                           (AGENTS_PLAIN.replace("(SOUL.md)", "(../outside.md)"), "link_outside"),
-                           (AGENTS_PLAIN.replace("(SOUL.md)", "(HUMAN/SOUL.html)"), "link_outside")):
+                           (AGENTS_PLAIN.replace("(SOUL.md)", "(../outside.md)"), "link_outside")):
             with self.assertRaises(hh.TwinError, msg=code) as caught:
                 self.wrap("AGENTS.md", text)
             self.assertEqual(caught.exception.code, code)
+
+    def test_link_to_another_twin_is_rejected(self):
+        self.assertEqual(self.wrap(SKILL_PATH, SKILL_PLAIN)["state"], "written")
+        codes, _ = self.rejected(AGENTS_PLAIN.replace("(SOUL.md)", "(.agents/skills/task/SKILL.html)"))
+        self.assertEqual(codes, {"twin_link"})
 
     def test_edited_twins_are_rejected(self):
         self.wrap_both()
         cases = {
             "headings_changed": ('data-heading="Startup"', 'data-heading="Start"'),
             "agent_text_changed": ("2. Keep 3 receipts", "2. Keep 4 receipts"),
-            "twin_link": ('href="../SOUL.md"', 'href="SOUL.html"'),
+            "twin_link": ('href="SOUL.md"', 'href=".agents/skills/task/SKILL.html"'),
             "forbidden_tag": ("</main>", "<script>alert(1)</script></main>"),
             "forbidden_attribute": ('<section class="twin-section"', '<section onclick="x()" class="twin-section"'),
             "remote_resource": ("</style>", "body { background: url(https://example.invalid/a.png); }</style>"),
-            "link_scheme": ('href="../SOUL.md"', 'href="javascript:alert(1)"'),
-            "link_absolute": ('href="../SOUL.md"', 'href="//example.invalid/SOUL.md"'),
+            "link_scheme": ('href="SOUL.md"', 'href="javascript:alert(1)"'),
+            "link_absolute": ('href="SOUL.md"', 'href="//example.invalid/SOUL.md"'),
         }
         for code, (old, new) in cases.items():
             self.assertIn(code, self.codes(self.mutate(old, new)), code)
         self.assertIn("forbidden_tag", self.codes(self.mutate("</main>", '<img src="https://example.invalid/a.png"></main>')))
         self.assertEqual(self.codes(hh.check_twin(self.root, SKILL_PATH, self.twin().read_bytes())), {"wrong_source"})
+
+
+class ProjectLayout(unittest.TestCase):
+    def test_agent_search_skips_every_twin_of_the_project(self):
+        # .ignore keeps derived pages out of agent search; it must cover each place the scope puts a twin.
+        patterns = [line.lstrip("/").split("/") for line in (PROJECT / ".ignore").read_text(encoding="utf-8").splitlines()
+                    if line and not line.startswith("#")]
+
+        def skipped(path):
+            have = path.split("/")
+            return any(len(want) == len(have) and all(fnmatch.fnmatchcase(h, w) for w, h in zip(want, have))
+                       for want in patterns)
+        twins = [hh.twin_path(source) for source in hh.load_scope(PROJECT)]
+        self.assertTrue(twins)
+        self.assertEqual([twin for twin in twins if not skipped(twin)], [])
+        self.assertFalse(skipped("AGENTS.md") or skipped("Policies/agent-markdown.md"))
 
 
 if __name__ == "__main__":

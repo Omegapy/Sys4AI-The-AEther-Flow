@@ -22,8 +22,10 @@ from project_commit_git import Hold, Repository, decode_json, digest, encode, re
 KIND = "project-commit-documentation-packet"
 CONFIG = "curator.yaml"
 OWNERSHIP = "document-ownership.json"
-MIRROR = "HUMAN/"
+# One mirror folder held every twin before each moved beside its source; older receipts name pages there.
+LEGACY_MIRROR = "HUMAN/"
 FOLLOWUPS = "control_records/project-commit/followups/"
+FOLLOWUP_KINDS = ("project-commit-followup", "project-commit-documentation-followup")
 HELPER = "tools/human_html.py"
 JSON_LIMIT = 1_000_000
 TEXT_LIMIT = 4_000_000
@@ -68,18 +70,21 @@ def stage_settings(repo, tree):
             "twin_scope": stage["twin_scope"], "density_budgets": stage["density_budgets"]}
 
 
+def twin_paths(source):
+    """Where a source's twin can be: beside the source, or in the former mirror for a record made before the move."""
+    rel = source[len(".agents/"):] if source.startswith(".agents/") else source
+    return source[:-3] + ".html", LEGACY_MIRROR + rel[:-3] + ".html"
+
+
 def generated_commit(repo, commit, parents, rows):
     """A twin record or a knowledge follow-up, both with one parent.
 
-    A twin record changes only twins and receipts under FOLLOWUPS. A knowledge follow-up
-    adds exactly one `project-commit-followup` receipt, and its `changes` list every
-    other path the commit changes.
+    Each adds exactly one receipt under FOLLOWUPS, and the receipt's `changes` list every
+    other path the commit changes. For a twin record those paths are its twins.
     """
     paths = {row["path"] for row in rows}
     if len(parents) != 1 or not paths:
         return False
-    if all(p.startswith((MIRROR, FOLLOWUPS)) for p in paths) and any(p.startswith(MIRROR) for p in paths):
-        return True
     added = [row["path"] for row in rows if row["status"] == "A" and row["path"].startswith(FOLLOWUPS)]
     if len(added) != 1:
         return False
@@ -88,7 +93,7 @@ def generated_commit(repo, commit, parents, rows):
         receipt = _json(repo, tree, added[0])
     except Hold:
         return False
-    changes = receipt.get("changes") if receipt and receipt.get("kind") == "project-commit-followup" else None
+    changes = receipt.get("changes") if receipt and receipt.get("kind") in FOLLOWUP_KINDS else None
     return isinstance(changes, dict) and paths - {added[0]} <= set(changes)
 
 
@@ -192,7 +197,7 @@ def _budgeted(repo, tree, budgets_path):
 def _views(ownership, changed):
     rows = []
     for entry in ownership.get("entries", []):
-        if entry.get("class") != "generated" or not entry.get("sources") or entry["path"].startswith(MIRROR):
+        if entry.get("class") != "generated" or not entry.get("sources"):
             continue
         hits = sorted(p for p in changed if any(_matches(p, s) for s in entry["sources"]))
         if hits and not any(_entry_matches(p, entry) for p in changed):
@@ -212,12 +217,12 @@ def _references(text, document, changed):
                   or re.search(r"(?<![\w./-])" + re.escape(p) + r"(?![\w/-]|\.\w)", text))
 
 
-def _documentation(repo, tree, ownership, changed):
+def _documentation(repo, tree, ownership, changed, pages):
     candidates = {"README.md"}
     candidates |= {e["path"] for e in ownership.get("entries", [])
                    if e.get("class") == "documentation" and not e.get("pattern")}
     candidates |= {p for p in repo.tree_entries(tree, ["docs"]) if p.endswith(".md")}
-    referable = sorted(p for p in changed if not p.startswith((MIRROR, FOLLOWUPS)))
+    referable = sorted(p for p in changed if not p.startswith(FOLLOWUPS) and p not in pages)
     rows = []
     for document in sorted(candidates - set(changed)):
         raw = _blob(repo, tree, document, TEXT_LIMIT)
@@ -249,7 +254,9 @@ def build_packet(repo, source, base=None):
         ownership = _json(repo, tree, OWNERSHIP) or {"entries": []}
         require(isinstance(ownership.get("entries"), list), "documentation_input",
                 "The committed ownership map is invalid.", path=OWNERSHIP)
-        twin_state, twin_scope, twins = _twins(repo, tree, settings["twin_scope"], changed, _helper(repo.root))
+        helper = _helper(repo.root)
+        twin_state, twin_scope, twins = _twins(repo, tree, settings["twin_scope"], changed, helper)
+        pages = {helper.twin_path(s) for s in twin_scope} if helper is not None else set()
         budget_state, budgeted = _budgeted(repo, tree, settings["density_budgets"])
         scope = set(twin_scope) | set(budgeted)
         packet["scope"] = {"twins": twin_state, "density_budgets": budget_state}
@@ -259,7 +266,7 @@ def build_packet(repo, source, base=None):
             for p in sorted(changed) if p in scope and p.endswith(".md")]
         packet["twins"] = twins
         packet["generated_views"] = _views(ownership, changed)
-        packet["documentation"] = _documentation(repo, tree, ownership, changed)
+        packet["documentation"] = _documentation(repo, tree, ownership, changed, pages)
         items = ("agent_markdown", "twins", "generated_views", "documentation")
         packet["class"] = "work" if any(packet[name] for name in items) else "empty"
     data = encode(packet)

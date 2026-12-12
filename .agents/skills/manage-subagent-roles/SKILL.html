@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/manage-subagent-roles/SKILL.md">
+<meta name="sys4ai-twin-source-sha256" content="c5747b8963a56080d2c8e9962b7ba8a84ab0664ecdfd219c32a6e0f8d9680201">
+<meta name="sys4ai-twin-source-commit" content="9f718401f1463ce833cc6f664411bfff2030b630">
+<title>.agents/skills/manage-subagent-roles/SKILL.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="SKILL.md"><code>.agents/skills/manage-subagent-roles/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>c5747b8963a56080d2c8e9962b7ba8a84ab0664ecdfd219c32a6e0f8d9680201</code>, commit <code>9f718401f1463ce833cc6f664411bfff2030b630</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="0" data-heading="">
+<p class="section-label">Front matter</p>
+<div class="plain"><p>This page explains the <code>manage-subagent-roles</code> skill. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This one discovers the project&#x27;s sub-agent roles (written job descriptions that helper agents work under) and returns each role&#x27;s AGENTS.md and ROLE.md paths. The Project Director, the main agent that runs the session, uses it to list, select, create, validate, spawn (start), supervise or collect results from Codex sub-agents that work under a role. It must not be used to install missing skills or to create separate tasks visible to the user.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
+name: manage-subagent-roles
+description: Discover and return project sub-agent roles with their AGENTS.md and ROLE.md paths; use when the Project Director needs to list, select, create, validate, spawn, supervise, or collect results from role-based Codex sub-agents. Do not use this skill to install missing skills or to create separate user-visible tasks.
+---
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Manage Sub-Agent Roles">
+<h1>Manage Sub-Agent Roles</h1>
+<div class="plain"><p>Pick, create and check the project&#x27;s roles, and run agents in them. A role is a valid pair of files in exactly <code>Roles/</code>; <code>Roles/INDEX.md</code> is for navigation, never an independent source of authority over roles. The Director, or the exact confirmed Task manager (the agent in charge of a tracked piece of work), selects and assigns roles. Ordinary child agents select no project role and write no index.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Manage Sub-Agent Roles
+
+Pick, create and check project&#x27;s roles, and run agents in them.
+Role is valid pair in exact `Roles/`; `Roles/INDEX.md` is navigation, never independent role authority.
+Director or exact confirmed Task manager selects and assigns roles.
+Ordinary children select no project role and write no index.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Command">
+<h2>Command</h2>
+<div class="plain"><p>This read-only command lists the roles:</p>
+<pre><code>.venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . list --format json</code></pre>
+<p><code>show ROLE_NAME</code> and <code>validate</code> are read-only too. <code>create</code>, <code>reindex</code> and moves from earlier role folders change files, only when the Director or the confirmed manager decides so. The <a href="references/role-schema.md">role schema</a> describes fields, previews and recovery. Read-only routes (forms of the command) never migrate anything.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
+
+```text
+.venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . list --format json
+```
+
+`show ROLE_NAME` and `validate` are read-only too.
+`create`, `reindex` and moves from earlier role folders write, only when Director or confirmed manager decides so.
+[Role schema](references/role-schema.md): fields, previews and recovery.
+Read-only routes never migrate.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="What helper checks">
+<h2>What helper checks</h2>
+<div class="plain"><p>The helper (the skill&#x27;s script) checks a pair&#x27;s place, headings, phrases, links and digests (hash fingerprints); drift in the index (where it no longer matches the roles); name collisions; and the lock. A pair that it calls invalid is not eligible.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What helper checks
+
+Pair&#x27;s place, headings, phrases, links and digests; index drift; name collisions; lock.
+Pair it calls invalid is not eligible.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="What you judge">
+<h2>What you judge</h2>
+<div class="plain"><p>You, the agent that uses this skill, judge the points below.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="3" data-heading="Choose role">
+<h3>Choose role</h3>
+<div class="plain"><p>Refresh the catalog before each selection, creation and assignment. Read both files of the plausible candidates; compare their capabilities, exclusions, authority, tools and required Codex skills with the function at hand. Prefer the narrowest suitable valid role. A role&#x27;s capability is not the same thing as a dependency on a Codex skill, and a remembered role name or hash is history.</p>
+<p>Is the need a gap in reusable responsibility, a missing skill or tool, a missing permission, or the Director&#x27;s own work? Only the first case leads to creating a role. A role that writes guidance for agents names the <a href="../../../Policies/agent-markdown.md">Compact English policy</a> in <code>--working-method</code>. The <code>create</code> command fills every new pair from an older, longer template: shorten both files by hand (for this pair only) under that policy, keep what the <a href="references/role-schema.md">role schema</a> requires, then run <code>reindex</code> and <code>validate</code>. A valid bundle (the pair of role files) that is committed with its index still pending needs <code>reindex</code>; do not create the role again. Requests only to create a role stop after validation. Taking inventory alone creates no role, agent or Task.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Choose role
+
+Refresh catalog before each selection, creation and assignment.
+Read both files of plausible candidates; compare capabilities, exclusions, authority, tools and required Codex skills with function at hand.
+Prefer narrowest suitable valid role.
+A role capability is not the same as a Codex skill dependency, and remembered role name or hash is history.
+
+Reusable responsibility gap, missing skill or tool, missing permission, or Director&#x27;s own work?
+Only the first case enters role creation.
+Role that writes agent guidance names [Compact English policy](../../../Policies/agent-markdown.md) in `--working-method`.
+`create` fills every new pair from older, longer template: shorten both files by hand (this pair only) under that policy, keep what [role schema](references/role-schema.md) requires, then run `reindex` and `validate`.
+Committed valid bundle with pending index needs `reindex`; do not create the role again.
+Creation-only requests stop after validation.
+Inventory alone creates no role, agent or Task.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="6" data-level="3" data-heading="Select the goal host">
+<h3>Select the goal host</h3>
+<div class="plain"><p>After <code>$pursue-goal</code> (the command for pursuing a research goal) or an exact authorized resume, the host (the main agent running the session) reads both files of the role that this command shows:</p>
+<pre><code>.venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . show goal-manager --mode host --format json</code></pre>
+<p>Follow the <a href="../../../Policies/goal-pursuit.md">goal policy</a>. The <a href="../pursue-goal/SKILL.md">goal skill</a> admits the host and the mandate (what the user has authorized for the goal); the selection is only its evidence about the role.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Select the goal host
+
+After `$pursue-goal` or exact authorized resume, host reads both files of:
+
+```text
+.venv/bin/python .agents/skills/manage-subagent-roles/scripts/role_catalog.py --repo-root . show goal-manager --mode host --format json
+```
+
+Follow [goal policy](../../../Policies/goal-pursuit.md).
+[Goal skill](../pursue-goal/SKILL.md) admits host and mandate; selection is only its role evidence.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="7" data-level="3" data-heading="Write delegation contract">
+<h3>Write delegation contract</h3>
+<div class="plain"><p>The contract (the written assignment given to a child agent) states what <a href="../../../ROLE.md#delegation">ROLE.md, Delegation</a> lists, with the exact inputs, the allowed reads and writes, and the checks. The child reads <code>SOUL.md</code>, both role files and the contract first, and returns their digests. Do not assume that Codex automatically loaded the role&#x27;s nested <code>AGENTS.md</code>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Write delegation contract
+
+Contract states what [ROLE.md, Delegation](../../../ROLE.md#delegation) lists, with exact inputs, allowed reads and writes and checks.
+Child reads `SOUL.md`, both files and contract first and returns their digests.
+Do not assume that Codex automatically loaded role&#x27;s nested `AGENTS.md`.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="8" data-level="3" data-heading="Spawn through native Codex orchestration">
+<h3>Spawn through native Codex orchestration</h3>
+<div class="plain"><p>Use the native operations (the host platform&#x27;s own agent tools) <code>spawn_agent</code>, <code>send_message</code>, <code>followup_task</code>, <code>list_agents</code>, <code>wait_agent</code> and <code>interrupt_agent</code>. No Codex process launched from a shell, and no separate task visible to the user, replaces a native child.</p>
+<ul><li>Check native capability, delegation depth (how many levels of agents can start other agents) and free capacity before launch.</li><li>The child has the manager&#x27;s exact effective model and reasoning effort: either observed to be equal, or covered by a verified guarantee that the runtime passes them on. Leave out the <code>model</code> and <code>reasoning_effort</code> arguments; check the effective <code>agents.default_subagent_model</code> and <code>agents.default_subagent_reasoning_effort</code>. A mismatch or a doubt blocks the launch; never edit the user&#x27;s configuration or expose credentials in it.</li><li>Keep identity (who an agent is) separate from context (what it has already seen). A solver&#x27;s history holds no sibling drafts (the work of the other solvers), also while launches are queued: return only paths, hashes and status. A prompt to ignore an inherited draft is not enough.</li><li>With Task orchestration (a Task whose work a manager coordinates), reserve the assignment before launch, and record the actual native ID and receipt. An uncertain launch keeps its original reservation.</li><li>A child launches no other agent unless the Director grants it.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Spawn through native Codex orchestration
+
+Use native `spawn_agent`, `send_message`, `followup_task`, `list_agents`, `wait_agent` and `interrupt_agent`.
+No shell-launched Codex process or separate user-visible task replaces native child.
+
+- Check native capability, delegation depth and free capacity before launch.
+- Child has manager&#x27;s exact effective model and reasoning effort: observed equality, or verified runtime inheritance guarantee.
+  Omit the `model` and `reasoning_effort` arguments; check effective `agents.default_subagent_model` and `agents.default_subagent_reasoning_effort`.
+  Mismatch or doubt blocks launch; never edit user&#x27;s configuration or expose credentials in it.
+- Separate identity from context.
+  Solver&#x27;s history holds no sibling drafts, also while launches are queued: return paths, hashes and status only.
+  A prompt to ignore an inherited draft is insufficient.
+- With Task orchestration, reserve assignment before launch and record actual native ID and receipt.
+  Uncertain launch keeps its original reservation.
+- Child launches nobody unless Director grants it.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="9" data-level="3" data-heading="Supervise">
+<h3>Supervise</h3>
+<div class="plain"><p>Follow up with the same native ID; launch no duplicate. A result names the outputs, the exact versions, the checks and the limits. A completion message proves neither the result nor free capacity: inspect the files and the native status (what the host platform reports about the agent). When the user changes course, stop dependent launches, interrupt, look at known edits and account for every child before replacing one. Do not conclude that an agent has stopped from age or from its absence on the roster alone.</p>
+<p>A Task&#x27;s team follows the <a href="../task/SKILL.md">Task skill</a>.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>### Supervise
+
+Follow up with same native ID; launch no duplicate.
+Result names outputs, exact versions, checks and limits.
+Completion message proves neither result nor free capacity: inspect files and native status.
+When user changes course, stop dependent launches, interrupt, look at known edits and account for every child before replacing one.
+Do not infer stopping from age or roster absence alone.
+
+Task team follows [Task skill](../task/SKILL.md).
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/pursue-goal/SKILL.md">
+<meta name="sys4ai-twin-source-sha256" content="7f9ba14f706a97a88e33758c3720deca4bd0ac1e356c877c4113187ca9ddbe8a">
+<meta name="sys4ai-twin-source-commit" content="5242d10e36fec9545925ee805f2c758c04a9c1d3">
+<title>.agents/skills/pursue-goal/SKILL.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="SKILL.md"><code>.agents/skills/pursue-goal/SKILL.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>7f9ba14f706a97a88e33758c3720deca4bd0ac1e356c877c4113187ca9ddbe8a</code>, commit <code>5242d10e36fec9545925ee805f2c758c04a9c1d3</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="0" data-heading="">
+<p class="section-label">Front matter</p>
+<div class="plain"><p>This page explains the <code>pursue-goal</code> skill. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This one pursues a project research goal that the user has explicitly selected, through governed study cycles (repeated rounds of study run under the project&#x27;s rules). On explicit request it also starts, inspects, pauses, resumes, cancels or revokes an exact local goal.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>---
+name: pursue-goal
+description: Pursue an explicitly selected project research goal through governed study cycles. Start, inspect, pause, resume, cancel or revoke an exact local goal on explicit request.
+---
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="1" data-heading="Pursue goal">
+<h1>Pursue goal</h1>
+<div class="plain"><p>Pursue one research goal that the user selected, study after study, under the <a href="../../../Policies/goal-pursuit.md">goal policy</a>. Read that policy in full, together with the project files <code>SOUL.md</code>, <code>AGENTS.md</code>, <code>ROLE.md</code> and <code>SPECS.md</code>. Before choosing scientific work, read the research and publication policies too.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># Pursue goal
+
+Pursue one research goal that user selected, study after study, under [goal policy](../../../Policies/goal-pursuit.md).
+Read it in full, with `SOUL.md`, `AGENTS.md`, `ROLE.md` and `SPECS.md`; before choosing scientific work, research and publication policies too.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Command">
+<h2>Command</h2>
+<div class="plain"><ul><li><strong>Status:</strong> use <code>scripts/goal_state.py</code> or <code>goal_cycle.inspect</code> on the exact goal. Report the criterion, cycle, evidence, pending operation, next action and blocker.</li><li><strong>Start, resume, control:</strong> to start, resume or control a goal (for example, to pause or cancel it), use the <a href="references/cycle-contract.md">cycle contract</a> and the <a href="references/goal-contract.md">goal state</a> reference.</li><li><strong>Git:</strong> for Git work, use the <a href="references/selected-delivery.md">delivery contract</a>. Use <a href="../project-commit/SKILL.md">project commit</a> when an unfinished Task (a tracked piece of work) needs a local commit. After that Task&#x27;s manager records its completion, use <a href="../project-commit-push/SKILL.md">project commit and push</a> to the authorized destination.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Command
+
+- Status: `scripts/goal_state.py` or `goal_cycle.inspect` on exact goal.
+  Report criterion, cycle, evidence, pending operation, next action and blocker.
+- Start, resume, control: [cycle contract](references/cycle-contract.md) and [goal state](references/goal-contract.md).
+- Git: [delivery contract](references/selected-delivery.md).
+  [Project commit](../project-commit/SKILL.md) when unfinished Task needs local commit; after its manager records completion, [project commit and push](../project-commit-push/SKILL.md) to authorized destination.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="What script checks">
+<h2>What script checks</h2>
+<div class="plain"><p>The skill&#x27;s script checks:</p>
+<ul><li>the user&#x27;s actual start of the goal;</li><li>the mandate (what the user has authorized for the goal) and its limits;</li><li>the host session (the session that runs the goal) and role;</li><li>the goal&#x27;s revision (which saved version of the goal is in use);</li><li>the order of the cycle;</li><li>that the evidence files are unchanged.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What script checks
+
+User&#x27;s actual start, mandate and its limits, host session and role, goal revision, order of cycle, unchanged evidence files.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="What you judge">
+<h2>What you judge</h2>
+<div class="plain"><p>You, the agent that uses this skill, judge the following points.</p>
+<ul><li><strong>Start.</strong> Opening Codex (one of the AI agent platforms the project uses), asking for status or giving unrelated input starts nothing. A saved Codex goal can serve as the research brief; use it unchanged.</li><li><strong>Host.</strong> The Project Director (the main session, which the user talks to) stays the host, in the <code>goal-manager</code> role, selected with the <a href="../manage-subagent-roles/SKILL.md#select-the-goal-host">roles skill</a>. Each assignment gets its own native agent (an agent started with the platform&#x27;s own tools).</li><li><strong>Next study.</strong> Continue in the same session while a justified study fits the mandate. On a goal-triggered turn (a turn that the goal starts, not a new message from the user), take the saved next action.</li><li><strong>Stop.</strong> When the user stops the goal, or when a material gate (a check that the work depends on) is held, dispatch no new work, and settle the effects already admitted (changes already allowed to begin) before a retry or a transfer.</li><li><strong>Resume.</strong> After the app was closed, after a reboot or after the session was lost, only the user&#x27;s explicit resume counts. <code>Resume</code> reuses the matching saved goal and mandate. <code>Resume from</code> names a checkpoint (a saved point in the goal&#x27;s work) whose revision, project and chat you verify.</li><li><strong>Done.</strong> Each original criterion has current evidence and an independent assessment. Scientific acceptance, local publication, Git delivery, and the completion of Tasks and plans stay with their own owners.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## What you judge
+
+- Start. Opening Codex, status or unrelated input starts nothing.
+  Saved Codex goal can serve as research brief: use it unchanged.
+- Host. Project Director stays host in `goal-manager` role, selected with [roles skill](../manage-subagent-roles/SKILL.md#select-the-goal-host); each assignment gets its own native agent.
+- Next study. Continue in same session while justified study fits mandate; on goal-triggered turn, take saved next action.
+- Stop. User stops goal, or material gate is held: no new dispatch, and settle effects already admitted before retry or transfer.
+- Resume. After closed app, reboot or lost session only user&#x27;s explicit resume counts.
+  `Resume` reuses matching saved goal and mandate; `Resume from` names checkpoint whose revision, project and chat you verify.
+- Done. Each original criterion has current evidence and independent assessment.
+  Scientific acceptance, local publication, Git delivery, Task and plan completion keep their owners.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

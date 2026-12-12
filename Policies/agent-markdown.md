@@ -1,7 +1,7 @@
 # Compact English for agent Markdown
 
 Reader: model agent.
-Human reader: file's derived HTML twin in `HUMAN/`, built by `tools/human_html.py`. Agents read twin only for assigned twin rule check.
+Human reader: file's derived HTML twin beside it, built by `tools/human_html.py`. Agents read twin only for assigned twin rule check.
 Scope: root governance, `Policies/`, role pairs, skill entries and references, nested READMEs, prompts, runbooks, assignments, handoffs and sources that render them.
 Read this policy before drafting or revising agent Markdown.
 Use Compact English from first draft.

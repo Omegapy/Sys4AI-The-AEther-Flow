@@ -4,12 +4,18 @@ Receipts and ledgers here are synthetic fixtures; they claim no actual launch or
 """
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import unittest
 
+PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(PROJECT / "tools"))
+import human_html as hh  # noqa: E402
 from test_project_commit_documentation_followup import DeliveryTests, TWIN  # noqa: E402
+
+FORMER = "HUMAN/AGENTS.html"
 
 CHANGED = "# Agents\n\nRun the check. Stop. Log it.\n"
 CHANGED_PLAIN = "# Agents\n\nRun the check, then stop and log the result.\n"
@@ -24,9 +30,9 @@ class Twins(DeliveryTests):
     def twins(self):
         return self.call("status", status="ok")["twins"]
 
-    def delivered_once(self):
+    def delivered_once(self, twin=TWIN):
         reserved = self.recorded(proposals=[])
-        self.checked(reserved)
+        self.checked(reserved, twin)
         return self.call("documentation-followup", reserved["source"],
                          status="documentation_followup_recorded")["followup"]
 
@@ -73,8 +79,40 @@ class Twins(DeliveryTests):
         self.write(TWIN, page.replace("Run the check. Stop.", "Run the check."))
         self.assertIn("agent_text_changed", {f["code"] for f in self.helper_check()["findings"]})
         self.write(TWIN, page)
-        self.write("HUMAN/stray.html", "<html></html>\n")
-        self.assertEqual(self.twins()["orphans"], ["HUMAN/stray.html"])
+        # A twin page with no source in scope is an orphan; a person's own page is not.
+        self.write("stray.html", page)
+        self.write("notes.html", "<html></html>\n")
+        self.assertEqual(self.twins()["orphans"], ["stray.html"])
+
+    def former_mirror_twin(self):
+        """Deliver the twin as the stage did while one mirror folder held every twin; return its page.
+
+        The fixture's source commit carries the older helper, and the move commit restores the current one.
+        """
+        helper = self.root / "tools/human_html.py"
+        helper.write_text(helper.read_text() + "\ntwin_path = legacy_twin_path\n")
+        self.delivered_once(FORMER)
+        shutil.copy2(PROJECT / "tools/human_html.py", helper)
+        return (self.root / FORMER).read_bytes()
+
+    def move(self, page):
+        self.git("rm", "-q", FORMER)
+        (self.root / TWIN).write_bytes(page)
+        self.git("add", "--all")
+        self.git("commit", "-m", "Move the twin beside its source")
+
+    def test_a_twin_moved_out_of_the_former_mirror_stays_current(self):
+        old = self.former_mirror_twin()
+        self.assertEqual(self.twins(), {"state": "pending", "current": 0, **EMPTY, "missing": [TWIN], "orphans": [FORMER]})
+        self.move(hh.moved(old, FORMER, TWIN))
+        self.assertEqual(self.twins(), {"state": "current", "current": 1, **EMPTY})
+        self.assertEqual(self.helper_check(), {"state": "accepted", "findings": []})
+
+    def test_a_move_that_also_edits_the_twin_is_reported(self):
+        old = self.former_mirror_twin()
+        self.move(hh.moved(old, FORMER, TWIN).replace(b"Run the check, then stop.", b"Run the check, then go home."))
+        self.assertEqual(self.helper_check()["state"], "accepted")
+        self.assertEqual(self.twins(), {"state": "pending", "current": 0, **EMPTY, "unverified": [TWIN]})
 
     def test_status_without_a_twin_scope_has_no_twin_report(self):
         (self.root / "human-html.json").unlink()

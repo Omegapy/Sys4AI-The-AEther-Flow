@@ -15,7 +15,7 @@ Map and standing rules for every agent.
 - Shared records (Tasks, memory, ontology, roles, plans, TRDs, goals) change only through their helper script.
 - Role-based sub-agent: pick role from fresh catalog with `manage-subagent-roles`. It inherits Director's model and reasoning effort; no override.
 - Commit only through `project-commit`; push only through `project-commit-push` when user authorizes it. Commit workflow is sole entry to knowledge review and Curator.
-- Agent Markdown: read all of [Compact English policy](Policies/agent-markdown.md) before writing. Never edit `HUMAN/` twins by hand.
+- Agent Markdown: read all of [Compact English policy](Policies/agent-markdown.md) before writing. Never edit HTML twins by hand.
 - Text for person: [SOUL.md, Communication](SOUL.md#communication).
 
 ## Which workflow

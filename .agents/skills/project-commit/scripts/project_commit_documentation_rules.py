@@ -106,7 +106,7 @@ def documentation_rulecheck(cp, args):
             atomic_bytes(folder / "role" / Path(path).name, raw)
         twins = {}
         for twin, (page, text) in sorted(readings.items()):
-            relative = twin[len(packets.MIRROR):-len(".html")] + ".txt"
+            relative = twin[:-len(".html")] + ".txt"
             target = folder / "input" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             atomic_bytes(target, text)

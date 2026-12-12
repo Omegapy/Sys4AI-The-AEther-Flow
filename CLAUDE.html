@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content="CLAUDE.md">
+<meta name="sys4ai-twin-source-sha256" content="742c633c46b61582a120c206ed02d140e45f5c7663121e9feb541ef985114d5b">
+<meta name="sys4ai-twin-source-commit" content="02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c">
+<title>CLAUDE.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="CLAUDE.md"><code>CLAUDE.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>742c633c46b61582a120c206ed02d140e45f5c7663121e9feb541ef985114d5b</code>, commit <code>02cbe8c5dd1532bd4f0390be1c658ae4e96f7b3c</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="CLAUDE.md">
+<h1>CLAUDE.md</h1>
+<div class="plain"><p>This file is the entry point for Claude Code, Anthropic&#x27;s coding agent, in this project. The project is shared by Claude agents and by OpenAI&#x27;s Codex agents. <a href="AGENTS.md">AGENTS.md</a> is the single source of project guidance for both; this file only adapts that guidance to Claude Code. Do not copy rules from AGENTS.md into this file; edit AGENTS.md instead.</p>
+<p>The file then holds the line <code>@AGENTS.md</code>, which tells Claude Code to import AGENTS.md together with this file.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># CLAUDE.md
+
+Claude Code entry point for this project.
+Project is shared by Claude and OpenAI (Codex) agents.
+[AGENTS.md](./AGENTS.md) is single source of project guidance for both; this file only adapts that guidance to Claude Code.
+Do not copy rules from AGENTS.md into this file; edit AGENTS.md instead.
+
+@AGENTS.md
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="1" data-level="2" data-heading="Shared assets">
+<h2>Shared assets</h2>
+<div class="plain"><ul><li>Skills live in <code>.agents/skills/</code> and stay there. A skill is a packaged set of instructions, sometimes with helper scripts, that an agent loads for one kind of job.</li><li><code>.claude/skills</code> is a symlink (a file-system entry that points to another folder) to <code>../.agents/skills</code>, so Claude Code discovers the same skills.</li><li>Add, edit or delete skills only under <code>.agents/skills/</code>.</li><li>The <code>agents/openai.yaml</code> file inside a skill is Codex metadata. Claude ignores it, except for the explicit-only rule below.</li><li>Role pairs in <code>Roles/&lt;role&gt;/</code> (the <code>AGENTS.md</code> and <code>ROLE.md</code> files that together define one role) and any nested <code>AGENTS.md</code> (an AGENTS.md file inside a subfolder) are not loaded automatically by Claude Code. Read them explicitly when a workflow, a role or a directory requires them.</li><li>Task, TRD, plan, memory, ontology and goal state is shared on disk; Claude and Codex use the same helpers and records. A Task is a tracked unit of project work, a TRD is a Task Requirement Document, and the ontology is the project&#x27;s structured record of terms and their relationships.</li><li>Never fork state per vendor: never split the state into one copy for Claude and another for Codex.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Shared assets
+
+- Skills live in `.agents/skills/` and stay there.
+- `.claude/skills` is symlink to `../.agents/skills`, so Claude Code discovers same skills.
+- Add, edit or delete skills only under `.agents/skills/`.
+- `agents/openai.yaml` inside skill is Codex metadata; Claude ignores it, except for explicit-only rule below.
+- Role pairs in `Roles/&lt;role&gt;/` (`AGENTS.md` + `ROLE.md`) and any nested `AGENTS.md` are not auto-loaded by Claude Code; read them explicitly when workflow, role or directory requires them.
+- Task, TRD, plan, memory, ontology and goal state is shared on disk; Claude and Codex use same helpers and records.
+- Never fork state per vendor.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="2" data-level="2" data-heading="Invoking skills">
+<h2>Invoking skills</h2>
+<div class="plain"><ul><li><code>$skill-name</code> in project guidance means the Claude <code>/skill-name</code> command, or the Skill tool with that name.</li><li>The explicit-only skills (marked <code>allow_implicit_invocation: false</code> for Codex) are <code>task</code>, <code>agent-task</code>, <code>to-trd</code>, <code>to-implementation-plan</code> and <code>pursue-goal</code>. Use them only when the user names them.</li><li>Run skill scripts with the project interpreter that the skill names (for example <code>.venv*/bin/python</code>).</li><li>Paths in skills are relative to the project root, the top-level project folder.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Invoking skills
+
+- `$skill-name` in project guidance means Claude `/skill-name` command or Skill tool with that name.
+- Explicit-only skills (`allow_implicit_invocation: false` for Codex): `task`, `agent-task`, `to-trd`, `to-implementation-plan`, `pursue-goal`. Use them only when user names them.
+- Run skill scripts with project interpreter named by skill (for example `.venv*/bin/python`).
+- Paths in skills are relative to project root.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="3" data-level="2" data-heading="Tool mapping">
+<h2>Tool mapping</h2>
+<div class="plain"><p>Guidance written for Codex names Codex&#x27;s native tools; use the Claude equivalents.</p>
+<table><thead><tr><th>Codex term</th><th>Claude Code</th></tr></thead><tbody><tr><td><code>spawn_agent</code></td><td>Agent tool (a fresh subagent or a <code>fork</code> subagent)</td></tr><tr><td><code>send_message</code>, <code>followup_task</code></td><td>SendMessage to a running agent</td></tr><tr><td><code>list_agents</code></td><td>ListAgents</td></tr><tr><td><code>wait_agent</code></td><td>wait for the agent&#x27;s completion notification</td></tr><tr><td><code>interrupt_agent</code></td><td>TaskStop</td></tr><tr><td><code>request_user_input</code></td><td>AskUserQuestion</td></tr><tr><td><code>update_plan</code></td><td>the session task list</td></tr><tr><td><code>apply_patch</code></td><td>Edit / Write</td></tr></tbody></table>
+<p>Model and effort inheritance: a Claude subagent (a helper agent launched by another agent) inherits the session model when no <code>model</code> override is passed. Pass no <code>model</code> or <code>effort</code> (reasoning effort) override to role-based children, the helper agents that work under one of the project&#x27;s defined roles. Record the actual session model as evidence.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Tool mapping
+
+Guidance written for Codex names native tools; use Claude equivalents.
+
+| Codex term | Claude Code |
+| --- | --- |
+| `spawn_agent` | Agent tool (fresh or `fork` subagent) |
+| `send_message`, `followup_task` | SendMessage to running agent |
+| `list_agents` | ListAgents |
+| `wait_agent` | wait for agent&#x27;s completion notification |
+| `interrupt_agent` | TaskStop |
+| `request_user_input` | AskUserQuestion |
+| `update_plan` | session task list |
+| `apply_patch` | Edit / Write |
+
+Model and effort inheritance: Claude subagent inherits session model when no `model` override is passed.
+Pass no `model` or `effort` override to role-based children.
+Record actual session model as evidence.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="4" data-level="2" data-heading="Codex-only receipt gates">
+<h2>Codex-only receipt gates</h2>
+<div class="plain"><p>A receipt is a record that proves an action, such as launching an agent, actually ran. A gate is a check that a step must pass before it can go on. Some helpers accept only Codex native receipts, the records made by Codex&#x27;s own tools, for example <code>{&quot;tool&quot;:&quot;collaboration.spawn_agent&quot;, ...}</code>. They are:</p>
+<ul><li><code>agent-task</code> orchestration (<code>orchestration_state.py</code>: manager launch, activation and team dispatch)</li><li><code>pursue-goal</code> native host (<code>goal_native_host.py</code>)</li><li><code>ontology</code> proposal generation (<code>ontology_generation.py</code>) and Task-manager publication grants (<code>ontology_authority.py</code>)</li><li><code>memory</code> Task-manager publication grants (<code>memory_publish.py</code>)</li><li><code>collaborate</code> native delivery (<code>collaboration_read.py</code>)</li></ul>
+<p><code>project-commit</code> knowledge review also accepts Claude Code receipts: copy the launch and completion records verbatim from the session transcript, as <a href=".agents/skills/project-commit/references/coordinator.md">coordinator.md</a> describes. Director grants of the <code>ontology</code> and <code>memory</code> owners also accept a Claude Code observation of one host <code>ListAgents</code> call; make that observation with <code>tools/claude_code_receipts.py observation</code>. Here the Director is the Project Director, the main agent session that the user works with, which is also the host; an owner is the skill and scripts that own a kind of project state. Owner steps after the review keep their own gates listed above.</p>
+<p>Never fabricate, relabel or hand-write a receipt; never present a Claude agent&#x27;s result as a Codex receipt. When a step needs a Codex receipt, stop at that gate and tell the user; the user can run that step in Codex. Read-only status, list, show and validate commands, and all skills without these gates, work normally in Claude Code.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Codex-only receipt gates
+
+Some helpers accept only Codex native receipts, for example `{&quot;tool&quot;:&quot;collaboration.spawn_agent&quot;, ...}`. They are:
+
+- `agent-task` orchestration (`orchestration_state.py`: manager launch, activation and team dispatch)
+- `pursue-goal` native host (`goal_native_host.py`)
+- `ontology` proposal generation (`ontology_generation.py`) and Task-manager publication grants (`ontology_authority.py`)
+- `memory` Task-manager publication grants (`memory_publish.py`)
+- `collaborate` native delivery (`collaboration_read.py`)
+
+`project-commit` knowledge review also accepts Claude Code receipts: copy launch and completion records verbatim from session transcript, as [coordinator.md](.agents/skills/project-commit/references/coordinator.md) describes.
+Director grants of `ontology` and `memory` owners also accept Claude Code observation of one host `ListAgents` call; make it with `tools/claude_code_receipts.py observation`.
+Owner steps after review keep their own gates above.
+
+Never fabricate, relabel or hand-write receipt; never present Claude agent result as Codex receipt.
+When step needs Codex receipt, stop at that gate and tell user; user can run that step in Codex.
+Read-only status, list, show and validate commands, and all skills without these gates, work normally in Claude Code.
+
+</code></pre></details>
+</section>
+<section class="twin-section" data-index="5" data-level="2" data-heading="Claude Code specifics">
+<h2>Claude Code specifics</h2>
+<div class="plain"><ul><li>Claude&#x27;s file memory under <code>~/.claude/</code> is separate from the project&#x27;s <code>MEMORY/</code> folder.</li><li>Project knowledge goes through the <code>memory</code> skill, never through Claude&#x27;s memory.</li><li>Do not commit <code>.claude/settings.local.json</code> to Git.</li><li>Shared Claude settings, if needed, go in <code>.claude/settings.json</code>.</li></ul></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Claude Code specifics
+
+- Claude&#x27;s file memory under `~/.claude/` is separate from project `MEMORY/`.
+- Project knowledge goes through `memory` skill, never Claude memory.
+- Do not commit `.claude/settings.local.json`.
+- Shared Claude settings, if needed, go in `.claude/settings.json`.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

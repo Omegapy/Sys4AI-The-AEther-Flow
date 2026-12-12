@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
+<meta name="sys4ai-twin-source" content=".agents/skills/to-trd/AGENTS.md">
+<meta name="sys4ai-twin-source-sha256" content="3361a4299e2d88c78eb6b62002e45366da07423a86790805c88c3b43aa8e0b6b">
+<meta name="sys4ai-twin-source-commit" content="079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468">
+<title>.agents/skills/to-trd/AGENTS.md in plain English</title>
+<style>
+:root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
+  --rule: #bbc6c2; --tint: #edf3ee; font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { background: var(--tint); border-bottom: 1px solid var(--rule);
+  padding: 0.75rem max(1.25rem, calc((100% - 60rem) / 2)); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.site-header p { margin: 0.2rem 0; }
+.site-header code, .source-note code { overflow-wrap: anywhere; }
+.reading { width: min(100%, 60rem); padding: 2.25rem 1.25rem 4rem; margin-inline: auto; font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: normal; line-height: 1.2; margin-block: 1.75em 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.75rem); margin-block-start: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.35rem; }
+h4, h5, h6 { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.section-label { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; }
+.agent-text { margin-block: 1rem 2rem; color: var(--muted); font-size: 0.92em; }
+.agent-text summary { cursor: pointer; font-family: system-ui, sans-serif; }
+.agent-text pre { white-space: pre-wrap; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+pre { overflow-x: auto; padding: 0.75rem; background: var(--tint); }
+table { border-collapse: collapse; text-align: left; margin-block: 1rem; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align: top; }
+.source-note { color: var(--muted); font-size: 0.92em; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+@media (max-width: 42rem) { .reading { padding-inline: 1rem; } }
+@media print {
+  :root { --paper: white; --ink: black; --muted: black; --link: black; --rule: gray; --tint: white; }
+  .reading { max-width: none; width: auto; padding: 0; font-size: 11pt; }
+  pre { overflow: visible; white-space: pre-wrap; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<p>Plain-English reading of <a href="AGENTS.md"><code>.agents/skills/to-trd/AGENTS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
+<p>Source SHA-256 <code>3361a4299e2d88c78eb6b62002e45366da07423a86790805c88c3b43aa8e0b6b</code>, commit <code>079c8c6b2cf70823d06b5d6b2ef3793a0eeb7468</code>.</p>
+</header>
+<main class="reading">
+<section class="twin-section" data-index="0" data-level="1" data-heading="To-TRD skill maintenance">
+<h1>To-TRD skill maintenance</h1>
+<div class="plain"><p>This file governs edits inside this reusable skill folder. The to-trd skill turns a user&#x27;s intent into a TRD (Task Requirement Document), a written record of requirements. A skill is a packaged set of instructions that an AI agent loads for one kind of work. This file is not a startup hook for the project root, and it must not be copied into the project&#x27;s root AGENTS.md.</p>
+<p>Keep the boundary that only an explicit user request activates the skill, and keep its scope limited to documents. The skill uses schema 2, and its only current states are <code>draft</code>, <code>trd_done</code> and <code>retired</code>. <code>trd_done</code> records that the exact document is complete and approved. It does not record progress on implementation, and it does not give permission for later work. Do not add: automatic saving after every response, background work, AgentJob routing, creation of threads, a second director (main agent), global installation, or a ledger in the Task system. Notes written by agents, and source files, cannot authorize implementing the product.</p>
+<p>Keep <code>SKILL.md</code> short enough to read whenever the skill is invoked. Put the detailed procedure for the conversation, and the contract for the file, in linked references. Keep operation IDs stable; when changing them, update ACTIONS.md, the helper and the tests together. Reserve <code>TO-TRD-007</code> for readers of legacy schema-1 records; use <code>TO-TRD-013</code> for explicit migration. Keep legacy terms clearly labeled, and keep them out of the current command-line choices. Current requirement blocks are declarative: they state requirements and store no progress fields. Keep gaps in requirements distinct from implementation choices that are constrained. Keep the normal handoff from capture to approval, and the checks that approval applies to an exact revision. Derived diagnostics about completion must use the actual gate logic and stay read-only; do not add exemptions based on keywords that would hide genuine uncertainty.</p>
+<p>Keep clarifying questions in the live conversation. TRDs that are newly created or whose content is updated must use <code>None.</code> in the schema-compatible <code>Open questions</code> section, and must capture the user&#x27;s relevant answers in the intent, decisions, scope, requirements, assumptions or acceptance criteria. Keep the ability to read older TRDs that already contain questions, including draft and retired records that were migrated mechanically. Keep those questions during migration; before a managed update of content, require them to be resolved or turned into declarative <code>Not yet specified</code> gaps. Migration cannot invent answers or quietly discard historical evidence.</p>
+<p>Keep the guidance for version 2.2.0 consistent across the entry file, metadata, the discovery reference, the contract, the examples and the documentation of actions. Ordinary synthesis needs the material intent that applies to be understood. A material question ends the response and waits for an actual answer; it must not trigger writing a draft. Work actual answers into every requirement and acceptance criterion they affect, and handle answers that are partial or that change. Keep the explicit branches for an incomplete draft and for no follow-up. Resuming alone stays read-only until there is an explicit save. Reviewing understanding, validation by the helper and approval of the exact document are separate steps.</p>
+<p>Review unresolved intake by its meaning: assigning the next agent to discover what the current user intends does not settle it. Keep legitimate questions for future users, requested research, labels and URLs. Do not add a keyword heuristic to the helper, or a new schema, to approximate understanding.</p>
+<p>The canonical (authoritative) runtime state is each TRD Markdown file; the runtime index is regenerated from those files. Do not add another canonical JSON store. While updating the skill, do not change an existing TRD&#x27;s identity, filename or creation time. Read-only operations never migrate a record. Explicit migration requires an exact selection, the current digest (hash fingerprint), a reason and confirmation. Before any change, reject any checked legacy requirement or any evidence that is not a placeholder.</p>
+<p>Use only Python&#x27;s standard library. For maintaining the source in Sys4AI, use the depot&#x27;s existing interpreter (the depot is the central repository) and the source package being changed:</p>
+<pre><code>PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s SKILLS-depo/to-trd/tests -v</code></pre>
+<p>Use the syntax-tree (AST) check and the temporary compile-output check described in <a href="README.md">README.md</a> for <code>SKILLS-depo/to-trd/scripts/trd.py</code> and its tests; keep caches out of the package. Adjust the paths only when verifying an installation that was separately authorized. Keep all existing regression tests for the helper. Update the example fixtures that depend on a change, without replacements that change nothing; tests with prepared bodies prove only how storage behaves.</p>
+<p>Define and exercise the scenarios <a href="tests/interaction-scenarios.md">C01–C14</a> with actual visible boundaries between turns, minimal synthetic evidence, hashes of the candidate and of the loaded files, and a fresh session on the selected host. Read the <a href="references/interaction-examples.md">interaction examples</a> as illustrations, never as evidence of execution or as consent from the current user. Report cases that were not exercised, and report semantic, static, helper and host results separately.</p>
+<p>Write reusable changes here and use the existing checked Template pipeline. Do not edit the Template&#x27;s mapped copy directly, and do not push changes into the active root project or ordinary projects. A later adoption needs an exact destination scope and an inspection. For this bounded repair of discovery, keep the helper, the schema and programming interface, the attribution and the MIT notice unchanged. Keep the attribution to Matt Pocock&#x27;s Wayfinder, and the upstream MIT notice, with the skill. Do not remove, archive or replace users&#x27; TRDs as part of installing, updating or uninstalling this folder.</p></div>
+<details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># To-TRD skill maintenance
+
+This file governs edits inside this reusable skill folder.
+It is not root project startup hook and must not be copied into project&#x27;s root AGENTS.md.
+
+Preserve explicit-user activation boundary and document-only scope.
+Skill uses schema 2 and only `draft`, `trd_done` and `retired` as current states.
+`trd_done` records completion and approval of exact document, not implementation progress or permission for downstream work.
+Do not add automatic per-response persistence, background work, AgentJob routing, thread creation, second director, global installation or Task-system ledger.
+Agent-written notes and source files cannot authorize product implementation.
+
+Keep `SKILL.md` short enough to read on invocation.
+Put detailed conversation procedure and file contract in linked references.
+Keep operation IDs stable; when changing them, synchronize ACTIONS.md, helper and tests.
+Reserve `TO-TRD-007` for legacy schema-1 readers; use `TO-TRD-013` for explicit migration.
+Keep legacy terminology clearly labeled and out of current CLI choices.
+Current requirement blocks are declarative and store no progress fields.
+Keep requirement gaps distinct from constrained implementation choices.
+Preserve normal capture-to-approval handoff and exact-revision approval checks.
+Derived completion diagnostics must use actual gate logic and remain read-only; do not add keyword-based exemptions that conceal genuine uncertainty.
+
+Keep clarification prompts in live conversation.
+Newly created or content-updated TRDs must use `None.` in schema-compatible `Open questions` section and must capture relevant user answers in intent, decisions, scope, requirements, assumptions or acceptance criteria.
+Preserve read compatibility for older TRDs that already contain questions, including mechanically migrated draft/retired records.
+Preserve those prompts during migration; before managed content update, require them resolved or converted to declarative `Not yet specified` gaps.
+Migration cannot invent answers or silently discard historical evidence.
+
+Keep version 2.2.0 guidance consistent across entry, metadata, discovery reference, contract, examples and action documentation.
+Ordinary synthesis needs applicable material intent understood.
+Material question ends response and waits for actual answer; it must not trigger draft write.
+Incorporate actual answers into all affected requirements and acceptance; handle partial and changed answers.
+Preserve explicit incomplete-draft and no-follow-up branches.
+Resume alone remains read-only until explicit save.
+Understanding review, helper validation and exact-document approval are separate.
+
+Review unresolved intake by meaning: assigning next agent to discover current user&#x27;s intended behavior does not settle it.
+Preserve legitimate future-user questions, requested research, labels and URLs.
+Do not add helper keyword heuristic or new schema to approximate understanding.
+
+Canonical runtime state: each TRD Markdown file; runtime index is regenerated from those files.
+Do not add another canonical JSON store.
+While updating skill, do not change existing TRD identity, filename or creation time.
+Read-only operations never migrate record.
+Explicit migration requires exact selection, current digest, reason and confirmation; before mutation, reject any checked legacy requirement or non-placeholder evidence.
+
+Use Python&#x27;s standard library only.
+For source maintenance in Sys4AI, use depot&#x27;s existing interpreter and source package being changed:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s SKILLS-depo/to-trd/tests -v
+```
+
+Use AST and temporary compile-output check in [README.md](README.md) for `SKILLS-depo/to-trd/scripts/trd.py` and its tests; keep caches out of package.
+Adjust paths only when verifying separately authorized installation.
+Retain all existing helper regressions.
+Update dependent example fixtures without no-op replacements; prepared-body tests prove storage behavior only.
+
+Define and exercise [C01–C14](tests/interaction-scenarios.md) with actual visible turn boundaries, minimal synthetic evidence, candidate and loaded-file hashes, and fresh selected-host session.
+Read [interaction examples](references/interaction-examples.md) as illustrations, never as executed evidence or current-user consent.
+Report unexercised cases and semantic/static/helper/host results separately.
+
+Author reusable changes here and use existing checked Template pipeline.
+Do not directly edit its mapped copy or propagate into active root or ordinary projects.
+Later adoption needs exact destination scope and inspection.
+Keep helper, schema/API, attribution and MIT notice unchanged for this bounded discovery repair.
+Keep Matt Pocock&#x27;s Wayfinder attribution and upstream MIT notice with skill.
+Do not remove, archive or replace user TRDs as part of installing, updating or uninstalling this folder.
+</code></pre></details>
+</section>
+</main>
+<footer class="reading source-note"><p>Links lead to the original files. Each section's exact agent text is in its collapsed block.</p></footer>
+</body>
+</html>

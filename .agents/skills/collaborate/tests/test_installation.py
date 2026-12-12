@@ -37,8 +37,15 @@ class Installation(unittest.TestCase):
         for name,marker in [('.agents/skills/task/SKILL.md','<!-- sys4ai:collaboration-default-v1 -->'),('.agents/skills/agent-task/SKILL.md','<!-- sys4ai:collaboration-owner-gates-v1 -->')]:
             p=f.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(marker)
         import hashlib
-        inventory={p.relative_to(f.root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in package.rglob('*') if p.is_file()}
+        twin=lambda p:p.suffix=='.html' and p.with_suffix('.md').is_file()
+        inventory={p.relative_to(f.root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in package.rglob('*') if p.is_file() and not twin(p)}
         self.assertTrue(assess_project(f.root,expected_inventory=inventory)['enabled'])
+        # A derived HTML twin beside package Markdown is outside the reviewed inventory; any other new file is inside it.
+        (package/'SKILL.html').write_text('<html></html>')
+        self.assertTrue(assess_project(f.root,expected_inventory=inventory)['enabled'])
+        (package/'notes.html').write_text('<html></html>')
+        self.assertFalse(assess_project(f.root,expected_inventory=inventory)['enabled'])
+        (package/'notes.html').unlink()
         self.assertFalse(assess_project(f.root)['enabled'])
         receipt=f.root/'control_records/collaboration-installation.json';receipt.parent.mkdir()
         receipt.write_text(json.dumps(dict(schema_version=1,project_root=str(f.root),status='completed',package_inventory=inventory)))

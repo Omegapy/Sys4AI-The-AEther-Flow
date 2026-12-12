@@ -194,7 +194,7 @@ def verify_documentation_followup(repo, project, commit):
                 and proof["kind"] == KIND and proof["project_id"] == project and proof["source"] == source
                 and proof["source_tree"] == origin["tree"] and proof["parent"] == parent
                 and isinstance(changes, dict) and changes and path not in changes
-                and all(path_name(p) == p and p.startswith(packets.MIRROR) and p.endswith(".html") for p in changes),
+                and all(path_name(p) == p and p.endswith(".html") for p in changes),
                 "documentation_receipt", "The receipt does not match its commit.")
         paths = [path, *changes]
         prior, after = repo.tree_entries(parent, paths), repo.tree_entries(commit, paths)
@@ -202,7 +202,8 @@ def verify_documentation_followup(repo, project, commit):
                 and set(paths) == {row["path"] for row in repo.diff(parent, commit)},
                 "documentation_receipt", "The commit changes a path its receipt does not account for.")
         twins = {t["twin"]: t for t in proof["twins"]}
-        require(set(twins) == set(changes), "documentation_receipt", "Each changed page needs its twin row.")
+        require(set(twins) == set(changes) and all(p in packets.twin_paths(t["source"]) for p, t in twins.items()),
+                "documentation_receipt", "Each changed page needs its twin row, at the twin path of its source.")
         for p, row in changes.items():
             data = repo.blob(after.get(p), limit=packets.TEXT_LIMIT)
             require(row == {"before_sha256": digest(repo.blob(prior.get(p))), "sha256": digest(data),
@@ -221,13 +222,31 @@ def verify_documentation_followup(repo, project, commit):
         return False
 
 
+def _moved_verified(repo, project, helper, commit, row):
+    """True when commit only moved this page out of the former mirror, and the page it moved was verified.
+
+    The move re-bases the page's links and changes nothing else, so it is recomputed here from the
+    older page instead of being trusted.
+    """
+    parents = repo.commit_info(commit)["parents"]
+    twin, legacy = row["twin"], packets.twin_paths(row["source"])[1]
+    if len(parents) != 1 or not hasattr(helper, "moved"):
+        return False
+    old = repo.tree_entries(parents[0], [legacy]).get(legacy)
+    new = repo.tree_entries(commit, [twin]).get(twin)
+    if old is None or new is None or helper.moved(repo.blob(old), legacy, twin) != repo.blob(new):
+        return False
+    made = repo.line("log", "-1", "--format=%H", parents[0], "--", legacy)
+    return bool(made) and verify_documentation_followup(repo, project, made)
+
+
 def twin_view(cp):
     """Twin state for `status`, or None without a twin scope; reads only, and writes nothing.
 
     A twin is current only when its source is unchanged, its working-tree bytes are the
     committed ones, and the last commit that changed it is a verified documentation
-    follow-up. So a twin changed by hand, committed or not, is reported even when the
-    helper's checks still pass.
+    follow-up, or only moved such a page beside its source. So a twin changed by hand,
+    committed or not, is reported even when the helper's checks still pass.
     """
     repo = cp.repo
     helper = packets._helper(repo.root)
@@ -242,8 +261,8 @@ def twin_view(cp):
         return None
     _, head = repo.head()
     last, commit = {}, None
-    for line in repo.line("log", "--format=commit %H", "--name-only", head, "--",
-                          packets.MIRROR.rstrip("/")).splitlines():
+    pages = [row["twin"] for row in report["twins"]]
+    for line in repo.line("log", "--format=commit %H", "--name-only", head, "--", *pages).splitlines() if pages else ():
         if line.startswith("commit "):
             commit = line[len("commit "):]
         elif line:
@@ -265,7 +284,7 @@ def twin_view(cp):
         made = last.get(twin)
         if made not in verified:
             verified[made] = made is not None and verify_documentation_followup(repo, cp.project, made)
-        if verified[made]:
+        if verified[made] or made is not None and _moved_verified(repo, cp.project, helper, made, row):
             current += 1
         else:
             groups["unverified"].append(twin)
