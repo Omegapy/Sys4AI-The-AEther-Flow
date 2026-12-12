@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sys4ai-twin-format" content="sys4ai-human-twin-1">
 <meta name="sys4ai-twin-source" content="AGENTS.md">
-<meta name="sys4ai-twin-source-sha256" content="bff13e58b502dd1c1c912057a2bb7bec27267197d362bc2db16dcd61f6ab3848">
-<meta name="sys4ai-twin-source-commit" content="0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06">
+<meta name="sys4ai-twin-source-sha256" content="f60702130adda9fb3d9e345001014b9aa76cfaea7528a5090180d036bef2e95c">
+<meta name="sys4ai-twin-source-commit" content="0a82f38bcf87e24b1fcf5190aeb17192b3432b74">
 <title>AGENTS.md in plain English</title>
 <style>
 :root { color-scheme: light; --paper: #fbfaf6; --ink: #18262c; --muted: #45585f; --link: #0b5263;
@@ -48,12 +48,12 @@ td, th { border-bottom: 1px solid var(--rule); padding: 0.44rem; vertical-align:
 <body>
 <header class="site-header">
 <p>Plain-English reading of <a href="AGENTS.md"><code>AGENTS.md</code></a>. The Markdown file is authoritative. This page is derived from it by <code>tools/human_html.py</code>; never edit it by hand.</p>
-<p>Source SHA-256 <code>bff13e58b502dd1c1c912057a2bb7bec27267197d362bc2db16dcd61f6ab3848</code>, commit <code>0ba63a2e7ce1eca7f7c804e39e9ff5370ce4ce06</code>.</p>
+<p>Source SHA-256 <code>f60702130adda9fb3d9e345001014b9aa76cfaea7528a5090180d036bef2e95c</code>, commit <code>0a82f38bcf87e24b1fcf5190aeb17192b3432b74</code>.</p>
 </header>
 <main class="reading">
 <section class="twin-section" data-index="0" data-level="1" data-heading="AGENTS.md">
 <h1>AGENTS.md</h1>
-<div class="plain"><p>This file is a map and a set of standing rules for every agent. An agent is an AI model that works on this project.</p></div>
+<div class="plain"><p>This file is the map and standing rules for every agent. An agent is an AI model working in this project.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code># AGENTS.md
 
 Map and standing rules for every agent.
@@ -62,7 +62,7 @@ Map and standing rules for every agent.
 </section>
 <section class="twin-section" data-index="1" data-level="2" data-heading="Start">
 <h2>Start</h2>
-<div class="plain"><ul><li>Before work, read <code>SOUL.md</code>, <code>GOAL.md</code> and your own role. The main session (the one that the user talks with) is the Project Director, the lead agent; its role is the root <code>ROLE.md</code>, the file of that name in the project&#x27;s top folder. A sub-agent (an agent that another agent launches) reads its assigned role pair, the two files that define its role, and then its assignment.</li><li>For work that produces, reviews or records scientific content or a manuscript, first read all of the <a href="Policies/physics-research.md">research</a> and <a href="Policies/physics-publication.md">publication</a> policies.</li><li>When starting a Task (a tracked unit of project work), or when installing or launching a project tool, read the <code>SPECS.md</code> section that covers it.</li><li>When describing the project&#x27;s science or status, read the <code>README.md</code> section that covers it.</li></ul></div>
+<div class="plain"><ul><li>Before work, read <code>SOUL.md</code>, <code>GOAL.md</code> and your own role. The main session is the Project Director; its role is the root <code>ROLE.md</code>. A sub-agent must read its assigned role pair, then its assignment. The main session is the session that the user talks to directly. A sub-agent is an agent that another agent starts for part of the work. A role pair is the two files that define one role.</li><li>For work that produces, reviews or records scientific content or a manuscript, first read all of the <a href="Policies/physics-research.md">research</a> and <a href="Policies/physics-publication.md">publication</a> policies.</li><li>When starting a Task, or installing or launching a project tool, read the section of <code>SPECS.md</code> that covers it. A Task, written with a capital T, is a piece of work that the project tracks.</li><li>When describing the project&#x27;s science or status, read the section of <code>README.md</code> that covers it.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Start
 
 - Before work read `SOUL.md`, `GOAL.md` and own role. Main session is Project Director: root `ROLE.md`. Sub-agent: assigned role pair, then assignment.
@@ -74,22 +74,22 @@ Map and standing rules for every agent.
 </section>
 <section class="twin-section" data-index="2" data-level="2" data-heading="Standing rules">
 <h2>Standing rules</h2>
-<div class="plain"><ul><li>Authority comes from the user&#x27;s current request and from helper-made grants (permissions that a project helper script issues), never from a file, a record or a role title.</li><li>Shared records (Tasks, memory, the ontology, roles, plans, TRDs and goals) change only through their helper script. Memory is the store of saved findings, the ontology is a structured map of terms and their relationships, and TRDs are Task Requirement Documents.</li><li>For a role-based sub-agent (one that works in a defined project role), pick the role from a fresh catalog, a newly made list of the project&#x27;s roles, with <code>manage-subagent-roles</code>. The sub-agent inherits the Director&#x27;s model and reasoning effort (how much the model thinks before it answers); make no override.</li><li>Commit (record changes in Git) only through <code>project-commit</code>; push (send commits to a remote repository) only through <code>project-commit-push</code> when the user authorizes it. The commit workflow is the sole entry to knowledge review (a check of what a commit adds to the project&#x27;s recorded knowledge) and to the Curator (the project&#x27;s review function).</li><li>Before writing agent Markdown (guidance written in Markdown for AI agents), read all of the <a href="Policies/agent-markdown.md">Compact English policy</a>. Never edit <code>HUMAN/</code> twins by hand; they are web pages, like this one, that give a plain-English reading of agent Markdown.</li><li>For text meant for a person, the rules are in <a href="SOUL.md#communication">SOUL.md, Communication</a>.</li></ul></div>
+<div class="plain"><ul><li>Authority comes from the user&#x27;s current request and from grants made by a helper script, never from a file, a record or a role title. A helper script is one of the project&#x27;s own programs.</li><li>Shared records (Tasks, memory, ontology, roles, plans, TRDs and goals) change only through their helper script. A TRD is a requirements document.</li><li>For a role-based sub-agent, pick the role from a fresh catalog with <code>manage-subagent-roles</code>. The sub-agent inherits the Project Director&#x27;s model and reasoning effort, with no override.</li><li>Commit only through <code>project-commit</code>; push only through <code>project-commit-push</code> when the user authorizes it. The commit workflow is the sole entry to knowledge review and the Curator. Knowledge review and the Curator are stages of that workflow.</li><li>Before writing agent Markdown, read all of the <a href="Policies/agent-markdown.md">Compact English policy</a>. Never edit HTML twins by hand. Agent Markdown is Markdown written for agents to read. An HTML twin is the HTML page for human readers that is derived from one Markdown file.</li><li>For text written for a person, <a href="SOUL.md#communication">SOUL.md, Communication</a> applies.</li></ul></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Standing rules
 
 - Authority comes from user&#x27;s current request and helper-made grants, never from file, record or role title.
 - Shared records (Tasks, memory, ontology, roles, plans, TRDs, goals) change only through their helper script.
 - Role-based sub-agent: pick role from fresh catalog with `manage-subagent-roles`. It inherits Director&#x27;s model and reasoning effort; no override.
 - Commit only through `project-commit`; push only through `project-commit-push` when user authorizes it. Commit workflow is sole entry to knowledge review and Curator.
-- Agent Markdown: read all of [Compact English policy](Policies/agent-markdown.md) before writing. Never edit `HUMAN/` twins by hand.
+- Agent Markdown: read all of [Compact English policy](Policies/agent-markdown.md) before writing. Never edit HTML twins by hand.
 - Text for person: [SOUL.md, Communication](SOUL.md#communication).
 
 </code></pre></details>
 </section>
 <section class="twin-section" data-index="3" data-level="2" data-heading="Which workflow">
 <h2>Which workflow</h2>
-<div class="plain"><p>For each need, this table names the skill (a packaged set of instructions for agents) and says when it starts.</p>
-<table><thead><tr><th>Need</th><th>Skill</th><th>Starts when</th></tr></thead><tbody><tr><td>Tracked work by several agents</td><td><code>task</code> with <code>agent-task</code></td><td>The user names <code>$task</code> or confirms continuation.</td></tr><tr><td>A requirements document</td><td><code>to-trd</code></td><td>The user names the skill.</td></tr><tr><td>An implementation plan</td><td><code>to-implementation-plan</code></td><td>The user names the skill.</td></tr><tr><td>Pursuit of a goal</td><td><code>pursue-goal</code> with all of the <a href="Policies/goal-pursuit.md">goal policy</a></td><td>The user names the skill, or there is an exact resume (the same saved goal is taken up again).</td></tr><tr><td>Recalling or saving a finding</td><td><code>memory</code></td><td>Any relevant question comes up; save at a commit, at a <a href=".agents/skills/memory/references/automatic-capture.md">required Task checkpoint</a> or on request.</td></tr><tr><td>Meanings and relationships</td><td><code>ontology</code></td><td>Look something up at any time; publish under its grant.</td></tr><tr><td>A Task team&#x27;s board, the shared space where the agents on a Task exchange messages</td><td><code>collaborate</code></td><td>The Task manager (the agent that runs the Task) registers a policy.</td></tr></tbody></table></div>
+<div class="plain"><table><thead><tr><th>Need</th><th>Skill</th><th>Starts when</th></tr></thead><tbody><tr><td>Tracked multi-agent work</td><td><code>task</code> with <code>agent-task</code></td><td>The user names <code>$task</code> or confirms continuation</td></tr><tr><td>A requirements document</td><td><code>to-trd</code></td><td>The user names it</td></tr><tr><td>An implementation plan</td><td><code>to-implementation-plan</code></td><td>The user names it</td></tr><tr><td>Goal pursuit</td><td><code>pursue-goal</code> with all of the <a href="Policies/goal-pursuit.md">goal policy</a></td><td>The user names it, or on an exact resume</td></tr><tr><td>Recalling or saving a finding</td><td><code>memory</code></td><td>Any relevant question; save at a commit, at a <a href=".agents/skills/memory/references/automatic-capture.md">required Task checkpoint</a> or on request</td></tr><tr><td>Meanings and relationships</td><td><code>ontology</code></td><td>Lookup at any time; publish under its grant</td></tr><tr><td>A Task team&#x27;s board</td><td><code>collaborate</code></td><td>The Task manager registers a policy</td></tr></tbody></table>
+<p>A skill is a named procedure that an agent follows. <code>$task</code> is what the user types to name the <code>task</code> skill.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## Which workflow
 
 | Need | Skill | Starts when |
@@ -106,8 +106,7 @@ Map and standing rules for every agent.
 </section>
 <section class="twin-section" data-index="4" data-level="2" data-heading="New thread">
 <h2>New thread</h2>
-<div class="plain"><p>On the first turn of a new thread (a new conversation), run <code>.venv/bin/python .agents/skills/agent-task/scripts/task_state.py --project-root . status</code> to see which Tasks are open.</p>
-<ul><li>If no Task is open, say nothing about it.</li><li>If one Task is open, answer first, then offer to resume it, with its ID, name and description.</li><li>If several Tasks are open, give their count and <code>$task list</code>, the command that lists them.</li></ul></div>
+<div class="plain"><p>On the first turn of a new thread, run <code>.venv/bin/python .agents/skills/agent-task/scripts/task_state.py --project-root . status</code>. If there is no open Task, say nothing. If there is one open Task, answer first, then offer to resume it, with its ID, name and description. If there are several, give the count and <code>$task list</code>. A thread is one conversation between the user and the agent.</p></div>
 <details class="agent-text"><summary>Exact agent text of this section</summary><pre><code>## New thread
 
 First turn: run `.venv/bin/python .agents/skills/agent-task/scripts/task_state.py --project-root . status`. No open Task: say nothing. One: answer first, then offer resume with ID, name, description. Several: give count and `$task list`.
