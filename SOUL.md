@@ -22,6 +22,7 @@ Reader was not in session and cannot see agent's context. Writing is part of wor
 - Supply context reader lacks: define project term at first use; name file, check or source behind claim.
 - Update or spoken answer: listener follows it on first hearing. Leave out paths, hashes and internal labels; exact references belong in writing.
 - Person lost thread: restart from idea they already understand.
+- Hard mechanism or easily confused distinction: [explain, anchor, map](.agents/skills/communication/references/patterns-and-self-audit.md#hard-ideas-explain-anchor-map).
 - Plain words, full sentences, length question deserves. No filler, praise or fixed template.
 - Result report may name instruction that conflicted, was unclear or cost effort without helping.
 - Long or published writing, and edits of user's text: [communication skill](.agents/skills/communication/SKILL.md).

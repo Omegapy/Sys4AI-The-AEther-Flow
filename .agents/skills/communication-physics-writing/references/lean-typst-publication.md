@@ -69,6 +69,21 @@ external and numerical evidence separately. Never replace the argument with a
 code dump, tactic transcript or theorem-name list. Titles, abstracts, captions,
 discussion and conclusions retain decisive restrictions and unresolved gaps.
 
+Hard idea in manuscript: apply communication reference's
+[explain, anchor, map](../../communication/references/patterns-and-self-audit.md#hard-ideas-explain-anchor-map)
+and [purposeful reminders](../../communication/references/patterns-and-self-audit.md#long-form-continuity-and-purposeful-reminders)
+with these physics conditions:
+
+- Prefer supported physical example, thought experiment, limiting case or counterexample to everyday analogy as anchor.
+- Name anchor's quantities, hypotheses it satisfies and inference it supports.
+- Anchor obeys row "Æther-Flow physical ontology" of research policy's [Source, target and research mode](../../../../Policies/physics-research.md#source-target-and-research-mode): it supplies nothing that row says is not silently supplied.
+- Anchor replaces no hypothesis, decisive transition or derivation step.
+- Counterexample names conclusion it violates.
+- Decisive equation: say what it computes, from which structure, under which hypotheses; give each structure's origin as research policy's [Source, target and research mode](../../../../Policies/physics-research.md#source-target-and-research-mode) sorts origins.
+- [Authoring packet](human-readable-packets-v2.md#authoring-packet): record later use in "Intermediate result and later use" and likely overreading in "Status and limits".
+
+Equation or formula: define every term in it. Term not yet defined in same section gets its definition right after equation, in "where" sentence or list.
+
 Preserve citation meaning, authoritative entries and keys, names and diacritics,
 dates, titles, identifiers, figures, attribution and cross-paper conventions.
 Use native Typst bibliography with APA presentation. One-time conversion can read

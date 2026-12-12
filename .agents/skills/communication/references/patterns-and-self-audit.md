@@ -2,6 +2,7 @@
 
 Second half of [communication skill](../SKILL.md), read before long or published writing and before rewrite of user's text.
 Edit modes, reader's context and conversation stand in skill entry.
+Ordinary reply that explains hard idea: read [Hard ideas](#hard-ideas-explain-anchor-map).
 
 ## Rule priority
 
@@ -83,8 +84,10 @@ Readers may pause, skim sections or lose track of idea explained much earlier.
 - **Rephrase rather than replay.** Do not repeat original paragraph or mechanically reproduce its wording. Summarize relevant idea in new form that fits present discussion.
 - **Adjust the amount of context.** Use less detail when earlier idea is still fresh. Add a little more when gap is long, point was complex or current section changes its significance.
 - **Make the reminder do new work.** Connect earlier point to consequence, counterexample, decision, new question or next step. It should help readers understand why they are meeting idea again.
+- **Carry the condition with the premise.** Reminder recalls just premise or result that later step needs, with condition it holds under.
 - **Stay consistent.** Rephrase explanation, not underlying facts. Keep technical names and defined terms stable; preserve original claim's scope and certainty.
 - **Avoid a mechanical schedule.** Do not insert recaps at fixed intervals, at start of every section or with repeated phrases such as "as mentioned earlier." Reorient reader only where structure and complexity justify it.
+- **Repetition adds no evidence.** Claim stated twice is supported exactly as before. Earlier image need not return.
 - **Respect the format.** Routine emails, brief posts and short messages rarely need reminders. In extended email or multipart explanation, add one only if it materially improves understanding.
 
 Example of a useful callback: An article first explains that a predictive model can generate an answer without independently checking its truth. Several sections later, when discussing evaluation, a brief reminder might say: "That gap between producing an answer and verifying it is why evaluation needs independent checks." The wording changes, but the underlying idea remains intact and now advances the argument.
@@ -105,6 +108,23 @@ Permit that flexibility without turning text into randomness.
 - **Protect accuracy.** Figurative language must not imply unsupported facts, hide uncertainty, change technical definition or replace evidence with clever wording.
 
 **Working test:** If creative choice makes meaning clearer, more memorable or more compelling without changing it, keep it. If it distracts, confuses, misleads or merely looks original, cut it.
+
+### Hard ideas: explain, anchor, map
+
+Hard idea: hard mechanism or easily confused distinction, in conversation or in writing.
+Anchor: one short, memorable connection between hard idea and something reader already knows, such as analogy, image, contrast, concrete example or compact phrase.
+
+1. **Explain first.** Answer reader's question correctly before any anchor: result or gap, decisive reason, conditions it holds under.
+2. **Anchor only if it helps.** At most one anchor per hard idea, one or two sentences. Clear passage needs none; no quota.
+3. **Map anchor and give its limit.** Say what each important part stands for in real mechanism. Name first inference that would go too far.
+
+- Text stays correct and complete when anchor is removed.
+- Example or counterexample that argument depends on is evidence, not anchor: keep it with its justification and hypotheses.
+- In conversation, humor is optional and must fit person.
+- Routine answer stays direct.
+- **Proofread** and **Fill only** modes add no anchor.
+- Do not test reader: no recall or application question, no quiz, no wait for answer.
+- Later use of hard idea: [purposeful reminders](#long-form-continuity-and-purposeful-reminders).
 
 ## Technical clarity and human context
 
@@ -213,8 +233,8 @@ Before returning text, check:
 4. Are quotations, citations, URLs and source-supported claims still accurate?
 5. Does result fit intended audience, purpose, genre and style guide?
 6. What would reader think is established if they had only this answer? Where does it tell them why, and can they tell which finding or check is still open? Single sentence can be enough.
-7. In long-form writing, have I briefly reoriented reader where needed? Is each reminder purposeful rather than repetitive filler?
-8. Does creative variation improve clarity, interest or memorability without introducing random detours or altering intent?
+7. In long-form writing, have I briefly reoriented reader where needed? Is each reminder purposeful rather than repetitive filler? Where later step needs earlier premise or result, does reminder carry its condition?
+8. Does creative variation improve clarity, interest or memorability without introducing random detours or altering intent? Is each hard idea explained correctly before any anchor? Does each anchor say what its parts stand for and where it fails, and does text stay complete without it?
 9. Is wording clear, specific and natural without invented experience or deliberate errors?
 10. Do sentences and paragraphs vary naturally without becoming choppy or over-structured?
 11. Did I remove AI patterns that were actually present without treating list as banned-word filter?
